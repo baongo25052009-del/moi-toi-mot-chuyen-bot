@@ -1,0 +1,51 @@
+{
+  "name": "stickmen-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "make": "tsx scripts/make.ts",
+    "check": "tsx scripts/qa/preflight.ts",
+    "proxy": "tsx scripts/qa/proxy.ts",
+    "gate": "tsx scripts/quality-gate.ts",
+    "assets": "python scripts/gen_audio_assets.py",
+    "still": "tsx scripts/stills.ts",
+    "locations": "tsx scripts/locations.ts",
+    "coach": "tsx scripts/script-coach.ts",
+    "doctor": "tsx scripts/story-doctor.ts",
+    "world": "tsx scripts/world-studio.ts",
+    "whatif": "tsx scripts/whatif-studio.ts",
+    "thumb": "tsx scripts/make-thumbnail.ts",
+    "bank": "tsx scripts/script-bank-100.ts",
+    "autopilot": "tsx scripts/autopilot/orchestrator.ts",
+    "publish": "tsx scripts/autopilot/youtube-publish.ts",
+    "agent:zero": "tsx scripts/autopilot/zero-cost-agent.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "finalize": "node --import tsx scripts/finalize.ts",
+    "seal": "node --import tsx scripts/seal-candidate.ts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.4.0",
+    "@remotion/bundler": "4.0.541",
+    "@remotion/cli": "4.0.541",
+    "@remotion/google-fonts": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "@remotion/transitions": "4.0.541",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.541",
+    "three": "0.181.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "@types/three": "0.181.0",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3"
+  }
+}

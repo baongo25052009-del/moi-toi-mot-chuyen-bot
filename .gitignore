@@ -1,0 +1,31 @@
+# Secrets & credentials — NEVER commit!
+state/youtube-oauth.json*
+state/client_secret*
+state/*.bak
+state/render.lock
+state/quota.json*
+state/direct-upload-*.json
+*.bak
+.env
+.env.*
+
+# Dependencies & build/render outputs (auto-generated on CI/local)
+node_modules/
+out/
+.venv*/
+__pycache__/
+*.pyc
+
+# Auto-generated audio & voice cache (rebuilt in ~10s by scripts/gen_audio_assets.py & tts.py)
+public/ambience/
+public/music/
+public/sfx/
+public/voice/
+public/.audio-version
+
+# Legacy local QA scratch folders
+upgrade-attempts-v5/
+verify-stills-*/
+1047/
+*.tmp
+*.log
