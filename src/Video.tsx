@@ -1,0 +1,194 @@
+import React, { useMemo } from "react";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
+import type { Mix, ResolvedShot, Timeline } from "./schema";
+import { Scene, PostFX } from "./scene/Scene";
+import { Scene3D } from "./location3d/Scene3D";
+import { H, W, clamp, easeOut } from "./theme";
+
+/** Default frames a cross-fade takes. Can be overridden per shot with `shot.transitionFrames`. */
+export const TRANS = 6;
+
+/** Transitions that show the shot underneath while the new one arrives. The others (fly, cut) replace the picture at once. */
+const OVERLAPS = new Set(["dissolve", "zoom", "iris", "whip", "wipePass", "matchCut", "whipLeft", "whipRight", "whipUp"]);
+
+const ShotWrap: React.FC<{ shot: ResolvedShot; first: boolean; flat: boolean; children: React.ReactNode }> = ({ shot, first, flat, children }) => {
+  const f = useCurrentFrame();
+  const { width: cw, height: ch } = useVideoConfig();
+  const vw = cw || W, vh = ch || H;
+  if (first) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const dur = shot.transitionFrames ?? TRANS;
+  switch (shot.transition) {
+    case "cut":
+      return <AbsoluteFill>{children}</AbsoluteFill>;
+    case "flash":
+      return (
+        <AbsoluteFill>
+          {children}
+          <AbsoluteFill style={{ backgroundColor: "#fff", opacity: clamp(1 - f / Math.max(4, dur)) }} />
+        </AbsoluteFill>
+      );
+    case "iris": {
+      const r = easeOut(clamp(f / Math.max(10, dur))) * Math.hypot(vw, vh) * 0.72;
+      return (
+        <AbsoluteFill style={{ clipPath: `circle(${r}px at ${vw / 2}px ${vh * 0.45}px)` }}>
+          {children}
+        </AbsoluteFill>
+      );
+    }
+    case "fly":
+    case "whip": {
+      // In a 3D location the camera itself flies in (location3d/stage.ts). A flat 2D shot slides in instead.
+      if (!flat) return <AbsoluteFill>{children}</AbsoluteFill>;
+      const q = easeOut(clamp(f / Math.max(6, dur)));
+      return <AbsoluteFill style={{ transform: `translateX(${Math.round((1 - q) * vw)}px)` }}>{children}</AbsoluteFill>;
+    }
+    case "whipLeft": {
+      const q = easeOut(clamp(f / Math.max(5, dur)));
+      return <AbsoluteFill style={{ transform: `translateX(${Math.round((1 - q) * vw)}px)` }}>{children}</AbsoluteFill>;
+    }
+    case "whipRight": {
+      const q = easeOut(clamp(f / Math.max(5, dur)));
+      return <AbsoluteFill style={{ transform: `translateX(${Math.round(-(1 - q) * vw)}px)` }}>{children}</AbsoluteFill>;
+    }
+    case "whipUp": {
+      const q = easeOut(clamp(f / Math.max(5, dur)));
+      return <AbsoluteFill style={{ transform: `translateY(${Math.round((1 - q) * vh)}px)` }}>{children}</AbsoluteFill>;
+    }
+    case "wipePass": {
+      // Hollywood foreground object pass-by wipe: a dark silhouetted pillar sweeps cleanly across the frame revealing the new scene
+      const d = Math.max(8, dur);
+      const q = easeOut(clamp(f / d));
+      const edgePx = Math.round(q * (vw + 280));
+      const barLeft = edgePx - 280;
+      const showBar = f < d;
+      return (
+        <AbsoluteFill>
+          <AbsoluteFill style={{ clipPath: `inset(0px ${Math.max(0, vw - edgePx)}px 0px 0px)` }}>
+            {children}
+          </AbsoluteFill>
+          {showBar && (
+            <div
+              style={{
+                position: "absolute",
+                top: -20,
+                bottom: -20,
+                left: barLeft,
+                width: 280,
+                background: "linear-gradient(90deg, rgba(10,12,22,0.0) 0%, #0d101c 22%, #14182a 55%, #0a0d16 82%, rgba(10,12,22,0.0) 100%)",
+                transform: "skewX(-6deg)",
+                pointerEvents: "none",
+              }}
+            />
+          )}
+        </AbsoluteFill>
+      );
+    }
+    case "matchCut": {
+      // Crisp graphic Match Cut: quick scale-matched snap with delicate alignment flash ring
+      const q = easeOut(clamp(f / Math.max(6, dur)));
+      const ringOp = f < 7 ? (1 - f / 7) * 0.45 : 0;
+      return (
+        <AbsoluteFill style={{ transform: `scale(${1.05 - 0.05 * q})` }}>
+          {children}
+          {ringOp > 0.01 && (
+            <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
+              <div style={{ width: 320 + q * 220, height: 320 + q * 220, borderRadius: "50%", border: `4px solid rgba(255,244,210,${ringOp})` }} />
+            </AbsoluteFill>
+          )}
+        </AbsoluteFill>
+      );
+    }
+    case "zoom": {
+      const q = easeOut(clamp(f / dur));
+      return <AbsoluteFill style={{ opacity: q, transform: `scale(${1.25 - 0.25 * q})` }}>{children}</AbsoluteFill>;
+    }
+    default:
+      return <AbsoluteFill style={{ opacity: interpolate(f, [0, dur], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
+  }
+};
+
+const ShotScene: React.FC<{ shot: ResolvedShot; timeline: Timeline }> = ({ shot, timeline }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const cast = timeline.story.cast;
+  const format = timeline.story.format ?? "9:16";
+  const location = shot.location ? timeline.locations?.[shot.location] : undefined;
+  if (location) {
+    return (
+      <Scene3D shot={shot} cast={cast} location={location} objects={timeline.objects ?? {}} frame={f} fps={fps}
+        before={timeline.shots[shot.index - 1]} after={timeline.shots[shot.index + 1]} locations={timeline.locations} qa={timeline.qa} light={shot.light ?? timeline.lightPreset} format={format} cleanMode={timeline.story.cleanMode} />
+    );
+  }
+  return <Scene shot={shot} cast={cast} frame={f} fps={fps} />;
+};
+
+// ---------------------------------------------------------------- the mix
+/** Every layer is written at half level so the sum cannot clip. The master (scripts/master-audio.ts) sets the final loudness. */
+const HEADROOM = 0.5;
+/** Used in the Studio preview. `npm run make` measures the real files and replaces these. */
+export const DEFAULT_MIX: Mix = { voice: 1, music: 0.26, musicGap: 0.58, ambience: 0.5, sfx: 1.5 };
+const FADE = 8; // frames an ambience takes to hand over to the next
+
+/**
+ * Music level for every frame. Under the voice it sits low; in a pause of 0.2 s or more it swells and fills the hole,
+ * and it is already back down when the next word starts. That is what keeps the track from ever going quiet.
+ */
+const musicCurve = (tl: Timeline, mix: Mix, fps: number): Float32Array => {
+  const n = tl.durationInFrames, talk = new Uint8Array(n);
+  for (const w of tl.words) for (let f = Math.max(0, Math.floor((w.start - 0.03) * fps)); f <= Math.min(n - 1, Math.ceil((w.end + 0.03) * fps)); f++) talk[f] = 1;
+  for (let f = 0, gap = 0; f <= n; f++) { // pauses too short to hear are not pauses
+    if (f < n && !talk[f]) { gap++; continue; }
+    if (gap > 0 && gap < Math.round(0.2 * fps) && f - gap > 0) talk.fill(1, f - gap, f);
+    gap = 0;
+  }
+  const out = new Float32Array(n), ahead = 4; // look ahead, so the music is down before the word, not after it
+  let level = mix.music;
+  for (let f = 0; f < n; f++) {
+    const speaking = talk[f] || talk[Math.min(n - 1, f + ahead)];
+    const target = speaking ? mix.music : mix.musicGap;
+    level += (target - level) * (target < level ? 0.55 : 0.4);
+    out[f] = level * Math.min(1, f / 12, (n - f) / 28);
+  }
+  return out;
+};
+
+export const StoryVideo: React.FC<Timeline> = (tl) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { shots, qa } = tl;
+  const mix = tl.mix ?? DEFAULT_MIX;
+  const music = useMemo(() => musicCurve(tl, mix, fps), [tl.words, tl.durationInFrames, mix, fps]);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      {qa !== "sound" && shots.map((s, i) => {
+        const next = shots[i + 1], flat = !(s.location && tl.locations?.[s.location]);
+        const nextDur = next ? (next.transitionFrames ?? TRANS) : 0;
+        const overlap = next && (OVERLAPS.has(next.transition) && !(next.transition === "whip" && next.location && tl.locations?.[next.location])) ? Math.max(next.transition === "wipePass" ? 8 : TRANS, nextDur) : 0;
+        return (
+          <Sequence key={i} from={s.from} durationInFrames={s.duration + overlap} name={`${i}: ${s.say.slice(0, 30)}`}>
+            <ShotWrap shot={s} first={i === 0} flat={flat}>
+              <ShotScene shot={s} timeline={tl} />
+            </ShotWrap>
+          </Sequence>
+        );
+      })}
+      {qa !== "matte" && qa !== "lights" && qa !== "sound" && <PostFX frame={frame} />}
+      {/* No caption layer: nothing is ever burned into the picture. Captions are published as a separate SRT file (channel rule). */}
+      {tl.voiceSrc && <Audio src={staticFile(tl.voiceSrc)} volume={mix.voice * HEADROOM} />}
+      {tl.musicSrc && <Audio src={staticFile(tl.musicSrc)} loop volume={(f) => (music[clamp(f, 0, music.length - 1)] ?? 0) * HEADROOM} />}
+      {(tl.ambience ?? []).map((a, i) => {
+        const from = Math.max(0, a.from - FADE), to = Math.min(tl.durationInFrames, a.to + FADE), len = to - from;
+        return (
+          <Sequence key={`amb${i}`} from={from} durationInFrames={Math.max(1, len)} layout="none">
+            <Audio src={staticFile(`ambience/${a.name}.wav`)} loop volume={(f) => mix.ambience * HEADROOM * clamp(Math.min(f / (FADE * 2), (len - f) / (FADE * 2)))} />
+          </Sequence>
+        );
+      })}
+      {tl.sfx.map((c, i) => (
+        <Sequence key={`sfx${i}`} from={Math.max(0, c.frame)} durationInFrames={Math.max(1, Math.min(4 * fps, tl.durationInFrames - c.frame))} layout="none">
+          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={c.volume * mix.sfx * HEADROOM} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
