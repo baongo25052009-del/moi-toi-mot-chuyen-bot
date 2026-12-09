@@ -209,7 +209,7 @@ function extractJsonObject(raw: string): string {
 }
 
 async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
-  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const models = ["gemini-4-hydrogen", "gemini-3.8-flash"];
   let lastErr = "unknown";
   for (const model of models) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -219,7 +219,6 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: {
-          temperature: 0.9,
           responseMimeType: "application/json",
         },
       }),
@@ -232,7 +231,10 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
     const text = json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-    if (text.trim()) return text;
+    if (text.trim()) {
+      console.log(`🤖 Gemini model đã phản hồi: ${model}`);
+      return text;
+    }
     lastErr = `${model}: empty response`;
   }
   throw new Error(`Gemini Free API failed: ${lastErr}`);
