@@ -1,0 +1,149 @@
+{
+ "actions": [
+  {
+   "sentence": 1,
+   "shot": 0,
+   "action": "sleep",
+   "target": "part:busstop",
+   "coverTarget": "part:bin",
+   "text": "Anh Quân ngủ quên trên xe buýt, tỉnh dậy thấy xe vẫn chạy",
+   "tIn": 0.0,
+   "tOut": 2.23
+  },
+  {
+   "sentence": 1,
+   "shot": 1,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "mà đường thì lạ hoắc.",
+   "tIn": 2.23,
+   "tOut": 3.18
+  },
+  {
+   "sentence": 2,
+   "shot": 2,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Anh dụi mắt, nhìn quanh,",
+   "tIn": 3.5,
+   "tOut": 4.72
+  },
+  {
+   "sentence": 2,
+   "shot": 3,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "cả xe chỉ còn mình anh với bác tài xế.",
+   "tIn": 4.94,
+   "tOut": 6.67
+  },
+  {
+   "sentence": 3,
+   "shot": 4,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Anh hỏi: Bác ơi, tới trạm của cháu chưa ạ?",
+   "tIn": 7.06,
+   "tOut": 9.54
+  },
+  {
+   "sentence": 4,
+   "shot": 4,
+   "action": "listen",
+   "actor": "bactai",
+   "text": "Bác tài cười: Qua rồi, giờ xe chạy về bến.",
+   "tIn": 9.54,
+   "tOut": 11.78
+  },
+  {
+   "sentence": 5,
+   "shot": 5,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Anh lo lắng: Mười một giờ đêm rồi, bến xe ở đâu hả bác?",
+   "tIn": 12.32,
+   "tOut": 15.01
+  },
+  {
+   "sentence": 6,
+   "shot": 6,
+   "action": "stand",
+   "actor": "bactai",
+   "text": "Bác tài đáp: Ngủ tiếp đi, tới bến tao gọi.",
+   "tIn": 15.01,
+   "tOut": 17.19
+  },
+  {
+   "sentence": 7,
+   "shot": 7,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Anh Quân gật đầu, ngả lưng xuống ghế, ngủ tiếp.",
+   "tIn": 17.44,
+   "tOut": 19.4
+  },
+  {
+   "sentence": 8,
+   "shot": 8,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Trong mơ, anh thấy mình đi làm muộn, sếp đứng chờ ở cửa.",
+   "tIn": 19.77,
+   "tOut": 22.27
+  },
+  {
+   "sentence": 9,
+   "shot": 9,
+   "action": "wait",
+   "actor": "bactai",
+   "text": "Xe dừng lại,",
+   "tIn": 22.53,
+   "tOut": 23.22
+  },
+  {
+   "sentence": 9,
+   "shot": 9,
+   "action": "stand",
+   "actor": "bactai",
+   "text": "bác tài vỗ vai anh: Dậy đi, tới bến rồi.",
+   "tIn": 23.57,
+   "tOut": 25.58
+  },
+  {
+   "sentence": 10,
+   "shot": 10,
+   "action": "stand",
+   "actor": "bactai",
+   "text": "Anh Quân mở mắt, thấy bác tài đưa cho anh một tô hủ tiếu nóng hổi.",
+   "tIn": 25.9,
+   "tOut": 28.96
+  },
+  {
+   "sentence": 11,
+   "shot": 11,
+   "action": "listen",
+   "actor": "anhquan",
+   "text": "Bác nói: Thấy mày ngủ say quá, chắc đói, ăn rồi bắt xe về.",
+   "tIn": 28.96,
+   "tOut": 31.49
+  },
+  {
+   "sentence": 12,
+   "shot": 12,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Anh Quân cầm tô hủ tiếu, hơi nóng bốc lên, lòng ấm hẳn.",
+   "tIn": 32.05,
+   "tOut": 34.57
+  },
+  {
+   "sentence": 13,
+   "shot": 13,
+   "action": "stand",
+   "actor": "anhquan",
+   "text": "Có những người lạ tốt bụng hơn cả người quen.",
+   "tIn": 35.02,
+   "tOut": 36.53
+  }
+ ]
+}

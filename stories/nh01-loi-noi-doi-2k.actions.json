@@ -1,0 +1,77 @@
+{
+  "story": "nh01-loi-noi-doi-2k",
+  "actions": [
+    {
+      "sentence": 1,
+      "text": "Sẽ ra sao nếu mỗi khi ai đó nói dối, túi áo bạn lại nổ thêm hai nghìn đồng?",
+      "tIn": 0.03,
+      "tOut": 4.125,
+      "shot": 0,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 2,
+      "text": "Sáng nay, Crush đỏ mặt nói: Tớ thích cậu! Chưa kịp mừng thì một tờ hai nghìn rơi thẳng ra từ túi bạn.",
+      "tIn": 4.4,
+      "tOut": 9.499,
+      "shot": 1,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 3,
+      "text": "Bực mình, bạn đi khắp trường thử quy luật. Đứa bạn thân bảo tớ quên ví, túi cộng hai nghìn. Thầy bảo đề dễ lắm, túi nổ luôn mười tờ!",
+      "tIn": 9.735,
+      "tOut": 16.329,
+      "shot": 2,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 4,
+      "text": "Hai tuần sau bạn giàu to, nhưng lại thấy cô đơn lạ thường. Vì quanh bạn, hầu như chẳng ai nói thật trọn vẹn.",
+      "tIn": 16.56,
+      "tOut": 22.342,
+      "shot": 3,
+      "actor": "ban",
+      "action": "walk"
+    },
+    {
+      "sentence": 5,
+      "text": "Hoàng hôn trên sân thượng, bạn đứng trước mặt Crush, phân vân không biết nên im lặng hay hỏi thẳng sự thật lần cuối.",
+      "tIn": 22.61,
+      "tOut": 28.021,
+      "shot": 4,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 6,
+      "text": "Bạn hít sâu rồi hỏi vì sao hôm đó lại nói dối. Crush đỏ bừng mặt quay đi, nước mắt lưng tròng quát nhỏ: Đồ ngốc, tớ ghét cậu lắm!",
+      "tIn": 28.26,
+      "tOut": 35.147,
+      "shot": 5,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 7,
+      "text": "Đúng khoảnh khắc ấy, túi áo bạn bỗng rung bần bật, nhảy tách ra thêm một tờ hai nghìn đồng nóng hổi!",
+      "tIn": 35.385,
+      "tOut": 40.205,
+      "shot": 6,
+      "actor": "ban",
+      "action": "stand"
+    },
+    {
+      "sentence": 8,
+      "text": "Hóa ra hôm đầu cô ấy chỉ bị lũ bạn thách, còn câu ghét cậu lúc này mới là lời nói dối ngọt ngào nhất. Bạn chọn im lặng hay hỏi thẳng? Bình luận nhé!",
+      "tIn": 40.44,
+      "tOut": 47.908,
+      "shot": 7,
+      "actor": "ban",
+      "action": "stand"
+    }
+  ]
+}

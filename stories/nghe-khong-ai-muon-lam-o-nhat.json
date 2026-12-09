@@ -1,0 +1,638 @@
+{
+ "title": "Nghe Khong Ai Muon Lam O Nhat",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "sad",
+ "noTransitionSfx": true,
+ "cast": {
+  "dondep": {
+   "color": "#1f4a6a",
+   "hair": "short",
+   "hairColor": "#8a8a8a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "dongnghiep": {
+   "color": "#c9b08a",
+   "hair": "bun",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  }
+ },
+ "shots": [
+  {
+   "say": "Ở Nhật, có một nghề mà không ai muốn làm. Mỗi năm, hơn ba mươi nghìn người chết một mình trong nhà của chính mình.",
+   "location": "japan_street",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.32,
+     "z": 0.5,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "nghề",
+     "pose": "point"
+    },
+    {
+     "at": "ba mươi nghìn",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    74
+   ]
+  },
+  {
+   "say": "Không ai hay biết. Có người nằm đó hàng tuần, hàng tháng, mới được phát hiện.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.25,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "calendar",
+     "x": 0.74,
+     "z": 0.5,
+     "y": 260,
+     "scale": 0.9,
+     "label": "THÁNG 12"
+    }
+   ],
+   "beats": [
+    {
+     "at": "hàng tuần"
+    },
+    {
+     "at": "phát hiện",
+     "actor": "dondep",
+     "expression": "worried"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Và khi cánh cửa ấy cuối cùng cũng mở ra, người bước vào không phải là cảnh sát, mà là những người dọn dẹp đặc biệt.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.16,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.44
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.02,
+     "z": 0.42,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.18,
+     "moveDelay": 0.9
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.05,
+     "z": 0.5,
+     "scale": 0.55
+    }
+   ],
+   "beats": [
+    {
+     "at": "mở ra",
+     "sfx": "door"
+    },
+    {
+     "at": "bước",
+     "pose": "walk"
+    },
+    {
+     "at": "dọn dẹp",
+     "actor": "dondep",
+     "pose": "bow"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    65
+   ]
+  },
+  {
+   "say": "Họ đi thật nhẹ, như sợ làm phiền người vừa ra đi.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.66
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.28,
+     "z": 0.42,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.44,
+     "moveDelay": 0.8
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "nhẹ",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "say": "Trong nhà, mọi thứ vẫn còn nguyên như ngày chủ nhân còn sống. Bát đũa rửa dở trong bồn, chiếc áo khoác vắt trên ghế, tờ lịch dừng lại ở một ngày đã qua.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.24,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.48,
+     "z": 0.45,
+     "scale": 0.8
+    },
+    {
+     "type": "wood_chair",
+     "x": 0.28,
+     "z": 0.5,
+     "color": "#7a6a8a"
+    },
+    {
+     "type": "plate",
+     "x": 0.42,
+     "z": 0.45,
+     "y": 150,
+     "scale": 0.5
+    },
+    {
+     "type": "cup",
+     "x": 0.58,
+     "z": 0.45,
+     "y": 150,
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "nguyên",
+     "pose": "point"
+    },
+    {
+     "at": "Bát đũa",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "lịch"
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "say": "Công việc của họ không phải là dọn rác. Là xếp lại cả một đời người.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "crossed",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "keepsake",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "closed",
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "không phải",
+     "pose": "shakeL"
+    },
+    {
+     "at": "đời",
+     "holding": "photo"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Từng bức ảnh được lau sạch, đặt ngay ngắn.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "close",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.24,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "photo"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.8,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "keepsake",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "open",
+     "scale": 0.85
+    }
+   ],
+   "beats": [
+    {
+     "at": "lau sạch",
+     "pose": "hold"
+    },
+    {
+     "at": "đặt",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "ngay ngắn",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Từng lá thư được đọc qua, rồi cất cẩn thận vào hộp.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "dongnghiep",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "letter"
+    },
+    {
+     "id": "dondep",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "keepsake",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "open",
+     "openAt": 1.13,
+     "scale": 0.85
+    }
+   ],
+   "beats": [
+    {
+     "at": "đọc qua",
+     "pose": "hold"
+    },
+    {
+     "at": "cất",
+     "sfx": "paper"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Đồ còn dùng được, họ tìm người cần nó.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "box"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "tìm người",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Đồ không còn ai nhận, họ chắp tay trước khi đem đi.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 0.62,
+     "z": 0.5,
+     "scale": 0.8,
+     "color": "#8a7a6a"
+    }
+   ],
+   "beats": [
+    {
+     "at": "chắp tay",
+     "pose": "bow"
+    },
+    {
+     "at": "chắp tay",
+     "actor": "dongnghiep",
+     "pose": "bow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Không ai dạy họ phải làm như vậy. Họ chỉ nghĩ rằng, một đời người dù lặng lẽ đến đâu, cũng xứng đáng được tiễn đưa cho tử tế.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "vast",
+   "focus": "dondep",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.4,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "keepsake",
+     "x": 0.54,
+     "z": 0.5,
+     "phase": "open",
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "dạy",
+     "pose": "think",
+     "zoom": 1.12
+    },
+    {
+     "at": "tiễn đưa",
+     "actor": "dongnghiep",
+     "pose": "bow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Trước khi rời đi, họ đặt một bó hoa nhỏ nơi người ấy từng ngồi.",
+   "location": "japan_home",
+   "camera": "drift",
+   "framing": "close",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.26,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.82,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bouquet",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "đặt",
+     "pose": "pointDownLow",
+     "sfx": "chime"
+    },
+    {
+     "at": "hoa nhỏ",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "say": "Rồi khép cửa lại, nhẹ nhàng, như thể người trong nhà chỉ đang ngủ một giấc thật dài.",
+   "location": "japan_home",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:1",
+   "actors": [
+    {
+     "id": "dondep",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "bow",
+     "facing": "left",
+     "expression": "neutral"
+    },
+    {
+     "id": "dongnghiep",
+     "x": 0.48,
+     "z": 0.5,
+     "pose": "bow",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.14,
+     "z": 0.5
+    },
+    {
+     "type": "bouquet",
+     "x": 0.74,
+     "z": 0.5,
+     "scale": 0.9,
+     "glow": true
+    }
+   ],
+   "beats": [
+    {
+     "at": "khép cửa",
+     "sfx": "door"
+    },
+    {
+     "at": "ngủ",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

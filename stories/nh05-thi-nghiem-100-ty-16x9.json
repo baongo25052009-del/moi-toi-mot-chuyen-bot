@@ -1,0 +1,3741 @@
+{
+  "title": "Thí Nghiệm 100 Tỷ — 1 Chiếc Nút Đỏ & Kẻ Phản Bội Ẩn Danh",
+  "format": "16:9",
+  "voice": "ngoc-huyen-3.0-sieu-ngot",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "thumbnail": {
+    "headlineWhite": "100 TỶ ĐỒNG",
+    "headlineAccent": "ĐỪNG ẤN?!",
+    "accentColor": "#ffe600",
+    "mode": "dilemma",
+    "location": "open_world_white_room_billion",
+    "light": "dramatic",
+    "grade": "teal_orange",
+    "badge": "1 CHIẾC NÚT ĐỎ!",
+    "callout": "AI LÀ KẺ PHẢN BỘI?",
+    "leftActor": "ban",
+    "rightActor": "tuan",
+    "leftPose": "pressButton",
+    "rightPose": "shockJump",
+    "leftExpression": "determined",
+    "rightExpression": "terrified"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#1e293b",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "tuan": {
+      "name": "Tuấn",
+      "color": "#d97706",
+      "outfit": "vest",
+      "hair": "spiky",
+      "hairColor": "#292524",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "linh": {
+      "name": "Linh",
+      "color": "#e11d48",
+      "outfit": "sweater",
+      "hair": "ponytail",
+      "hairColor": "#1f2937",
+      "skin": "#ffffff",
+      "build": "skinny"
+    },
+    "giamsat": {
+      "name": "Người Giám Sát",
+      "color": "#334155",
+      "outfit": "suit",
+      "hair": "short",
+      "hairColor": "#cbd5e1",
+      "glasses": "round",
+      "skin": "#ffffff",
+      "build": "tall"
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa thành phố lấp lánh ánh đèn đêm nay, ba người hoàn toàn xa lạ vừa nhận được lời mời bước vào một căn phòng trắng kín bưng để tranh nhau đúng một trăm tỷ đồng — nhưng điều kỳ lạ nhất là bạn không cần chạy đua, không cần đánh nhau, mà chỉ cần đừng chạm vào một chiếc nút đỏ duy nhất!",
+      "location": "open_world_city",
+      "light": "night",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "craneDown",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "sfx": [
+        "sub",
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.58,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "một trăm tỷ",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding"
+        },
+        {
+          "at": "nút đỏ",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Mọi chuyện bắt đầu ở sảnh chờ tầng cao nhất, khi bạn cúi xuống nhặt chiếc phong bì niêm phong trên sàn rồi giơ ngang tầm mắt đọc kỹ từng dòng luật chơi lạnh sống lưng.",
+      "location": "open_world_penthouse_office",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "dissolve",
+      "props": [
+        {
+          "id": "env_1",
+          "type": "envelope_3d",
+          "x": 0.53,
+          "z": 0.6,
+          "scale": 1.15
+        },
+        {
+          "id": "lounge_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.42,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.44,
+          "z": 0.6,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s1_pick_env",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "env_1",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "sàn",
+          "beforeState": "envelope_on_floor",
+          "afterState": "envelope_in_hand"
+        },
+        {
+          "id": "nh05_s1_lift_env",
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "env_1",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "lưng",
+          "beforeState": "envelope_at_waist",
+          "afterState": "envelope_at_eye_level"
+        }
+      ],
+      "beats": [
+        {
+          "at": "lạnh sống lưng",
+          "actor": "ban",
+          "expression": "shocked",
+          "sfx": "suspense"
+        }
+      ]
+    },
+    {
+      "say": "Hai người chơi còn lại cũng đã có mặt — Tuấn, một tay buôn chứng khoán nóng tính luôn đi đi lại lại sốt ruột, và Linh, một nữ y tá trầm lặng cứ lặng lẽ quan sát từng góc trần nhà.",
+      "location": "open_world_penthouse_office",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "lounge_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.42,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.46,
+          "z": 0.62,
+          "pose": "crossed",
+          "expression": "angry",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.62,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s2_tuan_pace",
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.56,
+          "targetZ": 0.62,
+          "at": "đi đi",
+          "endAt": "ruột",
+          "beforeState": "tuan_center",
+          "afterState": "tuan_paced_right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "quan sát",
+          "actor": "linh",
+          "pose": "lookL",
+          "expression": "suspicious"
+        },
+        {
+          "at": "trần nhà",
+          "actor": "linh",
+          "pose": "lookR",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Đúng mười giờ tối, Người Giám Sát mặc vest đen tiến lại phía cánh cửa sảnh, đặt tay lên tay nắm và kéo mở cánh cửa dẫn thẳng vào căn phòng trắng rực sáng phía sau.",
+      "location": "open_world_penthouse_office",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "lounge_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.42,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.38,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "giamsat",
+          "x": 0.56,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "cool",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s3_walk_door",
+          "actor": "giamsat",
+          "action": "walk",
+          "targetX": 0.72,
+          "targetZ": 0.6,
+          "at": "tiến lại",
+          "endAt": "sảnh",
+          "beforeState": "giamsat_center",
+          "afterState": "giamsat_at_door"
+        },
+        {
+          "id": "nh05_s3_open_lounge",
+          "actor": "giamsat",
+          "action": "openDoor",
+          "target": "lounge_door.handle",
+          "targetX": 0.72,
+          "targetZ": 0.6,
+          "at": "đặt tay",
+          "contactAt": "kéo mở",
+          "endAt": "sau",
+          "beforeState": "lounge_door_closed",
+          "afterState": "lounge_door_open",
+          "sfx": "door"
+        }
+      ],
+      "beats": [
+        {
+          "at": "rực sáng",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "say": "Bên trong Căn Phòng Trắng không có đồng hồ treo tay, chỉ có bốn bức tường gạch trắng toát, một tủ kính chứa đầy tiền mặt phía xa và bục kính đặt chiếc nút đỏ chói ngay chính giữa phòng.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "wipePass",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "lookR",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.72,
+          "pose": "point",
+          "expression": "starstruck",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.68,
+          "pose": "lookL",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tiền mặt",
+          "actor": "tuan",
+          "pose": "cheer",
+          "expression": "grin",
+          "sfx": "sparkle"
+        },
+        {
+          "at": "nút đỏ",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Ngay khi cả ba vừa đứng ổn định, Người Giám Sát bước tới bục điều khiển, ấn mạnh nút đỏ thử nghiệm một lần khiến cánh cửa thép khổng lồ bên phải trượt đóng khóa kín toàn bộ căn phòng!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.16,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.28,
+          "z": 0.72,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "giamsat",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "smug",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s5_walk_pedestal",
+          "actor": "giamsat",
+          "action": "walk",
+          "targetX": 0.4,
+          "targetZ": 0.6,
+          "at": "bước tới",
+          "endAt": "khiển",
+          "beforeState": "giamsat_left",
+          "afterState": "giamsat_at_pedestal"
+        },
+        {
+          "id": "nh05_s5_press_seal",
+          "actor": "giamsat",
+          "action": "pressButton",
+          "target": "red_btn_1.button",
+          "triggerTarget": "steel_door_1",
+          "triggerState": "closed",
+          "targetX": 0.4,
+          "targetZ": 0.6,
+          "at": "ấn",
+          "contactAt": "nút đỏ",
+          "endAt": "phòng",
+          "beforeState": "steel_door_open",
+          "afterState": "steel_door_sealed",
+          "sfx": "click",
+          "impactSfx": "door"
+        }
+      ],
+      "beats": [
+        {
+          "at": "khóa kín",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked"
+        },
+        {
+          "at": "khóa kín",
+          "actor": "linh",
+          "pose": "backAway",
+          "expression": "scared"
+        }
+      ]
+    },
+    {
+      "say": "Luật chơi vang lên rành rọt qua loa trần — Sáu mươi phút đếm ngược bắt đầu! Nếu suốt một tiếng không ai chạm vào chiếc nút đỏ, cả ba người sẽ chia đều một trăm tỷ đồng, mỗi người bỏ túi hơn ba mươi ba tỷ.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.72,
+          "pose": "countMoney",
+          "expression": "grin",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "chia đều",
+          "actor": "tuan",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "cash"
+        },
+        {
+          "at": "ba mươi ba tỷ",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "narrativeMode": "hypothetical",
+      "say": "Nhưng khoan mừng vội — vì điều khoản thứ hai mới thực sự là liều thuốc độc tâm lý! Nếu chỉ có duy nhất một người dám ấn nút đỏ trước khi hết giờ, kẻ đó sẽ ôm trọn toàn bộ một trăm tỷ, còn hai người kia ra về tay trắng!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "medium",
+      "camera": "dollyZoom",
+      "lens": "telephoto",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.28,
+          "z": 0.66,
+          "pose": "freeze",
+          "expression": "shocked",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "chinSmug",
+          "expression": "scheming",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ôm trọn",
+          "actor": "tuan",
+          "pose": "point",
+          "expression": "smug",
+          "sfx": "sub"
+        },
+        {
+          "at": "tay trắng",
+          "actor": "ban",
+          "pose": "backAway",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Và điều khoản thứ ba — nếu hai người trở lên cùng nhấn hoặc có kẻ phá hoại thiết bị, toàn bộ giải thưởng bị hủy ngay lập tức! Chưa hết, trong túi áo của đúng một người ở đây có giấu một tấm thẻ bí mật mang tên Kẻ Phản Bội!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "checkPocket",
+          "expression": "shocked",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.72,
+          "pose": "lookL",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "checkPocket",
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tấm thẻ",
+          "actor": "tuan",
+          "pose": "lookR",
+          "expression": "scared",
+          "sfx": "gasp"
+        },
+        {
+          "at": "Kẻ Phản Bội",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "sfx": "boom"
+        }
+      ]
+    },
+    {
+      "say": "Chỉ riêng câu nói đó đã đủ biến căn phòng sáng choang thành bàn cờ sinh tử — Tuấn bật cười khẩy rồi lớn tiếng tuyên bố: Tốt thôi, ba đứa mình đứng im ở ba góc phòng, ai nhúc nhích tới gần cái bục là kẻ phản bội!",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "quote": "tuan",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.2,
+          "z": 0.68,
+          "pose": "crossed",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.7,
+          "pose": "accuse",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true
+        },
+        {
+          "id": "linh",
+          "x": 0.7,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "kẻ phản bội",
+          "actor": "linh",
+          "pose": "shakeHead",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Nghe qua thì kế hoạch hợp tác rất hoàn hảo — trong lý thuyết trò chơi, đây chính là Thế Tiến Thoái Lưỡng Nan Của Người Tù! Ai cũng biết cùng im lặng là có lợi, nhưng nỗi sợ người kia ra tay trước khiến tim ai cũng đập thình thịch.",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.1,
+      "transition": "dissolve",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.28,
+          "z": 0.66,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "thình thịch",
+          "actor": "ban",
+          "pose": "lookR",
+          "expression": "worried",
+          "sfx": "heartbeat"
+        }
+      ]
+    },
+    {
+      "say": "Phút thứ mười hai, đèn trần bất ngờ chớp tắt đúng nửa giây rồi sáng lại — Tuấn lập tức bước vội về phía bục nút đỏ, nhưng bạn lao lên nắm cổ áo Tuấn kéo mạnh lùi sang trái tránh xa chiếc nút!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "tracking",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.16,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "shocked",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.3,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.72,
+          "z": 0.68,
+          "pose": "shockJump",
+          "expression": "scared",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s11_tuan_step",
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.42,
+          "targetZ": 0.64,
+          "at": "bước vội",
+          "endAt": "đỏ",
+          "beforeState": "tuan_left",
+          "afterState": "tuan_near_pedestal"
+        },
+        {
+          "id": "nh05_s11_ban_pull_collar",
+          "actor": "ban",
+          "action": "pullCollar",
+          "target": "actor:tuan.collar",
+          "direction": "left",
+          "distance": 0.22,
+          "at": "nắm cổ áo",
+          "contactAt": "kéo mạnh",
+          "endAt": "trái",
+          "beforeState": "tuan_near_pedestal",
+          "afterState": "tuan_pulled_away_safe",
+          "sfx": "whoosh"
+        }
+      ],
+      "beats": [
+        {
+          "at": "kéo mạnh",
+          "actor": "tuan",
+          "pose": "shockJump",
+          "expression": "angry",
+          "sfx": "impact"
+        },
+        {
+          "at": "tránh xa",
+          "actor": "linh",
+          "pose": "armsUp",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Tuấn giật phắt tay bạn ra rồi quát ầm lên: Đừng có vu oan cho tôi! Tôi chỉ nhìn thấy vệt dây đồng lạ ló ra dưới chân bục kính, chứ tôi không hề định bấm nút!",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "quote": "tuan",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "armsUp",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.42,
+          "z": 0.66,
+          "pose": "accuse",
+          "expression": "furious",
+          "facing": "left",
+          "talking": true
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.68,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "dây đồng",
+          "actor": "ban",
+          "pose": "lookR",
+          "expression": "suspicious"
+        },
+        {
+          "at": "dây đồng",
+          "actor": "linh",
+          "pose": "pointDown",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "say": "Khoảnh khắc đó, Linh không cãi nhau một lời nào — cô chỉ lặng lẽ chỉ xuống khe gạch cạnh bục kính và hỏi nhỏ: Hai người có nghe thấy tiếng rè điện chạy ngược từ bục nút về phía cửa thép không?",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "quote": "linh",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.26,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.66,
+          "z": 0.66,
+          "pose": "pointDown",
+          "expression": "determined",
+          "facing": "left",
+          "talking": true
+        }
+      ],
+      "beats": [
+        {
+          "at": "tiếng rè",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "surprised",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "say": "Để kiểm chứng sàn nhà có lắp cảm biến âm thanh hay không, Linh cúi xuống nhặt đồng xu vàng rơi cạnh giày, giơ ngang tầm mắt cho cả hai thấy rõ rồi thả nhẹ ngón tay ra... Keng! Đồng xu rơi thẳng xuống gạch phát tiếng vang cực đanh!",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        },
+        {
+          "id": "token_gold",
+          "type": "coin_gold_3d",
+          "x": 0.34,
+          "z": 0.64,
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.26,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "ban",
+          "x": 0.68,
+          "z": 0.68,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s14_pick_coin",
+          "actor": "linh",
+          "action": "pickUp",
+          "target": "token_gold",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "giày",
+          "beforeState": "coin_on_floor",
+          "afterState": "coin_in_hand"
+        },
+        {
+          "id": "nh05_s14_lift_coin",
+          "actor": "linh",
+          "action": "liftToEye",
+          "target": "token_gold",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "rõ",
+          "beforeState": "coin_at_waist",
+          "afterState": "coin_at_eye_level"
+        },
+        {
+          "id": "nh05_s14_drop_coin",
+          "actor": "linh",
+          "action": "drop",
+          "target": "token_gold",
+          "at": "thả",
+          "contactAt": "tay",
+          "endAt": "Keng",
+          "gravity": 9.8,
+          "beforeState": "coin_at_eye_level",
+          "afterState": "coin_on_floor",
+          "impactSfx": "coins"
+        }
+      ],
+      "beats": [
+        {
+          "at": "Keng",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked"
+        },
+        {
+          "at": "vang",
+          "actor": "linh",
+          "pose": "pointUp",
+          "expression": "genius"
+        }
+      ]
+    },
+    {
+      "say": "Ngay lập tức, chiếc camera đen trên góc tường bên trái xoay phắt ống kính xuống đúng vị trí đồng xu vừa rơi — chứng tỏ cả căn phòng chỉ theo dõi theo điểm phát ra âm thanh lớn nhất!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        },
+        {
+          "id": "token_gold",
+          "type": "coin_gold_3d",
+          "x": 0.34,
+          "z": 0.64,
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "pointUp",
+          "expression": "genius",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.72,
+          "pose": "lookL",
+          "expression": "surprised",
+          "facing": "left"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "nod",
+          "expression": "cool",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ống kính",
+          "actor": "ban",
+          "pose": "pointBrain",
+          "expression": "starstruck",
+          "sfx": "beep"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng Tuấn vẫn chưa chịu tin ai — anh ta khoanh tay lườm cả bạn lẫn Linh, nói thẳng rằng một trong ba người chắc chắn đang giấu tấm thẻ Kẻ Phản Bội và chỉ chờ phút cuối để cướp sạch một trăm tỷ.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.2,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.7,
+          "pose": "crossed",
+          "expression": "angry",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "crossed",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "lườm",
+          "actor": "tuan",
+          "pose": "lookL",
+          "expression": "scheming"
+        },
+        {
+          "at": "một trăm tỷ",
+          "actor": "tuan",
+          "pose": "lookR",
+          "expression": "angry"
+        }
+      ]
+    },
+    {
+      "say": "Bạn đề xuất một bài kiểm tra cực đơn giản — cả ba cùng lật hết túi áo ra ngay trước mặt nhau! Không ai có gì ngoài điện thoại hết pin và một tờ biên nhận dự thi trống trơn.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panLeft",
+      "lens": "wide",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "checkPocket",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.38,
+          "z": 0.7,
+          "pose": "checkPocket",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "checkPocket",
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "trống trơn",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "sfx": "gasp"
+        },
+        {
+          "at": "trống trơn",
+          "actor": "tuan",
+          "pose": "armsUp",
+          "expression": "shocked"
+        }
+      ]
+    },
+    {
+      "say": "Khoan đã — nếu cả ba đều không có tấm thẻ Kẻ Phản Bội, vậy ban tổ chức đang nói dối điều gì? Đúng lúc đó, bạn phát hiện một mảnh giấy trắng bị kẹt sát khe tường phía trái, liền cúi nhặt lên và giơ ngang tầm mắt soi kỹ!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        },
+        {
+          "id": "note_1",
+          "type": "note_card_3d",
+          "x": 0.34,
+          "z": 0.64,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.25,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s18_pick_note",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "note_1",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "lên",
+          "beforeState": "note_on_floor",
+          "afterState": "note_in_hand"
+        },
+        {
+          "id": "nh05_s18_lift_note",
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "note_1",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "kỹ",
+          "beforeState": "note_at_waist",
+          "afterState": "note_at_eye_level"
+        }
+      ],
+      "beats": [
+        {
+          "at": "soi kỹ",
+          "actor": "ban",
+          "expression": "shocked",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Trên mảnh giấy chỉ ghi vội một dòng chữ viết tay của người chơi mùa trước — Đừng tin luật trên tường, chiếc nút đỏ là cái bẫy đảo ngược, lối kỹ thuật nằm ngay sau cánh cửa phụ bên phải!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "close",
+      "camera": "dollyZoom",
+      "lens": "telephoto",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.66,
+          "pose": "read",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "paper"
+        },
+        {
+          "id": "linh",
+          "x": 0.64,
+          "z": 0.66,
+          "pose": "peek",
+          "expression": "terrified",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "cái bẫy",
+          "actor": "ban",
+          "expression": "mindBlown",
+          "sfx": "suspense"
+        },
+        {
+          "at": "cửa phụ",
+          "actor": "linh",
+          "pose": "point",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Tim bạn nhảy lên từng nhịp — hóa ra thí nghiệm này chưa từng công bằng như lời giới thiệu! Nếu cả ba cứ ngoan ngoãn chờ hết sáu mươi phút mà không kiểm tra phòng điều khiển, biết đâu sẽ có một cú lật kèo vào phút chót.",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "whisper",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.38,
+          "z": 0.68,
+          "pose": "nod",
+          "expression": "determined",
+          "facing": "left"
+        },
+        {
+          "id": "tuan",
+          "x": 0.7,
+          "z": 0.68,
+          "pose": "lookL",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "lật kèo",
+          "actor": "tuan",
+          "pose": "think",
+          "expression": "suspicious"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng muốn mở được cánh cửa kỹ thuật bên sườn mà camera cảm biến âm thanh không quay sang báo động, bạn và Linh cần một mồi nhử cực kỳ chính xác về phía góc phòng đối diện.",
+      "location": "open_world_livingroom",
+      "light": "overcast",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "dissolve",
+      "props": [
+        {
+          "id": "bottle_1",
+          "type": "water_bottle_3d",
+          "x": 0.44,
+          "z": 0.62,
+          "scale": 1.2
+        },
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.64,
+          "pose": "pointDown",
+          "expression": "genius",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.66,
+          "z": 0.64,
+          "pose": "nod",
+          "expression": "determined",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "mồi nhử",
+          "actor": "ban",
+          "pose": "pointBrain",
+          "expression": "smug",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Ba — hai — một! Bạn cúi nhặt ngay chai nước suối trên sàn, ném thật mạnh chai nước sang bên trái đánh lạc hướng ống kính cảm biến, đúng khoảnh khắc Linh vươn tay mở cánh cửa kỹ thuật bên phải!",
+      "location": "open_world_livingroom",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "bottle_1",
+          "type": "water_bottle_3d",
+          "x": 0.44,
+          "z": 0.62,
+          "scale": 1.25
+        },
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.7,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s22_pick_bottle",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "bottle_1",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "sàn",
+          "beforeState": "bottle_on_floor",
+          "afterState": "bottle_in_hand"
+        },
+        {
+          "id": "nh05_s22_throw_bottle",
+          "actor": "ban",
+          "action": "throw",
+          "target": "bottle_1",
+          "direction": "left",
+          "distance": 0.55,
+          "gravity": 9.8,
+          "at": "ném",
+          "contactAt": "mạnh",
+          "endAt": "trái",
+          "beforeState": "bottle_in_hand",
+          "afterState": "bottle_thrown_left",
+          "sfx": "whoosh",
+          "impactSfx": "pop"
+        },
+        {
+          "id": "nh05_s22_open_service",
+          "actor": "linh",
+          "action": "openDoor",
+          "target": "service_door.handle",
+          "targetX": 0.72,
+          "targetZ": 0.62,
+          "at": "vươn tay",
+          "contactAt": "mở",
+          "endAt": "phải",
+          "beforeState": "service_door_closed",
+          "afterState": "service_door_open",
+          "sfx": "door"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ném",
+          "actor": "ban",
+          "expression": "determined"
+        },
+        {
+          "at": "mở",
+          "actor": "linh",
+          "expression": "cool"
+        }
+      ]
+    },
+    {
+      "say": "Vừa lọt qua khe tường vào hành lang bảo trì tối om, Linh nắm cổ áo bạn kéo mạnh sang trái tránh tia quét hành lang rồi vươn tay đóng sầm cánh cửa kỹ thuật lại không một khe sáng!",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "noir",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "matchCut",
+      "props": [
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.46,
+          "z": 0.64,
+          "pose": "reach",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "ban",
+          "x": 0.68,
+          "z": 0.64,
+          "pose": "shockJump",
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s23_pull_ban",
+          "actor": "linh",
+          "action": "pullCollar",
+          "target": "actor:ban.collar",
+          "direction": "left",
+          "distance": 0.22,
+          "at": "nắm cổ áo",
+          "contactAt": "kéo mạnh",
+          "endAt": "lang",
+          "beforeState": "ban_in_doorway",
+          "afterState": "ban_safe_inside_workshop",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "nh05_s23_close_service",
+          "actor": "linh",
+          "action": "closeDoor",
+          "target": "service_door.handle",
+          "targetX": 0.72,
+          "targetZ": 0.62,
+          "at": "đóng",
+          "contactAt": "sầm",
+          "endAt": "lại",
+          "beforeState": "service_door_open",
+          "afterState": "service_door_closed",
+          "sfx": "door",
+          "impactSfx": "impact"
+        }
+      ],
+      "beats": [
+        {
+          "at": "đóng sầm",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Cả hai thở hổn hển giữa hành lang kỹ thuật đầy ống dẫn thép và dây cáp chằng chịt — chỉ còn lại hai mươi tám phút trên đồng hồ đếm ngược, và Tuấn vẫn đang đứng một mình bên trong căn phòng trắng.",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "panLeft",
+      "lens": "wide",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.3,
+          "z": 0.64,
+          "pose": "checkWatch",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.54,
+          "z": 0.64,
+          "pose": "flashlight",
+          "expression": "determined",
+          "facing": "left",
+          "holding": "lantern"
+        }
+      ],
+      "beats": [
+        {
+          "at": "đếm ngược",
+          "actor": "ban",
+          "pose": "lookR",
+          "expression": "scared",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "say": "Trong lúc Linh rọi ánh đèn quét dọc bó dây tín hiệu màu đỏ nối thẳng từ căn phòng trắng sang phòng máy chủ, bạn nhận ra một chi tiết rợn tóc gáy — sợi cáp của chiếc nút đỏ không hề đi tới két tiền, mà lại đấu thẳng vào chốt khóa cửa thép!",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "noir",
+      "framing": "medium",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.34,
+          "z": 0.64,
+          "pose": "flashlight",
+          "expression": "suspicious",
+          "facing": "right",
+          "holding": "lantern"
+        },
+        {
+          "id": "ban",
+          "x": 0.56,
+          "z": 0.64,
+          "pose": "inspect",
+          "expression": "shocked",
+          "facing": "left",
+          "holding": "magnifier"
+        }
+      ],
+      "beats": [
+        {
+          "at": "rợn tóc gáy",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "sfx": "sub"
+        },
+        {
+          "at": "cửa thép",
+          "actor": "linh",
+          "pose": "pointUp",
+          "expression": "shocked"
+        }
+      ]
+    },
+    {
+      "say": "Ngay cạnh hộp cầu dao tổng, một tia kim loại sáng loáng phản chiếu dưới ánh đèn — bạn cúi xuống nhặt chiếc chìa khóa đồng lên, giơ ngang tầm mắt kiểm tra mã số rồi bước nhanh về phía cửa phòng điều khiển!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "master_key",
+          "type": "key_3d",
+          "x": 0.44,
+          "z": 0.62,
+          "scale": 1.35
+        },
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.18,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s26_pick_key",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "master_key",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "đồng",
+          "beforeState": "key_on_floor",
+          "afterState": "key_in_hand"
+        },
+        {
+          "id": "nh05_s26_lift_key",
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "master_key",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "số",
+          "beforeState": "key_at_waist",
+          "afterState": "key_at_eye_level"
+        },
+        {
+          "id": "nh05_s26_walk_forward",
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.62,
+          "targetZ": 0.62,
+          "at": "bước nhanh",
+          "endAt": "khiển",
+          "beforeState": "ban_center_workshop",
+          "afterState": "ban_at_control_hatch"
+        }
+      ],
+      "beats": [
+        {
+          "at": "mã số",
+          "actor": "ban",
+          "expression": "starstruck",
+          "sfx": "sparkle"
+        }
+      ]
+    },
+    {
+      "say": "Trở lại bên trong Căn Phòng Trắng lúc này, Tuấn phát hiện cả bạn lẫn Linh đều biến mất không dấu vết — anh ta hoảng hốt đi vòng quanh bục kính, tưởng rằng hai người đã bỏ trốn hoặc kích hoạt bẫy!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "dissolve",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "tuan",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "lookR",
+          "expression": "scared",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s27_tuan_pace",
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.66,
+          "targetZ": 0.68,
+          "at": "đi vòng",
+          "endAt": "bẫy",
+          "beforeState": "tuan_left_room",
+          "afterState": "tuan_right_room"
+        }
+      ],
+      "beats": [
+        {
+          "at": "hoảng hốt",
+          "actor": "tuan",
+          "expression": "terrified",
+          "sfx": "heartbeat"
+        }
+      ]
+    },
+    {
+      "say": "Còn ở tầng kỹ thuật, bạn tra chìa khóa mở cửa thép phòng điều khiển rồi bước thẳng vào trung tâm giám sát sáng rực hàng chục màn hình theo dõi trực tiếp mọi góc của căn phòng trắng!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "wipePass",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.22,
+          "z": 0.68,
+          "pose": "lookR",
+          "expression": "surprised",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s28_open_cyber",
+          "actor": "ban",
+          "action": "openDoor",
+          "target": "cyber_door.handle",
+          "targetX": 0.72,
+          "targetZ": 0.62,
+          "at": "tra chìa",
+          "contactAt": "mở cửa",
+          "endAt": "khiển",
+          "beforeState": "cyber_door_closed",
+          "afterState": "cyber_door_open",
+          "sfx": "door"
+        },
+        {
+          "id": "nh05_s28_walk_in",
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.42,
+          "targetZ": 0.64,
+          "at": "bước thẳng",
+          "endAt": "trắng",
+          "beforeState": "ban_at_cyber_door",
+          "afterState": "ban_at_console"
+        }
+      ],
+      "beats": [
+        {
+          "at": "màn hình",
+          "actor": "linh",
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "sfx": "beep"
+        }
+      ]
+    },
+    {
+      "say": "Phòng điều khiển hoàn toàn trống không vì Người Giám Sát đã lên sân thượng chuẩn bị trực thăng — nhưng trên màn hình trung tâm vẫn mở nguyên bản hồ sơ mật mang mã số Thí Nghiệm Gương Phản Chiếu!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "inspect",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "magnifier"
+        },
+        {
+          "id": "linh",
+          "x": 0.2,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "surprised",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "Gương Phản Chiếu",
+          "actor": "ban",
+          "pose": "pointBrain",
+          "expression": "mindBlown",
+          "sfx": "suspense"
+        }
+      ]
+    },
+    {
+      "say": "Sự thật khiến cả hai đứng hình tại chỗ — ngay từ đầu chẳng hề có Kẻ Phản Bội nào giấu thẻ cả! Ban tổ chức cố tình bịa ra chi tiết đó để gieo mầm nghi ngờ vào đầu ba người chơi.",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "medium",
+      "camera": "dollyZoom",
+      "lens": "telephoto",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "freeze",
+          "expression": "mindBlown",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "facepalm",
+          "expression": "shocked",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "đứng hình",
+          "actor": "ban",
+          "expression": "shocked",
+          "sfx": "boom"
+        },
+        {
+          "at": "nghi ngờ",
+          "actor": "linh",
+          "pose": "shakeHead",
+          "expression": "sad"
+        }
+      ]
+    },
+    {
+      "narrativeMode": "hypothetical",
+      "say": "Và kinh khủng hơn nữa — theo sơ đồ điện trên màn hình, nếu đồng hồ đếm về không mà không có ai nhấn nút, hệ thống sẽ tự khóa két một trăm tỷ vì lý do thiếu xác nhận đồng thuận của cả ba người!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.64,
+          "pose": "pointUp",
+          "expression": "terrified",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.2,
+          "z": 0.66,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tự khóa",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "say": "Chỉ có duy nhất một cách phá giải cái bẫy hiểm độc này — bạn vươn người ấn mạnh vào nút chuyển mạch trên bảng điều khiển trung tâm, đảo ngược mạch khóa để chiếc nút đỏ trong phòng trắng biến thành nút mở cửa chia thưởng!",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.2,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s32_press_override",
+          "actor": "ban",
+          "action": "pressButton",
+          "target": "override_btn.button",
+          "targetX": 0.43,
+          "targetZ": 0.62,
+          "at": "vươn",
+          "contactAt": "ấn mạnh",
+          "endAt": "mạch",
+          "beforeState": "mirror_trap_active",
+          "afterState": "mirror_trap_reversed",
+          "sfx": "click",
+          "impactSfx": "ding"
+        }
+      ],
+      "beats": [
+        {
+          "at": "chia thưởng",
+          "actor": "linh",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "success"
+        }
+      ]
+    },
+    {
+      "say": "Đèn mạch trên tủ điều khiển chuyển ngay từ đỏ sang xanh ngọc — nhưng đúng giây đó, tiếng bước chân dồn dập vang lên ngoài hành lang khiến cả hai giật mình quay phắt lại!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "initialState": "pressed",
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.4,
+          "z": 0.64,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "lookR",
+          "expression": "scared",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "bước chân",
+          "actor": "ban",
+          "pose": "backAway",
+          "expression": "worried",
+          "sfx": "footsteps"
+        }
+      ]
+    },
+    {
+      "say": "Không phải Người Giám Sát — mà chính là Tuấn đã lần theo vệt chai nước và cánh cửa phụ tìm được tới đây! Anh ta thở dốc chỉ vào chiếc va-li bạc đặt dưới chân bàn máy chủ.",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "initialState": "pressed",
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        },
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.68,
+          "z": 0.66,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.36,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.74,
+          "z": 0.66,
+          "pose": "pointDown",
+          "expression": "shocked",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "va-li bạc",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "starstruck"
+        }
+      ]
+    },
+    {
+      "say": "Tuấn bước lại nhấc chiếc va-li chứa thẻ giải ngân một trăm tỷ lên khỏi sàn, rồi bất ngờ giơ đồng xu kỷ niệm của mình ra và thả nhẹ xuống bàn chứng minh anh ta chưa hề phản bội ai!",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "initialState": "pressed",
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        },
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.34,
+          "z": 0.64,
+          "scale": 1.1
+        },
+        {
+          "id": "token_gold",
+          "type": "coin_gold_3d",
+          "x": 0.4,
+          "z": 0.66,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "tuan",
+          "x": 0.26,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s35_pick_briefcase",
+          "actor": "tuan",
+          "action": "pickUp",
+          "target": "case_100b",
+          "at": "nhấc",
+          "contactAt": "va-li",
+          "endAt": "sàn",
+          "beforeState": "briefcase_on_floor",
+          "afterState": "briefcase_in_hand"
+        },
+        {
+          "id": "nh05_s35_drop_token",
+          "actor": "tuan",
+          "action": "drop",
+          "target": "token_gold",
+          "at": "thả",
+          "contactAt": "nhẹ",
+          "endAt": "bàn",
+          "gravity": 9.8,
+          "beforeState": "token_held",
+          "afterState": "token_on_floor",
+          "impactSfx": "coins"
+        }
+      ],
+      "beats": [
+        {
+          "at": "phản bội",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "narrativeMode": "hypothetical",
+      "say": "Tuấn cười khà khà vỗ vai bạn: Nếu tôi tham lam thì lúc hai người biến mất tôi đã chạy ra ấn nút đỏ từ lâu rồi! Hóa ra ở phòng trắng mới chính là nơi có chốt mở cửa trực tiếp lên sân thượng!",
+      "location": "open_world_cyber_lab",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "quote": "tuan",
+      "props": [
+        {
+          "id": "override_btn",
+          "type": "mystery_button_3d",
+          "x": 0.56,
+          "z": 0.58,
+          "scale": 1.0,
+          "initialState": "pressed",
+          "anchored": true
+        },
+        {
+          "id": "cyber_door",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "tuan",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "laughBelly",
+          "expression": "grin",
+          "facing": "right",
+          "talking": true
+        },
+        {
+          "id": "ban",
+          "x": 0.4,
+          "z": 0.66,
+          "pose": "nod",
+          "expression": "happy",
+          "facing": "left"
+        },
+        {
+          "id": "linh",
+          "x": 0.72,
+          "z": 0.66,
+          "pose": "checkWatch",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "sân thượng",
+          "actor": "linh",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "say": "Chỉ còn đúng hai phút cuối cùng! Cả ba phải quay ngược trở lại Căn Phòng Trắng trước khi cửa thép tự động niêm phong vĩnh viễn và kích hoạt chiếc nút đỏ đã được đảo mạch!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "transition": "wipePass",
+      "props": [
+        {
+          "id": "service_door",
+          "type": "door",
+          "x": 0.86,
+          "z": 0.44,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.16,
+          "z": 0.64,
+          "pose": "walk",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.3,
+          "z": 0.68,
+          "pose": "walk",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.44,
+          "z": 0.64,
+          "pose": "walk",
+          "expression": "determined",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s37_tuan_run",
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.7,
+          "targetZ": 0.64,
+          "at": "quay ngược",
+          "endAt": "vĩnh viễn",
+          "beforeState": "tuan_mid_workshop",
+          "afterState": "tuan_at_service_door"
+        },
+        {
+          "id": "nh05_s37_open_back",
+          "actor": "tuan",
+          "action": "openDoor",
+          "target": "service_door.handle",
+          "targetX": 0.72,
+          "targetZ": 0.62,
+          "at": "trước khi",
+          "contactAt": "cửa thép",
+          "endAt": "mạch",
+          "beforeState": "service_door_closed",
+          "afterState": "service_door_open",
+          "sfx": "door"
+        }
+      ],
+      "beats": [
+        {
+          "at": "hai phút",
+          "actor": "ban",
+          "expression": "worried",
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "say": "Cả ba ùa trở lại Căn Phòng Trắng đúng lúc bảng đèn tường chuyển sang đếm ngược ba mươi giây đỏ rực — tiếng còi cảnh báo vang dội khắp bốn bức tường trắng lạnh lẽo!",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "craneDown",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "matchCut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.16,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.28,
+          "z": 0.7,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.68,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s38_ban_enter",
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.3,
+          "targetZ": 0.66,
+          "at": "ùa trở lại",
+          "endAt": "rực",
+          "beforeState": "ban_entering",
+          "afterState": "ban_in_position"
+        }
+      ],
+      "beats": [
+        {
+          "at": "cảnh báo",
+          "actor": "tuan",
+          "pose": "checkWatch",
+          "expression": "scared",
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "narrativeMode": "hypothetical",
+      "say": "Giây thứ hai mươi, giọng Người Giám Sát lại vang qua loa đầy khiêu khích — Mạch điện phụ đã bị can thiệp, nhưng liệu ai trong ba người sẽ dám tin tưởng tuyệt đối để trao quyền bấm nút cho người còn lại?",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "medium",
+      "camera": "dollyZoom",
+      "lens": "telephoto",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.66,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.38,
+          "z": 0.7,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "crossed",
+          "expression": "determined",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tin tưởng",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "cool",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "người còn lại",
+          "actor": "tuan",
+          "pose": "nod",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "say": "Đó mới là bài thi cuối cùng — không phải giải mật mã, mà là niềm tin giữa ba con người xa lạ sau một giờ bị dồn vào góc tường! Bạn và Tuấn cùng gật đầu ra hiệu cho Linh bước lên trước.",
+      "location": "open_world_white_room_billion",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.18,
+          "z": 0.66,
+          "pose": "nod",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.32,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.7,
+          "z": 0.66,
+          "pose": "nod",
+          "expression": "grin",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "gật đầu",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "cool"
+        },
+        {
+          "at": "bước lên",
+          "actor": "linh",
+          "pose": "nod",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Năm giây cuối — Linh bước thẳng tới bục kính, hít sâu một hơi rồi ấn mạnh nút đỏ ngay trước vạch không giây khiến cánh cửa thép khổng lồ bật mở rầm rập đón ánh nắng hoàng hôn tràn ngập căn phòng!",
+      "location": "open_world_white_room_billion",
+      "light": "golden",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "closed",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.16,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.28,
+          "z": 0.64,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.7,
+          "z": 0.7,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s41_linh_walk",
+          "actor": "linh",
+          "action": "walk",
+          "targetX": 0.4,
+          "targetZ": 0.62,
+          "at": "bước thẳng",
+          "endAt": "kính",
+          "beforeState": "linh_left_pedestal",
+          "afterState": "linh_at_pedestal"
+        },
+        {
+          "id": "nh05_s41_press_unlock",
+          "actor": "linh",
+          "action": "pressButton",
+          "target": "red_btn_1.button",
+          "triggerTarget": "steel_door_1",
+          "triggerState": "open",
+          "targetX": 0.4,
+          "targetZ": 0.62,
+          "at": "ấn",
+          "contactAt": "nút đỏ",
+          "endAt": "phòng",
+          "beforeState": "steel_door_closed",
+          "afterState": "steel_door_open",
+          "sfx": "click",
+          "impactSfx": "door"
+        }
+      ],
+      "beats": [
+        {
+          "at": "bật mở",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "success"
+        },
+        {
+          "at": "hoàng hôn",
+          "actor": "tuan",
+          "pose": "cheer",
+          "expression": "starstruck"
+        }
+      ]
+    },
+    {
+      "say": "Tiếng còi báo động tắt ngấm! Trên màn hình lớn hiện dòng xác nhận xanh rực — Thử thách niềm tin hoàn tất, cả ba người chơi đều không phản bội nhau và đã tự phá giải cạm bẫy đảo ngược!",
+      "location": "open_world_white_room_billion",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pullOut",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "worldFx": {
+        "hideParts": [
+          {
+            "match": "mystery_button_3d",
+            "at": 0
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "red_btn_1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.56,
+          "scale": 1.0,
+          "anchored": true
+        },
+        {
+          "id": "steel_door_1",
+          "type": "blast_door_3d",
+          "x": 0.88,
+          "z": 0.34,
+          "scale": 1.0,
+          "initialState": "open",
+          "anchored": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.38,
+          "z": 0.66,
+          "pose": "clap",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "hoàn tất",
+          "actor": "ban",
+          "pose": "clap",
+          "expression": "starstruck",
+          "sfx": "chime"
+        }
+      ]
+    },
+    {
+      "say": "Cả ba cùng sải bước ra ngoài cầu thang dẫn thẳng lên sân thượng tòa tháp, nơi gió hoàng hôn thổi mát rượi và bầu trời cam tím trải dài bất tận trước mắt.",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.64,
+          "pose": "walk",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.48,
+          "z": 0.66,
+          "pose": "walk",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.62,
+          "z": 0.64,
+          "pose": "walk",
+          "expression": "grin",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s43_walk_roof",
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.46,
+          "targetZ": 0.62,
+          "at": "sải bước",
+          "endAt": "tháp",
+          "beforeState": "at_roof_entrance",
+          "afterState": "at_roof_center"
+        }
+      ],
+      "beats": [
+        {
+          "at": "hoàng hôn",
+          "actor": "linh",
+          "pose": "armsUp",
+          "expression": "happy",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "say": "Người Giám Sát đã đứng chờ sẵn cạnh chiếc va-li bạc trên sân thượng, vỗ tay tán thưởng rồi nói: Chúc mừng ba bạn! Trong hai mươi mùa thí nghiệm, đây là nhóm đầu tiên nhận ra Kẻ Phản Bội không nằm trong túi áo mà nằm trong chính nỗi sợ của con người.",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "quote": "giamsat",
+      "props": [
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.56,
+          "z": 0.62,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.36,
+          "z": 0.68,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "giamsat",
+          "x": 0.68,
+          "z": 0.64,
+          "pose": "clap",
+          "expression": "grin",
+          "facing": "left",
+          "talking": true
+        }
+      ],
+      "beats": [
+        {
+          "at": "Chúc mừng",
+          "actor": "ban",
+          "pose": "bow",
+          "expression": "happy"
+        },
+        {
+          "at": "nỗi sợ",
+          "actor": "linh",
+          "pose": "nod",
+          "expression": "cool"
+        }
+      ]
+    },
+    {
+      "narrativeMode": "flashback",
+      "say": "Thậm chí giải thưởng một trăm tỷ thật sự chưa bao giờ chỉ dành cho kẻ nhanh tay bấm nút — bởi mọi mùa trước, kẻ bấm nút vì lòng tham đều bị hệ thống tự động loại ngay tại cửa.",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "teal_orange",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.56,
+          "z": 0.62,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "giamsat",
+          "x": 0.66,
+          "z": 0.64,
+          "pose": "pointUp",
+          "expression": "cool",
+          "facing": "left"
+        },
+        {
+          "id": "tuan",
+          "x": 0.3,
+          "z": 0.64,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tự động loại",
+          "actor": "tuan",
+          "pose": "slapForehead",
+          "expression": "shocked",
+          "sfx": "boing"
+        }
+      ]
+    },
+    {
+      "say": "Bạn cúi xuống nhặt phong bì chứng nhận giải ngân cuối cùng cạnh va-li bạc, giơ ngang tầm mắt nhìn con số chia ba tuyệt đẹp, rồi thả nhẹ đồng xu thử nghiệm xuống nền sân thượng đánh dấu trò chơi khép lại!",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.68,
+          "z": 0.64,
+          "scale": 1.1
+        },
+        {
+          "id": "final_env",
+          "type": "envelope_3d",
+          "x": 0.44,
+          "z": 0.62,
+          "scale": 1.15
+        },
+        {
+          "id": "token_gold",
+          "type": "coin_gold_3d",
+          "x": 0.48,
+          "z": 0.64,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.18,
+          "z": 0.66,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s46_pick_final_env",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "final_env",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "bạc",
+          "beforeState": "final_env_on_ground",
+          "afterState": "final_env_in_hand"
+        },
+        {
+          "id": "nh05_s46_lift_final_env",
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "final_env",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "đẹp",
+          "beforeState": "final_env_waist",
+          "afterState": "final_env_eye_level"
+        },
+        {
+          "id": "nh05_s46_drop_coin",
+          "actor": "ban",
+          "action": "drop",
+          "target": "token_gold",
+          "at": "thả",
+          "contactAt": "nhẹ",
+          "endAt": "lại",
+          "gravity": 9.8,
+          "beforeState": "token_held",
+          "afterState": "token_on_rooftop",
+          "impactSfx": "coins"
+        }
+      ],
+      "beats": [
+        {
+          "at": "khép lại",
+          "actor": "linh",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "sfx": "sparkle"
+        }
+      ]
+    },
+    {
+      "say": "Tuấn nâng chiếc va-li bạc cười vang cả góc trời, còn Linh chỉ khẽ mỉm cười — bởi phần thưởng lớn nhất hôm nay không chỉ là hơn ba mươi ba tỷ mỗi người, mà là khoảnh khắc ba kẻ xa lạ chọn tin nhau giữa áp lực cực độ.",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "wide",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "props": [
+        {
+          "id": "case_100b",
+          "type": "briefcase_3d",
+          "x": 0.64,
+          "z": 0.64,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.24,
+          "z": 0.64,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "linh",
+          "x": 0.4,
+          "z": 0.66,
+          "pose": "clap",
+          "expression": "happy",
+          "facing": "right"
+        },
+        {
+          "id": "tuan",
+          "x": 0.56,
+          "z": 0.64,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "left"
+        }
+      ],
+      "events": [
+        {
+          "id": "nh05_s47_lift_briefcase",
+          "actor": "tuan",
+          "action": "pickUp",
+          "target": "case_100b",
+          "at": "nâng",
+          "contactAt": "va-li",
+          "endAt": "trời",
+          "beforeState": "case_on_ground",
+          "afterState": "case_held_by_tuan"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tin nhau",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "chime"
+        }
+      ]
+    },
+    {
+      "say": "Còn nếu chính bạn bị nhốt vào Căn Phòng Trắng đêm nay trước chiếc nút đỏ trị giá một trăm tỷ — bạn sẽ giữ vững lời hứa chờ cùng đồng đội, đi tìm sơ hở kỹ thuật, hay âm thầm đặt tay lên nút trước khi người khác kịp hành động? Hãy bình luận lựa chọn thật lòng của bạn bên dưới nhé!",
+      "location": "open_world_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "pullOut",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.6,
+          "pose": "wave",
+          "expression": "grin",
+          "facing": "front"
+        }
+      ],
+      "beats": [
+        {
+          "at": "một trăm tỷ",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "suspicious"
+        },
+        {
+          "at": "bên dưới",
+          "actor": "ban",
+          "pose": "wave",
+          "expression": "happy",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

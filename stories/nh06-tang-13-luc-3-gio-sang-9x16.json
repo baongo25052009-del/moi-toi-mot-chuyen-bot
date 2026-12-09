@@ -1,0 +1,457 @@
+{
+  "title": "Đừng Bấm Tầng 13 Lúc 3 Giờ Sáng — Hoạt Hình Kinh Dị 3D #shorts",
+  "format": "9:16",
+  "cleanMode": true,
+  "noTransitionSfx": true,
+  "music": "mystery",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+3%",
+  "cast": {
+    "ban": {
+      "name": "Minh",
+      "color": "#3b82f6",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#1f2937"
+    },
+    "cogai": {
+      "name": "Cô Gái Áo Trắng",
+      "color": "#f1f5f9",
+      "outfit": "dress",
+      "hair": "long",
+      "hairColor": "#0f172a",
+      "skin": "#e2e8f0",
+      "lashes": true
+    },
+    "bongden": {
+      "name": "Bóng Đen",
+      "color": "#090d16",
+      "outfit": "robe",
+      "hair": "messy",
+      "hairColor": "#05070c",
+      "skin": "#334155",
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "say": "Ba giờ sáng, thang máy bỗng dừng ở tầng mười ba dù chỉ có mười hai tầng.",
+      "location": "open_world_elevator_13",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "subtle",
+      "transition": "cut",
+      "fx": ["vignettePulse"],
+      "sfx": ["rumble", "heartbeat"],
+      "worldFx": { "blackoutAt": 1.6 },
+      "actors": [
+        { "id": "ban", "x": 0.42, "z": 0.64, "pose": "freeze", "expression": "worried", "facing": "front" },
+        { "id": "bongden", "x": 0.80, "z": 0.24, "pose": "stand", "expression": "possessed", "facing": "front", "scale": 1.05 }
+      ],
+      "props": [
+        { "id": "elev_cam", "type": "security_cam_3d", "x": 0.16, "z": 0.16, "y": 460, "scale": 1.25, "anchored": true },
+        { "id": "elev_spk", "type": "speaker_3d", "x": 0.50, "z": 0.16, "y": 580, "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "dừng", "actor": "ban", "pose": "shockJump", "expression": "shocked", "sfx": "metal", "shake": "impact" },
+        { "at": "mười ba", "actor": "ban", "pose": "lookR", "expression": "scared", "zoom": 1.14 }
+      ]
+    },
+    {
+      "say": "Minh bật đèn pin bước ra hành lang lạnh ngắt đầy sương mờ.",
+      "location": "open_world_workshop",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["fogCrawl"],
+      "sfx": ["creak", "footsteps"],
+      "actors": [
+        { "id": "ban", "x": 0.22, "z": 0.60, "pose": "flashlight", "expression": "scared", "facing": "right", "holding": "flashlight_prop" }
+      ],
+      "props": [
+        { "id": "corridor_door", "type": "door", "x": 0.78, "z": 0.14, "initialState": "closed", "anchored": true },
+        { "id": "red_cable", "type": "cable_run_3d", "x": 0.50, "z": 0.46, "scale": 1.25, "anchored": true }
+      ],
+      "beats": [
+        { "at": "lạnh", "actor": "ban", "expression": "terrified", "sfx": "wind" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.44,
+          "targetZ": 0.60,
+          "at": "bước",
+          "endAt": "mờ",
+          "sfx": "step"
+        }
+      ]
+    },
+    {
+      "say": "Minh rọi ánh đèn dọc bó dây đỏ thì thấy camera trên tường xoay ống kính xuống tia kim loại sáng loáng.",
+      "location": "open_world_workshop",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "wide",
+      "camera": "arcLeft",
+      "camAngle": "low",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["spotlightScan"],
+      "sfx": ["suspense"],
+      "actors": [
+        { "id": "ban", "x": 0.34, "z": 0.60, "pose": "flashlight", "expression": "surprised", "facing": "right", "holding": "flashlight_prop" }
+      ],
+      "props": [
+        { "id": "corridor_door", "type": "door", "x": 0.78, "z": 0.14, "initialState": "closed", "anchored": true },
+        { "id": "red_cable", "type": "cable_run_3d", "x": 0.50, "z": 0.50, "scale": 1.25, "anchored": true },
+        { "id": "wall_cam", "type": "security_cam_3d", "x": 0.24, "z": 0.16, "y": 460, "scale": 1.35, "anchored": true },
+        { "id": "floor_key", "type": "key_3d", "x": 0.58, "z": 0.58, "scale": 1.55, "glint": true }
+      ],
+      "beats": [
+        { "at": "xoay", "actor": "ban", "expression": "shocked", "sfx": "click", "zoom": 1.12 },
+        { "at": "sáng", "actor": "ban", "pose": "examineFloor", "expression": "surprised" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "aimCamera",
+          "target": "wall_cam",
+          "triggerTarget": "floor_key",
+          "at": "camera",
+          "endAt": "loáng",
+          "sfx": "click"
+        }
+      ]
+    },
+    {
+      "say": "Minh cúi xuống nhặt chiếc chìa khóa lạnh buốt dưới sàn.",
+      "location": "open_world_workshop",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "medium",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["fogCrawl"],
+      "sfx": ["heartbeat"],
+      "actors": [
+        { "id": "ban", "x": 0.44, "z": 0.60, "pose": "examineFloor", "expression": "worried", "facing": "right" }
+      ],
+      "props": [
+        { "id": "corridor_door", "type": "door", "x": 0.80, "z": 0.14, "initialState": "closed", "anchored": true },
+        { "id": "red_cable", "type": "cable_run_3d", "x": 0.50, "z": 0.50, "scale": 1.25, "anchored": true },
+        { "id": "floor_key", "type": "key_3d", "x": 0.58, "z": 0.60, "scale": 1.45, "glint": true }
+      ],
+      "beats": [
+        { "at": "lạnh", "actor": "ban", "expression": "scared", "sfx": "metal" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "floor_key",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "sàn",
+          "sfx": "metal"
+        }
+      ]
+    },
+    {
+      "say": "Vừa ngẩng lên, cô gái áo trắng đứng bất động ngay bên cánh cửa cầm tấm thiệp đỏ.",
+      "location": "open_world_haunted_house",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "camShake": "impact",
+      "transition": "flash",
+      "fx": ["bloodVignette", "fogCrawl"],
+      "sfx": ["gasp", "sub"],
+      "actors": [
+        { "id": "ban", "x": 0.24, "z": 0.66, "pose": "backAway", "expression": "terrified", "facing": "right", "holding": "flashlight_prop" },
+        { "id": "cogai", "x": 0.72, "z": 0.46, "pose": "holdUp", "expression": "possessed", "facing": "left" }
+      ],
+      "props": [
+        { "id": "haunt_door", "type": "door", "x": 0.68, "z": 0.14, "initialState": "closed", "anchored": true },
+        { "id": "red_card", "type": "invitation_card_3d", "x": 0.66, "z": 0.48, "y": 240, "scale": 1.15, "glint": true }
+      ],
+      "beats": [
+        { "at": "cô gái", "actor": "ban", "pose": "freeze", "expression": "terrified", "zoom": 1.16, "sfx": "suspense" }
+      ]
+    },
+    {
+      "say": "Minh hoảng loạn quay lưng bỏ chạy nhưng cửa thép phía sau bỗng đóng sầm lại.",
+      "location": "open_world_cyber_lab",
+      "light": "noir_detective",
+      "grade": "horror_cold",
+      "framing": "wide",
+      "camera": "crashZoom",
+      "camAngle": "dutch",
+      "lens": "wide",
+      "camShake": "impact",
+      "transition": "whipLeft",
+      "fx": ["bloodVignette"],
+      "sfx": ["whip", "heartbeat"],
+      "actors": [
+        { "id": "ban", "x": 0.68, "z": 0.66, "pose": "run", "expression": "terrified", "facing": "left" },
+        { "id": "bongden", "x": 0.18, "z": 0.46, "pose": "push", "expression": "possessed", "facing": "right", "scale": 1.08 }
+      ],
+      "props": [
+        { "id": "trap_blast", "type": "blast_door_3d", "x": 0.50, "z": 0.10, "initialState": "open", "anchored": true },
+        { "id": "trap_btn", "type": "mystery_button_3d", "x": 0.34, "z": 0.36, "initialState": "idle", "anchored": true },
+        { "id": "lab_spk", "type": "speaker_3d", "x": 0.50, "z": 0.16, "y": 580, "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "sầm", "actor": "ban", "pose": "shockJump", "expression": "terrified", "shake": "impact" }
+      ],
+      "events": [
+        {
+          "actor": "bongden",
+          "action": "pressButton",
+          "target": "trap_btn.button",
+          "triggerTarget": "trap_blast",
+          "triggerState": "closed",
+          "targetX": 0.18,
+          "targetZ": 0.46,
+          "at": "nhưng",
+          "contactAt": "đóng",
+          "endAt": "lại",
+          "sfx": "alarm",
+          "impactSfx": "door"
+        }
+      ]
+    },
+    {
+      "say": "Loa trần rè lên giọng lạnh gáy: Đừng quay đầu lại!",
+      "location": "open_world_cyber_lab",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "close",
+      "camera": "pushIn",
+      "camAngle": "high",
+      "lens": "portrait",
+      "camShake": "handheld",
+      "transition": "cut",
+      "quote": "cogai",
+      "fx": ["vignettePulse"],
+      "sfx": ["suspense", "heartbeat"],
+      "actors": [
+        { "id": "ban", "x": 0.36, "z": 0.62, "pose": "shiver", "expression": "terrified", "facing": "front" },
+        { "id": "cogai", "x": 0.72, "z": 0.54, "pose": "whisper", "expression": "worried", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "trap_blast", "type": "blast_door_3d", "x": 0.50, "z": 0.08, "initialState": "closed", "anchored": true },
+        { "id": "lab_spk", "type": "speaker_3d", "x": 0.50, "z": 0.16, "y": 520, "color": "#ef4444", "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "đừng", "actor": "ban", "pose": "freeze", "expression": "terrified", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Bất ngờ cô gái lao tới nắm cổ áo kéo Minh tránh khỏi bóng đen khổng lồ vừa bước ra.",
+      "location": "open_world_haunted_house",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "arcRight",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "cut",
+      "fx": ["fogCrawl", "bloodVignette"],
+      "sfx": ["whoosh", "gasp"],
+      "actors": [
+        { "id": "cogai", "x": 0.56, "z": 0.58, "pose": "stand", "expression": "determined", "facing": "left" },
+        { "id": "ban", "x": 0.42, "z": 0.58, "pose": "backAway", "expression": "terrified", "facing": "left" },
+        { "id": "bongden", "x": 0.16, "z": 0.46, "pose": "accuse", "expression": "possessed", "facing": "right", "scale": 1.15 }
+      ],
+      "props": [
+        { "id": "haunt_door", "type": "door", "x": 0.18, "z": 0.14, "initialState": "closed", "anchored": true }
+      ],
+      "beats": [
+        { "at": "bóng đen", "actor": "ban", "expression": "shocked", "sfx": "sub" }
+      ],
+      "events": [
+        {
+          "actor": "bongden",
+          "action": "openDoor",
+          "target": "haunt_door.handle",
+          "targetX": 0.14,
+          "targetZ": 0.34,
+          "at": "bất",
+          "contactAt": "ngờ",
+          "endAt": "kéo",
+          "sfx": "door"
+        },
+        {
+          "actor": "cogai",
+          "action": "pullCollar",
+          "target": "actor:ban.collar",
+          "direction": "right",
+          "distance": 0.24,
+          "at": "nắm",
+          "contactAt": "kéo",
+          "endAt": "ra",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Cô ấy trao tấm thiệp thoát hiểm sang tay Minh rồi chỉ thẳng về nút đỏ bên tường.",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "sfx": ["paper"],
+      "actors": [
+        { "id": "cogai", "x": 0.28, "z": 0.58, "pose": "stand", "expression": "determined", "facing": "right" },
+        { "id": "ban", "x": 0.56, "z": 0.58, "pose": "stand", "expression": "surprised", "facing": "left" }
+      ],
+      "props": [
+        { "id": "escape_card", "type": "invitation_card_3d", "x": 0.42, "z": 0.58, "scale": 1.25, "glint": true },
+        { "id": "exit_btn", "type": "mystery_button_3d", "x": 0.80, "z": 0.46, "initialState": "idle", "anchored": true },
+        { "id": "exit_blast", "type": "blast_door_3d", "x": 0.50, "z": 0.08, "initialState": "closed", "anchored": true }
+      ],
+      "beats": [
+        { "at": "nút đỏ", "actor": "cogai", "pose": "point", "expression": "determined", "sfx": "whoosh" }
+      ],
+      "events": [
+        {
+          "actor": "cogai",
+          "action": "handOver",
+          "target": "escape_card",
+          "triggerTarget": "actor:ban",
+          "at": "trao",
+          "contactAt": "sang",
+          "endAt": "tường",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Minh ấn mạnh vào nút đỏ, đèn chuyển xanh ngọc và cửa thép mở toang ra hành lang sáng.",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["beep", "door"],
+      "actors": [
+        { "id": "ban", "x": 0.38, "z": 0.56, "pose": "stand", "expression": "determined", "facing": "right" },
+        { "id": "cogai", "x": 0.18, "z": 0.62, "pose": "protect", "expression": "determined", "facing": "right" }
+      ],
+      "props": [
+        { "id": "exit_btn", "type": "mystery_button_3d", "x": 0.58, "z": 0.48, "initialState": "idle", "anchored": true },
+        { "id": "exit_blast", "type": "blast_door_3d", "x": 0.50, "z": 0.08, "initialState": "closed", "anchored": true },
+        { "id": "exit_monitor", "type": "monitor_wall_3d", "x": 0.80, "z": 0.14, "y": 320, "color": "#22c55e", "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "mở toang", "actor": "ban", "pose": "point", "expression": "surprised", "zoom": 1.12, "sfx": "whoosh" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "pressButton",
+          "target": "exit_btn.button",
+          "triggerTarget": "exit_blast",
+          "triggerState": "open",
+          "targetX": 0.40,
+          "targetZ": 0.52,
+          "at": "ấn",
+          "contactAt": "nút",
+          "endAt": "sáng",
+          "sfx": "beep",
+          "impactSfx": "door"
+        }
+      ]
+    },
+    {
+      "say": "Chạy thoát khỏi tầng mười ba, Minh mở tấm thiệp ra đọc rồi chết lặng: Thứ đứng cùng cậu trong thang máy từ tầng một không phải người!",
+      "location": "open_world_elevator_13",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "close",
+      "camera": "dollyZoom",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "camShake": "subtle",
+      "transition": "whipRight",
+      "quote": "ban",
+      "fx": ["bloodVignette"],
+      "sfx": ["gasp", "heartbeat"],
+      "actors": [
+        { "id": "ban", "x": 0.48, "z": 0.60, "pose": "sprintRace", "expression": "worried", "facing": "right" }
+      ],
+      "props": [
+        { "id": "escape_card", "type": "invitation_card_3d", "x": 0.52, "z": 0.60, "scale": 1.02, "glint": true }
+      ],
+      "beats": [
+        { "at": "chết lặng", "actor": "ban", "pose": "jawDrop", "expression": "terrified", "zoom": 1.20, "sfx": "sub", "shake": "impact" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "escape_card",
+          "at": "mở",
+          "contactAt": "đọc",
+          "endAt": "người",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Quay lại nhìn màn hình, chiếc camera đỏ trong thang máy đang chĩa thẳng vào bạn.",
+      "location": "open_world_elevator_13",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "wide",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["vignettePulse", "glitch"],
+      "sfx": ["suspense", "sub"],
+      "worldFx": { "blackoutAt": 2.4 },
+      "actors": [
+        { "id": "bongden", "x": 0.50, "z": 0.42, "pose": "freeze", "expression": "possessed", "facing": "front", "scale": 1.18 }
+      ],
+      "props": [
+        { "id": "final_cam", "type": "security_cam_3d", "x": 0.24, "z": 0.18, "y": 460, "scale": 1.45, "anchored": true },
+        { "id": "final_mon", "type": "monitor_wall_3d", "x": 0.78, "z": 0.16, "y": 320, "color": "#ef4444", "initialState": "on", "anchored": true }
+      ],
+      "events": [
+        {
+          "actor": "bongden",
+          "action": "aimCamera",
+          "target": "final_cam",
+          "targetX": 0.50,
+          "targetZ": 0.90,
+          "at": "camera",
+          "endAt": "bạn",
+          "sfx": "click"
+        }
+      ]
+    }
+  ]
+}

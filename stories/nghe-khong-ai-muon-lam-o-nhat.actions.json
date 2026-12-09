@@ -1,0 +1,166 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 1.95,
+   "text": "Ở Nhật, có một nghề mà không ai muốn làm."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 2,
+   "shot": 0,
+   "tIn": 2.45,
+   "tOut": 5.15,
+   "text": "Mỗi năm, hơn ba mươi nghìn người chết một mình trong nhà của chính mình."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 3,
+   "shot": 1,
+   "tIn": 5.27,
+   "tOut": 6.07,
+   "text": "Không ai hay biết."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 4,
+   "shot": 1,
+   "tIn": 6.49,
+   "tOut": 8.53,
+   "text": "Có người nằm đó hàng tuần, hàng tháng, mới được phát hiện."
+  },
+  {
+   "action": "walk",
+   "actor": "dondep",
+   "sentence": 5,
+   "shot": 2,
+   "tIn": 9.07,
+   "tOut": 14.26,
+   "text": "Và khi cánh cửa ấy cuối cùng cũng mở ra, người bước vào không phải là cảnh sát, mà là những người dọn dẹp đặc biệt."
+  },
+  {
+   "action": "walk",
+   "actor": "dondep",
+   "sentence": 6,
+   "shot": 3,
+   "tIn": 14.59,
+   "tOut": 16.73,
+   "text": "Họ đi thật nhẹ, như sợ làm phiền người vừa ra đi."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 7,
+   "shot": 4,
+   "tIn": 17.09,
+   "tOut": 19.66,
+   "text": "Trong nhà, mọi thứ vẫn còn nguyên như ngày chủ nhân còn sống."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 8,
+   "shot": 4,
+   "tIn": 20.32,
+   "tOut": 24.38,
+   "text": "Bát đũa rửa dở trong bồn, chiếc áo khoác vắt trên ghế, tờ lịch dừng lại ở một ngày đã qua."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 9,
+   "shot": 5,
+   "tIn": 24.76,
+   "tOut": 26.31,
+   "text": "Công việc của họ không phải là dọn rác."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 10,
+   "shot": 5,
+   "tIn": 26.5,
+   "tOut": 27.68,
+   "text": "Là xếp lại cả một đời người."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 11,
+   "shot": 6,
+   "tIn": 28.04,
+   "tOut": 29.94,
+   "text": "Từng bức ảnh được lau sạch, đặt ngay ngắn."
+  },
+  {
+   "action": "stand",
+   "actor": "dongnghiep",
+   "sentence": 12,
+   "shot": 7,
+   "tIn": 30.57,
+   "tOut": 32.57,
+   "text": "Từng lá thư được đọc qua, rồi cất cẩn thận vào hộp."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 13,
+   "shot": 8,
+   "tIn": 32.73,
+   "tOut": 34.67,
+   "text": "Đồ còn dùng được, họ tìm người cần nó."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 14,
+   "shot": 9,
+   "tIn": 35.03,
+   "tOut": 37.31,
+   "text": "Đồ không còn ai nhận, họ chắp tay trước khi đem đi."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 15,
+   "shot": 10,
+   "tIn": 37.71,
+   "tOut": 38.93,
+   "text": "Không ai dạy họ phải làm như vậy."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 16,
+   "shot": 10,
+   "tIn": 39.51,
+   "tOut": 43.75,
+   "text": "Họ chỉ nghĩ rằng, một đời người dù lặng lẽ đến đâu, cũng xứng đáng được tiễn đưa cho tử tế."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 17,
+   "shot": 11,
+   "tIn": 44.1,
+   "tOut": 46.77,
+   "text": "Trước khi rời đi, họ đặt một bó hoa nhỏ nơi người ấy từng ngồi."
+  },
+  {
+   "action": "stand",
+   "actor": "dondep",
+   "sentence": 18,
+   "shot": 12,
+   "tIn": 47.0,
+   "tOut": 50.27,
+   "text": "Rồi khép cửa lại, nhẹ nhàng, như thể người trong nhà chỉ đang ngủ một giấc thật dài."
+  }
+ ]
+}

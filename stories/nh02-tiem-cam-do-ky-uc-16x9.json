@@ -1,0 +1,2378 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Mở Tiệm Cầm Đồ Ký Ức — Và Khách Đầu Tiên Lại Là Crush?",
+  "format": "16:9",
+  "voice": "ngoc-huyen-3.0-sieu-ngot",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "thumbnail": {
+    "headlineWhite": "CRUSH CẦM KÝ ỨC",
+    "headlineAccent": "50 TRIỆU?!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_workshop",
+    "light": "golden",
+    "grade": "golden_anime",
+    "badge": "LUẬT CẤM #3!",
+    "callout": "50 TRIỆU!",
+    "leftActor": "ban",
+    "rightActor": "minhanh",
+    "leftPose": "shockJump",
+    "rightPose": "hold",
+    "leftExpression": "shocked",
+    "rightExpression": "cry",
+    "rightHolding": "potion"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "minhanh": {
+      "name": "Minh Anh",
+      "color": "#f59e0b",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "skin": "#ffffff",
+      "lashes": true,
+      "build": "skinny"
+    },
+    "ongnoi": {
+      "name": "Ông Nội",
+      "color": "#7c4a2d",
+      "outfit": "vest",
+      "hair": "old",
+      "hairColor": "#e5e7eb",
+      "skin": "#ffffff",
+      "glasses": "round",
+      "build": "normal"
+    },
+    "chubaove": {
+      "name": "Chú Bảo Vệ",
+      "color": "#1e3a8a",
+      "outfit": "uniform",
+      "hair": "short",
+      "hairColor": "#374151",
+      "hat": "cap",
+      "skin": "#ffffff",
+      "build": "tall"
+    },
+    "hoang": {
+      "name": "Hoàng",
+      "color": "#22c55e",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "glasses": "round",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "giamdoc": {
+      "name": "Giám Đốc",
+      "color": "#1f2937",
+      "outfit": "suit",
+      "hair": "parted",
+      "hairColor": "#111827",
+      "glasses": "square",
+      "skin": "#ffffff",
+      "build": "tall"
+    }
+  },
+  "shots": [
+    {
+      "say": "Đúng mười một giờ đêm mưa tầm tã, chuông đồng tiệm cầm đồ của ông nội bỗng rung lên lạnh gáy. Bạn ngước nhìn ra cửa, rồi chết sững khi người bước vào đặt chiếc lọ thủy tinh phát sáng lên quầy, lại chính là Minh Anh, cô bạn Crush suốt ba năm cấp ba!",
+      "location": "open_world_workshop",
+      "light": "night",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "rain",
+        "fireflies"
+      ],
+      "sfx": [
+        "bell",
+        "rain"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "minhanh",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "hold",
+          "expression": "cry",
+          "facing": "left",
+          "holding": "potion",
+          "enter": "right",
+          "moveTo": 0.64
+        }
+      ],
+      "beats": [
+        {
+          "at": "chết",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "zoom": 1.15,
+          "sfx": "gasp"
+        },
+        {
+          "at": "Minh",
+          "actor": "minhanh",
+          "pose": "holdUp",
+          "expression": "sad",
+          "sfx": "door"
+        }
+      ],
+      "chapter": {
+        "badge": "HỒI 1",
+        "title": "TIỆM CẦM ĐỒ KÝ ỨC",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "CRUSH?!",
+        "color": "#ffe600",
+        "target": "ban"
+      }
+    },
+    {
+      "say": "Trước khi hiểu chuyện điên rồ ấy, bạn cần biết bí mật về căn tiệm gỗ cũ nằm cuối con hẻm Sài Gòn này. Hai tuần trước, ông nội về quê dưỡng già và giao chìa khóa cho bạn. Bên ngoài tiệm trông cũ kỹ bình thường như bao tiệm cầm đồ khác.",
+      "location": "open_world_vietnam_alley",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust",
+        "bokeh"
+      ],
+      "sfx": [
+        "wind",
+        "footsteps"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ongnoi",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "key",
+          "moveTo": 0.36
+        },
+        {
+          "id": "ban",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "receive",
+          "expression": "surprised",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "chìa",
+          "actor": "ongnoi",
+          "pose": "point",
+          "expression": "happy",
+          "sfx": "coins"
+        },
+        {
+          "at": "bình",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "neutral",
+          "sfx": "rustle"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng dưới quầy gỗ là một chiếc cân đồng cổ quái và hàng trăm lọ thủy tinh xếp kín tường. Ở đây không ai cầm điện thoại hay xe máy cả. Thứ duy nhất tiệm nhận cầm cố, chính là những mảnh ký ức nằm sâu trong đầu con người.",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "fireflies",
+        "dust"
+      ],
+      "sfx": [
+        "clock",
+        "creak"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.45,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "potion",
+          "moveTo": 0.48
+        }
+      ],
+      "beats": [
+        {
+          "at": "cân",
+          "actor": "ban",
+          "pose": "holdUp",
+          "expression": "starstruck",
+          "zoom": 1.14,
+          "sfx": "glass"
+        },
+        {
+          "at": "ký",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "mindBlown",
+          "sfx": "sub"
+        }
+      ]
+    },
+    {
+      "say": "Trong ngăn kéo có cuốn sổ da của ông nội ghi đúng ba điều luật sắt đá. Luật thứ nhất: khi khách đặt tay lên cân và nghĩ về một ký ức, chiếc cân sẽ hút nó vào lọ thủy tinh rồi nhả ra số tiền mặt tương xứng với sức nặng cảm xúc.",
+      "location": "open_world_workshop",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "read",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "book",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "Luật",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "surprised",
+          "sfx": "paper"
+        },
+        {
+          "at": "tiền",
+          "actor": "ban",
+          "pose": "holdUp",
+          "expression": "starstruck",
+          "sfx": "cash"
+        }
+      ],
+      "chapter": {
+        "badge": "SỔ ÔNG NỘI",
+        "title": "BA ĐIỀU LUẬT SẮT ĐÁ",
+        "style": "twist"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Mỗi lọ ký ức phát ra một màu ánh sáng riêng. Xanh dương là nỗi buồn muốn quên, đỏ là sự hối hận day dứt, tím là bí mật giấu kín, còn màu vàng kim rực rỡ nhất chính là những kỷ niệm hạnh phúc khó quên nhất trong đời người.",
+      "location": "open_world_magic_portal",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "wide",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "fireflies",
+        "bokeh",
+        "glowUp"
+      ],
+      "sfx": [
+        "wind",
+        "glass"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "holdUp",
+          "expression": "starstruck",
+          "facing": "right",
+          "holding": "potion",
+          "moveTo": 0.51
+        }
+      ],
+      "beats": [
+        {
+          "at": "đỏ",
+          "actor": "ban",
+          "pose": "inspect",
+          "expression": "worried",
+          "sfx": "glass"
+        },
+        {
+          "at": "vàng",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "mindBlown",
+          "zoom": 1.14,
+          "sfx": "riser"
+        }
+      ]
+    },
+    {
+      "say": "Luật thứ hai mới thật sự đáng sợ: khách chỉ có đúng ba mươi ngày để mang đủ tiền quay lại chuộc. Nếu qua nửa đêm ngày thứ ba mươi mà không chuộc, chiếc lọ sẽ tan biến và ký ức đó bị xóa sạch vĩnh viễn khỏi tâm trí họ.",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "vignettePulse",
+        "dust"
+      ],
+      "sfx": [
+        "clock",
+        "suspense"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "read",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "clock",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "ba",
+          "actor": "ban",
+          "pose": "checkWatch",
+          "expression": "scared",
+          "sfx": "tick"
+        },
+        {
+          "at": "xóa",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "shocked",
+          "zoom": 1.15,
+          "sfx": "sub"
+        }
+      ],
+      "hud": {
+        "time": "HẠN CHÓT",
+        "money": "30 NGÀY",
+        "bars": [
+          {
+            "label": "KÝ ỨC CÒN LẠI",
+            "value": 100,
+            "color": "#f59e0b"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Còn luật thứ ba được ông nội gạch chân bằng mực đỏ: chủ tiệm tuyệt đối không được mở nắp xem trộm ký ức của khách. Ai vi phạm sẽ phải trả một cái giá rất đắt và có nguy cơ đánh mất vị trí của mình trong tim người kia.",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "fogCrawl",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "heartbeat",
+        "paper"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "handSign",
+          "expression": "scared",
+          "facing": "right",
+          "holding": "warningnote",
+          "holdingLabel": "CẤM MỞ!",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "tuyệt",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "impact"
+        },
+        {
+          "at": "đánh",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "worried",
+          "sfx": "heartbeat"
+        }
+      ],
+      "callout": {
+        "text": "CẤM MỞ NẮP!",
+        "color": "#ef4444",
+        "target": "ban"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Ban đầu bạn tưởng ông nội viết truyện đùa, cho đến đêm mưa hôm ấy. Minh Anh bước vào tiệm trong chiếc áo khoác ướt sũng, mắt đỏ hoe như vừa khóc suốt dọc đường. Vì đèn dầu hắt ngược ánh sáng, cô ấy hoàn toàn không nhận ra bạn đứng sau quầy.",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "rain",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "rain",
+        "thunder",
+        "door"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "walk",
+          "expression": "cry",
+          "facing": "right",
+          "moveTo": 0.54
+        },
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.55,
+          "pose": "peek",
+          "expression": "surprised",
+          "facing": "left",
+          "moveTo": 0.7
+        }
+      ],
+      "beats": [
+        {
+          "at": "mắt",
+          "actor": "minhanh",
+          "pose": "shiver",
+          "expression": "cry",
+          "sfx": "rain"
+        },
+        {
+          "at": "nhận",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "worried",
+          "sfx": "creak"
+        }
+      ]
+    },
+    {
+      "say": "Minh Anh run rẩy đặt hai bàn tay lạnh cóng lên đĩa cân đồng, nhắm chặt mắt. Lập tức, một luồng ánh sáng vàng kim chói lòa tuôn ra từ thái dương cô ấy, xoáy gọn vào lọ thủy tinh. Chiếc cân kêu cạch một tiếng chói tai, kim chỉ thẳng con số không tưởng: năm mươi triệu đồng!",
+      "location": "open_world_workshop",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "glowUp",
+        "fireflies",
+        "lensflare"
+      ],
+      "sfx": [
+        "riser",
+        "cash"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "shockJump",
+          "expression": "mindBlown",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "minhanh",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "pray",
+          "expression": "cry",
+          "facing": "left",
+          "holding": "potion",
+          "moveTo": 0.65
+        }
+      ],
+      "beats": [
+        {
+          "at": "chói",
+          "actor": "minhanh",
+          "pose": "holdUp",
+          "expression": "sad",
+          "zoom": 1.15,
+          "sfx": "glass"
+        },
+        {
+          "at": "năm",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "sfx": "boom"
+        }
+      ],
+      "callout": {
+        "text": "50 TRIỆU ĐỒNG!!",
+        "color": "#ffe600",
+        "target": "minhanh"
+      },
+      "hud": {
+        "time": "ĐÊM 01",
+        "money": "50 TRIỆU",
+        "moneyDelta": "+50 Tr",
+        "bars": [
+          {
+            "label": "CẢM XÚC VÀNG KIM",
+            "value": 100,
+            "color": "#facc15"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Đó là con số lớn nhất lịch sử cuốn sổ ông nội. Chưa kịp gọi tên cô ấy, Minh Anh đã ôm chặt cọc tiền, nghẹn ngào dặn đúng một câu: xin giữ kỹ lọ này và đừng bao giờ trả lại cho em! Rồi cô ấy chạy biến vào màn mưa đêm.",
+      "location": "open_world_workshop",
+      "light": "night",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "pullOut",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "footsteps",
+        "door",
+        "rain"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "reach",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "minhanh",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "hold",
+          "expression": "cry",
+          "facing": "left",
+          "holding": "moneybag",
+          "moveTo": 0.78
+        }
+      ],
+      "beats": [
+        {
+          "at": "đừng",
+          "actor": "minhanh",
+          "pose": "cry",
+          "expression": "cry",
+          "sfx": "gasp"
+        },
+        {
+          "at": "chạy",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "heartbreak",
+          "sfx": "door"
+        }
+      ],
+      "quote": "minhanh",
+      "thoughtBubble": {
+        "text": "Đừng bao giờ trả lại...",
+        "target": "minhanh",
+        "tint": "#e0f2fe"
+      }
+    },
+    {
+      "say": "Cả đêm bạn không sao chợp mắt, cứ nhìn chằm chằm chiếc lọ vàng kim tỏa sáng ấm áp trên kệ cao nhất. Rốt cuộc chuyện gì đã xảy ra với Minh Anh? Bạn tự nhủ phải kiểm chứng ngay xem quy luật của tiệm có thật sự ứng nghiệm không.",
+      "location": "open_world_workshop",
+      "light": "night",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": [
+        "fireflies",
+        "bokeh"
+      ],
+      "sfx": [
+        "clock",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "potion",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "Rốt",
+          "actor": "ban",
+          "pose": "inspect",
+          "expression": "suspicious",
+          "sfx": "tick"
+        },
+        {
+          "at": "kiểm",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined",
+          "sfx": "rustle"
+        }
+      ]
+    },
+    {
+      "say": "Tối hôm sau, vị khách thứ hai lặng lẽ đẩy cửa vào tiệm. Đó là chú bảo vệ già gần chung cư, người nổi tiếng nghiêm khắc và ít nói. Chú đặt tay lên cân, muốn cầm cố ký ức đêm chú đánh rơi chiếc đồng hồ kỷ vật của người vợ quá cố.",
+      "location": "open_world_workshop",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "bell",
+        "door",
+        "footsteps"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "chubaove",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "walk",
+          "expression": "sad",
+          "facing": "left",
+          "enter": "right",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "nghiêm",
+          "actor": "chubaove",
+          "pose": "stand",
+          "expression": "sad",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "đồng",
+          "actor": "chubaove",
+          "pose": "checkWatch",
+          "expression": "heartbreak",
+          "sfx": "tick"
+        }
+      ],
+      "chapter": {
+        "badge": "HỒI 2",
+        "title": "THỬ QUY LUẬT TIỆM CẦM ĐỒ",
+        "style": "survival"
+      }
+    },
+    {
+      "say": "Một làn sương xanh dương chảy vào lọ, bàn cân nhả ra mười hai triệu đồng. Vai chú lập tức nhẹ bẫng đi trông thấy, chú mỉm cười thanh thản cảm ơn rối rít. Nhưng lúc bước ra đầu hẻm, chú lại ngơ ngác nhìn cổ tay trống không mà chẳng hiểu vì sao mình luôn có thói quen xem giờ lúc tám giờ tối.",
+      "location": "open_world_park",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "bokeh",
+        "fireflies"
+      ],
+      "sfx": [
+        "cash",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "chubaove",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "walk",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "12 Tr",
+          "moveTo": 0.56
+        },
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "surprised",
+          "facing": "left",
+          "moveTo": 0.7
+        }
+      ],
+      "beats": [
+        {
+          "at": "mỉm",
+          "actor": "chubaove",
+          "pose": "wave",
+          "expression": "happy",
+          "sfx": "coins"
+        },
+        {
+          "at": "ngơ",
+          "actor": "chubaove",
+          "pose": "checkWatch",
+          "expression": "surprised",
+          "sfx": "rustle"
+        }
+      ],
+      "hud": {
+        "time": "ĐÊM 02",
+        "money": "12 TRIỆU",
+        "bars": [
+          {
+            "label": "NỖI ĐAU ĐÃ XÓA",
+            "value": 95,
+            "color": "#38bdf8"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Tin đồn tiệm cầm đồ trả tiền triệu nhanh chóng bay đến tai Hoàng, thằng bạn thân mê giày nhất lớp. Chiều hôm sau, Hoàng hớn hở chạy thẳng vào tiệm, vỗ ngực tuyên bố muốn cầm ngay ký ức bị điểm một môn Toán tuần trước để kiếm chục triệu mua đôi giày mới!",
+      "location": "open_world_workshop",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "fx": [
+        "comicBam"
+      ],
+      "sfx": [
+        "bell",
+        "door",
+        "whoosh"
+      ],
+      "transition": "whipRight",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "laughBelly",
+          "expression": "grin",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "hoang",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "hero",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "right",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "vỗ",
+          "actor": "hoang",
+          "pose": "flex",
+          "expression": "grin",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "giày",
+          "actor": "hoang",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "sfx": "laugh"
+        }
+      ],
+      "callout": {
+        "text": "CẦM ĐIỂM 1 TOÁN!",
+        "color": "#22c55e",
+        "target": "hoang"
+      }
+    },
+    {
+      "say": "Bạn bật cười bảo nó đặt tay lên đĩa cân đồng. Chiếc cân rung nhẹ hai giây, nhả ra chiếc lọ xám xịt tí xíu... kèm đúng ba tờ tiền lẻ tổng cộng mười lăm nghìn đồng! Hoàng đứng hình mặt méo xệch, hóa ra trong thâm tâm nó chẳng buồn tí nào khi trượt Toán cả!",
+      "location": "open_world_workshop",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "fx": [
+        "sweat",
+        "comicBam"
+      ],
+      "sfx": [
+        "coins",
+        "laugh"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "hoang",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "checkPocket",
+          "expression": "shocked",
+          "facing": "left",
+          "holding": "moneybill",
+          "holdingLabel": "15K",
+          "moveTo": 0.64
+        }
+      ],
+      "beats": [
+        {
+          "at": "mười",
+          "actor": "hoang",
+          "pose": "shrug",
+          "expression": "disgusted",
+          "zoom": 1.16,
+          "sfx": "coins"
+        },
+        {
+          "at": "chẳng",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "laugh",
+          "sfx": "laugh"
+        }
+      ],
+      "callout": {
+        "text": "+15.000Đ?! 😂",
+        "color": "#facc15",
+        "target": "hoang"
+      },
+      "hud": {
+        "time": "NGÀY 03",
+        "money": "15.000Đ 😂",
+        "bars": [
+          {
+            "label": "ĐỘ BUỒN TRƯỢT TOÁN",
+            "value": 3,
+            "color": "#22c55e"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Tức mình, Hoàng nhắm mắt nghĩ sang ký ức tối nó lỡ cãi nhau nặng lời với bố trước ngày bố đi làm xa. Lập tức lọ thủy tinh chuyển đỏ rực, kim cân vọt lên ba mươi triệu đồng. Hoàng tái mặt rụt phắt tay lại, nói nhỏ rằng có những nỗi đau dù nặng nề đến đâu, nó cũng không muốn bán để quên bố mình.",
+      "location": "open_world_workshop",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "embers",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "riser",
+        "heartbeat"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "hoang",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "backAway",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.68
+        }
+      ],
+      "beats": [
+        {
+          "at": "ba",
+          "actor": "hoang",
+          "pose": "freeze",
+          "expression": "shocked",
+          "zoom": 1.14,
+          "sfx": "boom"
+        },
+        {
+          "at": "rụt",
+          "actor": "hoang",
+          "pose": "shakeHead",
+          "expression": "sad",
+          "sfx": "rustle"
+        }
+      ],
+      "hud": {
+        "time": "NGÀY 03",
+        "money": "30 TRIỆU!",
+        "bars": [
+          {
+            "label": "HỐI HẬN (ĐỎ RỰC)",
+            "value": 85,
+            "color": "#ef4444"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Đêm thứ mười, một chiếc xe sang đen bóng bất ngờ đỗ xịch trước cửa tiệm trong con hẻm vắng. Một người đàn ông mặc vest lịch lãm, đeo kính gọng vàng bước xuống, tự xưng là giám đốc viện nghiên cứu dược phẩm cao cấp của thành phố.",
+      "location": "open_world_night_neon",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "fx": [
+        "fogCrawl",
+        "lensflare"
+      ],
+      "sfx": [
+        "engine",
+        "door",
+        "footsteps"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.67,
+          "z": 0.55,
+          "pose": "walk",
+          "expression": "smirk",
+          "facing": "left",
+          "enter": "right",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "xe",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "surprised",
+          "sfx": "engine"
+        },
+        {
+          "at": "giám",
+          "actor": "giamdoc",
+          "pose": "chinSmug",
+          "expression": "cool",
+          "sfx": "suspense"
+        }
+      ]
+    },
+    {
+      "say": "Hắn không đến cầm ký ức, mà muốn mua đứt toàn bộ các lọ vàng kim quá hạn. Hắn tiết lộ giới siêu giàu sẵn sàng trả hàng tỷ đồng chỉ để nếm thử một giọt cảm giác hạnh phúc thuần khiết nhất tuổi trẻ, thứ mà tiền bạc chẳng thể mua nổi.",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust",
+        "spotlightScan"
+      ],
+      "sfx": [
+        "suspense",
+        "glass"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "crossed",
+          "expression": "suspicious",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "scheming",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "siêu",
+          "actor": "giamdoc",
+          "pose": "pointUp",
+          "expression": "smug",
+          "sfx": "coins"
+        },
+        {
+          "at": "hạnh",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "worried",
+          "sfx": "sub"
+        }
+      ],
+      "quote": "giamdoc"
+    },
+    {
+      "say": "Ánh mắt sắc lạnh của hắn dừng ngay chiếc lọ vàng kim năm mươi triệu của Minh Anh đang phát sáng rực rỡ nhất kệ. Hắn đặt danh thiếp mạ vàng lên quầy rồi cười nhếch mép: tôi trả ngay hai tỷ đồng nếu cậu giao lọ đó cho tôi sau ngày thứ ba mươi!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "fx": [
+        "vignettePulse",
+        "fireflies"
+      ],
+      "sfx": [
+        "riser",
+        "cash"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "protect",
+          "expression": "angry",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "point",
+          "expression": "scheming",
+          "facing": "left",
+          "holding": "card",
+          "moveTo": 0.64
+        }
+      ],
+      "beats": [
+        {
+          "at": "danh",
+          "actor": "giamdoc",
+          "pose": "holdUp",
+          "expression": "smirk",
+          "sfx": "paper"
+        },
+        {
+          "at": "hai",
+          "actor": "ban",
+          "pose": "accuse",
+          "expression": "furious",
+          "zoom": 1.16,
+          "sfx": "boom"
+        }
+      ],
+      "callout": {
+        "text": "TRẢ NGAY 2 TỶ!",
+        "color": "#facc15",
+        "target": "giamdoc"
+      },
+      "hud": {
+        "time": "ĐÊM 10",
+        "money": "2 TỶ ĐỒNG!",
+        "bars": [
+          {
+            "label": "CÁM DỖ",
+            "value": 75,
+            "color": "#f59e0b"
+          }
+        ]
+      },
+      "quote": "giamdoc"
+    },
+    {
+      "say": "Bạn thẳng thừng từ chối đuổi hắn ra khỏi tiệm, nhưng linh cảm bất an lập tức dâng trào. Sáng hôm sau đến trường, bạn chạy dọc hành lang tìm Minh Anh để hỏi rõ chuyện đêm mưa hôm ấy.",
+      "location": "open_world_school_corridor",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "petals",
+        "speedlines"
+      ],
+      "sfx": [
+        "footsteps",
+        "whoosh"
+      ],
+      "transition": "whipLeft",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "cup",
+          "moveTo": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "ban",
+          "pose": "run",
+          "expression": "determined",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "hỏi",
+          "actor": "ban",
+          "pose": "lookR",
+          "expression": "worried",
+          "sfx": "rustle"
+        }
+      ],
+      "chapter": {
+        "badge": "HỒI 3",
+        "title": "NGƯỜI LẠ TRONG LỚP",
+        "style": "twist"
+      }
+    },
+    {
+      "say": "Thấy cô ấy cạnh tủ đồ quen thuộc, bạn mỉm cười vẫy tay đưa hộp sữa dâu cô ấy thích nhất như mọi sáng thứ hai. Thế nhưng Minh Anh không cười lại. Cô ấy hơi lùi bước, ánh mắt xa lạ hoàn toàn rồi lễ phép hỏi: xin lỗi, cậu là học sinh lớp bên cạnh à?",
+      "location": "open_world_school_corridor",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals"
+      ],
+      "sfx": [
+        "gasp",
+        "heartbeat"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "cup",
+          "moveTo": 0.37
+        },
+        {
+          "id": "minhanh",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "backAway",
+          "expression": "neutral",
+          "facing": "left",
+          "moveTo": 0.67
+        }
+      ],
+      "beats": [
+        {
+          "at": "lùi",
+          "actor": "minhanh",
+          "pose": "stand",
+          "expression": "suspicious",
+          "sfx": "rustle"
+        },
+        {
+          "at": "xin",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "heartbreak",
+          "zoom": 1.18,
+          "sfx": "sub"
+        }
+      ],
+      "quote": "minhanh",
+      "thoughtBubble": {
+        "text": "Cậu là học sinh lớp bên à?",
+        "target": "minhanh",
+        "tint": "#e2e8f0"
+      }
+    },
+    {
+      "say": "Hộp sữa dâu suýt rơi khỏi tay bạn, cả hành lang bỗng quay cuồng trong tiếng ù tai dữ dội. Ba năm trực nhật, che chung chiếc ô dưới cơn mưa đầu mùa, ngồi đu quay ngắm hoàng hôn — tất cả đã biến sạch khỏi đôi mắt trong veo của cô ấy!",
+      "location": "open_world_carnival_ferris",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals",
+        "bokeh",
+        "lensflare"
+      ],
+      "sfx": [
+        "wind",
+        "heartbeat"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "facepalm",
+          "expression": "heartbreak",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "minhanh",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "sit",
+          "expression": "happy",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "đu",
+          "actor": "minhanh",
+          "pose": "wave",
+          "expression": "love",
+          "sfx": "wind"
+        },
+        {
+          "at": "biến",
+          "actor": "ban",
+          "pose": "collapse",
+          "expression": "cry",
+          "sfx": "sub"
+        }
+      ]
+    },
+    {
+      "say": "Bạn bàng hoàng nhận ra sự thật tàn nhẫn nhất: thứ ký ức vàng kim nặng năm mươi triệu mà Minh Anh mang đi cầm đêm ấy, không phải chuyện gia đình nào cả. Đó chính là toàn bộ ba năm thanh xuân cô ấy ở bên cạnh bạn!",
+      "location": "open_world_school_corridor",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "portrait",
+      "camSpeed": 1.3,
+      "fx": [
+        "vignettePulse",
+        "bluetint"
+      ],
+      "sfx": [
+        "boom",
+        "heartbeat"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "jawDrop",
+          "expression": "heartbreak",
+          "facing": "right",
+          "moveTo": 0.46
+        }
+      ],
+      "beats": [
+        {
+          "at": "tàn",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "sad",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "thanh",
+          "actor": "ban",
+          "pose": "cry",
+          "expression": "cry",
+          "zoom": 1.15,
+          "sfx": "sub"
+        }
+      ],
+      "callout": {
+        "text": "3 NĂM THANH XUÂN!",
+        "color": "#ef4444",
+        "target": "ban"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Giờ ra chơi, bạn cố giữ bình tĩnh kể lại vụ hai đứa từng bị thầy phạt nhổ cỏ ngoài sân trường để đánh thức trí nhớ cô ấy. Nhưng kỳ lạ thay, càng nghe bạn nhắc chuyện cũ, Minh Anh lại càng ôm trán nhăn mặt đau nhói như có bức tường vô hình ngăn chặn.",
+      "location": "open_world_classroom",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "cracks",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "heartbeat",
+        "gasp"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "minhanh",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "facepalm",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.65
+        }
+      ],
+      "beats": [
+        {
+          "at": "nhổ",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "rustle"
+        },
+        {
+          "at": "đau",
+          "actor": "minhanh",
+          "pose": "cower",
+          "expression": "cry",
+          "zoom": 1.15,
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Thấy cô ấy khó chịu tái xanh mặt mày, bạn đành cắn răng dừng lại, cười gượng bảo chắc mình nhận nhầm người. Lần đầu tiên bạn thấm thía nỗi đau đứng cách người mình thương đúng một bước chân, mà lại xa như hai thế giới.",
+      "location": "open_world_classroom",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "pullOut",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "footsteps",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "bow",
+          "expression": "sad",
+          "facing": "right",
+          "moveTo": 0.32
+        },
+        {
+          "id": "minhanh",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left",
+          "moveTo": 0.68
+        }
+      ],
+      "beats": [
+        {
+          "at": "cười",
+          "actor": "ban",
+          "pose": "shrug",
+          "expression": "sweatSmile",
+          "sfx": "rustle"
+        },
+        {
+          "at": "thế",
+          "actor": "ban",
+          "pose": "walk",
+          "expression": "heartbreak",
+          "sfx": "footsteps"
+        }
+      ]
+    },
+    {
+      "say": "Đồng hồ đếm ngược trên biên nhận chỉ còn đúng hai ngày là chạm mốc ba mươi. Đêm thứ hai mươi tám, tên giám đốc áo vest quay lại tiệm, đặt thẳng chiếc vali bạc chứa năm tỷ đồng tiền mặt lên quầy gỗ.",
+      "location": "open_world_workshop",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "money",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "door",
+        "impact",
+        "cash"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "holdUp",
+          "expression": "smirk",
+          "facing": "left",
+          "holding": "moneybag",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "hai",
+          "actor": "giamdoc",
+          "pose": "point",
+          "expression": "scheming",
+          "sfx": "tick"
+        },
+        {
+          "at": "năm",
+          "actor": "giamdoc",
+          "pose": "dropMoney",
+          "expression": "smug",
+          "zoom": 1.15,
+          "sfx": "cash"
+        }
+      ],
+      "chapter": {
+        "badge": "HỒI 4",
+        "title": "LỰA CHỌN 5 TỶ ĐỒNG",
+        "style": "survival"
+      },
+      "hud": {
+        "time": "ĐÊM 28 / 30",
+        "money": "5 TỶ ĐỒNG!!",
+        "bars": [
+          {
+            "label": "THỜI GIAN CÒN LẠI",
+            "value": 7,
+            "color": "#ef4444"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Hắn mở khóa vali lộ những xấp tiền dày cộp rồi lạnh giọng: còn bốn mươi tám giờ nữa là hết hạn. Con bé đó không bao giờ có năm mươi triệu quay lại chuộc đâu. Cậu giữ lọ đó cũng vô ích, cầm năm tỷ đổi đời ngay đêm nay đi!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "noir",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "money",
+        "smoke"
+      ],
+      "sfx": [
+        "suspense",
+        "clock"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "accuse",
+          "expression": "cool",
+          "facing": "left",
+          "holding": "moneybill",
+          "holdingLabel": "5 TỶ",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "bốn",
+          "actor": "giamdoc",
+          "pose": "checkWatch",
+          "expression": "smirk",
+          "sfx": "tick"
+        },
+        {
+          "at": "đổi",
+          "actor": "ban",
+          "pose": "crossed",
+          "expression": "determined",
+          "sfx": "sub"
+        }
+      ],
+      "callout": {
+        "text": "CÒN 48 GIỜ!",
+        "color": "#ef4444",
+        "target": "giamdoc"
+      },
+      "quote": "giamdoc"
+    },
+    {
+      "say": "Đêm thứ hai mươi chín, bạn đứng một mình trên sân thượng lộng gió nhìn xuống thành phố rực đèn. Trước mắt là lựa chọn sinh tử tuổi mười tám: phương án A, nhận năm tỷ đồng để Minh Anh quên bạn mãi mãi; hay phương án B, phá luật cấm thứ ba, mở nắp lọ vàng kim để tìm hiểu lý do thật sự?",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals",
+        "lensflare",
+        "bokeh"
+      ],
+      "sfx": [
+        "wind",
+        "heartbeat"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.51
+        }
+      ],
+      "beats": [
+        {
+          "at": "phương",
+          "actor": "ban",
+          "pose": "lookL",
+          "expression": "worried",
+          "sfx": "tick"
+        },
+        {
+          "at": "phá",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined",
+          "zoom": 1.14,
+          "sfx": "riser"
+        }
+      ],
+      "choice": {
+        "prompt": "BẠN SẼ CHỌN PHƯƠNG ÁN NÀO?",
+        "optionA": "Nhận 5 tỷ & quên nhau",
+        "optionB": "Phá Luật #3 — mở lọ!",
+        "picked": "B",
+        "revealAt": 4.5
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Bạn nhớ đôi mắt đỏ hoe của Minh Anh đêm mưa ấy. Một cô gái giữ từng mẩu giấy ghi chú cũ, không thể tự dưng bán ba năm ký ức đẹp nhất chỉ vì hết thương. Đúng hai mươi ba giờ năm mươi phút đêm thứ ba mươi, bạn gạt phắt vali năm tỷ rồi tự tay vặn mở nắp lọ vàng kim!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "fx": [
+        "fireflies",
+        "glowUp"
+      ],
+      "sfx": [
+        "heartbeat",
+        "glass",
+        "riser"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "push",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "potion",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "gạt",
+          "actor": "ban",
+          "pose": "push",
+          "expression": "angry",
+          "sfx": "impact"
+        },
+        {
+          "at": "vặn",
+          "actor": "ban",
+          "pose": "holdUp",
+          "expression": "determined",
+          "zoom": 1.2,
+          "sfx": "glass"
+        }
+      ],
+      "callout": {
+        "text": "PHÁ LUẬT #3!!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "letterbox": true,
+      "dof": "subtle"
+    },
+    {
+      "say": "Nắp thủy tinh vừa bật ra, căn tiệm chìm ngập trong luồng sáng rực rỡ như cánh cổng thời gian. Không gian tan biến, kéo thẳng bạn quay về buổi chiều mưa ba mươi ngày trước — ngay tại hành lang trắng lạnh bệnh viện thành phố!",
+      "location": "open_world_magic_portal",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "wide",
+      "camera": "flyThrough",
+      "lens": "ultraWide",
+      "camSpeed": 1.45,
+      "fx": [
+        "portalSwirl",
+        "magicCircle",
+        "flash",
+        "glowUp"
+      ],
+      "sfx": [
+        "boom",
+        "whoosh",
+        "wind"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "levitate",
+          "expression": "mindBlown",
+          "facing": "right",
+          "moveTo": 0.52
+        }
+      ],
+      "beats": [
+        {
+          "at": "cổng",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "riser"
+        },
+        {
+          "at": "bệnh",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "worried",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Trước mắt bạn là Minh Anh quỳ sụp xuống ghế chờ, hai tay run rẩy cầm tờ hóa đơn viện phí khẩn cấp. Mẹ cô ấy bất ngờ lên cơn đau tim nặng, bác sĩ yêu cầu đóng gấp năm mươi triệu đồng phẫu thuật trước sáng hôm sau mới kịp giữ mạng sống!",
+      "location": "open_world_hospital",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": [
+        "bluetint",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "heartbeat",
+        "paper"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "heartbreak",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "minhanh",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "hold",
+          "expression": "cry",
+          "facing": "left",
+          "holding": "paper",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "quỳ",
+          "actor": "minhanh",
+          "pose": "shiver",
+          "expression": "cry",
+          "sfx": "gasp"
+        },
+        {
+          "at": "phẫu",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "zoom": 1.15,
+          "sfx": "heartbeat"
+        }
+      ],
+      "callout": {
+        "text": "VIỆN PHÍ 50 TRIỆU!",
+        "color": "#ef4444",
+        "target": "minhanh"
+      },
+      "letterbox": true,
+      "dof": "subtle"
+    },
+    {
+      "say": "Cô ấy đã chạy vay khắp nơi chẳng đủ, rồi nghe chú bảo vệ kể về tiệm cầm đồ kỳ lạ. Minh Anh đã thử cầm hết mọi ký ức buồn nhưng chỉ được vài triệu. Thứ duy nhất trong đầu cô ấy nặng đúng năm mươi triệu để cứu mẹ... chính là tình cảm sâu đậm suốt ba năm dành cho bạn! Cô ấy khóc cạn nước mắt dặn đừng trả lại, chỉ vì sợ bạn sẽ gánh món nợ khổng lồ thay mình!",
+      "location": "open_world_hospital",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "fireflies",
+        "hearts",
+        "bokeh"
+      ],
+      "sfx": [
+        "heartbeat",
+        "riser",
+        "sub"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "cry",
+          "expression": "cry",
+          "facing": "right",
+          "moveTo": 0.37
+        },
+        {
+          "id": "minhanh",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "pray",
+          "expression": "cry",
+          "facing": "left",
+          "holding": "potion",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "tình",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "heartbreak",
+          "zoom": 1.18,
+          "sfx": "gasp"
+        },
+        {
+          "at": "gánh",
+          "actor": "minhanh",
+          "pose": "cry",
+          "expression": "love",
+          "sfx": "sub"
+        }
+      ],
+      "thoughtBubble": {
+        "text": "Chỉ có tình cảm với cậu mới đủ 50 triệu...",
+        "target": "minhanh",
+        "tint": "#ffe4e6"
+      },
+      "letterbox": true
+    },
+    {
+      "say": "Luồng sáng vụt tắt, bạn giật mình trở lại tiệm khi đồng hồ điểm hai mươi ba giờ năm mươi chín phút! Chỉ còn sáu mươi giây trước nửa đêm, lọ vàng kim bắt đầu nứt nhẹ, còn tên giám đốc ngoài cửa đang cười đắc thắng!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.4,
+      "fx": [
+        "cracks",
+        "vignettePulse",
+        "shake"
+      ],
+      "sfx": [
+        "clock",
+        "glass",
+        "tick"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "potion",
+          "moveTo": 0.38
+        },
+        {
+          "id": "giamdoc",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "checkWatch",
+          "expression": "scheming",
+          "facing": "left",
+          "moveTo": 0.66
+        }
+      ],
+      "beats": [
+        {
+          "at": "nứt",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "scared",
+          "sfx": "glass"
+        },
+        {
+          "at": "đắc",
+          "actor": "giamdoc",
+          "pose": "chinSmug",
+          "expression": "smug",
+          "sfx": "tick"
+        }
+      ],
+      "chapter": {
+        "badge": "HỒI 5",
+        "title": "60 GIÂY ĐỊNH MỆNH",
+        "style": "twist"
+      },
+      "hud": {
+        "time": "23:59:00",
+        "money": "CÒN 60 GIÂY!",
+        "bars": [
+          {
+            "label": "ĐỘ BỀN LỌ KÝ ỨC",
+            "value": 12,
+            "color": "#ef4444"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Đúng giây phút tưởng như tuyệt vọng, một trang gập cuối cuốn sổ ông nội bỗng lật mở trước gió. Dòng chữ mờ hiện lên: một ký ức có thể chuộc miễn phí trước nửa đêm, nếu có người tự nguyện đánh đổi phần ký ức có sức nặng tương đương trong trái tim mình!",
+      "location": "open_world_workshop",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "dust",
+        "godrays",
+        "fireflies"
+      ],
+      "sfx": [
+        "wind",
+        "paper",
+        "riser"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "read",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "book",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "lật",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "starstruck",
+          "zoom": 1.15,
+          "sfx": "paper"
+        },
+        {
+          "at": "đánh",
+          "actor": "ban",
+          "pose": "hero",
+          "expression": "determined",
+          "sfx": "riser"
+        }
+      ],
+      "callout": {
+        "text": "CÁCH CHUỘC MIỄN PHÍ!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Không chần chừ một giây, bạn đặt tay lên bàn cân. Bạn đem cầm cơ hội làm tỷ phú năm tỷ đồng cùng căn tiệm phép màu — vẫn thiếu một vạch! Bạn mỉm cười, đặt tiếp nỗi sợ nhút nhát suốt ba năm không dám tỏ tình lên cân, rồi thì thầm lời hứa chân thành nhất. Đúng giây cuối cùng, bàn cân vượt năm mươi triệu và nổ sáng rực rỡ!",
+      "location": "open_world_workshop",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.4,
+      "fx": [
+        "glowUp",
+        "fireflies",
+        "lensflare",
+        "shockwave"
+      ],
+      "sfx": [
+        "heartbeat",
+        "riser",
+        "boom"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "summon",
+          "expression": "determined",
+          "facing": "right",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "mỉm",
+          "actor": "ban",
+          "pose": "pray",
+          "expression": "love",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "nổ",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "starstruck",
+          "zoom": 1.2,
+          "sfx": "boom"
+        }
+      ],
+      "hud": {
+        "time": "23:59:59",
+        "money": "50 TRIỆU ✓",
+        "moneyDelta": "ĐÃ CHUỘC!",
+        "bars": [
+          {
+            "label": "TRỌNG LƯỢNG TRÁI TIM",
+            "value": 100,
+            "color": "#facc15"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Bạn đẩy phắt vali năm tỷ ra cửa, còn lọ trống vỡ tan thành ngàn đốm sáng bay vút lên bầu trời tạnh mưa. Chạy ra đầu hẻm lúc bình minh hé rạng, bạn thấy Minh Anh đứng sững dưới mái hiên, nước mắt nóng hổi lăn dài khi toàn bộ ký ức ba năm vừa ùa về nguyên vẹn!",
+      "location": "open_world_vietnam_alley",
+      "light": "dawn",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "fireflies",
+        "petals",
+        "godrays",
+        "hearts"
+      ],
+      "sfx": [
+        "birds",
+        "wind",
+        "footsteps"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.42
+        },
+        {
+          "id": "minhanh",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cry",
+          "expression": "cry",
+          "facing": "left",
+          "moveTo": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "ban",
+          "pose": "wave",
+          "expression": "starstruck",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "ùa",
+          "actor": "minhanh",
+          "pose": "blushShy",
+          "expression": "love",
+          "zoom": 1.14,
+          "sfx": "birds"
+        }
+      ]
+    },
+    {
+      "say": "Cô ấy vừa cười vừa mắng nhẹ trong nước mắt: đồ ngốc, sao cậu phá luật chuộc lại cho tớ, giờ tớ nợ tận năm mươi triệu lấy gì trả đây? Bạn chìa tờ biên nhận trắng tinh cười hiền: không lấy tiền, trả góp bằng cả đời đi uống trà sữa và nghe mỗi tối một câu chuyện cùng tớ, chịu không?",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals",
+        "hearts",
+        "bokeh"
+      ],
+      "sfx": [
+        "birds",
+        "rustle"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "holdUp",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "letter",
+          "moveTo": 0.39
+        },
+        {
+          "id": "minhanh",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "blush",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngốc",
+          "actor": "minhanh",
+          "pose": "point",
+          "expression": "blush",
+          "sfx": "rustle"
+        },
+        {
+          "at": "trà",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "love",
+          "sfx": "birds"
+        }
+      ],
+      "callout": {
+        "text": "TRẢ GÓP BẰNG TRÀ SỮA ❤️",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "quote": "minhanh"
+    },
+    {
+      "say": "Đúng lúc hai người nắm tay bước dưới nắng sớm, cuốn sổ ông nội trong tiệm khẽ lật sang trang bìa cuối. Lộ ra tấm ảnh đen trắng ố vàng kèm dòng chữ: bốn mươi năm trước, ông nội cũng từng phá luật thứ ba y hệt... để chuộc lại ký ức cho bà nội! Còn bạn, nếu chỉ còn một ký ức đẹp nhất đời, bạn có dám cầm nó để cứu người mình thương không? Bình luận nhé!",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals",
+        "hearts",
+        "fireflies",
+        "godrays"
+      ],
+      "sfx": [
+        "paper",
+        "birds"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "holdUp",
+          "expression": "love",
+          "facing": "right",
+          "holding": "photo",
+          "moveTo": 0.39
+        },
+        {
+          "id": "minhanh",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "love",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "bốn",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "sfx": "paper"
+        },
+        {
+          "at": "Bình",
+          "actor": "minhanh",
+          "pose": "cheer",
+          "expression": "love",
+          "sfx": "birds"
+        }
+      ],
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "BÍ MẬT 40 NĂM CỦA ÔNG NỘI!",
+        "style": "twist"
+      },
+      "quote": "ban",
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ — MỖI TỐI MỘT CHUYỆN!",
+        "sub": "Bạn có dám cầm ký ức đẹp nhất để cứu người mình thương? Comment 👇",
+        "startAt": 2.0
+      }
+    }
+  ]
+}

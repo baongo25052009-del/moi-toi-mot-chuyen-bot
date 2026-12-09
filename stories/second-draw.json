@@ -1,0 +1,1348 @@
+{
+  "title": "Why the Second Draw Always Wins",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+22%",
+  "music": "curious",
+  "cast": {
+    "dealer": {
+      "color": "#2f5a3a",
+      "outfit": "suit",
+      "hat": "cap",
+      "hatColor": "#1e4a2a",
+      "hair": "short",
+      "hairColor": "#2a1a10",
+      "mustache": true
+    }
+  },
+  "shots": [
+    {
+      "say": "The second draw wins because the first draw changes nothing.",
+      "location": "cardtable",
+      "framing": "full",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "smug",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.3,
+          "z": 0.35,
+          "scale": 0.9
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.55,
+          "z": 0.3,
+          "scale": 0.9
+        },
+        {
+          "type": "arrowsign",
+          "label": "2ND DRAW WINS",
+          "x": 0.5,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "wins",
+          "actor": "dealer",
+          "expression": "grin",
+          "fx": "sparkle"
+        }
+      ],
+      "sfx": [
+        "pop",
+        "shimmer"
+      ],
+      "focus": "prop:1"
+    },
+    {
+      "say": "But watch this deck: one red card wins, nine black cards lose.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.9,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.06,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.141,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.222,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.303,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.384,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.466,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.547,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.628,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.709,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.79,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "arrowsign",
+          "label": "1 RED",
+          "x": 0.14,
+          "z": 0.25,
+          "scale": 1.0
+        },
+        {
+          "type": "arrowsign",
+          "label": "9 BLACK",
+          "x": 0.55,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "wins",
+          "actor": "dealer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "paper",
+        "pop"
+      ]
+    },
+    {
+      "say": "So before either draw, each position has a one-in-ten chance.",
+      "location": "cardtable",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.16,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.231,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.302,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.373,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.444,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.516,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.587,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.658,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.729,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.8,
+          "z": 0.35,
+          "scale": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "chance",
+          "actor": "dealer",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "insert": {
+        "type": "bigtext",
+        "title": "EACH SPOT",
+        "lines": [
+          "1 in 10"
+        ],
+        "color": "#f2c230"
+      }
+    },
+    {
+      "say": "The second position is not magically luckier; every shuffled position is equally likely to hold red.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "shrug",
+          "expression": "suspicious",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.16,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.231,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.302,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.373,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.444,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.516,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.587,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.658,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.729,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.8,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "arrowsign",
+          "label": "EQUAL ODDS",
+          "x": 0.5,
+          "z": 0.25,
+          "scale": 1.0
+        },
+        {
+          "type": "arrowsign",
+          "label": "NO LUCK",
+          "x": 0.12,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "luckier",
+          "actor": "dealer",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ]
+    },
+    {
+      "say": "Then suppose the first card appears black, and you put it back.",
+      "location": "cardtable",
+      "framing": "medium",
+      "camera": "pushIn",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.45,
+          "z": 0.55,
+          "y": 150,
+          "scale": 0.6
+        },
+        {
+          "type": "cards",
+          "x": 0.72,
+          "z": 0.3,
+          "scale": 0.6
+        },
+        {
+          "type": "arrowsign",
+          "label": "PUT BACK",
+          "x": 0.45,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "back",
+          "actor": "dealer",
+          "pose": "talk",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "paper",
+        "click"
+      ],
+      "focus": "dealer"
+    },
+    {
+      "say": "The deck resets, so the second draw still has one red among ten: one in ten.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.22,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.2844,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.3489,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.4133,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.4778,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.5422,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.6067,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.6711,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.7356,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.8,
+          "z": 0.35,
+          "scale": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "resets",
+          "actor": "dealer",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [
+        "paper",
+        "shimmer"
+      ],
+      "insert": {
+        "type": "bigtext",
+        "title": "DECK RESETS",
+        "lines": [
+          "1 in 10"
+        ],
+        "color": "#f2c230"
+      }
+    },
+    {
+      "say": "But if you do not replace it, that black card is gone.",
+      "location": "cardtable",
+      "framing": "close",
+      "camera": "pushIn",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "holdUp",
+          "expression": "determined"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.55,
+          "z": 0.4,
+          "y": 180,
+          "scale": 0.6
+        },
+        {
+          "type": "arrowsign",
+          "label": "NO REPLACE",
+          "x": 0.5,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "gone",
+          "actor": "dealer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "pop",
+        "click"
+      ],
+      "focus": "dealer"
+    },
+    {
+      "say": "Now only nine cards remain, and the red card is still there.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.16,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.232,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.305,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.377,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.45,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.522,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.595,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.667,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.74,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "arrowsign",
+          "label": "9 LEFT",
+          "x": 0.4,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "still",
+          "actor": "dealer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ]
+    },
+    {
+      "say": "So the next draw has one winning card among nine, about eleven percent.",
+      "location": "cardtable",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.16,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.232,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.305,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.377,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.45,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.522,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.595,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.667,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.74,
+          "z": 0.35,
+          "scale": 0.55
+        }
+      ],
+      "beats": [
+        {
+          "at": "eleven",
+          "actor": "dealer",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "ding",
+        "chime"
+      ],
+      "insert": {
+        "type": "bigtext",
+        "title": "SECOND DRAW",
+        "lines": [
+          "1 in 9",
+          "11.1%"
+        ],
+        "color": "#f2c230"
+      }
+    },
+    {
+      "say": "You see, the improvement comes from conditioning on a known loss, plus drawing without replacement.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.9,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "determined",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.18,
+          "z": 0.3,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.3,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.362,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.425,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.487,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.55,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.613,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.675,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.738,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.8,
+          "z": 0.35,
+          "scale": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "conditioning",
+          "actor": "dealer",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "paper",
+        "click"
+      ],
+      "insert": {
+        "type": "list",
+        "title": "WHY IT WORKS",
+        "lines": [
+          "KNOWN LOSS",
+          "NO REPLACE"
+        ],
+        "color": "#2f6f3a"
+      }
+    },
+    {
+      "say": "If the first card had been red, the second draw could not win in this one-prize deck.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.88,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "worried"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.88,
+          "z": 0.55,
+          "y": 150,
+          "scale": 0.6
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.16,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.232,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.305,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.377,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.45,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.522,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.595,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.667,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "playcard",
+          "color": "#1a1a22",
+          "label": "LOSE",
+          "x": 0.74,
+          "z": 0.35,
+          "scale": 0.5
+        },
+        {
+          "type": "arrowsign",
+          "label": "0 IN 9",
+          "x": 0.5,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "red",
+          "actor": "dealer",
+          "expression": "shocked",
+          "fx": "glow"
+        }
+      ],
+      "sfx": [
+        "pop",
+        "fail"
+      ]
+    },
+    {
+      "say": "And if the first result is hidden, your chance for the second position remains one in ten.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.9,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.2,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.2656,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.3311,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.3967,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.4622,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.5278,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.5933,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.6589,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.7244,
+          "z": 0.35,
+          "scale": 0.55
+        },
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.79,
+          "z": 0.35,
+          "scale": 0.55
+        }
+      ],
+      "beats": [
+        {
+          "at": "hidden",
+          "actor": "dealer",
+          "expression": "suspicious"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "insert": {
+        "type": "bigtext",
+        "title": "HIDDEN",
+        "lines": [
+          "1 in 10"
+        ],
+        "color": "#f2c230"
+      }
+    },
+    {
+      "say": "This is ordinary probability, not a special power of being second.",
+      "location": "cardtable",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "smug"
+        }
+      ],
+      "props": [
+        {
+          "type": "arrowsign",
+          "label": "LUCK",
+          "x": 0.3,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "probability",
+          "actor": "dealer",
+          "expression": "grin",
+          "fx": "sparkle"
+        }
+      ],
+      "sfx": [
+        "sparkle",
+        "chime"
+      ],
+      "insert": {
+        "type": "list",
+        "title": "PROBABILITY",
+        "lines": [
+          "1 IN 10",
+          "1 IN 9",
+          "NO MAGIC"
+        ],
+        "color": "#2f6f3a"
+      }
+    },
+    {
+      "say": "In real lotteries, the rules, ticket pool, and replacement policy determine whether odds change.",
+      "location": "cardtable",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.8,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "lottery_drum",
+          "x": 0.3,
+          "z": 0.5,
+          "scale": 1.15
+        }
+      ],
+      "beats": [
+        {
+          "at": "rules",
+          "actor": "dealer",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "pop",
+        "tick"
+      ],
+      "insert": {
+        "type": "list",
+        "title": "LOTTERY",
+        "lines": [
+          "RULES",
+          "POOL",
+          "REPLACEMENT"
+        ],
+        "color": "#2f6f3a"
+      }
+    },
+    {
+      "say": "The first draw doesn't bless the second; it removes possibilities.",
+      "location": "cardtable",
+      "framing": "full",
+      "camera": "pullOut",
+      "actors": [
+        {
+          "id": "dealer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "smug",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "playcard",
+          "color": "#2a2a3a",
+          "x": 0.3,
+          "z": 0.35,
+          "scale": 0.9
+        },
+        {
+          "type": "playcard",
+          "color": "#d8342c",
+          "label": "WIN",
+          "x": 0.55,
+          "z": 0.3,
+          "scale": 0.9
+        },
+        {
+          "type": "arrowsign",
+          "label": "REMOVES POSSIBILITIES",
+          "x": 0.5,
+          "z": 0.25,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "possibilities",
+          "actor": "dealer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "shimmer"
+      ],
+      "focus": "prop:1"
+    }
+  ]
+}

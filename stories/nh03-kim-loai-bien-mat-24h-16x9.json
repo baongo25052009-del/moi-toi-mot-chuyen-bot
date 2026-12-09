@@ -1,0 +1,2276 @@
+{
+  "title": "Sẽ Ra Sao Nếu Toàn Bộ Kim Loại Biến Mất 24 Giờ — Bạn Có Sống Sót?",
+  "format": "16:9",
+  "voice": "ngoc-huyen-3.0-sieu-ngot",
+  "rate": "+0%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "thumbnail": {
+    "headlineWhite": "KIM LOẠI BIẾN MẤT",
+    "headlineAccent": "24 GIỜ?!",
+    "accentColor": "#ffe600",
+    "mode": "survival",
+    "location": "open_world_city",
+    "light": "sunset_crimson",
+    "grade": "teal_orange",
+    "badge": "TRỌNG LỰC -32%!",
+    "callout": "0% KIM LOẠI!",
+    "leftActor": "ban",
+    "rightActor": "tiensi",
+    "leftPose": "shockJump",
+    "rightPose": "pointUp",
+    "leftExpression": "terrified",
+    "rightExpression": "shocked"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "tiensi": {
+      "name": "Tiến Sĩ",
+      "color": "#38bdf8",
+      "outfit": "labcoat",
+      "hair": "old",
+      "hairColor": "#e5e7eb",
+      "glasses": "round",
+      "skin": "#ffffff",
+      "build": "tall"
+    },
+    "hangxom": {
+      "name": "Hàng Xóm",
+      "color": "#f97316",
+      "outfit": "tshirt",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "nongdan": {
+      "name": "Bác Nông Dân",
+      "color": "#22c55e",
+      "outfit": "shirt",
+      "hair": "short",
+      "hairColor": "#374151",
+      "hat": "straw",
+      "skin": "#ffffff",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Sẽ ra sao nếu ngay giây phút này, toàn bộ kim loại trên Trái Đất bỗng bốc hơi hoàn toàn trong đúng hai mươi bốn giờ? Khoan vội nghĩ chỉ mất mấy chiếc chìa khóa hay nồi inox nhé — vì ngay giây đầu tiên, chiếc điện thoại trên tay bạn sẽ tan thành bụi mịn trước khi bạn kịp chớp mắt!",
+      "location": "open_world_livingroom",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "dust",
+        "smoke",
+        "shockwave"
+      ],
+      "sfx": [
+        "whoosh",
+        "boom"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "phoneLook",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "phone",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "bốc",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "mindBlown",
+          "zoom": 1.16,
+          "sfx": "sub"
+        },
+        {
+          "at": "bụi",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "dropHolding": true,
+          "sfx": "glass"
+        }
+      ],
+      "chapter": {
+        "badge": "00:00:00",
+        "title": "TOÀN BỘ KIM LOẠI BIẾN MẤT!",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "ĐIỆN THOẠI TAN BIẾN?!",
+        "color": "#ffe600",
+        "target": "ban"
+      }
+    },
+    {
+      "say": "Giây thứ nhất: bạn đang ngồi trên chiếc ghế xoay ở căn hộ tầng mười tám. Đột nhiên toàn bộ đinh vít, khung cửa nhôm và bản lề cửa chính biến mất không một tiếng động. Cánh cửa gỗ đổ rầm xuống sàn, chiếc giường gãy sập, còn điện thoại, máy tính và đồng hồ đeo tay biến thành từng nhúm nhựa rơi lả tả!",
+      "location": "open_world_livingroom",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "debris",
+        "shake"
+      ],
+      "sfx": [
+        "crash",
+        "impact"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.46,
+          "z": 0.55,
+          "pose": "sit",
+          "expression": "surprised",
+          "facing": "right",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "rầm",
+          "actor": "ban",
+          "pose": "sitLow",
+          "expression": "shocked",
+          "zoom": 1.14,
+          "sfx": "crash"
+        },
+        {
+          "at": "nhựa",
+          "actor": "ban",
+          "pose": "leanBack",
+          "expression": "scared",
+          "sfx": "rustle"
+        }
+      ],
+      "hud": {
+        "time": "00:00:01",
+        "money": "KIM LOẠI: 0%",
+        "bars": [
+          {
+            "label": "AN TOÀN CĂN HỘ",
+            "value": 15,
+            "color": "#ef4444"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Trước khi hoảng loạn, hãy nhìn xuống con phố lớn ở giây thứ năm! Hàng triệu ô tô và xe máy đang phóng sáu mươi cây số một giờ bỗng tan biến sạch động cơ, khung sắt và vành bánh. Hàng loạt tài xế thấy mình ngồi xổm lơ lửng giữa không trung với hai tay vẫn nắm chặt chiếc vô lăng bọc da... rồi đáp thẳng xuống đường nhựa cùng đống lốp cao su lăn lông lốc!",
+      "location": "open_world_city",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "comicBam",
+        "speedlines",
+        "debris"
+      ],
+      "sfx": [
+        "horn",
+        "crash",
+        "whoosh"
+      ],
+      "transition": "whipRight",
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "drive",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.5
+        },
+        {
+          "id": "ban",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "point",
+          "expression": "surprised",
+          "facing": "left",
+          "moveTo": 0.66
+        }
+      ],
+      "beats": [
+        {
+          "at": "lơ",
+          "actor": "hangxom",
+          "pose": "drive",
+          "expression": "crazy",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "đáp",
+          "actor": "hangxom",
+          "pose": "sitLow",
+          "expression": "terrified",
+          "zoom": 1.15,
+          "sfx": "impact"
+        }
+      ],
+      "callout": {
+        "text": "XE ĐÂU MẤT RỒI?! 😂",
+        "color": "#ffe600",
+        "target": "hangxom"
+      }
+    },
+    {
+      "say": "Nhưng tiếng cười chỉ kéo dài đúng ba giây trước khi bầu trời vang lên tiếng gầm lạnh gáy. Trên cao, hàng chục nghìn máy bay phản lực biến mất toàn bộ thân nhôm và động cơ titan. Dưới lòng đất, các đoàn tàu điện ngầm mất sạch vỏ thép và đường ray, trượt dài trong đường hầm tối đen như mực!",
+      "location": "open_world_bunker_shelter",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": [
+        "smoke",
+        "vignettePulse",
+        "shake"
+      ],
+      "sfx": [
+        "rumble",
+        "metal",
+        "alarm"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "armsUp",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "máy",
+          "actor": "ban",
+          "pose": "lookR",
+          "expression": "shocked",
+          "sfx": "rumble"
+        },
+        {
+          "at": "đường",
+          "actor": "hangxom",
+          "pose": "cower",
+          "expression": "terrified",
+          "zoom": 1.15,
+          "sfx": "boom"
+        }
+      ]
+    },
+    {
+      "say": "Phút thứ nhất: khủng hoảng điện toàn cầu nổ ra tức thì. Toàn bộ dây đồng, máy biến áp và cột điện cao thế trên khắp hành tinh đều biến mất. Cả thế giới chìm vào bóng tối tĩnh lặng chưa từng có, mạng internet sập hoàn toàn, còn vòi nước trong bếp nhà bạn phun xối xả vì toàn bộ ống đồng và van khóa đã tan biến!",
+      "location": "open_world_city",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "fx": [
+        "lightning",
+        "smoke",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "sub",
+        "water",
+        "thunder"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "flashlight",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "flashlight_prop",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "bóng",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "scared",
+          "sfx": "sub"
+        },
+        {
+          "at": "phun",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "splash"
+        }
+      ],
+      "chapter": {
+        "badge": "PHÚT 01",
+        "title": "MẤT ĐIỆN TOÀN CẦU!",
+        "style": "survival"
+      },
+      "hud": {
+        "time": "00:01:00",
+        "money": "ĐIỆN LƯỚI: 0%",
+        "bars": [
+          {
+            "label": "INTERNET",
+            "value": 0,
+            "color": "#ef4444"
+          },
+          {
+            "label": "NƯỚC SẠCH",
+            "value": 20,
+            "color": "#38bdf8"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Phút thứ ba: mối nguy thật sự ngay dưới chân bạn lộ diện. Hầu hết chung cư và cao ốc hiện đại đứng vững nhờ bê tông cốt thép. Khi hàng nghìn tấn thanh thép trong lõi cột bỗng hóa thành không khí, những tòa nhà chọc trời bắt đầu rạn nứt răng rắc và nghiêng dần trước cơn gió lớn!",
+      "location": "open_world_city",
+      "light": "overcast",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "cracks",
+        "debris",
+        "shake"
+      ],
+      "sfx": [
+        "rumble",
+        "crash"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.52
+        },
+        {
+          "id": "hangxom",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "scared",
+          "facing": "right",
+          "moveTo": 0.78
+        }
+      ],
+      "beats": [
+        {
+          "at": "rạn",
+          "actor": "ban",
+          "pose": "lookL",
+          "expression": "shocked",
+          "sfx": "rumble"
+        },
+        {
+          "at": "nghiêng",
+          "actor": "ban",
+          "pose": "run",
+          "expression": "terrified",
+          "zoom": 1.14,
+          "sfx": "crash"
+        }
+      ],
+      "callout": {
+        "text": "CỐT THÉP BIẾN MẤT!",
+        "color": "#ef4444",
+        "target": "ban"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Phút thứ năm: ngoài đại dương, những con tàu chở hàng nặng hàng trăm nghìn tấn bỗng mất sạch thân vỏ thép, bỏ lại hàng triệu thùng nhựa nổi lềnh bềnh giữa sóng dữ. Trên đất liền, những cây cầu dây văng nổi tiếng nhất thế giới đứt phăng toàn bộ cáp thép, đổ sụp từng nhịp xuống lòng sông tung bọt trắng xóa!",
+      "location": "open_world_harbor",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "vast",
+      "camera": "panLeft",
+      "lens": "ultraWide",
+      "camSpeed": 1.3,
+      "fx": [
+        "debris",
+        "smoke",
+        "ripples"
+      ],
+      "sfx": [
+        "crash",
+        "splash",
+        "boom"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.45,
+          "z": 0.55,
+          "pose": "point",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.48
+        }
+      ],
+      "beats": [
+        {
+          "at": "tàu",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "splash"
+        },
+        {
+          "at": "cầu",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "zoom": 1.15,
+          "sfx": "boom"
+        }
+      ],
+      "quote": "ban"
+    },
+    {
+      "say": "Bạn vội vã chạy xuống cầu thang bộ thoát khỏi khu chung cư, vừa thở hổn hển vừa tự nhủ: chỉ cần chạy ra công viên thoáng đãng hoặc chui vào căn nhà gỗ giữa rừng là an toàn tuyệt đối suốt hai mươi bốn giờ đúng không?",
+      "location": "open_world_park",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "footsteps",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "moveTo": 0.54
+        },
+        {
+          "id": "tiensi",
+          "x": 0.7,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "left",
+          "moveTo": 0.68
+        }
+      ],
+      "beats": [
+        {
+          "at": "công",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "happy",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "an",
+          "actor": "tiensi",
+          "pose": "crossed",
+          "expression": "suspicious",
+          "sfx": "rustle"
+        }
+      ],
+      "quote": "ban"
+    },
+    {
+      "say": "Khoan đã! Ông tiến sĩ vật lý đứng cạnh bạn bỗng kéo tay bạn dừng lại và nói ra một sự thật khiến bạn lạnh toát sống lưng: bạn quên mất bên trong chính cơ thể mình có gì rồi sao?!",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "fx": [
+        "vignettePulse"
+      ],
+      "sfx": [
+        "gasp",
+        "riser"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.36
+        },
+        {
+          "id": "tiensi",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "accuse",
+          "expression": "genius",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "kéo",
+          "actor": "tiensi",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "cơ",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "terrified",
+          "zoom": 1.16,
+          "sfx": "gasp"
+        }
+      ],
+      "chapter": {
+        "badge": "CÚ TWIST SINH HỌC",
+        "title": "KIM LOẠI TRONG CƠ THỂ NGƯỜI!",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "SẮT + CANXI + NATRI!",
+        "color": "#ffe600",
+        "target": "tiensi"
+      },
+      "quote": "tiensi"
+    },
+    {
+      "say": "Hãy kiểm tra nhanh bảng tuần hoàn trong chính cơ thể người! Trong từng giọt máu đỏ chảy qua tim bạn có hàng tỷ nguyên tử sắt làm nhiệm vụ vận chuyển oxy. Nếu sắt biến mất, máu không thể đưa oxy lên não và toàn bộ nhân loại sẽ ngất xỉu trong chưa đầy mười giây!",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "heartbeatEcg",
+        "redtint"
+      ],
+      "sfx": [
+        "heartbeat",
+        "alarm"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "hugSelf",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "máu",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "determined",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "ngất",
+          "actor": "ban",
+          "pose": "collapse",
+          "expression": "dead",
+          "zoom": 1.15,
+          "sfx": "sub"
+        }
+      ],
+      "hud": {
+        "time": "SINH HỌC #1",
+        "money": "SẮT (Fe)",
+        "bars": [
+          {
+            "label": "OXY LÊN NÃO",
+            "value": 5,
+            "color": "#ef4444"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Chưa hết đâu! Bộ xương đang nâng đỡ cơ thể bạn được tạo chủ yếu từ canxi — mà trong hóa học, canxi chính là một kim loại kiềm thổ! Nếu tính luôn canxi, toàn bộ khung xương của tám tỷ người sẽ mềm oặt như con sứa ngay tức khắc!",
+      "location": "open_world_cyber_lab",
+      "light": "noir_detective",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "scanlines"
+      ],
+      "sfx": [
+        "suspense",
+        "impact"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "shiver",
+          "expression": "terrified",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "canxi",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "genius",
+          "sfx": "tick"
+        },
+        {
+          "at": "sứa",
+          "actor": "ban",
+          "pose": "collapse",
+          "expression": "crazy",
+          "sfx": "rustle"
+        }
+      ],
+      "hud": {
+        "time": "SINH HỌC #2",
+        "money": "CANXI (Ca)",
+        "bars": [
+          {
+            "label": "ĐỘ CỨNG XƯƠNG",
+            "value": 0,
+            "color": "#38bdf8"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Và cú đánh chí mạng cuối nằm ở hệ thần kinh: mọi suy nghĩ, nhịp tim và cử động ngón tay đều chạy bằng xung điện do hai kim loại natri và kali tạo ra! Nói ngắn gọn, nếu quy luật xóa cả kim loại sinh học, video này sẽ kết thúc ngay giây thứ ba vì cả Trái Đất không còn sinh vật nào sống sót!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "glitch",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "sub",
+        "boom"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointBrain",
+          "expression": "determined",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "mindBlown",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "natri",
+          "actor": "tiensi",
+          "pose": "point",
+          "expression": "genius",
+          "sfx": "riser"
+        },
+        {
+          "at": "ba",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "zoom": 1.15,
+          "sfx": "boom"
+        }
+      ],
+      "hud": {
+        "time": "SINH HỌC #3",
+        "money": "Na + K",
+        "bars": [
+          {
+            "label": "XUNG THẦN KINH",
+            "value": 0,
+            "color": "#f59e0b"
+          }
+        ]
+      },
+      "quote": "tiensi"
+    },
+    {
+      "say": "Vì vậy để thử thách hai mươi bốn giờ tiếp diễn công bằng, hãy đặt một điều kiện thú vị: quy luật kỳ lạ này chỉ xóa toàn bộ kim loại vô cơ do con người chế tạo và kim loại trong lòng hành tinh, còn tạm tha cho mọi nguyên tử kim loại bên trong cơ thể sinh vật sống!",
+      "location": "open_world_cyber_lab",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "pullOut",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "paper",
+        "whoosh"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "nod",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "điều",
+          "actor": "tiensi",
+          "pose": "talk",
+          "expression": "cool",
+          "sfx": "rustle"
+        },
+        {
+          "at": "tạm",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "whoosh"
+        }
+      ],
+      "quote": "tiensi"
+    },
+    {
+      "say": "Bạn thở phào lau mồ hôi, tưởng mình chỉ phải sống thời đồ đá một ngày thôi. Nhưng đến giờ thứ nhất, bạn bước một bước bình thường trên vỉa hè công viên... và bất ngờ bay vọt lên cao gần hai mét như siêu anh hùng! Anh hàng xóm giật mình nhảy tránh con chó nhỏ, ai ngờ bay vọt qua đầu ghế đá rồi đáp xuống cỏ với vẻ mặt ngơ ngác!",
+      "location": "open_world_park",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "speedlines",
+        "comicBam"
+      ],
+      "sfx": [
+        "whoosh",
+        "wind"
+      ],
+      "transition": "whipUp",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "levitate",
+          "expression": "mindBlown",
+          "facing": "right",
+          "moveTo": 0.42
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "shockJump",
+          "expression": "surprised",
+          "facing": "left",
+          "moveTo": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "bay",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "starstruck",
+          "zoom": 1.14,
+          "sfx": "whoosh"
+        },
+        {
+          "at": "ngơ",
+          "actor": "hangxom",
+          "pose": "levitate",
+          "expression": "crazy",
+          "sfx": "wind"
+        }
+      ],
+      "chapter": {
+        "badge": "GIỜ THỨ 01",
+        "title": "TRỌNG LỰC SỤT MẠNH -32%!",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "BAY CAO 2 MÉT?!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "hud": {
+        "time": "01:00:00",
+        "money": "TRỌNG LỰC 68%",
+        "bars": [
+          {
+            "label": "CÂN NẶNG CÒN LẠI",
+            "value": 68,
+            "color": "#22c55e"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Chuyện quái gì đang xảy ra với trọng lực vậy?! Câu trả lời nằm sâu ba nghìn cây số ngay dưới đôi giày của bạn! Phần lõi khổng lồ của Trái Đất được cấu tạo gần như hoàn toàn từ sắt và niken đặc quánh, chiếm khoảng một phần ba tổng khối lượng cả hành tinh!",
+      "location": "open_world_spaceport",
+      "light": "cyberpunk",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "orbit",
+      "lens": "ultraWide",
+      "camSpeed": 1.3,
+      "fx": [
+        "lensflare",
+        "dust"
+      ],
+      "sfx": [
+        "sub",
+        "riser"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "genius",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "mindBlown",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "lõi",
+          "actor": "tiensi",
+          "pose": "pointDown",
+          "expression": "determined",
+          "sfx": "sub"
+        },
+        {
+          "at": "khối",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "shocked",
+          "sfx": "riser"
+        }
+      ]
+    },
+    {
+      "say": "Khi lõi sắt niken đột ngột biến mất, khối lượng Trái Đất sụt ngay lập tức hơn ba mươi phần trăm! Trọng lực giảm mạnh khiến cân nặng của bạn tụt phanh một phần ba ngay tức thì. Nghe thì vui, nhưng hãy nghĩ xem điều gì xảy ra khi giữa tâm Trái Đất xuất hiện một khoảng chân không khổng lồ rộng hơn cả Mặt Trăng!",
+      "location": "open_world_spaceport",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "shockwave",
+        "vignettePulse",
+        "embers"
+      ],
+      "sfx": [
+        "boom",
+        "rumble"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "armsUp",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "tụt",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "surprised",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "chân",
+          "actor": "tiensi",
+          "pose": "freeze",
+          "expression": "terrified",
+          "zoom": 1.18,
+          "sfx": "boom"
+        }
+      ],
+      "callout": {
+        "text": "RỖNG LÕI TRÁI ĐẤT!",
+        "color": "#ef4444",
+        "target": "tiensi"
+      }
+    },
+    {
+      "say": "Giờ thứ hai: lớp đá nóng chảy của lớp phủ bên ngoài không còn lõi sắt chống đỡ bắt đầu đổ sập vào tâm hành tinh với tốc độ khủng khiếp! Cả vỏ Trái Đất rung chuyển dữ dội, những trận siêu động đất liên hoàn nổ ra khắp các lục địa, còn núi lửa ngủ yên hàng nghìn năm đồng loạt phun cột tro bụi cao ngút trời!",
+      "location": "open_world_snow_mountain",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "crashZoom",
+      "lens": "ultraWide",
+      "camSpeed": 1.4,
+      "fx": [
+        "embers",
+        "smoke",
+        "shake",
+        "debris"
+      ],
+      "sfx": [
+        "rumble",
+        "boom",
+        "crash"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "scared",
+          "facing": "left",
+          "moveTo": 0.56
+        }
+      ],
+      "beats": [
+        {
+          "at": "động",
+          "actor": "ban",
+          "pose": "fall",
+          "expression": "terrified",
+          "sfx": "rumble"
+        },
+        {
+          "at": "núi",
+          "actor": "hangxom",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "zoom": 1.15,
+          "sfx": "boom"
+        }
+      ],
+      "hud": {
+        "time": "02:00:00",
+        "money": "SIÊU ĐỘNG ĐẤT!",
+        "bars": [
+          {
+            "label": "ỔN ĐỊNH VỎ ĐẤT",
+            "value": 18,
+            "color": "#ef4444"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Giờ thứ tư: khi mặt trời ngả bóng, bạn ngước nhìn lên bầu trời thành phố và choáng ngợp trước cảnh tượng đẹp đến nghẹt thở. Những dải cực quang xanh ngọc, tím biếc và hồng rực bỗng uốn lượn sáng rực ngay trên bầu trời Việt Nam và khắp vùng xích đạo!",
+      "location": "open_world_magic_portal",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "ultraWide",
+      "camSpeed": 1.25,
+      "fx": [
+        "fireflies",
+        "bokeh",
+        "glowUp"
+      ],
+      "sfx": [
+        "wind",
+        "riser"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "starstruck",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "choáng",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "starstruck",
+          "sfx": "wind"
+        },
+        {
+          "at": "rực",
+          "actor": "hangxom",
+          "pose": "wave",
+          "expression": "mindBlown",
+          "sfx": "riser"
+        }
+      ],
+      "chapter": {
+        "badge": "GIỜ THỨ 04",
+        "title": "CỰC QUANG TỬ THẦN!",
+        "style": "twist"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Mọi người xung quanh reo lên đầy thích thú, nhưng ông tiến sĩ bên cạnh lại tái xanh mặt mày hét lớn: đừng đứng ngoài trời ngắm nữa, chạy ngay vào hang đá hoặc hầm đất dày lập tức!",
+      "location": "open_world_magic_portal",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "standard",
+      "camSpeed": 1.4,
+      "fx": [
+        "vignettePulse",
+        "bloodVignette"
+      ],
+      "sfx": [
+        "alarm",
+        "gasp"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "protect",
+          "expression": "furious",
+          "facing": "right",
+          "moveTo": 0.39
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "shocked",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "hét",
+          "actor": "tiensi",
+          "pose": "accuse",
+          "expression": "terrified",
+          "zoom": 1.18,
+          "sfx": "alarm"
+        },
+        {
+          "at": "hầm",
+          "actor": "ban",
+          "pose": "run",
+          "expression": "scared",
+          "sfx": "footsteps"
+        }
+      ],
+      "callout": {
+        "text": "CHẠY VÀO HẦM NGAY!",
+        "color": "#ef4444",
+        "target": "tiensi"
+      },
+      "quote": "tiensi"
+    },
+    {
+      "say": "Cực quang rực rỡ đó không phải phép màu, mà là dấu hiệu chết người! Bình thường, lõi sắt lỏng quay cuồng trong tâm Trái Đất tạo ra lớp từ trường khổng lồ như chiếc khiên chắn gió mặt trời. Khi lõi sắt biến mất, chiếc khiên từ trường tắt ngóm ngay lập tức!",
+      "location": "open_world_spaceport",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "fx": [
+        "magicCircle",
+        "scanlines"
+      ],
+      "sfx": [
+        "suspense",
+        "sub"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointBrain",
+          "expression": "determined",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "khiên",
+          "actor": "tiensi",
+          "pose": "shieldBlock",
+          "expression": "genius",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "tắt",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "zoom": 1.15,
+          "sfx": "sub"
+        }
+      ],
+      "hud": {
+        "time": "04:00:00",
+        "money": "TỪ TRƯỜNG: 0%",
+        "bars": [
+          {
+            "label": "KHIÊN BẢO VỆ",
+            "value": 0,
+            "color": "#ef4444"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Từng cơn bão bức xạ mặt trời chứa hàng tỷ hạt mang điện lao thẳng vào khí quyển Trái Đất mà không gặp vật cản nào! Hàng nghìn vệ tinh trên quỹ đạo mất khung kim loại và cháy rực như một trận mưa sao băng dày đặc kéo dài suốt nhiều giờ liền!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "panRight",
+      "lens": "ultraWide",
+      "camSpeed": 1.35,
+      "fx": [
+        "embers",
+        "lensflare",
+        "fire"
+      ],
+      "sfx": [
+        "whoosh",
+        "thunder",
+        "rumble"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "tiensi",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "worried",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "bức",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "terrified",
+          "sfx": "thunder"
+        },
+        {
+          "at": "sao",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Giờ thứ tám: cuộc sống sinh tồn trên mặt đất bước vào giai đoạn hỗn loạn nhất. Không điện, không máy chủ ngân hàng, không thẻ tín dụng hay mã chuyển khoản — toàn bộ tài sản số hàng tỷ đồng bỗng biến thành con số không tròn trĩnh!",
+      "location": "open_world_city",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "crowd",
+        "wind"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "checkPocket",
+          "expression": "shocked",
+          "facing": "left",
+          "holding": "card",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngân",
+          "actor": "hangxom",
+          "pose": "holdUp",
+          "expression": "worried",
+          "sfx": "paper"
+        },
+        {
+          "at": "không",
+          "actor": "hangxom",
+          "pose": "collapse",
+          "expression": "cry",
+          "sfx": "sub"
+        }
+      ],
+      "chapter": {
+        "badge": "GIỜ THỨ 08",
+        "title": "TIỀN TỶ THÀNH CON SỐ 0!",
+        "style": "survival"
+      },
+      "hud": {
+        "time": "08:00:00",
+        "money": "0 ĐỒNG",
+        "bars": [
+          {
+            "label": "GIÁ TRỊ TIỀN SỐ",
+            "value": 0,
+            "color": "#ef4444"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Tại khu chợ ngoài trời, anh hàng xóm giàu nhất khu từng đi siêu xe nay ôm sấp thẻ nhựa trắng bệch nhìn bác nông dân bán khoai lang bên giỏ tre. Trong thế giới không có kim loại, một cái nồi đất nung, con dao đá sắc, bó củi khô và chum nước sạch bỗng đắt giá hơn cả chiếc đồng hồ hàng hiệu!",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": [
+        "sweat",
+        "comicBam"
+      ],
+      "sfx": [
+        "crowd",
+        "laugh"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "beg",
+          "expression": "puppyEyes",
+          "facing": "right",
+          "holding": "card",
+          "moveTo": 0.38
+        },
+        {
+          "id": "nongdan",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "left",
+          "holding": "food",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "thẻ",
+          "actor": "hangxom",
+          "pose": "holdUp",
+          "expression": "sweatSmile",
+          "sfx": "paper"
+        },
+        {
+          "at": "đắt",
+          "actor": "nongdan",
+          "pose": "hero",
+          "expression": "grin",
+          "zoom": 1.14,
+          "sfx": "laugh"
+        }
+      ],
+      "callout": {
+        "text": "KHOAI LANG ĐẮT HƠN ROLEX! 😂",
+        "color": "#ffe600",
+        "target": "nongdan"
+      }
+    },
+    {
+      "say": "Giờ thứ mười hai: hiểm họa mới ập đến ở các thung lũng hạ lưu. Hàng trăm con đập thủy điện khổng lồ dùng cửa van thép siêu dày để giữ hàng tỷ mét khối nước. Khi cửa thép biến mất, những bức tường nước dữ dội tràn xuống vùng trũng buộc hàng triệu người sơ tán khẩn cấp lên đồi cao!",
+      "location": "open_world_tropical_beach",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "pushIn",
+      "lens": "ultraWide",
+      "camSpeed": 1.4,
+      "fx": [
+        "rain",
+        "ripples",
+        "shake"
+      ],
+      "sfx": [
+        "water",
+        "splash",
+        "rumble"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.52
+        },
+        {
+          "id": "hangxom",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "scared",
+          "facing": "right",
+          "moveTo": 0.78
+        }
+      ],
+      "beats": [
+        {
+          "at": "đập",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "shocked",
+          "sfx": "boom"
+        },
+        {
+          "at": "sơ",
+          "actor": "ban",
+          "pose": "run",
+          "expression": "terrified",
+          "sfx": "splash"
+        }
+      ],
+      "hud": {
+        "time": "12:00:00",
+        "money": "VỠ ĐẬP THỦY ĐIỆN!",
+        "bars": [
+          {
+            "label": "MỰC NƯỚC LŨ",
+            "value": 96,
+            "color": "#38bdf8"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Đúng giờ thứ mười lăm, dưới cơn mưa tro lúc hoàng hôn, bạn đứng trước ngã ba đường với lựa chọn sinh tồn quyết định chín tiếng cuối cùng: phương án A, bám lại rìa thành phố gần siêu thị đồ hộp kiếm thức ăn sẵn; hay phương án B, chạy lên ngôi làng nhà gỗ trên đồi cao nơi có suối nước sạch và hầm đất tránh bức xạ?",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "embers",
+        "dust",
+        "lensflare"
+      ],
+      "sfx": [
+        "wind",
+        "heartbeat"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.51
+        }
+      ],
+      "beats": [
+        {
+          "at": "phương",
+          "actor": "ban",
+          "pose": "lookL",
+          "expression": "worried",
+          "sfx": "tick"
+        },
+        {
+          "at": "làng",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined",
+          "zoom": 1.14,
+          "sfx": "riser"
+        }
+      ],
+      "choice": {
+        "prompt": "GIỜ THỨ 15 — BẠN CHỌN CÁCH NÀO?",
+        "optionA": "Bám siêu thị đồ hộp kiếm đồ ăn",
+        "optionB": "Lên làng nhà gỗ + hầm đất đồi cao!",
+        "picked": "B",
+        "revealAt": 4.2
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Bạn nhanh trí chọn phương án B! Vì đồ hộp trong siêu thị đều làm bằng vỏ thiếc và nhôm — khi vỏ hộp biến mất, thức ăn rơi lẫn lộn xuống sàn và nhanh chóng ôi thiu. Trong khi đó, những ngôi nhà gỗ mộng ghép truyền thống không dùng một chiếc đinh sắt nào trên đồi cao vẫn đứng vững chãi kỳ diệu giữa các cơn dư chấn!",
+      "location": "open_world_village",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust",
+        "bokeh"
+      ],
+      "sfx": [
+        "footsteps",
+        "wind"
+      ],
+      "transition": "wipePass",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "genius",
+          "facing": "right",
+          "moveTo": 0.39
+        },
+        {
+          "id": "nongdan",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "đồ",
+          "actor": "ban",
+          "pose": "talk",
+          "expression": "determined",
+          "sfx": "rustle"
+        },
+        {
+          "at": "vững",
+          "actor": "nongdan",
+          "pose": "hero",
+          "expression": "happy",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Giờ thứ mười tám: đêm tối sâu thẳm nhất lịch sử loài người buông xuống. Không đèn cao áp, không còi xe, không ánh sáng màn hình. Quanh đống lửa trại đốt bằng đá lửa trên sườn đồi, lần đầu tiên sau nhiều thập kỷ, con người thấy dải Ngân Hà vắt ngang bầu trời trong vắt và ngồi kể chuyện cho nhau nghe để xua nỗi sợ.",
+      "location": "open_world_camp_forest",
+      "light": "night",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": [
+        "fireflies",
+        "embers",
+        "bokeh"
+      ],
+      "sfx": [
+        "fire",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "sit",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.35
+        },
+        {
+          "id": "tiensi",
+          "x": 0.52,
+          "z": 0.55,
+          "pose": "sit",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.53
+        },
+        {
+          "id": "nongdan",
+          "x": 0.7,
+          "z": 0.55,
+          "pose": "sit",
+          "expression": "happy",
+          "facing": "left",
+          "moveTo": 0.69
+        }
+      ],
+      "beats": [
+        {
+          "at": "lửa",
+          "actor": "ban",
+          "pose": "sit",
+          "expression": "starstruck",
+          "sfx": "fire"
+        },
+        {
+          "at": "Ngân",
+          "actor": "tiensi",
+          "pose": "sit",
+          "expression": "love",
+          "sfx": "wind"
+        }
+      ],
+      "chapter": {
+        "badge": "GIỜ THỨ 18",
+        "title": "ĐÊM TỐI NHẤT LỊCH SỬ",
+        "style": "survival"
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Giờ thứ hai mươi hai: không khí bắt đầu loãng nhẹ và lạnh hẳn đi. Do trọng lực giảm ba mươi phần trăm suốt gần một ngày, một phần khí quyển phía trên dần thoát nhẹ ra vũ trụ, còn gió mặt trời liên tục bào mòn tầng ozon. Ai nấy nín thở đếm từng phút chờ đúng mốc hai mươi bốn giờ kết thúc!",
+      "location": "open_world_snow_mountain",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "snow",
+        "fogCrawl",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "wind",
+        "clock",
+        "heartbeat"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "shiver",
+          "expression": "frozenCold",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "hugSelf",
+          "expression": "frozenCold",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "lạnh",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "frozenCold",
+          "sfx": "wind"
+        },
+        {
+          "at": "đếm",
+          "actor": "hangxom",
+          "pose": "pray",
+          "expression": "worried",
+          "sfx": "tick"
+        }
+      ],
+      "hud": {
+        "time": "22:00:00",
+        "money": "CÒN 2 GIỜ!",
+        "bars": [
+          {
+            "label": "OXY KHÍ QUYỂN",
+            "value": 64,
+            "color": "#60a5fa"
+          },
+          {
+            "label": "TẦNG OZON",
+            "value": 42,
+            "color": "#f59e0b"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Giờ thứ hai mươi ba phút năm mươi chín! Chỉ còn sáu mươi giây nữa toàn bộ kim loại sẽ quay trở lại Trái Đất! Mọi người trên đồi ôm nhau reo hò mừng rỡ... nhưng ông tiến sĩ bỗng hét toáng lên: nằm rạp xuống bãi cỏ trống ngay, tránh xa mọi đống đổ nát và mặt đường nhựa lập tức!",
+      "location": "open_world_village",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.4,
+      "fx": [
+        "vignettePulse",
+        "shake"
+      ],
+      "sfx": [
+        "clock",
+        "tick",
+        "alarm"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "tiensi",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "accuse",
+          "expression": "terrified",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "hét",
+          "actor": "tiensi",
+          "pose": "protect",
+          "expression": "furious",
+          "zoom": 1.18,
+          "sfx": "alarm"
+        },
+        {
+          "at": "nằm",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "shocked",
+          "sfx": "gasp"
+        }
+      ],
+      "chapter": {
+        "badge": "23:59:00",
+        "title": "60 GIÂY CUỐI CÙNG!",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "NẰM RẠP XUỐNG NGAY!!",
+        "color": "#ef4444",
+        "target": "tiensi"
+      },
+      "quote": "tiensi"
+    },
+    {
+      "say": "Bạn nằm sấp xuống cỏ và chợt rùng mình nhận ra cú bẻ lái kinh hoàng nhất của vật lý! Nếu hàng trăm triệu tấn sắt thép, ô tô, dây cáp và lõi sắt Trái Đất đột ngột tái xuất hiện đúng tọa độ cũ sau hai mươi bốn giờ, chuyện gì xảy ra khi chỗ trống cũ giờ đã bị đất đá và cơ thể người chiếm mất?!",
+      "location": "open_world_camp_forest",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "dollyZoom",
+      "lens": "portrait",
+      "camSpeed": 1.35,
+      "fx": [
+        "vignettePulse",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "heartbeat",
+        "riser",
+        "sub"
+      ],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "lie",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.49
+        }
+      ],
+      "beats": [
+        {
+          "at": "rùng",
+          "actor": "ban",
+          "pose": "lie",
+          "expression": "mindBlown",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "chiếm",
+          "actor": "ban",
+          "pose": "lie",
+          "expression": "terrified",
+          "zoom": 1.18,
+          "sfx": "riser"
+        }
+      ],
+      "callout": {
+        "text": "HIỆN LẠI ĐÚNG CHỖ CŨ?!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "letterbox": true,
+      "dof": "subtle"
+    },
+    {
+      "say": "Đúng giây hai mươi bốn giờ không phút không giây: BÙM! Một tiếng chấn động vang khắp địa cầu khi lõi sắt khổng lồ tái lập ở tâm hành tinh, đẩy mạnh lớp đá vừa sụp xuống bật ngược trở ra tạo nên đợt sóng địa chấn rung chuyển cả lục địa! Trên mặt đất, hàng triệu xe cộ, khung thép và máy móc hiện hình rầm rộ giữa tiếng kim loại va đập chát chúa!",
+      "location": "open_world_city",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "crashZoom",
+      "lens": "ultraWide",
+      "camSpeed": 1.45,
+      "fx": [
+        "explosion",
+        "shockwave",
+        "flash",
+        "debris",
+        "shake"
+      ],
+      "sfx": [
+        "boom",
+        "crash",
+        "metal"
+      ],
+      "transition": "flash",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right",
+          "moveTo": 0.37
+        },
+        {
+          "id": "tiensi",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "shocked",
+          "facing": "left",
+          "moveTo": 0.63
+        }
+      ],
+      "beats": [
+        {
+          "at": "BÙM",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "terrified",
+          "zoom": 1.2,
+          "sfx": "boom"
+        },
+        {
+          "at": "chát",
+          "actor": "tiensi",
+          "pose": "shieldBlock",
+          "expression": "scared",
+          "sfx": "metal"
+        }
+      ],
+      "hud": {
+        "time": "24:00:00",
+        "money": "KIM LOẠI TRỞ LẠI!",
+        "bars": [
+          {
+            "label": "TRỌNG LỰC",
+            "value": 100,
+            "color": "#22c55e"
+          },
+          {
+            "label": "CHẤN ĐỘNG",
+            "value": 100,
+            "color": "#ef4444"
+          }
+        ]
+      },
+      "quote": "ban"
+    },
+    {
+      "say": "Trọng lực lập tức giật mạnh trở lại một trăm phần trăm! Những người đang đứng không kịp giữ thăng bằng bị kéo sụp xuống bãi cỏ, cảm giác như vừa cõng thêm nửa trọng lượng cơ thể trên vai. Đèn đường nhấp nháy chập chờn rồi tắt lịm vì lưới điện đứt gãy cần nhiều tháng sửa chữa.",
+      "location": "open_world_village",
+      "light": "dawn",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "dust",
+        "shake"
+      ],
+      "sfx": [
+        "impact",
+        "rustle"
+      ],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "collapse",
+          "expression": "shocked",
+          "facing": "right",
+          "moveTo": 0.37
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "sụp",
+          "actor": "hangxom",
+          "pose": "fall",
+          "expression": "disgusted",
+          "sfx": "impact"
+        },
+        {
+          "at": "tắt",
+          "actor": "ban",
+          "pose": "stand",
+          "expression": "worried",
+          "sfx": "sub"
+        }
+      ]
+    },
+    {
+      "say": "Khi ánh bình minh ngày hôm sau rọi qua tán rừng xuống ngôi làng gỗ bình yên, những dải cực quang chết người trên bầu trời dần tan biến — lá chắn từ trường của Trái Đất đã hoạt động trở lại, bảo vệ sự sống mong manh một lần nữa!",
+      "location": "open_world_village",
+      "light": "dawn",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [
+        "godrays",
+        "fireflies",
+        "bokeh"
+      ],
+      "sfx": [
+        "birds",
+        "wind"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "tiensi",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "bình",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "starstruck",
+          "sfx": "birds"
+        },
+        {
+          "at": "bảo",
+          "actor": "tiensi",
+          "pose": "hero",
+          "expression": "happy",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "say": "Bạn chậm rãi đứng dậy, nhặt chiếc chìa khóa đồng vừa xuất hiện lại trên thảm cỏ ướt sương và nhìn nó thật lâu. Chỉ hai mươi bốn giờ vắng bóng thứ vật chất tưởng chừng tầm thường ấy đã đủ khiến cả nền văn minh hàng nghìn năm gần như quay về con số không.",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.2,
+      "fx": [
+        "godrays",
+        "dust",
+        "bokeh"
+      ],
+      "sfx": [
+        "coins",
+        "birds"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.55,
+          "pose": "hold",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "key",
+          "moveTo": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "chìa",
+          "actor": "ban",
+          "pose": "inspect",
+          "expression": "surprised",
+          "sfx": "coins"
+        },
+        {
+          "at": "văn",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "neutral",
+          "sfx": "birds"
+        }
+      ]
+    },
+    {
+      "say": "Đôi khi thứ giữ cả thế giới vận hành mỗi ngày lại chính là những điều bình dị nhất ta cầm trên tay mà chưa từng để ý! Còn bạn, nếu sáng mai toàn bộ kim loại thật sự biến mất hai mươi bốn giờ, nhìn quanh phòng lúc này bạn còn lại đúng ba món đồ gì không làm từ kim loại để sống sót? Bình luận ngay bên dưới cho tớ xem nhé!",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "petals",
+        "godrays",
+        "bokeh"
+      ],
+      "sfx": [
+        "birds",
+        "whoosh"
+      ],
+      "transition": "dissolve",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "tiensi",
+          "x": 0.52,
+          "z": 0.55,
+          "pose": "pointUp",
+          "expression": "genius",
+          "facing": "right",
+          "moveTo": 0.53
+        },
+        {
+          "id": "hangxom",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "left",
+          "moveTo": 0.66
+        }
+      ],
+      "beats": [
+        {
+          "at": "phòng",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "starstruck",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "Bình",
+          "actor": "hangxom",
+          "pose": "cheer",
+          "expression": "laugh",
+          "sfx": "birds"
+        }
+      ],
+      "chapter": {
+        "badge": "CÂU HỎI CHO BẠN",
+        "title": "3 MÓN ĐỒ KHÔNG KIM LOẠI TRONG PHÒNG BẠN?",
+        "style": "twist"
+      },
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ — MỖI TỐI MỘT CHUYỆN!",
+        "sub": "Nhìn quanh phòng bạn: còn lại đúng 3 món đồ gì KHÔNG làm từ kim loại? Comment 👇",
+        "startAt": 1.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,4596 @@
+{
+  "title": "Sẽ Ra Sao Nếu Trọng Lực Biến Mất 24 Giờ — Bạn Có Sống Sót?",
+  "format": "16:9",
+  "voice": "ngoc-huyen-3.0-sieu-ngot",
+  "rate": "+0%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "thumbnail": {
+    "headlineWhite": "TRỌNG LỰC BIẾN MẤT",
+    "headlineAccent": "24 GIỜ?!",
+    "accentColor": "#ffe600",
+    "mode": "survival",
+    "location": "open_world_city",
+    "light": "sunset_crimson",
+    "grade": "teal_orange",
+    "badge": "0% TRỌNG LỰC!",
+    "callout": "BAY LÊN TRỜI?!",
+    "leftActor": "ban",
+    "rightActor": "tiensi",
+    "leftPose": "floatZeroG",
+    "rightPose": "pointUp",
+    "leftExpression": "terrified",
+    "rightExpression": "shocked"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#1e1b18",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "tiensi": {
+      "name": "Tiến Sĩ",
+      "color": "#0ea5e9",
+      "outfit": "labcoat",
+      "hair": "old",
+      "hairColor": "#e5e7eb",
+      "glasses": "round",
+      "skin": "#ffffff",
+      "build": "tall"
+    },
+    "hangxom": {
+      "name": "Hàng Xóm",
+      "color": "#f97316",
+      "outfit": "tshirt",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "phi": {
+      "name": "Phi Hành Gia",
+      "color": "#eab308",
+      "outfit": "spacesuit",
+      "hair": "short",
+      "hairColor": "#3b2314",
+      "skin": "#ffffff",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Sẽ ra sao nếu ngay giây phút này, trọng lực Trái Đất bỗng tắt phụt hoàn toàn trong đúng hai mươi bốn giờ? Khoan vội mừng vì được bay lượn như siêu nhân — vì ngay giây đầu tiên, cốc nước trên tay bạn và chính bạn sẽ bay thẳng lên đập vào trần nhà!",
+      "location": "open_world_livingroom",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "shockwave",
+        "dust"
+      ],
+      "sfx": [
+        "whoosh",
+        "boom"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 1.6,
+          "lift": 1.85,
+          "spin": 22
+        }
+      },
+      "props": [
+        {
+          "type": "coffee_table",
+          "x": 0.62,
+          "z": 0.52,
+          "scale": 0.9,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 1.6,
+              "y": 0
+            },
+            {
+              "at": 6.5,
+              "y": 210,
+              "rotate": 28
+            }
+          ]
+        },
+        {
+          "type": "chair",
+          "x": 0.28,
+          "z": 0.48,
+          "scale": 0.9,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 1.6,
+              "y": 0
+            },
+            {
+              "at": 6.5,
+              "y": 240,
+              "rotate": -35
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.46,
+          "z": 0.55,
+          "pose": "drink",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "cup",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.46,
+              "y": 0,
+              "rotate": 0
+            },
+            {
+              "at": 1.8,
+              "x": 0.46,
+              "y": 0,
+              "rotate": 0
+            },
+            {
+              "at": 4.2,
+              "x": 0.5,
+              "y": 195,
+              "rotate": -38
+            },
+            {
+              "at": 7.0,
+              "x": 0.52,
+              "y": 225,
+              "rotate": -54
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "tắt",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "shocked",
+          "dropHolding": true,
+          "sfx": "sub"
+        },
+        {
+          "at": "trần",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "terrified",
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Giây thứ hai — chiếc ghế sofa, bàn trà và cả tủ lạnh trong nhà đồng loạt nhấc bổng khỏi sàn gỗ, xoay chầm chậm giữa không trung như bên trong trạm vũ trụ!",
+      "location": "open_world_livingroom",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "matchCut",
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "rustle",
+        "whoosh"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 0,
+          "lift": 2.2,
+          "spin": 24
+        }
+      },
+      "props": [
+        {
+          "type": "sofa",
+          "x": 0.25,
+          "z": 0.45,
+          "scale": 0.9,
+          "y": 90,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0,
+              "rotate": 12
+            },
+            {
+              "at": 5.5,
+              "y": 180,
+              "rotate": 46
+            }
+          ]
+        },
+        {
+          "type": "fridge",
+          "x": 0.78,
+          "z": 0.42,
+          "scale": 0.85,
+          "y": 70,
+          "tiltZ": 14,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0,
+              "rotate": -8
+            },
+            {
+              "at": 5.5,
+              "y": 160,
+              "rotate": -38
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.52,
+          "z": 0.55,
+          "pose": "floatZeroG",
+          "expression": "mindBlown",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.52,
+              "y": 170,
+              "rotate": -28
+            },
+            {
+              "at": 5.0,
+              "x": 0.44,
+              "y": 210,
+              "rotate": 18
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "nhấc",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked"
+        },
+        {
+          "at": "xoay",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "say": "Ngay bên ngoài cửa sổ, con phố đông đúc biến thành khung cảnh siêu thực nhất lịch sử loài người. Hàng trăm ô tô đang chạy bỗng mất sạch lực bám mặt đường!",
+      "location": "open_world_city",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "speedlines",
+        "dust"
+      ],
+      "sfx": [
+        "horn",
+        "whoosh"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 1.2,
+          "lift": 2.4,
+          "spin": 15
+        }
+      },
+      "props": [
+        {
+          "type": "car",
+          "x": 0.18,
+          "z": 0.56,
+          "scale": 0.7,
+          "color": "#ef4444",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 1.5,
+              "x": 0.22,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "x": 0.4,
+              "y": 210,
+              "rotate": 25
+            }
+          ]
+        },
+        {
+          "type": "taxi",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.68,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 1.2,
+              "x": -0.1,
+              "y": 10
+            },
+            {
+              "at": 5.5,
+              "x": -0.2,
+              "y": 230,
+              "rotate": -28
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.18,
+          "z": 0.6,
+          "pose": "drive",
+          "expression": "shocked",
+          "facing": "right",
+          "rideProp": 0,
+          "lift": 45
+        }
+      ],
+      "beats": [
+        {
+          "at": "ô",
+          "actor": "hangxom",
+          "pose": "drive",
+          "expression": "shocked",
+          "sfx": "horn"
+        },
+        {
+          "at": "bám",
+          "actor": "hangxom",
+          "pose": "armsUp",
+          "expression": "terrified",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Còn những người đang chạy bộ trên vỉa hè thì sao? Chỉ cần một cú nhón gót bình thường, cơ bắp chân lập tức phóng họ bay vọt thẳng lên trời cao hơn hai mươi mét!",
+      "location": "open_world_park",
+      "light": "day",
+      "grade": "warm",
+      "framing": "vast",
+      "camera": "panUp",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "speedlines",
+        "dust"
+      ],
+      "sfx": [
+        "whoosh",
+        "wind"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.26,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "happy",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.26,
+              "y": 0,
+              "rotate": 0
+            },
+            {
+              "at": 1.5,
+              "x": 0.38,
+              "y": 20,
+              "rotate": -10
+            },
+            {
+              "at": 4.8,
+              "x": 0.72,
+              "y": 295,
+              "rotate": -32
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.65,
+          "z": 0.45,
+          "pose": "floatZeroG",
+          "expression": "shocked",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.65,
+              "y": 90,
+              "rotate": 15
+            },
+            {
+              "at": 5.0,
+              "x": 0.58,
+              "y": 250,
+              "rotate": 45
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "phóng",
+          "actor": "ban",
+          "pose": "flySuper",
+          "expression": "shocked",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "mét",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Nhìn xuống công viên — toàn bộ nước trong hồ và đài phun nước tách thành hàng nghìn khối cầu lung linh, lơ lửng dày đặc khắp bãi cỏ khiến anh hàng xóm phải bơi giữa không trung!",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "fx": [
+        "bubbles",
+        "sparkle"
+      ],
+      "sfx": [
+        "splash",
+        "water"
+      ],
+      "worldFx": {
+        "flood": {
+          "fromY": -0.2,
+          "toY": 1.55,
+          "at": 0.3,
+          "duration": 4.8,
+          "color": "#28a9e0"
+        }
+      },
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.32,
+          "z": 0.55,
+          "pose": "swim",
+          "expression": "surprised",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.32,
+              "y": 80,
+              "rotate": 25
+            },
+            {
+              "at": 5.5,
+              "x": 0.68,
+              "y": 165,
+              "rotate": 18
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.74,
+          "z": 0.5,
+          "pose": "treadWater",
+          "expression": "mindBlown",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.74,
+              "y": 110
+            },
+            {
+              "at": 5.5,
+              "x": 0.7,
+              "y": 150
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "cầu",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "surprised",
+          "sfx": "splash"
+        },
+        {
+          "at": "bơi",
+          "actor": "hangxom",
+          "pose": "swim",
+          "expression": "crazy"
+        }
+      ]
+    },
+    {
+      "say": "Bạn vội bám chặt vào một cành cây để khỏi bị trôi lên mây... thì ông tiến sĩ vật lý vừa leo dọc theo thân cột điện ngay bên cạnh vừa hét lớn: chui ngay vào nhà có mái bê tông lập tức!",
+      "location": "open_world_park",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "wind",
+        "gasp"
+      ],
+      "props": [
+        {
+          "type": "tree",
+          "x": 0.34,
+          "z": 0.52,
+          "scale": 1.1
+        },
+        {
+          "type": "ladder",
+          "x": 0.64,
+          "z": 0.52,
+          "scale": 1.1
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.56,
+          "pose": "climb",
+          "expression": "scared",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.38,
+              "y": 140
+            },
+            {
+              "at": 5.0,
+              "x": 0.38,
+              "y": 55
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.62,
+          "z": 0.56,
+          "pose": "climb",
+          "expression": "determined",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.62,
+              "y": 160
+            },
+            {
+              "at": 4.5,
+              "x": 0.62,
+              "y": 40
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "leo",
+          "actor": "tiensi",
+          "pose": "climb",
+          "expression": "angry"
+        },
+        {
+          "at": "nhà",
+          "actor": "tiensi",
+          "pose": "accuse",
+          "expression": "determined",
+          "sfx": "gasp"
+        }
+      ],
+      "quote": "tiensi"
+    },
+    {
+      "say": "Tại sao đứng ngoài trời lại nguy hiểm chí mạng? Bởi vì ngoài việc bạn tự đẩy mình bay lên, còn có một lực vô hình khủng khiếp hơn gấp trăm lần đang chờ sẵn ở phút thứ nhất!",
+      "location": "open_world_rooftop_sunset",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "pullOut",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "dust",
+        "dust"
+      ],
+      "sfx": [
+        "riser",
+        "wind"
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.4,
+          "z": 0.52,
+          "pose": "pointUp",
+          "expression": "worried",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.4,
+              "y": 25
+            },
+            {
+              "at": 5.0,
+              "x": 0.42,
+              "y": 55
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.62,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.62,
+              "y": 10
+            },
+            {
+              "at": 5.0,
+              "x": 0.6,
+              "y": 45
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "nguy",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "sfx": "riser"
+        },
+        {
+          "at": "nhất",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "shocked"
+        }
+      ]
+    },
+    {
+      "say": "Trái Đất vẫn đang tự quay quanh trục với vận tốc hơn một nghìn sáu trăm cây số một giờ ở xích đạo! Bình thường trọng lực ghì chặt mọi thứ xuống mặt đất như dây an toàn khổng lồ.",
+      "location": "space",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "fx": [
+        "stars"
+      ],
+      "sfx": [
+        "sub",
+        "whoosh"
+      ],
+      "props": [
+        {
+          "type": "earth",
+          "x": 0.48,
+          "z": 0.34,
+          "y": 135,
+          "scale": 1.65,
+          "moves": [
+            {
+              "at": 0,
+              "rotate": 0
+            },
+            {
+              "at": 6.5,
+              "rotate": 90
+            }
+          ]
+        },
+        {
+          "type": "spaceship",
+          "x": 0.18,
+          "z": 0.54,
+          "y": 215,
+          "scale": 0.56,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 6.5,
+              "x": 0.52,
+              "y": 45,
+              "rotate": 18
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "phi",
+          "x": 0.78,
+          "z": 0.62,
+          "pose": "floatZeroG",
+          "expression": "shocked",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.78,
+              "y": 140
+            },
+            {
+              "at": 6.5,
+              "x": 0.72,
+              "y": 180,
+              "rotate": -22
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "quay",
+          "actor": "phi",
+          "pose": "point",
+          "expression": "surprised"
+        },
+        {
+          "at": "ghì",
+          "actor": "phi",
+          "pose": "floatZeroG",
+          "expression": "shocked"
+        }
+      ]
+    },
+    {
+      "say": "Ngay khi sợi dây trọng lực đứt phăng, mọi vật không gắn sâu vào nền đá đều bị lực ly tâm hất văng theo đường tiếp tuyến ra khỏi mặt đất giống hệt giọt nước bắn khỏi bánh xe đang quay!",
+      "location": "space",
+      "light": "night",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "pullOut",
+      "lens": "ultraWide",
+      "camSpeed": 1.35,
+      "transition": "matchCut",
+      "fx": [
+        "speedlines",
+        "debris"
+      ],
+      "sfx": [
+        "whoosh",
+        "boom"
+      ],
+      "worldFx": {
+        "skyEvent": "meteorShower"
+      },
+      "props": [
+        {
+          "type": "earth",
+          "x": 0.35,
+          "z": 0.45,
+          "y": 120,
+          "scale": 1.5,
+          "moves": [
+            {
+              "at": 0,
+              "rotate": 0
+            },
+            {
+              "at": 6.0,
+              "rotate": 120
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "x": 0.48,
+          "z": 0.55,
+          "y": 170,
+          "scale": 0.6,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotate": 0
+            },
+            {
+              "at": 6.0,
+              "x": 0.48,
+              "y": 150,
+              "rotate": 180
+            }
+          ]
+        },
+        {
+          "type": "rock",
+          "x": 0.42,
+          "z": 0.6,
+          "y": 90,
+          "scale": 0.7,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 6.0,
+              "x": 0.52,
+              "y": 190,
+              "rotate": -140
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "phi",
+          "x": 0.78,
+          "z": 0.68,
+          "pose": "flySuper",
+          "expression": "terrified",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.55,
+              "y": 110,
+              "rotate": -15
+            },
+            {
+              "at": 6.0,
+              "x": 0.88,
+              "y": 250,
+              "rotate": -40
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "đứt",
+          "actor": "phi",
+          "pose": "shockJump",
+          "expression": "terrified",
+          "sfx": "boom"
+        },
+        {
+          "at": "bắn",
+          "actor": "phi",
+          "pose": "flySuper",
+          "expression": "crazy"
+        }
+      ]
+    },
+    {
+      "say": "Và khủng khiếp nhất chính là bầu khí quyển! Lớp không khí quanh Trái Đất vốn bị nén chặt nhờ trọng lực; nay mất lực hút, nó lập tức bung phồng lên và tràn thẳng vào khoảng chân không vũ trụ!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "dust",
+        "smoke",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "wind",
+        "rumble"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 0,
+          "lift": 2.6,
+          "spin": 28
+        }
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "barricade",
+          "expression": "terrified",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.36,
+              "y": 15
+            },
+            {
+              "at": 5.5,
+              "x": 0.44,
+              "y": 95,
+              "rotate": -22
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.64,
+              "y": 10
+            },
+            {
+              "at": 5.5,
+              "x": 0.58,
+              "y": 70,
+              "rotate": 18
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "bung",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "terrified",
+          "sfx": "wind"
+        },
+        {
+          "at": "tràn",
+          "actor": "tiensi",
+          "pose": "armsUp",
+          "expression": "shocked"
+        }
+      ]
+    },
+    {
+      "say": "Bạn vội nắm cổ áo anh hàng xóm kéo mạnh vào hành lang tòa nhà, đóng sầm cánh cửa kính chống bão lại ngay khi những chiếc biển quảng cáo và cành cây đang bay vù vù ngang cửa sổ!",
+      "location": "open_world_livingroom",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "transition": "wipePass",
+      "fx": [
+        "dust",
+        "shockwave"
+      ],
+      "sfx": [
+        "door",
+        "impact"
+      ],
+      "props": [
+        {
+          "type": "door",
+          "x": 0.78,
+          "z": 0.52,
+          "scale": 1.1
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.56,
+          "pose": "barricade",
+          "expression": "determined",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 40
+            },
+            {
+              "at": 2.8,
+              "x": 0.7,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.35,
+          "z": 0.54,
+          "pose": "floatZeroG",
+          "expression": "scared",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.65,
+              "y": 90
+            },
+            {
+              "at": 3.5,
+              "x": 0.35,
+              "y": 65
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "đóng",
+          "actor": "ban",
+          "pose": "barricade",
+          "expression": "angry",
+          "sfx": "door"
+        },
+        {
+          "at": "sầm",
+          "actor": "ban",
+          "pose": "push",
+          "expression": "determined",
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Ngoài bờ biển, cảnh tượng ở phút thứ mười còn rợn người hơn nữa. Không còn trọng lực ép xuống đáy đại dương, toàn bộ mặt nước biển bắt đầu phồng lên rồi tách từng mảng khổng lồ bay lên mây!",
+      "location": "open_world_tropical_beach",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "vast",
+      "camera": "panLeft",
+      "lens": "ultraWide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "bubbles",
+        "smoke",
+        "dust"
+      ],
+      "sfx": [
+        "water",
+        "rumble",
+        "splash"
+      ],
+      "worldFx": {
+        "flood": {
+          "fromY": 0.0,
+          "toY": 2.9,
+          "at": 0.2,
+          "duration": 5.5,
+          "color": "#146c94"
+        },
+        "zeroG": {
+          "at": 0.5,
+          "lift": 2.5,
+          "spin": 16
+        }
+      },
+      "props": [
+        {
+          "type": "sailboat",
+          "x": 0.32,
+          "z": 0.45,
+          "scale": 1.0,
+          "tiltZ": -18,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "y": 290,
+              "rotate": 35
+            }
+          ]
+        },
+        {
+          "type": "speedboat",
+          "x": 0.72,
+          "z": 0.52,
+          "scale": 0.95,
+          "tiltX": -20,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "y": 260,
+              "rotate": -40
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.72,
+          "z": 0.55,
+          "pose": "treadWater",
+          "expression": "terrified",
+          "facing": "left",
+          "rideProp": 1,
+          "lift": 55
+        }
+      ],
+      "beats": [
+        {
+          "at": "phồng",
+          "actor": "hangxom",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "splash"
+        },
+        {
+          "at": "mây",
+          "actor": "hangxom",
+          "pose": "floatZeroG",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Trở lại bên trong căn nhà, bạn nghĩ mình đã an toàn rồi đúng không? Đúng giờ thứ nhất, bạn vừa buông tay khỏi cánh cửa thì một sự cố vừa buồn cười vừa đáng sợ lập tức ập tới!",
+      "location": "open_world_livingroom",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "fx": [
+        "dust"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.55,
+          "pose": "push",
+          "expression": "happy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.22,
+              "y": 110,
+              "rotate": -10
+            },
+            {
+              "at": 3.0,
+              "x": 0.5,
+              "y": 155,
+              "rotate": -30
+            },
+            {
+              "at": 5.5,
+              "x": 0.5,
+              "y": 160,
+              "rotate": -12
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "buông",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "surprised"
+        },
+        {
+          "at": "tới",
+          "actor": "ban",
+          "pose": "treadWater",
+          "expression": "shocked",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "say": "Bạn trôi đúng vào chính giữa phòng khách — cách tường hai mét, cách sàn hai mét, cách trần cũng hai mét! Bạn vung tay đạp chân điên cuồng như đang bơi... nhưng cơ thể vẫn đứng im một chỗ giữa không trung!",
+      "location": "open_world_livingroom",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "matchCut",
+      "fx": [
+        "sweat"
+      ],
+      "sfx": [
+        "rustle",
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.5,
+          "z": 0.55,
+          "pose": "swim",
+          "expression": "crazy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.5,
+              "y": 165,
+              "rotate": 12
+            },
+            {
+              "at": 3.0,
+              "x": 0.5,
+              "y": 170,
+              "rotate": -18
+            },
+            {
+              "at": 6.0,
+              "x": 0.5,
+              "y": 165,
+              "rotate": 15
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.16,
+          "z": 0.55,
+          "pose": "climb",
+          "expression": "smug",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.16,
+              "y": 80
+            },
+            {
+              "at": 6.0,
+              "x": 0.16,
+              "y": 85
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "điên",
+          "actor": "ban",
+          "pose": "treadWater",
+          "expression": "crazy"
+        },
+        {
+          "at": "im",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "sweatSmile"
+        }
+      ]
+    },
+    {
+      "say": "Ông tiến sĩ mỉm cười ra hiệu xuống chân bạn — cởi ngay một chiếc giày ra và ném thật mạnh về phía bên trái! Theo định luật ba của Newton, phản lực lập tức đẩy ngược bạn lướt vèo sang bên phải chạm đúng tay nắm cửa!",
+      "location": "open_world_livingroom",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "matchCut",
+      "fx": [
+        "speedlines",
+        "sparkle"
+      ],
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "props": [
+        {
+          "type": "suitcase",
+          "x": 0.48,
+          "z": 0.56,
+          "y": 150,
+          "scale": 0.42,
+          "showAt": 1.8,
+          "moves": [
+            {
+              "at": 1.8,
+              "x": 0,
+              "y": 0,
+              "rotate": 0
+            },
+            {
+              "at": 4.2,
+              "x": -0.42,
+              "y": 40,
+              "rotate": -360
+            }
+          ]
+        },
+        {
+          "type": "door",
+          "x": 0.86,
+          "z": 0.52,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.5,
+          "z": 0.56,
+          "pose": "checkPocket",
+          "expression": "determined",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.5,
+              "y": 160,
+              "rotate": 0
+            },
+            {
+              "at": 1.8,
+              "x": 0.5,
+              "y": 160,
+              "rotate": -15
+            },
+            {
+              "at": 4.8,
+              "x": 0.8,
+              "y": 115,
+              "rotate": 24,
+              "facing": "right"
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "ném",
+          "actor": "ban",
+          "pose": "punch",
+          "expression": "determined",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "chạm",
+          "actor": "ban",
+          "pose": "openDoor",
+          "expression": "happy",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Thoát nạn xong, bạn thấy khát khô cổ và lướt vào bếp rót nước. Nhưng vừa nghiêng chai, nước chẳng thèm chảy xuống cốc — nó kết thành một quả cầu khổng lồ rung rinh trôi thẳng vào mặt bạn!",
+      "location": "open_world_cafe",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "fx": [
+        "bubbles",
+        "sparkle"
+      ],
+      "sfx": [
+        "splash",
+        "pop"
+      ],
+      "props": [
+        {
+          "type": "floating_crystal",
+          "x": 0.52,
+          "z": 0.58,
+          "y": 150,
+          "scale": 0.55,
+          "color": "#38bdf8",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": -0.1,
+              "y": -20
+            },
+            {
+              "at": 4.5,
+              "x": 0.08,
+              "y": 40,
+              "rotate": 90
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.56,
+          "pose": "drink",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "cup",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.36,
+              "y": 90,
+              "rotate": -12
+            },
+            {
+              "at": 4.8,
+              "x": 0.5,
+              "y": 135,
+              "rotate": 16
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "quả",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "dropHolding": true,
+          "sfx": "pop"
+        },
+        {
+          "at": "mặt",
+          "actor": "ban",
+          "pose": "swim",
+          "expression": "shocked",
+          "sfx": "splash"
+        }
+      ]
+    },
+    {
+      "say": "Bạn phải há miệng bơi đuổi theo từng giọt nước như cá đớp mồi, còn anh hàng xóm bên cạnh thử châm bếp nấu mì thì giật bắn mình — ngọn lửa không bốc thẳng lên trên mà vo tròn lại thành quả cầu lửa xanh rờn!",
+      "location": "open_world_cafe",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "matchCut",
+      "fx": [
+        "embers",
+        "bubbles"
+      ],
+      "sfx": [
+        "splash",
+        "whoosh"
+      ],
+      "props": [
+        {
+          "type": "stove_oven",
+          "x": 0.72,
+          "z": 0.5,
+          "scale": 0.95
+        },
+        {
+          "type": "floating_lantern",
+          "x": 0.72,
+          "z": 0.55,
+          "y": 150,
+          "scale": 0.65,
+          "color": "#38bdf8",
+          "float": true,
+          "glow": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.56,
+          "pose": "eat",
+          "expression": "happy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.28,
+              "y": 120
+            },
+            {
+              "at": 5.0,
+              "x": 0.42,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.62,
+          "z": 0.56,
+          "pose": "cook",
+          "expression": "shocked",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.62,
+              "y": 75
+            },
+            {
+              "at": 5.0,
+              "x": 0.56,
+              "y": 130,
+              "rotate": -20
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "giật",
+          "actor": "hangxom",
+          "pose": "shockJump",
+          "expression": "terrified",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "xanh",
+          "actor": "hangxom",
+          "pose": "floatZeroG",
+          "expression": "mindBlown"
+        }
+      ]
+    },
+    {
+      "say": "Bạn tò mò ngó sang sân vận động ngay gần nhà và bật cười trước cảnh tượng không tưởng — quả bóng đá vừa bị sút nhẹ đã bay thẳng một mạch lên mây mà chẳng bao giờ chịu rơi xuống lưới!",
+      "location": "open_world_school_track",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "panUp",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "speedlines"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ],
+      "props": [
+        {
+          "type": "floating_crystal",
+          "x": 0.36,
+          "z": 0.55,
+          "y": 20,
+          "scale": 0.4,
+          "color": "#f8fafc",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 1.6,
+              "x": 0.15,
+              "y": 40
+            },
+            {
+              "at": 4.5,
+              "x": 0.52,
+              "y": 360,
+              "rotate": 240
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.3,
+          "z": 0.56,
+          "pose": "kick",
+          "expression": "grin",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.28,
+              "y": 0
+            },
+            {
+              "at": 2.0,
+              "x": 0.34,
+              "y": 40
+            },
+            {
+              "at": 4.8,
+              "x": 0.24,
+              "y": 155,
+              "rotate": -45
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "sút",
+          "actor": "hangxom",
+          "pose": "kick",
+          "expression": "happy",
+          "sfx": "pop"
+        },
+        {
+          "at": "mây",
+          "actor": "hangxom",
+          "pose": "floatZeroG",
+          "expression": "shocked",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Bên trong siêu thị gần đó, toàn bộ kệ hàng nổ tung thành một cơn bão đồ ăn lơ lửng! Chai nước ngọt, hộp sữa, táo cam và bánh mì trôi kín đặc lối đi như một dải ngân hà thức ăn!",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "sparkle",
+        "dust"
+      ],
+      "sfx": [
+        "pop",
+        "rustle"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 0,
+          "lift": 1.9,
+          "spin": 24
+        }
+      },
+      "props": [
+        {
+          "type": "crate",
+          "x": 0.28,
+          "z": 0.5,
+          "y": 90,
+          "scale": 0.85,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.0,
+              "y": 160,
+              "rotate": 60
+            }
+          ]
+        },
+        {
+          "type": "vending_machine",
+          "x": 0.76,
+          "z": 0.46,
+          "y": 60,
+          "scale": 0.9,
+          "tiltZ": -14,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.0,
+              "y": 150,
+              "rotate": -30
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.48,
+          "z": 0.56,
+          "pose": "swim",
+          "expression": "grin",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.3,
+              "y": 110,
+              "rotate": 18
+            },
+            {
+              "at": 5.0,
+              "x": 0.66,
+              "y": 165,
+              "rotate": -12
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "bão",
+          "actor": "hangxom",
+          "pose": "eat",
+          "expression": "happy",
+          "sfx": "pop"
+        },
+        {
+          "at": "ăn",
+          "actor": "hangxom",
+          "pose": "swim",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Một sự cố dở khóc dở cười khác diễn ra trong tàu điện ngầm — đoàn tàu vừa hãm phanh ở nhà ga thì cả trăm hành khách không bám tay vịn lập tức bay lướt dọc suốt chiều dài toa tàu như cá lượn trong bể kính!",
+      "location": "open_world_subway_train",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "transition": "cut",
+      "fx": [
+        "speedlines"
+      ],
+      "sfx": [
+        "whoosh",
+        "horn"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.2,
+          "z": 0.56,
+          "pose": "flySuper",
+          "expression": "shocked",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.18,
+              "y": 120,
+              "rotate": 15
+            },
+            {
+              "at": 4.8,
+              "x": 0.78,
+              "y": 155,
+              "rotate": 25
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.45,
+          "z": 0.52,
+          "pose": "floatZeroG",
+          "expression": "terrified",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.35,
+              "y": 150,
+              "rotate": -30
+            },
+            {
+              "at": 4.8,
+              "x": 0.85,
+              "y": 130,
+              "rotate": 40
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "hãm",
+          "actor": "ban",
+          "pose": "flySuper",
+          "expression": "terrified",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "kính",
+          "actor": "hangxom",
+          "pose": "floatZeroG",
+          "expression": "crazy"
+        }
+      ]
+    },
+    {
+      "say": "Đến giờ thứ hai, chính cơ thể bạn bắt đầu lên tiếng. Bình thường trọng lực kéo máu dồn xuống hai chân, còn tim chỉ bơm ngược lên đầu. Khi trọng lực tắt, máu và dịch cơ thể lập tức dồn ứ lên mặt!",
+      "location": "open_world_hospital",
+      "light": "day",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "fx": [
+        "heartbeatEcg"
+      ],
+      "sfx": [
+        "heartbeat",
+        "suspense"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.56,
+          "pose": "facepalm",
+          "expression": "worried",
+          "facing": "front",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.48,
+              "y": 105
+            },
+            {
+              "at": 5.5,
+              "x": 0.48,
+              "y": 135,
+              "rotate": -10
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.74,
+          "z": 0.54,
+          "pose": "inspect",
+          "expression": "determined",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.74,
+              "y": 85
+            },
+            {
+              "at": 5.5,
+              "x": 0.68,
+              "y": 105
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "máu",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "shocked",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "mặt",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "scared"
+        }
+      ]
+    },
+    {
+      "say": "Mặt bạn sưng húp lên, mũi nghẹt cứng như bị cảm cúm nặng, còn hai chân teo nhỏ đi trông thấy. Đồng thời dịch trong tai trong trôi lơ lửng khiến bộ não hoàn toàn mất phương hướng không biết đâu là trần, đâu là sàn!",
+      "location": "open_world_hospital",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "orbit",
+      "camRoll": 18,
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "transition": "matchCut",
+      "fx": [
+        "vignettePulse"
+      ],
+      "sfx": [
+        "heartbeat",
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.56,
+          "pose": "floatZeroG",
+          "expression": "shocked",
+          "facing": "front",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.48,
+              "y": 140,
+              "rotate": 0
+            },
+            {
+              "at": 2.8,
+              "x": 0.46,
+              "y": 175,
+              "rotate": 115
+            },
+            {
+              "at": 5.8,
+              "x": 0.52,
+              "y": 150,
+              "rotate": 180
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "nghẹt",
+          "actor": "ban",
+          "pose": "rubEyes",
+          "expression": "shocked"
+        },
+        {
+          "at": "sàn",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "crazy"
+        }
+      ]
+    },
+    {
+      "say": "Bù lại có một điều thú vị xảy ra với cột sống — không còn bị trọng lực đè nén, các đĩa đệm giãn ra giúp bạn cao thêm tận ba đến năm phân chỉ sau vài tiếng đồng hồ!",
+      "location": "open_world_hospital",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "panUp",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "cut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "ding",
+        "pop"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.48,
+          "z": 0.56,
+          "pose": "flex",
+          "expression": "grin",
+          "facing": "front",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.48,
+              "y": 95,
+              "scale": 1.0
+            },
+            {
+              "at": 4.8,
+              "x": 0.48,
+              "y": 130,
+              "scale": 1.14
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.72,
+          "z": 0.54,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.72,
+              "y": 90
+            },
+            {
+              "at": 4.8,
+              "x": 0.72,
+              "y": 125
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "cao",
+          "actor": "ban",
+          "pose": "hero",
+          "expression": "cool",
+          "sfx": "ding"
+        },
+        {
+          "at": "đồng",
+          "actor": "hangxom",
+          "pose": "clap",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng nụ cười tắt lịm đúng giờ thứ ba! Toàn bộ nhà máy thủy điện ngừng quay vì nước không rơi từ trên cao xuống nữa; các nhà máy nhiệt điện cũng tê liệt vì hơi nước không tách nổi khỏi nước sôi!",
+      "location": "open_world_workshop",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "embers",
+        "smoke"
+      ],
+      "sfx": [
+        "alarm",
+        "metal"
+      ],
+      "worldFx": {
+        "blackoutAt": 3.0
+      },
+      "props": [
+        {
+          "type": "generator",
+          "x": 0.52,
+          "z": 0.48,
+          "scale": 1.15
+        },
+        {
+          "type": "emergency_beacon",
+          "x": 0.76,
+          "z": 0.48,
+          "scale": 1.0,
+          "glow": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.32,
+          "z": 0.56,
+          "pose": "fix",
+          "expression": "worried",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.32,
+              "y": 55
+            },
+            {
+              "at": 5.0,
+              "x": 0.36,
+              "y": 80
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngừng",
+          "actor": "tiensi",
+          "pose": "fixTurn",
+          "expression": "shocked",
+          "sfx": "alarm"
+        },
+        {
+          "at": "tê",
+          "actor": "tiensi",
+          "pose": "backAway",
+          "expression": "terrified",
+          "sfx": "sub"
+        }
+      ]
+    },
+    {
+      "say": "Bóng đèn trên trần nhấp nháy điên cuồng rồi tắt phụt hoàn toàn! Cả thành phố chìm vào bóng tối mịt mù, tiếng còi báo động tắt ngấm, chỉ còn ánh sáng đèn pin lờ mờ quét qua những món đồ đạc lơ lửng quanh đầu!",
+      "location": "open_world_livingroom",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "orbit",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "fx": [
+        "fogCrawl"
+      ],
+      "sfx": [
+        "sub",
+        "rustle"
+      ],
+      "worldFx": {
+        "blackoutAt": 1.2,
+        "zeroG": {
+          "at": 0,
+          "lift": 1.7,
+          "spin": 15
+        }
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.42,
+          "z": 0.56,
+          "pose": "flashlight",
+          "expression": "scared",
+          "facing": "right",
+          "holding": "flashlight_prop",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 110
+            },
+            {
+              "at": 5.5,
+              "x": 0.56,
+              "y": 135
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.72,
+          "z": 0.54,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.72,
+              "y": 130
+            },
+            {
+              "at": 5.5,
+              "x": 0.68,
+              "y": 155
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "tắt",
+          "actor": "ban",
+          "pose": "freeze",
+          "expression": "terrified",
+          "sfx": "sub"
+        },
+        {
+          "at": "pin",
+          "actor": "ban",
+          "pose": "flashlight",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Cùng lúc đó ở giờ thứ tư, một mối nguy thầm lặng đang bóp nghẹt sự sống — không khí bên ngoài đã loãng đi gần một nửa và lạnh buốt xuống dưới không độ C!",
+      "location": "open_world_snow_mountain",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "vast",
+      "camera": "pullOut",
+      "lens": "ultraWide",
+      "camSpeed": 1.25,
+      "transition": "dissolve",
+      "fx": [
+        "snow",
+        "dust",
+        "fogCrawl"
+      ],
+      "sfx": [
+        "wind",
+        "suspense"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 0,
+          "lift": 2.2,
+          "spin": 16
+        }
+      },
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.48,
+          "z": 0.56,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "front",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.48,
+              "y": 95
+            },
+            {
+              "at": 5.0,
+              "x": 0.48,
+              "y": 155,
+              "rotate": -14
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "loãng",
+          "actor": "hangxom",
+          "pose": "hugSelf",
+          "expression": "terrified",
+          "sfx": "wind"
+        },
+        {
+          "at": "buốt",
+          "actor": "hangxom",
+          "pose": "shiver",
+          "expression": "cry"
+        }
+      ]
+    },
+    {
+      "say": "Ông tiến sĩ lập tức dẫn bạn và anh hàng xóm đạp tường lướt thật nhanh xuống tầng hầm trú ẩn sâu dưới lòng đất — nơi duy nhất có cánh cửa thép kín khí giữ lại bầu oxy sống còn!",
+      "location": "open_world_bunker_shelter",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "camera": "tracking",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "transition": "wipePass",
+      "fx": [
+        "speedlines",
+        "dust"
+      ],
+      "sfx": [
+        "whoosh",
+        "footsteps"
+      ],
+      "props": [
+        {
+          "type": "blast_door_3d",
+          "x": 0.8,
+          "z": 0.48,
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.25,
+          "z": 0.56,
+          "pose": "flySuper",
+          "expression": "determined",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.18,
+              "y": 120,
+              "rotate": 20
+            },
+            {
+              "at": 4.8,
+              "x": 0.66,
+              "y": 70,
+              "rotate": 0
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.12,
+          "z": 0.54,
+          "pose": "flySuper",
+          "expression": "worried",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.05,
+              "y": 140,
+              "rotate": 22
+            },
+            {
+              "at": 4.8,
+              "x": 0.46,
+              "y": 90,
+              "rotate": 5
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "lướt",
+          "actor": "ban",
+          "pose": "flySuper",
+          "expression": "determined",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "oxy",
+          "actor": "tiensi",
+          "pose": "reach",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Tiến sĩ vươn người lao thẳng tới bảng điều khiển, ấn mạnh nút đỏ khóa chặt cánh cửa thép dày hai tấc ngay trước khi luồng gió lạnh cuối cùng rít qua khe cửa!",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "transition": "matchCut",
+      "fx": [
+        "embers",
+        "shockwave"
+      ],
+      "sfx": [
+        "metal",
+        "door",
+        "boom"
+      ],
+      "props": [
+        {
+          "type": "mystery_button_3d",
+          "x": 0.66,
+          "z": 0.54,
+          "scale": 0.95,
+          "glow": true
+        },
+        {
+          "type": "blast_door_3d",
+          "x": 0.84,
+          "z": 0.48,
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.44,
+          "z": 0.56,
+          "pose": "pressButton",
+          "expression": "determined",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.34,
+              "y": 60
+            },
+            {
+              "at": 2.4,
+              "x": 0.54,
+              "y": 25
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.22,
+          "z": 0.54,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.22,
+              "y": 95
+            },
+            {
+              "at": 4.5,
+              "x": 0.28,
+              "y": 75
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "ấn",
+          "actor": "tiensi",
+          "pose": "pressButton",
+          "expression": "angry",
+          "sfx": "metal"
+        },
+        {
+          "at": "khóa",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "sweatSmile",
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "say": "Trong lúc bạn thở phào bên trong hầm kín khí, hãy phóng camera ra ngoài không gian ở giờ thứ sáu để chứng kiến cú sốc vũ trụ! Không chỉ đồ đạc trên mặt đất bay lên — chính Mặt Trăng cũng đang bỏ rơi Trái Đất!",
+      "location": "space",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "pullOut",
+      "lens": "ultraWide",
+      "camSpeed": 1.25,
+      "transition": "dissolve",
+      "fx": [
+        "stars"
+      ],
+      "sfx": [
+        "sub",
+        "riser"
+      ],
+      "props": [
+        {
+          "type": "earth",
+          "x": 0.3,
+          "z": 0.45,
+          "y": 130,
+          "scale": 1.6,
+          "moves": [
+            {
+              "at": 0,
+              "rotate": 0
+            },
+            {
+              "at": 6.0,
+              "rotate": 70
+            }
+          ]
+        },
+        {
+          "type": "crater",
+          "x": 0.62,
+          "z": 0.42,
+          "y": 210,
+          "scale": 0.75,
+          "color": "#cbd5e1",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 6.0,
+              "x": 0.42,
+              "y": 140,
+              "rotate": 90
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "phi",
+          "x": 0.52,
+          "z": 0.68,
+          "pose": "pointUp",
+          "expression": "terrified",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.52,
+              "y": 90
+            },
+            {
+              "at": 6.0,
+              "x": 0.46,
+              "y": 125
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "Trăng",
+          "actor": "phi",
+          "pose": "point",
+          "expression": "shocked",
+          "sfx": "riser"
+        },
+        {
+          "at": "rơi",
+          "actor": "phi",
+          "pose": "jawDrop",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Không còn lực hấp dẫn giữ lại trên quỹ đạo, Mặt Trăng lập tức bay thẳng theo một đường thẳng tắp vào bóng tối sâu thẳm của hệ Mặt Trời với vận tốc một cây số mỗi giây!",
+      "location": "space",
+      "light": "horror_moon",
+      "grade": "cool",
+      "framing": "vast",
+      "camera": "panRight",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "matchCut",
+      "fx": [
+        "stars",
+        "speedlines"
+      ],
+      "sfx": [
+        "whoosh",
+        "sub"
+      ],
+      "worldFx": {
+        "skyEvent": "eclipse"
+      },
+      "props": [
+        {
+          "type": "voyager",
+          "x": 0.28,
+          "z": 0.52,
+          "y": 150,
+          "scale": 0.9,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "x": 0.55,
+              "y": 120,
+              "rotate": 65
+            }
+          ]
+        },
+        {
+          "type": "spaceship",
+          "x": 0.65,
+          "z": 0.45,
+          "y": 90,
+          "scale": 0.85,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "x": 0.35,
+              "y": 190,
+              "rotate": -30
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "phi",
+          "x": 0.42,
+          "z": 0.65,
+          "pose": "floatZeroG",
+          "expression": "mindBlown",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 110
+            },
+            {
+              "at": 5.5,
+              "x": 0.34,
+              "y": 145,
+              "rotate": -20
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "thẳng",
+          "actor": "phi",
+          "pose": "point",
+          "expression": "shocked",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "giây",
+          "actor": "phi",
+          "pose": "floatZeroG",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng điều đáng sợ nhất lại đang diễn ra ngay dưới chân chúng ta vào giờ thứ tám! Lõi Trái Đất bình thường chịu áp suất nén khủng khiếp hàng triệu khí quyển nhờ sức nặng khổng lồ của lớp đá phía trên.",
+      "location": "open_world_cyber_lab",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "scanlines"
+      ],
+      "sfx": [
+        "rumble",
+        "suspense"
+      ],
+      "props": [
+        {
+          "type": "earth",
+          "x": 0.5,
+          "z": 0.5,
+          "y": 140,
+          "scale": 0.95,
+          "glow": true,
+          "moves": [
+            {
+              "at": 0,
+              "scale": 1.0,
+              "rotate": 0
+            },
+            {
+              "at": 5.5,
+              "scale": 1.22,
+              "rotate": 75
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.28,
+          "z": 0.56,
+          "pose": "point",
+          "expression": "genius",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.28,
+              "y": 65
+            },
+            {
+              "at": 5.5,
+              "x": 0.32,
+              "y": 80
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.72,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "shocked",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.72,
+              "y": 75
+            },
+            {
+              "at": 5.5,
+              "x": 0.68,
+              "y": 95
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "nén",
+          "actor": "tiensi",
+          "pose": "pointBrain",
+          "expression": "determined",
+          "sfx": "rumble"
+        },
+        {
+          "at": "trên",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Khi trọng lực biến mất, không còn gì đè xuống lớp vỏ đá nóng chảy nữa! Sức nén khổng lồ từ tâm Trái Đất bung bật ra như chiếc lò xo bị tháo chốt, làm nứt toác các mảng lục địa và đánh thức hàng loạt siêu núi lửa!",
+      "location": "open_world_prehistoric_wild",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "arcLeft",
+      "lens": "ultraWide",
+      "camSpeed": 1.35,
+      "camShake": "earthquake",
+      "transition": "cut",
+      "fx": [
+        "embers",
+        "smoke",
+        "cracks",
+        "debris"
+      ],
+      "sfx": [
+        "boom",
+        "rumble",
+        "crash"
+      ],
+      "worldFx": {
+        "quake": {
+          "at": 0,
+          "intensity": 0.28
+        },
+        "zeroG": {
+          "at": 0.5,
+          "lift": 2.4,
+          "spin": 20
+        },
+        "skyEvent": "redSun"
+      },
+      "props": [
+        {
+          "type": "volcano_peak",
+          "x": 0.52,
+          "z": 0.35,
+          "scale": 1.35
+        },
+        {
+          "type": "boulder_cluster",
+          "x": 0.28,
+          "z": 0.52,
+          "scale": 0.9,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "y": 240,
+              "rotate": 85
+            }
+          ]
+        },
+        {
+          "type": "boulder_cluster",
+          "x": 0.76,
+          "z": 0.5,
+          "scale": 0.85,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0
+            },
+            {
+              "at": 5.5,
+              "y": 280,
+              "rotate": -75
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.44,
+          "z": 0.62,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.44,
+              "y": 40
+            },
+            {
+              "at": 5.5,
+              "x": 0.38,
+              "y": 145,
+              "rotate": -22
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "bung",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "terrified",
+          "sfx": "boom"
+        },
+        {
+          "at": "lửa",
+          "actor": "ban",
+          "pose": "floatZeroG",
+          "expression": "crazy",
+          "sfx": "crash"
+        }
+      ]
+    },
+    {
+      "say": "Quay trở lại căn hầm trú ẩn ở giờ thứ mười — anh hàng xóm vừa nhắm mắt thả lỏng cơ thể định chợp mắt thì chỉ một nhịp thở ra mạnh đã đủ đẩy anh trôi thẳng sang đầu hầm bên kia, cụng đầu côm cốp vào ống thông gió đang quay!",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "transition": "matchCut",
+      "fx": [
+        "comicBam"
+      ],
+      "sfx": [
+        "whoosh",
+        "impact"
+      ],
+      "props": [
+        {
+          "type": "bunker_vent_fan",
+          "x": 0.82,
+          "z": 0.54,
+          "y": 170,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.24,
+          "z": 0.56,
+          "pose": "floatZeroG",
+          "expression": "sleepy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.24,
+              "y": 150,
+              "rotate": -75
+            },
+            {
+              "at": 3.4,
+              "x": 0.72,
+              "y": 175,
+              "rotate": -82
+            },
+            {
+              "at": 4.8,
+              "x": 0.62,
+              "y": 145,
+              "rotate": -20
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.42,
+          "z": 0.52,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 90
+            },
+            {
+              "at": 5.0,
+              "x": 0.44,
+              "y": 100
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "cụng",
+          "actor": "hangxom",
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "sfx": "impact"
+        },
+        {
+          "at": "gió",
+          "actor": "ban",
+          "pose": "laughBelly",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng ngay cả khi ngủ, còn một hiểm họa vô hình mà ít ai nghĩ tới — không có đối lưu khí, luồng khí các-bô-níc bạn thở ra sẽ không bay đi mà tụ thành đám mây ngạt ngay trước mũi!",
+      "location": "open_world_bunker_shelter",
+      "light": "noir_detective",
+      "grade": "cool",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "fx": [
+        "smoke",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "suspense",
+        "heartbeat"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.44,
+          "z": 0.58,
+          "pose": "hugSelf",
+          "expression": "shocked",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.44,
+              "y": 115
+            },
+            {
+              "at": 5.0,
+              "x": 0.44,
+              "y": 120
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "point",
+          "expression": "worried",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.68,
+              "y": 100
+            },
+            {
+              "at": 5.0,
+              "x": 0.64,
+              "y": 115
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "mây",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "scared",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "mũi",
+          "actor": "tiensi",
+          "pose": "pressButton",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Đó là lý do trên Trạm Vũ Trụ Quốc Tế, quạt thông gió phải chạy suốt hai mươi bốn trên hai mươi bốn giờ! Bạn vội bật chiếc quạt chạy bằng ắc quy dự phòng để thổi tan đám khí đọng quanh mặt!",
+      "location": "open_world_bunker_shelter",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "arcRight",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "matchCut",
+      "fx": [
+        "dust",
+        "sparkle"
+      ],
+      "sfx": [
+        "whoosh",
+        "ding"
+      ],
+      "props": [
+        {
+          "type": "bunker_vent_fan",
+          "x": 0.68,
+          "z": 0.54,
+          "y": 120,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.46,
+          "z": 0.56,
+          "pose": "pressButton",
+          "expression": "determined",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 105
+            },
+            {
+              "at": 2.8,
+              "x": 0.54,
+              "y": 115
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "bật",
+          "actor": "ban",
+          "pose": "pressButton",
+          "expression": "happy",
+          "sfx": "ding"
+        },
+        {
+          "at": "tan",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "sweatSmile",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "say": "Giờ thứ mười hai — nhìn qua ô kính dày của hầm trú ẩn, bạn không tin nổi vào mắt mình. Trên bầu trời đen kịt vì khí quyển đã mỏng tang, ánh sao hiện ra dày đặc ngay giữa ban ngày!",
+      "location": "open_world_desert_island",
+      "light": "fantasy_aurora",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "panUp",
+      "lens": "ultraWide",
+      "camSpeed": 1.2,
+      "transition": "dissolve",
+      "fx": [
+        "stars"
+      ],
+      "sfx": [
+        "wind",
+        "suspense"
+      ],
+      "worldFx": {
+        "skyEvent": "aurora",
+        "zeroG": {
+          "at": 0,
+          "lift": 1.9,
+          "spin": 14
+        }
+      },
+      "props": [
+        {
+          "type": "telescope_3d",
+          "x": 0.62,
+          "z": 0.54,
+          "scale": 1.1
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.46,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "mindBlown",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.46,
+              "y": 65
+            },
+            {
+              "at": 5.5,
+              "x": 0.48,
+              "y": 85
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "tin",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        },
+        {
+          "at": "ngày",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "say": "Giờ thứ mười sáu — trong căn hầm, anh hàng xóm bỗng thấy bụng đói cồn cào nên bẻ một miếng bánh mì khô... và lập tức hàng trăm vụn bánh nhỏ bay tứ tung khắp hầm như bụi sao, chỉ chực chui tọt vào mắt và mũi!",
+      "location": "open_world_bunker_shelter",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "transition": "cut",
+      "fx": [
+        "dust",
+        "sparkle"
+      ],
+      "sfx": [
+        "rustle",
+        "pop"
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.42,
+          "z": 0.56,
+          "pose": "eat",
+          "expression": "happy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.42,
+              "y": 95
+            },
+            {
+              "at": 5.0,
+              "x": 0.46,
+              "y": 110
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "facepalm",
+          "expression": "angry",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.68,
+              "y": 90
+            },
+            {
+              "at": 5.0,
+              "x": 0.66,
+              "y": 100
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "tứ",
+          "actor": "hangxom",
+          "pose": "rubEyes",
+          "expression": "shocked",
+          "sfx": "pop"
+        },
+        {
+          "at": "mũi",
+          "actor": "tiensi",
+          "pose": "slapForehead",
+          "expression": "angry"
+        }
+      ]
+    },
+    {
+      "say": "Đó là bí mật thật một trăm phần trăm của NASA — phi hành gia bị cấm tuyệt đối mang bánh mì giòn lên vũ trụ vì vụn bánh có thể bay vào bảng mạch gây chập cháy! Thay vào đó, họ chỉ ăn bánh tráng mềm cuộn chặt!",
+      "location": "open_world_bunker_shelter",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "matchCut",
+      "fx": [
+        "embers"
+      ],
+      "sfx": [
+        "ding",
+        "pop"
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.38,
+          "z": 0.56,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.38,
+              "y": 85
+            },
+            {
+              "at": 5.0,
+              "x": 0.42,
+              "y": 95
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "eat",
+          "expression": "happy",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.64,
+              "y": 95
+            },
+            {
+              "at": 5.0,
+              "x": 0.62,
+              "y": 105
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "cháy",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "pop"
+        },
+        {
+          "at": "chặt",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "grin",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Bạn nhìn đồng hồ đeo tay — đã qua mười tám tiếng, chỉ còn sáu tiếng nữa là trọng lực quay trở lại! Anh hàng xóm mừng rỡ nhảy cẫng lên... và lại đập đầu một cú đau điếng vào trần hầm!",
+      "location": "open_world_bunker_shelter",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "transition": "matchCut",
+      "fx": [
+        "comicBam"
+      ],
+      "sfx": [
+        "tick",
+        "impact"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "checkWatch",
+          "expression": "happy",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.34,
+              "y": 85
+            },
+            {
+              "at": 5.0,
+              "x": 0.36,
+              "y": 95
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.64,
+              "y": 60,
+              "rotate": 0
+            },
+            {
+              "at": 2.4,
+              "x": 0.64,
+              "y": 225,
+              "rotate": -22
+            },
+            {
+              "at": 4.8,
+              "x": 0.62,
+              "y": 165,
+              "rotate": 14
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "mừng",
+          "actor": "hangxom",
+          "pose": "cheer",
+          "expression": "laugh",
+          "sfx": "ding"
+        },
+        {
+          "at": "đập",
+          "actor": "hangxom",
+          "pose": "slapForehead",
+          "expression": "shocked",
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng ông tiến sĩ không hề cười! Ông chỉ tay lên màn hình radar theo dõi bầu khí quyển và nói ra sự thật khiến sống lưng cả hai lạnh toát: sống sót qua hai mươi bốn giờ mất trọng lực đã khó — nhưng khoảnh khắc trọng lực BẬT LẠI còn nguy hiểm gấp mười lần!",
+      "location": "open_world_cyber_lab",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "transition": "cut",
+      "fx": [
+        "vignettePulse",
+        "scanlines"
+      ],
+      "sfx": [
+        "gasp",
+        "riser"
+      ],
+      "props": [
+        {
+          "type": "countdown_wall_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.15
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.34,
+              "y": 75
+            },
+            {
+              "at": 5.5,
+              "x": 0.38,
+              "y": 80
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.66,
+          "z": 0.56,
+          "pose": "freeze",
+          "expression": "terrified",
+          "facing": "left",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.66,
+              "y": 85
+            },
+            {
+              "at": 5.5,
+              "x": 0.66,
+              "y": 90
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "lạnh",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "terrified",
+          "sfx": "gasp"
+        },
+        {
+          "at": "mười",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "angry",
+          "sfx": "riser"
+        }
+      ],
+      "quote": "tiensi"
+    },
+    {
+      "say": "Hãy tưởng tượng mọi thứ đang lơ lửng trên bầu trời lúc này! Hàng triệu ô tô, xe buýt, tàu biển, hàng tỷ tấn nước đại dương và hàng triệu tảng đá núi lửa đang treo lơ lửng ở độ cao từ vài trăm mét tới vài cây số!",
+      "location": "open_world_city",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "vast",
+      "camera": "panUp",
+      "lens": "ultraWide",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "fx": [
+        "smoke",
+        "debris"
+      ],
+      "sfx": [
+        "rumble",
+        "suspense"
+      ],
+      "worldFx": {
+        "zeroG": {
+          "at": 0,
+          "lift": 3.4,
+          "spin": 12
+        },
+        "skyEvent": "redSun"
+      },
+      "props": [
+        {
+          "type": "car",
+          "x": 0.25,
+          "z": 0.5,
+          "y": 240,
+          "scale": 0.9,
+          "color": "#ef4444",
+          "tiltZ": 22,
+          "float": true
+        },
+        {
+          "type": "city_bus",
+          "x": 0.52,
+          "z": 0.45,
+          "y": 290,
+          "scale": 0.85,
+          "tiltX": -15,
+          "float": true
+        },
+        {
+          "type": "sailboat",
+          "x": 0.78,
+          "z": 0.48,
+          "y": 260,
+          "scale": 0.85,
+          "tiltZ": -25,
+          "float": true
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.48,
+          "z": 0.62,
+          "pose": "pointUp",
+          "expression": "terrified",
+          "facing": "right",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.48,
+              "y": 70
+            },
+            {
+              "at": 5.5,
+              "x": 0.48,
+              "y": 85
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "triệu",
+          "actor": "tiensi",
+          "pose": "armsUp",
+          "expression": "shocked"
+        },
+        {
+          "at": "số",
+          "actor": "tiensi",
+          "pose": "pointUp",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Chưa dừng ở đó! Ngay bên trong căn hầm, nếu bạn đang lơ lửng sát trần nhà cao ba mét khi trọng lực bật lại, bạn sẽ rơi tự do đập thẳng lưng xuống nền bê tông cứng ngắc!",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panDown",
+      "lens": "wide",
+      "camSpeed": 1.3,
+      "transition": "cut",
+      "fx": [
+        "shockwave"
+      ],
+      "sfx": [
+        "alarm",
+        "tick"
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.52,
+          "z": 0.56,
+          "pose": "floatZeroG",
+          "expression": "terrified",
+          "facing": "front",
+          "float": true,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.52,
+              "y": 225,
+              "rotate": -75
+            },
+            {
+              "at": 5.0,
+              "x": 0.52,
+              "y": 230,
+              "rotate": -80
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.25,
+          "z": 0.55,
+          "pose": "pointDown",
+          "expression": "angry",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.25,
+              "y": 30
+            },
+            {
+              "at": 5.0,
+              "x": 0.28,
+              "y": 15
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "trần",
+          "actor": "hangxom",
+          "pose": "jawDrop",
+          "expression": "terrified",
+          "sfx": "alarm"
+        },
+        {
+          "at": "ngắc",
+          "actor": "tiensi",
+          "pose": "pointDown",
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "say": "Giờ thứ hai mươi ba phút năm mươi tám! Chỉ còn hai phút cuối cùng! Ba người lập tức kéo tất cả đệm ngủ, gối bông và ghế sofa trải kín giữa sàn hầm rồi bám chặt vào chân giường sát mặt đất!",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "warm",
+      "framing": "wide",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "transition": "matchCut",
+      "fx": [
+        "speedlines",
+        "dust"
+      ],
+      "sfx": [
+        "tick",
+        "rustle"
+      ],
+      "props": [
+        {
+          "type": "sofa",
+          "x": 0.5,
+          "z": 0.52,
+          "scale": 1.15,
+          "moves": [
+            {
+              "at": 0,
+              "y": 160,
+              "rotate": 25
+            },
+            {
+              "at": 3.5,
+              "y": 0,
+              "rotate": 0
+            }
+          ]
+        },
+        {
+          "type": "bed",
+          "x": 0.24,
+          "z": 0.5,
+          "scale": 0.95,
+          "moves": [
+            {
+              "at": 0,
+              "y": 130,
+              "rotate": -18
+            },
+            {
+              "at": 3.5,
+              "y": 0,
+              "rotate": 0
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.5,
+          "z": 0.56,
+          "pose": "swim",
+          "expression": "determined",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.5,
+              "y": 210,
+              "rotate": 45
+            },
+            {
+              "at": 3.8,
+              "x": 0.5,
+              "y": 20,
+              "rotate": 0
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.72,
+          "z": 0.56,
+          "pose": "swim",
+          "expression": "scared",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.72,
+              "y": 220,
+              "rotate": -45
+            },
+            {
+              "at": 3.8,
+              "x": 0.64,
+              "y": 15,
+              "rotate": 0
+            }
+          ]
+        },
+        {
+          "id": "tiensi",
+          "x": 0.26,
+          "z": 0.56,
+          "pose": "cower",
+          "expression": "determined",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.26,
+              "y": 120
+            },
+            {
+              "at": 3.5,
+              "x": 0.26,
+              "y": 10
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "trải",
+          "actor": "ban",
+          "pose": "push",
+          "expression": "determined",
+          "sfx": "rustle"
+        },
+        {
+          "at": "bám",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "scared",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "say": "Mười giây cuối cùng! Bạn nắm chặt tay vịn giường, hít một hơi thật sâu, nín thở đếm ngược cùng tiến sĩ... năm, bốn, ba, hai, một!",
+      "location": "open_world_bunker_shelter",
+      "light": "noir_detective",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "portrait",
+      "camSpeed": 1.35,
+      "transition": "cut",
+      "fx": [
+        "heartbeatEcg",
+        "vignettePulse"
+      ],
+      "sfx": [
+        "heartbeat",
+        "tick",
+        "riser"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.58,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right"
+        },
+        {
+          "id": "tiensi",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "cower",
+          "expression": "determined",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "nín",
+          "actor": "ban",
+          "pose": "hugSelf",
+          "expression": "scared",
+          "sfx": "heartbeat"
+        },
+        {
+          "at": "một",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "terrified",
+          "zoom": 1.18,
+          "sfx": "riser"
+        }
+      ]
+    },
+    {
+      "say": "BÙM! Đúng mốc hai mươi bốn giờ, sức hút vô hình của Trái Đất lập tức giật mạnh trở lại một trăm phần trăm! Toàn bộ cơ thể bạn bị ép dí xuống tấm đệm dày như vừa bị một người khổng lồ đặt tay lên lưng!",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.4,
+      "camShake": "impact",
+      "transition": "cut",
+      "fx": [
+        "shockwave",
+        "dust",
+        "shake"
+      ],
+      "sfx": [
+        "boom",
+        "impact",
+        "crash"
+      ],
+      "worldFx": {
+        "quake": {
+          "at": 0,
+          "intensity": 0.32
+        }
+      },
+      "props": [
+        {
+          "type": "sofa",
+          "x": 0.5,
+          "z": 0.52,
+          "scale": 1.15
+        },
+        {
+          "type": "crate",
+          "x": 0.78,
+          "z": 0.52,
+          "scale": 0.85,
+          "moves": [
+            {
+              "at": 0,
+              "y": 240,
+              "rotate": 35
+            },
+            {
+              "at": 0.7,
+              "y": 0,
+              "rotate": 0
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.44,
+          "z": 0.56,
+          "pose": "collapse",
+          "expression": "shocked",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.44,
+              "y": 75
+            },
+            {
+              "at": 0.5,
+              "x": 0.44,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "hangxom",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "collapse",
+          "expression": "shocked",
+          "facing": "left",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.64,
+              "y": 95
+            },
+            {
+              "at": 0.55,
+              "x": 0.64,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "BÙM",
+          "actor": "ban",
+          "pose": "collapse",
+          "expression": "terrified",
+          "sfx": "boom"
+        },
+        {
+          "at": "đệm",
+          "actor": "hangxom",
+          "pose": "lie",
+          "expression": "shocked",
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Bên ngoài mặt đất, một trận mưa thiên thạch nhân tạo trút xuống ầm ầm! Hàng triệu ô tô, xe buýt và đồ đạc từ trên không lao thẳng xuống đường phố tạo ra những tiếng va đập chấn động khắp thành phố!",
+      "location": "open_world_city",
+      "light": "overcast",
+      "grade": "teal_orange",
+      "framing": "vast",
+      "camera": "pullOut",
+      "lens": "ultraWide",
+      "camSpeed": 1.35,
+      "camShake": "earthquake",
+      "transition": "cut",
+      "fx": [
+        "debris",
+        "smoke",
+        "shockwave",
+        "cracks"
+      ],
+      "sfx": [
+        "crash",
+        "boom",
+        "metal"
+      ],
+      "worldFx": {
+        "quake": {
+          "at": 0,
+          "intensity": 0.35
+        }
+      },
+      "props": [
+        {
+          "type": "car",
+          "x": 0.26,
+          "z": 0.54,
+          "scale": 0.75,
+          "color": "#ef4444",
+          "tiltZ": 18,
+          "moves": [
+            {
+              "at": 0,
+              "y": 340,
+              "rotate": 45
+            },
+            {
+              "at": 1.4,
+              "y": 0,
+              "rotate": 12
+            }
+          ]
+        },
+        {
+          "type": "taxi",
+          "x": 0.54,
+          "z": 0.5,
+          "scale": 0.75,
+          "tiltX": -15,
+          "moves": [
+            {
+              "at": 0,
+              "y": 390,
+              "rotate": -30
+            },
+            {
+              "at": 2.0,
+              "y": 0,
+              "rotate": -15
+            }
+          ]
+        },
+        {
+          "type": "city_bus",
+          "x": 0.78,
+          "z": 0.46,
+          "scale": 0.72,
+          "tiltZ": -12,
+          "moves": [
+            {
+              "at": 0,
+              "y": 420,
+              "rotate": 25
+            },
+            {
+              "at": 2.6,
+              "y": 0,
+              "rotate": 8
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.42,
+          "z": 0.64,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "trút",
+          "actor": "ban",
+          "pose": "cower",
+          "expression": "terrified",
+          "sfx": "crash"
+        },
+        {
+          "at": "chấn",
+          "actor": "ban",
+          "pose": "collapse",
+          "expression": "shocked",
+          "sfx": "boom"
+        }
+      ]
+    },
+    {
+      "say": "Và ngay sau đó, hàng tỷ tấn nước đại dương từng bay lên mây nay đổ ập ngược trở xuống tạo thành trận đại hồng thủy dữ dội nhất hành tinh, cuốn trôi mọi bờ biển trong cơn mưa như trút nước!",
+      "location": "open_world_tropical_beach",
+      "light": "overcast",
+      "grade": "cool",
+      "framing": "vast",
+      "camera": "panRight",
+      "lens": "ultraWide",
+      "camSpeed": 1.3,
+      "camShake": "impact",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "smoke",
+        "ripples"
+      ],
+      "sfx": [
+        "splash",
+        "thunder",
+        "water"
+      ],
+      "worldFx": {
+        "flood": {
+          "fromY": 2.6,
+          "toY": 0.25,
+          "at": 0,
+          "duration": 4.2,
+          "color": "#155e75"
+        }
+      },
+      "props": [
+        {
+          "type": "sailboat",
+          "x": 0.35,
+          "z": 0.48,
+          "scale": 1.0,
+          "moves": [
+            {
+              "at": 0,
+              "y": 290,
+              "rotate": -28
+            },
+            {
+              "at": 1.8,
+              "y": 0,
+              "rotate": 5
+            }
+          ]
+        },
+        {
+          "type": "speedboat",
+          "x": 0.72,
+          "z": 0.52,
+          "scale": 0.95,
+          "moves": [
+            {
+              "at": 0,
+              "y": 320,
+              "rotate": 35
+            },
+            {
+              "at": 2.3,
+              "y": 0,
+              "rotate": -6
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "hangxom",
+          "x": 0.5,
+          "z": 0.62,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.25,
+              "y": 0
+            },
+            {
+              "at": 4.5,
+              "x": 0.75,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "đổ",
+          "actor": "hangxom",
+          "pose": "run",
+          "expression": "terrified",
+          "sfx": "splash"
+        },
+        {
+          "at": "trút",
+          "actor": "hangxom",
+          "pose": "cower",
+          "expression": "scared",
+          "sfx": "thunder"
+        }
+      ]
+    },
+    {
+      "say": "Ông tiến sĩ mở van cân bằng áp suất rồi đẩy nặng nề cánh cửa hầm thép hé mở. Một tia nắng bình minh vàng óng ả rọi thẳng vào trong xua tan bóng tối!",
+      "location": "open_world_bunker_shelter",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "arcLeft",
+      "lens": "standard",
+      "camSpeed": 1.15,
+      "transition": "matchCut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "door",
+        "metal"
+      ],
+      "props": [
+        {
+          "type": "blast_door_3d",
+          "x": 0.78,
+          "z": 0.5,
+          "scale": 1.05,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0
+            },
+            {
+              "at": 3.5,
+              "x": 0.14
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "tiensi",
+          "x": 0.58,
+          "z": 0.56,
+          "pose": "openDoor",
+          "expression": "happy",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.54,
+              "y": 0
+            },
+            {
+              "at": 3.8,
+              "x": 0.66,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.56,
+          "pose": "walk",
+          "expression": "happy",
+          "facing": "right",
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.28,
+              "y": 0
+            },
+            {
+              "at": 4.2,
+              "x": 0.44,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "at": "mở",
+          "actor": "tiensi",
+          "pose": "push",
+          "expression": "determined",
+          "sfx": "door"
+        },
+        {
+          "at": "nắng",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "say": "Bạn cúi xuống nhặt một hòn sỏi nhỏ bên lề đường, giơ ngang tầm mắt rồi thả nhẹ ngón tay ra... Tách! Hòn sỏi rơi thẳng xuống ngay mũi giày bạn.",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.1,
+      "transition": "cut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "pop",
+        "ding"
+      ],
+      "props": [
+        {
+          "type": "pebble",
+          "x": 0.52,
+          "z": 0.58,
+          "scale": 1.1,
+          "moves": [
+            {
+              "at": 0,
+              "y": 175
+            },
+            {
+              "at": 2.4,
+              "y": 175
+            },
+            {
+              "at": 3.1,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.44,
+          "z": 0.56,
+          "pose": "holdUp",
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "thả",
+          "actor": "ban",
+          "pose": "pointDown",
+          "expression": "surprised",
+          "sfx": "pop"
+        },
+        {
+          "at": "rơi",
+          "actor": "ban",
+          "pose": "nod",
+          "expression": "happy",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Thứ lực vô hình ta vẫn hay than phiền mỗi khi mệt mỏi leo cầu thang hay làm rơi vỡ điện thoại... hóa ra lại chính là vòng tay lặng lẽ giữ trọn bầu trời, đại dương và sự sống của tám tỷ con người!",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "craneUp",
+      "lens": "wide",
+      "camSpeed": 1.15,
+      "transition": "matchCut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.56,
+          "pose": "hero",
+          "expression": "happy",
+          "facing": "front"
+        },
+        {
+          "id": "tiensi",
+          "x": 0.52,
+          "z": 0.54,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "front"
+        },
+        {
+          "id": "hangxom",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "front"
+        }
+      ],
+      "beats": [
+        {
+          "at": "vòng",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "happy"
+        },
+        {
+          "at": "người",
+          "actor": "hangxom",
+          "pose": "wave",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Còn bạn, nếu sáng mai trọng lực Trái Đất đột ngột tắt hẳn đúng hai mươi bốn giờ, trong năm giây đầu tiên bạn sẽ bám chặt vào thứ gì gần tay nhất để không bị bay lên trời? Bình luận ngay bên dưới cho tớ biết nhé!",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "pullOut",
+      "lens": "wide",
+      "camSpeed": 1.15,
+      "transition": "dissolve",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "ding"
+      ],
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "front"
+        },
+        {
+          "id": "tiensi",
+          "x": 0.52,
+          "z": 0.54,
+          "pose": "pointUp",
+          "expression": "genius",
+          "facing": "front"
+        },
+        {
+          "id": "hangxom",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "front"
+        }
+      ],
+      "beats": [
+        {
+          "at": "bám",
+          "actor": "ban",
+          "pose": "holdUp",
+          "expression": "surprised"
+        },
+        {
+          "at": "nhé",
+          "actor": "ban",
+          "pose": "wave",
+          "expression": "laugh",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

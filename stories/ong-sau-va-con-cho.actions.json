@@ -1,0 +1,148 @@
+{
+ "actions": [
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 3.77,
+   "text": "Sáng nào ông Sáu cũng chạy bộ cùng chó Vàng, mà Vàng chạy nhanh hơn ông."
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 4.14,
+   "tOut": 6.4,
+   "text": "Ông tập chạy mỗi ngày, mong một hôm đuổi kịp nó."
+  },
+  {
+   "action": "walk",
+   "actor": "cogai",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 6.72,
+   "tOut": 9.12,
+   "text": "Một cô gái chạy lướt qua, trêu: Ông chạy chậm thế!"
+  },
+  {
+   "action": "stand",
+   "actor": "ongsau",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 9.6,
+   "tOut": 12.51,
+   "text": "Ông thở hổn hển, cười: Già rồi, chậm một chút cũng vui."
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 12.99,
+   "tOut": 15.71,
+   "text": "Hôm ấy Vàng bỗng chạy vọt lên trước, bỏ ông lại phía sau."
+  },
+  {
+   "action": "stand",
+   "actor": "ongsau",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 16.06,
+   "tOut": 18.96,
+   "text": "Ông nhìn theo, lòng chùng xuống: Hay nó chán ông già này rồi?"
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 7,
+   "shot": 6,
+   "tIn": 19.23,
+   "tOut": 21.41,
+   "text": "Nhưng tới đầu dốc, Vàng dừng lại, ngồi chờ ông."
+  },
+  {
+   "action": "stand",
+   "actor": "ongsau",
+   "sentence": 8,
+   "shot": 7,
+   "tIn": 21.69,
+   "tOut": 24.66,
+   "text": "Nó quay đầu, sủa hai tiếng như cổ vũ: Lên đây, ông ơi!"
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 9,
+   "shot": 8,
+   "tIn": 25.26,
+   "tOut": 27.62,
+   "text": "Ông bật cười, hít một hơi sâu rồi chạy lên dốc."
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 10,
+   "shot": 9,
+   "tIn": 27.86,
+   "tOut": 30.68,
+   "text": "Chân ông mỏi nhừ, nhưng tiếng sủa của Vàng vẫn vang từng nhịp."
+  },
+  {
+   "action": "wait",
+   "actor": "ongsau",
+   "sentence": 11,
+   "shot": 10,
+   "tIn": 30.92,
+   "tOut": 33.09,
+   "text": "Lên tới nơi, ông ngồi phịch xuống ghế đá thở dốc."
+  },
+  {
+   "action": "wait",
+   "actor": "ongsau",
+   "sentence": 12,
+   "shot": 11,
+   "tIn": 33.46,
+   "tOut": 35.97,
+   "text": "Vàng chạy tới, dụi đầu vào tay ông, đuôi vẫy tít."
+  },
+  {
+   "action": "stand",
+   "actor": "ongsau",
+   "sentence": 13,
+   "shot": 12,
+   "tIn": 36.57,
+   "tOut": 38.74,
+   "text": "Lúc đó ông mới hiểu, Vàng không bỏ ông lại."
+  },
+  {
+   "action": "stand",
+   "actor": "ongsau",
+   "sentence": 14,
+   "shot": 12,
+   "tIn": 39.13,
+   "tOut": 42.17,
+   "text": "Nó chạy trước canh đường, dẫn lối, rồi chờ ông ở chỗ khó nhất."
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 15,
+   "shot": 13,
+   "tIn": 42.39,
+   "tOut": 43.96,
+   "text": "Bạn tốt không phải là người chạy cùng mình."
+  },
+  {
+   "action": "walk",
+   "actor": "ongsau",
+   "sentence": 16,
+   "shot": 14,
+   "tIn": 44.56,
+   "tOut": 46.75,
+   "text": "Bạn tốt là người chạy trước, rồi quay lại chờ mình."
+  }
+ ]
+}

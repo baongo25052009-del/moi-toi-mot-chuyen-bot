@@ -1,0 +1,675 @@
+{
+ "title": "Ong Sau Va Con Cho",
+ "voice": "ngoc-huyen-vieneu",
+ "rate": "+5%",
+ "music": "upbeat",
+ "noTransitionSfx": true,
+ "cast": {
+  "ongsau": {
+   "color": "#2a7a4a",
+   "hair": "old",
+   "hairColor": "#d8d8d8",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "jersey"
+  },
+  "cogai": {
+   "color": "#c94f6a",
+   "hair": "ponytail",
+   "hairColor": "#2a1a12",
+   "hat": "headphones",
+   "mustache": false,
+   "outfit": "jersey"
+  }
+ },
+ "shots": [
+  {
+   "say": "Sáng nào ông Sáu cũng chạy bộ cùng chó Vàng, mà Vàng chạy nhanh hơn ông.",
+   "location": "congvien_b05",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.25,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.45
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.48,
+     "z": 0.52,
+     "scale": 0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 3.0,
+       "x": 0.12,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "type": "tree",
+     "x": 0.12,
+     "z": 0.4,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy nhanh hơn ông",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông tập chạy mỗi ngày, mong một hôm đuổi kịp nó.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.45,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.62
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.6,
+     "z": 0.52,
+     "scale": 0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.0,
+       "x": 0.12,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "type": "tree",
+     "x": 0.15,
+     "z": 0.4,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "đuổi kịp nó",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Một cô gái chạy lướt qua, trêu: Ông chạy chậm thế!",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "cogai",
+   "actors": [
+    {
+     "id": "cogai",
+     "x": 0.12,
+     "z": 0.55,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.85
+    },
+    {
+     "id": "ongsau",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.42
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.55,
+     "z": 0.52,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy chậm thế",
+     "actor": "cogai",
+     "pose": "wave"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông thở hổn hển, cười: Già rồi, chậm một chút cũng vui.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.52,
+     "z": 0.52,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "cười",
+     "pose": "talk",
+     "expression": "happy"
+    },
+    {
+     "at": "cũng vui",
+     "pose": "wave"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hôm ấy Vàng bỗng chạy vọt lên trước, bỏ ông lại phía sau.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.44
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.45,
+     "z": 0.52,
+     "scale": 0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.5,
+       "x": 0.18,
+       "y": 0
+      },
+      {
+       "at": 3.0,
+       "x": 0.34,
+       "y": 0
+      }
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy vọt lên trước",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông nhìn theo, lòng chùng xuống: Hay nó chán ông già này rồi?",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.78,
+     "z": 0.5,
+     "scale": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": "lòng chùng xuống",
+     "pose": "think",
+     "expression": "sad"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nhưng tới đầu dốc, Vàng dừng lại, ngồi chờ ông.",
+   "location": "congvien_b05",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.72,
+     "z": 0.48,
+     "scale": -0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.8,
+     "z": 0.45,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "ngồi chờ ông",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nó quay đầu, sủa hai tiếng như cổ vũ: Lên đây, ông ơi!",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.38,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "surprised"
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.62,
+     "z": 0.48,
+     "scale": -0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "sủa hai tiếng",
+     "sfx": "bark"
+    },
+    {
+     "at": "Lên đây",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông bật cười, hít một hơi sâu rồi chạy lên dốc.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.62
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.72,
+     "z": 0.48,
+     "scale": -0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy lên dốc",
+     "pose": "run",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Chân ông mỏi nhừ, nhưng tiếng sủa của Vàng vẫn vang từng nhịp.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.62,
+     "z": 0.58,
+     "pose": "run",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.78
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.8,
+     "z": 0.48,
+     "scale": -0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "tiếng sủa",
+     "sfx": "bark"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Lên tới nơi, ông ngồi phịch xuống ghế đá thở dốc.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "sleepy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.76,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "dog",
+     "x": 0.86,
+     "z": 0.5,
+     "scale": -0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "ngồi phịch xuống ghế đá",
+     "pose": "sit"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Vàng chạy tới, dụi đầu vào tay ông, đuôi vẫy tít.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.76,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "dog",
+     "x": 0.88,
+     "z": 0.5,
+     "scale": -0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.0,
+       "x": -0.14,
+       "y": 0
+      }
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "at": "dụi đầu vào tay ông",
+     "pose": "receive"
+    },
+    {
+     "at": "đuôi vẫy tít",
+     "sfx": "birds"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Lúc đó ông mới hiểu, Vàng không bỏ ông lại. Nó chạy trước canh đường, dẫn lối, rồi chờ ông ở chỗ khó nhất.",
+   "location": "congvien_b05",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.62,
+     "z": 0.52,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.8,
+     "z": 0.45,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "không bỏ ông lại",
+     "pose": "talk",
+     "expression": "happy"
+    },
+    {
+     "at": "chờ ông ở chỗ khó nhất",
+     "pose": "point"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    77
+   ]
+  },
+  {
+   "say": "Bạn tốt không phải là người chạy cùng mình.",
+   "location": "congvien_b05",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.52
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.55,
+     "z": 0.52,
+     "scale": 0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.5,
+       "x": 0.1,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "type": "tree",
+     "x": 0.15,
+     "z": 0.4,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy cùng mình",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bạn tốt là người chạy trước, rồi quay lại chờ mình.",
+   "location": "congvien_b05",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "ongsau",
+   "actors": [
+    {
+     "id": "ongsau",
+     "x": 0.52,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.72
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.65,
+     "z": 0.52,
+     "scale": 0.9,
+     "moves": [
+      {
+       "at": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.0,
+       "x": 0.12,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "type": "tree",
+     "x": 0.18,
+     "z": 0.4,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "quay lại chờ mình",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "cast": {
+  "flettner": {
+   "color": "#2e2a26",
+   "hair": "short",
+   "hairColor": "#2a1a10",
+   "hat": "bowler",
+   "hatColor": "#1e1a16",
+   "mustache": true,
+   "outfit": "suit",
+   "tie": "#8a2a2a"
+  },
+  "sailor": {
+   "color": "#2a3a5a",
+   "hair": "short",
+   "hairColor": "#1a1a10",
+   "hat": "beanie",
+   "hatColor": "#1e2a3a",
+   "outfit": "shirt"
+  },
+  "waiter": {
+   "color": "#5a4632",
+   "hair": "short",
+   "hairColor": "#4a3a2a",
+   "hat": "bowler",
+   "hatColor": "#3a2a1a",
+   "outfit": "suit"
+  }
+ },
+ "music": "curious",
+ "noTransitionSfx": true,
+ "rate": "+5%",
+ "shots": [
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "sailor",
+     "pose": "stand",
+     "x": 0.66,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "sailor",
+     "at": "quay",
+     "expression": "happy"
+    }
+   ],
+   "camera": "drift",
+   "framing": "vast",
+   "location": "harbor",
+   "props": [
+    {
+     "label": "BUCKAU",
+     "scale": 1.1,
+     "type": "rotorship",
+     "x": 0.42,
+     "z": 0.45
+    }
+   ],
+   "say": "Một con tàu rời cảng với hai cái ống khổng lồ trên boong. Trên ống chẳng treo một mét vải. Thủy thủ chỉ việc cho chúng quay rồi đợi gió thổi ngang qua.",
+   "sfx": [
+    "horn",
+    "wind",
+    "splash"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "id": "flettner",
+     "pose": "point",
+     "x": 0.68,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "flettner",
+     "at": "Flettner",
+     "expression": "smug"
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "medium",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "2 TRỤ QUAY",
+     "CAO 18 MÉT",
+     "ĐỘNG CƠ 7,5 KW"
+    ],
+    "title": "BUCKAU",
+    "type": "list"
+   },
+   "location": "harbor",
+   "props": [
+    {
+     "label": "BUCKAU",
+     "scale": 1.15,
+     "type": "rotorship",
+     "x": 0.34,
+     "z": 0.3
+    }
+   ],
+   "say": "Con tàu ấy tên là Buckau. Vào những năm một nghìn chín trăm hai mươi, kỹ sư Anton Flettner thay các cột buồm của nó bằng hai trụ quay, mỗi trụ cao khoảng mười tám mét trên boong.",
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "sailor",
+     "pose": "stand",
+     "x": 0.67,
+     "z": 0.38
+    }
+   ],
+   "beats": [
+    {
+     "actor": "sailor",
+     "at": "quay",
+     "expression": "surprised"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "sea",
+   "props": [
+    {
+     "label": "BUCKAU",
+     "scale": 1.0,
+     "type": "rotorship",
+     "x": 0.45,
+     "z": 0.45
+    }
+   ],
+   "say": "Nhìn từ xa, hai trụ giống ống khói. Nhìn kỹ, bạn sẽ thấy mặt trụ quay tít dù con tàu đang chạy thẳng.",
+   "sfx": [
+    "wind",
+    "splash"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "id": "flettner",
+     "pose": "point",
+     "x": 0.74,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "flettner",
+     "at": "kéo",
+     "expression": "determined",
+     "sfx": "whoosh"
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "close",
+   "location": "harbor",
+   "props": [
+    {
+     "label": "TRỤ QUAY",
+     "scale": 1.3,
+     "type": "rotor",
+     "x": 0.38,
+     "z": 0.45
+    },
+    {
+     "label": "GIÓ",
+     "scale": 1.0,
+     "type": "arrowsign",
+     "x": 0.1,
+     "z": 0.3
+    }
+   ],
+   "say": "Bây giờ nhìn vào luồng gió. Mặt trụ đang quay kéo không khí đi theo.",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "id": "flettner",
+     "pose": "point",
+     "x": 0.72,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "flettner",
+     "at": "chênh lệch",
+     "expression": "surprised"
+    },
+    {
+     "actor": "flettner",
+     "at": "lực",
+     "expression": "determined",
+     "sfx": "whoosh"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "insert": {
+    "color": "#2f6f3a",
+    "lines": [
+     "CÙNG CHIỀU GIÓ",
+     "NGƯỢC CHIỀU GIÓ"
+    ],
+    "title": "ÁP SUẤT",
+    "type": "list"
+   },
+   "location": "harbor",
+   "props": [
+    {
+     "label": "TRỤ QUAY",
+     "scale": 1.1,
+     "type": "rotor",
+     "x": 0.42,
+     "z": 0.45
+    },
+    {
+     "label": "LỰC ĐẨY",
+     "scale": 0.8,
+     "type": "arrowsign",
+     "x": 0.06,
+     "z": 0.3
+    }
+   ],
+   "say": "Ở một bên, mặt trụ chạy cùng chiều gió. Bên kia, nó chạy ngược chiều. Hai bên sinh ra chênh lệch áp suất, tạo lực đẩy ngang với hướng gió thổi qua trụ.",
+   "sfx": [
+    "wind",
+    "whoosh"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "right",
+     "id": "sailor",
+     "pose": "point",
+     "x": 0.62,
+     "z": 0.38
+    }
+   ],
+   "beats": [
+    {
+     "actor": "sailor",
+     "at": "mũi tàu",
+     "expression": "happy"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "VỀ MŨI TÀU"
+    ],
+    "title": "GIÓ ĐẨY TÀU ĐI",
+    "type": "bigtext"
+   },
+   "location": "sea",
+   "props": [
+    {
+     "label": "BUCKAU",
+     "scale": 1.0,
+     "type": "rotorship",
+     "x": 0.4,
+     "z": 0.45
+    },
+    {
+     "label": "MŨI TÀU",
+     "scale": 1.0,
+     "type": "arrowsign",
+     "x": 0.8,
+     "z": 0.3
+    }
+   ],
+   "say": "Đó mới là phần người lái cần. Khi góc gió phù hợp, một phần lực ấy hướng về phía mũi tàu. Động cơ làm cái trụ quay. Còn gió góp sức đẩy cả thân tàu đi.",
+   "sfx": [
+    "wind",
+    "engine",
+    "splash"
+   ]
+  },
+  {
+   "actors": [],
+   "beats": [],
+   "camera": "drift",
+   "framing": "vast",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "1926",
+     "VƯỢT ĐẠI TÂY DƯƠNG"
+    ],
+    "title": "BADEN-BADEN",
+    "type": "bigtext"
+   },
+   "location": "sea",
+   "props": [
+    {
+     "label": "BADEN-BADEN",
+     "scale": 1.05,
+     "type": "rotorship",
+     "x": 0.45,
+     "z": 0.45
+    }
+   ],
+   "say": "Năm một nghìn chín trăm hai mươi sáu, con tàu đổi tên thành Baden-Baden rồi vượt Đại Tây Dương.",
+   "sfx": [
+    "horn",
+    "splash"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "surprised",
+     "facing": "right",
+     "id": "waiter",
+     "pose": "think",
+     "x": 0.16,
+     "z": 0.45
+    },
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "sailor",
+     "pose": "stand",
+     "x": 0.78,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "waiter",
+     "at": "chẳng thấy",
+     "expression": "surprised",
+     "pose": "shrug"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "harbor",
+   "props": [
+    {
+     "label": "BADEN-BADEN",
+     "scale": 1.1,
+     "type": "rotorship",
+     "x": 0.6,
+     "z": 0.3
+    }
+   ],
+   "say": "Một người đợi nó cập bến có thể nhìn khắp boong mà chẳng thấy ai kéo dây dựng buồm.",
+   "sfx": [
+    "birds",
+    "wind"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "smug",
+     "facing": "right",
+     "id": "flettner",
+     "pose": "stand",
+     "x": 0.24,
+     "z": 0.5
+    },
+    {
+     "expression": "happy",
+     "facing": "left",
+     "id": "sailor",
+     "pose": "point",
+     "x": 0.76,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "sailor",
+     "at": "quay",
+     "expression": "grin",
+     "fx": "sparkle",
+     "sfx": "chime"
+    }
+   ],
+   "camera": "pullOut",
+   "framing": "full",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "HAI CÁNH BUỒM ĐÃ DỰNG SẴN"
+    ],
+    "title": "CHO CHÚNG QUAY",
+    "type": "bigtext"
+   },
+   "location": "harbor",
+   "props": [
+    {
+     "label": "BADEN-BADEN",
+     "scale": 1.15,
+     "type": "rotorship",
+     "x": 0.46,
+     "z": 0.3
+    }
+   ],
+   "say": "Hai cánh buồm của chuyến đi ấy đã dựng sẵn từ đầu. Khi cần dùng, người ta cho chúng quay.",
+   "sfx": [
+    "horn",
+    "wind"
+   ]
+  }
+ ],
+ "title": "Tau Rotor Flettner",
+ "voice": "hai-dang-vieneu"
+}

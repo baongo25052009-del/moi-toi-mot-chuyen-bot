@@ -1,0 +1,465 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Kiếm 2.000đ Mỗi Khi Ai Đó Nói Dối — Kể Cả Crush?",
+  "format": "9:16",
+  "voice": "ngoc-huyen-3.0-sieu-ngot",
+  "rate": "+0%",
+  "music": "warm",
+  "noTransitionSfx": false,
+  "loopBack": true,
+  "thumbnail": {
+    "headlineWhite": "TỚ THÍCH CẬU",
+    "headlineAccent": "+2.000Đ?!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_school_corridor",
+    "light": "golden",
+    "grade": "golden_anime",
+    "badge": "LỜI NÓI DỐI!",
+    "callout": "+2.000Đ!",
+    "leftActor": "ban",
+    "rightActor": "crush",
+    "leftPose": "checkPocket",
+    "rightPose": "blushShy",
+    "leftExpression": "heartbreak",
+    "rightExpression": "love",
+    "leftHolding": "moneybill",
+    "holdingLabel": "+2K"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "crush": {
+      "name": "Crush",
+      "color": "#f5c230",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "skin": "#ffffff",
+      "lashes": true,
+      "build": "skinny"
+    },
+    "banthan": {
+      "name": "Bạn Thân",
+      "color": "#22c55e",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "skin": "#ffffff",
+      "glasses": "round",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Sẽ ra sao nếu mỗi khi ai đó nói dối, túi áo bạn lại nổ thêm hai nghìn đồng?",
+      "location": "open_world_school_corridor",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": ["money", "petals"],
+      "sfx": ["whoosh", "cash"],
+      "transition": "cut",
+      "chapter": {
+        "badge": "QUY LUẬT KỲ LẠ",
+        "title": "MỖI LỜI NÓI DỐI +2.000Đ!",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "+2.000Đ!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "checkPocket",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "+2K",
+          "enter": "pop",
+          "moveTo": 0.38
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "right",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "nổ",
+          "actor": "ban",
+          "pose": "dropMoney",
+          "expression": "surprised",
+          "zoom": 1.15,
+          "sfx": "cash"
+        }
+      ]
+    },
+    {
+      "say": "Sáng nay, Crush đỏ mặt nói: Tớ thích cậu! Chưa kịp mừng thì một tờ hai nghìn rơi thẳng ra từ túi bạn.",
+      "location": "open_world_school_corridor",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "quote": "crush",
+      "fx": ["hearts", "money"],
+      "sfx": ["rustle"],
+      "transition": "matchCut",
+      "callout": {
+        "text": "NÓI DỐI?!",
+        "color": "#ef4444",
+        "target": "ban"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "moneybill",
+          "moveTo": 0.38
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "blush",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "rơi",
+          "actor": "ban",
+          "pose": "jawDrop",
+          "expression": "heartbreak",
+          "zoom": 1.18,
+          "sfx": "cash"
+        }
+      ]
+    },
+    {
+      "say": "Bực mình, bạn đi khắp trường thử quy luật. Đứa bạn thân bảo tớ quên ví, túi cộng hai nghìn. Thầy bảo đề dễ lắm, túi nổ luôn mười tờ!",
+      "location": "open_world_cafe",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.3,
+      "fx": ["money"],
+      "sfx": ["coins"],
+      "transition": "whipRight",
+      "hud": {
+        "time": "NGÀY 07",
+        "money": "4,68 Tr",
+        "moneyDelta": "+20K",
+        "bars": [
+          { "label": "TIỀN TÚI", "value": 92, "color": "#22c55e" },
+          { "label": "NIỀM TIN", "value": 28, "color": "#f97316" }
+        ]
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "countMoney",
+          "expression": "grin",
+          "facing": "right",
+          "holding": "moneybill",
+          "moveTo": 0.38
+        },
+        {
+          "id": "banthan",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "shrug",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "mười",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "zoom": 1.14,
+          "sfx": "cash"
+        }
+      ]
+    },
+    {
+      "say": "Hai tuần sau bạn giàu to, nhưng lại thấy cô đơn lạ thường. Vì quanh bạn, hầu như chẳng ai nói thật trọn vẹn.",
+      "location": "open_world_carnival_ferris",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.2,
+      "fx": ["bokeh"],
+      "sfx": ["wind"],
+      "transition": "dissolve",
+      "hud": {
+        "time": "NGÀY 14",
+        "money": "18,4 Tr",
+        "bars": [
+          { "label": "CÔ ĐƠN", "value": 88, "color": "#60a5fa" }
+        ]
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.54,
+          "pose": "walk",
+          "expression": "sad",
+          "facing": "right",
+          "moveTo": 0.52
+        }
+      ],
+      "beats": [
+        {
+          "at": "đơn",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "heartbreak",
+          "sfx": "rustle"
+        }
+      ]
+    },
+    {
+      "say": "Hoàng hôn trên sân thượng, bạn đứng trước mặt Crush, phân vân không biết nên im lặng hay hỏi thẳng sự thật lần cuối.",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "panRight",
+      "lens": "standard",
+      "camSpeed": 1.2,
+      "fx": ["petals", "lensflare"],
+      "sfx": ["wind"],
+      "transition": "wipePass",
+      "choice": {
+        "prompt": "BẠN SẼ CHỌN CÁCH NÀO?",
+        "optionA": "Im lặng để khỏi đau lòng",
+        "optionB": "Hỏi thẳng sự thật lần cuối",
+        "picked": "B",
+        "revealAt": 2.4
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right",
+          "moveTo": 0.39
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "worried",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "hỏi",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "zoom": 1.12,
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "say": "Bạn hít sâu rồi hỏi vì sao hôm đó lại nói dối. Crush đỏ bừng mặt quay đi, nước mắt lưng tròng quát nhỏ: Đồ ngốc, tớ ghét cậu lắm!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "letterbox": true,
+      "framing": "wide",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "dof": "subtle",
+      "camSpeed": 1.3,
+      "quote": "crush",
+      "fx": ["petals"],
+      "sfx": ["heartbeat"],
+      "transition": "cut",
+      "thoughtBubble": {
+        "text": "Sao cậu ngốc thế?!",
+        "target": "crush",
+        "tint": "#ffe4f0"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "determined",
+          "facing": "right",
+          "moveTo": 0.38
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.55,
+          "pose": "cry",
+          "expression": "cry",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "ghét",
+          "actor": "crush",
+          "pose": "armsUp",
+          "expression": "blush",
+          "zoom": 1.16,
+          "sfx": "gasp"
+        }
+      ]
+    },
+    {
+      "say": "Đúng khoảnh khắc ấy, túi áo bạn bỗng rung bần bật, nhảy tách ra thêm một tờ hai nghìn đồng nóng hổi!",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.4,
+      "fx": ["glowUp", "hearts", "money"],
+      "sfx": ["cash"],
+      "transition": "flash",
+      "callout": {
+        "text": "+2.000Đ!! ❤️",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "shockJump",
+          "expression": "mindBlown",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "+2K",
+          "moveTo": 0.38
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "nhảy",
+          "actor": "ban",
+          "pose": "checkPocket",
+          "expression": "starstruck",
+          "zoom": 1.18,
+          "sfx": "coins"
+        }
+      ]
+    },
+    {
+      "say": "Hóa ra hôm đầu cô ấy chỉ bị lũ bạn thách, còn câu ghét cậu lúc này mới là lời nói dối ngọt ngào nhất. Bạn chọn im lặng hay hỏi thẳng? Bình luận nhé!",
+      "location": "open_world_rooftop_sunset",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": ["petals", "hearts", "sparkle"],
+      "sfx": ["rustle"],
+      "transition": "dissolve",
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "LỜI NÓI DỐI NGỌT NGÀO NHẤT!",
+        "style": "twist"
+      },
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ — MỖI TỐI MỘT CHUYỆN!",
+        "sub": "Bạn chọn A (Im lặng) hay B (Hỏi thẳng)? Comment 👇",
+        "startAt": 1.0
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.55,
+          "pose": "cheer",
+          "expression": "love",
+          "facing": "right",
+          "moveTo": 0.39
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.55,
+          "pose": "wave",
+          "expression": "love",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngọt",
+          "actor": "ban",
+          "pose": "blushShy",
+          "expression": "love",
+          "sfx": "coins"
+        }
+      ]
+    }
+  ]
+}

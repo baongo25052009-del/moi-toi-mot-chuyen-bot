@@ -1,0 +1,765 @@
+{
+ "title": "Ngu Quen Tren Xe Buyt",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "warm",
+ "noTransitionSfx": true,
+ "cast": {
+  "anhquan": {
+   "color": "#f4f6f8",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "bactai": {
+   "color": "#5a6a7a",
+   "hair": "short",
+   "hairColor": "#8a8a8a",
+   "hat": "cap",
+   "mustache": false,
+   "outfit": "tshirt"
+  },
+  "sep": {
+   "color": "#2a3a5a",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "suit"
+  }
+ },
+ "shots": [
+  {
+   "say": "Anh Quân ngủ quên trên xe buýt, tỉnh dậy thấy xe vẫn chạy",
+   "location": "duong_dem_b02",
+   "camera": "panRight",
+   "framing": "wide",
+   "focus": "part:bin",
+   "actors": [],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.62,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "vẫn chạy",
+     "sfx": "engine"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "say": "mà đường thì lạ hoắc.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "sleepy"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "lạ hoắc",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "zzz"
+   ]
+  },
+  {
+   "say": "Anh dụi mắt, nhìn quanh,",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "surprised"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "dụi mắt",
+     "pose": "rubEyes"
+    },
+    {
+     "at": "nhìn quanh",
+     "pose": "lookL"
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "question"
+   ]
+  },
+  {
+   "say": "cả xe chỉ còn mình anh với bác tài xế.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "surprised"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "chỉ",
+     "pose": "lookR"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "say": "Anh hỏi: Bác ơi, tới trạm của cháu chưa ạ? Bác tài cười: Qua rồi, giờ xe chạy về bến.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bactai",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.28,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "worried"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.28,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "tới trạm",
+     "actor": "anhquan",
+     "pose": "shrug"
+    },
+    {
+     "at": "ạ?",
+     "actor": "anhquan",
+     "pose": "talk"
+    },
+    {
+     "at": "Qua rồi",
+     "actor": "bactai",
+     "pose": "talk"
+    },
+    {
+     "at": "về bến",
+     "actor": "bactai",
+     "pose": "wave"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    74
+   ]
+  },
+  {
+   "say": "Anh lo lắng: Mười một giờ đêm rồi, bến xe ở đâu hả bác?",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "worried"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "Mười một giờ",
+     "pose": "think"
+    },
+    {
+     "at": "bến xe ở đâu",
+     "pose": "point"
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "sweat"
+   ]
+  },
+  {
+   "say": "Bác tài đáp: Ngủ tiếp đi, tới bến tao gọi.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bactai",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.28,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "worried"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.28,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "Ngủ tiếp đi",
+     "actor": "bactai",
+     "pose": "wave"
+    },
+    {
+     "at": "tao gọi",
+     "actor": "bactai",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh Quân gật đầu, ngả lưng xuống ghế, ngủ tiếp.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "bactai",
+     "x": 0.7,
+     "z": 0.5,
+     "pose": "drive",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "bench",
+     "x": 0.7,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "steeringwheel",
+     "x": 0.82,
+     "z": 0.45,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "gật đầu",
+     "pose": "nod"
+    },
+    {
+     "at": "ngả lưng",
+     "pose": "sit"
+    },
+    {
+     "at": "ngủ tiếp",
+     "pose": "leanBack",
+     "expression": "sleepy",
+     "fx": "zzz"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "say": "Trong mơ, anh thấy mình đi làm muộn, sếp đứng chờ ở cửa.",
+   "location": "phong_sep_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.28,
+     "z": 0.5,
+     "pose": "armsUp",
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "sep",
+     "x": 0.82,
+     "z": 0.5,
+     "pose": "hips",
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "đi làm muộn",
+     "actor": "anhquan",
+     "pose": "armsUp"
+    },
+    {
+     "at": "sếp đứng chờ",
+     "actor": "sep",
+     "pose": "point"
+    }
+   ],
+   "sfx": [],
+   "transition": "dissolve"
+  },
+  {
+   "say": "Xe dừng lại, bác tài vỗ vai anh: Dậy đi, tới bến rồi.",
+   "location": "xe_buyt_dem_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bactai",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "sleepy"
+    },
+    {
+     "id": "bactai",
+     "x": 0.52,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.3,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "Xe dừng lại",
+     "sfx": "door"
+    },
+    {
+     "at": "vỗ vai",
+     "actor": "bactai",
+     "pose": "patShoulder"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh Quân mở mắt, thấy bác tài đưa cho anh một tô hủ tiếu nóng hổi.",
+   "location": "ben_xe_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bactai",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "surprised"
+    },
+    {
+     "id": "bactai",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "phobowl"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.68,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "sign",
+     "x": 1.18,
+     "z": 0.5,
+     "label": "BẾN XE"
+    }
+   ],
+   "beats": [
+    {
+     "at": "mở mắt",
+     "actor": "anhquan",
+     "pose": "sit"
+    },
+    {
+     "at": "đưa cho anh",
+     "actor": "bactai",
+     "pose": "holdUp"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bác nói: Thấy mày ngủ say quá, chắc đói, ăn rồi bắt xe về.",
+   "location": "ben_xe_b02",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bactai",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "surprised",
+     "holding": "phobowl"
+    },
+    {
+     "id": "bactai",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "x": 0.68,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "sign",
+     "x": 1.18,
+     "z": 0.5,
+     "label": "BẾN XE"
+    }
+   ],
+   "beats": [
+    {
+     "at": "ngủ say quá",
+     "actor": "bactai",
+     "pose": "talk"
+    },
+    {
+     "at": "bắt xe về",
+     "actor": "bactai",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh Quân cầm tô hủ tiếu, hơi nóng bốc lên, lòng ấm hẳn.",
+   "location": "ben_xe_b02",
+   "camera": "orbit",
+   "framing": "medium",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.42,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "phobowl"
+    },
+    {
+     "id": "bactai",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 1.18,
+     "z": 0.5,
+     "label": "BẾN XE"
+    }
+   ],
+   "beats": [
+    {
+     "at": "cầm tô hủ tiếu",
+     "pose": "hold"
+    },
+    {
+     "at": "hơi nóng bốc lên",
+     "zoom": 1.12
+    },
+    {
+     "at": "lòng ấm hẳn",
+     "sfx": "chime"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Có những người lạ tốt bụng hơn cả người quen.",
+   "location": "ben_xe_b02",
+   "camera": "panRight",
+   "framing": "wide",
+   "focus": "anhquan",
+   "actors": [
+    {
+     "id": "anhquan",
+     "x": 0.32,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "phobowl"
+    },
+    {
+     "id": "bactai",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "wave",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.88,
+     "z": 0.5,
+     "label": "BẾN XE"
+    }
+   ],
+   "beats": [
+    {
+     "at": "tốt bụng",
+     "actor": "bactai",
+     "pose": "wave"
+    },
+    {
+     "at": "người quen",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  }
+ ]
+}
