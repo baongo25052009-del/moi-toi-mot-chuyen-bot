@@ -212,10 +212,10 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
   const models = ["gemini-4-hydrogen", "gemini-3.8-flash"];
   let lastErr = "unknown";
   for (const model of models) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const resp = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: {
@@ -224,7 +224,8 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
       }),
     });
     if (!resp.ok) {
-      lastErr = `${model} (${resp.status}): ${(await resp.text()).slice(0, 260)}`;
+      lastErr = `${model} (${resp.status}): ${(await resp.text()).replaceAll(apiKey, "[REDACTED]").slice(0, 260)}`;
+      console.warn(`⚠️ Gemini ${model}: HTTP ${resp.status}`);
       continue;
     }
     const json = (await resp.json()) as {
@@ -236,6 +237,7 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
       return text;
     }
     lastErr = `${model}: empty response`;
+    console.warn(`⚠️ Gemini ${model}: empty response`);
   }
   throw new Error(`Gemini Free API failed: ${lastErr}`);
 }
@@ -293,7 +295,7 @@ ${recentList}
    - "noTransitionSfx": true
    - "voice": "vi-VN-HoaiMyNeural"
    - "rate": "+8%"
-   - "music": "${genre === "horror" ? "tension" : "epic"}"
+   - "music": "${genre === "horror" ? "mystery" : "tense"}"
    - "cast": 2 đến 3 nhân vật (bắt buộc có "ban" là nhân vật chính, đặt tên thân thiện như "Minh", "Linh", "Bóng Đen", color tương phản rõ ràng "#2563eb", "#f8fafc", "#111827").
    - "shots": đúng 10 hoặc 11 cảnh.
 3. MỖI CẢNH PHẢI SẠCH 0 LỖI ZERO-DUMB:
@@ -302,7 +304,7 @@ ${recentList}
    - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Luôn tách ngang giữa nhân vật và prop >= 0.16 (hoặc khác z >= 0.12) để KHÔNG xuyên vật thể!
    - Nhân vật trong cùng 1 cảnh phải cách nhau >= 0.22 theo trục x (không đè lên nhau!).
    - Mọi cảnh PHẢI có camera động ("pushIn", "pullBack", "arcLeft", "arcRight", "panRight", "dollyZoom", "crashZoom") và ít nhất 1 "beats" hoặc "events" khớp đúng 1 từ có thật trong câu "say"!
-   - Bắt buộc có ít nhất 4 sự kiện nhân-quả trong "events" suốt phim (dùng các action: "pickUp", "pressButton", "openDoor", "handOver", "grabCollar", "aimCamera", "walk") với "at" là 1 từ chính xác xuất hiện trong "say" của cảnh đó!
+   - Bắt buộc có ít nhất 4 sự kiện nhân-quả trong "events" suốt phim (dùng các action: "pickUp", "pressButton", "openDoor", "handOver", "pullCollar", "aimCamera", "walk") với "at" là 1 từ chính xác xuất hiện trong "say" của cảnh đó!
    - Cảnh S00 (0:01) cài cắm 1 chi tiết bí ẩn (VD nhân vật phản diện/bóng đen đứng góc khung hình) để cú twist cuối phim (cảnh cuối) tạo hiệu ứng xem lại (rewatch loop).
    - Mỗi cảnh viết đúng 1–2 câu "say" trọn vẹn, ngắn gọn 14–22 từ, khớp 100% với nhân vật & đạo cụ đang xuất hiện trong cảnh đó.
 
