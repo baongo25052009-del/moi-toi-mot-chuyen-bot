@@ -24,6 +24,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { StorySchema, type Shot, type Story } from "../../src/schema";
+import { CAM_ANGLES, COLOR_GRADES, EXPRESSIONS, FRAMINGS, FX, LENS_PRESETS, LIGHT_PRESETS, MUSIC, POSES, SFX, TRANSITIONS } from "../../src/catalog";
 import { ALL_100_EPISODES, episodeToStory, type ScriptEpisode } from "../script-bank-100";
 import { slugOf } from "../prepare";
 import { DEFAULT_CONFIG } from "./types";
@@ -289,6 +290,7 @@ LUẬT BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. TUYỆT ĐỐI KHÔNG làm chủ đề tình yêu / crush / hẹn hò. Không trùng bất kỳ tiêu đề nào sau đây:
 ${recentList}
 2. Trả về DUY NHẤT 1 JSON hợp lệ theo Beanmen v16 StorySchema:
+   - Chỉ dùng các trường gốc: title, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn, gây tò mò (< 85 ký tự, kết thúc bằng "#shorts").
    - "format": "9:16"
    - "cleanMode": true
@@ -296,8 +298,21 @@ ${recentList}
    - "voice": "vi-VN-HoaiMyNeural"
    - "rate": "+8%"
    - "music": "${genre === "horror" ? "mystery" : "tense"}"
-   - "cast": 2 đến 3 nhân vật (bắt buộc có "ban" là nhân vật chính, đặt tên thân thiện như "Minh", "Linh", "Bóng Đen", color tương phản rõ ràng "#2563eb", "#f8fafc", "#111827").
+   - "cast": object chứa 2 đến 3 nhân vật theo key, KHÔNG phải array. Ví dụ: {"ban":{"name":"Minh","color":"#2563eb"},"linh":{"name":"Linh","color":"#f8fafc"}}. Mỗi nhân vật chỉ cần name và color; các actors[].id phải là key có thật trong cast.
    - "shots": đúng 10 hoặc 11 cảnh.
+   - Giá trị enum phải lấy ĐÚNG trong các danh sách sau; không tự đặt tên mới:
+     music: ${JSON.stringify(MUSIC)}
+     actors[].pose và beats[].pose: ${JSON.stringify(POSES)}
+     actors[].expression và beats[].expression: ${JSON.stringify(EXPRESSIONS)}
+     actors[].facing: ["left","right"]
+     sfx, beats[].sfx và events[].sfx: ${JSON.stringify(SFX)}
+     fx: ${JSON.stringify(FX)}
+     light: ${JSON.stringify(LIGHT_PRESETS)}
+     grade: ${JSON.stringify(COLOR_GRADES)}
+     framing: ${JSON.stringify(FRAMINGS)}
+     camAngle: ${JSON.stringify(CAM_ANGLES)}
+     lens: ${JSON.stringify(LENS_PRESETS)}
+     transition: ${JSON.stringify(TRANSITIONS)}
 3. MỖI CẢNH PHẢI SẠCH 0 LỖI ZERO-DUMB:
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, sub (vì cleanMode = true!).
    - "location": CHỈ chọn trong danh sách này: ${ALLOWED_LOCATIONS.join(", ")}.
@@ -305,6 +320,7 @@ ${recentList}
    - Nhân vật trong cùng 1 cảnh phải cách nhau >= 0.22 theo trục x (không đè lên nhau!).
    - Mọi cảnh PHẢI có camera động ("pushIn", "pullBack", "arcLeft", "arcRight", "panRight", "dollyZoom", "crashZoom") và ít nhất 1 "beats" hoặc "events" khớp đúng 1 từ có thật trong câu "say"!
    - Bắt buộc có ít nhất 4 sự kiện nhân-quả trong "events" suốt phim (dùng các action: "pickUp", "pressButton", "openDoor", "handOver", "pullCollar", "aimCamera", "walk") với "at" là 1 từ chính xác xuất hiện trong "say" của cảnh đó!
+   - events[].target phải là id đạo cụ có trong cảnh, hoặc "actor:<id>" / "actor:<id>.collar" khi tác động vào nhân vật khác. handOver dùng target="actor:<id người nhận>"; pullCollar dùng target="actor:<id người bị kéo>.collar". walk dùng targetX/targetZ là tọa độ số. Giữ nguyên các id qua các cảnh.
    - Cảnh S00 (0:01) cài cắm 1 chi tiết bí ẩn (VD nhân vật phản diện/bóng đen đứng góc khung hình) để cú twist cuối phim (cảnh cuối) tạo hiệu ứng xem lại (rewatch loop).
    - Mỗi cảnh viết đúng 1–2 câu "say" trọn vẹn, ngắn gọn 14–22 từ, khớp 100% với nhân vật & đạo cụ đang xuất hiện trong cảnh đó.
 
