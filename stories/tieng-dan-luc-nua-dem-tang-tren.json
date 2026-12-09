@@ -1,0 +1,519 @@
+{
+  "title": "Tieng Dan Luc Nua Dem Tang Tren",
+  "voice": "ngoc-huyen-vieneu",
+  "rate": "+5%",
+  "music": "sad",
+  "noTransitionSfx": true,
+  "cast": {
+    "colan": {
+      "color": "#d98aa5",
+      "hair": "bun",
+      "hairColor": "#1a1a1a",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "robe"
+    },
+    "ongcu": {
+      "color": "#f0ede6",
+      "hair": "old",
+      "hairColor": "#c8c8c8",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "tshirt"
+    }
+  },
+  "shots": [
+    {
+      "say": "Nửa đêm, tiếng đàn guitar vọng xuống từ tầng trên, cô Lan trở mình mãi mà không ngủ được.",
+      "location": "bedroom-night",
+      "camera": "drift",
+      "framing": "medium",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.55,
+          "z": 0.5,
+          "pose": "lie",
+          "facing": "right",
+          "expression": "neutral",
+          "lift": 110
+        }
+      ],
+      "props": [
+        {
+          "type": "bed",
+          "x": 0.35,
+          "z": 0.5,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "tiếng đàn",
+          "sfx": "shimmer"
+        },
+        {
+          "at": "trở mình",
+          "pose": "liePull"
+        },
+        {
+          "at": "không ngủ được",
+          "pose": "liePull"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Đàn lúc nửa đêm thế này, ai mà ngủ cho nổi.",
+      "location": "bedroom-night",
+      "camera": "drift",
+      "framing": "medium",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.55,
+          "z": 0.5,
+          "pose": "lie",
+          "facing": "right",
+          "expression": "neutral",
+          "lift": 110
+        }
+      ],
+      "props": [
+        {
+          "type": "bed",
+          "x": 0.35,
+          "z": 0.5,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngủ cho nổi",
+          "pose": "liePull"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Cô khoác áo, đi lên cầu thang, định gõ cửa mắng cho một trận.",
+      "location": "chungcu_hanhlang",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.2,
+          "z": 0.58,
+          "pose": "walk",
+          "facing": "right",
+          "expression": "neutral",
+          "moveTo": 0.62
+        }
+      ],
+      "props": [
+        {
+          "type": "door",
+          "x": 0.72,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "đi lên cầu thang",
+          "pose": "walk",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "gõ cửa",
+          "pose": "point",
+          "sfx": "thud"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Cửa vừa mở, cô khựng lại. Ông cụ tầng trên ôm cây đàn guitar, mắt đỏ hoe.",
+      "location": "chungcu_hanhlang",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "ongcu",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.58,
+          "pose": "stand",
+          "facing": "right",
+          "expression": "neutral"
+        },
+        {
+          "id": "ongcu",
+          "x": 0.72,
+          "z": 0.5,
+          "pose": "hold",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        }
+      ],
+      "props": [
+        {
+          "type": "door",
+          "x": 0.72,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "khựng lại",
+          "actor": "colan",
+          "pose": "think"
+        },
+        {
+          "at": "ôm cây đàn",
+          "actor": "ongcu",
+          "pose": "hold"
+        }
+      ],
+      "sfx": [],
+      "setups": [
+        0,
+        53
+      ]
+    },
+    {
+      "say": "Ông khẽ nói, tôi tập đàn cho vợ tôi nghe. Bà ấy mất trí nhớ rồi, chỉ còn nhớ mỗi bài này thôi.",
+      "location": "chungcu_phongkhach",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "ongcu",
+      "actors": [
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "hold",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        },
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.58,
+          "pose": "stand",
+          "facing": "right",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "tập đàn",
+          "actor": "ongcu",
+          "pose": "hold"
+        },
+        {
+          "at": "mất trí nhớ",
+          "actor": "ongcu",
+          "pose": "think"
+        },
+        {
+          "at": "mỗi bài này",
+          "actor": "ongcu",
+          "pose": "hold"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Cô Lan đứng lặng một lúc, rồi ngồi xuống, nghe hết bài đàn.",
+      "location": "chungcu_phongkhach",
+      "camera": "drift",
+      "framing": "medium",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "right",
+          "expression": "neutral"
+        },
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "hold",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "ngồi xuống",
+          "actor": "colan",
+          "pose": "sitLow"
+        },
+        {
+          "at": "nghe hết bài đàn",
+          "actor": "ongcu",
+          "pose": "hold"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Tiếng đàn chậm rãi, buồn buồn, mà ấm lạ thường, như ru người ta ngủ.",
+      "location": "chungcu_phongkhach",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "ongcu",
+      "actors": [
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "hold",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        },
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "right",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Tiếng đàn",
+          "actor": "ongcu",
+          "pose": "hold",
+          "sfx": "shimmer"
+        },
+        {
+          "at": "chậm rãi",
+          "actor": "ongcu",
+          "pose": "strum"
+        },
+        {
+          "at": "buồn buồn",
+          "actor": "ongcu",
+          "pose": "hold"
+        },
+        {
+          "at": "ấm lạ thường",
+          "actor": "ongcu",
+          "pose": "strum"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Cô nghe mà quên cả cơn giận ban nãy, quên cả đêm mất ngủ.",
+      "location": "chungcu_phongkhach",
+      "camera": "drift",
+      "framing": "medium",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "right",
+          "expression": "neutral"
+        },
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "hold",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "quên cả cơn giận",
+          "actor": "colan",
+          "pose": "think"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Sáng hôm sau, cô mang một hộp bánh lên gõ cửa.",
+      "location": "chungcu_hanhlang_sang",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "colan",
+      "actors": [
+        {
+          "id": "colan",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "hold",
+          "facing": "right",
+          "expression": "neutral",
+          "holding": "box"
+        }
+      ],
+      "props": [
+        {
+          "type": "door",
+          "x": 0.72,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "mang một hộp bánh",
+          "pose": "hold"
+        },
+        {
+          "at": "gõ cửa",
+          "pose": "point",
+          "sfx": "thud"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Từ hôm đó, tối nào tầng trên cũng có hai người ngồi nghe đàn.",
+      "location": "chungcu_phongkhach",
+      "camera": "drift",
+      "framing": "wide",
+      "focus": "ongcu",
+      "actors": [
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        },
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "right",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "hai người ngồi nghe đàn",
+          "actor": "colan",
+          "pose": "sitLow"
+        },
+        {
+          "at": "nghe đàn",
+          "actor": "ongcu",
+          "pose": "sitLow",
+          "sfx": "shimmer"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Đằng sau tiếng ồn làm mình khó chịu, có khi là một câu chuyện khiến mình lặng người.",
+      "location": "chungcu_phongkhach",
+      "camera": "pullOut",
+      "framing": "wide",
+      "focus": "ongcu",
+      "actors": [
+        {
+          "id": "ongcu",
+          "x": 0.68,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "left",
+          "expression": "neutral",
+          "holding": "guitar"
+        },
+        {
+          "id": "colan",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "sitLow",
+          "facing": "right",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "type": "couch",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "câu chuyện",
+          "zoom": 1.12
+        },
+        {
+          "at": "lặng người",
+          "actor": "colan",
+          "pose": "think"
+        }
+      ],
+      "sfx": []
+    }
+  ]
+}

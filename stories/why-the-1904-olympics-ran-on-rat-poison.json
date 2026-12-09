@@ -1,0 +1,934 @@
+{
+ "title": "Why the 1904 Olympics Ran on Rat Poison",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+22%",
+ "music": "tense",
+ "cast": {
+  "hicks": {
+   "color": "#a03434",
+   "outfit": "jersey",
+   "hair": "short",
+   "hairColor": "#2a1a10"
+  },
+  "trainer1": {
+   "color": "#8a6a4a",
+   "outfit": "shirt",
+   "hat": "cap",
+   "hatColor": "#5a4a3a",
+   "mustache": true
+  },
+  "trainer2": {
+   "color": "#6a7a5a",
+   "outfit": "shirt",
+   "hair": "old",
+   "hairColor": "#b8b8b8",
+   "beard": true
+  },
+  "lorz": {
+   "color": "#3a8a3a",
+   "outfit": "shirt",
+   "hair": "messy",
+   "hairColor": "#6a3a1a"
+  },
+  "official": {
+   "color": "#4a4a6a",
+   "outfit": "suit",
+   "hat": "bowler",
+   "hatColor": "#2a2a34",
+   "mustache": true,
+   "build": "big",
+   "hairColor": "#888888"
+  },
+  "doctor": {
+   "color": "#9a9ab0",
+   "outfit": "labcoat",
+   "hair": "old",
+   "hairColor": "#d8d8d8",
+   "glasses": "round"
+  },
+  "crowd1": {
+   "color": "#d8b04a",
+   "outfit": "tshirt",
+   "hat": "bowler",
+   "hair": "none"
+  },
+  "crowd2": {
+   "color": "#9a8aa8",
+   "outfit": "shirt",
+   "hat": "cap",
+   "hair": "short",
+   "hairColor": "#2a1a10"
+  }
+ },
+ "shots": [
+  {
+   "say": "The 1904 Olympic marathon champion nearly dies on the course,",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.6
+    },
+    {
+     "id": "trainer1",
+     "x": 0.25,
+     "z": 0.45,
+     "pose": "walk"
+    },
+    {
+     "id": "trainer2",
+     "x": 0.7,
+     "z": 0.45,
+     "pose": "walk"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "beats": [
+    {
+     "at": "dies",
+     "actor": "hicks",
+     "expression": "scared"
+    }
+   ]
+  },
+  {
+   "say": " and his own trainers are to blame.",
+   "location": "stadium",
+   "framing": "full",
+   "camera": "pushIn",
+   "focus": "trainer1",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "worried",
+     "moveTo": 0.58
+    },
+    {
+     "id": "trainer1",
+     "x": 0.3,
+     "z": 0.48,
+     "pose": "walk",
+     "expression": "smug"
+    },
+    {
+     "id": "trainer2",
+     "x": 0.68,
+     "z": 0.48,
+     "pose": "walk",
+     "expression": "smug"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "beats": [
+    {
+     "at": "blame",
+     "actor": "trainer1",
+     "expression": "grin"
+    }
+   ]
+  },
+  {
+   "say": "It all starts in St. Louis, in brutal summer heat.",
+   "location": "desert",
+   "framing": "wide",
+   "camera": "pullOut",
+   "focus": "hicks",
+   "tint": "#e0944a",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.55,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.6
+    },
+    {
+     "id": "lorz",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "x": 0.42,
+     "z": 0.35,
+     "label": "ST. LOUIS"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "transition": "whip"
+  },
+  {
+   "say": "The roads are dusty.",
+   "location": "desert",
+   "framing": "full",
+   "camera": "panRight",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.6
+    }
+   ],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "say": "Cars kick up clouds ahead of the runners.",
+   "location": "desert",
+   "framing": "wide",
+   "camera": "drift",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.5
+    },
+    {
+     "id": "lorz",
+     "x": 0.65,
+     "z": 0.48,
+     "pose": "run",
+     "moveTo": 0.75
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.6,
+     "z": 0.1,
+     "color": "#7a8a9a"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    "engine"
+   ],
+   "beats": [
+    {
+     "at": "clouds",
+     "fx": "dust"
+    }
+   ]
+  },
+  {
+   "say": "Water is scarce.",
+   "location": "desert",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "cower",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "bucket",
+     "x": 0.68,
+     "z": 0.3
+    }
+   ],
+   "beats": [
+    {
+     "at": "scarce",
+     "expression": "worried",
+     "fx": "sweat"
+    }
+   ]
+  },
+  {
+   "say": "Thomas Hicks, an English-born runner competing for the United States,",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "walk",
+     "expression": "worried",
+     "moveTo": 0.55
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "beats": [
+    {
+     "at": "fading",
+     "pose": "cower",
+     "expression": "sleepy"
+    }
+   ]
+  },
+  {
+   "say": " is fading fast.",
+   "location": "stadium",
+   "framing": "close",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "cower",
+     "expression": "sleepy"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "beats": []
+  },
+  {
+   "say": "Imagine you're Hicks.",
+   "location": "stadium",
+   "framing": "close",
+   "camera": "crashZoom",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "think",
+     "expression": "neutral"
+    }
+   ],
+   "transition": "cut"
+  },
+  {
+   "say": "Your legs are failing.",
+   "location": "stadium",
+   "framing": "full",
+   "camera": "drift",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "walk",
+     "expression": "worried"
+    }
+   ],
+   "beats": [
+    {
+     "at": "failing",
+     "pose": "fall",
+     "expression": "scared",
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "say": "You can almost hear the crowd: \"He's finished.\"",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "pushIn",
+   "focus": "crowd1",
+   "actors": [
+    {
+     "id": "crowd1",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "smug"
+    },
+    {
+     "id": "crowd2",
+     "x": 0.7,
+     "z": 0.45,
+     "pose": "talk",
+     "expression": "laugh",
+     "facing": "left"
+    },
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.55,
+     "pose": "walk",
+     "expression": "worried"
+    }
+   ],
+   "quote": "crowd1"
+  },
+  {
+   "say": "His trainers step in.",
+   "location": "stadium",
+   "framing": "full",
+   "camera": "panLeft",
+   "focus": "trainer1",
+   "actors": [
+    {
+     "id": "trainer1",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "walk",
+     "expression": "determined",
+     "enter": "left"
+    },
+    {
+     "id": "trainer2",
+     "x": 0.65,
+     "z": 0.48,
+     "pose": "walk",
+     "enter": "right"
+    },
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.52,
+     "pose": "stand",
+     "expression": "sleepy"
+    }
+   ]
+  },
+  {
+   "say": "They give him strychnine, the stuff in rat poison, mixed with egg white.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "drift",
+   "focus": "trainer1",
+   "actors": [
+    {
+     "id": "trainer1",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "hold",
+     "expression": "smug",
+     "holding": "bottle",
+     "holdingLabel": "STRYCHNINE"
+    },
+    {
+     "id": "hicks",
+     "x": 0.58,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "worried"
+    }
+   ],
+   "beats": [
+    {
+     "at": "poison",
+     "actor": "hicks",
+     "expression": "shocked",
+     "fx": "question"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "x": 0.45,
+     "z": 0.35,
+     "scale": 0.35,
+     "label": "EGG WHITE"
+    }
+   ]
+  },
+  {
+   "say": "Later, they give him more, mixed with brandy.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "trainer2",
+   "actors": [
+    {
+     "id": "trainer2",
+     "x": 0.38,
+     "z": 0.5,
+     "pose": "holdUp",
+     "expression": "grin",
+     "holding": "bottle",
+     "holdingLabel": "BRANDY"
+    },
+    {
+     "id": "hicks",
+     "x": 0.62,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "worried"
+    }
+   ],
+   "beats": [
+    {
+     "at": "brandy",
+     "actor": "hicks",
+     "expression": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "Wait, what? Poison. At the Olympics.",
+   "bg": "void",
+   "framing": "wide",
+   "camera": "static",
+   "insert": {
+    "type": "bigtext",
+    "title": "POISON?",
+    "lines": [
+     "at the Olympics"
+    ],
+    "color": "#ff5a4a"
+   },
+   "fx": [
+    "flash"
+   ],
+   "transition": "cut"
+  },
+  {
+   "say": "You see, in 1904 there are no anti-doping rules.",
+   "bg": "void",
+   "framing": "wide",
+   "camera": "static",
+   "insert": {
+    "type": "list",
+    "title": "1904",
+    "lines": [
+     "No anti-doping rules"
+    ]
+   }
+  },
+  {
+   "say": "And in tiny doses, strychnine acts as a stimulant on the nervous system.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "orbit",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.6
+    }
+   ],
+   "fx": [
+    "speedlines"
+   ],
+   "beats": [
+    {
+     "at": "stimulant",
+     "expression": "grin",
+     "fx": "sparkle"
+    }
+   ]
+  },
+  {
+   "say": "It's like flooring the gas pedal on an overheating car.",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.6,
+     "z": 0.1,
+     "color": "#c9362e"
+    }
+   ],
+   "fx": [
+    "speedlines",
+    "dust"
+   ],
+   "sfx": [
+    "engine"
+   ],
+   "beats": [
+    {
+     "at": "gas",
+     "fx": "speedlines"
+    }
+   ]
+  },
+  {
+   "say": "You get speed now, and the bill comes later.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pullOut",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.6
+    }
+   ],
+   "beats": [
+    {
+     "at": "bill",
+     "expression": "worried",
+     "fx": "sweat"
+    }
+   ],
+   "transition": "cut"
+  },
+  {
+   "say": "Hicks keeps moving, barely conscious.",
+   "location": "stadium",
+   "framing": "full",
+   "camera": "drift",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "walk",
+     "expression": "sleepy",
+     "moveTo": 0.55
+    }
+   ],
+   "fx": [
+    "stars"
+   ],
+   "beats": [
+    {
+     "at": "barely",
+     "pose": "cower"
+    }
+   ]
+  },
+  {
+   "say": "Helpers support him near the end.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.52,
+     "pose": "walk",
+     "expression": "sleepy"
+    },
+    {
+     "id": "trainer1",
+     "x": 0.3,
+     "z": 0.48,
+     "pose": "hold",
+     "expression": "worried"
+    },
+    {
+     "id": "trainer2",
+     "x": 0.7,
+     "z": 0.48,
+     "pose": "hold",
+     "expression": "worried",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "say": "He finishes in three hours, twenty-eight minutes,",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.58
+    },
+    {
+     "id": "official",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "armsUp",
+     "expression": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "x": 0.25,
+     "z": 0.3,
+     "label": "3:28:53"
+    }
+   ],
+   "sfx": [
+    "crowd"
+   ]
+  },
+  {
+   "say": " fifty-three seconds.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.55,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "determined",
+     "moveTo": 0.62
+    },
+    {
+     "id": "official",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "armsUp",
+     "expression": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "crowd"
+   ]
+  },
+  {
+   "say": "Doctors rush to him, and he survives.",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "panRight",
+   "focus": "doctor",
+   "actors": [
+    {
+     "id": "doctor",
+     "x": 0.25,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "worried",
+     "enter": "left",
+     "moveTo": 0.4
+    },
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "lie",
+     "expression": "sleepy"
+    }
+   ],
+   "beats": [
+    {
+     "at": "survives",
+     "actor": "hicks",
+     "pose": "stand",
+     "expression": "happy",
+     "fx": "sparkle"
+    }
+   ]
+  },
+  {
+   "say": "Fred Lorz crosses the line first,",
+   "location": "stadium",
+   "framing": "wide",
+   "camera": "drift",
+   "focus": "lorz",
+   "actors": [
+    {
+     "id": "lorz",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "run",
+     "expression": "grin",
+     "moveTo": 0.55
+    },
+    {
+     "id": "official",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "crossed",
+     "expression": "suspicious",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.6,
+     "z": 0.1,
+     "color": "#7a8a9a"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    "engine"
+   ]
+  },
+  {
+   "say": " but he rode in a car for part of the course.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "official",
+   "actors": [
+    {
+     "id": "lorz",
+     "x": 0.55,
+     "z": 0.12,
+     "pose": "sit",
+     "expression": "grin"
+    },
+    {
+     "id": "official",
+     "x": 0.68,
+     "z": 0.45,
+     "pose": "crossed",
+     "expression": "suspicious",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.6,
+     "z": 0.1,
+     "color": "#7a8a9a"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    "engine"
+   ]
+  },
+  {
+   "say": "He's disqualified.",
+   "location": "stadium",
+   "framing": "close",
+   "camera": "pushIn",
+   "focus": "official",
+   "actors": [
+    {
+     "id": "official",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "point",
+     "expression": "angry"
+    },
+    {
+     "id": "lorz",
+     "x": 0.65,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "sad"
+    }
+   ],
+   "beats": [
+    {
+     "at": "disqualified",
+     "actor": "official",
+     "pose": "point",
+     "expression": "furious"
+    }
+   ],
+   "transition": "cut"
+  },
+  {
+   "say": "Hicks gets the gold.",
+   "location": "stadium",
+   "framing": "medium",
+   "camera": "pushIn",
+   "focus": "hicks",
+   "actors": [
+    {
+     "id": "hicks",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "armsUp",
+     "expression": "happy"
+    },
+    {
+     "id": "official",
+     "x": 0.72,
+     "z": 0.48,
+     "pose": "hold",
+     "expression": "happy",
+     "facing": "left",
+     "holding": "trophy"
+    }
+   ],
+   "fx": [
+    "confetti",
+    "sparkle"
+   ],
+   "sfx": [
+    "success"
+   ]
+  },
+  {
+   "say": "Rat poison? Allowed. Catching a ride? Disqualified.",
+   "bg": "void",
+   "framing": "wide",
+   "camera": "static",
+   "insert": {
+    "type": "bigtext",
+    "title": "RAT POISON?",
+    "lines": [
+     "ALLOWED.",
+     "Catching a ride? Disqualified."
+    ],
+    "color": "#ffd23e"
+   },
+   "transition": "flash"
+  }
+ ]
+}

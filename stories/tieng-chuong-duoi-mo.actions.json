@@ -1,0 +1,220 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "hangxom",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 2.85,
+   "text": "Có người bị chôn sống, mà tay vẫn buộc một sợi dây vào chuông."
+  },
+  {
+   "action": "stand",
+   "actor": "chong",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 3.2,
+   "tOut": 6.19,
+   "text": "Ngày xưa, người ta sợ tỉnh dậy trong quan tài đến mức phát bệnh."
+  },
+  {
+   "action": "stand",
+   "actor": "chong",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 6.58,
+   "tOut": 10.51,
+   "text": "Nhiều ngôi mộ thời đó được cắm một cái chuông trên mặt đất, dây buộc vào ngón tay người nằm dưới."
+  },
+  {
+   "action": "stand",
+   "actor": "chong",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 10.99,
+   "tOut": 13.68,
+   "text": "Tỉnh lại, chỉ cần giật dây là chuông reo báo người trên mặt đất."
+  },
+  {
+   "action": "stand",
+   "actor": "hangxom",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 13.82,
+   "tOut": 16.04,
+   "text": "Rồi một đêm, hai giờ sáng, cái chuông ấy reo."
+  },
+  {
+   "action": "stand",
+   "actor": "hangxom",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 16.5,
+   "tOut": 18.91,
+   "text": "Ông hàng xóm nghe thấy, chép miệng: chắc gió thổi thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "hangxom",
+   "sentence": 7,
+   "shot": 5,
+   "tIn": 19.25,
+   "tOut": 20.88,
+   "text": "Nhưng chuông reo nhanh hơn."
+  },
+  {
+   "action": "stand",
+   "actor": "hangxom",
+   "sentence": 8,
+   "shot": 6,
+   "tIn": 21.14,
+   "tOut": 23.67,
+   "text": "Cả phố ùa ra hiên, người nọ đẩy người kia: anh ra xem đi!"
+  },
+  {
+   "action": "stand",
+   "actor": "danlang",
+   "sentence": 9,
+   "shot": 6,
+   "tIn": 23.84,
+   "tOut": 25.06,
+   "text": "Không, anh ra xem đi!"
+  },
+  {
+   "action": "walk",
+   "actor": "bacsi",
+   "sentence": 10,
+   "shot": 7,
+   "tIn": 25.36,
+   "tOut": 26.78,
+   "text": "Có người lôi cả bác sĩ dậy khỏi giường."
+  },
+  {
+   "action": "stand",
+   "actor": "bacsi",
+   "sentence": 11,
+   "shot": 8,
+   "tIn": 27.05,
+   "tOut": 28.31,
+   "text": "Bác sĩ ngáp: xác chỉ co giật thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "bacsi",
+   "sentence": 12,
+   "shot": 8,
+   "tIn": 28.74,
+   "tOut": 29.15,
+   "text": "Chết hẳn rồi."
+  },
+  {
+   "action": "stand",
+   "actor": "bacsi",
+   "sentence": 13,
+   "shot": 8,
+   "tIn": 29.48,
+   "tOut": 30.46,
+   "text": "Chính tay tôi ký giấy mà."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 14,
+   "shot": 9,
+   "tIn": 30.77,
+   "tOut": 31.86,
+   "text": "Nhưng vợ anh ta không ra hiên."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 15,
+   "shot": 9,
+   "tIn": 32.46,
+   "tOut": 35.83,
+   "text": "Cô ngồi trong bóng tối, cái xẻng dựng bên cửa, vì cô nhận ra tiếng chuông ấy."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 16,
+   "shot": 10,
+   "tIn": 36.1,
+   "tOut": 37.22,
+   "text": "Ba tiếng ngắn, một tiếng dài."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 17,
+   "shot": 10,
+   "tIn": 37.67,
+   "tOut": 39.25,
+   "text": "Đúng tín hiệu hai người đã tập với nhau."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 18,
+   "shot": 10,
+   "tIn": 39.55,
+   "tOut": 40.52,
+   "text": "Khoan đã, tập với nhau ư?"
+  },
+  {
+   "action": "stand",
+   "actor": "chong",
+   "sentence": 19,
+   "shot": 11,
+   "tIn": 40.86,
+   "tOut": 42.02,
+   "text": "Thật ra anh ta chưa bao giờ chết."
+  },
+  {
+   "action": "stand",
+   "actor": "chong",
+   "sentence": 20,
+   "shot": 11,
+   "tIn": 42.41,
+   "tOut": 45.04,
+   "text": "Anh ta nợ tiền nửa cái làng, nên giả chết để trốn nợ."
+  },
+  {
+   "action": "walk",
+   "actor": "vo",
+   "sentence": 21,
+   "shot": 12,
+   "tIn": 45.2,
+   "tOut": 48.5,
+   "text": "Chuông vừa reo là cô phải xách xẻng đào anh ta lên, rồi cùng nhau bỏ trốn."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 22,
+   "shot": 13,
+   "tIn": 48.95,
+   "tOut": 54.82,
+   "text": "Nhưng cô cứ ngồi đó suốt đêm, nghe chuông reo nhanh dần, rồi chậm lại, rồi thưa dần, đến bình minh thì im hẳn."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 23,
+   "shot": 14,
+   "tIn": 55.27,
+   "tOut": 57.57,
+   "text": "Anh ta còn nằm dưới đất, mọi món nợ cũng chôn theo."
+  },
+  {
+   "action": "stand",
+   "actor": "vo",
+   "sentence": 24,
+   "shot": 14,
+   "tIn": 57.81,
+   "tOut": 58.57,
+   "text": "Và căn nhà là của cô."
+  }
+ ]
+}

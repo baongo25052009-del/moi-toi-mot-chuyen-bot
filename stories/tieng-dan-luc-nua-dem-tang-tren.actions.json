@@ -1,0 +1,121 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 4.36,
+   "text": "Nửa đêm, tiếng đàn guitar vọng xuống từ tầng trên, cô Lan trở mình mãi mà không ngủ được."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 4.75,
+   "tOut": 6.85,
+   "text": "Đàn lúc nửa đêm thế này, ai mà ngủ cho nổi."
+  },
+  {
+   "action": "walk",
+   "actor": "colan",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 7.21,
+   "tOut": 10.08,
+   "text": "Cô khoác áo, đi lên cầu thang, định gõ cửa mắng cho một trận."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 10.32,
+   "tOut": 11.47,
+   "text": "Cửa vừa mở, cô khựng lại."
+  },
+  {
+   "action": "stand",
+   "actor": "ongcu",
+   "sentence": 5,
+   "shot": 3,
+   "tIn": 12.08,
+   "tOut": 14.66,
+   "text": "Ông cụ tầng trên ôm cây đàn guitar, mắt đỏ hoe."
+  },
+  {
+   "action": "stand",
+   "actor": "ongcu",
+   "sentence": 6,
+   "shot": 4,
+   "tIn": 15.08,
+   "tOut": 17.2,
+   "text": "Ông khẽ nói, tôi tập đàn cho vợ tôi nghe."
+  },
+  {
+   "action": "stand",
+   "actor": "ongcu",
+   "sentence": 7,
+   "shot": 4,
+   "tIn": 17.5,
+   "tOut": 20.21,
+   "text": "Bà ấy mất trí nhớ rồi, chỉ còn nhớ mỗi bài này thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 8,
+   "shot": 5,
+   "tIn": 20.52,
+   "tOut": 23.31,
+   "text": "Cô Lan đứng lặng một lúc, rồi ngồi xuống, nghe hết bài đàn."
+  },
+  {
+   "action": "stand",
+   "actor": "ongcu",
+   "sentence": 9,
+   "shot": 6,
+   "tIn": 23.57,
+   "tOut": 27.31,
+   "text": "Tiếng đàn chậm rãi, buồn buồn, mà ấm lạ thường, như ru người ta ngủ."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 10,
+   "shot": 7,
+   "tIn": 27.72,
+   "tOut": 30.42,
+   "text": "Cô nghe mà quên cả cơn giận ban nãy, quên cả đêm mất ngủ."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 11,
+   "shot": 8,
+   "tIn": 30.67,
+   "tOut": 33.24,
+   "text": "Sáng hôm sau, cô mang một hộp bánh lên gõ cửa."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 12,
+   "shot": 9,
+   "tIn": 33.41,
+   "tOut": 35.54,
+   "text": "Từ hôm đó, tối nào tầng trên cũng có hai người ngồi nghe đàn."
+  },
+  {
+   "action": "stand",
+   "actor": "colan",
+   "sentence": 13,
+   "shot": 10,
+   "tIn": 36.25,
+   "tOut": 39.89,
+   "text": "Đằng sau tiếng ồn làm mình khó chịu, có khi là một câu chuyện khiến mình lặng người."
+  }
+ ]
+}

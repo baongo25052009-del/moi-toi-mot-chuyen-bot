@@ -1,0 +1,396 @@
+{
+  "title": "Sẽ Ra Sao Nếu Mỗi Nhịp Tim Đập Bạn Nhận +20.000đ Nhưng Đập Quá 160 Sẽ Dừng Lại?",
+  "format": "16:9",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "music": "curious",
+  "noTransitionSfx": false,
+  "loopBack": true,
+  "thumbnail": {
+    "headlineWhite": "MỖI NHỊP TIM",
+    "headlineAccent": "+20.000Đ!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_school_track",
+    "light": "golden",
+    "grade": "golden_anime",
+    "badge": "BPM 158!",
+    "callout": "+20.000Đ",
+    "leftActor": "ban",
+    "rightActor": "crush",
+    "leftPose": "checkPocket",
+    "rightPose": "blushShy",
+    "leftExpression": "shocked",
+    "rightExpression": "love",
+    "leftHolding": "moneybill",
+    "holdingLabel": "+20K"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "skin": "#ffffff",
+      "build": "normal"
+    },
+    "crush": {
+      "name": "Crush",
+      "color": "#f5c230",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "skin": "#ffffff",
+      "lashes": true,
+      "build": "skinny"
+    }
+  },
+  "shots": [
+    {
+      "say": "Bạn vừa chạy một vòng sân trường, mỗi nhịp tim đập là tài khoản nhảy thẳng cộng hai mươi nghìn đồng!",
+      "location": "open_world_school_track",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": ["heartbeatEcg", "money"],
+      "sfx": ["whoosh", "gasp"],
+      "transition": "cut",
+      "chapter": {
+        "badge": "00:00 — QUY LUẬT",
+        "title": "MỖI NHỊP TIM +20.000Đ!",
+        "subtitle": "Cảnh báo: Chạm 160 nhịp/phút tim sẽ ngừng đập!",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "+20.000Đ!",
+        "color": "#ffe600",
+        "target": "ban"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "run",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "moneybill",
+          "enter": "pop",
+          "moveTo": 0.42
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "right",
+          "moveTo": 0.62
+        }
+      ],
+      "beats": [
+        {
+          "at": "nhảy",
+          "actor": "ban",
+          "pose": "checkPocket",
+          "expression": "starstruck",
+          "zoom": 1.16,
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Tối đó Crush rủ bạn đi vòng đu quay đêm, và bạn bỗng đọc được dòng suy nghĩ bí mật trên đầu cậu ấy.",
+      "location": "open_world_carnival_ferris",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "crush",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": ["glowUp", "hearts"],
+      "sfx": ["pop"],
+      "transition": "whipRight",
+      "hud": {
+        "time": "BPM 142 / 160",
+        "money": "84.200.000đ",
+        "moneyDelta": "+20.000đ",
+        "bars": [
+          { "label": "NHỊP TIM", "value": 88, "color": "#f43f5e" },
+          { "label": "TIM CRUSH", "value": 96, "color": "#facc15" }
+        ]
+      },
+      "thoughtBubble": {
+        "text": "Hôn có vướng không?!",
+        "target": "crush",
+        "tint": "#ffe4f0"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.33,
+          "z": 0.56,
+          "pose": "shockJump",
+          "expression": "blush",
+          "facing": "right",
+          "moveTo": 0.41
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "blushShy",
+          "expression": "blush",
+          "facing": "left",
+          "moveTo": 0.59
+        }
+      ],
+      "beats": [
+        {
+          "at": "bí",
+          "actor": "crush",
+          "pose": "wave",
+          "expression": "love",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Ngay giây sau cả hai rơi thẳng xuống đáy đại dương xanh thẳm nhưng kỳ lạ thay bạn vẫn thở bình thường!",
+      "location": "open_world_underwater_ocean",
+      "light": "emerald_mystic",
+      "grade": "teal_orange",
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camShake": "subtle",
+      "camSpeed": 1.3,
+      "fx": ["bubbles", "sparkle"],
+      "sfx": ["whoosh"],
+      "transition": "wipePass",
+      "chapter": {
+        "badge": "ĐỘ SÂU 40M",
+        "title": "VẪN THỞ DƯỚI BIỂN?!",
+        "subtitle": "Oxy 100% — Nhưng sinh vật khổng lồ vừa tỉnh giấc!",
+        "style": "countdown"
+      },
+      "hud": {
+        "time": "OXY: VÔ HẠN",
+        "bars": [
+          { "label": "ÁP SUẤT", "value": 72, "color": "#06b6d4" },
+          { "label": "HOẢNG LOẠN", "value": 64, "color": "#f97316" }
+        ]
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "levitate",
+          "expression": "surprised",
+          "facing": "right",
+          "moveTo": 0.43
+        },
+        {
+          "id": "crush",
+          "x": 0.66,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "starstruck",
+          "facing": "left",
+          "moveTo": 0.58
+        }
+      ],
+      "beats": [
+        {
+          "at": "thở",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "mindBlown",
+          "roll": 5,
+          "sfx": "gasp"
+        }
+      ]
+    },
+    {
+      "say": "Trước mặt bạn mở ra rạp chiếu đa vũ trụ với mười màn hình chiếu mười cuộc đời khác nhau của bạn và Crush.",
+      "location": "open_world_cinema_multiverse",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": ["portalSwirl"],
+      "sfx": ["tick"],
+      "transition": "matchCut",
+      "splitLabel": {
+        "left": "VŨ TRỤ GIÀU 50 TỶ",
+        "right": "VŨ TRỤ CÒN CRUSH",
+        "center": "CHỌN"
+      },
+      "choice": {
+        "prompt": "BẠN CHỌN BƯỚC VÀO MÀN HÌNH NÀO?",
+        "optionA": "Lấy 50 Tỷ và xóa sạch ký ức",
+        "optionB": "Mất hết tiền để cứu Crush ở tầng 13",
+        "picked": "B",
+        "revealAt": 2.0
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.55,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "moveTo": 0.39
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "reachGlass",
+          "expression": "worried",
+          "facing": "left",
+          "moveTo": 0.61
+        }
+      ],
+      "beats": [
+        {
+          "at": "mười",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined",
+          "zoom": 1.12,
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "say": "Thang máy bỗng dừng khựng ở tầng mười ba tối đen, tiếng cào vang sau cánh cửa thép lạnh ngắt!",
+      "location": "open_world_elevator_13",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "letterbox": true,
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camShake": "impact",
+      "dof": "subtle",
+      "camSpeed": 1.35,
+      "fx": ["fogCrawl", "shockwave"],
+      "sfx": ["thunder", "impact"],
+      "transition": "flash",
+      "callout": {
+        "text": "TẦNG 13 — ĐỪNG MỞ!",
+        "color": "#ef4444",
+        "target": "ban"
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.62,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "warningnote",
+          "holdingLabel": "ĐỪNG MỞ!",
+          "moveTo": 0.44
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.54,
+          "pose": "shiver",
+          "expression": "terrified",
+          "facing": "left",
+          "moveTo": 0.57
+        }
+      ],
+      "beats": [
+        {
+          "at": "cào",
+          "actor": "ban",
+          "pose": "barricade",
+          "expression": "shocked",
+          "shake": "impact",
+          "zoom": 1.18,
+          "sfx": "gasp"
+        }
+      ]
+    },
+    {
+      "say": "Cửa bật mở vào căn phòng trắng năm mươi tỷ — sự thật hóa ra chính Crush là người tạo ra bài kiểm tra để chọn bạn!",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": ["money", "sparkle"],
+      "sfx": ["chime", "ding"],
+      "transition": "dissolve",
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "CHÍNH CRUSH LÀ NGƯỜI TẠO THỬ THÁCH!",
+        "subtitle": "Tình yêu hay 50 tỷ? Bạn chọn phương án nào?",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "BẠN CHỌN A HAY B?!",
+        "color": "#38bdf8",
+        "target": "crush"
+      },
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ — TẬP MỚI 19:00 MỖI TỐI!",
+        "sub": "Comment A (50 Tỷ) hoặc B (Cứu Crush) bên dưới 👇",
+        "startAt": 0.7
+      },
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "moveTo": 0.42
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "love",
+          "facing": "left",
+          "moveTo": 0.56
+        }
+      ],
+      "beats": [
+        {
+          "at": "chọn",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "glowUp",
+          "sfx": "success"
+        }
+      ]
+    }
+  ]
+}

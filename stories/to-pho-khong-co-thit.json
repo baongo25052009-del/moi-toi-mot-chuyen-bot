@@ -1,0 +1,687 @@
+{
+ "title": "To Pho Khong Co Thit",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "warm",
+ "noTransitionSfx": true,
+ "cast": {
+  "ongchu": {
+   "color": "#f4f6f8",
+   "hair": "short",
+   "hairColor": "#8a8a8a",
+   "hat": "bandana",
+   "mustache": true,
+   "outfit": "apron",
+   "build": "big"
+  },
+  "cosinhvien": {
+   "color": "#2a7a8a",
+   "hair": "ponytail",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "hoodie"
+  }
+ },
+ "shots": [
+  {
+   "say": "Sáng nay, một cô sinh viên ghé quán phở đầu hẻm, gọi một tô phở đặc biệt.",
+   "location": "pho_sang_b04",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "cosinhvien",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.44,
+     "holding": "bag"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phopot",
+     "x": 0.62,
+     "z": 0.45,
+     "scale": 0.7
+    },
+    {
+     "type": "sign",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "PHỞ"
+    }
+   ],
+   "beats": [
+    {
+     "at": "gọi một tô phở đặc biệt",
+     "actor": "cosinhvien",
+     "pose": "talk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông chủ quán cười, bưng ra một tô phở bốc khói, thơm nức cả quán.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongchu",
+   "actors": [
+    {
+     "id": "ongchu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "phobowl"
+    },
+    {
+     "id": "cosinhvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "bưng ra",
+     "actor": "ongchu",
+     "pose": "hold"
+    },
+    {
+     "at": "bốc khói",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô nhìn vào tô, rồi ngơ ngác hỏi: Thịt đâu rồi ạ?",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "cosinhvien",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "pointDown",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "nhìn vào tô",
+     "actor": "cosinhvien",
+     "pose": "pointDown"
+    },
+    {
+     "at": "Thịt đâu rồi ạ",
+     "actor": "cosinhvien",
+     "pose": "shrug"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông chủ chỉ xuống đáy tô, bảo thịt ở dưới, ăn hết rau với bánh mới thấy.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongchu",
+   "actors": [
+    {
+     "id": "ongchu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "pointDown",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "cosinhvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "herbbasket",
+     "x": 0.72,
+     "z": 0.5,
+     "scale": 0.5,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "chỉ xuống đáy tô",
+     "actor": "ongchu",
+     "pose": "pointDown"
+    },
+    {
+     "at": "ăn hết rau với bánh mới thấy",
+     "actor": "ongchu",
+     "pose": "talk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô gật đầu, gắp rau ăn hết, rồi ăn hết cả bánh phở.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "cosinhvien",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "chopsticks"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "herbbasket",
+     "x": 0.72,
+     "z": 0.5,
+     "scale": 0.5,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "gắp rau ăn hết",
+     "actor": "cosinhvien",
+     "pose": "hold"
+    },
+    {
+     "at": "ăn hết cả bánh phở",
+     "actor": "cosinhvien",
+     "pose": "hold"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    27
+   ]
+  },
+  {
+   "say": "Cô nhìn xuống đáy tô, vẫn chỉ thấy nước dùng trong veo.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "close",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.38,
+     "z": 0.58,
+     "pose": "pointDown",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.5,
+     "y": 160
+    }
+   ],
+   "beats": [
+    {
+     "at": "nhìn xuống đáy tô",
+     "pose": "pointDown"
+    },
+    {
+     "at": "nước dùng trong veo",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô thở dài, đứng dậy, rút tiền ra trả, định đi cho kịp giờ học.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "cosinhvien",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.52,
+     "holding": "cashvnd"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.76,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    }
+   ],
+   "beats": [
+    {
+     "at": "đứng dậy",
+     "pose": "walk"
+    },
+    {
+     "at": "rút tiền ra trả",
+     "pose": "hold",
+     "holding": "cashvnd",
+     "sfx": "cash"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Đúng lúc đó, ông chủ cười khì, mở tủ lấy ra một hộp thịt bò.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongchu",
+   "actors": [
+    {
+     "id": "ongchu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "meatbox"
+    },
+    {
+     "id": "cosinhvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "meatcabinet",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": "cười khì",
+     "actor": "ongchu",
+     "pose": "talk"
+    },
+    {
+     "at": "mở tủ lấy ra",
+     "actor": "ongchu",
+     "pose": "holdUp",
+     "sfx": "pop"
+    },
+    {
+     "at": "hộp thịt bò",
+     "actor": "ongchu",
+     "pose": "holdUp"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông bảo quán hết thịt từ sáng, chỉ giữ phần cuối cho đứa nào ăn hết rau.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ongchu",
+   "actors": [
+    {
+     "id": "ongchu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "meatbox"
+    },
+    {
+     "id": "cosinhvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    }
+   ],
+   "beats": [
+    {
+     "at": "hết thịt từ sáng",
+     "actor": "ongchu",
+     "pose": "shakeL"
+    },
+    {
+     "at": "giữ phần cuối",
+     "actor": "ongchu",
+     "pose": "holdUp"
+    },
+    {
+     "at": "ăn hết rau",
+     "actor": "ongchu",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô tròn mắt, rồi cười, gắp thịt ăn ngon lành.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "cosinhvien",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "chopsticks"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "meatbox",
+     "x": 0.68,
+     "z": 0.5,
+     "scale": 0.4,
+     "y": 160
+    }
+   ],
+   "beats": [
+    {
+     "at": "tròn mắt",
+     "actor": "cosinhvien",
+     "pose": "shrug"
+    },
+    {
+     "at": "gắp thịt ăn ngon lành",
+     "actor": "cosinhvien",
+     "pose": "hold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hóa ra ông chủ thử lòng khách, ai kiên nhẫn ăn hết rau mới được phần thịt cuối.",
+   "location": "pho_sang_b04",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ongchu",
+   "actors": [
+    {
+     "id": "ongchu",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "cosinhvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "chopsticks"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "herbbasket",
+     "x": 0.72,
+     "z": 0.5,
+     "scale": 0.5,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "thử lòng khách",
+     "actor": "ongchu",
+     "pose": "point"
+    },
+    {
+     "at": "kiên nhẫn ăn hết rau",
+     "actor": "ongchu",
+     "pose": "talk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Kiên nhẫn ăn hết rau, thịt sẽ tới, đừng bỏ cuộc giữa chừng.",
+   "location": "pho_sang_b04",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "cosinhvien",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "chopsticks"
+    },
+    {
+     "id": "ongchu",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "phobowl",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 0.45,
+     "y": 160
+    },
+    {
+     "type": "meatbox",
+     "x": 0.72,
+     "z": 0.5,
+     "scale": 0.4,
+     "y": 160
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "thịt sẽ tới",
+     "zoom": 1.12
+    },
+    {
+     "at": "đừng bỏ cuộc giữa chừng",
+     "actor": "cosinhvien",
+     "pose": "holdUp"
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

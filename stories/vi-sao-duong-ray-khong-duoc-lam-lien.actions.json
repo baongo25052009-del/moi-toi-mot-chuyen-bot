@@ -1,0 +1,166 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "kysu",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 3.02,
+   "text": "Nếu làm đường ray, bạn sẽ làm liền một mạch, không một khe hở nào."
+  },
+  {
+   "action": "stand",
+   "actor": "kysu",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 3.37,
+   "tOut": 4.55,
+   "text": "Đó là cách người ta làm lúc đầu."
+  },
+  {
+   "action": "stand",
+   "actor": "kysu",
+   "sentence": 3,
+   "shot": 1,
+   "tIn": 4.78,
+   "tOut": 6.25,
+   "text": "Và cũng là cách gây ra thảm họa."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 4,
+   "shot": 2,
+   "tIn": 6.51,
+   "tOut": 9.46,
+   "text": "Mùa hè, nắng đổ xuống đường ray, thép nóng lên thì giãn ra."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 5,
+   "shot": 3,
+   "tIn": 9.73,
+   "tOut": 13.68,
+   "text": "Một đoạn ray dài hai mươi mét, nóng thêm ba mươi độ, dài thêm gần bảy mi-li-mét."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 6,
+   "shot": 4,
+   "tIn": 14.04,
+   "tOut": 15.49,
+   "text": "Nhưng cả cây số đường ray thì sao?"
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 7,
+   "shot": 4,
+   "tIn": 15.74,
+   "tOut": 18.52,
+   "text": "Cả trăm mét thép cùng dài ra, mà không còn chỗ nào để dài nữa."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 8,
+   "shot": 5,
+   "tIn": 19.01,
+   "tOut": 20.19,
+   "text": "Nó không còn cách nào khác ngoài cong."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 9,
+   "shot": 5,
+   "tIn": 20.78,
+   "tOut": 24.3,
+   "text": "Đường ray thẳng tắp bỗng vênh như sợi mì luộc chín — gọi là cong vênh vì nắng."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 10,
+   "shot": 6,
+   "tIn": 24.49,
+   "tOut": 28.41,
+   "text": "Đoàn tàu chạy tới, bánh xe gặp đoạn ray cong — chỉ vậy là đủ để trật bánh."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 11,
+   "shot": 7,
+   "tIn": 28.64,
+   "tOut": 31.2,
+   "text": "Cho nên người ta chừa một khe hở nhỏ ở mỗi mối nối."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 12,
+   "shot": 7,
+   "tIn": 31.44,
+   "tOut": 32.04,
+   "text": "Chỉ vài mi-li-mét thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 13,
+   "shot": 8,
+   "tIn": 32.87,
+   "tOut": 35.15,
+   "text": "Mùa hè, thép giãn ra, khe hở khép lại vừa đúng."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 14,
+   "shot": 9,
+   "tIn": 35.49,
+   "tOut": 39.2,
+   "text": "Mùa đông, thép co lại, khe hở mở rộng — tiếng lách cách mỗi khi tàu qua mối nối."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 15,
+   "shot": 10,
+   "tIn": 39.54,
+   "tOut": 43.21,
+   "text": "Một khe hở bé tí, tưởng như lỗi thi công, lại giữ cho cả đoàn tàu không trật bánh."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 16,
+   "shot": 11,
+   "tIn": 43.68,
+   "tOut": 48.1,
+   "text": "Ngày nay, đường sắt cao tốc không còn khe hở nào nữa — ray hàn liền thành dải dài hàng trăm mét."
+  },
+  {
+   "action": "stand",
+   "actor": "kysu",
+   "sentence": 17,
+   "shot": 12,
+   "tIn": 48.4,
+   "tOut": 53.76,
+   "text": "Nhưng khe hở không biến mất — người ta giấu nó đi: nung ray tới nhiệt độ trung bình rồi khóa chặt xuống tà vẹt bê tông."
+  },
+  {
+   "action": "stand",
+   "actor": "congnhan",
+   "sentence": 18,
+   "shot": 12,
+   "tIn": 54.15,
+   "tOut": 57.67,
+   "text": "Bài học vẫn như cũ: thép giãn, trời nóng, khe hở nhỏ cứu cả đoàn tàu."
+  }
+ ]
+}

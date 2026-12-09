@@ -1,0 +1,112 @@
+{
+ "actions": [
+  {
+   "action": "walk",
+   "actor": "cosinhvien",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 3.34,
+   "text": "Sáng nay, một cô sinh viên ghé quán phở đầu hẻm, gọi một tô phở đặc biệt."
+  },
+  {
+   "action": "stand",
+   "actor": "ongchu",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 3.75,
+   "tOut": 6.82,
+   "text": "Ông chủ quán cười, bưng ra một tô phở bốc khói, thơm nức cả quán."
+  },
+  {
+   "action": "stand",
+   "actor": "cosinhvien",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 7.28,
+   "tOut": 9.82,
+   "text": "Cô nhìn vào tô, rồi ngơ ngác hỏi: Thịt đâu rồi ạ?"
+  },
+  {
+   "action": "stand",
+   "actor": "ongchu",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 10.3,
+   "tOut": 13.45,
+   "text": "Ông chủ chỉ xuống đáy tô, bảo thịt ở dưới, ăn hết rau với bánh mới thấy."
+  },
+  {
+   "action": "stand",
+   "actor": "cosinhvien",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 13.7,
+   "tOut": 17.15,
+   "text": "Cô gật đầu, gắp rau ăn hết, rồi ăn hết cả bánh phở."
+  },
+  {
+   "action": "stand",
+   "actor": "cosinhvien",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 17.56,
+   "tOut": 19.72,
+   "text": "Cô nhìn xuống đáy tô, vẫn chỉ thấy nước dùng trong veo."
+  },
+  {
+   "action": "walk",
+   "actor": "cosinhvien",
+   "sentence": 7,
+   "shot": 6,
+   "tIn": 19.72,
+   "tOut": 23.09,
+   "text": "Cô thở dài, đứng dậy, rút tiền ra trả, định đi cho kịp giờ học."
+  },
+  {
+   "action": "stand",
+   "actor": "ongchu",
+   "sentence": 8,
+   "shot": 7,
+   "tIn": 23.49,
+   "tOut": 26.43,
+   "text": "Đúng lúc đó, ông chủ cười khì, mở tủ lấy ra một hộp thịt bò."
+  },
+  {
+   "action": "stand",
+   "actor": "ongchu",
+   "sentence": 9,
+   "shot": 8,
+   "tIn": 26.68,
+   "tOut": 29.91,
+   "text": "Ông bảo quán hết thịt từ sáng, chỉ giữ phần cuối cho đứa nào ăn hết rau."
+  },
+  {
+   "action": "stand",
+   "actor": "cosinhvien",
+   "sentence": 10,
+   "shot": 9,
+   "tIn": 30.62,
+   "tOut": 32.88,
+   "text": "Cô tròn mắt, rồi cười, gắp thịt ăn ngon lành."
+  },
+  {
+   "action": "stand",
+   "actor": "ongchu",
+   "sentence": 11,
+   "shot": 10,
+   "tIn": 32.88,
+   "tOut": 36.41,
+   "text": "Hóa ra ông chủ thử lòng khách, ai kiên nhẫn ăn hết rau mới được phần thịt cuối."
+  },
+  {
+   "action": "stand",
+   "actor": "cosinhvien",
+   "sentence": 12,
+   "shot": 11,
+   "tIn": 36.74,
+   "tOut": 39.32,
+   "text": "Kiên nhẫn ăn hết rau, thịt sẽ tới, đừng bỏ cuộc giữa chừng."
+  }
+ ]
+}

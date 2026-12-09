@@ -1,0 +1,275 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Kiếm Được 2.000đ Mỗi Khi Ai Đó Nói Dối?",
+  "format": "16:9",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+16%",
+  "music": "curious",
+  "loopBack": false,
+  "thumbnail": {
+    "headlineWhite": "TỚ THÍCH CẬU",
+    "headlineAccent": "+2.000đ?!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_school_corridor",
+    "light": "golden",
+    "grade": "golden_anime",
+    "badge": "DƯỚI 9 PHÚT",
+    "callout": "+2.000đ",
+    "leftActor": "ban",
+    "rightActor": "crush",
+    "leftPose": "checkPocket",
+    "rightPose": "blushShy",
+    "leftExpression": "heartbreak",
+    "rightExpression": "love",
+    "leftHolding": "moneybill",
+    "holdingLabel": "+2.000đ"
+  },
+  "cast": {
+    "ban": {
+      "name": "BẠN",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "skin": "#f7f5f2",
+      "build": "normal",
+      "hair": "spiky",
+      "hairColor": "#1f242c"
+    },
+    "crush": {
+      "name": "CRUSH",
+      "color": "#f5c230",
+      "outfit": "hoodie",
+      "skin": "#f7f5f2",
+      "build": "skinny",
+      "hair": "bob",
+      "hairColor": "#3a2820",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng sáng nay Crush nhìn thẳng vào mắt bạn và nói: Tớ thích cậu! Nhưng chưa kịp vui, túi áo bạn bỗng rung lên — một tờ hai nghìn đồng rơi thẳng ra đất vì đó là lời nói dối!",
+      "location": "open_world_school_corridor",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "medium",
+      "camera": "crashZoom",
+      "camEase": "punch",
+      "camShake": "impact",
+      "transition": "cut",
+      "focus": "ban",
+      "quote": "crush",
+      "chapter": {
+        "badge": "PHÚT 01",
+        "title": "QUY LUẬT HAI NGHÌN ĐỒNG",
+        "subtitle": "Mỗi lời nói dối = +2.000đ trong túi áo!",
+        "style": "survival"
+      },
+      "hud": {
+        "time": "NGÀY 01 • 07:15",
+        "money": "2.000đ",
+        "moneyDelta": "+2.000đ",
+        "bars": [
+          { "label": "NIỀM TIN", "value": 45, "color": "#3b82f6" },
+          { "label": "CẢM XÚC CRUSH", "value": 72, "color": "#facc15" }
+        ]
+      },
+      "callout": {
+        "text": "+2.000đ!",
+        "color": "#4ade80",
+        "target": "ban"
+      },
+      "fx": ["money", "sparkle"],
+      "sfx": ["cash", "gasp"],
+      "actors": [
+        { "id": "ban", "x": 0.34, "z": 0.50, "pose": "checkPocket", "expression": "heartbreak", "facing": "right", "holding": "moneybill", "holdingLabel": "+2.000đ" },
+        { "id": "crush", "x": 0.66, "z": 0.52, "pose": "blushShy", "expression": "blush", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "rung", "actor": "ban", "pose": "dropMoney", "expression": "shocked", "sfx": "cash", "zoom": 1.18 },
+        { "at": "nói", "actor": "crush", "pose": "wave", "expression": "sweatSmile" }
+      ]
+    },
+    {
+      "say": "Bạn bắt đầu thử nghiệm siêu năng lực này — nếu rơi vào hầm trú ẩn suốt chín mươi ngày cùng Crush, ai mới là người nói thật khi thức ăn chỉ còn đúng hai mươi phần trăm?",
+      "location": "open_world_bunker_shelter",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "orbit",
+      "camSpeed": 1.25,
+      "transition": "whipLeft",
+      "focus": "ban",
+      "chapter": {
+        "badge": "NGÀY 19",
+        "title": "KẸT DƯỚI HẦM CÙNG CRUSH",
+        "subtitle": "Cảnh báo: Thức ăn & Oxy giảm mạnh!",
+        "style": "countdown"
+      },
+      "hud": {
+        "time": "NGÀY 19 / 90",
+        "money": "64.000đ",
+        "moneyDelta": "+2.000đ",
+        "bars": [
+          { "label": "THỨC ĂN", "value": 24, "color": "#f59e0b" },
+          { "label": "OXY HẦM", "value": 58, "color": "#38bdf8" }
+        ]
+      },
+      "sfx": ["suspense"],
+      "actors": [
+        { "id": "ban", "x": 0.34, "z": 0.50, "pose": "radioTalk", "expression": "worried", "facing": "right", "holding": "walkietalkie" },
+        { "id": "crush", "x": 0.68, "z": 0.52, "pose": "barricade", "expression": "scared", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "chín", "actor": "ban", "pose": "point", "expression": "suspicious", "sfx": "beep" },
+        { "at": "thức", "actor": "crush", "pose": "hugSelf", "expression": "worried", "zoom": 1.12 }
+      ]
+    },
+    {
+      "say": "Hay trên cabin cáp treo lơ lửng giữa trời đêm, phút thứ mười chín máy sưởi tắt ngấm! Cả hai rét run lập cập, nhưng Crush vẫn cố cười bảo không sao đâu — và túi bạn lại nổ thêm hai nghìn!",
+      "location": "open_world_cable_car_sky",
+      "light": "golden",
+      "grade": "teal_orange",
+      "framing": "medium",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camSpeed": 1.2,
+      "transition": "fly",
+      "focus": "crush",
+      "hud": {
+        "time": "00:19 • -12°C",
+        "money": "66.000đ",
+        "moneyDelta": "+2.000đ",
+        "bars": [
+          { "label": "THÂN NHIỆT", "value": 18, "color": "#38bdf8" },
+          { "label": "PIN ĐÈN", "value": 34, "color": "#facc15" }
+        ]
+      },
+      "callout": {
+        "text": "LẠI NÓI DỐI +2.000đ!",
+        "color": "#ffe600",
+        "target": "crush"
+      },
+      "fx": ["snow"],
+      "sfx": ["wind", "cash"],
+      "actors": [
+        { "id": "ban", "x": 0.34, "z": 0.50, "pose": "protect", "expression": "frozenCold", "facing": "right" },
+        { "id": "crush", "x": 0.66, "z": 0.50, "pose": "hugSelf", "expression": "frozenCold", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "rét", "actor": "crush", "pose": "shiver", "expression": "frozenCold" },
+        { "at": "nổ", "actor": "ban", "pose": "checkPocket", "expression": "shocked", "sfx": "cash", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Giữa lúc IQ một nghìn tính toán giữ an toàn cho riêng mình, còn EQ một nghìn chọn mạo hiểm trên đảo hoang để thắp lửa cứu Crush — nếu là bạn, bạn sẽ chọn phương án nào?",
+      "location": "open_world_desert_island",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "camera": "pushIn",
+      "camSpeed": 1.25,
+      "transition": "cut",
+      "focus": "ban",
+      "splitLabel": {
+        "left": "IQ 1000",
+        "right": "EQ 1000",
+        "center": "ĐẤU",
+        "leftColor": "#3b82f6",
+        "rightColor": "#facc15"
+      },
+      "choice": {
+        "prompt": "BẠN SẼ CHỌN PHƯƠNG ÁN NÀO?",
+        "optionA": "Lý trí: Giữ lương thực cho mình",
+        "optionB": "Cảm xúc: Chia phần cuối cho Crush",
+        "picked": "B",
+        "revealAt": 2.4
+      },
+      "sfx": ["tick"],
+      "actors": [
+        { "id": "ban", "x": 0.32, "z": 0.52, "pose": "pointBrain", "expression": "genius", "facing": "right" },
+        { "id": "crush", "x": 0.68, "z": 0.52, "pose": "buildFire", "expression": "smug", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "mạo", "actor": "crush", "pose": "chinSmug", "expression": "happy", "sfx": "ding" },
+        { "at": "chọn", "actor": "ban", "pose": "protect", "expression": "determined", "zoom": 1.16 }
+      ]
+    },
+    {
+      "say": "Và trong đêm tận thế kinh hoàng nhất, ngoài cửa kính có tấm biển Đừng Mở — Crush đã biến thành Zombie nhưng vẫn run rẩy áp tay lên kính bảo vệ bạn!",
+      "location": "open_world_zombie_apocalypse",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "close",
+      "lens": "portrait",
+      "camera": "dollyZoom",
+      "camShake": "handheld",
+      "dof": "subtle",
+      "transition": "dissolve",
+      "focus": "ban",
+      "chapter": {
+        "badge": "ĐÊM 60",
+        "title": "CRUSH LÀ ZOMBIE?!",
+        "subtitle": "Bí mật đằng sau tấm biển ĐỪNG MỞ!",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "ĐỪNG MỞ!",
+        "color": "#ffffff",
+        "bg": "#dc2626",
+        "target": "crush"
+      },
+      "fx": ["fogCrawl", "vignettePulse"],
+      "sfx": ["heartbeat", "gasp"],
+      "actors": [
+        { "id": "ban", "x": 0.35, "z": 0.50, "pose": "handSign", "expression": "terrified", "facing": "right", "holding": "warningnote", "holdingLabel": "ĐỪNG MỞ!" },
+        { "id": "crush", "x": 0.65, "z": 0.50, "pose": "reachGlass", "expression": "zombieSad", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "biến", "actor": "ban", "pose": "flashlight", "expression": "shocked", "holding": "flashlight_prop", "sfx": "boom" },
+        { "at": "bảo", "actor": "crush", "pose": "protect", "expression": "zombieSad", "zoom": 1.18 }
+      ]
+    },
+    {
+      "say": "Dù có xuyên không về mười nghìn năm trước, cú lật cuối cùng vẫn khiến bạn chết lặng — khi Crush mỉm cười nói Tớ ghét cậu lắm, túi áo bạn bỗng nổ cộng hai nghìn đồng! Nếu là bạn, bạn chọn A hay B? Hãy bình luận bên dưới nhé!",
+      "location": "open_world_prehistoric_wild",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "lens": "wide",
+      "camera": "craneUp",
+      "camSpeed": 1.25,
+      "transition": "flash",
+      "focus": "ban",
+      "quote": "crush",
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "LỜI NÓI DỐI NGỌT NGÀO NHẤT",
+        "subtitle": "Bạn chọn A hay B? Comment bên dưới ngay!",
+        "style": "twist"
+      },
+      "hud": {
+        "time": "TỔNG KẾT",
+        "money": "68.000đ",
+        "moneyDelta": "+2.000đ",
+        "bars": [
+          { "label": "ĐỘ HẠNH PHÚC", "value": 100, "color": "#4ade80" }
+        ]
+      },
+      "callout": {
+        "text": "BẠN CHỌN A HAY B?!",
+        "color": "#ffe600",
+        "target": "crush"
+      },
+      "fx": ["embers", "hearts"],
+      "sfx": ["magic", "cash", "ding"],
+      "actors": [
+        { "id": "ban", "x": 0.36, "z": 0.52, "pose": "dropMoney", "expression": "starstruck", "facing": "right", "holding": "moneybill", "holdingLabel": "+2.000đ" },
+        { "id": "crush", "x": 0.64, "z": 0.52, "pose": "blushShy", "expression": "love", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "nổ", "actor": "ban", "pose": "cheer", "expression": "love", "sfx": "cash", "zoom": 1.15 },
+        { "at": "bình", "actor": "crush", "pose": "wave", "expression": "wink" }
+      ]
+    }
+  ]
+}

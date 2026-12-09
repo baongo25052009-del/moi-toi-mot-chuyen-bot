@@ -1,0 +1,251 @@
+{
+  "title": "v15 Benchmark 4 Cases",
+  "format": "16:9",
+  "cleanMode": true,
+  "music": "tense",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#1e293b",
+      "skin": "#ffffff"
+    },
+    "hangxom": {
+      "name": "Anh Hàng Xóm",
+      "color": "#d97706",
+      "outfit": "tshirt",
+      "hair": "short",
+      "hairColor": "#292524",
+      "skin": "#ffffff"
+    },
+    "tiensi": {
+      "name": "Tiến Sĩ",
+      "color": "#0f766e",
+      "outfit": "labcoat",
+      "hair": "messy",
+      "hairColor": "#94a3b8",
+      "skin": "#ffffff",
+      "glasses": "round"
+    }
+  },
+  "shots": [
+    {
+      "say": "Bạn vội nắm cổ áo anh hàng xóm kéo mạnh vào hành lang tòa nhà, đóng sầm cánh cửa kính chống bão lại ngay khi những chiếc biển quảng cáo và cành cây đang bay vù vù ngang cửa sổ!",
+      "location": "open_world_livingroom",
+      "camera": "pushIn",
+      "framing": "full",
+      "light": "overcast",
+      "actors": [
+        { "id": "ban", "x": 0.46, "z": 0.64, "facing": "right", "pose": "reach", "expression": "worried" },
+        { "id": "hangxom", "x": 0.68, "z": 0.64, "facing": "left", "pose": "shockJump", "expression": "scared" }
+      ],
+      "props": [
+        { "id": "door_main", "type": "door", "x": 0.86, "z": 0.44, "initialState": "open", "anchored": true }
+      ],
+      "events": [
+        {
+          "id": "c0_pull_collar",
+          "actor": "ban",
+          "action": "pullCollar",
+          "target": "actor:hangxom.collar",
+          "direction": "left",
+          "distance": 0.22,
+          "at": "nắm cổ áo",
+          "contactAt": "kéo",
+          "endAt": "tòa",
+          "beforeState": "hangxom_near_open_door",
+          "afterState": "hangxom_pulled_inside_hallway",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "c0_close_door",
+          "actor": "ban",
+          "action": "closeDoor",
+          "target": "door_main.handle",
+          "targetX": 0.72,
+          "targetZ": 0.62,
+          "at": "đóng",
+          "contactAt": "sầm",
+          "endAt": "lại",
+          "beforeState": "door_open",
+          "afterState": "door_closed",
+          "sfx": "door",
+          "impactSfx": "impact"
+        }
+      ],
+      "beats": [
+        { "at": "đóng sầm", "actor": "hangxom", "pose": "cower", "expression": "terrified" },
+        { "at": "bay vù vù", "actor": "ban", "expression": "determined" }
+      ]
+    },
+    {
+      "say": "Ông tiến sĩ mỉm cười ra hiệu xuống chân bạn — cởi ngay một chiếc giày ra và ném thật mạnh về phía bên trái! Theo định luật ba của Newton, phản lực lập tức đẩy ngược bạn lướt vèo sang bên phải chạm đúng tay nắm cửa!",
+      "location": "open_world_livingroom",
+      "gravityMode": "zeroG",
+      "camera": "arcRight",
+      "framing": "full",
+      "light": "day",
+      "worldFx": {
+        "zeroG": { "at": 0, "lift": 0.6, "spin": 8 }
+      },
+      "actors": [
+        { "id": "tiensi", "x": 0.22, "z": 0.56, "facing": "right", "pose": "pointDown", "expression": "grin", "float": true },
+        { "id": "ban", "x": 0.44, "z": 0.62, "facing": "left", "pose": "floatZeroG", "expression": "surprised", "float": true }
+      ],
+      "props": [
+        { "id": "shoe_1", "type": "shoe", "x": 0.44, "z": 0.62, "scale": 1.45, "initialState": "worn" },
+        { "id": "door_main", "type": "door", "x": 0.86, "z": 0.44, "initialState": "closed", "anchored": true }
+      ],
+      "events": [
+        {
+          "id": "c1_takeoff_shoe",
+          "actor": "ban",
+          "action": "takeOff",
+          "target": "shoe_1",
+          "at": "cởi",
+          "contactAt": "giày",
+          "resultSec": 0.35,
+          "beforeState": "shoe_on_foot",
+          "afterState": "shoe_in_hand"
+        },
+        {
+          "id": "c1_throw_and_recoil",
+          "actor": "ban",
+          "action": "throw",
+          "target": "shoe_1",
+          "direction": "left",
+          "distance": 0.65,
+          "gravity": 0,
+          "at": "ra",
+          "contactAt": "ném",
+          "resultSec": 2.4,
+          "sfx": "whoosh",
+          "beforeState": "ban_floating_center_holding_shoe",
+          "afterState": "shoe_flying_left_ban_anchored_door_handle",
+          "recoil": {
+            "dx": 0.28,
+            "dy": 14,
+            "dz": -0.02,
+            "rotate": -14,
+            "endAt": "chạm",
+            "grabTarget": "door_main.handle"
+          }
+        }
+      ],
+      "beats": [
+        { "at": "ném", "actor": "ban", "expression": "determined" },
+        { "at": "chạm", "actor": "ban", "expression": "happy" },
+        { "at": "chạm", "actor": "tiensi", "pose": "cheer", "expression": "happy" }
+      ]
+    },
+    {
+      "say": "Tiến sĩ vươn người lao thẳng tới bảng điều khiển, ấn mạnh nút đỏ khóa chặt cánh cửa thép dày hai tấc ngay trước khi luồng gió lạnh cuối cùng rít qua khe cửa!",
+      "location": "open_world_bunker_shelter",
+      "camera": "pushIn",
+      "framing": "full",
+      "light": "dramatic",
+      "worldFx": {
+        "hideParts": [{ "match": "blast_door", "at": 0 }]
+      },
+      "actors": [
+        { "id": "tiensi", "x": 0.20, "z": 0.64, "facing": "right", "pose": "walk", "expression": "determined" },
+        { "id": "ban", "x": 0.12, "z": 0.72, "facing": "right", "pose": "cower", "expression": "scared" }
+      ],
+      "props": [
+        { "id": "btn_red", "type": "mystery_button_3d", "x": 0.56, "z": 0.58, "scale": 1.0, "anchored": true },
+        { "id": "blast_1", "type": "blast_door_3d", "x": 0.86, "z": 0.34, "scale": 1.0, "initialState": "open", "anchored": true }
+      ],
+      "events": [
+        {
+          "id": "c2_walk_console",
+          "actor": "tiensi",
+          "action": "walk",
+          "targetX": 0.42,
+          "targetZ": 0.62,
+          "at": "lao",
+          "endAt": "bảng",
+          "beforeState": "tiensi_away_from_console",
+          "afterState": "tiensi_at_console"
+        },
+        {
+          "id": "c2_press_red_button",
+          "actor": "tiensi",
+          "action": "pressButton",
+          "target": "btn_red.button",
+          "triggerTarget": "blast_1",
+          "triggerState": "closed",
+          "targetX": 0.43,
+          "targetZ": 0.62,
+          "at": "ấn",
+          "contactAt": "nút đỏ",
+          "endAt": "tấc",
+          "beforeState": "button_up_blast_door_open",
+          "afterState": "button_pressed_blast_door_sealed",
+          "sfx": "click",
+          "impactSfx": "door"
+        }
+      ],
+      "beats": [
+        { "at": "khóa chặt", "actor": "ban", "pose": "stand", "expression": "happy" }
+      ]
+    },
+    {
+      "say": "Bạn cúi xuống nhặt một hòn sỏi nhỏ bên lề đường, giơ ngang tầm mắt rồi thả nhẹ ngón tay ra... Tách! Hòn sỏi rơi thẳng xuống ngay mũi giày bạn.",
+      "location": "open_world_park",
+      "camera": "pushIn",
+      "framing": "medium",
+      "light": "golden",
+      "actors": [
+        { "id": "ban", "x": 0.45, "z": 0.60, "facing": "right", "pose": "stand", "expression": "neutral" }
+      ],
+      "props": [
+        { "id": "pebble_1", "type": "pebble", "x": 0.53, "z": 0.60, "scale": 0.78 }
+      ],
+      "events": [
+        {
+          "id": "c3_pickup_pebble",
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "pebble_1",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "đường",
+          "beforeState": "pebble_on_ground",
+          "afterState": "pebble_in_hand"
+        },
+        {
+          "id": "c3_lift_eye",
+          "actor": "ban",
+          "action": "liftToEye",
+          "target": "pebble_1",
+          "at": "giơ",
+          "contactAt": "mắt",
+          "endAt": "rồi",
+          "beforeState": "pebble_at_waist",
+          "afterState": "pebble_at_eye_level"
+        },
+        {
+          "id": "c3_drop_pebble",
+          "actor": "ban",
+          "action": "drop",
+          "target": "pebble_1",
+          "at": "thả",
+          "contactAt": "tay",
+          "endAt": "Tách",
+          "gravity": 9.8,
+          "beforeState": "pebble_held_at_eye_level",
+          "afterState": "pebble_fallen_at_shoe_tip",
+          "impactSfx": "thud"
+        }
+      ],
+      "beats": [
+        { "at": "giơ ngang", "actor": "ban", "expression": "surprised" },
+        { "at": "Tách", "actor": "ban", "expression": "happy" }
+      ]
+    }
+  ]
+}

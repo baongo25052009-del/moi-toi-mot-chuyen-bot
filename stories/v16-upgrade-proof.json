@@ -1,0 +1,357 @@
+{
+  "title": "v16 Upgrade Proof — Visual Fidelity & Action Engine",
+  "format": "16:9",
+  "cleanMode": true,
+  "music": "tense",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+2%",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#3b82f6",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#231917"
+    },
+    "tuan": {
+      "name": "Tuấn",
+      "color": "#ef4444",
+      "outfit": "tshirt",
+      "hair": "spiky",
+      "hairColor": "#1f2937"
+    },
+    "linh": {
+      "name": "Linh",
+      "color": "#a855f7",
+      "outfit": "sweater",
+      "hair": "bob",
+      "hairColor": "#2c1c18",
+      "lashes": true
+    },
+    "giamsat": {
+      "name": "Người Giám Sát",
+      "color": "#1e293b",
+      "outfit": "suit",
+      "hair": "parted",
+      "hairColor": "#475569",
+      "glasses": "square",
+      "tie": "#dc2626"
+    }
+  },
+  "shots": [
+    {
+      "say": "Ba người xa lạ nhận lời mời vào thí nghiệm trăm tỷ.",
+      "location": "open_world_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["whoosh"],
+      "actors": [
+        { "id": "giamsat", "x": 0.16, "z": 0.56, "pose": "stand", "expression": "smug", "facing": "right" },
+        { "id": "ban", "x": 0.44, "z": 0.56, "pose": "stand", "expression": "surprised", "facing": "left" },
+        { "id": "linh", "x": 0.68, "z": 0.46, "pose": "read", "expression": "suspicious", "facing": "left", "holding": "card" },
+        { "id": "tuan", "x": 0.88, "z": 0.54, "pose": "holdUp", "expression": "grin", "facing": "left", "holding": "card" }
+      ],
+      "props": [
+        { "id": "vip_invite", "type": "invitation_card_3d", "x": 0.30, "z": 0.56, "scale": 1.18, "glint": true }
+      ],
+      "beats": [
+        { "at": "nhận", "actor": "ban", "expression": "starstruck", "zoom": 1.10 },
+        { "at": "trăm", "actor": "tuan", "pose": "cheer", "expression": "mindBlown" }
+      ],
+      "events": [
+        {
+          "actor": "giamsat",
+          "action": "handOver",
+          "target": "vip_invite",
+          "triggerTarget": "actor:ban",
+          "at": "xa",
+          "contactAt": "nhận",
+          "endAt": "trăm",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Không cần chạy đua kiệt sức trên đường chạy.",
+      "location": "open_world_school_track",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "transition": "whipLeft",
+      "fx": ["speedlines"],
+      "sfx": ["whip"],
+      "actors": [
+        { "id": "tuan", "x": 0.24, "z": 0.58, "pose": "sprintRace", "expression": "determined", "facing": "right", "moveTo": 0.44 },
+        { "id": "ban", "x": 0.46, "z": 0.46, "pose": "sprintRace", "expression": "worried", "facing": "right", "moveTo": 0.66 },
+        { "id": "linh", "x": 0.68, "z": 0.36, "pose": "sprintRace", "expression": "determined", "facing": "right", "moveTo": 0.86 }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "đua", "actor": "ban", "expression": "shocked", "fx": "redCross", "sfx": "buzz", "shake": "run" }
+      ]
+    },
+    {
+      "say": "Cũng không cần đánh nhau để tranh giành giải thưởng.",
+      "location": "open_world_park",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "crashZoom",
+      "camAngle": "dutch",
+      "lens": "standard",
+      "transition": "whipRight",
+      "fx": ["shockwave"],
+      "sfx": ["punch"],
+      "actors": [
+        { "id": "tuan", "x": 0.36, "z": 0.54, "pose": "brawlFight", "expression": "furious", "facing": "right" },
+        { "id": "ban", "x": 0.54, "z": 0.54, "pose": "brawlFight", "expression": "angry", "facing": "left" },
+        { "id": "linh", "x": 0.78, "z": 0.42, "pose": "backAway", "expression": "shocked", "facing": "left" }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "nhau", "actor": "tuan", "expression": "furious", "fx": "redCross", "sfx": "buzz", "shake": "impact" }
+      ]
+    },
+    {
+      "say": "Người Giám Sát mở cánh cửa dẫn cả ba bước vào phòng trắng.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["creak"],
+      "actors": [
+        { "id": "giamsat", "x": 0.62, "z": 0.36, "pose": "stand", "expression": "cool", "facing": "right" },
+        { "id": "ban", "x": 0.14, "z": 0.64, "pose": "stand", "expression": "surprised", "facing": "right" },
+        { "id": "linh", "x": 0.30, "z": 0.52, "pose": "inspect", "expression": "suspicious", "facing": "right" },
+        { "id": "tuan", "x": 0.44, "z": 0.70, "pose": "hips", "expression": "grin", "facing": "right" }
+      ],
+      "props": [
+        { "id": "entry_door", "type": "door", "x": 0.84, "z": 0.20, "rotate": 0, "initialState": "closed", "anchored": true },
+        { "id": "room_speaker", "type": "speaker_3d", "x": 0.50, "z": 0.18, "y": 640, "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "phòng", "actor": "linh", "pose": "lookR", "expression": "worried" }
+      ],
+      "events": [
+        {
+          "actor": "giamsat",
+          "action": "openDoor",
+          "target": "entry_door.handle",
+          "targetX": 0.68,
+          "targetZ": 0.34,
+          "at": "mở",
+          "contactAt": "cánh",
+          "endAt": "dẫn",
+          "sfx": "door"
+        },
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.28,
+          "targetZ": 0.68,
+          "at": "bước",
+          "endAt": "trắng",
+          "sfx": "step"
+        }
+      ]
+    },
+    {
+      "say": "Tuấn sải bước vòng qua bệ nút đỏ để kiểm tra cửa thép.",
+      "location": "open_world_white_room_billion",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["footsteps"],
+      "actors": [
+        { "id": "tuan", "x": 0.18, "z": 0.48, "pose": "stand", "expression": "determined", "facing": "right" },
+        { "id": "ban", "x": 0.14, "z": 0.74, "pose": "stand", "expression": "worried", "facing": "right" },
+        { "id": "linh", "x": 0.86, "z": 0.68, "pose": "think", "expression": "suspicious", "facing": "left" }
+      ],
+      "props": [
+        { "id": "center_btn", "type": "mystery_button_3d", "x": 0.50, "z": 0.48, "initialState": "idle", "anchored": true },
+        { "id": "steel_door", "type": "blast_door_3d", "x": 0.50, "z": 0.08, "initialState": "locked", "anchored": true },
+        { "id": "cam_1", "type": "security_cam_3d", "x": 0.14, "z": 0.16, "y": 460, "scale": 1.35, "anchored": true },
+        { "id": "room_speaker", "type": "speaker_3d", "x": 0.82, "z": 0.14, "y": 640, "initialState": "on", "anchored": true }
+      ],
+      "beats": [
+        { "at": "nút", "actor": "linh", "pose": "point", "expression": "suspicious" },
+        { "at": "thép", "actor": "ban", "expression": "surprised" }
+      ],
+      "events": [
+        {
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.74,
+          "targetZ": 0.48,
+          "at": "sải",
+          "endAt": "thép",
+          "sfx": "step"
+        }
+      ]
+    },
+    {
+      "say": "Linh hỏi nhỏ với hai người, thả đồng xu vàng xuống sàn làm camera xoay theo.",
+      "location": "open_world_white_room_billion",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "quote": "linh",
+      "sfx": ["coins"],
+      "actors": [
+        { "id": "ban", "x": 0.20, "z": 0.66, "pose": "stand", "expression": "surprised", "facing": "right" },
+        { "id": "tuan", "x": 0.40, "z": 0.70, "pose": "inspect", "expression": "suspicious", "facing": "right" },
+        { "id": "linh", "x": 0.68, "z": 0.58, "pose": "talk", "expression": "genius", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "center_btn", "type": "mystery_button_3d", "x": 0.48, "z": 0.36, "initialState": "idle", "anchored": true },
+        { "id": "steel_door", "type": "blast_door_3d", "x": 0.50, "z": 0.06, "initialState": "locked", "anchored": true },
+        { "id": "coin_1", "type": "coin_gold_3d", "x": 0.62, "z": 0.58, "scale": 1.38, "glint": true },
+        { "id": "cam_1", "type": "security_cam_3d", "x": 0.14, "z": 0.16, "y": 460, "scale": 1.35, "anchored": true }
+      ],
+      "beats": [
+        { "at": "thả", "actor": "ban", "pose": "shockJump", "expression": "shocked" },
+        { "at": "xoay", "actor": "tuan", "pose": "pointUp", "expression": "mindBlown", "zoom": 1.12 }
+      ],
+      "events": [
+        {
+          "actor": "linh",
+          "action": "liftToEye",
+          "target": "coin_1",
+          "at": "hỏi",
+          "contactAt": "hai",
+          "endAt": "người"
+        },
+        {
+          "actor": "linh",
+          "action": "drop",
+          "target": "coin_1",
+          "triggerTarget": "cam_1",
+          "at": "thả",
+          "contactAt": "đồng",
+          "endAt": "theo",
+          "sfx": "coins",
+          "impactSfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Linh rọi đèn pin dọc bó dây đỏ, tia kim loại sáng loáng lóe lên cạnh chiếc chìa khóa và bạn cúi nhặt ngay.",
+      "location": "open_world_workshop",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "full",
+      "camera": "arcLeft",
+      "camAngle": "low",
+      "lens": "standard",
+      "transition": "dissolve",
+      "fx": ["spotlightScan"],
+      "sfx": ["suspense", "sparkle"],
+      "actors": [
+        { "id": "linh", "x": 0.22, "z": 0.58, "pose": "flashlight", "expression": "determined", "facing": "right", "holding": "flashlight_prop" },
+        { "id": "ban", "x": 0.48, "z": 0.62, "pose": "examineFloor", "expression": "starstruck", "facing": "right" },
+        { "id": "tuan", "x": 0.84, "z": 0.60, "pose": "peek", "expression": "surprised", "facing": "left" }
+      ],
+      "props": [
+        { "id": "service_door", "type": "door", "x": 0.50, "z": 0.10, "initialState": "closed", "anchored": true },
+        { "id": "red_cable", "type": "cable_run_3d", "x": 0.50, "z": 0.50, "scale": 1.25, "anchored": true },
+        { "id": "secret_key", "type": "key_3d", "x": 0.62, "z": 0.58, "scale": 1.85, "glint": true }
+      ],
+      "beats": [
+        { "at": "lóe", "actor": "tuan", "pose": "pointDown", "expression": "starstruck", "zoom": 1.14 },
+        { "at": "nhặt", "actor": "linh", "expression": "happy" }
+      ],
+      "events": [
+        {
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "secret_key",
+          "at": "cúi",
+          "contactAt": "nhặt",
+          "endAt": "ngay",
+          "sfx": "sparkle"
+        }
+      ]
+    },
+    {
+      "say": "Đèn mạch sáng xanh ngọc, Tuấn nhấn nút mở cánh cửa thép rồi xách chiếc vali bước ra hành lang.",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["beep", "door"],
+      "actors": [
+        { "id": "tuan", "x": 0.34, "z": 0.56, "pose": "stand", "expression": "determined", "facing": "right" },
+        { "id": "ban", "x": 0.14, "z": 0.68, "pose": "cheer", "expression": "happy", "facing": "right" },
+        { "id": "linh", "x": 0.90, "z": 0.68, "pose": "pointUp", "expression": "genius", "facing": "left" }
+      ],
+      "props": [
+        { "id": "override_btn", "type": "mystery_button_3d", "x": 0.56, "z": 0.42, "initialState": "pressed", "anchored": true },
+        { "id": "lab_blast", "type": "blast_door_3d", "x": 0.50, "z": 0.08, "initialState": "closed", "anchored": true },
+        { "id": "lab_screen", "type": "monitor_wall_3d", "x": 0.84, "z": 0.14, "y": 320, "color": "#22c55e", "initialState": "on", "anchored": true },
+        { "id": "cash_case", "type": "briefcase_3d", "x": 0.30, "z": 0.58, "scale": 1.15, "glint": true }
+      ],
+      "beats": [
+        { "at": "mở", "actor": "ban", "pose": "cheer", "expression": "starstruck" },
+        { "at": "xách", "actor": "linh", "pose": "clap", "expression": "happy" }
+      ],
+      "events": [
+        {
+          "actor": "tuan",
+          "action": "pressButton",
+          "target": "override_btn.button",
+          "triggerTarget": "lab_blast",
+          "triggerState": "open",
+          "targetX": 0.38,
+          "targetZ": 0.48,
+          "at": "nhấn",
+          "contactAt": "nút",
+          "endAt": "thép",
+          "sfx": "beep",
+          "impactSfx": "door"
+        },
+        {
+          "actor": "tuan",
+          "action": "pickUp",
+          "target": "cash_case",
+          "at": "xách",
+          "contactAt": "vali",
+          "endAt": "bước",
+          "sfx": "click"
+        },
+        {
+          "actor": "tuan",
+          "action": "walk",
+          "targetX": 0.64,
+          "targetZ": 0.62,
+          "at": "bước",
+          "endAt": "lang",
+          "sfx": "step"
+        }
+      ]
+    }
+  ]
+}

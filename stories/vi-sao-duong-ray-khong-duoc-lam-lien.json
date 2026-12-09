@@ -1,0 +1,650 @@
+{
+ "title": "Vi Sao Duong Ray Khong Duoc Lam Lien",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "curious",
+ "noTransitionSfx": true,
+ "cast": {
+  "congnhan": {
+   "color": "#e86a1a",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "hardhat",
+   "hatColor": "#f2c230",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "kysu": {
+   "color": "#2a5a8a",
+   "hair": "parted",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt",
+   "glasses": "square"
+  }
+ },
+ "shots": [
+  {
+   "say": "Nếu làm đường ray, bạn sẽ làm liền một mạch, không một khe hở nào.",
+   "location": "railway",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "kysu",
+   "actors": [
+    {
+     "id": "kysu",
+     "x": 0.34,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "congnhan",
+     "x": 0.68,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "wrench"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "liền",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Đó là cách người ta làm lúc đầu. Và cũng là cách gây ra thảm họa.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "kysu",
+   "actors": [
+    {
+     "id": "kysu",
+     "x": 0.34,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "congnhan",
+     "x": 0.68,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "wrench"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "lúc đầu",
+     "pose": "point"
+    },
+    {
+     "at": "thảm họa",
+     "actor": "kysu",
+     "expression": "worried"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    42
+   ]
+  },
+  {
+   "say": "Mùa hè, nắng đổ xuống đường ray, thép nóng lên thì giãn ra.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "congnhan",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "nắng",
+     "pose": "point"
+    },
+    {
+     "at": "giãn",
+     "zoom": 1.15
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Một đoạn ray dài hai mươi mét, nóng thêm ba mươi độ, dài thêm gần bảy mi-li-mét.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "close",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.24,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "closed",
+     "scale": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": "hai mươi",
+     "pose": "point"
+    },
+    {
+     "at": "bảy",
+     "zoom": 1.15
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nhưng cả cây số đường ray thì sao? Cả trăm mét thép cùng dài ra, mà không còn chỗ nào để dài nữa.",
+   "location": "railway",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "congnhan",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.7,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "sao?",
+     "pose": "shrug"
+    },
+    {
+     "at": "dài",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    51
+   ]
+  },
+  {
+   "say": "Nó không còn cách nào khác ngoài cong. Đường ray thẳng tắp bỗng vênh như sợi mì luộc chín — gọi là cong vênh vì nắng.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.26,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.78,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "buckle",
+     "openAt": 1.01,
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "cong",
+     "sfx": "creak"
+    },
+    {
+     "at": "vênh",
+     "actor": "congnhan",
+     "pose": "point",
+     "expression": "surprised"
+    },
+    {
+     "at": "nắng.",
+     "zoom": 1.15
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Đoàn tàu chạy tới, bánh xe gặp đoạn ray cong — chỉ vậy là đủ để trật bánh.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:1",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.25,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.88,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.45,
+     "z": 0.5,
+     "phase": "buckled",
+     "scale": 0.5
+    },
+    {
+     "type": "train",
+     "x": 0.66,
+     "z": 0.35,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "chạy tới",
+     "actor": "congnhan",
+     "pose": "armsUp"
+    },
+    {
+     "at": "trật bánh",
+     "zoom": 1.12,
+     "expression": "worried"
+    }
+   ],
+   "sfx": [
+    "horn",
+    "engine"
+   ]
+  },
+  {
+   "say": "Cho nên người ta chừa một khe hở nhỏ ở mỗi mối nối. Chỉ vài mi-li-mét thôi.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "close",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.24,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.7,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": "khe hở",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "vài",
+     "zoom": 1.15
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Mùa hè, thép giãn ra, khe hở khép lại vừa đúng.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "closing",
+     "openAt": 1.63,
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "giãn",
+     "pose": "point"
+    },
+    {
+     "at": "khép",
+     "sfx": "click",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Mùa đông, thép co lại, khe hở mở rộng — tiếng lách cách mỗi khi tàu qua mối nối.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "congnhan",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "kysu",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "opening",
+     "openAt": 1.61,
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "tiếng",
+     "pose": "phone"
+    },
+    {
+     "at": "lách",
+     "sfx": "click"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Một khe hở bé tí, tưởng như lỗi thi công, lại giữ cho cả đoàn tàu không trật bánh.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "congnhan",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.75,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.55,
+     "z": 0.5,
+     "phase": "idle",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "giữ",
+     "pose": "point"
+    },
+    {
+     "at": "giữ",
+     "actor": "kysu",
+     "pose": "bow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ngày nay, đường sắt cao tốc không còn khe hở nào nữa — ray hàn liền thành dải dài hàng trăm mét.",
+   "location": "railway",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "congnhan",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "wrench"
+    },
+    {
+     "id": "kysu",
+     "x": 0.86,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "welded",
+     "scale": 0.5
+    },
+    {
+     "type": "train",
+     "x": 0.66,
+     "z": 0.35,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "hàn liền",
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    "engine"
+   ]
+  },
+  {
+   "say": "Nhưng khe hở không biến mất — người ta giấu nó đi: nung ray tới nhiệt độ trung bình rồi khóa chặt xuống tà vẹt bê tông. Bài học vẫn như cũ: thép giãn, trời nóng, khe hở nhỏ cứu cả đoàn tàu.",
+   "location": "railway",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "kysu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "paper"
+    },
+    {
+     "id": "congnhan",
+     "x": 0.7,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "wrench"
+    }
+   ],
+   "props": [
+    {
+     "type": "railjoint",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "welded",
+     "scale": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "khóa chặt",
+     "actor": "kysu",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "cứu",
+     "actor": "congnhan",
+     "pose": "point",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    172
+   ]
+  }
+ ]
+}

@@ -1,0 +1,697 @@
+{
+ "title": "Tieng Chuong Duoi Mo",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "curious",
+ "noTransitionSfx": true,
+ "cast": {
+  "chong": {
+   "color": "#7a7a88",
+   "hair": "messy",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "vo": {
+   "color": "#4a3a5a",
+   "hair": "long",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "dress"
+  },
+  "hangxom": {
+   "color": "#5a4a3a",
+   "hair": "short",
+   "hairColor": "#6a6a6a",
+   "hat": "none",
+   "mustache": true,
+   "outfit": "shirt"
+  },
+  "danlang": {
+   "color": "#6a3a3a",
+   "hair": "bun",
+   "hairColor": "#2a2a2a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "dress"
+  },
+  "bacsi": {
+   "color": "#4a4a4a",
+   "hair": "old",
+   "hairColor": "#c8c8c8",
+   "hat": "none",
+   "mustache": true,
+   "outfit": "robe"
+  }
+ },
+ "shots": [
+  {
+   "say": "Có người bị chôn sống, mà tay vẫn buộc một sợi dây vào chuông.",
+   "location": "nghia_dia_dem",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.18,
+     "z": 0.55,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "worried",
+     "holding": "shovel"
+    }
+   ],
+   "props": [
+    {
+     "type": "bellpost",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "still",
+     "scale": 1.2
+    },
+    {
+     "type": "gravestone",
+     "x": 0.86,
+     "z": 0.55
+    }
+   ],
+   "beats": [
+    {
+     "at": "buộc",
+     "pose": "pointDown"
+    },
+    {
+     "at": "chuông",
+     "zoom": 1.12,
+     "sfx": "bell"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ngày xưa, người ta sợ tỉnh dậy trong quan tài đến mức phát bệnh.",
+   "location": "nghia_dia_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "chong",
+   "actors": [
+    {
+     "id": "chong",
+     "x": 0.6,
+     "z": 0.5,
+     "pose": "lie",
+     "facing": "front",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "coffin",
+     "x": 0.6,
+     "z": 0.5,
+     "phase": "open"
+    }
+   ],
+   "beats": [
+    {
+     "at": "tỉnh dậy",
+     "pose": "liePull",
+     "sfx": "creak"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nhiều ngôi mộ thời đó được cắm một cái chuông trên mặt đất, dây buộc vào ngón tay người nằm dưới.",
+   "location": "nghia_dia_dem",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "chong",
+   "actors": [
+    {
+     "id": "chong",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "lie",
+     "facing": "front",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "coffin",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "open"
+    },
+    {
+     "type": "gravecut",
+     "x": 0.4,
+     "z": 0.35,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "chuông",
+     "zoom": 1.12
+    },
+    {
+     "at": "ngón tay",
+     "pose": "liePull"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Tỉnh lại, chỉ cần giật dây là chuông reo báo người trên mặt đất.",
+   "location": "nghia_dia_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "chong",
+   "actors": [
+    {
+     "id": "chong",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "lie",
+     "facing": "front",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "coffin",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "open"
+    },
+    {
+     "type": "bellpost",
+     "x": 0.42,
+     "z": 0.35,
+     "phase": "ring",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "giật dây",
+     "pose": "liePull",
+     "sfx": "bell"
+    },
+    {
+     "at": "reo",
+     "zoom": 1.12,
+     "sfx": "bell"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Rồi một đêm, hai giờ sáng, cái chuông ấy reo.",
+   "location": "nghia_dia_dem",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.2,
+     "z": 0.55,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "bellpost",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "ring",
+     "scale": 1.15
+    },
+    {
+     "type": "sign",
+     "x": 0.8,
+     "z": 0.5,
+     "label": "2 GIỜ SÁNG"
+    }
+   ],
+   "beats": [
+    {
+     "at": "hai giờ sáng",
+     "zoom": 1.12
+    },
+    {
+     "at": "reo",
+     "sfx": "bell"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ông hàng xóm nghe thấy, chép miệng: chắc gió thổi thôi. Nhưng chuông reo nhanh hơn.",
+   "location": "pho_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "hangxom",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "bored"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "gió",
+     "pose": "wave",
+     "sfx": "bell"
+    },
+    {
+     "at": "nhanh hơn",
+     "pose": "shakeHead",
+     "expression": "worried",
+     "sfx": "bell"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cả phố ùa ra hiên, người nọ đẩy người kia: anh ra xem đi! Không, anh ra xem đi!",
+   "location": "pho_dem",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "hangxom",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "danlang",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "lantern",
+     "x": 0.5,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "ùa ra hiên",
+     "sfx": "footsteps"
+    },
+    {
+     "at": "anh ra xem đi",
+     "actor": "hangxom",
+     "pose": "point"
+    },
+    {
+     "at": "Không",
+     "actor": "danlang",
+     "pose": "shakeL"
+    },
+    {
+     "at": "anh ra xem đi",
+     "actor": "danlang",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Có người lôi cả bác sĩ dậy khỏi giường.",
+   "location": "pho_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bacsi",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.1,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.4
+    },
+    {
+     "id": "bacsi",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "sleepy",
+     "moveTo": 0.72
+    }
+   ],
+   "props": [
+    {
+     "type": "lantern",
+     "x": 0.8,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "lôi",
+     "actor": "bacsi",
+     "pose": "walk",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bác sĩ ngáp: xác chỉ co giật thôi. Chết hẳn rồi. Chính tay tôi ký giấy mà.",
+   "location": "pho_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bacsi",
+   "actors": [
+    {
+     "id": "hangxom",
+     "x": 0.18,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "bacsi",
+     "x": 0.48,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "sleepy"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "ngáp",
+     "actor": "bacsi",
+     "pose": "talk",
+     "expression": "yawn"
+    },
+    {
+     "at": "Chết",
+     "actor": "bacsi",
+     "pose": "bow"
+    },
+    {
+     "at": "giấy",
+     "actor": "bacsi",
+     "pose": "holdUp",
+     "holding": "paper"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    51
+   ]
+  },
+  {
+   "say": "Nhưng vợ anh ta không ra hiên. Cô ngồi trong bóng tối, cái xẻng dựng bên cửa, vì cô nhận ra tiếng chuông ấy.",
+   "location": "nha_vo_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "vo",
+   "actors": [
+    {
+     "id": "vo",
+     "x": 0.35,
+     "z": 0.58,
+     "pose": "sit",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 0.35,
+     "z": 0.5,
+     "color": "#8a5a2a",
+     "scale": 1.6
+    },
+    {
+     "type": "shovel",
+     "x": 0.2,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "xẻng",
+     "pose": "pointDown"
+    },
+    {
+     "at": "tiếng chuông",
+     "pose": "phone",
+     "sfx": "bell"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ba tiếng ngắn, một tiếng dài. Đúng tín hiệu hai người đã tập với nhau. Khoan đã, tập với nhau ư?",
+   "location": "nha_vo_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "vo",
+   "actors": [
+    {
+     "id": "vo",
+     "x": 0.35,
+     "z": 0.58,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 0.35,
+     "z": 0.5,
+     "color": "#8a5a2a",
+     "scale": 1.6
+    },
+    {
+     "type": "shovel",
+     "x": 0.2,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "dài",
+     "pose": "phone",
+     "sfx": "bell"
+    },
+    {
+     "at": "tập",
+     "pose": "think"
+    },
+    {
+     "at": "Khoan đã",
+     "pose": "shakeHead"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Thật ra anh ta chưa bao giờ chết. Anh ta nợ tiền nửa cái làng, nên giả chết để trốn nợ.",
+   "location": "nghia_dia_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "chong",
+   "actors": [
+    {
+     "id": "chong",
+     "x": 0.58,
+     "z": 0.5,
+     "pose": "lie",
+     "facing": "front",
+     "expression": "grin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coffin",
+     "x": 0.58,
+     "z": 0.5,
+     "phase": "open"
+    },
+    {
+     "type": "moneybag",
+     "x": 0.6,
+     "z": 0.5,
+     "scale": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": "chưa bao giờ chết",
+     "pose": "liePull"
+    },
+    {
+     "at": "nợ tiền",
+     "zoom": 1.12,
+     "sfx": "coins"
+    },
+    {
+     "at": "giả chết",
+     "pose": "lie"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Chuông vừa reo là cô phải xách xẻng đào anh ta lên, rồi cùng nhau bỏ trốn.",
+   "location": "nha_vo_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "vo",
+   "actors": [
+    {
+     "id": "vo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.48,
+     "moveDelay": 1.2,
+     "holding": "shovel"
+    }
+   ],
+   "props": [],
+   "beats": [
+    {
+     "at": "xách xẻng",
+     "pose": "hold",
+     "holding": "shovel"
+    },
+    {
+     "at": "bỏ trốn",
+     "pose": "walk",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nhưng cô cứ ngồi đó suốt đêm, nghe chuông reo nhanh dần, rồi chậm lại, rồi thưa dần, đến bình minh thì im hẳn.",
+   "location": "nha_vo_dem",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "vo",
+   "actors": [
+    {
+     "id": "vo",
+     "x": 0.35,
+     "z": 0.58,
+     "pose": "sit",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "chair",
+     "x": 0.35,
+     "z": 0.5,
+     "color": "#8a5a2a",
+     "scale": 1.6
+    },
+    {
+     "type": "shovel",
+     "x": 0.2,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "nghe chuông",
+     "pose": "phone",
+     "sfx": "bell"
+    },
+    {
+     "at": "im hẳn",
+     "pose": "bow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh ta còn nằm dưới đất, mọi món nợ cũng chôn theo. Và căn nhà là của cô.",
+   "location": "nghia_dia_binhminh",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "vo",
+     "x": 0.82,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "bellpost",
+     "x": 0.5,
+     "z": 0.5,
+     "phase": "still"
+    },
+    {
+     "type": "gravestone",
+     "x": 0.16,
+     "z": 0.55
+    }
+   ],
+   "beats": [
+    {
+     "at": "chôn theo",
+     "zoom": 1.12,
+     "sfx": "birds"
+    },
+    {
+     "at": "nhà",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    76
+   ]
+  }
+ ]
+}
