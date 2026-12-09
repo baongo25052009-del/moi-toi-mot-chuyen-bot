@@ -1,0 +1,71 @@
+name: Check Gemini model access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check model access without rendering or publishing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ['GEMINI_API_KEY'].strip()
+          if not key:
+              raise SystemExit('GEMINI_API_KEY is missing')
+          models = ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash']
+          results = []
+          for model in models:
+              payload = {'contents': [{'role': 'user', 'parts': [{'text': 'Reply with OK only.'}]}]}
+              request = urllib.request.Request(
+                  'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
+                  data=json.dumps(payload).encode(),
+                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key},
+                  method='POST',
+              )
+              result = {'model': model}
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      body = json.load(response)
+                      result['http'] = response.status
+                      result['text_present'] = any(
+                          bool(part.get('text', '').strip())
+                          for candidate in body.get('candidates', [])
+                          for part in candidate.get('content', {}).get('parts', [])
+                      )
+                      result['finish_reasons'] = [c.get('finishReason') for c in body.get('candidates', [])]
+              except urllib.error.HTTPError as error:
+                  result['http'] = error.code
+                  raw = error.read().decode(errors='replace')
+                  try:
+                      message = json.loads(raw).get('error', {}).get('message', raw)
+                  except json.JSONDecodeError:
+                      message = raw
+                  result['error'] = message.replace(key, '[REDACTED]')[:500]
+              except Exception as error:
+                  result['http'] = None
+                  result['error'] = str(error).replace(key, '[REDACTED]')[:300]
+              results.append(result)
+              print(json.dumps(result, ensure_ascii=False), flush=True)
+
+          available = [r['model'] for r in results if r.get('http') == 200 and r.get('text_present')]
+          print('STRONGEST_AVAILABLE=' + (available[0] if available else 'NONE'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('| Model | HTTP | Text returned |\n|---|---|---|\n')
+              for result in results:
+                  summary.write(f"| {result['model']} | {result.get('http')} | {result.get('text_present', False)} |\n")
+              summary.write('\nStrongest model that returned text: **' + (available[0] if available else 'NONE') + '**\n')
+          if not available:
+              raise SystemExit('No tested model returned text')
+          PY
