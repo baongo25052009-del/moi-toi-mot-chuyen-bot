@@ -11,8 +11,22 @@
       "scheduledAtUTC": "2026-12-09T13:30:00.000Z",
       "scheduledAtVN": "2026-12-09T20:30:00+07:00",
       "pendingComment": "Ai xem hết rồi thử kéo lại đúng giây 0:01 nhìn góc phải phía sau lưng Minh trong thang máy xem có thấy BÓNG ĐEN đứng đợi sẵn từ đầu không?! 😱👻 Ai thấy điểm danh bên dưới nhé! 👇",
-      "commentPosted": false,
+      "commentPosted": true,
+      "commentId": "UgzTZj04PnBMs7q5F4N4AaABAg",
       "createdAt": "2026-12-08T15:43:44.754Z"
+    },
+    {
+      "id": "e001-moi-nhip-tim-20k",
+      "slug": "e001-moi-nhip-tim-20k",
+      "title": "Sẽ Ra Sao Nếu Mỗi Lần Tim Đập, Bạn Lại Có Thêm 20.000 Đồng?",
+      "genre": "whatif",
+      "source": "gemini-free",
+      "storyPath": "stories/e001-moi-nhip-tim-20k.json",
+      "videoId": "wEBwtzSe_qw",
+      "scheduledAtUTC": "2026-12-10T13:00:00.000Z",
+      "scheduledAtVN": "2026-12-10T20:00:00+07:00",
+      "commentPosted": true,
+      "createdAt": "2026-12-09T06:00:00.000Z"
     },
     {
       "id": "auto-2026-12-10-1796823314677",

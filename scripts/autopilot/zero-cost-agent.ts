@@ -968,7 +968,7 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     scifi:
       "Thể loại: KHOA HỌC VIỄN TƯỞNG KỊCH TÍNH (AI nổi loạn, thí nghiệm phòng lab, vòng lặp thời gian, cửa thép khẩn cấp, camera an ninh theo dõi, cú twist bất ngờ cuối phim).",
     whatif:
-      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' ĐỘC LẠ (tuyệt đối KHÔNG lặp chủ đề mất trọng lực, mất kim loại, nói dối kiếm tiền, thí nghiệm trăm tỷ, hay tình yêu/crush — hãy nghĩ ý tưởng mới hoàn toàn sáng tạo, giàu hành động vật lý rõ nét!).",
+      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' ĐỘC LẠ (tuyệt đối KHÔNG lặp các chủ đề đã làm: mất trọng lực 24h, kim loại biến mất 24h, nói dối kiếm tiền 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, mỗi nhịp tim +20.000đ, hay tình yêu/crush — hãy nghĩ ý tưởng mới hoàn toàn sáng tạo, giàu hành động vật lý rõ nét!).",
   };
 
   const recentList = usedTitles.slice(-15).map((t) => `- ${t}`).join("\n") || "(chưa có)";
@@ -979,7 +979,7 @@ Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằ
 ${genreBrief[genre]}
 
 LUẬT BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
-1. TUYỆT ĐỐI KHÔNG làm chủ đề tình yêu / crush / hẹn hò. Không trùng bất kỳ tiêu đề nào sau đây:
+1. TUYỆT ĐỐI KHÔNG làm chủ đề tình yêu / crush / hẹn hò, và KHÔNG lặp lại bất kỳ chủ đề đã làm nào (mất trọng lực, kim loại biến mất, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ) hoặc bất kỳ tiêu đề nào sau đây:
 ${recentList}
 2. Trả về DUY NHẤT 1 JSON hợp lệ theo Beanmen v16 StorySchema (KHÔNG thêm trường lạ ngoài danh sách):
    - Các trường gốc được phép: title, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
@@ -1461,17 +1461,17 @@ async function postPendingEngagementComments(): Promise<void> {
   if (changed) saveHistory(history);
 }
 
-function buildUploadMetadata(
+export function buildUploadMetadata(
   story: Story,
   genre: Genre,
   ownerComment: string,
   playlists: { horror?: string; whatif?: string; shorts?: string },
 ) {
-  // Only include real full-length playlist IDs (prevents guaranteed 404 on truncated IDs)
+  // Include valid YouTube playlist IDs (both classic 18-34 char IDs and live 13-char PL... IDs)
   const playlistIds = [
     genre === "horror" ? playlists.horror : playlists.whatif,
     playlists.shorts,
-  ].filter((id): id is string => Boolean(id && id.length >= 18));
+  ].filter((id): id is string => Boolean(id && /^PL[A-Za-z0-9_-]{8,}$/.test(id)));
 
   const hashtags =
     genre === "horror"

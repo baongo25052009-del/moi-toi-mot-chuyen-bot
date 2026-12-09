@@ -16,6 +16,7 @@ import {
   ALLOWED_PROPS,
   buildDirectorPrompt,
   buildFallbackShortFromBank,
+  buildUploadMetadata,
   formatValidationError,
   normalizeRawAiStory,
   pickNextGenre,
@@ -217,4 +218,20 @@ test("zero-cost-agent: every catalog SFX, AMBIENCE, and MUSIC has a generator in
   const missingMus = MUSIC.filter((m) => m !== "none" && !py.includes(`"${m}"`) && !py.includes(`'${m}'`));
   assert.deepEqual(missingMus, [], `Missing MUSIC generators in gen_audio_assets.py: ${missingMus.join(", ")}`);
 });
+
+test("zero-cost-agent: buildUploadMetadata preserves live 13-char YouTube PL playlist IDs and ignores invalid ones", () => {
+  const nh06 = StorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, "stories/nh06-tang-13-luc-3-gio-sang-9x16.json"), "utf8")));
+  const live = JSON.parse(fs.readFileSync(path.join(ROOT, "state/playlists.json"), "utf8")) as {
+    horror?: string;
+    whatif?: string;
+    shorts?: string;
+  };
+  const scifiMeta = buildUploadMetadata(nh06, "scifi", "Bình luận test", live);
+  assert.deepEqual(scifiMeta.playlistIds, [live.whatif, live.shorts]);
+  const horrorMeta = buildUploadMetadata(nh06, "horror", "Bình luận test", live);
+  assert.deepEqual(horrorMeta.playlistIds, [live.horror, live.shorts]);
+  const badMeta = buildUploadMetadata(nh06, "scifi", "Bình luận test", { whatif: "invalid", shorts: "" });
+  assert.deepEqual(badMeta.playlistIds, []);
+});
+
 
