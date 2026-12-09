@@ -1,0 +1,48 @@
+{
+  "name": "plains",
+  "sky": ["#1f70d6", "#74bcf0", "#dff0f4"],
+  "terrain": { "colors": ["#74ac3e", "#8dbb44", "#b4c74e"], "height": 22, "flat": 8, "rise": 44, "noise": 0.014, "cell": 5, "seed": 3 },
+  "haze": ["#d7ecf2", 90, 420],
+  "sun": { "dir": [-2.14, 3.42, -9.15], "strength": 3.6, "color": "#fff0d2", "range": 60 },
+  "ambient": 1.25,
+  "shade": "#cfe0f4",
+  "fill": 0.9,
+  "ambience": "field",
+  "wind": 1,
+  "clouds": 0.45,
+  "camera": { "from": [0.2, 1.5, 11], "to": [0, 1.5, 8.5], "look": [0, 2.6, -20], "fov": 50 },
+  "parts": [
+    { "box": [2, 0.02, 200], "at": [0, 0.02, -60], "color": "#c2a06f" },
+
+    { "use": "tree", "at": [5, 0, -12], "scale": 1.45 },
+    { "use": "bush", "at": [2.4, 0, -2] },
+    { "use": "rock", "at": [-3, 0, -6] },
+    { "use": "rock", "at": [3.4, 0, 3.9], "scale": 0.5, "turn": 40 },
+    { "use": "rock", "at": [-4.6, 0, 2.4], "scale": 0.65, "turn": 110 },
+    { "use": "rock", "at": [5.2, 0, -4.6], "scale": 0.8, "turn": 200 },
+    { "use": "bush", "at": [-4.2, 0, -3.4], "scale": 0.9 },
+    { "use": "bush", "at": [6.4, 0, 1.2], "scale": 0.75 },
+    { "use": "bush", "at": [-6.8, 0, 5.6], "scale": 1.1 },
+    { "use": "log", "at": [4.9, 0, -1.3], "turn": 35, "scale": 0.45 },
+
+    { "use": "fence", "at": [-2.4, 0, 6], "turn": 90, "repeat": { "count": 26, "step": [0, 0, -2.1] } },
+
+    { "use": "barn", "at": [-7, 0, -46], "turn": 20 },
+    { "use": "power_pole", "at": [3.5, 0, 4], "repeat": { "count": 6, "step": [0, 0, -22] } },
+    { "tube": [[2.3, 8.45, 4], [2.3, 7.6, -7], [2.3, 8.45, -18], [2.3, 7.6, -29], [2.3, 8.45, -40], [2.3, 7.6, -51], [2.3, 8.45, -62]], "r": 0.012, "color": "#2a2420" },
+    { "tube": [[4.7, 8.45, 4], [4.7, 7.6, -7], [4.7, 8.45, -18], [4.7, 7.6, -29], [4.7, 8.45, -40], [4.7, 7.6, -51], [4.7, 8.45, -62]], "r": 0.012, "color": "#2a2420" },
+
+    { "use": "cloud", "at": [-9, 15, -55], "scale": 2.6 },
+    { "use": "cloud", "at": [10, 21, -66], "scale": 3.2 },
+    { "use": "cloud", "at": [-2, 28, -90], "scale": 3.6 }
+  ],
+  "scatter": [
+    { "use": "grass", "count": 1400, "area": [-20, -60, 20, 14], "keepOut": 1.25, "scale": [1, 2] },
+    { "use": "flower", "count": 120, "area": [-14, -30, 14, 12], "keepOut": 1.4, "scale": [0.8, 1.4], "seed": 2 },
+    { "use": "grass", "count": 900, "area": [-10, -9, 10, 11], "keepOut": 1.25, "scale": [1, 2.3], "seed": 7 },
+    { "use": "flower", "count": 150, "area": [-9, -8, 9, 10], "keepOut": 1.4, "scale": [0.7, 1.3], "seed": 4 },
+    { "use": "mushroom", "count": 26, "area": [-8, -8, 8, 9], "keepOut": 1.5, "scale": [0.6, 1.1], "seed": 11 },
+    { "use": "pebble", "count": 170, "area": [-9, -12, 9, 12], "keepOut": 0, "scale": [0.4, 1.2], "seed": 9 },
+    { "use": "tree", "count": 34, "area": [-140, -220, 140, -60], "keepOut": 14, "scale": [1, 2], "seed": 5 }
+  ]
+}
