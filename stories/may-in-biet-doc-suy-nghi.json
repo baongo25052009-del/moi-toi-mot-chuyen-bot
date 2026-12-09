@@ -1,0 +1,662 @@
+{
+ "title": "May In Biet Doc Suy Nghi",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "curious",
+ "noTransitionSfx": true,
+ "cast": {
+  "comai": {
+   "color": "#2e6f8e",
+   "hair": "ponytail",
+   "hairColor": "#2a1a12",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt",
+   "glasses": "none",
+   "lashes": true
+  },
+  "anhit": {
+   "color": "#5a5a5a",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "headphones",
+   "mustache": false,
+   "outfit": "tshirt",
+   "glasses": "square"
+  }
+ },
+ "shots": [
+  {
+   "say": "Máy in ở văn phòng này lạ lắm, cứ in ra đúng thứ mình đang nghĩ.",
+   "location": "office_b06",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "anhit",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "lạ lắm",
+     "pose": "point"
+    },
+    {
+     "at": "đang nghĩ",
+     "fx": "question"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Chiều hôm đó, cô Mai vừa thầm nghĩ, ước gì có một ly cà phê.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "front",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.42,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "thầm nghĩ",
+     "pose": "think"
+    },
+    {
+     "at": "ước gì",
+     "fx": "question"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Máy in kêu rè rè, nhả ra tờ giấy vẽ ly cà phê.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.36,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "CÀ PHÊ",
+     "openAt": 0.86
+    }
+   ],
+   "beats": [
+    {
+     "at": "nhả ra",
+     "sfx": "paper"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô Mai tròn mắt cầm tờ giấy lên xem, anh IT phẩy tay, máy in hỏng, in nhầm thôi.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.38,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "surprised",
+     "holding": "sheet_b06",
+     "holdingLabel": "CÀ PHÊ"
+    },
+    {
+     "id": "anhit",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "shrug",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "CÀ PHÊ",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "cầm tờ giấy",
+     "pose": "hold"
+    },
+    {
+     "at": "in nhầm thôi",
+     "actor": "anhit",
+     "pose": "shrug"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô chưa tin, lại nghĩ thầm, sếp đừng gọi mình lúc này.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "front",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.42,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "nghĩ thầm",
+     "pose": "think"
+    },
+    {
+     "at": "sếp",
+     "pose": "think",
+     "expression": "worried"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Máy in lại kêu, nhả ra tờ giấy ghi bốn chữ, sếp đang tìm bạn.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.36,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "SẾP",
+     "openAt": 0.37
+    }
+   ],
+   "beats": [
+    {
+     "at": "nhả ra",
+     "sfx": "paper"
+    },
+    {
+     "at": "sếp",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô hoảng hốt, vừa lúc điện thoại reo, sếp gọi thật.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.42,
+     "z": 0.58,
+     "pose": "phone",
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.42,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "hoảng hốt",
+     "pose": "phone",
+     "expression": "scared"
+    },
+    {
+     "at": "điện thoại reo",
+     "sfx": "alarm"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Lúc đó, anh IT ló đầu ra sau máy in, cười tủm tỉm.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "anhit",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.34,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "surprised"
+    },
+    {
+     "id": "anhit",
+     "x": 0.8,
+     "z": 0.5,
+     "pose": "wave",
+     "facing": "left",
+     "expression": "grin"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "SẾP",
+     "openAt": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": "ló đầu",
+     "actor": "anhit",
+     "pose": "wave"
+    },
+    {
+     "at": "cười tủm tỉm",
+     "actor": "anhit",
+     "expression": "grin"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hóa ra từ nãy, anh ngồi sau máy in, nghe lén rồi in giấy trêu cô.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhit",
+   "actors": [
+    {
+     "id": "anhit",
+     "x": 0.6,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "smug"
+    },
+    {
+     "id": "comai",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "crossed",
+     "facing": "right",
+     "expression": "suspicious"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "SẾP",
+     "openAt": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": "nghe lén",
+     "actor": "anhit",
+     "pose": "point"
+    },
+    {
+     "at": "in giấy trêu cô",
+     "actor": "anhit",
+     "pose": "talk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô Mai đỏ mặt, ném tờ giấy về phía anh.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.38,
+     "z": 0.58,
+     "pose": "push",
+     "facing": "right",
+     "expression": "angry",
+     "holding": "sheet_b06",
+     "holdingLabel": "SẾP"
+    },
+    {
+     "id": "anhit",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "cower",
+     "facing": "left",
+     "expression": "surprised"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "SẾP",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "ném tờ giấy",
+     "pose": "push",
+     "dropHolding": true
+    },
+    {
+     "at": "ném tờ giấy",
+     "actor": "anhit",
+     "pose": "cower"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cuối ngày, anh mang đến một ly cà phê thật, còn bốc khói.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "anhit",
+   "actors": [
+    {
+     "id": "anhit",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.62,
+     "holding": "mug"
+    },
+    {
+     "id": "comai",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "surprised"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "mang đến",
+     "pose": "walk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh nói, máy in không biết đọc suy nghĩ đâu. Chỉ có người ngồi cạnh mới biết, lúc nào cô thèm cà phê.",
+   "location": "office_b06",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhit",
+   "actors": [
+    {
+     "id": "anhit",
+     "x": 0.45,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "mug"
+    },
+    {
+     "id": "comai",
+     "x": 0.68,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "đọc suy nghĩ",
+     "pose": "talk"
+    },
+    {
+     "at": "người ngồi cạnh",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cô Mai bật cười, nhận ly cà phê, văn phòng bỗng ấm hẳn lên.",
+   "location": "office_b06",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "comai",
+   "actors": [
+    {
+     "id": "comai",
+     "x": 0.45,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "mug"
+    },
+    {
+     "id": "anhit",
+     "x": 0.86,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "printer_b06",
+     "x": 0.58,
+     "z": 0.5,
+     "y": 170,
+     "scale": 0.9,
+     "label": "",
+     "openAt": 999
+    }
+   ],
+   "beats": [
+    {
+     "at": "bật cười",
+     "pose": "hold",
+     "expression": "laugh"
+    },
+    {
+     "at": "ấm hẳn lên",
+     "fx": "glow"
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

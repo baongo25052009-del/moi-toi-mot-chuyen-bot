@@ -1,0 +1,740 @@
+{
+ "title": "Ten Cuop Co Dung Ma Ket Ma Van Phai Doi Toi Sang",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "tense",
+ "noTransitionSfx": true,
+ "cast": {
+  "keeper": {
+   "color": "#2e3a52",
+   "outfit": "suit",
+   "hair": "old",
+   "hairColor": "#c8c0b0",
+   "glasses": "square",
+   "mustache": true,
+   "tie": "#6a1f1f"
+  },
+  "robber": {
+   "color": "#1f1f26",
+   "outfit": "shirt",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "bandana",
+   "hatColor": "#111111",
+   "build": "big"
+  }
+ },
+ "shots": [
+  {
+   "say": "Kẻ cướp bắt người giữ két xoay đúng mật mã.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.42,
+     "z": 0.5,
+     "pose": "push",
+     "expression": "worried",
+     "facing": "front"
+    },
+    {
+     "id": "robber",
+     "x": 0.72,
+     "z": 0.55,
+     "pose": "point",
+     "expression": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrowsign",
+     "label": "ĐÚNG MÃ",
+     "x": 0.5,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "click",
+    "suspense"
+   ],
+   "beats": [
+    {
+     "at": "xoay",
+     "actor": "keeper",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "say": "Ông ta xoay xong, đặt tay lên cửa, rồi buông ra.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "push",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "click",
+    "metal"
+   ],
+   "beats": [
+    {
+     "at": "đặt",
+     "actor": "keeper",
+     "pose": "push"
+    },
+    {
+     "at": "buông",
+     "actor": "keeper",
+     "pose": "stand",
+     "expression": "worried"
+    }
+   ],
+   "focus": "keeper"
+  },
+  {
+   "say": "Tới tám giờ sáng, chính ông mới mở được nó.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "point",
+     "expression": "neutral",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "clock",
+    "chime"
+   ],
+   "beats": [
+    {
+     "at": "mở",
+     "actor": "keeper",
+     "expression": "happy"
+    }
+   ],
+   "insert": {
+    "type": "bigtext",
+    "title": "8 GIỜ SÁNG",
+    "lines": [
+     "MỚI MỞ ĐƯỢC"
+    ],
+    "color": "#f2c230"
+   }
+  },
+  {
+   "say": "Thử tưởng tượng bạn là người giữ két thời trước.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "wide",
+   "camera": "pullOut",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "footsteps"
+   ],
+   "beats": [
+    {
+     "at": "tưởng",
+     "actor": "keeper",
+     "expression": "surprised"
+    }
+   ],
+   "insert": {
+    "type": "bigtext",
+    "title": "NGƯỜI GIỮ KÉT",
+    "lines": [
+     "THỬ TƯỞNG TƯỢNG"
+    ],
+    "color": "#f2c230"
+   }
+  },
+  {
+   "say": "Ban ngày có người qua lại.",
+   "location": "bankvault",
+   "time": "day",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "moneybag",
+     "x": 0.22,
+     "z": 0.4,
+     "scale": 0.8
+    },
+    {
+     "type": "coins",
+     "x": 0.68,
+     "z": 0.4,
+     "scale": 0.8
+    }
+   ],
+   "sfx": [
+    "crowd",
+    "footsteps"
+   ],
+   "beats": [
+    {
+     "at": "qua",
+     "actor": "keeper",
+     "pose": "wave",
+     "expression": "happy"
+    }
+   ],
+   "insert": {
+    "type": "bigtext",
+    "title": "BAN NGÀY",
+    "lines": [
+     "NGÂN HÀNG ĐÔNG NGƯỜI"
+    ],
+    "color": "#f2c230"
+   }
+  },
+  {
+   "say": "Ban đêm, chỉ cần kẻ cướp tìm được nhà bạn là hắn có thể ép bạn đến ngân hàng.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "panRight",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "cower",
+     "expression": "scared",
+     "facing": "right",
+     "moveTo": 0.5
+    },
+    {
+     "id": "robber",
+     "x": 0.68,
+     "z": 0.55,
+     "pose": "point",
+     "expression": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "suspense",
+    "footsteps"
+   ],
+   "beats": [
+    {
+     "at": "ép",
+     "actor": "robber",
+     "expression": "furious"
+    }
+   ]
+  },
+  {
+   "say": "Đổi mật mã dài thêm vài số cũng vô ích. Người đang đứng cạnh hắn biết hết.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "worried",
+     "facing": "front"
+    },
+    {
+     "id": "robber",
+     "x": 0.7,
+     "z": 0.55,
+     "pose": "crossed",
+     "expression": "suspicious",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "x": 0.5,
+     "z": 0.3,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "paper",
+    "click"
+   ],
+   "beats": [
+    {
+     "at": "biết",
+     "actor": "keeper",
+     "expression": "worried"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "ĐỔI MẬT MÃ",
+    "lines": [
+     "DÀI THÊM VÀI SỐ",
+     "VẪN VÔ ÍCH"
+    ],
+    "color": "#f2c230"
+   }
+  },
+  {
+   "say": "Vào thế kỷ mười chín, James Sargent nghĩ ra cách giữ cửa bằng một cái đồng hồ.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "think",
+     "expression": "determined",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrowsign",
+     "label": "JAMES SARGENT",
+     "x": 0.5,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "clock",
+    "chime"
+   ],
+   "beats": [
+    {
+     "at": "Sargent",
+     "actor": "keeper",
+     "pose": "point",
+     "expression": "determined"
+    }
+   ]
+  },
+  {
+   "say": "Trước khi ra về, nhân viên khóa két rồi đặt giờ mở cho sáng hôm sau. Bộ đồng hồ bắt đầu chạy ở mặt trong cửa.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.22,
+     "z": 0.6,
+     "pose": "reach",
+     "expression": "neutral",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "timelock",
+     "x": 0.4,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "arrowsign",
+     "label": "ĐẶT GIỜ MỞ",
+     "x": 0.88,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "click",
+    "tick"
+   ],
+   "beats": [
+    {
+     "at": "chạy",
+     "actor": "keeper",
+     "pose": "stand",
+     "expression": "neutral",
+     "fx": "glow"
+    }
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Bây giờ quay lại vụ cướp. Núm số xoay hết một vòng. Rồi thêm một vòng.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "push",
+     "expression": "neutral",
+     "facing": "front"
+    },
+    {
+     "id": "robber",
+     "x": 0.78,
+     "z": 0.55,
+     "pose": "crossed",
+     "expression": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "sfx": [
+    "click",
+    "tick"
+   ],
+   "beats": [
+    {
+     "at": "quay",
+     "actor": "robber",
+     "expression": "angry"
+    },
+    {
+     "at": "vòng",
+     "actor": "keeper",
+     "pose": "push"
+    }
+   ],
+   "focus": "keeper"
+  },
+  {
+   "say": "Mật mã đã đúng. Nhưng có một chốt riêng vẫn giữ cửa, và chốt đó đang chờ đồng hồ chạy hết thời gian.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.8,
+     "z": 0.6,
+     "pose": "stand",
+     "expression": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "timelock",
+     "x": 0.42,
+     "z": 0.5,
+     "scale": 1.1
+    },
+    {
+     "type": "gear",
+     "x": 0.65,
+     "z": 0.45,
+     "scale": 0.6
+    }
+   ],
+   "sfx": [
+    "metal",
+    "tick"
+   ],
+   "beats": [
+    {
+     "at": "chốt",
+     "actor": "keeper",
+     "expression": "worried"
+    },
+    {
+     "at": "chạy",
+     "actor": "keeper",
+     "expression": "worried",
+     "fx": "glow"
+    }
+   ],
+   "insert": {
+    "type": "bigtext",
+    "title": "CHỐT VẪN GIỮ",
+    "lines": [
+     "CHỜ ĐỒNG HỒ"
+    ],
+    "color": "#f2c230"
+   }
+  },
+  {
+   "say": "Trong phòng yên đến mức nghe được tiếng tích tắc.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.28,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "neutral",
+     "facing": "front"
+    },
+    {
+     "id": "robber",
+     "x": 0.72,
+     "z": 0.55,
+     "pose": "crossed",
+     "expression": "suspicious",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrowsign",
+     "label": "TÍCH TẮC",
+     "x": 0.5,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "tick",
+    "clock"
+   ],
+   "beats": [
+    {
+     "at": "nghe",
+     "actor": "robber",
+     "expression": "suspicious"
+    }
+   ]
+  },
+  {
+   "say": "Người giữ két có thể lặp lại mật mã bao nhiêu lần tùy ý. Cánh cửa cứ đứng im.",
+   "location": "bankvault",
+   "time": "night",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "push",
+     "expression": "neutral",
+     "facing": "front"
+    },
+    {
+     "id": "robber",
+     "x": 0.72,
+     "z": 0.55,
+     "pose": "crossed",
+     "expression": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrowsign",
+     "label": "LẶP LẠI MÃ",
+     "x": 0.5,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "click",
+    "thud"
+   ],
+   "beats": [
+    {
+     "at": "lặp",
+     "actor": "keeper",
+     "pose": "push"
+    },
+    {
+     "at": "đứng",
+     "actor": "robber",
+     "expression": "furious"
+    }
+   ]
+  },
+  {
+   "say": "Sáng hôm sau, khi đồng hồ tới giờ hẹn, cơ cấu ấy nhả chốt.",
+   "location": "bankvault",
+   "time": "dawn",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.78,
+     "z": 0.55,
+     "pose": "armsUp",
+     "expression": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "timelock",
+     "x": 0.55,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "arrowsign",
+     "label": "CHỐT ĐÃ NHẢ",
+     "x": 0.35,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "chime",
+    "metal"
+   ],
+   "beats": [
+    {
+     "at": "nhả",
+     "actor": "keeper",
+     "expression": "grin",
+     "fx": "sparkle"
+    }
+   ]
+  },
+  {
+   "say": "Bấy giờ người giữ két mới có thể dùng mã như mọi ngày.",
+   "location": "bankvault",
+   "time": "dawn",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.42,
+     "z": 0.5,
+     "pose": "push",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.72,
+     "z": 0.4,
+     "scale": 1.0
+    }
+   ],
+   "sfx": [
+    "click",
+    "creak",
+    "door"
+   ],
+   "beats": [
+    {
+     "at": "mở",
+     "actor": "keeper",
+     "expression": "happy"
+    },
+    {
+     "at": "ngày",
+     "actor": "keeper",
+     "pose": "talk"
+    }
+   ]
+  },
+  {
+   "say": "Cái khóa mua cho ngân hàng cả một đêm bằng cách lấy luôn quyền mở cửa của người biết mật mã.",
+   "location": "bankvault",
+   "time": "dawn",
+   "framing": "vast",
+   "camera": "pullOut",
+   "actors": [
+    {
+     "id": "keeper",
+     "x": 0.45,
+     "z": 0.5,
+     "pose": "armsUp",
+     "expression": "grin",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "moneybag",
+     "x": 0.25,
+     "z": 0.4,
+     "scale": 0.9
+    },
+    {
+     "type": "coins",
+     "x": 0.68,
+     "z": 0.4,
+     "scale": 0.8
+    }
+   ],
+   "sfx": [
+    "success"
+   ],
+   "beats": [
+    {
+     "at": "đêm",
+     "actor": "keeper",
+     "expression": "grin",
+     "fx": "sparkle"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "KHÓA HẸN GIỜ",
+    "lines": [
+     "MUA CẢ MỘT ĐÊM",
+     "LẤY QUYỀN MỞ CỬA"
+    ],
+    "color": "#b08a3e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,877 @@
+{
+ "cast": {
+  "host": {
+   "color": "#2f5a3a",
+   "hair": "short",
+   "hairColor": "#2a1a10",
+   "hat": "none",
+   "mustache": true,
+   "outfit": "suit",
+   "tie": "#d8342c"
+  },
+  "nam": {
+   "color": "#6a6f75",
+   "hair": "short",
+   "hairColor": "#4a2f1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "vy": {
+   "color": "#b03030",
+   "glasses": "round",
+   "hair": "bob",
+   "hairColor": "#1a1a10",
+   "hat": "none",
+   "lashes": true,
+   "mustache": false,
+   "outfit": "dress"
+  }
+ },
+ "music": "mystery",
+ "noTransitionSfx": true,
+ "rate": "+5%",
+ "shots": [
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "id": "nam",
+     "pose": "point",
+     "x": 0.14,
+     "z": 0.5
+    },
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "vy",
+     "pose": "point",
+     "x": 0.86,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "xanh",
+     "expression": "grin"
+    },
+    {
+     "actor": "vy",
+     "at": "kia",
+     "expression": "grin"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.32,
+     "z": 0.38
+    },
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.68,
+     "z": 0.38
+    },
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.9,
+     "type": "liemachine",
+     "x": 0.5,
+     "z": 0.22
+    }
+   ],
+   "say": "Một người bảo chìa khóa đang trong hộp xanh. Người kia bảo nó đang trong hộp đỏ.",
+   "sfx": [
+    "ding",
+    "ding"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "id": "nam",
+     "pose": "push",
+     "x": 0.24,
+     "z": 0.5
+    },
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "vy",
+     "pose": "push",
+     "x": 0.76,
+     "z": 0.5
+    }
+   ],
+   "beats": [],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.32,
+     "z": 0.38
+    },
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.68,
+     "z": 0.38
+    },
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.9,
+     "type": "liemachine",
+     "x": 0.5,
+     "z": 0.22
+    }
+   ],
+   "say": "Cả hai chạm tay vào máy. Cả hai lần đèn đều xanh.",
+   "sfx": [],
+   "transition": "cut"
+  },
+  {
+   "actors": [
+    {
+     "expression": "smug",
+     "facing": "right",
+     "id": "host",
+     "pose": "holdUp",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "beats": [],
+   "camera": "drift",
+   "framing": "medium",
+   "insert": {
+    "color": "#2f6f3a",
+    "lines": [
+     "GIƠ 2 NGÓN",
+     "NÓI: 3 NGÓN"
+    ],
+    "title": "THỬ MÁY",
+    "type": "list"
+   },
+   "location": "gameshow",
+   "props": [
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.95,
+     "type": "liemachine",
+     "x": 0.68,
+     "z": 0.3
+    }
+   ],
+   "say": "Giả sử có một cái máy chỉ bật đèn đỏ khi người nói biết rõ câu mình vừa nói là sai. Để thử, người dẫn chương trình giơ hai ngón tay lên rồi bảo mình đang giơ ba.",
+   "sfx": []
+  },
+  {
+   "actors": [
+    {
+     "expression": "smug",
+     "facing": "right",
+     "id": "host",
+     "pose": "holdUp",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "host",
+     "at": "ngay",
+     "expression": "shocked",
+     "fx": "glow"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "gameshow",
+   "props": [
+    {
+     "label": "ĐÈN ĐỎ",
+     "scale": 0.95,
+     "type": "liemachine",
+     "x": 0.68,
+     "z": 0.3
+    }
+   ],
+   "say": "Đèn đỏ ngay lập tức.",
+   "sfx": [
+    "fail",
+    "buzz"
+   ],
+   "transition": "cut"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "id": "host",
+     "pose": "point",
+     "x": 0.3,
+     "z": 0.5
+    },
+    {
+     "expression": "surprised",
+     "facing": "left",
+     "id": "nam",
+     "pose": "stand",
+     "x": 0.72,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "mắt",
+     "expression": "determined"
+    },
+    {
+     "actor": "host",
+     "at": "thả",
+     "pose": "point"
+    },
+    {
+     "actor": "host",
+     "at": "khóa",
+     "sfx": "metal"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "openAt": 2.9,
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.55,
+     "z": 0.35
+    },
+    {
+     "scale": 0.7,
+     "type": "key",
+     "x": 0.55,
+     "y": 80,
+     "z": 0.3,
+     "moves": [
+      {
+       "at": 0,
+       "x": -0.05,
+       "y": 130
+      },
+      {
+       "at": 3.33,
+       "x": -0.05,
+       "y": 130
+      },
+      {
+       "at": 3.8,
+       "x": 0,
+       "y": 5
+      }
+     ]
+    }
+   ],
+   "say": "Rồi đến lượt hai người chơi. Nam vào phòng trước. Anh nhìn tận mắt người dẫn thả chìa khóa vào hộp xanh.",
+   "sfx": [
+    "click"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "exit": "right",
+     "expression": "neutral",
+     "facing": "right",
+     "id": "nam",
+     "moveTo": 0.9,
+     "pose": "walk",
+     "x": 0.35,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "ngoài",
+     "sfx": "door"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "gameshow",
+   "props": [],
+   "say": "Sau đó, Nam ra ngoài.",
+   "sfx": [
+    "footsteps",
+    "door"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "surprised",
+     "facing": "right",
+     "id": "vy",
+     "pose": "point",
+     "x": 0.35,
+     "z": 0.5
+    },
+    {
+     "expression": "smug",
+     "facing": "left",
+     "id": "host",
+     "pose": "hold",
+     "x": 0.72,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "vy",
+     "at": "nhìn",
+     "expression": "happy"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.9,
+     "type": "box",
+     "x": 0.5,
+     "z": 0.35
+    },
+    {
+     "scale": 0.7,
+     "type": "key",
+     "x": 0.5,
+     "y": 80,
+     "z": 0.4
+    }
+   ],
+   "say": "Vy bước vào sau và được nhìn đúng chiếc hộp người dẫn mở cho cô.",
+   "sfx": [
+    "click",
+    "paper"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "id": "nam",
+     "pose": "point",
+     "x": 0.14,
+     "z": 0.5
+    },
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "vy",
+     "pose": "point",
+     "x": 0.86,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "xanh",
+     "expression": "grin"
+    },
+    {
+     "actor": "vy",
+     "at": "vừa",
+     "expression": "grin"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.8,
+     "type": "box",
+     "x": 0.32,
+     "z": 0.38
+    },
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.8,
+     "type": "box",
+     "x": 0.68,
+     "z": 0.38
+    },
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.85,
+     "type": "liemachine",
+     "x": 0.5,
+     "z": 0.22
+    }
+   ],
+   "say": "Cả hai gặp lại nhau trước khán giả. Người dẫn hỏi chìa khóa hiện đang nằm ở đâu. Nam chỉ hộp xanh. Anh còn nhớ tiếng chìa chạm đáy. Vy chỉ hộp đỏ. Cô vừa nhìn thấy nó nằm trong đó.",
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "vy",
+     "pose": "point",
+     "x": 0.88,
+     "z": 0.5
+    },
+    {
+     "expression": "worried",
+     "facing": "right",
+     "id": "nam",
+     "pose": "point",
+     "x": 0.14,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "vy",
+     "at": "nhấc",
+     "pose": "holdUp"
+    },
+    {
+     "actor": "vy",
+     "at": "kêu",
+     "sfx": "metal"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.8,
+     "type": "box",
+     "x": 0.72,
+     "y": 60,
+     "z": 0.42,
+     "float": true,
+     "moves": [
+      {
+       "at": 0,
+       "y": 0
+      },
+      {
+       "at": 1.57,
+       "y": 0
+      },
+      {
+       "at": 2.0,
+       "y": 180,
+       "x": 0.04
+      },
+      {
+       "at": 2.1,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 7
+      },
+      {
+       "at": 2.2,
+       "y": 180,
+       "x": 0.04,
+       "rotate": -7
+      },
+      {
+       "at": 2.3,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 7
+      },
+      {
+       "at": 2.4,
+       "y": 180,
+       "x": 0.04,
+       "rotate": -7
+      },
+      {
+       "at": 2.5,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 0
+      },
+      {
+       "at": 3.35,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 0
+      }
+     ]
+    },
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.3,
+     "z": 0.38
+    },
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.8,
+     "type": "liemachine",
+     "x": 0.5,
+     "z": 0.22
+    },
+    {
+     "type": "key",
+     "x": 0.72,
+     "y": 140,
+     "z": 0.42,
+     "scale": 0.7,
+     "moves": [
+      {
+       "at": 0,
+       "y": 0
+      },
+      {
+       "at": 1.57,
+       "y": 0
+      },
+      {
+       "at": 2.0,
+       "y": 180,
+       "x": 0.04
+      },
+      {
+       "at": 2.1,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 8
+      },
+      {
+       "at": 2.2,
+       "y": 180,
+       "x": 0.04,
+       "rotate": -8
+      },
+      {
+       "at": 2.3,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 8
+      },
+      {
+       "at": 2.4,
+       "y": 180,
+       "x": 0.04,
+       "rotate": -8
+      },
+      {
+       "at": 2.5,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 0
+      },
+      {
+       "at": 3.35,
+       "y": 180,
+       "x": 0.04,
+       "rotate": 0
+      }
+     ]
+    }
+   ],
+   "say": "Đèn vẫn xanh cả hai lượt. Vy nhấc hộp đỏ, lắc nhẹ. Tiếng kim loại kêu một cái.",
+   "sfx": [
+    "creak"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "vy",
+     "pose": "holdUp",
+     "x": 0.88,
+     "z": 0.5
+    },
+    {
+     "expression": "worried",
+     "facing": "right",
+     "id": "nam",
+     "pose": "point",
+     "x": 0.2,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "mở",
+     "pose": "push"
+    },
+    {
+     "actor": "nam",
+     "at": "trống",
+     "expression": "shocked"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "ĐÁY TRỐNG"
+    ],
+    "title": "HỘP XANH",
+    "type": "bigtext"
+   },
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.8,
+     "type": "box",
+     "x": 0.72,
+     "y": 60,
+     "z": 0.42,
+     "float": true,
+     "moves": [
+      {
+       "at": 0,
+       "y": 180,
+       "x": 0.04
+      }
+     ]
+    },
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.85,
+     "type": "box",
+     "x": 0.3,
+     "z": 0.38,
+     "openAt": 0.13
+    },
+    {
+     "label": "ĐÈN XANH",
+     "scale": 0.8,
+     "type": "liemachine",
+     "x": 0.5,
+     "z": 0.22
+    },
+    {
+     "type": "key",
+     "x": 0.72,
+     "y": 140,
+     "z": 0.42,
+     "scale": 0.7,
+     "moves": [
+      {
+       "at": 0,
+       "y": 180,
+       "x": 0.04
+      }
+     ]
+    }
+   ],
+   "say": "Nam mở hộp xanh, đáy hộp trống trơn.",
+   "sfx": [
+    "creak"
+   ],
+   "transition": "cut"
+  },
+  {
+   "actors": [
+    {
+     "expression": "smug",
+     "facing": "right",
+     "holding": "key",
+     "id": "host",
+     "pose": "hold",
+     "x": 0.32,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "host",
+     "at": "chuyển",
+     "pose": "point",
+     "sfx": "click"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "gameshow",
+   "props": [
+    {
+     "label": "CHIẾU LẠI",
+     "scale": 1.0,
+     "type": "tv",
+     "x": 0.62,
+     "z": 0.22
+    },
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.75,
+     "type": "box",
+     "x": 0.12,
+     "z": 0.4
+    },
+    {
+     "color": "#d8342c",
+     "label": "HỘP ĐỎ",
+     "scale": 0.75,
+     "type": "box",
+     "x": 0.9,
+     "z": 0.4
+    }
+   ],
+   "say": "Lúc đó, màn hình mới chiếu lại cảnh sau khi Nam ra khỏi phòng. Người dẫn đã chuyển chìa sang hộp đỏ trước khi Vy bước vào.",
+   "sfx": [
+    "whoosh",
+    "click"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "right",
+     "id": "nam",
+     "pose": "push",
+     "x": 0.32,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "này",
+     "expression": "shocked",
+     "fx": "glow"
+    }
+   ],
+   "camera": "pushIn",
+   "focus": "prop:0",
+   "framing": "close",
+   "location": "gameshow",
+   "props": [
+    {
+     "label": "ĐÈN ĐỎ",
+     "scale": 1.1,
+     "type": "liemachine",
+     "x": 0.62,
+     "z": 0.3
+    }
+   ],
+   "say": "Giờ thì anh quay lại, chạm tay vào máy lần nữa và bảo chìa khóa đang ở hộp xanh. Lần này đèn đỏ.",
+   "sfx": [
+    "fail",
+    "buzz"
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "id": "nam",
+     "pose": "think",
+     "x": 0.35,
+     "z": 0.5
+    },
+    {
+     "expression": "happy",
+     "facing": "left",
+     "id": "host",
+     "pose": "talk",
+     "x": 0.72,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "nam",
+     "at": "nhìn",
+     "expression": "surprised"
+    },
+    {
+     "actor": "host",
+     "at": "hộp",
+     "expression": "grin"
+    }
+   ],
+   "camera": "pullOut",
+   "framing": "full",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "ANH ĐÃ NHÌN",
+     "VÀO TRONG HỘP"
+    ],
+    "title": "CHỈ MỘT THỨ ĐỔI",
+    "type": "bigtext"
+   },
+   "location": "gameshow",
+   "props": [
+    {
+     "color": "#2a6fd6",
+     "label": "HỘP XANH",
+     "scale": 0.9,
+     "type": "box",
+     "x": 0.5,
+     "z": 0.35
+    }
+   ],
+   "say": "Cùng một người, cùng một câu. Chỉ có một thứ vừa thay đổi. Anh đã nhìn vào trong hộp.",
+   "sfx": [
+    "chime",
+    "shimmer"
+   ]
+  }
+ ],
+ "title": "Hai Nguoi Noi Nguoc Nhau. Den Phat Hien Noi Doi Deu Xanh",
+ "voice": "hai-dang-vieneu"
+}

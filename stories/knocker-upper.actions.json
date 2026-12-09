@@ -1,0 +1,213 @@
+{
+ "actions": [
+  {
+   "sentence": 1,
+   "shot": 0,
+   "action": "stand",
+   "text": "Trời còn tối.",
+   "tIn": 0,
+   "tOut": 0.56
+  },
+  {
+   "sentence": 2,
+   "shot": 0,
+   "action": "stand",
+   "text": "Một người cầm sào đứng dưới nhà bạn.",
+   "tIn": 0.98,
+   "tOut": 2.32
+  },
+  {
+   "sentence": 3,
+   "shot": 1,
+   "action": "knock",
+   "text": "Ông gõ vào đúng cửa sổ tầng hai",
+   "tIn": 2.84,
+   "tOut": 3.96,
+   "count": 2,
+   "target": "path:20/1",
+   "sfx": [
+    "knock"
+   ]
+  },
+  {
+   "sentence": 3,
+   "shot": 1,
+   "action": "wait",
+   "text": "rồi đứng đó chờ bạn ló đầu ra",
+   "tIn": 3.96,
+   "tOut": 5.48
+  },
+  {
+   "sentence": 4,
+   "shot": 2,
+   "action": "walk",
+   "text": "Ở những thị trấn công nghiệp Anh thời trước, có công nhân phải đến xưởng từ sáng sớm.",
+   "tIn": 6.06,
+   "tOut": 9.48,
+   "sfx": [
+    "step"
+   ]
+  },
+  {
+   "sentence": 5,
+   "shot": 3,
+   "action": "handover",
+   "text": "Người đi làm ca sớm có thể trả tiền cho một người chuyên đánh thức họ.",
+   "tIn": 10,
+   "tOut": 12.58,
+   "giver": "worker",
+   "target": "actor:knocker",
+   "prop": "bag",
+   "sfx": [
+    "coins"
+   ],
+   "actor": "knocker"
+  },
+  {
+   "sentence": 6,
+   "shot": 4,
+   "action": "walk",
+   "text": "Sáng nào người ấy cũng đi dọc một tuyến phố, mang theo cây sào đủ dài để chạm tới cửa sổ trên lầu.",
+   "tIn": 13.22,
+   "tOut": 17.48,
+   "count": 1,
+   "cueWords": [
+    "chạm"
+   ],
+   "target": "path:20/1",
+   "sfx": [
+    "step"
+   ]
+  },
+  {
+   "sentence": 7,
+   "shot": 5,
+   "action": "listen",
+   "text": "Cái khó là biết mình đã đánh thức được ai.",
+   "tIn": 17.94,
+   "tOut": 19.6
+  },
+  {
+   "sentence": 8,
+   "shot": 6,
+   "action": "knock",
+   "text": "Ông gõ ba tiếng.",
+   "tIn": 20.16,
+   "tOut": 20.9,
+   "count": 3,
+   "target": "path:20/1",
+   "sfx": [
+    "knock"
+   ]
+  },
+  {
+   "sentence": 9,
+   "shot": 7,
+   "action": "pull-blanket",
+   "text": "Trong nhà, người nằm trên giường chỉ kéo chăn trùm đầu.",
+   "tIn": 21.38,
+   "tOut": 23.38,
+   "target": "prop:1",
+   "sfx": [
+    "rustle"
+   ]
+  },
+  {
+   "sentence": 10,
+   "shot": 8,
+   "action": "wait",
+   "text": "Ngoài đường, ông vẫn đợi.",
+   "tIn": 23.38,
+   "tOut": 24.84
+  },
+  {
+   "sentence": 11,
+   "shot": 9,
+   "action": "knock",
+   "text": "Ông gõ lần nữa.",
+   "tIn": 25.06,
+   "tOut": 25.6,
+   "count": 1,
+   "target": "path:20/1",
+   "sfx": [
+    "knock"
+   ]
+  },
+  {
+   "sentence": 12,
+   "shot": 10,
+   "action": "pull-curtain",
+   "text": "Mãi đến khi rèm kéo sang một bên và người khách ra hiệu, ông mới đi tiếp.",
+   "tIn": 26.08,
+   "tOut": 28.84,
+   "count": 1,
+   "target": "part:guest-curtain",
+   "signalTarget": "part:guest-arm",
+   "sfx": [
+    "chime"
+   ],
+   "subjectTarget": "part:guest-head"
+  },
+  {
+   "sentence": 13,
+   "shot": 11,
+   "action": "sleep",
+   "text": "Ngay căn kế bên, có người ngủ cùng tầng, cửa sổ nhìn ra cùng một con phố.",
+   "tIn": 29.48,
+   "tOut": 32.84,
+   "target": "part:sleeper-head",
+   "coverTarget": "part:sleeper-blanket"
+  },
+  {
+   "sentence": 14,
+   "shot": 12,
+   "action": "sweep-pole",
+   "text": "Cây sào lướt qua cửa sổ đó.",
+   "tIn": 33.28,
+   "tOut": 34.4,
+   "target": "part:sleeper-glass",
+   "sfx": [
+    "step"
+   ]
+  },
+  {
+   "sentence": 15,
+   "shot": 13,
+   "action": "walk",
+   "text": "Người kế bên đi ca muộn, còn ông có cả một dãy khách phải gọi trước khi xưởng bắt đầu làm việc.",
+   "tIn": 34.94,
+   "tOut": 38.74,
+   "sfx": [
+    "step"
+   ]
+  },
+  {
+   "sentence": 16,
+   "shot": 14,
+   "action": "lower-pole",
+   "text": "Đến khi các cửa sổ đã sáng đèn, ông thu sào về.",
+   "tIn": 39.29,
+   "tOut": 41.4,
+   "cueWords": [
+    "thu"
+   ]
+  },
+  {
+   "sentence": 17,
+   "shot": 15,
+   "action": "yawn",
+   "text": "Trong xưởng, mấy người vừa bị gọi dậy còn đang ngáp.",
+   "tIn": 41.94,
+   "tOut": 43.98,
+   "count": 2
+  },
+  {
+   "sentence": 18,
+   "shot": 16,
+   "action": "stand",
+   "text": "Và ngày mai, trước khi bất kỳ người nào trong số họ phải thức, chiếc đồng hồ báo thức của cả dãy phố đã ở ngoài đường rồi.",
+   "tIn": 44.34,
+   "tOut": 49.68
+  }
+ ]
+}

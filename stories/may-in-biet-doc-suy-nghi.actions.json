@@ -1,0 +1,130 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 2.88,
+   "text": "Máy in ở văn phòng này lạ lắm, cứ in ra đúng thứ mình đang nghĩ."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 3.27,
+   "tOut": 5.71,
+   "text": "Chiều hôm đó, cô Mai vừa thầm nghĩ, ước gì có một ly cà phê."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 6.1,
+   "tOut": 8.36,
+   "text": "Máy in kêu rè rè, nhả ra tờ giấy vẽ ly cà phê."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 8.84,
+   "tOut": 12.87,
+   "text": "Cô Mai tròn mắt cầm tờ giấy lên xem, anh IT phẩy tay, máy in hỏng, in nhầm thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 13.2,
+   "tOut": 15.52,
+   "text": "Cô chưa tin, lại nghĩ thầm, sếp đừng gọi mình lúc này."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 16.02,
+   "tOut": 19.01,
+   "text": "Máy in lại kêu, nhả ra tờ giấy ghi bốn chữ, sếp đang tìm bạn."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 7,
+   "shot": 6,
+   "tIn": 19.34,
+   "tOut": 21.84,
+   "text": "Cô hoảng hốt, vừa lúc điện thoại reo, sếp gọi thật."
+  },
+  {
+   "action": "stand",
+   "actor": "anhit",
+   "sentence": 8,
+   "shot": 7,
+   "tIn": 21.84,
+   "tOut": 25.09,
+   "text": "Lúc đó, anh IT ló đầu ra sau máy in, cười tủm tỉm."
+  },
+  {
+   "action": "stand",
+   "actor": "anhit",
+   "sentence": 9,
+   "shot": 8,
+   "tIn": 25.09,
+   "tOut": 28.47,
+   "text": "Hóa ra từ nãy, anh ngồi sau máy in, nghe lén rồi in giấy trêu cô."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 10,
+   "shot": 9,
+   "tIn": 28.92,
+   "tOut": 30.91,
+   "text": "Cô Mai đỏ mặt, ném tờ giấy về phía anh."
+  },
+  {
+   "action": "walk",
+   "actor": "anhit",
+   "sentence": 11,
+   "shot": 10,
+   "tIn": 31.42,
+   "tOut": 34.07,
+   "text": "Cuối ngày, anh mang đến một ly cà phê thật, còn bốc khói."
+  },
+  {
+   "action": "stand",
+   "actor": "anhit",
+   "sentence": 12,
+   "shot": 11,
+   "tIn": 34.41,
+   "tOut": 36.41,
+   "text": "Anh nói, máy in không biết đọc suy nghĩ đâu."
+  },
+  {
+   "action": "stand",
+   "actor": "anhit",
+   "sentence": 13,
+   "shot": 11,
+   "tIn": 36.93,
+   "tOut": 39.17,
+   "text": "Chỉ có người ngồi cạnh mới biết, lúc nào cô thèm cà phê."
+  },
+  {
+   "action": "stand",
+   "actor": "comai",
+   "sentence": 14,
+   "shot": 12,
+   "tIn": 39.63,
+   "tOut": 42.15,
+   "text": "Cô Mai bật cười, nhận ly cà phê, văn phòng bỗng ấm hẳn lên."
+  }
+ ]
+}

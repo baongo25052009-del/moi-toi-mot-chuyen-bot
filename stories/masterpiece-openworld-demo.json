@@ -1,0 +1,183 @@
+{
+  "title": "To Pho 500 Nghin Luc Nua Dem",
+  "voice": "hai-dang-vieneu",
+  "rate": "+12%",
+  "music": "curious",
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "color": "#2f74c8",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1d1a26",
+      "hat": "none"
+    },
+    "chuquan": {
+      "name": "Chu Quan",
+      "color": "#d65232",
+      "outfit": "apron",
+      "hair": "short",
+      "hairColor": "#3a3538",
+      "hat": "cap",
+      "hatColor": "#a82c24",
+      "mustache": true
+    },
+    "bactai": {
+      "name": "Bac Tai",
+      "color": "#4b5a6e",
+      "outfit": "shirt",
+      "hair": "short",
+      "hairColor": "#7c8088",
+      "hat": "captain",
+      "hatColor": "#283a62"
+    }
+  },
+  "shots": [
+    {
+      "say": "Nửa đêm đói bụng, Minh giật mình khi nghe tô phở vỉa hè giá năm trăm nghìn!",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "teal_orange",
+      "letterbox": true,
+      "framing": "medium",
+      "camera": "crashZoom",
+      "transition": "cut",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.34, "z": 0.52, "pose": "shockJump", "expression": "shocked", "facing": "right" },
+        { "id": "chuquan", "x": 0.68, "z": 0.48, "pose": "pointUp", "expression": "smug", "facing": "left", "holding": "phobowl" }
+      ],
+      "props": [],
+      "fx": ["exclaim", "bokeh"],
+      "sfx": ["gasp"],
+      "beats": [
+        { "at": "năm trăm", "actor": "minh", "pose": "facepalm", "expression": "worried", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Chỉ mười phút trước, Minh đang lướt điện thoại trên chuyến tàu điện ngầm cuối ngày.",
+      "location": "open_world_subway_train",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "full",
+      "camera": "drift",
+      "transition": "fly",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.48, "z": 0.52, "pose": "phoneLook", "expression": "bored", "facing": "right", "holding": "phone" }
+      ],
+      "props": [],
+      "fx": ["dust"],
+      "sfx": ["whoosh"],
+      "beats": [
+        { "at": "điện thoại", "actor": "minh", "pose": "checkWatch", "expression": "surprised" }
+      ]
+    },
+    {
+      "say": "Thế nhưng Minh ngủ quên, bác tài lái xe tới tận bến cuối mới đánh thức anh dậy.",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "wide",
+      "camera": "panRight",
+      "transition": "dissolve",
+      "focus": "bactai",
+      "actors": [
+        { "id": "minh", "x": 0.25, "z": 0.52, "pose": "leanBack", "expression": "sleepy", "facing": "right" },
+        { "id": "bactai", "x": 0.60, "z": 0.52, "pose": "drive", "expression": "cool", "facing": "right" }
+      ],
+      "props": [
+        { "type": "bench", "x": 0.25, "z": 0.46, "scale": 0.85 },
+        { "type": "bench", "x": 0.60, "z": 0.46, "scale": 0.85 },
+        { "type": "steeringwheel", "x": 0.78, "z": 0.48, "scale": 0.92 }
+      ],
+      "fx": ["zzz"],
+      "sfx": ["engine"],
+      "beats": [
+        { "at": "đánh thức", "actor": "minh", "pose": "rubEyes", "expression": "surprised" }
+      ]
+    },
+    {
+      "say": "Minh chạy vội vào con hẻm nhỏ, ngồi xuống gọi ngay tô phở nóng hổi để ăn cho ấm bụng.",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "warm",
+      "framing": "vast",
+      "camera": "pushIn",
+      "transition": "fly",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.22, "moveTo": 0.48, "z": 0.52, "pose": "run", "expression": "determined", "facing": "right" },
+        { "id": "chuquan", "x": 0.74, "z": 0.48, "pose": "cook", "expression": "happy", "facing": "left" }
+      ],
+      "props": [],
+      "fx": ["bokeh"],
+      "sfx": ["footsteps"],
+      "beats": [
+        { "at": "ngồi xuống", "actor": "minh", "pose": "sit", "expression": "happy" },
+        { "at": "ăn", "actor": "minh", "pose": "eat", "expression": "starstruck", "holding": "phobowl" }
+      ]
+    },
+    {
+      "say": "Tới lúc tính tiền, Minh tức giận chỉ thẳng vào bảng giá đòi giải thích cho ra lẽ!",
+      "location": "open_world_vietnam_alley",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "close",
+      "camera": "crashZoom",
+      "transition": "cut",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.34, "z": 0.52, "pose": "accuse", "expression": "angry", "facing": "right" },
+        { "id": "chuquan", "x": 0.68, "z": 0.50, "pose": "whisper", "expression": "scheming", "facing": "left" }
+      ],
+      "props": [],
+      "fx": ["speedlines", "shockwave"],
+      "sfx": ["impact"],
+      "beats": [
+        { "at": "giải thích", "actor": "chuquan", "pose": "pointUp", "expression": "wink" }
+      ]
+    },
+    {
+      "say": "Ai ngờ chủ quán phá lên cười: Tôi trả lại cậu bốn trăm rưỡi, cậu đưa tờ năm trăm mà!",
+      "location": "open_world_vietnam_alley",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "medium",
+      "camera": "pullOut",
+      "transition": "flash",
+      "focus": "chuquan",
+      "actors": [
+        { "id": "minh", "x": 0.32, "z": 0.52, "pose": "facepalm", "expression": "sweatSmile", "facing": "right" },
+        { "id": "chuquan", "x": 0.66, "z": 0.50, "pose": "laughBelly", "expression": "laugh", "facing": "left", "holding": "cashvnd" }
+      ],
+      "props": [],
+      "fx": ["sparkle", "confetti"],
+      "sfx": ["laugh", "ding"],
+      "beats": [
+        { "at": "bốn trăm", "actor": "chuquan", "pose": "countMoney", "expression": "grin" },
+        { "at": "năm trăm", "actor": "minh", "pose": "cheer", "expression": "blush" }
+      ]
+    },
+    {
+      "say": "Từ hôm đó Minh đứng trên sân thượng hoàng hôn tự nhủ: Đói đến mấy cũng nhớ nhìn kỹ tờ tiền trước khi lên tiếng!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "letterbox": true,
+      "framing": "wide",
+      "camera": "orbit",
+      "transition": "dissolve",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.5, "z": 0.5, "pose": "hero", "expression": "cool", "facing": "front" }
+      ],
+      "props": [],
+      "fx": ["petals", "lensflare"],
+      "sfx": ["chime"],
+      "beats": [
+        { "at": "nhìn kỹ", "actor": "minh", "pose": "pointUp", "expression": "wink", "zoom": 1.12 }
+      ]
+    }
+  ]
+}

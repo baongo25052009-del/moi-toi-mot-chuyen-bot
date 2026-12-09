@@ -1,0 +1,346 @@
+{
+  "title": "6 The Loai Chuyen That 3D — Beanmen v10 Multi-Genre Showcase",
+  "voice": "hai-dang-vieneu",
+  "rate": "+8%",
+  "music": "curious",
+  "noTransitionSfx": false,
+  "loopBack": true,
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "color": "#2d78d0",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#241e1c",
+      "build": "normal"
+    },
+    "thao": {
+      "name": "Thảo",
+      "color": "#d95b43",
+      "outfit": "vest",
+      "hair": "ponytail",
+      "hairColor": "#2c221e",
+      "lashes": true,
+      "build": "normal"
+    },
+    "chu": {
+      "name": "Chú Ba",
+      "color": "#4e8a48",
+      "outfit": "apron",
+      "hair": "parted",
+      "hairColor": "#5c5650",
+      "mustache": true,
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "say": "2 giờ 14 sáng, phòng khóa trong bỗng vang tiếng gõ cửa!",
+      "location": "open_world_haunted_house",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "close",
+      "focus": "minh",
+      "camera": "dollyZoom",
+      "camAngle": "dutch",
+      "camRoll": 8,
+      "lens": "wide",
+      "camShake": "handheld",
+      "dof": "cinematic",
+      "letterbox": true,
+      "fx": ["fogCrawl", "vignettePulse"],
+      "sfx": ["knock", "creak", "sub"],
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.48,
+          "z": 0.52,
+          "pose": "flashlight",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "lantern"
+        }
+      ],
+      "beats": [
+        { "at": "vang", "actor": "minh", "pose": "freeze", "expression": "terrified", "sfx": "gasp", "roll": -7 },
+        { "at": "cửa", "actor": "minh", "pose": "shiver", "expression": "scared", "fx": "bloodVignette", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Minh soi đèn bước ra khu rừng đêm đầy sương lạnh.",
+      "location": "open_world_dark_forest",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "framing": "vast",
+      "focus": "minh",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "standard",
+      "camOffset": "leftThird",
+      "camShake": "subtle",
+      "fx": ["fogCrawl"],
+      "sfx": ["wind", "footsteps"],
+      "transition": "whipRight",
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.28,
+          "z": 0.52,
+          "moveTo": 0.54,
+          "pose": "walk",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "lantern"
+        }
+      ],
+      "beats": [
+        { "at": "soi", "actor": "minh", "pose": "flashlight", "expression": "suspicious" },
+        { "at": "lạnh", "actor": "minh", "pose": "backAway", "expression": "terrified", "sfx": "suspense" }
+      ]
+    },
+    {
+      "say": "Sáng hôm sau, Thảo ngồi ghi chép manh mối trong phòng điều tra.",
+      "location": "open_world_detective_office",
+      "light": "noir_detective",
+      "grade": "noir",
+      "framing": "medium",
+      "focus": "thao",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "portrait",
+      "dof": "rackIn",
+      "fx": ["spotlightScan"],
+      "sfx": ["clock", "paper"],
+      "transition": "wipePass",
+      "props": [
+        { "type": "chair", "x": 0.36, "z": 0.43, "scale": 0.92 }
+      ],
+      "actors": [
+        {
+          "id": "thao",
+          "x": 0.36,
+          "z": 0.50,
+          "seated": true,
+          "pose": "sit",
+          "expression": "suspicious",
+          "facing": "right",
+          "holding": "magnifier"
+        },
+        {
+          "id": "minh",
+          "x": 0.68,
+          "z": 0.48,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        { "at": "ghi", "actor": "thao", "pose": "takeNotes", "expression": "determined" }
+      ]
+    },
+    {
+      "say": "Thảo bật cười nói: Khóa đâu có hỏng, thủ phạm là vị khách bốn chân!",
+      "location": "open_world_detective_office",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "framing": "close",
+      "focus": "thao",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "dof": "cinematic",
+      "fx": ["sparkle"],
+      "sfx": ["ding"],
+      "transition": "cut",
+      "quote": "thao",
+      "props": [
+        { "type": "chair", "x": 0.46, "z": 0.43, "scale": 0.92 }
+      ],
+      "actors": [
+        {
+          "id": "thao",
+          "x": 0.46,
+          "z": 0.50,
+          "seated": true,
+          "pose": "pointUp",
+          "expression": "smirk",
+          "facing": "right",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "bốn", "actor": "thao", "pose": "talk", "expression": "laugh", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Nhưng ngoài chợ sáng, Minh lại gồng cơ khoe mẽ như thám tử lừng danh!",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "minh",
+      "camera": "crashZoom",
+      "camAngle": "eye",
+      "lens": "wide",
+      "fx": ["comicBam"],
+      "sfx": ["boing", "pop"],
+      "transition": "matchCut",
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.34,
+          "z": 0.50,
+          "pose": "flex",
+          "expression": "smirk",
+          "facing": "right"
+        },
+        {
+          "id": "chu",
+          "x": 0.68,
+          "z": 0.48,
+          "pose": "hips",
+          "expression": "disgusted",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        { "at": "khoe", "actor": "chu", "pose": "slapForehead", "expression": "disgusted", "sfx": "scratch" }
+      ]
+    },
+    {
+      "say": "Chú Ba vỗ trán nói: Con mèo nhà mày chui ống khói đấy ông tướng!",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "chu",
+      "camera": "panLeft",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": ["exclaim"],
+      "sfx": ["laugh", "pop"],
+      "transition": "cut",
+      "quote": "chu",
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.30,
+          "z": 0.50,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right"
+        },
+        {
+          "id": "chu",
+          "x": 0.68,
+          "z": 0.48,
+          "pose": "slapForehead",
+          "expression": "laugh",
+          "facing": "left",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "mèo", "actor": "minh", "pose": "jawDrop", "expression": "mindBlown", "zoom": 1.18 }
+      ]
+    },
+    {
+      "say": "Còn trong phòng thí nghiệm, tia sét hòn ngoài đời thật lại sáng rực như lõi cyber!",
+      "location": "open_world_cyber_lab",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "framing": "medium",
+      "focus": "thao",
+      "camera": "flyThrough",
+      "camAngle": "low",
+      "lens": "standard",
+      "motionBlur": 0.35,
+      "fx": ["glitch", "lensflare"],
+      "sfx": ["zap", "riser"],
+      "transition": "whipUp",
+      "actors": [
+        {
+          "id": "thao",
+          "x": 0.48,
+          "z": 0.50,
+          "pose": "inspect",
+          "expression": "starstruck",
+          "facing": "front",
+          "holding": "flask"
+        }
+      ],
+      "beats": [
+        { "at": "sáng", "actor": "thao", "pose": "pointUp", "expression": "mindBlown", "fx": "shockwave", "sfx": "shimmer" }
+      ]
+    },
+    {
+      "say": "Từ chuyện ma đến cực quang kỳ ảo, phép thuật mở ra từ đúng sự thật!",
+      "location": "open_world_magic_portal",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "vast",
+      "focus": "minh",
+      "camera": "craneUp",
+      "camAngle": "low",
+      "lens": "ultraWide",
+      "letterbox": true,
+      "fx": ["magicCircle", "portalSwirl", "fireflies"],
+      "sfx": ["magic", "chime"],
+      "transition": "dissolve",
+      "transitionFrames": 10,
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.38,
+          "z": 0.50,
+          "pose": "castSpell",
+          "expression": "starstruck",
+          "facing": "right"
+        },
+        {
+          "id": "thao",
+          "x": 0.64,
+          "z": 0.50,
+          "pose": "summon",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        { "at": "phép", "actor": "minh", "pose": "levitate", "expression": "mindBlown", "fx": "sparkle" }
+      ]
+    },
+    {
+      "say": "Tập tới bạn chọn chuyện thật nào trước: kinh dị, phá án hay tấu hài...",
+      "location": "open_world_magic_portal",
+      "light": "fantasy_aurora",
+      "grade": "fantasy_glow",
+      "framing": "close",
+      "focus": "minh",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "telephoto",
+      "dof": "cinematic",
+      "fx": ["bokeh"],
+      "sfx": ["sparkle"],
+      "transition": "fly",
+      "quote": "minh",
+      "actors": [
+        {
+          "id": "minh",
+          "x": 0.50,
+          "z": 0.50,
+          "pose": "talk",
+          "expression": "puppyEyes",
+          "facing": "front",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "kinh", "actor": "minh", "pose": "pointUp", "expression": "smirk", "zoom": 1.12 }
+      ]
+    }
+  ]
+}

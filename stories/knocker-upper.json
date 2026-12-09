@@ -1,0 +1,683 @@
+{
+ "cast": {
+  "knocker": {
+   "color": "#2e2a26",
+   "hair": "old",
+   "hairColor": "#c8c0b0",
+   "hat": "cap",
+   "hatColor": "#1e1a16",
+   "mustache": true,
+   "outfit": "suit",
+   "tie": "#2a2118"
+  },
+  "worker": {
+   "color": "#4a5a6a",
+   "hair": "short",
+   "hairColor": "#2a1a10",
+   "hat": "cap",
+   "hatColor": "#3a2a1a",
+   "outfit": "shirt"
+  },
+  "worker2": {
+   "color": "#5a6a4a",
+   "hair": "short",
+   "hairColor": "#1a1a10",
+   "hat": "cap",
+   "hatColor": "#2a2a22",
+   "outfit": "shirt"
+  },
+  "worker3": {
+   "color": "#6a5a3a",
+   "hair": "short",
+   "hairColor": "#3a2a18",
+   "hat": "cap",
+   "hatColor": "#4a3a28",
+   "outfit": "shirt"
+  }
+ },
+ "music": "mystery",
+ "noTransitionSfx": true,
+ "rate": "+5%",
+ "shots": [
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "stand",
+     "x": 0.35,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "sào",
+     "expression": "determined"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "millstreet",
+   "say": "Trời còn tối. Một người cầm sào đứng dưới nhà bạn.",
+   "sfx": [
+    "wind",
+    "footsteps"
+   ],
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "hammer",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "aim": {
+    "target": [
+     -2.6,
+     3.18,
+     -4.88
+    ],
+    "surface": "path:20/1",
+    "poleScale": 1
+   },
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "gõ",
+     "expression": "determined",
+     "sfx": "knock"
+    },
+    {
+     "actor": "knocker",
+     "at": "tầng",
+     "sfx": "knock"
+    },
+    {
+     "actor": "knocker",
+     "at": "rồi",
+     "pose": "carryPole"
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "full",
+   "location": "millstreet",
+   "say": "Ông gõ vào đúng cửa sổ tầng hai, rồi đứng đó chờ bạn ló đầu ra.",
+   "time": "night",
+   "transition": "cut"
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "right",
+     "id": "worker",
+     "moveTo": 0.65,
+     "pose": "walk",
+     "x": 0.25,
+     "z": 0.5
+    },
+    {
+     "expression": "neutral",
+     "facing": "left",
+     "id": "knocker",
+     "pose": "stand",
+     "x": 0.78,
+     "z": 0.45
+    }
+   ],
+   "beats": [
+    {
+     "actor": "worker",
+     "at": "xưởng",
+     "expression": "determined"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "millstreet",
+   "say": "Ở những thị trấn công nghiệp Anh thời trước, có công nhân phải đến xưởng từ sáng sớm.",
+   "sfx": [
+    "footsteps"
+   ],
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "holding": "bag",
+     "id": "worker",
+     "pose": "hold",
+     "x": 0.35,
+     "z": 0.5
+    },
+    {
+     "expression": "happy",
+     "facing": "left",
+     "id": "knocker",
+     "pose": "receive",
+     "x": 0.62,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "worker",
+     "at": "có",
+     "pose": "push"
+    },
+    {
+     "actor": "worker",
+     "at": "trả",
+     "dropHolding": true
+    },
+    {
+     "actor": "knocker",
+     "at": "trả",
+     "expression": "happy",
+     "holding": "bag",
+     "sfx": "coins"
+    },
+    {
+     "actor": "worker",
+     "at": "họ",
+     "pose": "stand"
+    },
+    {
+     "actor": "knocker",
+     "at": "họ",
+     "pose": "stand"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "millstreet",
+   "say": "Người đi làm ca sớm có thể trả tiền cho một người chuyên đánh thức họ.",
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "holding": "knockpole",
+     "id": "knocker",
+     "moveTo": -0.02,
+     "pose": "carryPole",
+     "x": -0.5,
+     "z": 0.5
+    }
+   ],
+   "aim": {
+    "target": [
+     -2.6,
+     3.18,
+     -4.88
+    ],
+    "surface": "path:20/1",
+    "poleScale": 1
+   },
+   "beats": [
+    {
+     "actor": "knocker",
+     "aim": true,
+     "at": "chạm",
+     "expression": "determined"
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "millstreet",
+   "say": "Sáng nào người ấy cũng đi dọc một tuyến phố, mang theo cây sào đủ dài để chạm tới cửa sổ trên lầu.",
+   "sfx": [
+    "footsteps",
+    "wind"
+   ],
+   "time": "night",
+   "poleScale": 1.35
+  },
+  {
+   "actors": [
+    {
+     "expression": "worried",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "stand",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "medium",
+   "location": "millstreet",
+   "say": "Cái khó là biết mình đã đánh thức được ai.",
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "hammer",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "aim": {
+    "target": [
+     -2.6,
+     3.18,
+     -4.88
+    ],
+    "surface": "path:20/1",
+    "poleScale": 1.15
+   },
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": 0.2,
+     "sfx": "knock"
+    },
+    {
+     "actor": "knocker",
+     "at": 0.45,
+     "sfx": "knock"
+    },
+    {
+     "actor": "knocker",
+     "at": 0.7,
+     "sfx": "knock"
+    }
+   ],
+   "camera": "static",
+   "framing": "medium",
+   "location": "millstreet",
+   "say": "Ông gõ ba tiếng.",
+   "time": "night",
+   "transition": "cut",
+   "poleScale": 1.15
+  },
+  {
+   "actors": [
+    {
+     "expression": "sleepy",
+     "facing": "front",
+     "id": "worker",
+     "pose": "lie",
+     "x": 0.55,
+     "z": 0.4,
+     "grip": {
+      "prop": 1,
+      "point": [
+       -96.345,
+       -181.195
+      ],
+      "rotate": -43.92,
+      "from": 0,
+      "to": 2
+     }
+    }
+   ],
+   "beats": [
+    {
+     "actor": "worker",
+     "at": "kéo",
+     "pose": "liePull",
+     "sfx": "rustle"
+    },
+    {
+     "actor": "worker",
+     "at": "trùm",
+     "expression": "sleepy",
+     "pose": "liePull"
+    }
+   ],
+   "camera": "drift",
+   "framing": "full",
+   "location": "bedroom-night",
+   "props": [
+    {
+     "color": "#4f78c9",
+     "scale": 1.3,
+     "type": "bed",
+     "x": 0.16,
+     "y": -90,
+     "z": 0.4
+    },
+    {
+     "color": "#a85438",
+     "moves": [
+      {
+       "at": 0,
+       "rotate": 0,
+       "scale": 1,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.32,
+       "rotate": 0,
+       "scale": 1,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.78,
+       "rotate": -6,
+       "scale": 1.15,
+       "x": -0.17,
+       "y": -20
+      },
+      {
+       "at": 2.0,
+       "rotate": -6,
+       "scale": 1.15,
+       "x": -0.17,
+       "y": -20
+      }
+     ],
+     "scale": 0.6,
+     "type": "blanket",
+     "x": 0.42,
+     "y": 0,
+     "z": 0.5
+    }
+   ],
+   "say": "Trong nhà, người nằm trên giường chỉ kéo chăn trùm đầu.",
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "stand",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "medium",
+   "location": "millstreet",
+   "say": "Ngoài đường, ông vẫn đợi.",
+   "sfx": [
+    "wind"
+   ],
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "determined",
+     "facing": "left",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "hammer",
+     "x": 0.3,
+     "z": 0.5
+    }
+   ],
+   "aim": {
+    "target": [
+     -2.6,
+     3.18,
+     -4.88
+    ],
+    "surface": "path:20/1",
+    "poleScale": 1
+   },
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "gõ",
+     "expression": "determined",
+     "sfx": "knock"
+    }
+   ],
+   "camera": "pushIn",
+   "framing": "full",
+   "location": "millstreet",
+   "say": "Ông gõ lần nữa.",
+   "time": "night",
+   "transition": "cut"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "moveDelay": 2.8,
+     "moveTo": 0.09,
+     "pose": "carryPole",
+     "x": -0.15,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "hiệu",
+     "expression": "happy",
+     "sfx": "chime"
+    }
+   ],
+   "camera": "static",
+   "framing": "medium",
+   "location": "millstreet-curtain-customer",
+   "say": "Mãi đến khi rèm kéo sang một bên và người khách ra hiệu, ông mới đi tiếp.",
+   "sfx": [
+    "wind"
+   ],
+   "time": "night",
+   "focus": "part:guest-head",
+   "setups": [
+    0,
+    78
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "holding": "knockpole",
+     "id": "knocker",
+     "moveTo": 0.0,
+     "pose": "carryPole",
+     "x": -0.2,
+     "z": 0.5
+    }
+   ],
+   "camera": "static",
+   "framing": "full",
+   "location": "millstreet-sleeper",
+   "say": "Ngay căn kế bên, có người ngủ cùng tầng, cửa sổ nhìn ra cùng một con phố.",
+   "sfx": [
+    "footsteps"
+   ],
+   "time": "night",
+   "focus": "part:sleeper-head"
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "holding": "knockpole",
+     "id": "knocker",
+     "moveTo": 0.3,
+     "pose": "carryPole",
+     "x": -0.3,
+     "z": 0.5
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "millstreet-sleeper",
+   "say": "Cây sào lướt qua cửa sổ đó.",
+   "sfx": [
+    "footsteps"
+   ],
+   "time": "night",
+   "beats": [],
+   "poleScale": 1
+  },
+  {
+   "actors": [
+    {
+     "expression": "neutral",
+     "facing": "right",
+     "holding": "knockpole",
+     "id": "knocker",
+     "moveTo": 0.55,
+     "pose": "carryPole",
+     "x": 0.3,
+     "z": 0.5
+    },
+    {
+     "expression": "determined",
+     "facing": "right",
+     "id": "worker",
+     "moveTo": 0.95,
+     "pose": "walk",
+     "x": 0.75,
+     "z": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "muộn",
+     "expression": "neutral"
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "millstreet",
+   "say": "Người kế bên đi ca muộn, còn ông có cả một dãy khách phải gọi trước khi xưởng bắt đầu làm việc.",
+   "sfx": [
+    "footsteps"
+   ],
+   "time": "night"
+  },
+  {
+   "actors": [
+    {
+     "expression": "happy",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "hammer",
+     "x": 0.45,
+     "z": 0.5
+    }
+   ],
+   "camera": "drift",
+   "framing": "wide",
+   "location": "millstreet-dawn",
+   "say": "Đến khi các cửa sổ đã sáng đèn, ông thu sào về.",
+   "sfx": [
+    "birds"
+   ],
+   "time": "dawn",
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "thu",
+     "pose": "carryPole"
+    }
+   ]
+  },
+  {
+   "actors": [
+    {
+     "expression": "yawn",
+     "facing": "front",
+     "id": "worker",
+     "pose": "armsUp",
+     "x": 0.35,
+     "z": 0.5
+    },
+    {
+     "expression": "yawn",
+     "facing": "front",
+     "id": "worker2",
+     "pose": "armsUp",
+     "x": 0.65,
+     "z": 0.45
+    },
+    {
+     "expression": "yawn",
+     "facing": "front",
+     "id": "worker3",
+     "pose": "armsUp",
+     "x": 0.5,
+     "z": 0.58
+    }
+   ],
+   "camera": "drift",
+   "framing": "medium",
+   "location": "factory-interior",
+   "say": "Trong xưởng, mấy người vừa bị gọi dậy còn đang ngáp.",
+   "sfx": [
+    "engine"
+   ],
+   "time": "dawn"
+  },
+  {
+   "actors": [
+    {
+     "expression": "smug",
+     "facing": "front",
+     "holding": "knockpole",
+     "id": "knocker",
+     "pose": "stand",
+     "x": 0.45,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "actor": "knocker",
+     "at": "rồi",
+     "expression": "grin"
+    }
+   ],
+   "camera": "pullOut",
+   "framing": "full",
+   "insert": {
+    "color": "#f2c230",
+    "lines": [
+     "CỦA CẢ DÃY PHỐ"
+    ],
+    "title": "ĐỒNG HỒ BÁO THỨC",
+    "type": "bigtext"
+   },
+   "location": "millstreet-dawn",
+   "say": "Và ngày mai, trước khi bất kỳ người nào trong số họ phải thức, chiếc đồng hồ báo thức của cả dãy phố đã ở ngoài đường rồi.",
+   "sfx": [
+    "chime"
+   ],
+   "time": "dawn"
+  }
+ ],
+ "title": "Nguoi Kiem Tien Bang Cach Go Cua So Luc Ca Pho Ngu",
+ "voice": "hai-dang-vieneu"
+}

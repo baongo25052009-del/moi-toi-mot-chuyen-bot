@@ -1,0 +1,574 @@
+{
+  "cast": {
+    "businessman": {
+      "color": "#5a5a5a",
+      "hair": "short",
+      "hairColor": "#2a1a10",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "suit",
+      "tie": "#8a1f1f"
+    },
+    "captain": {
+      "color": "#1e3a5f",
+      "hair": "old",
+      "hairColor": "#c8c8c8",
+      "hat": "captain",
+      "hatColor": "#1e3a5f",
+      "mustache": false,
+      "outfit": "uniform"
+    },
+    "ferryman": {
+      "color": "#e86a1a",
+      "hair": "short",
+      "hairColor": "#2a1a10",
+      "hat": "beanie",
+      "hatColor": "#c85a12",
+      "mustache": false,
+      "outfit": "overalls"
+    },
+    "firstofficer": {
+      "color": "#24406a",
+      "hair": "short",
+      "hairColor": "#4a2f1a",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "uniform"
+    },
+    "oldman": {
+      "color": "#8a8a8a",
+      "hair": "old",
+      "hairColor": "#e8e8e8",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "sweater"
+    },
+    "woman": {
+      "color": "#b03030",
+      "hair": "bob",
+      "hairColor": "#3a2415",
+      "hat": "none",
+      "lashes": true,
+      "mustache": false,
+      "outfit": "dress"
+    }
+  },
+  "music": "tense",
+  "rate": "+5%",
+  "shots": [
+    {
+      "actors": [],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "vast",
+      "location": "hudson",
+      "props": [
+        {
+          "color": "#e8eaee",
+          "scale": 1.1,
+          "type": "plane",
+          "x": 0.5,
+          "y": 700,
+          "z": 0.4
+        }
+      ],
+      "say": "Hai động cơ vừa mất gần hết lực đẩy. Bên dưới máy bay là cả New York.",
+      "sfx": [
+        "engine",
+        "wind"
+      ]
+    },
+    {
+      "actors": [],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "hudson",
+      "props": [
+        {
+          "color": "#e8eaee",
+          "scale": 1.0,
+          "type": "plane",
+          "x": 0.45,
+          "y": 600,
+          "z": 0.4
+        },
+        {
+          "color": "#4a4a4a",
+          "count": 6,
+          "scale": 0.8,
+          "type": "bird",
+          "x": 0.62,
+          "y": 780,
+          "z": 0.35
+        },
+        {
+          "label": "ĐÀN CHIM",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.5,
+          "z": 0.25
+        }
+      ],
+      "say": "Chuyến bay 1549 mới rời sân bay thì gặp một đàn chim.",
+      "sfx": [
+        "birds",
+        "engine"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "captain",
+          "pose": "talk",
+          "x": 0.35,
+          "z": 0.5
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "firstofficer",
+          "pose": "point",
+          "x": 0.68,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "actor": "captain",
+          "at": "hụt",
+          "expression": "shocked"
+        },
+        {
+          "actor": "firstofficer",
+          "at": "thấp",
+          "expression": "worried"
+        }
+      ],
+      "camera": "drift",
+      "framing": "medium",
+      "location": "cockpit",
+      "props": [],
+      "say": "Tổ lái nghe động cơ hụt đi. Chiếc máy bay còn lướt được, nhưng mỗi lúc lại thấp thêm.",
+      "sfx": [
+        "engine",
+        "wind"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "captain",
+          "pose": "talk",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "determined",
+          "facing": "left",
+          "id": "firstofficer",
+          "pose": "point",
+          "x": 0.7,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "actor": "firstofficer",
+          "at": "Teterboro",
+          "expression": "determined"
+        }
+      ],
+      "camera": "drift",
+      "framing": "medium",
+      "insert": {
+        "color": "#2f6f3a",
+        "lines": [
+          "LAGUARDIA",
+          "TETERBORO"
+        ],
+        "title": "SÂN BAY",
+        "type": "list"
+      },
+      "location": "cockpit",
+      "props": [
+        {
+          "scale": 0.9,
+          "type": "map",
+          "x": 0.5,
+          "z": 0.3
+        },
+        {
+          "label": "SÔNG HUDSON",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.5,
+          "z": 0.25
+        }
+      ],
+      "say": "Kiểm soát không lưu tìm cách đưa họ về LaGuardia. Tổ lái cũng hỏi tới sân bay Teterboro ở phía bên phải.",
+      "sfx": [
+        "beep",
+        "click"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "captain",
+          "pose": "point",
+          "x": 0.5,
+          "z": 0.5
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "firstofficer",
+          "pose": "talk",
+          "x": 0.8,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "actor": "captain",
+          "at": "Hudson",
+          "expression": "determined"
+        }
+      ],
+      "camera": "pushIn",
+      "framing": "close",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "XUỐNG SÔNG HUDSON"
+        ],
+        "title": "ĐỘ CAO ĐANG GIẢM",
+        "type": "bigtext"
+      },
+      "location": "cockpit",
+      "props": [],
+      "say": "Mỗi phương án cần thêm quãng đường và thêm một cú đổi hướng. Cơ trưởng nhìn phần độ cao đang mất dần rồi báo họ sẽ xuống sông Hudson.",
+      "sfx": [
+        "beep",
+        "tick"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "woman",
+          "pose": "sit",
+          "x": 0.28,
+          "z": 0.5
+        },
+        {
+          "expression": "scared",
+          "facing": "front",
+          "id": "oldman",
+          "pose": "sit",
+          "x": 0.5,
+          "z": 0.5
+        },
+        {
+          "expression": "worried",
+          "facing": "left",
+          "id": "businessman",
+          "pose": "sit",
+          "x": 0.72,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "actor": "woman",
+          "at": "va",
+          "expression": "scared"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "cabin",
+      "props": [
+        {
+          "label": "CHUẨN BỊ VA CHẠM",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.5,
+          "z": 0.25
+        }
+      ],
+      "say": "Từ câu báo ấy tới lúc chạm nước chỉ hơn một phút. Trên khoang, mọi người được nhắc chuẩn bị cho cú va chạm.",
+      "sfx": [
+        "bell"
+      ]
+    },
+    {
+      "actors": [],
+      "camera": "panLeft",
+      "focus": "prop:0",
+      "framing": "wide",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "TIẾN SÁT CÁNH"
+        ],
+        "title": "MẶT NƯỚC",
+        "type": "bigtext"
+      },
+      "location": "hudson",
+      "props": [
+        {
+          "color": "#e8eaee",
+          "scale": 1.2,
+          "type": "plane",
+          "x": 0.5,
+          "y": 150,
+          "z": 0.4
+        },
+        {
+          "color": "#6a7078",
+          "scale": 1.0,
+          "type": "tower",
+          "x": 0.18,
+          "z": 0.25
+        },
+        {
+          "color": "#7a7078",
+          "scale": 0.9,
+          "type": "tower",
+          "x": 0.82,
+          "z": 0.3
+        }
+      ],
+      "say": "Qua cửa sổ, các tòa nhà chạy ngang. Rồi một khoảng nước dài hiện ra. Máy bay hạ thấp đến mức người nhìn ra ngoài có thể thấy mặt nước tiến sát cánh.",
+      "sfx": [
+        "wind",
+        "rumble"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "woman",
+          "pose": "stand",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "scared",
+          "facing": "front",
+          "id": "oldman",
+          "pose": "stand",
+          "x": 0.5,
+          "z": 0.5
+        },
+        {
+          "expression": "worried",
+          "facing": "left",
+          "id": "businessman",
+          "pose": "stand",
+          "x": 0.7,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "chạm",
+          "fx": "ripples",
+          "sfx": "splash"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "MÁY BAY NỔI TRÊN NƯỚC"
+        ],
+        "title": "CHẠM SÔNG",
+        "type": "bigtext"
+      },
+      "location": "hudson",
+      "props": [
+        {
+          "color": "#e8eaee",
+          "scale": 1.3,
+          "type": "plane",
+          "x": 0.5,
+          "y": 40,
+          "z": 0.35
+        }
+      ],
+      "say": "Thân máy bay chạm sông, nước bắn lên hàng cửa kính. Khi nó dừng lại, người trên khoang tìm lối ra. Một số thoát ra cánh và đứng sát nhau chờ được đón.",
+      "sfx": [
+        "splash",
+        "impact",
+        "water"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "businessman",
+          "moveTo": 0.62,
+          "pose": "walk",
+          "x": 0.35,
+          "z": 0.5
+        },
+        {
+          "expression": "happy",
+          "facing": "left",
+          "id": "ferryman",
+          "pose": "reach",
+          "x": 0.8,
+          "z": 0.5
+        },
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "woman",
+          "pose": "stand",
+          "x": 0.18,
+          "z": 0.5
+        },
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "oldman",
+          "pose": "stand",
+          "x": 0.45,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "actor": "businessman",
+          "at": "sang",
+          "expression": "happy"
+        }
+      ],
+      "camera": "drift",
+      "framing": "full",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "GIỮA DÒNG"
+        ],
+        "title": "BẾN ĐÓN KHÁCH",
+        "type": "bigtext"
+      },
+      "location": "hudson",
+      "props": [
+        {
+          "scale": 1.0,
+          "type": "ferry",
+          "x": 0.8,
+          "z": 0.4
+        },
+        {
+          "label": "PHÀ",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.8,
+          "z": 0.25
+        }
+      ],
+      "say": "Trên sông lúc ấy có những chiếc phà đang chạy. Chúng đổi hướng, áp tới cạnh máy bay. Từng người rời cánh để sang phà. Khung cảnh trông như một bến đón khách vừa xuất hiện giữa dòng.",
+      "sfx": [
+        "horn",
+        "water",
+        "footsteps"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "happy",
+          "facing": "front",
+          "id": "ferryman",
+          "pose": "wave",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "happy",
+          "facing": "front",
+          "id": "businessman",
+          "pose": "wave",
+          "x": 0.45,
+          "z": 0.5
+        },
+        {
+          "expression": "happy",
+          "facing": "front",
+          "id": "woman",
+          "pose": "wave",
+          "x": 0.6,
+          "z": 0.5
+        },
+        {
+          "expression": "happy",
+          "facing": "front",
+          "id": "oldman",
+          "pose": "wave",
+          "x": 0.75,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "actor": "ferryman",
+          "at": "sống",
+          "expression": "grin"
+        }
+      ],
+      "camera": "pullOut",
+      "framing": "vast",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "ĐỀU SỐNG SÓT"
+        ],
+        "title": "155 NGƯỜI",
+        "type": "bigtext"
+      },
+      "location": "hudson",
+      "props": [
+        {
+          "scale": 1.0,
+          "type": "ferry",
+          "x": 0.5,
+          "z": 0.4
+        },
+        {
+          "color": "#e8eaee",
+          "scale": 0.9,
+          "type": "plane",
+          "x": 0.2,
+          "y": 30,
+          "z": 0.3
+        }
+      ],
+      "say": "Cả một trăm năm mươi lăm người đều sống sót. Chặng cuối của chuyến bay hôm ấy, nhiều người đi bằng phà.",
+      "sfx": [
+        "horn",
+        "chime"
+      ]
+    }
+  ],
+  "title": "Chuyen bay 1549 - Hai dong co mat luc",
+  "voice": "hai-dang-vieneu"
+}

@@ -1,0 +1,666 @@
+{
+ "title": "Cach sua Voyager 1 tu xa 24 ty km",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "mystery",
+ "cast": {
+  "lan": {
+   "color": "#1e3a5f",
+   "outfit": "shirt",
+   "hair": "bob",
+   "hairColor": "#1a1a1a",
+   "glasses": "round",
+   "lashes": true,
+   "badge": true
+  },
+  "nam": {
+   "color": "#6a6f75",
+   "outfit": "shirt",
+   "hair": "short",
+   "hairColor": "#2a1a10",
+   "hat": "headphones"
+  }
+ },
+ "shots": [
+  {
+   "say": "Tàu Voyager Một vẫn gửi tín hiệu về.",
+   "location": "space",
+   "framing": "vast",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "voyager",
+     "x": 0.55,
+     "z": 0.5,
+     "scale": 1.2
+    },
+    {
+     "type": "earth",
+     "x": 0.12,
+     "z": 0.12,
+     "scale": 2.4
+    }
+   ],
+   "sfx": [
+    "beep"
+   ]
+  },
+  {
+   "say": "Chỉ có điều, chẳng ai đọc được nó đang nói gì.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "label": "#? % * +",
+     "x": 0.5,
+     "z": 0.2,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "đọc",
+     "actor": "lan",
+     "pose": "shrug",
+     "expression": "worried"
+    }
+   ],
+   "sfx": [
+    "beep"
+   ]
+  },
+  {
+   "say": "Trên Trái Đất, nhóm điều khiển biết con tàu còn nghe lệnh.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "nam",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "sit",
+     "expression": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "label": "NGHE LỆNH",
+     "x": 0.5,
+     "z": 0.2,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "nghe",
+     "actor": "lan",
+     "pose": "point",
+     "expression": "determined"
+    }
+   ],
+   "sfx": [
+    "type"
+   ]
+  },
+  {
+   "say": "Họ gửi yêu cầu kiểm tra và tiếp tục dò từng phần của hệ thống.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "type",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "label": "KIỂM TRA",
+     "x": 0.5,
+     "z": 0.2,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "dò",
+     "actor": "lan",
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    "type"
+   ]
+  },
+  {
+   "say": "Cuối cùng, dữ liệu đọc được từ bộ nhớ cho thấy một vùng đã hỏng.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "point",
+     "expression": "worried",
+     "facing": "right"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "BỘ NHỚ",
+    "lines": [
+     "VÙNG 1: TỐT",
+     "VÙNG 2: HỎNG",
+     "VÙNG 3: TỐT"
+    ],
+    "highlight": 1,
+    "color": "#d8342c"
+   },
+   "sfx": [
+    "ding"
+   ],
+   "beats": [
+    {
+     "at": "hỏng",
+     "actor": "lan",
+     "expression": "shocked"
+    }
+   ]
+  },
+  {
+   "say": "Trong vùng ấy có đoạn mã giúp tàu sắp xếp dữ liệu trước khi gửi.",
+   "location": "controlroom",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "think",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "ĐOẠN MÃ",
+    "lines": [
+     "SẮP XẾP DỮ LIỆU",
+     "TRƯỚC KHI GỬI"
+    ]
+   },
+   "sfx": [
+    "type"
+   ],
+   "beats": [
+    {
+     "at": "gửi",
+     "actor": "lan",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "say": "Muốn tàu báo tình trạng trở lại, nhóm phải đặt đoạn mã sang chỗ còn hoạt động.",
+   "location": "controlroom",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "talk",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrowsign",
+     "label": "SANG CHỖ TỐT",
+     "x": 0.5,
+     "z": 0.25,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "đặt",
+     "actor": "lan",
+     "pose": "push",
+     "expression": "determined"
+    }
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Họ tìm trong bộ nhớ. Chẳng còn khoảng trống nào đủ rộng để chứa nguyên đoạn.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "think",
+     "expression": "worried",
+     "facing": "right"
+    }
+   ],
+   "insert": {
+    "type": "chart",
+    "title": "KHOẢNG TRỐNG",
+    "data": [
+     2,
+     3,
+     2,
+     4,
+     3
+    ],
+    "lines": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "beats": [
+    {
+     "at": "Chẳng",
+     "actor": "lan",
+     "pose": "shrug"
+    }
+   ],
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "say": "Vậy là họ chia mã thành nhiều phần, đặt mỗi phần vào một chỗ.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.3,
+     "z": 0.5,
+     "pose": "point",
+     "expression": "neutral",
+     "facing": "right"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "CHIA MÃ",
+    "lines": [
+     "PHẦN 1",
+     "PHẦN 2",
+     "PHẦN 3",
+     "PHẦN 4"
+    ]
+   },
+   "sfx": [
+    "pop"
+   ],
+   "beats": [
+    {
+     "at": "mỗi",
+     "actor": "lan",
+     "expression": "determined"
+    }
+   ]
+  },
+  {
+   "say": "Khi đổi chỗ, họ còn phải sửa những địa chỉ cũ để các phần tìm được nhau.",
+   "location": "controlroom",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "type",
+     "expression": "neutral",
+     "facing": "front"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "ĐỊA CHỈ MỚI",
+    "lines": [
+     "PHẦN 1 - Ô 7",
+     "PHẦN 2 - Ô 3",
+     "PHẦN 3 - Ô 9"
+    ]
+   },
+   "sfx": [
+    "type"
+   ]
+  },
+  {
+   "say": "Một địa chỉ sai sẽ dẫn chương trình trở lại nơi đã hỏng.",
+   "location": "controlroom",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "stand",
+     "expression": "worried",
+     "facing": "front"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "ĐỊA CHỈ SAI",
+    "lines": [
+     "PHẦN 2: Ô HỎNG"
+    ],
+    "highlight": 0,
+    "color": "#d8342c"
+   },
+   "beats": [
+    {
+     "at": "sai",
+     "actor": "lan",
+     "pose": "facepalm",
+     "expression": "shocked",
+     "fx": "exclaim"
+    }
+   ],
+   "sfx": [
+    "fail"
+   ]
+  },
+  {
+   "say": "Rồi họ gửi lệnh.",
+   "location": "controlroom",
+   "framing": "close",
+   "camera": "pushIn",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.55,
+     "pose": "push",
+     "expression": "determined",
+     "facing": "front"
+    }
+   ],
+   "props": [
+    {
+     "type": "button",
+     "label": "GỬI",
+     "x": 0.5,
+     "z": 0.6,
+     "scale": 1.2
+    }
+   ],
+   "focus": "prop:0",
+   "beats": [
+    {
+     "at": "gửi",
+     "actor": "lan",
+     "pose": "push",
+     "fx": "glow"
+    }
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "Khi ấy Voyager cách Trái Đất hơn hai mươi bốn tỷ cây số.",
+   "location": "space",
+   "framing": "vast",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "voyager",
+     "x": 0.62,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "earth",
+     "x": 0.12,
+     "z": 0.1,
+     "scale": 3.0
+    }
+   ],
+   "insert": {
+    "type": "counter",
+    "title": "KHOẢNG CÁCH",
+    "value": 24,
+    "suffix": " TỶ KM",
+    "lines": [
+     "TRÁI ĐẤT - VOYAGER"
+    ]
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "Tín hiệu đi hơn hai mươi hai giờ mới tới tàu.",
+   "location": "space",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "voyager",
+     "x": 0.55,
+     "z": 0.45,
+     "scale": 1.3
+    },
+    {
+     "type": "earth",
+     "x": 0.1,
+     "z": 0.08,
+     "scale": 2.2
+    }
+   ],
+   "insert": {
+    "type": "counter",
+    "title": "TÍN HIỆU ĐI",
+    "value": 22,
+    "suffix": " GIỜ",
+    "lines": [
+     "MỘT CHIỀU"
+    ]
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "Câu trả lời cần thêm ngần ấy thời gian để quay về.",
+   "location": "space",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "earth",
+     "x": 0.55,
+     "z": 0.45,
+     "scale": 1.3
+    },
+    {
+     "type": "voyager",
+     "x": 0.12,
+     "z": 0.1,
+     "scale": 1.0
+    }
+   ],
+   "insert": {
+    "type": "counter",
+    "title": "TRẢ LỜI VỀ",
+    "value": 22,
+    "suffix": " GIỜ",
+    "lines": [
+     "CHIỀU VỀ"
+    ]
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "Gần hai ngày sau, màn hình hiện dữ liệu trạng thái có thể đọc được.",
+   "location": "controlroom",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.5,
+     "z": 0.5,
+     "pose": "point",
+     "expression": "surprised",
+     "facing": "front"
+    }
+   ],
+   "insert": {
+    "type": "list",
+    "title": "TRẠNG THÁI",
+    "lines": [
+     "HOẠT ĐỘNG",
+     "DỮ LIỆU: ĐỌC ĐƯỢC",
+     "TÍN HIỆU: ỔN ĐỊNH"
+    ]
+   },
+   "beats": [
+    {
+     "at": "đọc",
+     "actor": "lan",
+     "expression": "happy"
+    }
+   ],
+   "sfx": [
+    "success"
+   ]
+  },
+  {
+   "say": "Sau nhiều tháng nhìn tín hiệu mà chẳng hiểu con tàu muốn báo gì,",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "think",
+     "expression": "sad",
+     "facing": "right"
+    },
+    {
+     "id": "nam",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "sit",
+     "expression": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "label": "TÍN HIỆU",
+     "x": 0.5,
+     "z": 0.2,
+     "scale": 0.9
+    }
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "beats": [
+    {
+     "at": "nhìn",
+     "actor": "lan",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "say": "cả phòng cuối cùng lại nhìn thấy nó đang hoạt động ra sao.",
+   "location": "controlroom",
+   "framing": "wide",
+   "camera": "pullOut",
+   "actors": [
+    {
+     "id": "lan",
+     "x": 0.35,
+     "z": 0.5,
+     "pose": "armsUp",
+     "expression": "happy",
+     "facing": "front"
+    },
+    {
+     "id": "nam",
+     "x": 0.72,
+     "z": 0.45,
+     "pose": "wave",
+     "expression": "happy",
+     "facing": "left"
+    }
+   ],
+   "beats": [
+    {
+     "at": "hoạt động",
+     "actor": "lan",
+     "expression": "grin",
+     "fx": "sparkle"
+    }
+   ],
+   "sfx": [
+    "sparkle"
+   ]
+  }
+ ]
+}

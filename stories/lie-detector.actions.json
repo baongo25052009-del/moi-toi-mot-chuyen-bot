@@ -1,0 +1,240 @@
+{
+ "actions": [
+  {
+   "sentence": 1,
+   "shot": 0,
+   "action": "stand",
+   "text": "Một người bảo chìa khóa đang trong hộp xanh.",
+   "tIn": 0.0,
+   "tOut": 1.56
+  },
+  {
+   "sentence": 2,
+   "shot": 0,
+   "action": "stand",
+   "text": "Người kia bảo nó đang trong hộp đỏ.",
+   "tIn": 2.06,
+   "tOut": 3.38
+  },
+  {
+   "sentence": 3,
+   "shot": 1,
+   "action": "stand",
+   "text": "Cả hai chạm tay vào máy.",
+   "tIn": 3.84,
+   "tOut": 4.82,
+   "actor": "nam"
+  },
+  {
+   "sentence": 4,
+   "shot": 1,
+   "action": "stand",
+   "text": "Cả hai lần đèn đều xanh.",
+   "tIn": 5.16,
+   "tOut": 6.2
+  },
+  {
+   "sentence": 5,
+   "shot": 2,
+   "action": "stand",
+   "text": "Giả sử có một cái máy chỉ bật đèn đỏ khi người nói biết rõ câu mình vừa nói là sai.",
+   "tIn": 6.52,
+   "tOut": 10.02
+  },
+  {
+   "sentence": 6,
+   "shot": 2,
+   "action": "stand",
+   "text": "Để thử, người dẫn chương trình giơ hai ngón tay lên rồi bảo mình đang giơ ba.",
+   "tIn": 10.4,
+   "tOut": 13.88
+  },
+  {
+   "sentence": 7,
+   "shot": 3,
+   "action": "stand",
+   "text": "Đèn đỏ ngay lập tức.",
+   "tIn": 14.4,
+   "tOut": 15.1
+  },
+  {
+   "sentence": 8,
+   "shot": 4,
+   "action": "stand",
+   "text": "Rồi đến lượt hai người chơi.",
+   "tIn": 15.5,
+   "tOut": 16.38
+  },
+  {
+   "sentence": 9,
+   "shot": 4,
+   "action": "stand",
+   "text": "Nam vào phòng trước.",
+   "tIn": 16.9,
+   "tOut": 17.48
+  },
+  {
+   "sentence": 10,
+   "shot": 4,
+   "action": "stand",
+   "text": "Anh nhìn tận mắt người dẫn thả chìa khóa vào hộp xanh.",
+   "tIn": 17.88,
+   "tOut": 19.86,
+   "actor": "host"
+  },
+  {
+   "sentence": 11,
+   "shot": 5,
+   "action": "walk",
+   "text": "Sau đó, Nam ra ngoài.",
+   "tIn": 20.28,
+   "tOut": 21.18
+  },
+  {
+   "sentence": 12,
+   "shot": 6,
+   "action": "stand",
+   "text": "Vy bước vào sau và được nhìn đúng chiếc hộp người dẫn mở cho cô.",
+   "tIn": 21.8,
+   "tOut": 24.24
+  },
+  {
+   "sentence": 13,
+   "shot": 7,
+   "action": "stand",
+   "text": "Cả hai gặp lại nhau trước khán giả.",
+   "tIn": 24.6,
+   "tOut": 26.04
+  },
+  {
+   "sentence": 14,
+   "shot": 7,
+   "action": "stand",
+   "text": "Người dẫn hỏi chìa khóa hiện đang nằm ở đâu.",
+   "tIn": 26.48,
+   "tOut": 28.22
+  },
+  {
+   "sentence": 15,
+   "shot": 7,
+   "action": "stand",
+   "text": "Nam chỉ hộp xanh.",
+   "tIn": 28.88,
+   "tOut": 29.54
+  },
+  {
+   "sentence": 16,
+   "shot": 7,
+   "action": "stand",
+   "text": "Anh còn nhớ tiếng chìa chạm đáy.",
+   "tIn": 29.54,
+   "tOut": 30.96
+  },
+  {
+   "sentence": 17,
+   "shot": 7,
+   "action": "stand",
+   "text": "Vy chỉ hộp đỏ.",
+   "tIn": 31.34,
+   "tOut": 32.02
+  },
+  {
+   "sentence": 18,
+   "shot": 7,
+   "action": "stand",
+   "text": "Cô vừa nhìn thấy nó nằm trong đó.",
+   "tIn": 32.44,
+   "tOut": 33.76
+  },
+  {
+   "sentence": 19,
+   "shot": 8,
+   "action": "stand",
+   "text": "Đèn vẫn xanh cả hai lượt.",
+   "tIn": 34.34,
+   "tOut": 35.44
+  },
+  {
+   "sentence": 20,
+   "shot": 8,
+   "action": "stand",
+   "text": "Vy nhấc hộp đỏ, lắc nhẹ.",
+   "tIn": 35.78,
+   "tOut": 36.72,
+   "actor": "vy"
+  },
+  {
+   "sentence": 21,
+   "shot": 8,
+   "action": "stand",
+   "text": "Tiếng kim loại kêu một cái.",
+   "tIn": 37.2,
+   "tOut": 38.22
+  },
+  {
+   "sentence": 22,
+   "shot": 9,
+   "action": "stand",
+   "text": "Nam mở hộp xanh, đáy hộp trống trơn.",
+   "tIn": 38.61,
+   "tOut": 40.0,
+   "actor": "nam"
+  },
+  {
+   "sentence": 23,
+   "shot": 10,
+   "action": "stand",
+   "text": "Lúc đó, màn hình mới chiếu lại cảnh sau khi Nam ra khỏi phòng.",
+   "tIn": 40.5,
+   "tOut": 42.88
+  },
+  {
+   "sentence": 24,
+   "shot": 10,
+   "action": "stand",
+   "text": "Người dẫn đã chuyển chìa sang hộp đỏ trước khi Vy bước vào.",
+   "tIn": 43.46,
+   "tOut": 45.58
+  },
+  {
+   "sentence": 25,
+   "shot": 11,
+   "action": "stand",
+   "text": "Giờ thì anh quay lại, chạm tay vào máy lần nữa và bảo chìa khóa đang ở hộp xanh.",
+   "tIn": 46.06,
+   "tOut": 49.06
+  },
+  {
+   "sentence": 26,
+   "shot": 11,
+   "action": "stand",
+   "text": "Lần này đèn đỏ.",
+   "tIn": 49.52,
+   "tOut": 50.16
+  },
+  {
+   "sentence": 27,
+   "shot": 12,
+   "action": "stand",
+   "text": "Cùng một người, cùng một câu.",
+   "tIn": 50.42,
+   "tOut": 51.64
+  },
+  {
+   "sentence": 28,
+   "shot": 12,
+   "action": "stand",
+   "text": "Chỉ có một thứ vừa thay đổi.",
+   "tIn": 51.96,
+   "tOut": 53.12
+  },
+  {
+   "sentence": 29,
+   "shot": 12,
+   "action": "stand",
+   "text": "Anh đã nhìn vào trong hộp.",
+   "tIn": 53.7,
+   "tOut": 54.64
+  }
+ ]
+}
