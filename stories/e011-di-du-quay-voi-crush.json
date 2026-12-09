@@ -1,0 +1,504 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Biến Thành Trai Đẹp Để Rủ Crush Đi Đu Quay?",
+  "format": "16:9",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "music": "warm",
+  "noTransitionSfx": false,
+  "loopBack": true,
+  "thumbnail": {
+    "headlineWhite": "ĐI ĐU QUAY",
+    "headlineAccent": "NHÉ?!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_carnival_ferris",
+    "light": "cyberpunk",
+    "grade": "golden_anime",
+    "badge": "23:55 — ĐỈNH VÒNG QUAY",
+    "callout": "HẾT PHÉP!",
+    "leftActor": "ban",
+    "rightActor": "crush",
+    "leftPose": "hero",
+    "rightPose": "blushShy",
+    "leftExpression": "cool",
+    "rightExpression": "love",
+    "leftHolding": "moneybill",
+    "holdingLabel": "2 VÉ"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Crush",
+      "color": "#f5c230",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng bạn vừa mua được tấm vé đi đu quay đêm cùng Crush, nhưng vì quá tự ti nên bạn dùng lọ thuốc biến hình thành siêu đẹp trai trong đúng hai tiếng đồng hồ!",
+      "bg": "void",
+      "location": "open_world_carnival_ferris",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "hero",
+          "expression": "cool",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "2 VÉ",
+          "enter": "pop",
+          "exit": "none",
+          "moveTo": 0.39,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "moveTo": 0.63,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "glowUp",
+        "fireflies"
+      ],
+      "beats": [
+        {
+          "at": "ti",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "chapter": {
+        "badge": "TẬP E011",
+        "title": "ĐI ĐU QUAY NHÉ?!",
+        "subtitle": "Crush, Đọc Suy Nghĩ & Lãng Mạn Dở Khóc Dở Cười • ~9 phút",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "HẾT PHÉP!",
+        "color": "#ffe600",
+        "target": "ban"
+      }
+    },
+    {
+      "say": "Cả buổi tối ở công viên rực sáng đẹp như phim anime: bạn gắp thú bông cho Crush, mua kẹo bông gòn và cùng cô ấy bước lên cabin đu quay ngắm cả thành phố đầy sao!",
+      "bg": "void",
+      "location": "open_world_carnival_ferris",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.41,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "blushShy",
+          "expression": "blush",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.6,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "glowUp"
+      ],
+      "beats": [
+        {
+          "at": "cho",
+          "actor": "crush",
+          "pose": "wave",
+          "expression": "love",
+          "sfx": "pop"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "whipRight",
+      "quote": "ban",
+      "hud": {
+        "time": "PHÉP BIẾN HÌNH • 23:45",
+        "bars": [
+          {
+            "label": "THỜI GIAN PHÉP",
+            "value": 18,
+            "color": "#38bdf8"
+          },
+          {
+            "label": "TIM CRUSH",
+            "value": 92,
+            "color": "#facc15"
+          }
+        ]
+      },
+      "thoughtBubble": {
+        "text": "Tớ biết là cậu từ đầu rồi ngốc ạ!",
+        "target": "crush",
+        "tint": "#ffe4f0"
+      }
+    },
+    {
+      "say": "Đúng lúc cabin lên tới đỉnh cao nhất, chiếc vòng đu quay bỗng dừng lại mất điện — và lọ thuốc biến hình trên đồng hồ bạn chỉ còn đúng năm phút nữa là hết tác dụng!",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "barricade",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.59,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "glowUp",
+        "fireflies"
+      ],
+      "beats": [
+        {
+          "at": "và",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "wipePass",
+      "chapter": {
+        "badge": "23:55 — ĐỈNH VÒNG QUAY",
+        "title": "BIẾN CỐ BÙNG NỔ!",
+        "subtitle": "Chi tiết Chekhov: Cách bạn hay nghiêng đầu gãi tóc khi ngại không hề đổi d",
+        "style": "countdown"
+      },
+      "hud": {
+        "time": "23:55 — ĐỈNH VÒNG QUAY",
+        "bars": [
+          {
+            "label": "THỜI GIAN PHÉP",
+            "value": 8,
+            "color": "#ef4444"
+          },
+          {
+            "label": "TIM CRUSH",
+            "value": 44,
+            "color": "#f97316"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Mặt bạn nóng ran, lớp hào quang đẹp trai bắt đầu tan dần thành những hạt sáng lấp lánh! Nếu lộ ra, bạn sợ Crush sẽ thất vọng và bỏ đi ngay khi cửa mở!",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.38,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "reachGlass",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.62,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "lánh",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "matchCut",
+      "choice": {
+        "prompt": "SẮP LỘ NGUYÊN HÌNH — BẠN LÀM GÌ?",
+        "optionA": "Giả vờ đau bụng che mặt tới lúc xuống",
+        "optionB": "Tự thú thật thân phận thật của mình",
+        "picked": "B",
+        "revealAt": 2.2
+      }
+    },
+    {
+      "say": "Bạn hít một hơi thật sâu, hạ tay xuống để khuôn mặt bình thường thật sự của mình hiện ra trước ánh đèn thành phố, run rẩy nói lời xin lỗi.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "letterbox": true,
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "reachGlass",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.57,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "dof": "subtle",
+      "fx": [
+        "glowUp",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "thật",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "flash"
+    },
+    {
+      "say": "Không ngờ Crush lại bật cười dịu dàng chỉ vào chiếc móc khóa trên cặp bạn: Đồ ngốc, tớ nhận ra cậu ngay từ giây đầu cậu gắp con gấu vụng về rồi — tớ nhận lời đi đu quay là vì cậu, không phải vì vẻ ngoài đó đâu! Bạn chọn giấu hay thú nhận? Comment nhé!",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.42,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "giây",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "dissolve",
+      "quote": "ban",
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "SỰ THẬT KHÔNG NGỜ!",
+        "subtitle": "Cách bạn hay nghiêng đầu gãi tóc khi ngại không hề đổi dù gương mặt ",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "BẠN CHỌN A HAY B?!",
+        "color": "#38bdf8",
+        "target": "crush"
+      },
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ ĐỂ XEM TẬP MỚI 19:00!",
+        "sub": "Nếu lọ thuốc đẹp trai sắp hết hạn ngay trên đỉnh đu quay với Crush, bạn sẽ",
+        "startAt": 0.7
+      }
+    }
+  ]
+}

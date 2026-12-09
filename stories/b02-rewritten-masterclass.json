@@ -1,0 +1,434 @@
+{
+  "title": "11 Gio Dem Ngu Quen Tren Xe Buyt — To Hu Tieu Cua Bac Tai (Ban Sua Chuan v10)",
+  "voice": "hai-dang-vieneu",
+  "rate": "+8%",
+  "music": "warm",
+  "noTransitionSfx": false,
+  "loopBack": false,
+  "cast": {
+    "quan": {
+      "name": "Anh Quân",
+      "color": "#4f81a8",
+      "outfit": "shirt",
+      "hair": "short",
+      "hairColor": "#3b2c22",
+      "build": "normal"
+    },
+    "bactai": {
+      "name": "Bác Tài",
+      "color": "#c96a34",
+      "outfit": "vest",
+      "hair": "parted",
+      "hairColor": "#6e6a64",
+      "mustache": true,
+      "build": "normal"
+    },
+    "sep": {
+      "name": "Sếp",
+      "color": "#2f3542",
+      "outfit": "suit",
+      "hair": "parted",
+      "hairColor": "#2a2826",
+      "glasses": "square",
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "say": "11 giờ đêm, Quân tỉnh giấc trên xe buýt giữa đường lạ hoắc!",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "quan",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "subtle",
+      "dof": "cinematic",
+      "fx": ["zzz"],
+      "sfx": ["engine", "gasp", "sub"],
+      "transition": "cut",
+      "props": [
+        { "type": "bench", "x": 0.48, "z": 0.43, "scale": 0.92 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.48,
+          "z": 0.50,
+          "seated": true,
+          "pose": "leanBack",
+          "expression": "sleepy",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        { "at": "tỉnh", "actor": "quan", "pose": "rubEyes", "expression": "surprised", "fx": "exclaim", "zoom": 1.16 },
+        { "at": "lạ", "actor": "quan", "pose": "lookR", "expression": "shocked", "sfx": "suspense" }
+      ]
+    },
+    {
+      "say": "Anh dụi mắt nhìn quanh — cả xe trống trơn, chỉ còn mỗi bác tài cầm lái!",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "focus": "quan",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "sfx": ["engine"],
+      "transition": "fly",
+      "props": [
+        { "type": "bench", "x": 0.28, "z": 0.43, "scale": 0.90 },
+        { "type": "steeringwheel", "x": 0.85, "z": 0.45, "scale": 0.72 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.28,
+          "z": 0.50,
+          "seated": true,
+          "pose": "rubEyes",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "bactai",
+          "x": 0.70,
+          "z": 0.50,
+          "seated": true,
+          "pose": "drive",
+          "expression": "neutral",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        { "at": "nhìn", "actor": "quan", "pose": "lookL", "expression": "worried" },
+        { "at": "trống", "actor": "quan", "pose": "lookR", "expression": "scared", "zoom": 1.12 }
+      ]
+    },
+    {
+      "say": "Quân hỏi: Bác ơi, tới trạm chưa? Bác tài cười: Qua lâu rồi, xe về bến!",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "quan",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "portrait",
+      "fx": [],
+      "sfx": ["pop"],
+      "transition": "cut",
+      "quote": "quan",
+      "props": [
+        { "type": "bench", "x": 0.28, "z": 0.43, "scale": 0.90 },
+        { "type": "steeringwheel", "x": 0.85, "z": 0.45, "scale": 0.72 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.28,
+          "z": 0.50,
+          "seated": true,
+          "pose": "talk",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true
+        },
+        {
+          "id": "bactai",
+          "x": 0.70,
+          "z": 0.50,
+          "seated": true,
+          "pose": "drive",
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        { "at": "cười", "actor": "bactai", "pose": "talk", "expression": "laugh", "sfx": "laugh" },
+        { "at": "bến", "actor": "quan", "pose": "jawDrop", "expression": "shocked", "fx": "sweat" }
+      ]
+    },
+    {
+      "say": "Quân xem đồng hồ, hỏi gấp: Mười một giờ đêm rồi, bến ở đâu hả bác?",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "quan",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": 5,
+      "lens": "portrait",
+      "dof": "cinematic",
+      "fx": ["sweat"],
+      "sfx": ["clock", "heartbeat"],
+      "transition": "cut",
+      "quote": "quan",
+      "props": [
+        { "type": "bench", "x": 0.46, "z": 0.43, "scale": 0.92 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.46,
+          "z": 0.50,
+          "seated": true,
+          "pose": "checkWatch",
+          "expression": "scared",
+          "facing": "right",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "đâu", "actor": "quan", "pose": "shrug", "expression": "worried", "zoom": 1.14 }
+      ]
+    },
+    {
+      "say": "Bác tài đáp cộc lốc: Cứ ngủ tiếp đi! Quân gật đầu, ngả lưng xuống ghế.",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "bactai",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "sfx": ["engine"],
+      "transition": "fly",
+      "quote": "bactai",
+      "props": [
+        { "type": "bench", "x": 0.28, "z": 0.43, "scale": 0.90 },
+        { "type": "steeringwheel", "x": 0.85, "z": 0.45, "scale": 0.72 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.28,
+          "z": 0.50,
+          "seated": true,
+          "pose": "sit",
+          "expression": "worried",
+          "facing": "right"
+        },
+        {
+          "id": "bactai",
+          "x": 0.70,
+          "z": 0.50,
+          "seated": true,
+          "pose": "drive",
+          "expression": "cool",
+          "facing": "right",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "gật", "actor": "quan", "pose": "nod", "expression": "neutral" },
+        { "at": "ngả", "actor": "quan", "pose": "leanBack", "expression": "sleepy", "fx": "zzz" }
+      ]
+    },
+    {
+      "say": "Trong giấc mơ, anh chạy bán sống bán chết đi làm muộn, sếp đứng chờ ngay cửa!",
+      "location": "phong_sep_b02",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "framing": "full",
+      "focus": "sep",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "run",
+      "fx": ["speedlines"],
+      "sfx": ["alarm", "impact"],
+      "transition": "iris",
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.18,
+          "z": 0.52,
+          "moveTo": 0.42,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right"
+        },
+        {
+          "id": "sep",
+          "x": 0.72,
+          "z": 0.48,
+          "pose": "crossed",
+          "expression": "furious",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        { "at": "sếp", "actor": "sep", "pose": "accuse", "expression": "furious", "fx": "rage", "sfx": "boom" }
+      ]
+    },
+    {
+      "say": "Xe phanh dừng, bác tài vỗ vai anh: Dậy đi cháu, tới bến rồi!",
+      "location": "xe_buyt_dem_b02",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "quan",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "sfx": ["thud", "door"],
+      "transition": "flash",
+      "quote": "bactai",
+      "props": [
+        { "type": "bench", "x": 0.34, "z": 0.43, "scale": 0.90 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.34,
+          "z": 0.50,
+          "seated": true,
+          "pose": "leanBack",
+          "expression": "sleepy",
+          "facing": "right"
+        },
+        {
+          "id": "bactai",
+          "x": 0.64,
+          "z": 0.50,
+          "pose": "patShoulder",
+          "expression": "happy",
+          "facing": "left",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "Dậy", "actor": "quan", "pose": "sit", "expression": "surprised", "sfx": "pop" }
+      ]
+    },
+    {
+      "say": "Quân mở mắt — nhưng trước mặt lại là tô hủ tiếu bốc khói nghi ngút!",
+      "location": "ben_xe_b02",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "close",
+      "focus": "quan",
+      "camera": "arcRight",
+      "camAngle": "low",
+      "lens": "portrait",
+      "dof": "cinematic",
+      "letterbox": true,
+      "fx": ["glow", "sparkle"],
+      "sfx": ["chime", "sparkle"],
+      "transition": "wipePass",
+      "props": [
+        { "type": "bench", "x": 0.36, "z": 0.43, "scale": 0.90 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.36,
+          "z": 0.50,
+          "seated": true,
+          "pose": "rubEyes",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "bactai",
+          "x": 0.68,
+          "z": 0.50,
+          "pose": "hold",
+          "expression": "happy",
+          "facing": "left",
+          "holding": "phobowl"
+        }
+      ],
+      "beats": [
+        { "at": "hủ", "actor": "bactai", "pose": "wave", "dropHolding": true, "expression": "grin" },
+        { "at": "hủ", "actor": "quan", "pose": "hold", "holding": "phobowl", "expression": "mindBlown", "zoom": 1.15 }
+      ]
+    },
+    {
+      "say": "Bác nói: Thấy mày ngủ say chắc đói meo, ăn nóng rồi bắt xe về!",
+      "location": "ben_xe_b02",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "bactai",
+      "camera": "pullOut",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": ["bokeh"],
+      "sfx": ["chime"],
+      "transition": "fly",
+      "quote": "bactai",
+      "props": [
+        { "type": "bench", "x": 0.36, "z": 0.43, "scale": 0.90 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.36,
+          "z": 0.50,
+          "seated": true,
+          "pose": "hold",
+          "expression": "puppyEyes",
+          "facing": "right",
+          "holding": "phobowl"
+        },
+        {
+          "id": "bactai",
+          "x": 0.68,
+          "z": 0.50,
+          "pose": "talk",
+          "expression": "happy",
+          "facing": "left",
+          "talking": true
+        }
+      ],
+      "beats": [
+        { "at": "ăn", "actor": "quan", "pose": "eat", "expression": "happy" }
+      ]
+    },
+    {
+      "say": "Hơi nóng bốc lên cay mắt, Quân cúi đầu cảm ơn khi xe buýt khuất dần trong đêm.",
+      "location": "ben_xe_b02",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "quan",
+      "camera": "craneUp",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "letterbox": true,
+      "fx": ["bokeh", "fireflies"],
+      "sfx": ["chime"],
+      "transition": "dissolve",
+      "transitionFrames": 12,
+      "props": [
+        { "type": "bench", "x": 0.48, "z": 0.43, "scale": 0.90 }
+      ],
+      "actors": [
+        {
+          "id": "quan",
+          "x": 0.48,
+          "z": 0.50,
+          "seated": true,
+          "pose": "hold",
+          "expression": "blush",
+          "facing": "front",
+          "holding": "phobowl"
+        }
+      ],
+      "beats": [
+        { "at": "cúi", "actor": "quan", "pose": "nod", "expression": "happy", "fx": "hearts" }
+      ]
+    }
+  ]
+}

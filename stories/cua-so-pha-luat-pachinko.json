@@ -1,0 +1,793 @@
+{
+ "title": "Cua So Pha Luat Pachinko",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "curious",
+ "noTransitionSfx": true,
+ "cast": {
+  "anhchoi": {
+   "color": "#6a7078",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "nhanvien": {
+   "color": "#7a2430",
+   "hair": "bun",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "vest"
+  },
+  "chucu": {
+   "color": "#6a5a42",
+   "hair": "old",
+   "hairColor": "#c8c8c8",
+   "hat": "none",
+   "mustache": true,
+   "outfit": "shirt"
+  },
+  "nhabuon": {
+   "color": "#2a3a5a",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "suit",
+   "build": "big"
+  },
+  "khach": {
+   "color": "#4a6a4a",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "shirt"
+  }
+ },
+ "shots": [
+  {
+   "say": "Ở Nhật, đánh bạc ăn tiền là phạm pháp. Thế mà ngay cạnh ga tàu, tiệm pachinko sáng đèn cả đêm.",
+   "location": "pachinko_street",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.32,
+     "z": 0.5,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "PACHINKO"
+    }
+   ],
+   "beats": [
+    {
+     "at": "phạm pháp",
+     "pose": "shakeL"
+    },
+    {
+     "at": "sáng đèn",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    75
+   ]
+  },
+  {
+   "say": "Bí mật nằm ở một cửa sổ nhỏ bên hông tiệm.",
+   "location": "pachinko_street",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "exwindow",
+     "x": 0.72,
+     "z": 0.45
+    },
+    {
+     "type": "sign",
+     "x": 0.86,
+     "z": 0.5,
+     "label": "ĐỔI TIỀN"
+    }
+   ],
+   "beats": [
+    {
+     "at": "cửa sổ nhỏ",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bạn bỏ tiền thuê những viên bi thép, xoay núm bắn chúng lên một bảng đầy đinh đồng.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.78,
+     "z": 0.58,
+     "pose": "pointKnob",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "pachinko",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "xoay núm",
+     "pose": "pointKnob",
+     "sfx": "tick"
+    },
+    {
+     "at": "bắn",
+     "sfx": "coins"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bi rơi đúng lỗ, máy nhả thêm bi.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.38,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "pachinko",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "rơi đúng lỗ",
+     "zoom": 1.12
+    },
+    {
+     "at": "nhả thêm bi",
+     "sfx": "coins"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Thắng càng nhiều, bi càng đầy khay.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.26,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "balltray",
+     "x": 0.52,
+     "z": 0.52,
+     "scale": 1.0
+    },
+    {
+     "type": "pachinko",
+     "x": 0.52,
+     "z": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "đầy khay",
+     "pose": "pointDownLow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nhưng bi không phải là tiền, và tiệm không được trả tiền cho bạn.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.72,
+     "z": 0.5,
+     "label": "ĐỔI QUÀ"
+    }
+   ],
+   "beats": [
+    {
+     "at": "không phải là tiền",
+     "pose": "shakeL"
+    },
+    {
+     "at": "không được trả tiền",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Muốn lấy tiền, bạn phải đi qua ba cửa.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "pachinko",
+     "x": 0.22,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "desk",
+     "x": 0.62,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "door",
+     "x": 0.86,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "ba cửa",
+     "pose": "point",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cửa thứ nhất: mang bi ra quầy, đổi lấy quà.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "balltray"
+    },
+    {
+     "id": "nhanvien",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "mang bi ra quầy",
+     "pose": "hold"
+    },
+    {
+     "at": "đổi lấy quà",
+     "pose": "pointDownLow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hầu hết mọi người không lấy bánh kẹo. Họ lấy một tấm thẻ nhỏ, bên trong có một lát vàng mỏng.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.2,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "nhanvien",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "prizecard"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    },
+    {
+     "type": "food",
+     "x": 0.46,
+     "z": 0.5,
+     "y": 196,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "không lấy bánh kẹo",
+     "actor": "anhchoi",
+     "pose": "shakeHead"
+    },
+    {
+     "at": "Họ lấy",
+     "actor": "nhanvien",
+     "pose": "hold"
+    },
+    {
+     "at": "thẻ nhỏ",
+     "actor": "nhanvien",
+     "pose": "holdUp"
+    },
+    {
+     "at": "vàng mỏng",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    60
+   ]
+  },
+  {
+   "say": "Cửa thứ hai: cầm tấm thẻ ra khỏi tiệm, rẽ sang một cửa sổ nhỏ ngay bên cạnh.",
+   "location": "pachinko_street",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.2,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.52,
+     "holding": "prizecard"
+    },
+    {
+     "id": "chucu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "exwindow",
+     "x": 0.74,
+     "z": 0.45
+    },
+    {
+     "type": "sign",
+     "x": 0.88,
+     "z": 0.5,
+     "label": "ĐỔI TIỀN"
+    }
+   ],
+   "beats": [
+    {
+     "at": "cầm tấm thẻ",
+     "pose": "hold",
+     "holding": "prizecard"
+    },
+    {
+     "at": "rẽ sang",
+     "pose": "walk",
+     "sfx": "footsteps"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Ở đó, một cửa hàng khác mua lại tấm thẻ bằng tiền mặt.",
+   "location": "pachinko_street",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.52,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "prizecard"
+    },
+    {
+     "id": "chucu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "exwindow",
+     "x": 0.74,
+     "z": 0.45
+    },
+    {
+     "type": "sign",
+     "x": 0.88,
+     "z": 0.5,
+     "label": "ĐỔI TIỀN"
+    }
+   ],
+   "beats": [
+    {
+     "at": "mua lại",
+     "actor": "chucu",
+     "pose": "hold"
+    },
+    {
+     "at": "tiền mặt",
+     "actor": "anhchoi",
+     "pose": "hold",
+     "holding": "cash",
+     "sfx": "cash"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cửa thứ ba: cửa hàng ấy bán lại tấm thẻ cho một nhà buôn, nhà buôn bán lại cho chính tiệm pachinko.",
+   "location": "pachinko_street",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "nhabuon",
+   "actors": [
+    {
+     "id": "chucu",
+     "x": 0.26,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "prizecard"
+    },
+    {
+     "id": "nhabuon",
+     "x": 0.4,
+     "z": 0.5,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.86
+    }
+   ],
+   "props": [
+    {
+     "type": "exwindow",
+     "x": 0.28,
+     "z": 0.45
+    },
+    {
+     "type": "door",
+     "x": 0.9,
+     "z": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": "nhà buôn",
+     "actor": "chucu",
+     "pose": "point"
+    },
+    {
+     "at": "bán lại cho chính tiệm",
+     "actor": "nhabuon",
+     "pose": "walk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Tấm thẻ quay về quầy, chờ người thắng tiếp theo.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "nhanvien",
+     "x": 0.5,
+     "z": 0.58,
+     "pose": "hold",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "prizecard"
+    },
+    {
+     "id": "anhchoi",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "quay về quầy",
+     "actor": "nhanvien",
+     "pose": "placeCard"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Không một ai vừa tổ chức trò chơi, vừa trả tiền cho người thắng.",
+   "location": "pachinko_parlor",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "shakeL",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "nhanvien",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "shakeL",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "không một ai",
+     "pose": "shakeL"
+    },
+    {
+     "at": "không một ai",
+     "actor": "nhanvien",
+     "pose": "shakeL"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Mỗi bước đều hợp pháp, và cả vòng tròn thì không ai chạm tới được.",
+   "location": "pachinko_street",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "PACHINKO"
+    }
+   ],
+   "beats": [
+    {
+     "at": "vòng tròn",
+     "pose": "point",
+     "zoom": 1.12
+    },
+    {
+     "at": "không ai",
+     "pose": "pointDown"
+    },
+    {
+     "at": "chạm tới",
+     "pose": "placeUp"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Luật cấm đánh bạc, nhưng cả nước Nhật vẫn chơi, ngay trước mắt mọi người.",
+   "location": "pachinko_street",
+   "camera": "pullOut",
+   "framing": "vast",
+   "focus": "anhchoi",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.82,
+     "moveDelay": 1.2
+    },
+    {
+     "id": "khach",
+     "x": 0.15,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "PACHINKO"
+    }
+   ],
+   "beats": [
+    {
+     "at": "vẫn chơi",
+     "pose": "walk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hơn sáu nghìn tiệm như thế vẫn mở cửa mỗi ngày.",
+   "location": "pachinko_street",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "anhchoi",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "PACHINKO"
+    }
+   ],
+   "beats": [
+    {
+     "at": "sáu nghìn",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

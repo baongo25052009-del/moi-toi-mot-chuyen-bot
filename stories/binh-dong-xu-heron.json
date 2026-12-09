@@ -1,0 +1,486 @@
+{
+ "title": "Tha Mot Dong Xu Vao Binh Nuoc Tu Chay Ra",
+ "voice": "hai-dang-vieneu",
+ "rate": "+5%",
+ "music": "curious",
+ "noTransitionSfx": true,
+ "cast": {
+  "nguoi": {
+   "color": "#8a6a3a",
+   "outfit": "robe",
+   "hair": "short",
+   "hairColor": "#2a1a10"
+  },
+  "heron": {
+   "color": "#2a4a6a",
+   "outfit": "robe",
+   "hair": "old",
+   "hairColor": "#e8e8e8",
+   "mustache": true,
+   "beard": true
+  }
+ },
+ "shots": [
+  {
+   "say": "Một đồng xu rơi vào khe trên nắp bình. Vòi bên hông lập tức chảy.",
+   "location": "temple",
+   "time": "day",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.3,
+     "z": 0.42,
+     "pose": "holdUp",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.55
+    },
+    {
+     "type": "drachma",
+     "x": 0.422,
+     "z": 0.45,
+     "scale": 0.55,
+     "y": 187
+    }
+   ],
+   "sfx": [
+    "coins",
+    "water"
+   ],
+   "focus": "prop:0",
+   "beats": [
+    {
+     "at": "Vòi",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "say": "Một ít nước chảy xuống tay người đứng đó rồi ngừng. Bên trong cái bình ấy, đồng xu vừa làm hết việc.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.56,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.4,
+     "z": 0.45,
+     "scale": 0.8
+    },
+    {
+     "type": "waterjet",
+     "x": 0.574,
+     "z": 0.45,
+     "scale": 0.8,
+     "y": 204
+    }
+   ],
+   "sfx": [
+    "splash",
+    "water",
+    "drop"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Đây là thiết kế được Hê-rôn thành Alexandria mô tả từ thời cổ đại. Chiếc bình dùng để cấp nước cho nghi lễ.",
+   "location": "temple",
+   "time": "day",
+   "framing": "vast",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "heron",
+     "x": 0.28,
+     "z": 0.4,
+     "pose": "point",
+     "facing": "right"
+    },
+    {
+     "id": "nguoi",
+     "x": 0.7,
+     "z": 0.42,
+     "pose": "stand",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.5,
+     "z": 0.35,
+     "scale": 0.45
+    }
+   ],
+   "sfx": [
+    "chime"
+   ]
+  },
+  {
+   "say": "Người đến chỉ cần thả xu vào khe. Nếu nhìn từ ngoài, bạn sẽ thấy cái bình tự biết lúc nào nên mở vòi và lúc nào nên đóng.",
+   "location": "temple",
+   "time": "day",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.24,
+     "z": 0.42,
+     "pose": "holdUp",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.65
+    },
+    {
+     "type": "drachma",
+     "x": 0.408,
+     "z": 0.45,
+     "scale": 0.65,
+     "y": 221
+    }
+   ],
+   "sfx": [
+    "coins",
+    "click"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Giờ nhìn xuyên qua thành bình. Đồng xu rơi xuống một đĩa nhỏ.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75
+    },
+    {
+     "type": "coinlever",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 172,
+     "rotate": 0
+    },
+    {
+     "type": "drachma",
+     "x": 0.393,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 195
+    }
+   ],
+   "sfx": [
+    "coins",
+    "metal"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Cái đĩa nằm ở một đầu của thanh đòn, giống một đầu bập bênh. Đầu bên kia nối với nắp chặn đường nước.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75
+    },
+    {
+     "type": "coinlever",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 172,
+     "rotate": 0
+    },
+    {
+     "type": "drachma",
+     "x": 0.393,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 195
+    }
+   ],
+   "sfx": [
+    "click",
+    "metal"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Cái nắp đủ nặng để tự hạ xuống khi hết lực kéo. Xu vừa đè đầu này xuống, đầu kia nhấc nắp lên. Nước trong bình tìm được lối ra.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75
+    },
+    {
+     "type": "coinlever",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 172,
+     "rotate": -14
+    },
+    {
+     "type": "drachma",
+     "x": 0.393,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 171
+    },
+    {
+     "type": "waterjet",
+     "x": 0.663,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 191
+    }
+   ],
+   "sfx": [
+    "metal",
+    "water",
+    "splash"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Nhưng càng nghiêng, cái đĩa càng khó giữ đồng xu. Nó trượt ra khỏi mép, rơi xuống đáy.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75
+    },
+    {
+     "type": "coinlever",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 172,
+     "rotate": -28
+    },
+    {
+     "type": "drachma",
+     "x": 0.369,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 125
+    }
+   ],
+   "sfx": [
+    "coins",
+    "metal",
+    "thud"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Thanh đòn mất sức nặng bên này. Nắp chặn hạ xuống, dòng nước tắt ngay giữa lúc người đứng ngoài còn chìa tay ra.",
+   "location": "temple",
+   "time": "day",
+   "framing": "medium",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.6,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.46,
+     "z": 0.45,
+     "scale": 0.65
+    },
+    {
+     "type": "coinlever",
+     "x": 0.46,
+     "z": 0.45,
+     "scale": 0.65,
+     "y": 150,
+     "rotate": 0
+    },
+    {
+     "type": "drachma",
+     "x": 0.417,
+     "z": 0.45,
+     "scale": 0.65,
+     "y": 55
+    }
+   ],
+   "sfx": [
+    "thud",
+    "drop"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Người tiếp theo bước tới.",
+   "location": "temple",
+   "time": "day",
+   "framing": "wide",
+   "camera": "drift",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.25,
+     "z": 0.42,
+     "pose": "walk",
+     "facing": "right",
+     "moveTo": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.55
+    }
+   ],
+   "sfx": [
+    "footsteps"
+   ]
+  },
+  {
+   "say": "Bên dưới đã có một đồng xu nằm yên. Đồng xu mới rơi xuống đúng cái đĩa ấy, và vòi lại mở.",
+   "location": "temple",
+   "time": "day",
+   "framing": "close",
+   "camera": "drift",
+   "actors": [],
+   "props": [
+    {
+     "type": "coinvessel_cut",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75
+    },
+    {
+     "type": "coinlever",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 172,
+     "rotate": -14
+    },
+    {
+     "type": "drachma",
+     "x": 0.45,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 64
+    },
+    {
+     "type": "drachma",
+     "x": 0.393,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 171
+    },
+    {
+     "type": "waterjet",
+     "x": 0.663,
+     "z": 0.45,
+     "scale": 0.75,
+     "y": 191
+    }
+   ],
+   "sfx": [
+    "coins",
+    "water"
+   ],
+   "focus": "prop:0"
+  },
+  {
+   "say": "Vòi chỉ mở trong lúc đồng xu còn nằm trên đĩa. Từ giữa đĩa tới mép đĩa, quãng đường vừa đủ ngắn để mỗi người nhận một ít nước.",
+   "location": "temple",
+   "time": "day",
+   "framing": "wide",
+   "camera": "pullOut",
+   "actors": [
+    {
+     "id": "nguoi",
+     "x": 0.62,
+     "z": 0.5,
+     "pose": "hold",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinvessel",
+     "x": 0.5,
+     "z": 0.45,
+     "scale": 0.55
+    },
+    {
+     "type": "waterjet",
+     "x": 0.62,
+     "z": 0.45,
+     "scale": 0.55,
+     "y": 140
+    }
+   ],
+   "sfx": [
+    "water",
+    "splash",
+    "success"
+   ],
+   "focus": "prop:0"
+  }
+ ]
+}

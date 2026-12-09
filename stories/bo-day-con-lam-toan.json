@@ -1,0 +1,973 @@
+{
+ "title": "Bo Day Con Lam Toan",
+ "voice": "ngoc-huyen-vieneu",
+ "rate": "+5%",
+ "music": "warm",
+ "noTransitionSfx": true,
+ "cast": {
+  "bo": {
+   "color": "#5a6a7a",
+   "hair": "messy",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": true,
+   "outfit": "tshirt"
+  },
+  "ti": {
+   "color": "#2a6a8a",
+   "hair": "messy",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "sweater",
+   "build": "kid"
+  },
+  "me": {
+   "color": "#a85a6a",
+   "hair": "bun",
+   "hairColor": "#1a1a1a",
+   "hat": "none",
+   "mustache": false,
+   "outfit": "dress"
+  }
+ },
+ "shots": [
+  {
+   "say": "Tối nào bố cũng ngồi dạy cu Tí làm toán, mà bài nào bố giải xong, Tí cũng lắc đầu.",
+   "location": "nha_b07",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "pointBook",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.38,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "dạy cu Tí",
+     "pose": "pointBook"
+    },
+    {
+     "at": "lắc đầu",
+     "actor": "ti",
+     "pose": "shakeHead"
+    }
+   ],
+   "sfx": [],
+   "setups": [
+    0,
+    45
+   ]
+  },
+  {
+   "say": "Tí chỉ vào vở, nói nhỏ: Bố ơi, bài này bố tính sai rồi.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ti",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "chỉ vào vở",
+     "actor": "ti",
+     "pose": "point"
+    },
+    {
+     "at": "tính sai rồi",
+     "actor": "ti",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Tí lấy bút chì, gạch dưới từng dòng, chỉ ra chỗ bố tính nhầm.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "prop:1",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "gạch dưới",
+     "actor": "ti",
+     "pose": "point",
+     "sfx": "paper"
+    },
+    {
+     "at": "tính nhầm",
+     "actor": "ti",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bố gãi đầu, cười khì: Bố đúng, sách sai.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "crossed",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "gãi đầu",
+     "actor": "bo",
+     "pose": "think"
+    },
+    {
+     "at": "sách sai",
+     "actor": "bo",
+     "pose": "shakeL"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Hai bố con cãi nhau một hồi, ai cũng khăng khăng mình đúng.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "shakeL",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "cãi nhau",
+     "actor": "bo",
+     "pose": "shakeL"
+    },
+    {
+     "at": "khăng khăng",
+     "actor": "ti",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Nghe ồn ào, mẹ bước vào, cầm cuốn sách lên xem.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "me",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.15,
+     "z": 0.62,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.88,
+     "holding": "book"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "bước vào",
+     "actor": "me",
+     "pose": "walk",
+     "sfx": "footsteps"
+    },
+    {
+     "at": "cầm cuốn sách",
+     "actor": "me",
+     "pose": "hold"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Mẹ lật từng trang, rồi chỉ vào đáp án, cười: Tí đúng, bố sai.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "me",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "worried"
+    },
+    {
+     "id": "ti",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "pointBook",
+     "facing": "left",
+     "expression": "happy",
+     "holding": "book"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "lật từng trang",
+     "actor": "me",
+     "pose": "hold",
+     "sfx": "paper"
+    },
+    {
+     "at": "Tí đúng, bố sai",
+     "actor": "me",
+     "pose": "pointBook"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bố gãi đầu, mặt đỏ bừng, không cãi nổi câu nào.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "grin",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "gãi đầu",
+     "actor": "bo",
+     "pose": "think"
+    },
+    {
+     "at": "không cãi nổi",
+     "actor": "bo",
+     "pose": "shrug"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Rồi bố cười trừ: Bố tính theo cách thợ xây tính tiền công.",
+   "location": "nha_b07",
+   "camera": "static",
+   "framing": "close",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "cười trừ",
+     "actor": "bo",
+     "pose": "talk"
+    },
+    {
+     "at": "thợ xây",
+     "actor": "bo",
+     "pose": "talk"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bố tính đúng tiền, chỉ sai bài toán thôi.",
+   "location": "nha_b07",
+   "camera": "static",
+   "framing": "close",
+   "focus": "bo",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "tính đúng tiền",
+     "actor": "bo",
+     "pose": "talk"
+    },
+    {
+     "at": "sai bài toán",
+     "actor": "bo",
+     "pose": "pointBook"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cả nhà bật cười, Tí cười to nhất.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "ti",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "laugh"
+    },
+    {
+     "id": "ti",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "armsUp",
+     "facing": "left",
+     "expression": "laugh",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "talk",
+     "facing": "left",
+     "expression": "laugh"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "bật cười",
+     "actor": "ti",
+     "pose": "armsUp",
+     "sfx": "laugh"
+    },
+    {
+     "at": "cười to nhất",
+     "actor": "ti",
+     "pose": "armsUp"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Tối hôm sau, bố lại ngồi vào bàn, lần này bố nghe Tí giảng trước.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ti",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "think",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "ti",
+     "x": 0.74,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "left",
+     "expression": "neutral",
+     "holding": "pencil_b07"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "ngồi vào bàn",
+     "actor": "bo",
+     "pose": "think"
+    },
+    {
+     "at": "nghe Tí giảng",
+     "actor": "ti",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bố không hoàn hảo, nhưng bố vẫn là người hùng của Tí, chỉ là người hùng tính toán hơi lệch.",
+   "location": "nha_b07",
+   "camera": "drift",
+   "framing": "medium",
+   "focus": "ti",
+   "actors": [
+    {
+     "id": "bo",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "stand",
+     "facing": "right",
+     "expression": "laugh"
+    },
+    {
+     "id": "ti",
+     "x": 0.72,
+     "z": 0.58,
+     "pose": "armsUp",
+     "facing": "left",
+     "expression": "laugh",
+     "holding": "pencil_b07"
+    },
+    {
+     "id": "me",
+     "x": 0.88,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "laugh"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "x": 0.5,
+     "z": 0.5,
+     "scale": 1.0
+    },
+    {
+     "type": "book",
+     "x": 0.62,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    },
+    {
+     "type": "floorlamp",
+     "x": 0.08,
+     "z": 0.3,
+     "scale": 0.9
+    },
+    {
+     "type": "cup",
+     "x": 0.28,
+     "z": 0.45,
+     "y": 185,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "người hùng",
+     "actor": "ti",
+     "pose": "armsUp"
+    },
+    {
+     "at": "tính toán hơi lệch",
+     "actor": "bo",
+     "pose": "shrug"
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

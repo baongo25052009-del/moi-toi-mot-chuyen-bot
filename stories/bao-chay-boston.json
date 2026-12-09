@@ -1,0 +1,677 @@
+{
+  "cast": {
+    "bao": {
+      "color": "#4a3a2e",
+      "hair": "short",
+      "hairColor": "#2a1a10",
+      "hat": "cap",
+      "hatColor": "#5a4632",
+      "mustache": true,
+      "outfit": "suit"
+    },
+    "tho": {
+      "color": "#3a5a6a",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "shirt"
+    },
+    "truc": {
+      "color": "#3a4a5a",
+      "glasses": "round",
+      "hair": "parted",
+      "hairColor": "#3a2a1a",
+      "hat": "none",
+      "mustache": true,
+      "outfit": "vest"
+    },
+    "cuuhoa": {
+      "color": "#7a2a20",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "hat": "hardhat",
+      "hatColor": "#c22a1e",
+      "mustache": false,
+      "outfit": "uniform"
+    }
+  },
+  "music": "tense",
+  "noTransitionSfx": true,
+  "rate": "+5%",
+  "shots": [
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "bao",
+          "moveDelay": 0,
+          "moveTo": 0.35,
+          "pose": "run",
+          "x": 0.2,
+          "z": 0.5
+        }
+      ],
+      "camera": "drift",
+      "focus": "bao",
+      "framing": "wide",
+      "location": "boston1852",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.5,
+          "z": 0.5
+        },
+        {
+          "scale": 0.8,
+          "type": "fire",
+          "x": 0.88,
+          "z": 0.25
+        }
+      ],
+      "say": "Thấy cháy, một người lao tới hộp báo động trên phố.",
+      "sfx": [
+        "fire",
+        "footsteps"
+      ],
+      "setups": [
+        0
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "pose": "push",
+          "x": 0.35,
+          "z": 0.5
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "close",
+      "location": "boston1852",
+      "props": [
+        {
+          "openAt": 0,
+          "phase": "fast",
+          "type": "firebox",
+          "x": 0.6,
+          "z": 0.5
+        }
+      ],
+      "say": "Ông quay tay cầm nhanh hết sức.",
+      "sfx": [
+        "click"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "truc",
+          "pose": "pointBook2",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "chẳng",
+          "expression": "shocked"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "medium",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "book",
+          "x": 0.6,
+          "z": 0.45,
+          "y": 125,
+          "scale": 0.6
+        }
+      ],
+      "say": "Tới trạm trung tâm, chẳng ai đọc nổi tín hiệu.",
+      "sfx": [
+        "tick",
+        "paper"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "enter": "left",
+          "exit": "right",
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "moveDelay": 0,
+          "moveTo": 0.9,
+          "pose": "run",
+          "x": 0.05,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "Boston",
+          "expression": "determined"
+        }
+      ],
+      "camera": "pullOut",
+      "focus": "bao",
+      "framing": "wide",
+      "location": "boston1852",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.15,
+          "z": 0.3
+        }
+      ],
+      "say": "Ông phải chạy bộ tới đó báo cháy. Chuyện xảy ra ở Boston năm một nghìn tám trăm năm mươi hai.",
+      "sfx": [
+        "footsteps",
+        "wind"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "moveDelay": 0,
+          "moveTo": 0.5,
+          "pose": "run",
+          "x": 0.3,
+          "z": 0.45
+        }
+      ],
+      "camera": "pullOut",
+      "focus": "bao",
+      "framing": "wide",
+      "location": "boston1852",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.25,
+          "z": 0.6
+        },
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.75,
+          "z": 0.6
+        }
+      ],
+      "say": "Thành phố vừa mắc dây nối nhiều hộp báo động với trạm trực.",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "bao",
+          "pose": "push",
+          "x": 0.22,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "quay",
+          "expression": "determined"
+        },
+        {
+          "at": "xung",
+          "zoom": 1.15
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "close",
+      "location": "boston1852",
+      "props": [
+        {
+          "openAt": 0.65,
+          "phase": "crank",
+          "type": "firebox",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Khi có cháy, bạn mở hộp gần nhất rồi quay tay cầm. Cơ cấu bên trong biến chuyển động ấy thành những xung điện chạy theo dây.",
+      "sfx": [
+        "door",
+        "click"
+      ],
+      "setups": [
+        0,
+        164
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truc",
+          "pose": "pointBook",
+          "x": 0.4,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "tra",
+          "expression": "determined"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "medium",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "book",
+          "x": 0.5,
+          "z": 0.45,
+          "y": 125,
+          "scale": 0.6
+        },
+        {
+          "type": "liemachine",
+          "x": 0.57,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.35,
+          "label": "TÍN HIỆU 1"
+        },
+        {
+          "type": "liemachine",
+          "x": 0.24,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.35,
+          "label": "TÍN HIỆU 2",
+          "color": "#d8342c"
+        }
+      ],
+      "say": "Mỗi hộp có tín hiệu riêng. Người trực nhận các nhịp rồi tra xem chúng đến từ vị trí nào.",
+      "sfx": [
+        "tick",
+        "paper"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "truc",
+          "pose": "pointMap",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "cuuhoa",
+          "pose": "stand",
+          "x": 0.16,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "expression": "determined"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "full",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "map",
+          "x": 0.456,
+          "y": 133,
+          "z": 0.45,
+          "scale": 0.3
+        }
+      ],
+      "say": "Nhờ vậy đội cứu hỏa có thể biết nên chạy tới khu phố nào, dù người báo cháy vẫn đang đứng ngoài đường.",
+      "sfx": [
+        "bell"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "smug",
+          "facing": "right",
+          "id": "truc",
+          "pose": "stand",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "medium",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "book",
+          "x": 0.58,
+          "z": 0.6,
+          "y": 125,
+          "scale": 0.6
+        }
+      ],
+      "say": "Trên giấy, mọi thứ nghe rất gọn.",
+      "sfx": [
+        "paper"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "pose": "push",
+          "x": 0.3,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "nhanh",
+          "zoom": 1.12
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "close",
+      "fx": [
+        "smoke"
+      ],
+      "location": "boston1852",
+      "props": [
+        {
+          "openAt": 0,
+          "phase": "faster",
+          "type": "firebox",
+          "x": 0.6,
+          "z": 0.5
+        }
+      ],
+      "say": "Nhưng đến lần đầu có cháy thật, người cầm tay quay có một lý do rất dễ hiểu để quay thật nhanh.",
+      "sfx": [
+        "click"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "bao",
+          "pose": "push",
+          "x": 0.3,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "Khói",
+          "expression": "worried"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "close",
+      "fx": [
+        "smoke"
+      ],
+      "location": "boston1852",
+      "props": [
+        {
+          "openAt": 0,
+          "phase": "pileup",
+          "type": "firebox",
+          "x": 0.6,
+          "z": 0.5
+        },
+        {
+          "scale": 0.8,
+          "type": "fire",
+          "x": 0.72,
+          "z": 0.25
+        }
+      ],
+      "say": "Khói đang bốc lên. Ông muốn tín hiệu tới sớm hơn.",
+      "sfx": [
+        "fire"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "truc",
+          "pose": "point",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "không",
+          "expression": "shocked",
+          "pose": "think"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "medium",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "book",
+          "x": 0.58,
+          "z": 0.6,
+          "y": 125,
+          "scale": 0.6
+        },
+        {
+          "type": "liemachine",
+          "x": 0.66,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.42,
+          "label": "TÍN HIỆU"
+        },
+        {
+          "type": "paper",
+          "x": 0.38,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.55,
+          "phase": "pileup"
+        }
+      ],
+      "say": "Các nhịp gửi đi dồn vào nhau đến mức trạm trực không đọc được.",
+      "sfx": [
+        "tick",
+        "fail"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "moveDelay": 0,
+          "moveTo": 0.8,
+          "pose": "run",
+          "x": 0.05,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "expression": "determined"
+        }
+      ],
+      "camera": "drift",
+      "focus": "bao",
+      "framing": "wide",
+      "location": "boston1852",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.25,
+          "z": 0.3
+        }
+      ],
+      "say": "Thế là người báo cháy rời cái hộp và chạy đi tìm họ.",
+      "sfx": [
+        "footsteps"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "truc",
+          "pose": "point",
+          "x": 0.38,
+          "z": 0.7
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "tho",
+          "pose": "fix",
+          "x": 0.68,
+          "z": 0.7
+        }
+      ],
+      "beats": [
+        {
+          "at": "tiếp",
+          "actor": "tho",
+          "pose": "fixTurn"
+        },
+        {
+          "at": "sửa",
+          "actor": "tho",
+          "pose": "fix"
+        },
+        {
+          "at": "đáng",
+          "expression": "happy",
+          "pose": "stand"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truc",
+      "framing": "medium",
+      "location": "station1852",
+      "props": [
+        {
+          "type": "gear",
+          "x": 0.62,
+          "z": 0.6,
+          "y": 112,
+          "scale": 0.3
+        },
+        {
+          "type": "liemachine",
+          "label": "TÍN HIỆU",
+          "x": 0.58,
+          "z": 0.6,
+          "y": 125,
+          "scale": 0.45,
+          "openAt": 0.8
+        },
+        {
+          "type": "paper",
+          "x": 0.46,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.5,
+          "phase": "ticks"
+        },
+        {
+          "type": "hammer",
+          "x": 0.5,
+          "y": 125,
+          "z": 0.6,
+          "scale": 0.55,
+          "rotate": 15
+        }
+      ],
+      "say": "Những người chế tạo tiếp tục sửa hệ thống. Vài tháng sau, nó đã làm việc đáng tin cậy hơn.",
+      "sfx": [
+        "metal",
+        "paper"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "determined",
+          "facing": "right",
+          "id": "bao",
+          "moveDelay": 0,
+          "moveTo": 0.85,
+          "pose": "run",
+          "x": 0.05,
+          "z": 0.45
+        }
+      ],
+      "camera": "pullOut",
+      "focus": "bao",
+      "framing": "vast",
+      "location": "boston1852",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "firebox",
+          "x": 0.15,
+          "z": 0.3
+        }
+      ],
+      "say": "Còn trong lần đầu, tín hiệu đi bằng dây, nhưng địa chỉ đám cháy vẫn phải tới nơi bằng đôi chân.",
+      "sfx": [
+        "footsteps",
+        "wind"
+      ]
+    }
+  ],
+  "title": "Lan Dau Boston Bao Chay Bang Dien Nguoi Bao Quay Tay Qua Nhanh",
+  "voice": "hai-dang-vieneu"
+}

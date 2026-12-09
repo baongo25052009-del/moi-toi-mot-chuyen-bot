@@ -1,0 +1,166 @@
+{
+  "actions": [
+    {
+      "action": "walk",
+      "actor": "truonghanh",
+      "sentence": 1,
+      "shot": 0,
+      "tIn": 0.0,
+      "tOut": 3.0,
+      "text": "Năm 132, ở Trung Quốc, có một người tên Trương Hành."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 2,
+      "shot": 1,
+      "tIn": 3.3,
+      "tOut": 9.16,
+      "text": "Ông đặt một viên bi đồng vào miệng một con rồng, rồi nói với hoàng đế: khi nào viên bi này rơi xuống, động đất sắp tới, hãy chạy ngay."
+    },
+    {
+      "action": "stand",
+      "actor": "quan1",
+      "sentence": 3,
+      "shot": 2,
+      "tIn": 9.68,
+      "tOut": 10.45,
+      "text": "Cả triều đình cười ồ lên."
+    },
+    {
+      "action": "stand",
+      "actor": "quan2",
+      "sentence": 4,
+      "shot": 2,
+      "tIn": 11.1,
+      "tOut": 12.81,
+      "text": "Một cái bình đồng thì báo động đất kiểu gì?"
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 5,
+      "shot": 2,
+      "tIn": 13.24,
+      "tOut": 15.86,
+      "text": "Rồng ngậm bi, cóc há miệng — nghe như trò đùa của một ông già rảnh rỗi."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 6,
+      "shot": 3,
+      "tIn": 16.09,
+      "tOut": 17.98,
+      "text": "Nhưng cái bình đó không phải đồ chơi."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 7,
+      "shot": 3,
+      "tIn": 18.49,
+      "tOut": 20.97,
+      "text": "Quanh thân bình là tám con rồng, mỗi con ngậm một viên bi đồng."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 8,
+      "shot": 4,
+      "tIn": 21.43,
+      "tOut": 23.81,
+      "text": "Dưới mỗi con rồng là một con cóc há miệng chờ sẵn."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 9,
+      "shot": 5,
+      "tIn": 24.1,
+      "tOut": 28.74,
+      "text": "Bên trong bình là một cơ cấu nhạy đến mức chỉ cần mặt đất rung nhẹ, nó sẽ đẩy đúng một viên bi rơi xuống."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 10,
+      "shot": 6,
+      "tIn": 28.98,
+      "tOut": 31.95,
+      "text": "Viên bi rơi vào miệng cóc nào, động đất đến từ hướng đó."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 11,
+      "shot": 7,
+      "tIn": 32.47,
+      "tOut": 35.9,
+      "text": "Không cần nhìn thấy đất rung, chỉ cần nghe tiếng bi rơi là biết chạy về hướng nào."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 12,
+      "shot": 8,
+      "tIn": 36.43,
+      "tOut": 39.74,
+      "text": "Một hôm, không ai động vào bình, một viên bi bỗng rơi vào miệng cóc hướng tây."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 13,
+      "shot": 9,
+      "tIn": 40.11,
+      "tOut": 41.47,
+      "text": "Trương Hành hốt hoảng báo triều đình chạy ngay."
+    },
+    {
+      "action": "stand",
+      "actor": "quan1",
+      "sentence": 14,
+      "shot": 9,
+      "tIn": 42.03,
+      "tOut": 44.73,
+      "text": "Mọi người lại cười — trời đang yên, đất đang lặng, chạy đi đâu?"
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 15,
+      "shot": 10,
+      "tIn": 44.73,
+      "tOut": 49.07,
+      "text": "Vài ngày sau, tin báo về: một thành phố phía tây rung chuyển, cung điện thành đống đổ nát."
+    },
+    {
+      "action": "stand",
+      "actor": "quan1",
+      "sentence": 16,
+      "shot": 11,
+      "tIn": 49.33,
+      "tOut": 51.91,
+      "text": "Còn ở kinh thành, người ta chỉ biết cúi đầu trước cái bình đồng."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 17,
+      "shot": 12,
+      "tIn": 52.45,
+      "tOut": 53.84,
+      "text": "Từ đó, người ta không cười nữa."
+    },
+    {
+      "action": "stand",
+      "actor": "truonghanh",
+      "sentence": 18,
+      "shot": 12,
+      "tIn": 54.18,
+      "tOut": 57.38,
+      "text": "Một viên bi rơi đúng hướng, và cả triều đình phải cúi đầu trước cái bình đồng."
+    }
+  ]
+}

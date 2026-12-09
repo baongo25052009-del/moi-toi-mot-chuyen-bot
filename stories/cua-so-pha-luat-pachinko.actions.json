@@ -1,0 +1,175 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 1.97,
+   "text": "Ở Nhật, đánh bạc ăn tiền là phạm pháp."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 2,
+   "shot": 0,
+   "tIn": 2.51,
+   "tOut": 5.4,
+   "text": "Thế mà ngay cạnh ga tàu, tiệm pachinko sáng đèn cả đêm."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 3,
+   "shot": 1,
+   "tIn": 5.99,
+   "tOut": 7.73,
+   "text": "Bí mật nằm ở một cửa sổ nhỏ bên hông tiệm."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 4,
+   "shot": 2,
+   "tIn": 8.23,
+   "tOut": 11.47,
+   "text": "Bạn bỏ tiền thuê những viên bi thép, xoay núm bắn chúng lên một bảng đầy đinh đồng."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 5,
+   "shot": 3,
+   "tIn": 12.04,
+   "tOut": 13.64,
+   "text": "Bi rơi đúng lỗ, máy nhả thêm bi."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 6,
+   "shot": 4,
+   "tIn": 13.82,
+   "tOut": 15.36,
+   "text": "Thắng càng nhiều, bi càng đầy khay."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 7,
+   "shot": 5,
+   "tIn": 15.77,
+   "tOut": 18.32,
+   "text": "Nhưng bi không phải là tiền, và tiệm không được trả tiền cho bạn."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 8,
+   "shot": 6,
+   "tIn": 18.65,
+   "tOut": 20.57,
+   "text": "Muốn lấy tiền, bạn phải đi qua ba cửa."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 9,
+   "shot": 7,
+   "tIn": 20.85,
+   "tOut": 22.84,
+   "text": "Cửa thứ nhất: mang bi ra quầy, đổi lấy quà."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 10,
+   "shot": 8,
+   "tIn": 23.09,
+   "tOut": 24.87,
+   "text": "Hầu hết mọi người không lấy bánh kẹo."
+  },
+  {
+   "action": "stand",
+   "actor": "nhanvien",
+   "sentence": 11,
+   "shot": 8,
+   "tIn": 25.11,
+   "tOut": 27.71,
+   "text": "Họ lấy một tấm thẻ nhỏ, bên trong có một lát vàng mỏng."
+  },
+  {
+   "action": "walk",
+   "actor": "anhchoi",
+   "sentence": 12,
+   "shot": 9,
+   "tIn": 28.06,
+   "tOut": 31.54,
+   "text": "Cửa thứ hai: cầm tấm thẻ ra khỏi tiệm, rẽ sang một cửa sổ nhỏ ngay bên cạnh."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 13,
+   "shot": 10,
+   "tIn": 31.85,
+   "tOut": 34.06,
+   "text": "Ở đó, một cửa hàng khác mua lại tấm thẻ bằng tiền mặt."
+  },
+  {
+   "action": "walk",
+   "actor": "nhabuon",
+   "sentence": 14,
+   "shot": 11,
+   "tIn": 34.56,
+   "tOut": 38.74,
+   "text": "Cửa thứ ba: cửa hàng ấy bán lại tấm thẻ cho một nhà buôn, nhà buôn bán lại cho chính tiệm pachinko."
+  },
+  {
+   "action": "stand",
+   "actor": "nhanvien",
+   "sentence": 15,
+   "shot": 12,
+   "tIn": 39.45,
+   "tOut": 41.57,
+   "text": "Tấm thẻ quay về quầy, chờ người thắng tiếp theo."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 16,
+   "shot": 13,
+   "tIn": 42.0,
+   "tOut": 44.66,
+   "text": "Không một ai vừa tổ chức trò chơi, vừa trả tiền cho người thắng."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 17,
+   "shot": 14,
+   "tIn": 44.99,
+   "tOut": 48.14,
+   "text": "Mỗi bước đều hợp pháp, và cả vòng tròn thì không ai chạm tới được."
+  },
+  {
+   "action": "walk",
+   "actor": "anhchoi",
+   "sentence": 18,
+   "shot": 15,
+   "tIn": 48.36,
+   "tOut": 52.08,
+   "text": "Luật cấm đánh bạc, nhưng cả nước Nhật vẫn chơi, ngay trước mắt mọi người."
+  },
+  {
+   "action": "stand",
+   "actor": "anhchoi",
+   "sentence": 19,
+   "shot": 16,
+   "tIn": 52.49,
+   "tOut": 54.33,
+   "text": "Hơn sáu nghìn tiệm như thế vẫn mở cửa mỗi ngày."
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+  "title": "Chiec Chia Khoa Bi Mat Tren San Thuong",
+  "voice": "hai-dang-vieneu",
+  "rate": "+12%",
+  "music": "mystery",
+  "loopBack": true,
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "color": "#2f74c8",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1d1a26",
+      "hat": "none"
+    },
+    "lan": {
+      "name": "Lan",
+      "color": "#d8523e",
+      "outfit": "sweater",
+      "hair": "bob",
+      "hairColor": "#281c18",
+      "hat": "beret",
+      "hatColor": "#f2b838"
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa hẻm đêm, Minh giật mình khi Lan chìa chiếc chìa khóa phát sáng!",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "teal_orange",
+      "letterbox": true,
+      "framing": "medium",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "ultraWide",
+      "camSpeed": 1.35,
+      "camEase": "punch",
+      "camShake": "subtle",
+      "transition": "cut",
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.32, "z": 0.52, "pose": "shockJump", "expression": "shocked", "facing": "right" },
+        { "id": "lan", "x": 0.68, "z": 0.50, "pose": "pointUp", "expression": "scheming", "facing": "left", "holding": "key" }
+      ],
+      "props": [
+        { "type": "plant", "x": 0.08, "z": 0.78, "scale": 1.1 }
+      ],
+      "fx": ["exclaim", "bokeh"],
+      "sfx": ["gasp"],
+      "beats": [
+        { "at": "chìa khóa", "actor": "minh", "pose": "point", "expression": "surprised", "zoom": 1.14, "roll": -6 }
+      ]
+    },
+    {
+      "say": "Lan thì thầm: Đi theo tôi ngay nếu cậu muốn biết sự thật trên sân thượng!",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "cinematic",
+      "framing": "medium",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "portrait",
+      "camOffset": "rightThird",
+      "camStart": 0.3,
+      "camEase": "holdThenGo",
+      "dof": "cinematic",
+      "transition": "fly",
+      "focus": "lan",
+      "actors": [
+        { "id": "minh", "x": 0.30, "z": 0.54, "pose": "think", "expression": "suspicious", "facing": "right" },
+        { "id": "lan", "x": 0.68, "z": 0.50, "pose": "whisper", "expression": "scheming", "facing": "left", "holding": "key" }
+      ],
+      "props": [],
+      "fx": ["bokeh"],
+      "sfx": ["whoosh"],
+      "beats": [
+        { "at": "sự thật", "actor": "lan", "pose": "pointUp", "expression": "wink", "rackFocus": "snap" }
+      ]
+    },
+    {
+      "say": "Minh lập tức chạy lao xuyên con hẻm đèn lồng rực rỡ không kịp ngoảnh lại!",
+      "location": "open_world_vietnam_alley",
+      "light": "night",
+      "grade": "teal_orange",
+      "framing": "full",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "wide",
+      "camOffset": "leftThird",
+      "camSpeed": 1.5,
+      "camShake": "run",
+      "motionBlur": 0.55,
+      "transition": "whipRight",
+      "transitionFrames": 6,
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.24, "moveTo": 0.76, "z": 0.52, "pose": "run", "expression": "determined", "facing": "right" }
+      ],
+      "props": [],
+      "fx": ["speedlines"],
+      "sfx": ["footsteps"],
+      "beats": [
+        { "at": "đèn lồng", "actor": "minh", "pose": "run", "expression": "scared", "zoom": 1.1 }
+      ]
+    },
+    {
+      "say": "Bước qua cửa tàu điện ngầm, Minh nhìn thẳng vào ánh mắt bí ẩn của Lan.",
+      "location": "open_world_subway_train",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "camera": "drift",
+      "camAngle": "pov",
+      "lens": "standard",
+      "camShake": "handheld",
+      "dof": "rackIn",
+      "transition": "wipePass",
+      "transitionFrames": 10,
+      "focus": "lan",
+      "actors": [
+        { "id": "lan", "x": 0.50, "z": 0.52, "pose": "holdUp", "expression": "cool", "facing": "front", "holding": "key" }
+      ],
+      "props": [],
+      "fx": ["dust"],
+      "sfx": ["swoosh"],
+      "beats": [
+        { "at": "bí ẩn", "actor": "lan", "pose": "pointUp", "expression": "wink", "zoom": 1.12 }
+      ]
+    },
+    {
+      "say": "Cả không gian chao đảo khi Lan tiết lộ chiếc chìa khóa mở kho báu tầng thượng!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "medium",
+      "camera": "dollyZoom",
+      "camAngle": "dutch",
+      "camRoll": 11,
+      "lens": "standard",
+      "camSpeed": 1.4,
+      "camShake": "impact",
+      "transition": "whipUp",
+      "transitionFrames": 6,
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.50, "z": 0.52, "pose": "shockJump", "expression": "shocked", "facing": "front" }
+      ],
+      "props": [],
+      "fx": ["shockwave", "petals"],
+      "sfx": ["impact"],
+      "beats": [
+        { "at": "kho báu", "actor": "minh", "pose": "armsUp", "expression": "starstruck", "roll": 0, "fov": 42 }
+      ]
+    },
+    {
+      "say": "Thế nhưng mở ra trước mắt chẳng có vàng bạc gì, chỉ là một bữa tiệc sinh nhật bất ngờ dành cho Minh!",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "medium",
+      "camera": "locked",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "dof": "subtle",
+      "transition": "matchCut",
+      "transitionFrames": 6,
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.52, "pose": "cheer", "expression": "starstruck", "facing": "right" },
+        { "id": "lan", "x": 0.66, "z": 0.50, "pose": "clap", "expression": "laugh", "facing": "left" }
+      ],
+      "props": [],
+      "fx": ["confetti", "sparkle"],
+      "sfx": ["laugh", "ding"],
+      "beats": [
+        { "at": "bất ngờ", "actor": "minh", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "say": "Minh đứng hiên ngang giữa hoàng hôn rực rỡ mỉm cười: Hóa ra điều quý giá nhất vẫn luôn bắt đầu từ...",
+      "location": "open_world_rooftop_sunset",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "letterbox": true,
+      "framing": "vast",
+      "camera": "craneUp",
+      "camAngle": "low",
+      "lens": "ultraWide",
+      "camSpeed": 0.85,
+      "camEase": "easeInOut",
+      "transition": "dissolve",
+      "transitionFrames": 12,
+      "focus": "minh",
+      "actors": [
+        { "id": "minh", "x": 0.50, "z": 0.50, "pose": "hero", "expression": "cool", "facing": "front" }
+      ],
+      "props": [],
+      "fx": ["petals", "lensflare"],
+      "sfx": ["chime"],
+      "beats": [
+        { "at": "mỉm cười", "actor": "minh", "pose": "pointUp", "expression": "happy" }
+      ]
+    }
+  ]
+}

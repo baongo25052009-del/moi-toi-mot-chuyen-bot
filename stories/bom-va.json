@@ -1,0 +1,420 @@
+{
+  "cast": {
+    "quan": {
+      "color": "#7a6a4a",
+      "hair": "short",
+      "hairColor": "#2a1a10",
+      "hat": "cowboy",
+      "hatColor": "#c9a227",
+      "mustache": true,
+      "outfit": "shirt"
+    }
+  },
+  "music": "curious",
+  "noTransitionSfx": true,
+  "rate": "+5%",
+  "shots": [
+    {
+      "actors": [
+        {
+          "expression": "surprised",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.3,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "suối",
+          "expression": "surprised"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "ỐNG RUNG LÊN",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.58,
+          "z": 0.35
+        }
+      ],
+      "say": "Bạn đứng cạnh con suối dưới chân đồi. Một cái ống rung lên từng nhịp.",
+      "sfx": [
+        "water",
+        "knock"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.35,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "cộc",
+          "expression": "neutral"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "NƯỚC LÊN ĐỒI",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.72,
+          "z": 0.3
+        }
+      ],
+      "say": "Mỗi lần nghe tiếng cộc, một ít nước lại đi lên phía căn nhà trên cao.",
+      "sfx": [
+        "knock",
+        "whoosh"
+      ],
+      "focus": "part:tank"
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.4,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "bơm",
+          "expression": "neutral"
+        }
+      ],
+      "camera": "drift",
+      "framing": "medium",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "BƠM VA",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.78,
+          "z": 0.35
+        }
+      ],
+      "say": "Cái ống nối với một bơm va. Nhìn quanh chỉ thấy nước đang chảy từ chỗ cao hơn xuống bơm.",
+      "sfx": [
+        "water"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "quan",
+          "pose": "push",
+          "x": 0.5,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "thoát",
+          "expression": "worried"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [
+        {
+          "scale": 0.4,
+          "type": "waterjet",
+          "x": 0.69,
+          "z": 0.33
+        }
+      ],
+      "say": "Nước vào ống, chạy nhanh dần rồi thoát ra ở một cửa thấp. Thoạt nhìn, cả dòng đang chảy phí xuống đất.",
+      "sfx": [
+        "water",
+        "splash"
+      ]
+    },
+    {
+      "actors": [],
+      "beats": [],
+      "camera": "drift",
+      "framing": "close",
+      "location": "streamside",
+      "props": [
+        {
+          "scale": 0.55,
+          "type": "rampump",
+          "x": 0.5,
+          "z": 0.5,
+          "phase": "slam"
+        }
+      ],
+      "say": "Rồi cửa thoát sập lại. Cột nước trong ống đang lao tới bỗng bị chặn.",
+      "sfx": [
+        "thud",
+        "knock"
+      ]
+    },
+    {
+      "actors": [],
+      "beats": [],
+      "camera": "drift",
+      "framing": "close",
+      "location": "streamside",
+      "props": [
+        {
+          "scale": 0.55,
+          "type": "rampump",
+          "x": 0.5,
+          "z": 0.5,
+          "phase": "pressure"
+        }
+      ],
+      "say": "Áp suất dội lên, mở một van khác. Một ít nước tràn vào khoang kín và nén phần không khí bên trong.",
+      "sfx": [
+        "whoosh",
+        "water"
+      ]
+    },
+    {
+      "actors": [],
+      "beats": [
+        {
+          "at": "mở",
+          "sfx": "splash"
+        }
+      ],
+      "camera": "drift",
+      "framing": "close",
+      "location": "streamside",
+      "props": [
+        {
+          "scale": 0.55,
+          "type": "rampump",
+          "x": 0.5,
+          "z": 0.5,
+          "phase": "deliver"
+        }
+      ],
+      "say": "Khối khí bị nén giãn ra, ép phần nước ấy vào đường ống lên đồi. Van một chiều giữ nước đã đi qua. Cửa thoát thấp mở lại, cho dòng nước lấy đà lần nữa.",
+      "sfx": [
+        "whoosh"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "quan",
+          "pose": "stand",
+          "x": 0.35,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "Cộc.",
+          "expression": "surprised",
+          "pose": "stand",
+          "sfx": "knock"
+        },
+        {
+          "actor": "quan",
+          "at": "bể",
+          "expression": "happy",
+          "pose": "point"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "BỂ NHẬN THÊM NƯỚC",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.72,
+          "z": 0.3
+        }
+      ],
+      "say": "Cộc. Trên đồi, đầu ống nhả thêm một ít nước vào bể.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.5,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "dưới",
+          "expression": "neutral"
+        }
+      ],
+      "camera": "drift",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "CHẢY RA DƯỚI",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.3,
+          "z": 0.3
+        },
+        {
+          "scale": 0.6,
+          "type": "waterjet",
+          "x": 0.69,
+          "z": 0.33
+        }
+      ],
+      "say": "Đứng cạnh bơm, bạn thấy nước chảy ra ở dưới nhiều hơn lượng lên trên.",
+      "sfx": [
+        "water",
+        "splash"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.69,
+          "z": 0.05
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "nhích",
+          "expression": "happy"
+        }
+      ],
+      "camera": "drift",
+      "framing": "vast",
+      "location": "streamside",
+      "props": [
+        {
+          "label": "MỰC NƯỚC NHÍCH LÊN",
+          "scale": 1.0,
+          "type": "arrowsign",
+          "x": 0.72,
+          "z": 0.3
+        },
+        {
+          "type": "waterjet",
+          "x": 0.69,
+          "z": 0.33,
+          "scale": 1.5
+        }
+      ],
+      "say": "Đứng cạnh bể, bạn chỉ thấy mực nước nhích dần lên. Cả hai chuyện xảy ra cùng lúc.",
+      "sfx": [
+        "drop",
+        "water"
+      ],
+      "focus": "part:tank"
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.6,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "suối",
+          "expression": "neutral"
+        }
+      ],
+      "camera": "pullOut",
+      "framing": "wide",
+      "location": "streamside",
+      "props": [],
+      "say": "Muốn tìm thứ đang cấp sức cho máy, cứ nhìn về đoạn suối phía trên bơm. Dòng nước có cả một đoạn dốc để lấy đà.",
+      "sfx": [
+        "water",
+        "wind"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "happy",
+          "facing": "right",
+          "id": "quan",
+          "pose": "point",
+          "x": 0.4,
+          "z": 0.38
+        }
+      ],
+      "beats": [
+        {
+          "actor": "quan",
+          "at": "cộc",
+          "expression": "happy"
+        }
+      ],
+      "camera": "pullOut",
+      "framing": "wide",
+      "insert": {
+        "color": "#f2c230",
+        "lines": [
+          "NHƯỜNG MỘT PHẦN SỨC"
+        ],
+        "title": "MỖI TIẾNG CỘC",
+        "type": "bigtext"
+      },
+      "location": "streamside",
+      "props": [],
+      "say": "Mỗi tiếng cộc là lúc nó nhường một phần sức ấy cho lượng nước đang leo đồi.",
+      "sfx": [
+        "knock",
+        "success"
+      ]
+    }
+  ],
+  "title": "Cu Nghe Tieng Coc Duoi Suoi Nuoc Lai Len Doi",
+  "voice": "hai-dang-vieneu"
+}

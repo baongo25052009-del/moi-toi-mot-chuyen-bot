@@ -1,0 +1,121 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 3.26,
+   "text": "Chợ này có một cái cân lạ lắm, cân ai cũng thiếu đúng một trăm gam."
+  },
+  {
+   "action": "walk",
+   "actor": "shipper",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 3.39,
+   "tOut": 6.7,
+   "text": "Sáng nay, anh shipper ghé sạp bà Tư, mua một ký rau muống."
+  },
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 7.16,
+   "tOut": 9.73,
+   "text": "Bà Tư đặt rau lên cân, kim chỉ đúng chín trăm gam."
+  },
+  {
+   "action": "stand",
+   "actor": "shipper",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 10.02,
+   "tOut": 12.0,
+   "text": "Anh shipper cau mày, anh bảo bà cân lại."
+  },
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 12.53,
+   "tOut": 16.27,
+   "text": "Bà Tư cười hiền, bà cân lại lần nữa, kim vẫn dừng ở chín trăm gam."
+  },
+  {
+   "action": "stand",
+   "actor": "shipper",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 16.61,
+   "tOut": 20.52,
+   "text": "Anh shipper lấy cân điện tử của mình ra, đặt túi rau lên, màn hình hiện đủ một ký."
+  },
+  {
+   "action": "stand",
+   "actor": "shipper",
+   "sentence": 7,
+   "shot": 6,
+   "tIn": 20.94,
+   "tOut": 22.51,
+   "text": "Anh bực mình, anh nói bà cân gian."
+  },
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 8,
+   "shot": 7,
+   "tIn": 22.76,
+   "tOut": 26.38,
+   "text": "Bà Tư không cãi, bà bốc thêm một nắm ngò rí, bỏ vào túi rau."
+  },
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 9,
+   "shot": 8,
+   "tIn": 26.65,
+   "tOut": 30.34,
+   "text": "Bà nói, cân của bà thiếu một trăm gam, nhưng rau của bà cho thêm hai trăm gam."
+  },
+  {
+   "action": "stand",
+   "actor": "shipper",
+   "sentence": 10,
+   "shot": 9,
+   "tIn": 30.79,
+   "tOut": 33.1,
+   "text": "Anh shipper cân lại cả túi, cân hiện một ký hai."
+  },
+  {
+   "action": "stand",
+   "actor": "shipper",
+   "sentence": 11,
+   "shot": 10,
+   "tIn": 33.37,
+   "tOut": 35.12,
+   "text": "Anh bật cười, anh xin lỗi bà Tư."
+  },
+  {
+   "action": "walk",
+   "actor": "shipper",
+   "sentence": 12,
+   "shot": 11,
+   "tIn": 35.67,
+   "tOut": 38.04,
+   "text": "Từ đó, ngày nào anh cũng ghé sạp bà Tư."
+  },
+  {
+   "action": "stand",
+   "actor": "batu",
+   "sentence": 13,
+   "shot": 12,
+   "tIn": 38.36,
+   "tOut": 42.04,
+   "text": "Cân thiếu mà khách vẫn đông, vì bà Tư cân thiếu tiền, chứ không cân thiếu rau."
+  }
+ ]
+}

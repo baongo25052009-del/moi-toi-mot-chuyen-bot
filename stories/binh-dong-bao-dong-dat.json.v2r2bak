@@ -1,0 +1,659 @@
+{
+  "cast": {
+    "hoangde": {
+      "color": "#d8a020",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "hat": "crown",
+      "hatColor": "#f2c230",
+      "mustache": false,
+      "outfit": "robe"
+    },
+    "quan1": {
+      "color": "#a83226",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "hat": "none",
+      "mustache": true,
+      "outfit": "robe"
+    },
+    "quan2": {
+      "color": "#2a5a8a",
+      "hair": "parted",
+      "hairColor": "#1a1a1a",
+      "hat": "none",
+      "mustache": false,
+      "outfit": "robe"
+    },
+    "truonghanh": {
+      "beard": true,
+      "color": "#2a2a3a",
+      "hair": "short",
+      "hairColor": "#d8d8d8",
+      "hat": "none",
+      "mustache": true,
+      "outfit": "robe"
+    }
+  },
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "rate": "+5%",
+  "shots": [
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "moveDelay": 0,
+          "moveTo": 0.38,
+          "pose": "walk",
+          "x": 0.08,
+          "z": 0.5
+        }
+      ],
+      "camera": "pullOut",
+      "focus": "truonghanh",
+      "framing": "vast",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "seismoscope",
+          "x": 0.68,
+          "z": 0.5
+        }
+      ],
+      "say": "Năm 132, ở Trung Quốc, có một người tên Trương Hành.",
+      "sfx": [
+        "footsteps"
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "point",
+          "x": 0.28,
+          "z": 0.58
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "hoangde",
+          "pose": "sit",
+          "x": 0.84,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "đặt",
+          "sfx": "ding",
+          "pose": "placeUp"
+        },
+        {
+          "at": "nói",
+          "pose": "talk",
+          "zoom": 0.8
+        },
+        {
+          "at": "chạy",
+          "actor": "hoangde",
+          "expression": "surprised"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "medium",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "seismoscope",
+          "x": 0.55,
+          "z": 0.5
+        }
+      ],
+      "say": "Ông đặt một viên bi đồng vào miệng một con rồng, rồi nói với hoàng đế: khi nào viên bi này rơi xuống, động đất sắp tới, hãy chạy ngay.",
+      "setups": [
+        0
+      ],
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "laugh",
+          "facing": "right",
+          "id": "quan1",
+          "pose": "stand",
+          "x": 0.2,
+          "z": 0.5
+        },
+        {
+          "expression": "laugh",
+          "facing": "right",
+          "id": "quan2",
+          "pose": "stand",
+          "x": 0.34,
+          "z": 0.58
+        },
+        {
+          "expression": "smug",
+          "facing": "left",
+          "id": "hoangde",
+          "pose": "sit",
+          "x": 0.76,
+          "z": 0.45
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "truonghanh",
+          "pose": "stand",
+          "x": 0.88,
+          "z": 0.5
+        }
+      ],
+      "camera": "drift",
+      "focus": "quan1",
+      "framing": "full",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "idle",
+          "scale": 0.9,
+          "type": "seismoscope",
+          "x": 0.56,
+          "z": 0.45
+        }
+      ],
+      "say": "Cả triều đình cười ồ lên. Một cái bình đồng thì báo động đất kiểu gì? Rồng ngậm bi, cóc há miệng — nghe như trò đùa của một ông già rảnh rỗi.",
+      "setups": [
+        0,
+        95
+      ],
+      "sfx": [
+        "laugh",
+        "crowd"
+      ],
+      "beats": [
+        {
+          "at": "cười",
+          "actor": "quan1",
+          "pose": "armsUp",
+          "zoom": 1.12
+        },
+        {
+          "at": "cười",
+          "actor": "quan2",
+          "pose": "armsUp"
+        },
+        {
+          "at": "bình",
+          "actor": "quan2",
+          "pose": "point",
+          "expression": "suspicious"
+        },
+        {
+          "at": "trò đùa",
+          "actor": "quan2",
+          "expression": "smug"
+        }
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "point",
+          "x": 0.24,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "không",
+          "pose": "shakeL"
+        },
+        {
+          "at": "chơi",
+          "pose": "shakeR"
+        },
+        {
+          "at": "tám",
+          "zoom": 1.15,
+          "pose": "point"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "close",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "seismoscope",
+          "x": 0.55,
+          "z": 0.5
+        }
+      ],
+      "say": "Nhưng cái bình đó không phải đồ chơi. Quanh thân bình là tám con rồng, mỗi con ngậm một viên bi đồng.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "pointDownLow",
+          "x": 0.26,
+          "z": 0.58
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "idle",
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Dưới mỗi con rồng là một con cóc há miệng chờ sẵn.",
+      "sfx": [],
+      "beats": [
+        {
+          "at": "chờ",
+          "pose": "talk"
+        }
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "truonghanh",
+          "pose": "talk",
+          "x": 0.78,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "rung",
+          "sfx": "rumble",
+          "zoom": 1.15
+        },
+        {
+          "at": "rơi",
+          "sfx": "drop"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "palace132",
+      "props": [
+        {
+          "openAt": 3.9,
+          "phase": "shake",
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Bên trong bình là một cơ cấu nhạy đến mức chỉ cần mặt đất rung nhẹ, nó sẽ đẩy đúng một viên bi rơi xuống.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "truonghanh",
+          "pose": "point",
+          "x": 0.78,
+          "z": 0.58
+        }
+      ],
+      "beats": [
+        {
+          "at": "rơi",
+          "sfx": "ding"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "dropped",
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Viên bi rơi vào miệng cóc nào, động đất đến từ hướng đó.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "truonghanh",
+          "pose": "talk",
+          "x": 0.58,
+          "z": 0.58
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "hoangde",
+          "pose": "sit",
+          "x": 0.76,
+          "z": 0.45
+        }
+      ],
+      "beats": [
+        {
+          "at": "nghe",
+          "sfx": "ding",
+          "pose": "phone"
+        },
+        {
+          "at": "chạy",
+          "pose": "point"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truonghanh",
+      "framing": "medium",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "dropped",
+          "type": "seismoscope",
+          "x": 0.45,
+          "z": 0.5
+        }
+      ],
+      "say": "Không cần nhìn thấy đất rung, chỉ cần nghe tiếng bi rơi là biết chạy về hướng nào.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "surprised",
+          "facing": "left",
+          "id": "truonghanh",
+          "pose": "stand",
+          "x": 0.78,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "rơi",
+          "sfx": "ding"
+        },
+        {
+          "at": "hướng",
+          "sfx": "ding"
+        }
+      ],
+      "camera": "drift",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "palace132",
+      "props": [
+        {
+          "openAt": 1.9,
+          "phase": "shake",
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Một hôm, không ai động vào bình, một viên bi bỗng rơi vào miệng cóc hướng tây.",
+      "sfx": []
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "armsUp",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "laugh",
+          "facing": "left",
+          "id": "quan1",
+          "pose": "stand",
+          "x": 0.72,
+          "z": 0.5
+        },
+        {
+          "expression": "laugh",
+          "facing": "left",
+          "id": "quan2",
+          "pose": "stand",
+          "x": 0.86,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "actor": "truonghanh",
+          "at": "Mọi",
+          "expression": "neutral",
+          "pose": "stand",
+          "zoom": 1.12
+        },
+        {
+          "at": "cười",
+          "sfx": "laugh"
+        },
+        {
+          "at": "cười",
+          "actor": "quan1",
+          "pose": "wave"
+        },
+        {
+          "at": "cười",
+          "actor": "quan2",
+          "pose": "wave"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truonghanh",
+      "framing": "full",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "dropped",
+          "scale": 0.85,
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.45
+        }
+      ],
+      "say": "Trương Hành hốt hoảng báo triều đình chạy ngay. Mọi người lại cười — trời đang yên, đất đang lặng, chạy đi đâu?",
+      "sfx": [],
+      "setups": [
+        0,
+        60
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "worried",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "talk",
+          "x": 0.35,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "rung",
+          "sfx": "rumble"
+        },
+        {
+          "at": "đổ",
+          "sfx": "crash"
+        }
+      ],
+      "camera": "drift",
+      "focus": "truonghanh",
+      "framing": "wide",
+      "location": "ruins132",
+      "props": [
+        {
+          "scale": 0.7,
+          "type": "fire",
+          "x": 0.12,
+          "z": 0.55
+        },
+        {
+          "scale": 0.6,
+          "type": "fire",
+          "x": 0.88,
+          "z": 0.5
+        }
+      ],
+      "say": "Vài ngày sau, tin báo về: một thành phố phía tây rung chuyển, cung điện thành đống đổ nát.",
+      "sfx": [],
+      "fx": [
+        "smoke",
+        "debris"
+      ],
+      "setups": [
+        0
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "stand",
+          "x": 0.3,
+          "z": 0.5
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "quan1",
+          "pose": "think",
+          "x": 0.6,
+          "z": 0.5
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "quan2",
+          "pose": "think",
+          "x": 0.8,
+          "z": 0.5
+        }
+      ],
+      "camera": "drift",
+      "focus": "truonghanh",
+      "framing": "medium",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "dropped",
+          "scale": 0.9,
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.45
+        }
+      ],
+      "say": "Còn ở kinh thành, người ta chỉ biết cúi đầu trước cái bình đồng.",
+      "sfx": [],
+      "beats": [
+        {
+          "at": "cúi đầu",
+          "actor": "quan1",
+          "pose": "bow"
+        },
+        {
+          "at": "cúi đầu",
+          "actor": "quan2",
+          "pose": "bow"
+        }
+      ]
+    },
+    {
+      "actors": [
+        {
+          "expression": "neutral",
+          "facing": "right",
+          "id": "truonghanh",
+          "pose": "talk",
+          "x": 0.25,
+          "z": 0.5
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "hoangde",
+          "pose": "sit",
+          "x": 0.76,
+          "z": 0.45
+        },
+        {
+          "expression": "neutral",
+          "facing": "left",
+          "id": "quan1",
+          "pose": "stand",
+          "x": 0.6,
+          "z": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "at": "rơi",
+          "sfx": "ding",
+          "zoom": 1.25
+        }
+      ],
+      "camera": "pullOut",
+      "focus": "prop:0",
+      "framing": "wide",
+      "location": "palace132",
+      "props": [
+        {
+          "phase": "dropped",
+          "type": "seismoscope",
+          "x": 0.5,
+          "z": 0.5
+        }
+      ],
+      "say": "Từ đó, người ta không cười nữa. Một viên bi rơi đúng hướng, và cả triều đình phải cúi đầu trước cái bình đồng.",
+      "sfx": []
+    }
+  ],
+  "title": "Chiec Binh Dong Bao Dong Dat",
+  "voice": "hai-dang-vieneu"
+}

@@ -1,0 +1,121 @@
+{
+ "actions": [
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 1,
+   "shot": 0,
+   "tIn": 0.0,
+   "tOut": 4.27,
+   "text": "Tối nào bố cũng ngồi dạy cu Tí làm toán, mà bài nào bố giải xong, Tí cũng lắc đầu."
+  },
+  {
+   "action": "stand",
+   "actor": "ti",
+   "sentence": 2,
+   "shot": 1,
+   "tIn": 4.68,
+   "tOut": 7.77,
+   "text": "Tí chỉ vào vở, nói nhỏ: Bố ơi, bài này bố tính sai rồi."
+  },
+  {
+   "action": "stand",
+   "actor": "ti",
+   "sentence": 3,
+   "shot": 2,
+   "tIn": 8.19,
+   "tOut": 11.21,
+   "text": "Tí lấy bút chì, gạch dưới từng dòng, chỉ ra chỗ bố tính nhầm."
+  },
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 4,
+   "shot": 3,
+   "tIn": 11.75,
+   "tOut": 14.13,
+   "text": "Bố gãi đầu, cười khì: Bố đúng, sách sai."
+  },
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 5,
+   "shot": 4,
+   "tIn": 14.52,
+   "tOut": 16.9,
+   "text": "Hai bố con cãi nhau một hồi, ai cũng khăng khăng mình đúng."
+  },
+  {
+   "action": "walk",
+   "actor": "me",
+   "sentence": 6,
+   "shot": 5,
+   "tIn": 17.33,
+   "tOut": 19.67,
+   "text": "Nghe ồn ào, mẹ bước vào, cầm cuốn sách lên xem."
+  },
+  {
+   "action": "stand",
+   "actor": "me",
+   "sentence": 7,
+   "shot": 6,
+   "tIn": 19.8,
+   "tOut": 22.96,
+   "text": "Mẹ lật từng trang, rồi chỉ vào đáp án, cười: Tí đúng, bố sai."
+  },
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 8,
+   "shot": 7,
+   "tIn": 23.41,
+   "tOut": 26.26,
+   "text": "Bố gãi đầu, mặt đỏ bừng, không cãi nổi câu nào."
+  },
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 9,
+   "shot": 8,
+   "tIn": 26.39,
+   "tOut": 29.17,
+   "text": "Rồi bố cười trừ: Bố tính theo cách thợ xây tính tiền công."
+  },
+  {
+   "action": "stand",
+   "actor": "bo",
+   "sentence": 10,
+   "shot": 9,
+   "tIn": 29.49,
+   "tOut": 31.38,
+   "text": "Bố tính đúng tiền, chỉ sai bài toán thôi."
+  },
+  {
+   "action": "stand",
+   "actor": "ti",
+   "sentence": 11,
+   "shot": 10,
+   "tIn": 31.67,
+   "tOut": 33.4,
+   "text": "Cả nhà bật cười, Tí cười to nhất."
+  },
+  {
+   "action": "stand",
+   "actor": "ti",
+   "sentence": 12,
+   "shot": 11,
+   "tIn": 33.81,
+   "tOut": 37.06,
+   "text": "Tối hôm sau, bố lại ngồi vào bàn, lần này bố nghe Tí giảng trước."
+  },
+  {
+   "action": "stand",
+   "actor": "ti",
+   "sentence": 13,
+   "shot": 12,
+   "tIn": 37.43,
+   "tOut": 41.37,
+   "text": "Bố không hoàn hảo, nhưng bố vẫn là người hùng của Tí, chỉ là người hùng tính toán hơi lệch."
+  }
+ ]
+}

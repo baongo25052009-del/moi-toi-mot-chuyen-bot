@@ -1,0 +1,502 @@
+{
+  "title": "Sẽ Ra Sao Nếu Mỗi Lần Tim Đập, Bạn Lại Có Thêm 20.000 Đồng?",
+  "format": "16:9",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "music": "upbeat",
+  "noTransitionSfx": false,
+  "loopBack": true,
+  "thumbnail": {
+    "headlineWhite": "MỖI NHỊP TIM",
+    "headlineAccent": "+20.000Đ?!",
+    "accentColor": "#ffe600",
+    "mode": "twist",
+    "location": "open_world_school_track",
+    "light": "day",
+    "grade": "golden_anime",
+    "badge": "PHÚT 19",
+    "callout": "+20.000Đ",
+    "leftActor": "ban",
+    "rightActor": "crush",
+    "leftPose": "checkPocket",
+    "rightPose": "blushShy",
+    "leftExpression": "shocked",
+    "rightExpression": "happy",
+    "leftHolding": "moneybill",
+    "holdingLabel": "+20K"
+  },
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Crush",
+      "color": "#f5c230",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng sáng nay trong tiết thể dục, mỗi lần tim bạn đập một nhịp, tài khoản điện thoại lại nổ thêm hai mươi nghìn đồng! Chỉ chạy một vòng sân, bạn đã kiếm hơn ba triệu đồng!",
+      "bg": "void",
+      "location": "open_world_school_track",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "checkPocket",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "+20K",
+          "enter": "pop",
+          "exit": "none",
+          "moveTo": 0.39,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "blushShy",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "moveTo": 0.63,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "heartbeatEcg",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "lại",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "chapter": {
+        "badge": "TẬP E001",
+        "title": "MỖI NHỊP TIM +20.000Đ?!",
+        "subtitle": "Siêu Năng Lực Kiếm Tiền & Quy Luật Kỳ Lạ • ~9 phút",
+        "style": "survival"
+      },
+      "callout": {
+        "text": "+20.000Đ",
+        "color": "#ffe600",
+        "target": "ban"
+      }
+    },
+    {
+      "say": "Bạn thử chạy nước rút, xem phim ma rồi đi tàu lượn để đẩy nhịp tim lên trăm sáu. Tiền chất thành núi, bạn định mua cả căn biệt thự tặng gia đình!",
+      "bg": "void",
+      "location": "open_world_school_track",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "checkPocket",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.41,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.6,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "heartbeatEcg"
+      ],
+      "beats": [
+        {
+          "at": "nhịp",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "pop"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "whipRight",
+      "hud": {
+        "time": "168 BPM • GIỜ THỂ DỤC",
+        "money": "14.200.000đ",
+        "moneyDelta": "+20.000đ",
+        "bars": [
+          {
+            "label": "NHỊP TIM",
+            "value": 88,
+            "color": "#38bdf8"
+          },
+          {
+            "label": "AN TOÀN",
+            "value": 40,
+            "color": "#facc15"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Nhưng đến tối, màn hình cổ tay hiện dòng cảnh báo đỏ: nếu nhịp tim vượt mốc một trăm chín mươi nhịp mỗi phút, toàn bộ số tiền sẽ biến mất và tim bạn sẽ dừng lại ngay lập tức!",
+      "bg": "void",
+      "location": "open_world_carnival_ferris",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "barricade",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.59,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "heartbeatEcg",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "mươi",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "wipePass",
+      "quote": "ban",
+      "chapter": {
+        "badge": "PHÚT 19",
+        "title": "BIẾN CỐ BÙNG NỔ!",
+        "subtitle": "Chi tiết Chekhov: Dòng chữ nhỏ màu xám dưới đáy bảng quy luật lúc đầu: 'Gi",
+        "style": "countdown"
+      },
+      "hud": {
+        "time": "PHÚT 19",
+        "money": "14.200.000đ",
+        "bars": [
+          {
+            "label": "NHỊP TIM",
+            "value": 28,
+            "color": "#ef4444"
+          },
+          {
+            "label": "AN TOÀN",
+            "value": 19,
+            "color": "#f97316"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Đúng lúc tim bạn đang chạm ngưỡng một trăm tám mươi sáu nhịp, Crush bất ngờ vấp ngã ngay trước đầu xe đạp đang lao tới! Đứng yên thì an toàn giữ chục tỷ, còn lao ra cứu thì tim chắc chắn vọt qua giới hạn!",
+      "bg": "void",
+      "location": "open_world_carnival_ferris",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.38,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "reachGlass",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.62,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "đang",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "matchCut",
+      "choice": {
+        "prompt": "TIM ĐANG 186 BPM — BẠN CHỌN GÌ?",
+        "optionA": "Đứng im hít thở giữ tiền",
+        "optionB": "Chạy tới đỡ Crush đang trượt ngã",
+        "picked": "B",
+        "revealAt": 2.2
+      }
+    },
+    {
+      "say": "Bạn không kịp nghĩ mà phóng thẳng ra ôm chặt lấy Crush. Đồng hồ nhịp tim kêu bíp liên hồi chạm đúng một trăm chín mươi lăm nhịp — cả màn hình trắng xóa!",
+      "bg": "void",
+      "location": "open_world_hospital",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "letterbox": true,
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "reachGlass",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.57,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "dof": "subtle",
+      "fx": [
+        "heartbeatEcg",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "kêu",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "flash"
+    },
+    {
+      "say": "Nhưng thay vì mất mạng, đồng hồ lại hiện thông báo: Nhịp tim đập vì cứu người khác được mở khóa chế độ miễn phạt vĩnh viễn! Bạn chọn giữ chục tỷ hay lao ra cứu Crush? Comment bên dưới nhé!",
+      "bg": "void",
+      "location": "open_world_hospital",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.42,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "khác",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "dissolve",
+      "quote": "ban",
+      "chapter": {
+        "badge": "CÚ TWIST CUỐI",
+        "title": "SỰ THẬT KHÔNG NGỜ!",
+        "subtitle": "Dòng chữ nhỏ màu xám dưới đáy bảng quy luật lúc đầu: 'Giới hạn chỉ á",
+        "style": "twist"
+      },
+      "callout": {
+        "text": "BẠN CHỌN A HAY B?!",
+        "color": "#38bdf8",
+        "target": "crush"
+      },
+      "ctaOverlay": {
+        "text": "LIKE & ĐĂNG KÝ ĐỂ XEM TẬP MỚI 19:00!",
+        "sub": "Nếu tim đang 186 BPM và có 10 tỷ trong túi, bạn chọn đứng im (A) hay lao r",
+        "startAt": 0.7
+      }
+    }
+  ]
+}

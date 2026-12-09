@@ -1,0 +1,698 @@
+{
+ "title": "Ba Tu Va Cai Can Thieu 100 Gam",
+ "voice": "ngoc-huyen-vieneu",
+ "rate": "+5%",
+ "music": "warm",
+ "noTransitionSfx": true,
+ "cast": {
+  "batu": {
+   "color": "#7a5a38",
+   "hair": "bun",
+   "hairColor": "#c8c8c8",
+   "hat": "bandana",
+   "mustache": false,
+   "outfit": "shirt"
+  },
+  "shipper": {
+   "color": "#2a6ab0",
+   "hair": "short",
+   "hairColor": "#1a1a1a",
+   "hat": "helmet",
+   "mustache": false,
+   "outfit": "shirt"
+  }
+ },
+ "shots": [
+  {
+   "say": "Chợ này có một cái cân lạ lắm, cân ai cũng thiếu đúng một trăm gam.",
+   "location": "cho_b01",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.28,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "shipper",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.52,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    },
+    {
+     "type": "rauxanh",
+     "x": 0.12,
+     "z": 0.5,
+     "scale": 0.8
+    },
+    {
+     "type": "sign",
+     "x": 0.86,
+     "z": 0.5,
+     "label": "RAU TƯƠI"
+    }
+   ],
+   "beats": [
+    {
+     "at": "cân lạ",
+     "actor": "batu",
+     "pose": "point"
+    },
+    {
+     "at": "thiếu đúng",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Sáng nay, anh shipper ghé sạp bà Tư, mua một ký rau muống.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "shipper",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.2,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.62,
+     "holding": "bag"
+    },
+    {
+     "id": "batu",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.62,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    },
+    {
+     "type": "rauxanh",
+     "x": 0.9,
+     "z": 0.5,
+     "scale": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": "ghé sạp",
+     "pose": "walk",
+     "sfx": "footsteps"
+    },
+    {
+     "at": "một ký rau muống",
+     "actor": "batu",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bà Tư đặt rau lên cân, kim chỉ đúng chín trăm gam.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "placeCard",
+     "facing": "right",
+     "expression": "neutral",
+     "holding": "rauxanh"
+    },
+    {
+     "id": "shipper",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.54,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "đặt rau lên cân",
+     "actor": "batu",
+     "pose": "placeCard",
+     "sfx": "drop"
+    },
+    {
+     "at": "chín trăm gam",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh shipper cau mày, anh bảo bà cân lại.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "shipper",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "batu",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.56,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "cau mày",
+     "pose": "shakeL"
+    },
+    {
+     "at": "cân lại",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bà Tư cười hiền, bà cân lại lần nữa, kim vẫn dừng ở chín trăm gam.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.3,
+     "z": 0.58,
+     "pose": "placeCard",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "rauxanh"
+    },
+    {
+     "id": "shipper",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.54,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "cười hiền",
+     "actor": "batu",
+     "pose": "talk"
+    },
+    {
+     "at": "cân lại lần nữa",
+     "actor": "batu",
+     "pose": "placeCard"
+    },
+    {
+     "at": "chín trăm gam",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh shipper lấy cân điện tử của mình ra, đặt túi rau lên, màn hình hiện đủ một ký.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.34,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "batu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "candientu",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "1.00",
+     "scale": 1.0
+    },
+    {
+     "type": "bag",
+     "x": 0.58,
+     "z": 0.5,
+     "scale": 0.75
+    }
+   ],
+   "beats": [
+    {
+     "at": "cân điện tử",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "đủ một ký",
+     "zoom": 1.12,
+     "sfx": "ding"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh bực mình, anh nói bà cân gian.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "shipper",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "point",
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "batu",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.56,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "bực mình",
+     "pose": "shakeL"
+    },
+    {
+     "at": "cân gian",
+     "pose": "point"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bà Tư không cãi, bà bốc thêm một nắm ngò rí, bỏ vào túi rau.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "placeCard",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "rauxanh"
+    },
+    {
+     "id": "shipper",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "bag",
+     "x": 0.56,
+     "z": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "bốc thêm",
+     "actor": "batu",
+     "pose": "holdUp",
+     "holding": "rauxanh"
+    },
+    {
+     "at": "bỏ vào túi rau",
+     "actor": "batu",
+     "pose": "placeCard",
+     "sfx": "rustle"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Bà nói, cân của bà thiếu một trăm gam, nhưng rau của bà cho thêm hai trăm gam.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "batu",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.24,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "happy",
+     "holding": "rauxanh"
+    },
+    {
+     "id": "shipper",
+     "x": 0.8,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "surprised"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.6,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    },
+    {
+     "type": "bag",
+     "x": 0.68,
+     "z": 0.5,
+     "scale": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": "thiếu một trăm gam",
+     "actor": "batu",
+     "pose": "point"
+    },
+    {
+     "at": "cho thêm hai trăm gam",
+     "actor": "batu",
+     "pose": "holdUp"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh shipper cân lại cả túi, cân hiện một ký hai.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.34,
+     "z": 0.58,
+     "pose": "pointDownLow",
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "batu",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candientu",
+     "x": 0.5,
+     "z": 0.5,
+     "label": "1.20",
+     "scale": 1.0
+    },
+    {
+     "type": "bag",
+     "x": 0.62,
+     "z": 0.5,
+     "scale": 0.75
+    }
+   ],
+   "beats": [
+    {
+     "at": "cân lại cả túi",
+     "pose": "pointDownLow"
+    },
+    {
+     "at": "một ký hai",
+     "zoom": 1.12,
+     "sfx": "ding"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Anh bật cười, anh xin lỗi bà Tư.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "shipper",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.32,
+     "z": 0.58,
+     "pose": "bow",
+     "facing": "right",
+     "expression": "laugh"
+    },
+    {
+     "id": "batu",
+     "x": 0.72,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.56,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": "bật cười",
+     "pose": "talk",
+     "sfx": "laugh"
+    },
+    {
+     "at": "xin lỗi",
+     "pose": "bow"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Từ đó, ngày nào anh cũng ghé sạp bà Tư.",
+   "location": "cho_b01",
+   "camera": "drift",
+   "framing": "wide",
+   "focus": "shipper",
+   "actors": [
+    {
+     "id": "shipper",
+     "x": 0.2,
+     "z": 0.58,
+     "pose": "walk",
+     "facing": "right",
+     "expression": "neutral",
+     "moveTo": 0.62,
+     "holding": "bag"
+    },
+    {
+     "id": "batu",
+     "x": 0.78,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.62,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    },
+    {
+     "type": "sign",
+     "x": 0.88,
+     "z": 0.5,
+     "label": "RAU TƯƠI"
+    }
+   ],
+   "beats": [
+    {
+     "at": "ngày nào",
+     "pose": "walk",
+     "sfx": "footsteps"
+    },
+    {
+     "at": "ghé sạp",
+     "actor": "batu",
+     "pose": "wave"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "say": "Cân thiếu mà khách vẫn đông, vì bà Tư cân thiếu tiền, chứ không cân thiếu rau.",
+   "location": "cho_b01",
+   "camera": "pullOut",
+   "framing": "wide",
+   "focus": "prop:0",
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.22,
+     "z": 0.58,
+     "pose": "talk",
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "shipper",
+     "x": 0.74,
+     "z": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candon",
+     "x": 0.52,
+     "z": 0.5,
+     "phase": "thieu",
+     "scale": 1.0
+    },
+    {
+     "type": "rauxanh",
+     "x": 0.12,
+     "z": 0.5,
+     "scale": 0.8
+    },
+    {
+     "type": "sign",
+     "x": 0.86,
+     "z": 0.5,
+     "label": "RAU TƯƠI"
+    }
+   ],
+   "beats": [
+    {
+     "at": "cân thiếu tiền",
+     "actor": "batu",
+     "pose": "point"
+    },
+    {
+     "at": "không cân thiếu rau",
+     "actor": "batu",
+     "pose": "point",
+     "zoom": 1.12
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

@@ -1,0 +1,877 @@
+{
+  "title": "Buc Anh Chup Truoc Muoi Phut",
+  "voice": "hai-dang-vieneu",
+  "rate": "+5%",
+  "music": "curious",
+  "noTransitionSfx": true,
+  "cast": {
+    "nam": {
+      "color": "#3a6fd8",
+      "outfit": "tshirt",
+      "hair": "short",
+      "hairColor": "#1a1a1a",
+      "hat": "none",
+      "build": "kid"
+    },
+    "em": {
+      "color": "#f2c230",
+      "outfit": "dress",
+      "hair": "ponytail",
+      "hairColor": "#2a1a10",
+      "hat": "none",
+      "build": "kid",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Hộp bánh vẫn nguyên trên tay Nam. Trong ảnh cậu vừa chụp, nó đã nằm úp dưới ghế.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "pullOut",
+      "focus": "prop:0",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.62,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "worried",
+          "facing": "left",
+          "holding": "box"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.5,
+          "z": 0.4,
+          "scale": 1.0,
+          "rotate": 18
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.56,
+          "z": 0.38,
+          "scale": 0.35,
+          "rotate": -15
+        },
+        {
+          "type": "camera",
+          "x": 0.78,
+          "z": 0.3,
+          "scale": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "nằm",
+          "actor": "nam",
+          "expression": "surprised"
+        },
+        {
+          "at": "ghế",
+          "actor": "nam",
+          "expression": "worried"
+        }
+      ],
+      "sfx": [
+        "shutter"
+      ]
+    },
+    {
+      "say": "Máy ảnh ấy cho thấy chuyện xảy ra mười phút sau. Bên mép hộp trong ảnh có một vệt đỏ.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "pushIn",
+      "focus": "nam",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "neutral",
+          "facing": "front",
+          "holding": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.3,
+          "z": 0.35,
+          "scale": 0.9,
+          "rotate": 0
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.33,
+          "z": 0.33,
+          "scale": 0.3,
+          "rotate": 0
+        }
+      ],
+      "beats": [
+        {
+          "at": "vệt",
+          "actor": "nam",
+          "expression": "suspicious"
+        },
+        {
+          "at": "đỏ",
+          "actor": "nam",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ]
+    },
+    {
+      "say": "Nam hé nắp nhìn xuống lớp mứt dâu trên chiếc bánh sinh nhật của em, rồi siết chặt quai hộp.",
+      "location": "porch",
+      "framing": "close",
+      "camera": "drift",
+      "focus": "prop:1",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "neutral",
+          "facing": "front"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.42,
+          "z": 0.4,
+          "scale": 0.9,
+          "rotate": 0
+        },
+        {
+          "type": "cake",
+          "color": "#f7c6d9",
+          "x": 0.42,
+          "z": 0.42,
+          "scale": 0.8,
+          "y": 40
+        }
+      ],
+      "beats": [
+        {
+          "at": "mứt",
+          "actor": "nam",
+          "expression": "happy"
+        },
+        {
+          "at": "siết",
+          "actor": "nam",
+          "pose": "hold",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "rustle"
+      ]
+    },
+    {
+      "say": "Cậu định tránh cái ghế ngoài hiên.",
+      "location": "porch",
+      "framing": "wide",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "box",
+          "moveTo": 0.62
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "ghế",
+          "actor": "nam",
+          "expression": "worried"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Vừa tới cửa, Nam còn nhấc hộp lên cao để em khỏi va trúng khi chạy ra đón.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "holdUp",
+          "expression": "determined",
+          "facing": "front",
+          "holding": "box"
+        },
+        {
+          "id": "em",
+          "x": 0.7,
+          "z": 0.55,
+          "pose": "run",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "right"
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "cao",
+          "actor": "nam",
+          "pose": "holdUp",
+          "expression": "determined"
+        },
+        {
+          "at": "đón",
+          "actor": "em",
+          "expression": "laugh"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ]
+    },
+    {
+      "say": "Cậu đặt bánh giữa bàn, tháo nơ, cất riêng chiếc hộp rỗng.",
+      "location": "birthday-room",
+      "framing": "medium",
+      "camera": "drift",
+      "focus": "prop:0",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.44,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "neutral",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "cake",
+          "color": "#f7c6d9",
+          "x": 0.48,
+          "z": 0.35,
+          "scale": 0.9,
+          "y": 230
+        },
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.7,
+          "z": 0.3,
+          "scale": 0.8,
+          "rotate": 0
+        },
+        {
+          "type": "balloon",
+          "color": "#d9a05a",
+          "x": 0.2,
+          "z": 0.25,
+          "scale": 0.7
+        },
+        {
+          "type": "balloon",
+          "color": "#7a9a6a",
+          "x": 0.8,
+          "z": 0.25,
+          "scale": 0.7
+        },
+        {
+          "type": "balloon",
+          "color": "#b07a8a",
+          "x": 0.65,
+          "z": 0.2,
+          "scale": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "giữa",
+          "actor": "nam",
+          "expression": "happy"
+        },
+        {
+          "at": "cất",
+          "actor": "nam",
+          "expression": "neutral"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ]
+    },
+    {
+      "say": "Đến lúc ngọn nến được thổi tắt, bánh vẫn nguyên vẹn. Rồi em cậu nghe tiếng mèo.",
+      "location": "birthday-room",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "neutral",
+          "facing": "right"
+        },
+        {
+          "id": "em",
+          "x": 0.68,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "cake",
+          "color": "#f7c6d9",
+          "x": 0.5,
+          "z": 0.35,
+          "scale": 0.9,
+          "y": 230
+        }
+      ],
+      "beats": [
+        {
+          "at": "thổi",
+          "actor": "nam",
+          "fx": "smoke"
+        },
+        {
+          "at": "mèo",
+          "actor": "em",
+          "expression": "surprised",
+          "sfx": "meow"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Một con mèo con đang co dưới ghế ngoài hiên. Mưa tạt vào chân nó.",
+      "location": "porch",
+      "framing": "wide",
+      "camera": "drift",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "em",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.62,
+          "z": 0.42,
+          "scale": 0.7
+        }
+      ],
+      "beats": [
+        {
+          "at": "co",
+          "actor": "em",
+          "expression": "worried"
+        },
+        {
+          "at": "chân",
+          "actor": "em",
+          "expression": "sad"
+        }
+      ],
+      "sfx": [
+        "rain"
+      ]
+    },
+    {
+      "say": "Cô bé kéo chiếc khăn đỏ trên ghế xuống, đặt ở chỗ khô hơn.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "drift",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "em",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "reach",
+          "expression": "determined",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.62,
+          "z": 0.4,
+          "scale": 0.6,
+          "rotate": -10
+        },
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.62,
+          "z": 0.45,
+          "scale": 0.7
+        }
+      ],
+      "beats": [
+        {
+          "at": "kéo",
+          "actor": "em",
+          "pose": "reach"
+        },
+        {
+          "at": "khô",
+          "actor": "em",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [
+        "rustle"
+      ]
+    },
+    {
+      "say": "Mèo nép sát vào chân ghế. Nam nhìn lại tấm ảnh.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "drift",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "right",
+          "holding": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.62,
+          "z": 0.45,
+          "scale": 0.7
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.66,
+          "z": 0.4,
+          "scale": 0.5,
+          "rotate": 0
+        }
+      ],
+      "beats": [
+        {
+          "at": "ảnh",
+          "actor": "nam",
+          "expression": "suspicious"
+        },
+        {
+          "at": "ghế",
+          "actor": "nam",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ]
+    },
+    {
+      "say": "Cái ghế cậu định tránh suốt buổi lại nằm đúng chỗ em đang cần một mái che cho con mèo.",
+      "location": "porch",
+      "framing": "wide",
+      "camera": "drift",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "surprised",
+          "facing": "right"
+        },
+        {
+          "id": "em",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "talk",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.62,
+          "z": 0.45,
+          "scale": 0.7
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.66,
+          "z": 0.4,
+          "scale": 0.5,
+          "rotate": 0
+        }
+      ],
+      "beats": [
+        {
+          "at": "mái",
+          "actor": "nam",
+          "expression": "surprised"
+        },
+        {
+          "at": "mèo",
+          "actor": "em",
+          "expression": "happy"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Nam nhìn chiếc hộp rỗng. Cậu mở một mặt hộp rồi tự tay úp nghiêng nó thành mái che.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "drift",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "determined",
+          "facing": "front"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.5,
+          "z": 0.4,
+          "scale": 1.0,
+          "rotate": 25
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.55,
+          "z": 0.38,
+          "scale": 0.4,
+          "rotate": 20
+        }
+      ],
+      "beats": [
+        {
+          "at": "úp",
+          "actor": "nam",
+          "pose": "push",
+          "expression": "determined"
+        },
+        {
+          "at": "che",
+          "actor": "nam",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "rustle"
+      ]
+    },
+    {
+      "say": "Mèo con chui vào, kéo một góc khăn theo. Một góc đỏ thò ra khỏi mép hộp.",
+      "location": "porch",
+      "framing": "close",
+      "camera": "drift",
+      "focus": "prop:0",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "em",
+          "x": 0.75,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.5,
+          "z": 0.4,
+          "scale": 1.0,
+          "rotate": 25
+        },
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.52,
+          "z": 0.42,
+          "scale": 0.6
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.58,
+          "z": 0.38,
+          "scale": 0.35,
+          "rotate": -20
+        }
+      ],
+      "beats": [
+        {
+          "at": "chui",
+          "actor": "em",
+          "expression": "surprised",
+          "sfx": "meow"
+        },
+        {
+          "at": "đỏ",
+          "actor": "em",
+          "fx": "sparkle"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Đúng mười phút sau, ảnh và cảnh trước mắt khớp nhau.",
+      "location": "porch",
+      "framing": "wide",
+      "camera": "pullOut",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "front"
+        },
+        {
+          "id": "em",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.5,
+          "z": 0.38,
+          "scale": 1.0,
+          "rotate": 18
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.56,
+          "z": 0.36,
+          "scale": 0.35,
+          "rotate": -15
+        },
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.52,
+          "z": 0.42,
+          "scale": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "khớp",
+          "actor": "nam",
+          "expression": "grin",
+          "fx": "sparkle"
+        }
+      ],
+      "sfx": [
+        "chime"
+      ]
+    },
+    {
+      "say": "Chiếc hộp úp dưới ghế thật. Vệt đỏ là góc khăn.",
+      "location": "porch",
+      "framing": "medium",
+      "camera": "drift",
+      "focus": "prop:0",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "box",
+          "color": "#f4f1ea",
+          "x": 0.5,
+          "z": 0.4,
+          "scale": 1.0,
+          "rotate": 18
+        },
+        {
+          "type": "paper",
+          "color": "#d8342c",
+          "x": 0.56,
+          "z": 0.38,
+          "scale": 0.35,
+          "rotate": -15
+        },
+        {
+          "type": "cat",
+          "color": "#9a8a7a",
+          "x": 0.52,
+          "z": 0.42,
+          "scale": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "thật",
+          "actor": "nam",
+          "expression": "happy"
+        },
+        {
+          "at": "khăn",
+          "actor": "nam",
+          "fx": "glow"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "say": "Còn chiếc bánh, em cậu đã ăn tới miếng thứ hai.",
+      "location": "birthday-room",
+      "framing": "medium",
+      "camera": "drift",
+      "actors": [
+        {
+          "id": "em",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "laugh",
+          "facing": "front"
+        },
+        {
+          "id": "nam",
+          "x": 0.25,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "cake",
+          "color": "#f7c6d9",
+          "x": 0.5,
+          "z": 0.35,
+          "scale": 0.9,
+          "y": 230
+        },
+        {
+          "type": "balloon",
+          "color": "#d9a05a",
+          "x": 0.2,
+          "z": 0.25,
+          "scale": 0.7
+        },
+        {
+          "type": "balloon",
+          "color": "#7a9a6a",
+          "x": 0.8,
+          "z": 0.25,
+          "scale": 0.7
+        },
+        {
+          "type": "balloon",
+          "color": "#b07a8a",
+          "x": 0.65,
+          "z": 0.2,
+          "scale": 0.6
+        }
+      ],
+      "beats": [
+        {
+          "at": "hai",
+          "actor": "em",
+          "expression": "laugh"
+        }
+      ],
+      "sfx": [
+        "laugh"
+      ]
+    }
+  ]
+}
