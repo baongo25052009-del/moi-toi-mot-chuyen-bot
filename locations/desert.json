@@ -1,0 +1,376 @@
+{
+ "name": "desert",
+ "sky": [
+  "#2f70c8",
+  "#f2b98a",
+  "#ffdca2"
+ ],
+ "terrain": {
+  "colors": [
+   "#d99c55",
+   "#e6ae62",
+   "#f2c274"
+  ],
+  "height": 16,
+  "flat": 10,
+  "rise": 50,
+  "noise": 0.012,
+  "cell": 6,
+  "seed": 11
+ },
+ "haze": [
+  "#f7d3a0",
+  120,
+  520
+ ],
+ "sun": {
+  "dir": [
+   1.61,
+   3.26,
+   -9.32
+  ],
+  "strength": 4.0,
+  "color": "#ffd29a",
+  "range": 60
+ },
+ "ambient": 1.2,
+ "shade": "#d6c8ee",
+ "fill": 0.9,
+ "ambience": "desert",
+ "wind": 0.6,
+ "clouds": 0.15,
+ "camera": {
+  "from": [
+   0.2,
+   1.5,
+   11
+  ],
+  "to": [
+   0,
+   1.5,
+   8.5
+  ],
+  "look": [
+   0,
+   3.6,
+   -20
+  ],
+  "fov": 50
+ },
+ "parts": [
+  {
+   "cyl": [
+    24,
+    30,
+    40
+   ],
+   "seg": 11,
+   "at": [
+    -42,
+    -2,
+    -170
+   ],
+   "color": "#c05a36",
+   "flat": true
+  },
+  {
+   "cyl": [
+    20,
+    24,
+    7
+   ],
+   "seg": 11,
+   "at": [
+    -42,
+    36,
+    -170
+   ],
+   "color": "#d8703f",
+   "flat": true
+  },
+  {
+   "cyl": [
+    30,
+    38,
+    30
+   ],
+   "seg": 13,
+   "at": [
+    46,
+    -2,
+    -200
+   ],
+   "color": "#b4502f",
+   "flat": true
+  },
+  {
+   "cyl": [
+    24,
+    30,
+    6
+   ],
+   "seg": 13,
+   "at": [
+    46,
+    28,
+    -200
+   ],
+   "color": "#cf6a3c",
+   "flat": true
+  },
+  {
+   "use": "cactus",
+   "at": [
+    3.1,
+    0,
+    1
+   ],
+   "scale": 0.8
+  },
+  {
+   "use": "cactus",
+   "at": [
+    -4.2,
+    0,
+    -8
+   ],
+   "scale": 1.05,
+   "turn": 40
+  },
+  {
+   "use": "cactus",
+   "at": [
+    7,
+    0,
+    -24
+   ],
+   "scale": 1.2,
+   "turn": 200
+  },
+  {
+   "use": "rock",
+   "at": [
+    -3.4,
+    0,
+    3
+   ],
+   "color": "#b86a42"
+  },
+  {
+   "use": "rock",
+   "at": [
+    3.4,
+    0,
+    6
+   ],
+   "scale": 0.7,
+   "color": "#b86a42",
+   "turn": 140
+  },
+  {
+   "use": "road_sign",
+   "at": [
+    -2.2,
+    0,
+    7.2
+   ],
+   "turn": 20
+  },
+  {
+   "use": "power_pole",
+   "at": [
+    -11,
+    0,
+    8
+   ],
+   "repeat": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     -30
+    ]
+   },
+   "scale": 0.95
+  },
+  {
+   "cyl": [
+    16,
+    22,
+    26
+   ],
+   "seg": 9,
+   "at": [
+    -80,
+    -2,
+    -118
+   ],
+   "color": "#c98050",
+   "flat": true
+  },
+  {
+   "cyl": [
+    12,
+    18,
+    34
+   ],
+   "seg": 7,
+   "at": [
+    -28,
+    -2,
+    -134
+   ],
+   "color": "#d7905c",
+   "flat": true
+  },
+  {
+   "cyl": [
+    18,
+    24,
+    22
+   ],
+   "seg": 9,
+   "at": [
+    30,
+    -2,
+    -122
+   ],
+   "color": "#c47a4a",
+   "flat": true
+  },
+  {
+   "cyl": [
+    14,
+    20,
+    30
+   ],
+   "seg": 7,
+   "at": [
+    84,
+    -2,
+    -140
+   ],
+   "color": "#d08a56",
+   "flat": true
+  },
+  {
+   "use": "shrub_dry",
+   "at": [
+    -16,
+    0,
+    -40
+   ],
+   "scale": 2.0,
+   "turn": 30
+  },
+  {
+   "use": "rock",
+   "at": [
+    13,
+    0,
+    -44
+   ],
+   "scale": 2.2,
+   "color": "#b06a42",
+   "turn": 110
+  },
+  {
+   "use": "dead_tree",
+   "at": [
+    -30,
+    0,
+    -55
+   ],
+   "scale": 1.6,
+   "turn": 70
+  },
+  {
+   "use": "shrub_dry",
+   "at": [
+    -1.7,
+    0,
+    5.2
+   ],
+   "scale": 0.9,
+   "turn": 15,
+   "near": true
+  },
+  {
+   "use": "rock",
+   "at": [
+    1.75,
+    0,
+    3.0
+   ],
+   "scale": 0.65,
+   "color": "#b86a42",
+   "turn": 200,
+   "near": true
+  }
+ ],
+ "scatter": [
+  {
+   "use": "shrub_dry",
+   "count": 220,
+   "area": [
+    -30,
+    -70,
+    30,
+    12
+   ],
+   "keepOut": 1.8,
+   "scale": [
+    0.8,
+    1.8
+   ]
+  },
+  {
+   "use": "shrub_dry",
+   "count": 90,
+   "area": [
+    -40,
+    -110,
+    40,
+    -40
+   ],
+   "keepOut": 4,
+   "scale": [
+    1.0,
+    2.2
+   ],
+   "seed": 21
+  },
+  {
+   "use": "pebble",
+   "count": 340,
+   "area": [
+    -14,
+    -30,
+    14,
+    13
+   ],
+   "keepOut": 0.5,
+   "scale": [
+    0.6,
+    2.2
+   ],
+   "seed": 6
+  },
+  {
+   "use": "cactus",
+   "count": 40,
+   "area": [
+    -100,
+    -140,
+    100,
+    -30
+   ],
+   "keepOut": 8,
+   "scale": [
+    0.8,
+    1.35
+   ],
+   "seed": 12
+  }
+ ]
+}

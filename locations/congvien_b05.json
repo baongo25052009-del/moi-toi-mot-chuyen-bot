@@ -1,0 +1,308 @@
+{
+ "ambience": "field",
+ "ambient": 1.3,
+ "camera": {
+  "fov": 50,
+  "from": [
+   0.2,
+   1.5,
+   11
+  ],
+  "look": [
+   0,
+   2.6,
+   -20
+  ],
+  "to": [
+   0,
+   1.5,
+   8.5
+  ]
+ },
+ "clouds": 0.35,
+ "fill": 0.9,
+ "haze": [
+  "#d7ecf2",
+  90,
+  420
+ ],
+ "name": "congvien_b05",
+ "parts": [
+  {
+   "at": [
+    0,
+    0.02,
+    -60
+   ],
+   "box": [
+    2.4,
+    0.02,
+    200
+   ],
+   "color": "#c2a06f"
+  },
+  {
+   "at": [
+    4.5,
+    0,
+    -10
+   ],
+   "scale": 1.5,
+   "use": "tree"
+  },
+  {
+   "at": [
+    -4.8,
+    0,
+    -8
+   ],
+   "scale": 1.35,
+   "use": "tree"
+  },
+  {
+   "at": [
+    5.5,
+    0,
+    -22
+   ],
+   "scale": 1.7,
+   "use": "tree"
+  },
+  {
+   "at": [
+    -5.8,
+    0,
+    -20
+   ],
+   "scale": 1.6,
+   "use": "tree"
+  },
+  {
+   "at": [
+    3.8,
+    0,
+    4
+   ],
+   "scale": 1.1,
+   "use": "tree"
+  },
+  {
+   "at": [
+    -4.2,
+    0,
+    5
+   ],
+   "scale": 1.0,
+   "use": "tree"
+  },
+  {
+   "at": [
+    2.6,
+    0,
+    -3
+   ],
+   "use": "bush"
+  },
+  {
+   "at": [
+    -2.8,
+    0,
+    -2
+   ],
+   "scale": 0.9,
+   "use": "bush"
+  },
+  {
+   "at": [
+    3.2,
+    0,
+    -16
+   ],
+   "scale": 1.1,
+   "use": "bush"
+  },
+  {
+   "at": [
+    -3.4,
+    0,
+    -14
+   ],
+   "scale": 1.0,
+   "use": "bush"
+  },
+  {
+   "at": [
+    -3,
+    0,
+    -6
+   ],
+   "use": "rock"
+  },
+  {
+   "at": [
+    3.4,
+    0,
+    3.9
+   ],
+   "scale": 0.5,
+   "turn": 40,
+   "use": "rock"
+  },
+  {
+   "at": [
+    2.6,
+    0,
+    -13
+   ],
+   "color": "#6b4a2c",
+   "use": "museum_bench"
+  },
+  {
+   "at": [
+    -2.6,
+    0,
+    -6
+   ],
+   "scale": 1.0,
+   "use": "streetlamp"
+  },
+  {
+   "at": [
+    2.8,
+    0,
+    -18
+   ],
+   "scale": 1.0,
+   "use": "streetlamp"
+  },
+  {
+   "at": [
+    -9,
+    15,
+    -55
+   ],
+   "scale": 2.6,
+   "use": "cloud"
+  },
+  {
+   "at": [
+    10,
+    21,
+    -66
+   ],
+   "scale": 3.2,
+   "use": "cloud"
+  }
+ ],
+ "scatter": [
+  {
+   "area": [
+    -20,
+    -60,
+    20,
+    14
+   ],
+   "count": 1200,
+   "keepOut": 1.25,
+   "scale": [
+    1,
+    2
+   ],
+   "use": "grass"
+  },
+  {
+   "area": [
+    -14,
+    -30,
+    14,
+    12
+   ],
+   "count": 150,
+   "keepOut": 1.4,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "seed": 2,
+   "use": "flower"
+  },
+  {
+   "area": [
+    -9,
+    -8,
+    9,
+    10
+   ],
+   "count": 120,
+   "keepOut": 1.4,
+   "scale": [
+    0.7,
+    1.3
+   ],
+   "seed": 4,
+   "use": "flower"
+  },
+  {
+   "area": [
+    -9,
+    -12,
+    9,
+    12
+   ],
+   "count": 120,
+   "keepOut": 0,
+   "scale": [
+    0.4,
+    1.2
+   ],
+   "seed": 9,
+   "use": "pebble"
+  },
+  {
+   "area": [
+    -140,
+    -220,
+    140,
+    -60
+   ],
+   "count": 26,
+   "keepOut": 14,
+   "scale": [
+    1,
+    2
+   ],
+   "seed": 5,
+   "use": "tree"
+  }
+ ],
+ "shade": "#cfe0f4",
+ "sky": [
+  "#3e8fd6",
+  "#9fd0ee",
+  "#e8f4f0"
+ ],
+ "sun": {
+  "color": "#fff2cf",
+  "dir": [
+   0,
+   1.5,
+   -9.0
+  ],
+  "range": 60,
+  "strength": 3.6
+ },
+ "terrain": {
+  "cell": 5,
+  "colors": [
+   "#5da33c",
+   "#7cb844",
+   "#a8c74e"
+  ],
+  "flat": 10,
+  "height": 14,
+  "noise": 0.014,
+  "rise": 30,
+  "seed": 5
+ },
+ "wind": 0.8
+}
