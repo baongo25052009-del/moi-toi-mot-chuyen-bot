@@ -71,7 +71,7 @@ jobs:
       - name: Install Node & Python packages (0-VND stack)
         run: |
           npm ci --no-audit --no-fund
-          pip install --quiet edge-tts numpy scipy
+          pip install --quiet -r requirements.txt
 
       - name: Cache procedural sound library
         uses: actions/cache@v4
@@ -121,8 +121,22 @@ jobs:
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/published-history.json stories/auto-*.json
+          git add state/published-history.json state/playlists.json
+          shopt -s nullglob
+          AUTO_STORIES=(stories/auto-*.json)
+          if [ ${#AUTO_STORIES[@]} -gt 0 ]; then
+            git add "${AUTO_STORIES[@]}"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): record daily auto-scheduled Short [skip ci]"
-            git push
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                pushed=1
+                break
+              fi
+              echo "⚠️ git push retry $attempt/3..."
+              sleep 3
+            done
+            test "$pushed" -eq 1
           fi

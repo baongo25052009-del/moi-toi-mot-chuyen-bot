@@ -10,11 +10,11 @@ import type { AlertLedger, AutopilotConfig, CopyrightClearance, OwnerNotificatio
 
 // ---------- 1) Automated Sound Guard (Blocks game-show/cartoon SFX in late-night stories!) ----------
 
-const NIGHT_MOODY_BLACKLIST_SFX = new Set([
+export const NIGHT_MOODY_BLACKLIST_SFX = new Set([
   "ding", "shimmer", "success", "fail", "boing", "squeak", "blip", "pop", "slide", "magic", "sparkle", "chime", "zap",
 ]);
-const NIGHT_MOODY_TRAP_FX = new Set(["question", "stars", "confetti", "exclaim", "zzz", "glow"]);
-const LATE_NIGHT_STORY_RE = /(đêm|khuya|nửa đêm|tầng 13|mất ngủ|người chết|người đã khuất|ma |kinh dị|truyện đêm|mất trí nhớ|lặng người|tâm sự)/i;
+export const NIGHT_MOODY_TRAP_FX = new Set(["question", "stars", "confetti", "exclaim", "zzz", "glow"]);
+export const LATE_NIGHT_STORY_RE = /(đêm|khuya|nửa đêm|tầng 13|mất ngủ|người chết|người đã khuất|ma |kinh dị|truyện đêm|mất trí nhớ|lặng người|tâm sự)/i;
 
 export type SoundAuditResult = {
   passed: boolean;
@@ -227,4 +227,22 @@ export function emitOwnerNotification(
   ledger.sent[payload.dedupKey] = now.toISOString();
   writeJsonAtomic(ledgerPath, ledger);
   return { emitted: true, filePath };
+}
+
+// ---------- 4) Direct CLI Entrypoint (`npx tsx scripts/autopilot/sound-and-publish-gate.ts sound-audit <story.json>`) ----------
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  const [cmd, storyFile] = process.argv.slice(2);
+  if (cmd === "sound-audit" && storyFile) {
+    const story = StorySchema.parse(JSON.parse(fs.readFileSync(path.resolve(storyFile), "utf8")));
+    const res = auditStoryAudio(story);
+    console.log(`\n🎧 SOUND AUDIT — "${story.title}" (Đêm khuya/tâm sự: ${res.isLateNightMood ? "CÓ" : "KHÔNG"})`);
+    if (res.errors.length === 0) console.log("✅ 0 lỗi âm thanh lạc tông / bảng đen!");
+    for (const e of res.errors) console.log(`❌ ${e}`);
+    for (const w of res.warnings) console.log(`⚠️  ${w}`);
+    if (!res.passed) process.exit(2);
+  } else {
+    console.error("Usage: npx tsx scripts/autopilot/sound-and-publish-gate.ts sound-audit <story.json>");
+    process.exit(1);
+  }
 }

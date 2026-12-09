@@ -1,0 +1,202 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { StorySchema } from "../src/schema";
+import { PROPS } from "../src/catalog";
+import { buildTimeline } from "../src/timeline";
+import { loadLibrary } from "../scripts/location-lib";
+import { ALL_100_EPISODES } from "../scripts/script-bank-100";
+import { auditStoryAudio, NIGHT_MOODY_BLACKLIST_SFX, NIGHT_MOODY_TRAP_FX } from "../scripts/autopilot/sound-and-publish-gate";
+import { generateSrt } from "../scripts/autopilot/srt";
+import {
+  ALLOWED_LOCATIONS,
+  ALLOWED_PROPS,
+  buildDirectorPrompt,
+  buildFallbackShortFromBank,
+  formatValidationError,
+  normalizeRawAiStory,
+  pickNextGenre,
+  pickSmartPeakSlotVN,
+  validateStoryComplete,
+  type PublishedHistory,
+} from "../scripts/autopilot/zero-cost-agent";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+test("zero-cost-agent: every ALLOWED_LOCATION and ALLOWED_PROP exists in the engine", () => {
+  const lib = loadLibrary();
+  const locNames = new Set(lib.locations.map((l) => l.name));
+  const props2d = new Set<string>(PROPS);
+
+  for (const loc of ALLOWED_LOCATIONS) {
+    assert.ok(locNames.has(loc), `ALLOWED_LOCATIONS missing on disk: ${loc}`);
+  }
+  for (const prop of ALLOWED_PROPS) {
+    assert.ok(props2d.has(prop) || Boolean(lib.objects[prop]), `ALLOWED_PROPS missing in catalog/_objects.json: ${prop}`);
+  }
+});
+
+test("zero-cost-agent: buildDirectorPrompt uses pullOut (never pullBack) and excludes moody blacklisted SFX/FX", () => {
+  const prompt = buildDirectorPrompt("scifi", ["Old Title #shorts"]);
+  assert.ok(!prompt.includes('"pullBack"'), "Prompt must never instruct Gemini to use invalid camera pullBack");
+  assert.ok(prompt.includes('"pullOut"'), "Prompt must list valid pullOut camera");
+  assert.ok(!prompt.includes("phone_prop"), "Prompt must not include non-existent phone_prop");
+  assert.ok(!prompt.includes("glass_table"), "Prompt must not include non-existent glass_table");
+  for (const banned of NIGHT_MOODY_BLACKLIST_SFX) {
+    assert.ok(!prompt.includes(`"${banned}"`), `Prompt SFX list should exclude blacklisted moody SFX: ${banned}`);
+  }
+  for (const trap of NIGHT_MOODY_TRAP_FX) {
+    assert.ok(!prompt.includes(`"${trap}"`), `Prompt FX list should exclude moody trap FX: ${trap}`);
+  }
+});
+
+test("zero-cost-agent: normalizeRawAiStory repairs cast array, pullBack, idle, footstep, phone_prop, dissolve, and moody SFX", () => {
+  const messy = {
+    title: "Cánh Cửa Phòng Thí Nghiệm Số Bảy",
+    format: "9:16",
+    cleanMode: true,
+    noTransitionSfx: true,
+    voice: "vi-VN-HoaiMyNeural",
+    rate: "+8%",
+    music: "mystery",
+    extraField: "ignored",
+    cast: [
+      { id: "ban", name: "Minh", color: "#2563eb", role: "hero" },
+      { id: "linh", name: "Linh", color: "invalid-color" },
+    ],
+    shots: [
+      {
+        say: "Ba giờ sáng, Minh bật đèn pin bước vào hành lang tối om.",
+        location: "open_world_cyber_lab",
+        light: "horror_moon",
+        grade: "horror_cold",
+        framing: "wide",
+        camera: "pullBack",
+        transition: "dissolve",
+        dof: "subtle",
+        duration: 4.5,
+        fx: ["fogCrawl", "glow"],
+        sfx: ["footstep", "ding"],
+        actors: [{ id: "ban", x: 0.35, z: 0.58, pose: "idle", expression: "fear", facing: "center", holding: "flashlight" }],
+        props: [
+          { id: "p1", type: "phone_prop", x: 0.65, z: 0.58 },
+          { id: "p2", type: "glass_table", x: 0.72, z: 0.30 },
+        ],
+        beats: [{ at: "sáng", actor: "ban", pose: "shocked", expression: "panic", sfx: "pop" }],
+      },
+    ],
+  };
+
+  const normalized = normalizeRawAiStory(messy, "scifi");
+  const parsed = StorySchema.parse(normalized);
+  assert.ok(parsed.cast.ban && parsed.cast.linh);
+  assert.equal(parsed.shots[0].camera, "pullOut");
+  assert.equal(parsed.shots[0].transition, "cut");
+  assert.equal(parsed.shots[0].actors[0].pose, "stand");
+  assert.equal(parsed.shots[0].actors[0].expression, "scared");
+  assert.equal(parsed.shots[0].actors[0].holding, "flashlight_prop");
+  assert.equal(parsed.shots[0].props[0].type, "phone");
+  assert.equal(parsed.shots[0].props[1].type, "coffee_table");
+  assert.deepEqual(parsed.shots[0].fx, ["fogCrawl"]);
+  assert.ok(parsed.shots[0].sfx.includes("footsteps"));
+  assert.ok(!parsed.shots[0].sfx.includes("ding"));
+  assert.equal(auditStoryAudio(parsed).passed, true);
+});
+
+test("zero-cost-agent: formatValidationError concisely reports path and received value without huge option dumps", () => {
+  const res = StorySchema.safeParse({ title: "X", cast: [], shots: [{ say: "hi", camera: "pullBack" }] });
+  assert.equal(res.success, false);
+  const formatted = formatValidationError(res.error);
+  assert.ok(formatted.includes("cast"), "Must report cast path");
+  assert.ok(formatted.includes("shots.0.camera"), "Must report exact shot camera path");
+  assert.ok(formatted.includes("pullBack"), "Must include invalid received value");
+  assert.ok(formatted.length < 600, "Formatted Zod error must stay compact for LLM self-repair");
+});
+
+test("zero-cost-agent: sound-and-publish-gate.ts CLI fails closed on bad audio and passes on clean audio", () => {
+  assert.throws(
+    () =>
+      execFileSync(
+        "npx",
+        ["tsx", "scripts/autopilot/sound-and-publish-gate.ts", "sound-audit", "stories/tieng-dan-luc-nua-dem-tang-tren.json"],
+        { cwd: ROOT, stdio: "pipe" },
+      ),
+    "sound-audit CLI must exit non-zero on stories with blacklisted shimmer/thud SFX",
+  );
+  const okOut = execFileSync(
+    "npx",
+    ["tsx", "scripts/autopilot/sound-and-publish-gate.ts", "sound-audit", "stories/nh06-tang-13-luc-3-gio-sang-9x16.json"],
+    { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+  );
+  assert.ok(okOut.includes("0 lỗi"));
+});
+
+test("zero-cost-agent: all 60 non-crush script-bank-100 fallback episodes pass Schema, Sound-Audit & Timeline cleanly", () => {
+  const CRUSH_RE = /(crush|tình yêu|tỏ tình|người yêu|hẹn hò|đám cưới|hôn nhau|bạn gái|bạn trai|trà sữa.*nữ)/i;
+  const nonCrush = ALL_100_EPISODES.filter(
+    (ep) => ep.cat !== 2 && ep.cat !== 3 && !CRUSH_RE.test(`${ep.title} ${ep.acts.hook} ${ep.acts.twist}`),
+  );
+  assert.ok(nonCrush.length >= 50);
+
+  for (const ep of nonCrush) {
+    const story = buildFallbackShortFromBank(ep);
+    const sa = auditStoryAudio(story);
+    assert.equal(sa.passed, true, `Fallback ${ep.id} failed sound-audit: ${sa.errors.join("; ")}`);
+    const tl = buildTimeline(story, null, null, null);
+    assert.ok(tl.durationInFrames > 0);
+  }
+
+  // Verify the reference horror story and top fallback episode pass full validateStoryComplete (including preflight!)
+  const nh06 = StorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, "stories/nh06-tang-13-luc-3-gio-sang-9x16.json"), "utf8")));
+  assert.deepEqual(validateStoryComplete(nh06, { requireAiQuality: true }), { ok: true });
+
+  const e042 = nonCrush.find((e) => e.id === "E042")!;
+  assert.deepEqual(validateStoryComplete(buildFallbackShortFromBank(e042), { requireAiQuality: false }), { ok: true });
+});
+
+test("zero-cost-agent: generateSrt produces valid monotonic Vietnamese SubRip captions", () => {
+  const nh06 = StorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, "stories/nh06-tang-13-luc-3-gio-sang-9x16.json"), "utf8")));
+  const tl = buildTimeline(nh06, null, null, null);
+  const srt = generateSrt(tl);
+  const blocks = srt.trim().split(/\n\n+/);
+  assert.ok(blocks.length >= nh06.shots.length, `Expected >= ${nh06.shots.length} SRT cues, got ${blocks.length}`);
+  assert.match(blocks[0], /^1\n\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}\n.+$/);
+  assert.ok(srt.includes("Ba giờ sáng"), "SRT must preserve Vietnamese text");
+});
+
+test("zero-cost-agent: pickSmartPeakSlotVN ignores skip-upload entries without videoId and skips taken uploaded dates", () => {
+  const now = new Date("2026-12-09T10:00:00.000Z"); // 17:00 VN on Wed 2026-12-09
+  const history: PublishedHistory = {
+    entries: [
+      {
+        id: "uploaded-1",
+        slug: "s1",
+        title: "t1",
+        genre: "horror",
+        source: "gemini-free",
+        storyPath: "stories/s1.json",
+        videoId: "U7xPranEsUE",
+        scheduledAtVN: "2026-12-09T20:30:00+07:00",
+        scheduledAtUTC: "2026-12-09T13:30:00.000Z",
+        createdAt: "2026-12-08T15:00:00.000Z",
+      },
+      {
+        id: "skip-upload-only",
+        slug: "s2",
+        title: "t2",
+        genre: "scifi",
+        source: "script-bank-100",
+        storyPath: "stories/s2.json",
+        scheduledAtVN: "2026-12-10T19:00:00+07:00",
+        createdAt: "2026-12-09T08:00:00.000Z",
+      },
+    ],
+  };
+
+  assert.equal(pickNextGenre("auto", history), "scifi");
+  const slot = pickSmartPeakSlotVN("scifi", history, "auto", now);
+  assert.equal(slot.dateKey, "2026-12-10", "Skip-upload entry without videoId must not block 2026-12-10");
+  assert.equal(slot.vnIso, "2026-12-10T19:00:00+07:00");
+});

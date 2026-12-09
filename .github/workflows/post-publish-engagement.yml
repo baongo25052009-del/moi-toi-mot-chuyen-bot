@@ -3,14 +3,19 @@ name: Post-Publish Auto-Comment Engagement Bot (0-VND)
 on:
   schedule:
     # Runs 5 minutes after every peak VN slot:
-    # 12:05 UTC = 19:05 VN | 13:35 UTC = 20:35 VN | 04:20 UTC = 11:20 VN (Sun)
+    # 12:05 UTC = 19:05 VN | 13:35 UTC = 20:35 VN | 14:05 UTC = 21:05 VN (backup) | 04:20 UTC = 11:20 VN (Sun)
     - cron: "5 12 * * *"
     - cron: "35 13 * * *"
+    - cron: "5 14 * * *"
     - cron: "20 4 * * 0"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: beanmen-post-publish-engagement
+  cancel-in-progress: false
 
 jobs:
   post-engagement-comments:
@@ -44,5 +49,14 @@ jobs:
           git add state/published-history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): mark owner engagement comment posted [skip ci]"
-            git push
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                pushed=1
+                break
+              fi
+              echo "⚠️ git push retry $attempt/3..."
+              sleep 3
+            done
+            test "$pushed" -eq 1
           fi

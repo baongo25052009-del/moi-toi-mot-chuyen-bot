@@ -29,6 +29,7 @@ import {
   touchRenderHeartbeat,
   writeJsonAtomic,
 } from "./lock-and-disk";
+import { writeSrtFile } from "./srt";
 
 export const EXIT_PREEMPTED = 75; // EX_TEMPFAIL — clean pause for Shorts lane
 
@@ -84,6 +85,9 @@ async function main() {
     }
     timeline.mix = await mixFor(p, voiceLufs, log);
     writeJsonAtomic(path.join(outDir, "timeline.json"), timeline);
+    const srtPath = path.join(outDir, `${slug}.srt`);
+    const srtCues = writeSrtFile(timeline, srtPath);
+    log(`Captions: wrote ${srtCues} Vietnamese SRT cues -> ${path.relative(root, srtPath)}`);
     const board = preflight(p);
     writeJsonAtomic(path.join(outDir, "board.json"), board.facts);
 
@@ -128,28 +132,39 @@ async function main() {
       }
 
       const partChunk = path.join(chunkDir, `part_${String(idx).padStart(4, "0")}.mkv`);
-      fs.rmSync(partChunk, { force: true });
-      log(`  rendering chunk ${idx + 1}/${totalChunks} [${startFrame}..${endFrame}]...`);
-      await renderMedia({
-        composition,
-        serveUrl,
-        codec: "h264-mkv",
-        audioCodec: "pcm-16",
-        frameRange: [startFrame, endFrame],
-        outputLocation: partChunk,
-        inputProps,
-        chromiumOptions,
-        browserExecutable,
-        scale,
-        crf: 18,
-        timeoutInMilliseconds: 90000,
-        concurrency: renderConcurrency(p.uses3d),
-      });
-
-      if (!isValidChunk(partChunk, expected)) {
+      let lastChunkErr: unknown;
+      for (let attempt = 1; attempt <= 2; attempt++) {
         fs.rmSync(partChunk, { force: true });
-        throw new Error(`Chunk ${idx} failed ffprobe frame-count verification (expected ${expected})`);
+        log(`  rendering chunk ${idx + 1}/${totalChunks} [${startFrame}..${endFrame}]${attempt > 1 ? ` (retry ${attempt}/2)` : ""}...`);
+        try {
+          await renderMedia({
+            composition,
+            serveUrl,
+            codec: "h264-mkv",
+            audioCodec: "pcm-16",
+            frameRange: [startFrame, endFrame],
+            outputLocation: partChunk,
+            inputProps,
+            chromiumOptions,
+            browserExecutable,
+            scale,
+            crf: 18,
+            timeoutInMilliseconds: 90000,
+            concurrency: renderConcurrency(p.uses3d),
+          });
+          if (isValidChunk(partChunk, expected)) {
+            lastChunkErr = undefined;
+            break;
+          }
+          lastChunkErr = new Error(`Chunk ${idx} failed ffprobe frame-count verification (expected ${expected})`);
+        } catch (e) {
+          lastChunkErr = e;
+          log(`  chunk ${idx + 1}/${totalChunks} attempt ${attempt} failed: ${String(e).slice(0, 180)}`);
+        }
+        fs.rmSync(partChunk, { force: true });
       }
+      if (lastChunkErr) throw lastChunkErr;
+
       fs.renameSync(partChunk, finalChunk); // ATOMIC commit!
       touchRenderHeartbeat(cfg);
       writeJsonAtomic(path.join(outDir, "render-progress.json"), {

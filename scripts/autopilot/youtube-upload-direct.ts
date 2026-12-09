@@ -118,16 +118,24 @@ async function uploadResumable(
       const buf = Buffer.allocUnsafe(len);
       fs.readSync(fd, buf, 0, len, offset);
       const endByte = offset + len - 1;
-      const putResp = await fetch(uploadUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "video/mp4",
-          "Content-Length": String(len),
-          "Content-Range": `bytes ${offset}-${endByte}/${totalBytes}`,
-        },
-        body: buf,
-      });
+      let putResp: Response | undefined;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        putResp = await fetch(uploadUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "video/mp4",
+            "Content-Length": String(len),
+            "Content-Range": `bytes ${offset}-${endByte}/${totalBytes}`,
+          },
+          body: buf,
+          signal: AbortSignal.timeout(120_000),
+        });
+        if (putResp.status < 500 || attempt === 3) break;
+        console.warn(`⚠️ Chunk upload HTTP ${putResp.status} @ ${offset}, retrying (${attempt}/3)...`);
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+      }
+      if (!putResp) throw new Error("Chunk upload failed without HTTP response");
       if (putResp.status === 308) {
         const range = putResp.headers.get("range");
         const m = range?.match(/bytes=0-(\d+)/);
@@ -147,6 +155,30 @@ async function uploadResumable(
   }
 }
 
+async function applyScheduleViaUpdate(accessToken: string, videoId: string, publishAt: string): Promise<void> {
+  const resp = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json; charset=UTF-8",
+    },
+    body: JSON.stringify({
+      id: videoId,
+      status: {
+        privacyStatus: "private",
+        publishAt,
+        selfDeclaredMadeForKids: false,
+        embeddable: true,
+        publicStatsViewable: true,
+      },
+    }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!resp.ok) {
+    throw new Error(`videos.update schedule (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
+  }
+}
+
 async function setThumbnail(accessToken: string, videoId: string, thumbPath: string): Promise<void> {
   const bytes = fs.readFileSync(thumbPath);
   if (bytes.length > 2 * 1024 * 1024) {
@@ -163,6 +195,7 @@ async function setThumbnail(accessToken: string, videoId: string, thumbPath: str
         "Content-Length": String(bytes.length),
       },
       body: bytes,
+      signal: AbortSignal.timeout(60_000),
     },
   );
   if (!resp.ok) {
@@ -197,6 +230,7 @@ async function uploadSrt(accessToken: string, videoId: string, srtPath: string):
         "Content-Type": `multipart/related; boundary=${boundary}`,
       },
       body,
+      signal: AbortSignal.timeout(60_000),
     },
   );
   if (!resp.ok) {
@@ -219,6 +253,7 @@ async function addToPlaylist(accessToken: string, playlistId: string, videoId: s
           resourceId: { kind: "youtube#video", videoId },
         },
       }),
+      signal: AbortSignal.timeout(30_000),
     },
   );
   if (!resp.ok) {
@@ -241,6 +276,7 @@ async function postComment(accessToken: string, videoId: string, textOriginal: s
           topLevelComment: { snippet: { textOriginal } },
         },
       }),
+      signal: AbortSignal.timeout(30_000),
     },
   );
   if (!resp.ok) {
@@ -253,7 +289,7 @@ async function postComment(accessToken: string, videoId: string, textOriginal: s
 async function fetchVideoStatus(accessToken: string, videoId: string) {
   const resp = await fetch(
     `https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails&id=${encodeURIComponent(videoId)}`,
-    { headers: { Authorization: `Bearer ${accessToken}` } },
+    { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(30_000) },
   );
   if (!resp.ok) return null;
   const json = (await resp.json()) as {
@@ -369,8 +405,27 @@ async function main() {
 
   // Inspect actual video status & privacy/schedule from YouTube API
   await new Promise((r) => setTimeout(r, 8000));
-  const statusInfo = await fetchVideoStatus(auth.accessToken, receipt.videoId);
+  let statusInfo = await fetchVideoStatus(auth.accessToken, receipt.videoId);
   consumeQuota(autopilotCfg, QUOTA_COSTS.videosList);
+
+  // If schedule was requested but not yet attached on YouTube, explicitly apply via videos.update!
+  if (job.publishAt && !statusInfo?.status?.publishAt) {
+    try {
+      console.log(`⏰ Applying schedule via videos.update (${job.publishAtVN ?? job.publishAt})...`);
+      await applyScheduleViaUpdate(auth.accessToken, receipt.videoId, job.publishAt);
+      consumeQuota(autopilotCfg, QUOTA_COSTS.videosUpdate);
+      statusInfo = await fetchVideoStatus(auth.accessToken, receipt.videoId);
+      consumeQuota(autopilotCfg, QUOTA_COSTS.videosList);
+      if (statusInfo?.status?.publishAt) {
+        receipt.scheduleNote = "Scheduled via videos.update fallback";
+        console.log(`✅ Schedule confirmed on YouTube: ${statusInfo.status.publishAt}`);
+      }
+    } catch (e) {
+      receipt.scheduleNote = `${receipt.scheduleNote ? `${receipt.scheduleNote} | ` : ""}videos.update failed: ${String(e)}`;
+      console.warn(`⚠️ Could not apply schedule via videos.update: ${String(e)}`);
+    }
+  }
+
   if (statusInfo) {
     receipt.actualPrivacy = statusInfo.status?.privacyStatus;
     receipt.actualPublishAt = statusInfo.status?.publishAt;
@@ -379,16 +434,22 @@ async function main() {
     receipt.rejectionReason = statusInfo.status?.rejectionReason ?? statusInfo.status?.failureReason;
   }
 
-  // Post channel-owner engagement comment (works on public/unlisted; gracefully logs if scheduled/private)
+  // Only post owner comment immediately if video is already Public/Unlisted (private scheduled videos ALWAYS 403 & waste 50 quota!)
+  const isCommentableNow = receipt.actualPrivacy === "public" || receipt.actualPrivacy === "unlisted";
   if (job.ownerComment && !receipt.commentId) {
-    try {
-      receipt.commentId = await postComment(auth.accessToken, receipt.videoId, job.ownerComment);
-      consumeQuota(autopilotCfg, 50);
-      receipt.commentNote = "Owner engagement comment posted";
-      console.log(`✅ Owner engagement comment posted (${receipt.commentId})`);
-    } catch (e) {
-      receipt.commentNote = String(e);
-      console.warn(`⚠️ Comment warning (may require Public status first): ${receipt.commentNote}`);
+    if (isCommentableNow) {
+      try {
+        receipt.commentId = await postComment(auth.accessToken, receipt.videoId, job.ownerComment);
+        consumeQuota(autopilotCfg, 50);
+        receipt.commentNote = "Owner engagement comment posted";
+        console.log(`✅ Owner engagement comment posted (${receipt.commentId})`);
+      } catch (e) {
+        receipt.commentNote = String(e);
+        console.warn(`⚠️ Comment warning: ${receipt.commentNote}`);
+      }
+    } else {
+      receipt.commentNote = `Deferred until public (current privacyStatus=${receipt.actualPrivacy ?? "private"})`;
+      console.log(`💬 Video đang ở chế độ hẹn lịch (${receipt.actualPrivacy ?? "private"}) — bot Post-Publish sẽ tự đăng bình luận ngay sau khi công khai.`);
     }
   }
 
