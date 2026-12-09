@@ -1,0 +1,435 @@
+{
+ "name": "open_world_city",
+ "sky": [
+  "#3e82d8",
+  "#7cb2ea",
+  "#c8e0f8"
+ ],
+ "ground": {
+  "color": "#4e5462",
+  "pattern": "asphalt",
+  "tile": 2.2
+ },
+ "haze": [
+  "#b8d2ec",
+  32,
+  130
+ ],
+ "sun": {
+  "dir": [
+   4.2,
+   3.6,
+   -8.8
+  ],
+  "strength": 2.5,
+  "color": "#fff3dc",
+  "range": 32
+ },
+ "ambient": 1.5,
+ "fill": 0.55,
+ "shade": "#9cb2dc",
+ "camera": {
+  "from": [
+   0.4,
+   2,
+   14.2
+  ],
+  "to": [
+   -0.4,
+   1.9,
+   12.6
+  ],
+  "look": [
+   0.2,
+   2.2,
+   -6
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0.12,
+  7.2
+ ],
+ "ambience": "town",
+ "wind": 0.45,
+ "clouds": 0.35,
+ "parts": [
+  {
+   "box": [
+    26,
+    0.12,
+    9
+   ],
+   "at": [
+    0,
+    0,
+    -4.5
+   ],
+   "color": "#9c9890",
+   "pattern": "cobble",
+   "tile": 1.6
+  },
+  {
+   "box": [
+    26,
+    0.14,
+    0.28
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c2beb6"
+  },
+  {
+   "box": [
+    26,
+    0.12,
+    3.6
+   ],
+   "at": [
+    0,
+    0,
+    7.6
+   ],
+   "color": "#8c909c",
+   "pattern": "tiles",
+   "tile": 1.5
+  },
+  {
+   "box": [
+    26,
+    0.14,
+    0.26
+   ],
+   "at": [
+    0,
+    0,
+    5.8
+   ],
+   "color": "#c2beb6"
+  },
+  {
+   "box": [
+    2.2,
+    0.025,
+    0.16
+   ],
+   "at": [
+    -24,
+    0.012,
+    2.9
+   ],
+   "color": "#f0c848",
+   "repeat": {
+    "count": 14,
+    "step": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "box": [
+    0.6,
+    0.025,
+    5.2
+   ],
+   "at": [
+    -4.6,
+    0.015,
+    2.9
+   ],
+   "color": "#eceae2",
+   "repeat": {
+    "count": 5,
+    "step": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "use": "city_bus",
+   "at": [
+    -14,
+    0.02,
+    1.6
+   ],
+   "color": "#285d94",
+   "anim": {
+    "kind": "slideX",
+    "dx": 28,
+    "t0": 0,
+    "t1": 9,
+    "loop": true
+   }
+  },
+  {
+   "use": "taxi",
+   "at": [
+    14,
+    0.02,
+    4.2
+   ],
+   "turn": 180,
+   "anim": {
+    "kind": "slideX",
+    "dx": -28,
+    "t0": 0,
+    "t1": 7.5,
+    "loop": true
+   }
+  },
+  {
+   "use": "motorbike",
+   "at": [
+    -9,
+    0.02,
+    4.4
+   ],
+   "turn": 0,
+   "anim": {
+    "kind": "slideX",
+    "dx": 22,
+    "t0": 0,
+    "t1": 6,
+    "loop": true
+   }
+  },
+  {
+   "use": "fountain",
+   "at": [
+    -0.8,
+    0.12,
+    -3.4
+   ]
+  },
+  {
+   "use": "cafe_shop",
+   "at": [
+    -7.2,
+    0.12,
+    -6.2
+   ],
+   "turn": 12
+  },
+  {
+   "use": "convenience_store",
+   "at": [
+    6.8,
+    0.12,
+    -6.4
+   ],
+   "turn": -10
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -13.4,
+    0.12,
+    -4.4
+   ],
+   "turn": 24,
+   "color": "#d8be9a"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    13.2,
+    0.12,
+    -4
+   ],
+   "turn": -24,
+   "color": "#a4bcc6"
+  },
+  {
+   "use": "apartment_block",
+   "at": [
+    -4.5,
+    0.12,
+    -14.8
+   ],
+   "color": "#cfc0ad"
+  },
+  {
+   "use": "apartment_block",
+   "at": [
+    5.4,
+    0.12,
+    -15.4
+   ],
+   "color": "#b6c2cf"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -14,
+    0,
+    -24
+   ],
+   "color": "#2e486e"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    0.5,
+    0,
+    -28
+   ],
+   "color": "#36547c"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    14.5,
+    0,
+    -24
+   ],
+   "color": "#284066"
+  },
+  {
+   "use": "traffic_light",
+   "at": [
+    -5.6,
+    0.12,
+    -0.3
+   ],
+   "turn": -90
+  },
+  {
+   "use": "traffic_light",
+   "at": [
+    5.8,
+    0.12,
+    -0.3
+   ],
+   "turn": 90
+  },
+  {
+   "use": "cafe_table_set",
+   "at": [
+    -5.4,
+    0.12,
+    -2.4
+   ]
+  },
+  {
+   "use": "market_stall",
+   "at": [
+    3.4,
+    0.12,
+    -2.6
+   ],
+   "turn": -15
+  },
+  {
+   "use": "bus_shelter",
+   "at": [
+    9.8,
+    0.12,
+    -1.6
+   ]
+  },
+  {
+   "use": "vending_machine",
+   "at": [
+    4.2,
+    0.12,
+    -4.4
+   ]
+  },
+  {
+   "use": "atm_kiosk",
+   "at": [
+    9.6,
+    0.12,
+    -4.6
+   ],
+   "turn": -15
+  },
+  {
+   "use": "bench",
+   "at": [
+    -2.6,
+    0.12,
+    -0.9
+   ]
+  },
+  {
+   "use": "trash_bin_city",
+   "at": [
+    -4,
+    0.12,
+    -0.6
+   ]
+  },
+  {
+   "use": "fire_hydrant",
+   "at": [
+    2.2,
+    0.12,
+    -0.4
+   ]
+  },
+  {
+   "use": "bicycle",
+   "at": [
+    -8.6,
+    0.12,
+    -2.6
+   ],
+   "turn": 32
+  },
+  {
+   "use": "tree",
+   "at": [
+    -10.2,
+    0.12,
+    -1.4
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    1.8,
+    0.12,
+    -6.2
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "tree",
+   "at": [
+    11.6,
+    0.12,
+    -1.2
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -3.4,
+    0.12,
+    -0.4
+   ],
+   "turn": 90
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    3.6,
+    0.12,
+    -0.4
+   ],
+   "turn": -90
+  }
+ ],
+ "scatter": []
+}

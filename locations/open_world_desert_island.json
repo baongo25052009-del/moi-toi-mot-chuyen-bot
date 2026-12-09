@@ -1,0 +1,283 @@
+{
+ "name": "open_world_desert_island",
+ "sky": [
+  "#2a76d4",
+  "#68b6eb",
+  "#d6eeff"
+ ],
+ "ground": {
+  "color": "#edd298",
+  "pattern": "stucco",
+  "tile": 2.4
+ },
+ "haze": [
+  "#bce2f8",
+  24,
+  148
+ ],
+ "sun": {
+  "dir": [
+   -3.4,
+   6.2,
+   -12.5
+  ],
+  "strength": 3,
+  "color": "#fff1cf",
+  "range": 36
+ },
+ "ambient": 1.48,
+ "fill": 0.64,
+ "shade": "#7c9ac4",
+ "camera": {
+  "from": [
+   0.3,
+   1.7,
+   7.8
+  ],
+  "to": [
+   -0.3,
+   1.7,
+   6.4
+  ],
+  "look": [
+   0,
+   1.4,
+   -5
+  ],
+  "fov": 52
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "field",
+ "wind": 1.3,
+ "clouds": 0.42,
+ "parts": [
+  {
+   "box": [
+    140,
+    0.14,
+    90
+   ],
+   "at": [
+    0,
+    -0.08,
+    -52
+   ],
+   "color": "#28a6cc",
+   "pattern": "water",
+   "tile": 4
+  },
+  {
+   "box": [
+    140,
+    0.1,
+    4.5
+   ],
+   "at": [
+    0,
+    -0.02,
+    -7.2
+   ],
+   "color": "#d8f6ff",
+   "opacity": 0.68,
+   "shadow": false
+  },
+  {
+   "use": "driftwood_hut",
+   "at": [
+    -3.8,
+    0,
+    -2.4
+   ],
+   "turn": 24,
+   "scale": 1.08
+  },
+  {
+   "use": "sos_sand_sign",
+   "at": [
+    2.6,
+    0.02,
+    -4.4
+   ],
+   "turn": -14,
+   "scale": 0.92
+  },
+  {
+   "use": "campfire_3d",
+   "at": [
+    -0.4,
+    0,
+    -2.8
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "log",
+   "at": [
+    -1.8,
+    0,
+    -1.6
+   ],
+   "turn": 32
+  },
+  {
+   "use": "crate",
+   "at": [
+    3.8,
+    0,
+    -0.6
+   ],
+   "turn": -24,
+   "color": "#a87442"
+  },
+  {
+   "use": "wooden_dock",
+   "at": [
+    6.8,
+    -0.04,
+    -8.5
+   ],
+   "turn": -18,
+   "scale": 0.9
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -5.8,
+    0,
+    -4.8
+   ],
+   "turn": 15,
+   "scale": 1.25
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    5.6,
+    0,
+    -4.2
+   ],
+   "turn": -40,
+   "scale": 1.3
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -7.2,
+    0,
+    1.6
+   ],
+   "turn": 75,
+   "scale": 1.15
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    7,
+    0,
+    2.2
+   ],
+   "turn": -80,
+   "scale": 1.2
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -5.2,
+    0,
+    7.2
+   ],
+   "turn": 120,
+   "scale": 1.25
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    5.8,
+    0,
+    7.6
+   ],
+   "turn": -115,
+   "scale": 1.2
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -7.8,
+    0,
+    -6.5
+   ],
+   "scale": 1.5
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    8.4,
+    0,
+    -6
+   ],
+   "scale": 1.4
+  },
+  {
+   "cone": [
+    9,
+    7.5
+   ],
+   "seg": 8,
+   "at": [
+    -18,
+    -0.5,
+    -48
+   ],
+   "color": "#528296",
+   "flat": true
+  },
+  {
+   "use": "sailboat",
+   "at": [
+    14,
+    -0.05,
+    -28
+   ],
+   "turn": -42,
+   "scale": 1.1
+  }
+ ],
+ "scatter": [
+  {
+   "use": "rock",
+   "count": 28,
+   "area": [
+    -18,
+    -7,
+    18,
+    12
+   ],
+   "keepOut": 3.2,
+   "scale": [
+    0.4,
+    1.1
+   ],
+   "seed": 611
+  },
+  {
+   "use": "bush",
+   "count": 18,
+   "area": [
+    -16,
+    -6,
+    16,
+    10
+   ],
+   "keepOut": 4.5,
+   "scale": [
+    0.7,
+    1.2
+   ],
+   "seed": 612
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "name": "open_world_carnival_ferris",
+ "sky": [
+  "#0b0e2e",
+  "#1f2058",
+  "#482a6e"
+ ],
+ "ground": {
+  "color": "#4c5064",
+  "pattern": "cobble",
+  "tile": 1.5
+ },
+ "haze": [
+  "#241e50",
+  16,
+  118
+ ],
+ "sun": {
+  "dir": [
+   -2.8,
+   4.4,
+   -12
+  ],
+  "strength": 2.2,
+  "color": "#ffd896",
+  "range": 34
+ },
+ "ambient": 1.24,
+ "fill": 0.62,
+ "shade": "#26224c",
+ "camera": {
+  "from": [
+   0.3,
+   1.7,
+   7.8
+  ],
+  "to": [
+   -0.3,
+   1.7,
+   6.4
+  ],
+  "look": [
+   0,
+   2.2,
+   -6
+  ],
+  "fov": 52
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "night",
+ "wind": 0.6,
+ "clouds": 0.35,
+ "parts": [
+  {
+   "box": [
+    5.4,
+    0.05,
+    28
+   ],
+   "at": [
+    0,
+    0,
+    -4
+   ],
+   "color": "#646880",
+   "pattern": "tiles",
+   "tile": 1.6
+  },
+  {
+   "use": "ferris_wheel_3d",
+   "at": [
+    0,
+    0,
+    -14.5
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "carnival_booth",
+   "at": [
+    -4.6,
+    0,
+    -3.4
+   ],
+   "turn": 28,
+   "scale": 1.08
+  },
+  {
+   "use": "carnival_booth",
+   "at": [
+    4.8,
+    0,
+    -4
+   ],
+   "turn": -32,
+   "scale": 1.05,
+   "color": "#2d7ce6"
+  },
+  {
+   "use": "cotton_candy_cart",
+   "at": [
+    3.6,
+    0,
+    -0.8
+   ],
+   "turn": -40,
+   "scale": 1.05
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    4.1,
+    -2.2
+   ],
+   "scale": 1.35
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    4.1,
+    -7.4
+   ],
+   "scale": 1.45
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -4.2,
+    0,
+    1.2
+   ],
+   "color": "#2c3448"
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    4.2,
+    0,
+    1.2
+   ],
+   "color": "#2c3448"
+  },
+  {
+   "use": "bench",
+   "at": [
+    -3.4,
+    0,
+    -0.4
+   ],
+   "turn": 70,
+   "color": "#c4743c"
+  },
+  {
+   "use": "fountain",
+   "at": [
+    -6.4,
+    0,
+    -8.5
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    -7.5,
+    0,
+    -5.5
+   ],
+   "scale": 1.45
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    7.6,
+    0,
+    -5.8
+   ],
+   "scale": 1.45
+  },
+  {
+   "use": "tree",
+   "at": [
+    -9.5,
+    0,
+    6
+   ],
+   "scale": 1.5,
+   "color": "#2b4658"
+  },
+  {
+   "use": "tree",
+   "at": [
+    9.5,
+    0,
+    6
+   ],
+   "scale": 1.5,
+   "color": "#2b4658"
+  }
+ ],
+ "scatter": []
+}

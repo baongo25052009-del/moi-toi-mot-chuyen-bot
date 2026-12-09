@@ -1,0 +1,297 @@
+{
+ "name": "open_world_comedy_market",
+ "sky": [
+  "#3373cc",
+  "#6aa4e4",
+  "#c4dcf8"
+ ],
+ "ground": {
+  "color": "#8e8880",
+  "pattern": "cobble",
+  "tile": 1.4
+ },
+ "haze": [
+  "#b8d4f2",
+  24,
+  145
+ ],
+ "sun": {
+  "dir": [
+   4.07,
+   3.44,
+   -9.14
+  ],
+  "strength": 2.9,
+  "color": "#fff3dd",
+  "range": 34
+ },
+ "ambient": 1.45,
+ "fill": 0.62,
+ "shade": "#98a8cc",
+ "camera": {
+  "from": [
+   0.3,
+   1.7,
+   7.6
+  ],
+  "to": [
+   -0.3,
+   1.7,
+   6.2
+  ],
+  "look": [
+   0,
+   1.5,
+   -5
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "town",
+ "wind": 0.8,
+ "clouds": 0.45,
+ "parts": [
+  {
+   "box": [
+    4.4,
+    0.04,
+    34
+   ],
+   "at": [
+    0,
+    0,
+    -6
+   ],
+   "color": "#787470",
+   "pattern": "asphalt",
+   "tile": 1.8
+  },
+  {
+   "use": "fruit_stall_vn",
+   "at": [
+    -3.4,
+    0,
+    -2.4
+   ],
+   "turn": 78
+  },
+  {
+   "use": "fruit_stall_vn",
+   "at": [
+    3.5,
+    0,
+    -3.2
+   ],
+   "turn": -82,
+   "color": "#b86832"
+  },
+  {
+   "use": "market_umbrella_vn",
+   "at": [
+    -3.2,
+    0,
+    1.2
+   ],
+   "color": "#e84a3c"
+  },
+  {
+   "use": "market_umbrella_vn",
+   "at": [
+    3.3,
+    0,
+    0.8
+   ],
+   "color": "#268ce0"
+  },
+  {
+   "use": "hand_cart_vn",
+   "at": [
+    2.8,
+    0,
+    -0.8
+   ],
+   "turn": -32
+  },
+  {
+   "use": "pho_cart",
+   "at": [
+    -3.2,
+    0,
+    -6.2
+   ],
+   "turn": 85
+  },
+  {
+   "use": "plastic_table_vn",
+   "at": [
+    -2.6,
+    0,
+    1.8
+   ],
+   "color": "#2a7cd8"
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    -3.1,
+    0,
+    2.1
+   ],
+   "color": "#e43d32"
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    -2.1,
+    0,
+    2
+   ],
+   "color": "#e43d32"
+  },
+  {
+   "use": "motorbike",
+   "at": [
+    3.4,
+    0,
+    3.2
+   ],
+   "turn": -110,
+   "color": "#d83c34"
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    3.8,
+    -2
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    3.8,
+    -7.2
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -4.6,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    4.6,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -7.2,
+    0,
+    -4
+   ],
+   "turn": 90,
+   "color": "#f0c868"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -7.2,
+    0,
+    4.5
+   ],
+   "turn": 90,
+   "color": "#88c8b4"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    7.2,
+    0,
+    -4
+   ],
+   "turn": -90,
+   "color": "#e89878"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    7.2,
+    0,
+    4.5
+   ],
+   "turn": -90,
+   "color": "#98b8e2"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -3.5,
+    0,
+    -15
+   ],
+   "turn": 0,
+   "color": "#e6ba6e"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    3.8,
+    0,
+    -15.5
+   ],
+   "turn": 0,
+   "color": "#9ac6a8"
+  },
+  {
+   "use": "tree",
+   "at": [
+    -6.5,
+    0,
+    -11.5
+   ],
+   "scale": 1.4
+  },
+  {
+   "use": "tree",
+   "at": [
+    6.8,
+    0,
+    -11.8
+   ],
+   "scale": 1.35
+  },
+  {
+   "use": "tree",
+   "at": [
+    -7,
+    0,
+    12
+   ],
+   "scale": 1.5
+  },
+  {
+   "use": "tree",
+   "at": [
+    7,
+    0,
+    12
+   ],
+   "scale": 1.5
+  }
+ ],
+ "scatter": []
+}

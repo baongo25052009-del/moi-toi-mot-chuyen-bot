@@ -1,0 +1,224 @@
+{
+ "name": "open_world_elevator_13",
+ "sky": [
+  "#060c14",
+  "#10202a",
+  "#18323e"
+ ],
+ "ground": {
+  "color": "#3c4450",
+  "pattern": "marble",
+  "tile": 1.2
+ },
+ "haze": [
+  "#10202a",
+  12,
+  62
+ ],
+ "sun": {
+  "dir": [
+   -2.6,
+   3.6,
+   -8
+  ],
+  "strength": 2.1,
+  "color": "#9ee8f2",
+  "range": 16
+ },
+ "ambient": 1.18,
+ "fill": 0.58,
+ "shade": "#1c2c38",
+ "camera": {
+  "from": [
+   0.2,
+   1.6,
+   7
+  ],
+  "to": [
+   -0.2,
+   1.6,
+   5.8
+  ],
+  "look": [
+   0,
+   1.5,
+   -3.5
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "room",
+ "wind": 0,
+ "clouds": 0,
+ "parts": [
+  {
+   "box": [
+    9.8,
+    3.9,
+    0.3
+   ],
+   "at": [
+    0,
+    0,
+    -3.9
+   ],
+   "color": "#424c58",
+   "pattern": "metal",
+   "tile": 1.2
+  },
+  {
+   "box": [
+    0.3,
+    3.9,
+    14
+   ],
+   "at": [
+    -4.8,
+    0,
+    3
+   ],
+   "color": "#3a4450",
+   "pattern": "metal",
+   "tile": 1.2
+  },
+  {
+   "box": [
+    0.3,
+    3.9,
+    14
+   ],
+   "at": [
+    4.8,
+    0,
+    3
+   ],
+   "color": "#3a4450",
+   "pattern": "metal",
+   "tile": 1.2
+  },
+  {
+   "box": [
+    10,
+    0.24,
+    14.5
+   ],
+   "at": [
+    0,
+    3.86,
+    3
+   ],
+   "color": "#28303a",
+   "pattern": "metal",
+   "tile": 1.4
+  },
+  {
+   "box": [
+    6.8,
+    0.08,
+    0.22
+   ],
+   "at": [
+    0,
+    3.68,
+    -2
+   ],
+   "color": "#9ef6ff",
+   "glow": true
+  },
+  {
+   "box": [
+    6.8,
+    0.08,
+    0.22
+   ],
+   "at": [
+    0,
+    3.68,
+    1.4
+   ],
+   "color": "#9ef6ff",
+   "glow": true
+  },
+  {
+   "use": "elevator_door_steel",
+   "at": [
+    0,
+    0,
+    -3.65
+   ],
+   "scale": 1.08
+  },
+  {
+   "use": "elevator_panel_13",
+   "at": [
+    2.05,
+    0,
+    -3.68
+   ],
+   "scale": 1.08
+  },
+  {
+   "use": "emergency_beacon",
+   "at": [
+    -2.1,
+    2.85,
+    -3.65
+   ],
+   "scale": 0.92
+  },
+  {
+   "use": "mirror_panel_3d",
+   "at": [
+    -4.52,
+    0,
+    -1.4
+   ],
+   "turn": 90,
+   "scale": 1.08
+  },
+  {
+   "use": "mirror_panel_3d",
+   "at": [
+    4.52,
+    0,
+    -1.4
+   ],
+   "turn": -90,
+   "scale": 1.08
+  },
+  {
+   "use": "rug",
+   "at": [
+    0,
+    0.01,
+    0.6
+   ],
+   "scale": 1.25,
+   "color": "#682430"
+  },
+  {
+   "use": "bench",
+   "at": [
+    -3.6,
+    0,
+    2
+   ],
+   "turn": 90,
+   "color": "#5c2a34"
+  },
+  {
+   "use": "plant",
+   "at": [
+    3.6,
+    0,
+    -2.8
+   ],
+   "scale": 1.2
+  }
+ ],
+ "scatter": []
+}

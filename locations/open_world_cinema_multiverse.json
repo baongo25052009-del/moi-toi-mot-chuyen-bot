@@ -1,0 +1,225 @@
+{
+ "name": "open_world_cinema_multiverse",
+ "sky": [
+  "#0c081a",
+  "#1c1238",
+  "#321a52"
+ ],
+ "ground": {
+  "color": "#4e2230",
+  "pattern": "fabric",
+  "tile": 1.4
+ },
+ "haze": [
+  "#1a1030",
+  14,
+  72
+ ],
+ "sun": {
+  "dir": [
+   -2.4,
+   3.4,
+   -8.5
+  ],
+  "strength": 2.2,
+  "color": "#ffd8a4",
+  "range": 18
+ },
+ "ambient": 1.22,
+ "fill": 0.6,
+ "shade": "#261838",
+ "camera": {
+  "from": [
+   0.2,
+   1.65,
+   7.2
+  ],
+  "to": [
+   -0.2,
+   1.65,
+   6
+  ],
+  "look": [
+   0,
+   1.8,
+   -4
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "hall",
+ "wind": 0,
+ "clouds": 0,
+ "parts": [
+  {
+   "box": [
+    11.6,
+    5.2,
+    0.32
+   ],
+   "at": [
+    0,
+    0,
+    -5.2
+   ],
+   "color": "#241830",
+   "pattern": "fabric",
+   "tile": 1.4
+  },
+  {
+   "box": [
+    0.32,
+    5.2,
+    15.5
+   ],
+   "at": [
+    -5.7,
+    0,
+    2.4
+   ],
+   "color": "#2c1a38",
+   "pattern": "fabric",
+   "tile": 1.4
+  },
+  {
+   "box": [
+    0.32,
+    5.2,
+    15.5
+   ],
+   "at": [
+    5.7,
+    0,
+    2.4
+   ],
+   "color": "#2c1a38",
+   "pattern": "fabric",
+   "tile": 1.4
+  },
+  {
+   "box": [
+    11.8,
+    0.28,
+    16
+   ],
+   "at": [
+    0,
+    5.15,
+    2.4
+   ],
+   "color": "#181024"
+  },
+  {
+   "box": [
+    0.1,
+    0.05,
+    11
+   ],
+   "at": [
+    -2.2,
+    0.02,
+    0.6
+   ],
+   "color": "#ffe058",
+   "glow": true
+  },
+  {
+   "box": [
+    0.1,
+    0.05,
+    11
+   ],
+   "at": [
+    2.2,
+    0.02,
+    0.6
+   ],
+   "color": "#ffe058",
+   "glow": true
+  },
+  {
+   "use": "multiverse_screen_3d",
+   "at": [
+    0,
+    0,
+    -4.75
+   ],
+   "scale": 1.08
+  },
+  {
+   "use": "cinema_seats_row",
+   "at": [
+    -3.8,
+    0,
+    -1.2
+   ],
+   "turn": 16,
+   "scale": 0.92
+  },
+  {
+   "use": "cinema_seats_row",
+   "at": [
+    3.8,
+    0,
+    -1.2
+   ],
+   "turn": -16,
+   "scale": 0.92
+  },
+  {
+   "use": "popcorn_stand",
+   "at": [
+    4.2,
+    0,
+    2.2
+   ],
+   "turn": -80,
+   "scale": 0.96
+  },
+  {
+   "use": "wall_sconce",
+   "at": [
+    -5.4,
+    2.6,
+    -2
+   ]
+  },
+  {
+   "use": "wall_sconce",
+   "at": [
+    5.4,
+    2.6,
+    -2
+   ]
+  },
+  {
+   "use": "wall_sconce",
+   "at": [
+    -5.4,
+    2.6,
+    1.4
+   ]
+  },
+  {
+   "use": "wall_sconce",
+   "at": [
+    5.4,
+    2.6,
+    1.4
+   ]
+  },
+  {
+   "use": "ceiling_light",
+   "at": [
+    0,
+    4.92,
+    -0.5
+   ]
+  }
+ ],
+ "scatter": []
+}

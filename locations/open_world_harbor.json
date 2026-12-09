@@ -1,0 +1,264 @@
+{
+ "name": "open_world_harbor",
+ "sky": [
+  "#526ca8",
+  "#d69486",
+  "#ffd494"
+ ],
+ "ground": {
+  "color": "#1d7aa4",
+  "pattern": "water",
+  "tile": 2.6
+ },
+ "haze": [
+  "#e8b896",
+  32,
+  130
+ ],
+ "sun": {
+  "dir": [
+   3.8,
+   2.2,
+   -9
+  ],
+  "strength": 2.7,
+  "color": "#ffc272",
+  "range": 32
+ },
+ "ambient": 1.4,
+ "fill": 0.55,
+ "shade": "#66628c",
+ "camera": {
+  "from": [
+   0.3,
+   2.2,
+   12.2
+  ],
+  "to": [
+   -0.2,
+   2.1,
+   10.6
+  ],
+  "look": [
+   0.2,
+   2.4,
+   -7
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0.55,
+  2.4
+ ],
+ "ambience": "sea",
+ "wind": 0.8,
+ "clouds": 0.45,
+ "parts": [
+  {
+   "box": [
+    32,
+    0.55,
+    9.2
+   ],
+   "at": [
+    0,
+    0,
+    3.8
+   ],
+   "color": "#9c968e",
+   "pattern": "cobble",
+   "tile": 1.5
+  },
+  {
+   "box": [
+    22,
+    0.36,
+    10.5
+   ],
+   "at": [
+    -14,
+    0,
+    -2.8
+   ],
+   "color": "#e6c894",
+   "pattern": "stucco",
+   "tile": 2.2
+  },
+  {
+   "use": "wooden_dock",
+   "at": [
+    -1.4,
+    -0.14,
+    -4.4
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "lighthouse",
+   "at": [
+    3.6,
+    0.1,
+    -12.8
+   ],
+   "scale": 0.92
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    3.6,
+    -0.2,
+    -12
+   ],
+   "scale": 2.1
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    6.4,
+    -0.2,
+    -11.2
+   ],
+   "scale": 1.6
+  },
+  {
+   "use": "sailboat",
+   "at": [
+    -3.4,
+    0.05,
+    -9.2
+   ],
+   "turn": 24,
+   "anim": {
+    "kind": "bobY",
+    "amp": 0.16,
+    "freq": 0.5,
+    "t0": 0,
+    "t1": 1,
+    "loop": true
+   }
+  },
+  {
+   "use": "speedboat",
+   "at": [
+    1.8,
+    0.05,
+    -6.2
+   ],
+   "turn": -18,
+   "anim": {
+    "kind": "bobY",
+    "amp": 0.12,
+    "freq": 0.65,
+    "t0": 0,
+    "t1": 1,
+    "loop": true
+   }
+  },
+  {
+   "use": "crane_hoist",
+   "at": [
+    9.4,
+    0.55,
+    -0.2
+   ],
+   "turn": -125,
+   "scale": 0.92
+  },
+  {
+   "use": "crate",
+   "at": [
+    6.4,
+    0.55,
+    0.4
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "crate",
+   "at": [
+    7.5,
+    0.55,
+    0.2
+   ],
+   "turn": 16,
+   "scale": 0.95
+  },
+  {
+   "use": "cafe_shop",
+   "at": [
+    -8.6,
+    0.55,
+    1.8
+   ],
+   "turn": 38,
+   "color": "#e6c89c"
+  },
+  {
+   "use": "cafe_table_set",
+   "at": [
+    -4.8,
+    0.55,
+    1.4
+   ],
+   "color": "#2d76a8"
+  },
+  {
+   "use": "bench",
+   "at": [
+    2.6,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -6.8,
+    0.36,
+    -3.2
+   ],
+   "turn": 18,
+   "scale": 1.1
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -10.4,
+    0.36,
+    -4.2
+   ],
+   "turn": -40,
+   "scale": 1.05
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    7.2,
+    0.55,
+    -0.4
+   ],
+   "turn": 120,
+   "scale": 1.05
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -3.8,
+    0.55,
+    -0.4
+   ],
+   "turn": 10
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    4.2,
+    0.55,
+    -0.4
+   ],
+   "turn": 170
+  }
+ ],
+ "scatter": []
+}
