@@ -39,7 +39,7 @@ concurrency:
 jobs:
   produce-and-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -81,7 +81,7 @@ jobs:
             public/music
             public/ambience
             public/.audio-version
-          key: beanmen-audio-v3-${{ hashFiles('scripts/gen_audio_assets.py') }}
+          key: beanmen-audio-v4-${{ hashFiles('scripts/gen_audio_assets.py') }}
 
       - name: Run 0-VND Autonomous YouTube Shorts Agent
         env:

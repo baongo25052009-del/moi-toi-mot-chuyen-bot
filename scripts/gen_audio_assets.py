@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX_DIR = os.path.join(ROOT, "public", "sfx")
 MUS_DIR = os.path.join(ROOT, "public", "music")
 AMB_DIR = os.path.join(ROOT, "public", "ambience")
-VERSION = "3"  # bump when the library changes; scripts/make.ts regenerates when public/.audio-version differs
+VERSION = "4"  # bump when the library changes; scripts/make.ts regenerates when public/.audio-version differs
 rng = np.random.default_rng(42)
 
 
@@ -272,6 +272,28 @@ def build_sfx():
     t = t_(1.4)
     S["shimmer"] = mix(*[at(bell(f, 1.1, 0.3) * 0.3, i * 0.11) for i, f in enumerate([1568, 2093, 2637, 3136])], hp(noise(1.4), 6000) * np.sin(np.pi * t / 1.4) ** 2 * 0.12)
     S["birds"] = mix(*[at(tweet(rng.uniform(2600, 4200)) * 0.6, d) for d in (0.0, 0.55, 1.2)])
+    # camera shutter + animal cues declared in src/catalog.ts SFX
+    click1 = mix(
+        hp(noise(0.035), 2600) * env(int(SR * 0.035), 0.0005, 0.012, 5.0),
+        sweep(1900, 620, 0.025) * env(int(SR * 0.025), 0.0005, 0.010, 4.0) * 0.5,
+    )
+    click2 = mix(
+        hp(noise(0.045), 1800) * env(int(SR * 0.045), 0.0005, 0.016, 4.5) * 0.85,
+        sweep(1400, 460, 0.035) * env(int(SR * 0.035), 0.0005, 0.014, 4.0) * 0.45,
+    )
+    S["shutter"] = mix(click1, at(click2, 0.055))
+    t_m = t_(0.48)
+    f_m = 480 + 300 * np.sin(np.pi * (t_m / 0.48) ** 0.75) - 60 * (t_m / 0.48)
+    ph_m = 2 * np.pi * np.cumsum(f_m) / SR
+    S["meow"] = lp_fast(
+        np.sin(ph_m) * 0.65 + np.sin(2 * ph_m) * 0.30 + np.sin(3 * ph_m) * 0.12,
+        2200,
+    ) * (np.maximum(0.0, np.sin(np.pi * t_m / 0.48)) ** 0.7)
+    S["bark"] = mix(
+        lp_fast(sweep(320, 140, 0.16, "saw") * 0.7 + sweep(640, 260, 0.16) * 0.35, 1600)
+        * env(int(SR * 0.16), 0.006, 0.09, 3.5),
+        hp(lp_fast(noise(0.11), 2200), 350) * env(int(SR * 0.11), 0.003, 0.05, 4.0) * 0.45,
+    )
     os.makedirs(SFX_DIR, exist_ok=True)
     for name, x in S.items():
         save(os.path.join(SFX_DIR, f"{name}.wav"), fade(norm(x, 0.85)))

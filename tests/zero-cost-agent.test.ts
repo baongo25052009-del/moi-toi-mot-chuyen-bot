@@ -4,9 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { StorySchema } from "../src/schema";
-import { PROPS } from "../src/catalog";
+import { AMBIENCE, MUSIC, PROPS, SFX } from "../src/catalog";
 import { buildTimeline } from "../src/timeline";
 import { loadLibrary } from "../scripts/location-lib";
+import { AUDIO_VERSION } from "../scripts/prepare";
 import { ALL_100_EPISODES } from "../scripts/script-bank-100";
 import { auditStoryAudio, NIGHT_MOODY_BLACKLIST_SFX, NIGHT_MOODY_TRAP_FX } from "../scripts/autopilot/sound-and-publish-gate";
 import { generateSrt } from "../scripts/autopilot/srt";
@@ -200,3 +201,20 @@ test("zero-cost-agent: pickSmartPeakSlotVN ignores skip-upload entries without v
   assert.equal(slot.dateKey, "2026-12-10", "Skip-upload entry without videoId must not block 2026-12-10");
   assert.equal(slot.vnIso, "2026-12-10T19:00:00+07:00");
 });
+
+test("zero-cost-agent: every catalog SFX, AMBIENCE, and MUSIC has a generator in gen_audio_assets.py and matching AUDIO_VERSION", () => {
+  const py = fs.readFileSync(path.join(ROOT, "scripts/gen_audio_assets.py"), "utf8");
+  const verMatch = py.match(/^VERSION\s*=\s*"([^"]+)"/m);
+  assert.ok(verMatch, "gen_audio_assets.py must declare VERSION");
+  assert.equal(verMatch[1], AUDIO_VERSION, `gen_audio_assets.py VERSION (${verMatch[1]}) must equal prepare.ts AUDIO_VERSION (${AUDIO_VERSION})`);
+
+  const missingSfx = SFX.filter((s) => !py.includes(`S["${s}"]`) && !py.includes(`S['${s}']`));
+  assert.deepEqual(missingSfx, [], `Missing SFX generators in gen_audio_assets.py: ${missingSfx.join(", ")}`);
+
+  const missingAmb = AMBIENCE.filter((a) => !py.includes(`A["${a}"]`) && !py.includes(`A['${a}']`));
+  assert.deepEqual(missingAmb, [], `Missing AMBIENCE generators in gen_audio_assets.py: ${missingAmb.join(", ")}`);
+
+  const missingMus = MUSIC.filter((m) => m !== "none" && !py.includes(`"${m}"`) && !py.includes(`'${m}'`));
+  assert.deepEqual(missingMus, [], `Missing MUSIC generators in gen_audio_assets.py: ${missingMus.join(", ")}`);
+});
+

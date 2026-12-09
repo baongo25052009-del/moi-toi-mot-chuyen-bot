@@ -14,7 +14,7 @@ import { loadLibrary } from "./location-lib";
 export const root = path.resolve(import.meta.dirname, "..");
 export const python = process.platform === "win32" ? "python" : "python3";
 /** Must equal VERSION in scripts/gen_audio_assets.py. A different stamp on disk means the sound library is rebuilt. */
-export const AUDIO_VERSION = "3";
+export const AUDIO_VERSION = "4";
 
 export type Prepared = {
   story: Story; slug: string; outDir: string; timeline: Timeline; uses3d: boolean;
@@ -32,6 +32,10 @@ export const ensureSounds = (log: (s: string) => void) => {
   if (have === AUDIO_VERSION && need.every((f) => fs.existsSync(path.join(root, "public", f)))) return;
   log(have ? "sound library is out of date: rebuilding it (about 10 seconds)…" : "sound library missing: generating it (one time, about 10 seconds)…");
   execFileSync(python, [path.join(root, "scripts/gen_audio_assets.py")], { stdio: "inherit" });
+  const stillMissing = need.filter((f) => !fs.existsSync(path.join(root, "public", f)));
+  if (stillMissing.length) {
+    throw new Error(`Sound library incomplete after gen_audio_assets.py — missing: ${stillMissing.join(", ")}`);
+  }
 };
 
 export const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "story";

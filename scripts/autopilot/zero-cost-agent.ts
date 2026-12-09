@@ -882,7 +882,7 @@ function extractJsonObject(raw: string): string {
 }
 
 async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
-  const models = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash"];
+  const models = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
   let lastErr = "unknown";
 
   for (let round = 1; round <= 2; round++) {
