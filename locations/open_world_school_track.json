@@ -1,0 +1,183 @@
+{
+ "name": "open_world_school_track",
+ "sky": [
+  "#2c74d8",
+  "#68b2f0",
+  "#d4ecff"
+ ],
+ "ground": {
+  "color": "#4e9e4c",
+  "pattern": "grass",
+  "tile": 2.2
+ },
+ "haze": [
+  "#bce0f8",
+  24,
+  148
+ ],
+ "sun": {
+  "dir": [
+   -3.4,
+   6.2,
+   -12.5
+  ],
+  "strength": 3,
+  "color": "#fff3d6",
+  "range": 36
+ },
+ "ambient": 1.48,
+ "fill": 0.64,
+ "shade": "#7c9ac8",
+ "camera": {
+  "from": [
+   0.3,
+   1.65,
+   7.6
+  ],
+  "to": [
+   -0.3,
+   1.65,
+   6.2
+  ],
+  "look": [
+   0,
+   1.5,
+   -5
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "field",
+ "wind": 0.8,
+ "clouds": 0.48,
+ "parts": [
+  {
+   "use": "track_lanes_3d",
+   "at": [
+    0,
+    0.01,
+    -4
+   ]
+  },
+  {
+   "use": "school_bleachers",
+   "at": [
+    -6.8,
+    0,
+    -3.5
+   ],
+   "turn": 90,
+   "scale": 1.05
+  },
+  {
+   "use": "scoreboard_3d",
+   "at": [
+    0,
+    0,
+    -11.5
+   ],
+   "scale": 1.25
+  },
+  {
+   "use": "vending_machine",
+   "at": [
+    5.4,
+    0,
+    -2.4
+   ],
+   "turn": -75,
+   "color": "#2d7ce6"
+  },
+  {
+   "use": "bench",
+   "at": [
+    5,
+    0,
+    0.4
+   ],
+   "turn": -90,
+   "color": "#d88a38"
+  },
+  {
+   "use": "apartment_block",
+   "at": [
+    -10.5,
+    0,
+    -18.5
+   ],
+   "turn": 16,
+   "scale": 1.05,
+   "color": "#f2dec0"
+  },
+  {
+   "use": "apartment_block",
+   "at": [
+    10.5,
+    0,
+    -18.5
+   ],
+   "turn": -16,
+   "scale": 1.05,
+   "color": "#f0e4cc"
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    -6.4,
+    0,
+    -10.5
+   ],
+   "scale": 1.5
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    6.6,
+    0,
+    -10.5
+   ],
+   "scale": 1.5
+  },
+  {
+   "use": "tree",
+   "at": [
+    -9.2,
+    0,
+    -6
+   ],
+   "scale": 1.6
+  },
+  {
+   "use": "tree",
+   "at": [
+    9.2,
+    0,
+    -6
+   ],
+   "scale": 1.6
+  },
+  {
+   "use": "tree",
+   "at": [
+    -8.5,
+    0,
+    6.5
+   ],
+   "scale": 1.5
+  },
+  {
+   "use": "tree",
+   "at": [
+    8.5,
+    0,
+    6.5
+   ],
+   "scale": 1.5
+  }
+ ],
+ "scatter": []
+}

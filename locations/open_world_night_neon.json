@@ -1,0 +1,362 @@
+{
+ "name": "open_world_night_neon",
+ "sky": [
+  "#0a0720",
+  "#18103c",
+  "#32185c"
+ ],
+ "ground": {
+  "color": "#262836",
+  "pattern": "asphalt",
+  "tile": 2
+ },
+ "haze": [
+  "#1a123a",
+  18,
+  84
+ ],
+ "sun": {
+  "dir": [
+   -4,
+   3,
+   -8.6
+  ],
+  "strength": 2.1,
+  "color": "#88dcff",
+  "range": 28
+ },
+ "ambient": 0.9,
+ "fill": 0.45,
+ "shade": "#1b1438",
+ "camera": {
+  "from": [
+   0,
+   1.85,
+   11.4
+  ],
+  "to": [
+   0.2,
+   1.85,
+   9.6
+  ],
+  "look": [
+   0,
+   2.2,
+   -6
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  2
+ ],
+ "ambience": "night",
+ "wind": 0.35,
+ "clouds": 0.25,
+ "parts": [
+  {
+   "box": [
+    28,
+    0.14,
+    7.2
+   ],
+   "at": [
+    0,
+    0,
+    -4.4
+   ],
+   "color": "#323446",
+   "pattern": "tiles",
+   "tile": 1.2
+  },
+  {
+   "box": [
+    28,
+    0.16,
+    0.26
+   ],
+   "at": [
+    0,
+    0,
+    -0.8
+   ],
+   "color": "#545870"
+  },
+  {
+   "box": [
+    28,
+    0.14,
+    3.6
+   ],
+   "at": [
+    0,
+    0,
+    7.6
+   ],
+   "color": "#323446",
+   "pattern": "tiles",
+   "tile": 1.2
+  },
+  {
+   "box": [
+    0.62,
+    0.025,
+    6.2
+   ],
+   "at": [
+    -3.8,
+    0.015,
+    2.6
+   ],
+   "color": "#c2c6d8",
+   "repeat": {
+    "count": 5,
+    "step": [
+     0.95,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "use": "police_car",
+   "at": [
+    -12,
+    0.02,
+    1.2
+   ],
+   "anim": {
+    "kind": "slideX",
+    "dx": 26,
+    "t0": 0,
+    "t1": 7.2,
+    "loop": true
+   }
+  },
+  {
+   "use": "taxi",
+   "at": [
+    13,
+    0.02,
+    4
+   ],
+   "turn": 180,
+   "anim": {
+    "kind": "slideX",
+    "dx": -26,
+    "t0": 0,
+    "t1": 8.4,
+    "loop": true
+   }
+  },
+  {
+   "use": "motorbike",
+   "at": [
+    -4.2,
+    0.14,
+    -1.6
+   ],
+   "turn": 24,
+   "color": "#38a8ff"
+  },
+  {
+   "use": "convenience_store",
+   "at": [
+    -6.4,
+    0.14,
+    -5.8
+   ],
+   "turn": 12
+  },
+  {
+   "use": "noodle_stall",
+   "at": [
+    1.6,
+    0.14,
+    -3.2
+   ],
+   "turn": -12
+  },
+  {
+   "use": "cafe_shop",
+   "at": [
+    7.6,
+    0.14,
+    -5.4
+   ],
+   "turn": -18
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -13.2,
+    0.14,
+    -3.6
+   ],
+   "turn": 28,
+   "color": "#766a88"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    13.6,
+    0.14,
+    -3.4
+   ],
+   "turn": -28,
+   "color": "#687a96"
+  },
+  {
+   "use": "billboard_sign",
+   "at": [
+    -2.8,
+    0.14,
+    -7.8
+   ],
+   "color": "#ff44b8"
+  },
+  {
+   "use": "billboard_sign",
+   "at": [
+    4.2,
+    0.14,
+    -8.2
+   ],
+   "color": "#38e8ff"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -12.5,
+    0,
+    -21
+   ],
+   "color": "#1d2648"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -2.2,
+    0,
+    -25
+   ],
+   "color": "#261e4e"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    8.4,
+    0,
+    -22
+   ],
+   "color": "#1c2c4c"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    18,
+    0,
+    -19
+   ],
+   "color": "#221c44"
+  },
+  {
+   "use": "vending_machine",
+   "at": [
+    -2.8,
+    0.14,
+    -4
+   ],
+   "color": "#d84468"
+  },
+  {
+   "use": "vending_machine",
+   "at": [
+    -1.5,
+    0.14,
+    -4
+   ],
+   "color": "#3476c8"
+  },
+  {
+   "use": "phone_booth",
+   "at": [
+    5.4,
+    0.14,
+    -2.2
+   ]
+  },
+  {
+   "use": "atm_kiosk",
+   "at": [
+    -9.2,
+    0.14,
+    -3.6
+   ],
+   "turn": 15
+  },
+  {
+   "use": "traffic_light",
+   "at": [
+    -5.2,
+    0.14,
+    -1
+   ],
+   "turn": -90
+  },
+  {
+   "use": "traffic_light",
+   "at": [
+    5.6,
+    0.14,
+    -1
+   ],
+   "turn": 90
+  },
+  {
+   "use": "construction_barrier",
+   "at": [
+    -8.6,
+    0.02,
+    1.4
+   ],
+   "turn": 18
+  },
+  {
+   "use": "traffic_cone",
+   "at": [
+    -7.4,
+    0.02,
+    1.6
+   ]
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -2.4,
+    0.14,
+    -1
+   ],
+   "turn": 90
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    3.2,
+    0.14,
+    -1
+   ],
+   "turn": -90
+  },
+  {
+   "use": "street_lantern_row",
+   "at": [
+    0,
+    0.14,
+    -2.4
+   ]
+  }
+ ],
+ "scatter": []
+}

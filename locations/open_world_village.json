@@ -1,0 +1,308 @@
+{
+ "name": "open_world_village",
+ "sky": [
+  "#4688d6",
+  "#88bef0",
+  "#d4e8f8"
+ ],
+ "terrain": {
+  "colors": [
+   "#5c9c42",
+   "#6ead4c",
+   "#7cb856",
+   "#4e8a3a"
+  ],
+  "height": 9,
+  "flat": 10,
+  "rise": 26,
+  "noise": 0.024,
+  "cell": 3.5,
+  "size": 220,
+  "seed": 7
+ },
+ "haze": [
+  "#c6dcf0",
+  36,
+  130
+ ],
+ "sun": {
+  "dir": [
+   4.8,
+   3.4,
+   -8.4
+  ],
+  "strength": 2.5,
+  "color": "#fff0d0",
+  "range": 34
+ },
+ "ambient": 1.5,
+ "fill": 0.55,
+ "shade": "#92aed8",
+ "camera": {
+  "from": [
+   0.2,
+   1.9,
+   11.2
+  ],
+  "to": [
+   -0.2,
+   1.9,
+   9.6
+  ],
+  "look": [
+   0,
+   2,
+   -6
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  2
+ ],
+ "ambience": "field",
+ "wind": 0.75,
+ "clouds": 0.45,
+ "parts": [
+  {
+   "box": [
+    4.6,
+    0.05,
+    28
+   ],
+   "at": [
+    0,
+    0.01,
+    -4
+   ],
+   "color": "#b8ae9c",
+   "pattern": "cobble",
+   "tile": 1.3
+  },
+  {
+   "box": [
+    14,
+    0.05,
+    4.2
+   ],
+   "at": [
+    0,
+    0.01,
+    2
+   ],
+   "color": "#b8ae9c",
+   "pattern": "cobble",
+   "tile": 1.3
+  },
+  {
+   "use": "pagoda_gate",
+   "at": [
+    0,
+    0,
+    -5.2
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "windmill_big",
+   "at": [
+    -3.8,
+    0,
+    -12.6
+   ],
+   "turn": 20
+  },
+  {
+   "use": "wooden_cabin",
+   "at": [
+    4.2,
+    0,
+    -11
+   ],
+   "turn": -24
+  },
+  {
+   "use": "wooden_cabin",
+   "at": [
+    -8.2,
+    0,
+    -1.6
+   ],
+   "turn": 55,
+   "color": "#9c6c46"
+  },
+  {
+   "use": "medieval_tower",
+   "at": [
+    9.4,
+    0,
+    -17.5
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "market_stall",
+   "at": [
+    4.8,
+    0,
+    -0.8
+   ],
+   "turn": -32
+  },
+  {
+   "use": "campfire_3d",
+   "at": [
+    -4.2,
+    0,
+    0.8
+   ]
+  },
+  {
+   "use": "bench",
+   "at": [
+    -4.2,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "use": "bicycle",
+   "at": [
+    3.2,
+    0,
+    0.8
+   ],
+   "turn": -40
+  },
+  {
+   "use": "picket_fence",
+   "at": [
+    -5.8,
+    0,
+    4
+   ],
+   "repeat": {
+    "count": 4,
+    "step": [
+     -2.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "use": "picket_fence",
+   "at": [
+    5.8,
+    0,
+    4
+   ],
+   "repeat": {
+    "count": 4,
+    "step": [
+     2.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "use": "autumn_tree",
+   "at": [
+    -4.6,
+    0,
+    -5.6
+   ],
+   "scale": 1.2
+  },
+  {
+   "use": "tree",
+   "at": [
+    4.8,
+    0,
+    -5.4
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "tree",
+   "at": [
+    -10.5,
+    0,
+    -7.8
+   ],
+   "scale": 1.3
+  },
+  {
+   "use": "sakura_tree",
+   "at": [
+    10.8,
+    0,
+    -3.5
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -9.2,
+    0,
+    2.4
+   ],
+   "scale": 0.9
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -2.8,
+    0,
+    -2.2
+   ],
+   "turn": 15
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    2.8,
+    0,
+    -2.2
+   ],
+   "turn": 165
+  }
+ ],
+ "scatter": [
+  {
+   "use": "flower",
+   "count": 120,
+   "area": [
+    -18,
+    -16,
+    18,
+    12
+   ],
+   "keepOut": 3.5,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "seed": 33
+  },
+  {
+   "use": "bush",
+   "count": 24,
+   "area": [
+    -22,
+    -18,
+    22,
+    8
+   ],
+   "keepOut": 7,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "seed": 44
+  }
+ ]
+}

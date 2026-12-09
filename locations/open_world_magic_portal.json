@@ -1,0 +1,284 @@
+{
+ "name": "open_world_magic_portal",
+ "sky": [
+  "#100c36",
+  "#263274",
+  "#32788a"
+ ],
+ "ground": {
+  "color": "#484c6c",
+  "pattern": "cobble",
+  "tile": 1.4
+ },
+ "haze": [
+  "#243466",
+  16,
+  108
+ ],
+ "sun": {
+  "dir": [
+   -2.4,
+   4.6,
+   -11
+  ],
+  "strength": 2.8,
+  "color": "#a8ecff",
+  "range": 32
+ },
+ "ambient": 1.25,
+ "fill": 0.62,
+ "shade": "#2c285e",
+ "camera": {
+  "from": [
+   0.3,
+   1.8,
+   8
+  ],
+  "to": [
+   -0.3,
+   1.8,
+   6.4
+  ],
+  "look": [
+   0,
+   2,
+   -5
+  ],
+  "fov": 52
+ },
+ "stage": [
+  0,
+  0,
+  1.8
+ ],
+ "ambience": "field",
+ "wind": 1.1,
+ "clouds": 0.45,
+ "parts": [
+  {
+   "cyl": [
+    5.6,
+    6,
+    0.14
+   ],
+   "seg": 24,
+   "at": [
+    0,
+    0,
+    -1
+   ],
+   "color": "#5c6088",
+   "pattern": "marble",
+   "tile": 1.8
+  },
+  {
+   "use": "magic_portal_ring",
+   "at": [
+    0,
+    0.14,
+    -5
+   ],
+   "scale": 1.22
+  },
+  {
+   "use": "rune_pillar",
+   "at": [
+    -4.2,
+    0,
+    -3.6
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "rune_pillar",
+   "at": [
+    4.2,
+    0,
+    -3.6
+   ],
+   "scale": 1.05
+  },
+  {
+   "use": "rune_pillar",
+   "at": [
+    -5.8,
+    0,
+    1.6
+   ],
+   "scale": 0.95
+  },
+  {
+   "use": "rune_pillar",
+   "at": [
+    5.8,
+    0,
+    1.6
+   ],
+   "scale": 0.95
+  },
+  {
+   "use": "floating_crystal",
+   "at": [
+    -2.8,
+    0.14,
+    -2.2
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "floating_crystal",
+   "at": [
+    2.8,
+    0.14,
+    -2.2
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "magic_altar",
+   "at": [
+    3.2,
+    0.14,
+    0.4
+   ],
+   "scale": 0.95
+  },
+  {
+   "use": "floating_lantern",
+   "at": [
+    -2.4,
+    2.8,
+    -1.6
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "floating_lantern",
+   "at": [
+    2.4,
+    3,
+    -1.8
+   ],
+   "scale": 1.1
+  },
+  {
+   "use": "crystal_cluster",
+   "at": [
+    -6.5,
+    0,
+    -7.5
+   ],
+   "scale": 2.2,
+   "color": "#62f4ff"
+  },
+  {
+   "use": "crystal_cluster",
+   "at": [
+    6.8,
+    0,
+    -7.2
+   ],
+   "scale": 2.4,
+   "color": "#b668ff"
+  },
+  {
+   "use": "crystal_cluster",
+   "at": [
+    -8.2,
+    0,
+    4.5
+   ],
+   "scale": 1.8,
+   "color": "#58ffd8"
+  },
+  {
+   "use": "crystal_cluster",
+   "at": [
+    8.4,
+    0,
+    4.8
+   ],
+   "scale": 1.9,
+   "color": "#a86eff"
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -12,
+    0,
+    -14
+   ],
+   "scale": 3.2
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    12,
+    0,
+    -15
+   ],
+   "scale": 3.4
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    0,
+    0,
+    -22
+   ],
+   "scale": 4
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -14,
+    0,
+    12
+   ],
+   "scale": 3
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    14,
+    0,
+    12
+   ],
+   "scale": 3
+  }
+ ],
+ "scatter": [
+  {
+   "use": "crystal_cluster",
+   "count": 24,
+   "area": [
+    -26,
+    -24,
+    26,
+    20
+   ],
+   "keepOut": 6.5,
+   "scale": [
+    0.8,
+    1.8
+   ],
+   "seed": 303
+  },
+  {
+   "use": "rock",
+   "count": 32,
+   "area": [
+    -28,
+    -26,
+    28,
+    20
+   ],
+   "keepOut": 6,
+   "scale": [
+    0.7,
+    1.8
+   ],
+   "seed": 404
+  }
+ ]
+}

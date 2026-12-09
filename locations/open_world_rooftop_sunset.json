@@ -1,0 +1,213 @@
+{
+ "sky": [
+  "#2e225c",
+  "#ba5a7a",
+  "#ff8462"
+ ],
+ "ground": {
+  "color": "#7c7a86",
+  "pattern": "concrete",
+  "tile": 1.8
+ },
+ "haze": [
+  "#d67074",
+  20,
+  125
+ ],
+ "sun": {
+  "dir": [
+   -2.2,
+   2.6,
+   -11.5
+  ],
+  "strength": 3.4,
+  "color": "#ff9e5e",
+  "range": 28
+ },
+ "ambient": 1.15,
+ "fill": 0.55,
+ "shade": "#4e345c",
+ "camera": {
+  "from": [
+   0.2,
+   1.75,
+   7.2
+  ],
+  "to": [
+   -0.2,
+   1.75,
+   6.0
+  ],
+  "look": [
+   0,
+   2.55,
+   -6
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "field",
+ "wind": 1.0,
+ "clouds": 0.68,
+ "parts": [
+  {
+   "use": "rooftop_fence",
+   "at": [
+    -4.0,
+    0,
+    -4.6
+   ]
+  },
+  {
+   "use": "rooftop_fence",
+   "at": [
+    0,
+    0,
+    -4.6
+   ]
+  },
+  {
+   "use": "rooftop_fence",
+   "at": [
+    4.0,
+    0,
+    -4.6
+   ]
+  },
+  {
+   "use": "rooftop_fence",
+   "at": [
+    -6.0,
+    0,
+    -0.6
+   ],
+   "turn": 90
+  },
+  {
+   "use": "rooftop_fence",
+   "at": [
+    6.0,
+    0,
+    -0.6
+   ],
+   "turn": 90
+  },
+  {
+   "use": "water_tower",
+   "at": [
+    -3.6,
+    0,
+    -2.8
+   ]
+  },
+  {
+   "use": "rooftop_hvac",
+   "at": [
+    3.5,
+    0,
+    -2.5
+   ],
+   "turn": -15
+  },
+  {
+   "use": "antenna_spire",
+   "at": [
+    4.6,
+    0,
+    -3.8
+   ]
+  },
+  {
+   "use": "bench",
+   "at": [
+    -1.8,
+    0,
+    -3.5
+   ],
+   "turn": 10
+  },
+  {
+   "use": "vending_machine",
+   "at": [
+    4.2,
+    0,
+    0.8
+   ],
+   "turn": -90,
+   "color": "#3898e0"
+  },
+  {
+   "use": "plant",
+   "at": [
+    -3.8,
+    0,
+    1.2
+   ]
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -17,
+    -18,
+    -32
+   ],
+   "scale": 1.15,
+   "color": "#3c325e"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -10.5,
+    -21,
+    -38
+   ],
+   "scale": 1.05,
+   "color": "#483a6c"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    -5.2,
+    -25.5,
+    -48
+   ],
+   "scale": 0.95,
+   "color": "#584274"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    6.0,
+    -25.0,
+    -46
+   ],
+   "scale": 0.98,
+   "color": "#544070"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    11.5,
+    -20.5,
+    -36
+   ],
+   "scale": 1.1,
+   "color": "#443666"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    18.0,
+    -17.5,
+    -30
+   ],
+   "scale": 1.2,
+   "color": "#382e58"
+  }
+ ],
+ "name": "open_world_rooftop_sunset"
+}

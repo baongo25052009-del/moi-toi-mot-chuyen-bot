@@ -1,0 +1,378 @@
+{
+ "sky": [
+  "#080d24",
+  "#171f48",
+  "#2d285c"
+ ],
+ "ground": {
+  "color": "#383b4a",
+  "pattern": "asphalt",
+  "tile": 1.6
+ },
+ "haze": [
+  "#161a36",
+  14,
+  72
+ ],
+ "sun": {
+  "dir": [
+   2.42,
+   3.44,
+   -9.7
+  ],
+  "strength": 1.8,
+  "color": "#9ec0ff",
+  "range": 22
+ },
+ "ambient": 0.95,
+ "fill": 0.45,
+ "shade": "#1d2240",
+ "camera": {
+  "from": [
+   0.1,
+   1.72,
+   7.6
+  ],
+  "to": [
+   -0.1,
+   1.72,
+   6.4
+  ],
+  "look": [
+   0,
+   1.65,
+   -4.5
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "night",
+ "wind": 0.4,
+ "clouds": 0.35,
+ "parts": [
+  {
+   "box": [
+    3.0,
+    0.14,
+    34
+   ],
+   "at": [
+    -5.2,
+    0,
+    -2
+   ],
+   "color": "#7b7880",
+   "pattern": "tiles",
+   "tile": 1.1
+  },
+  {
+   "box": [
+    3.0,
+    0.14,
+    34
+   ],
+   "at": [
+    5.2,
+    0,
+    -2
+   ],
+   "color": "#7b7880",
+   "pattern": "tiles",
+   "tile": 1.1
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -6.4,
+    0,
+    -3.5
+   ],
+   "turn": 90,
+   "color": "#d8b482"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -6.4,
+    0,
+    -11.5
+   ],
+   "turn": 90,
+   "color": "#8ab09c"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -6.4,
+    0,
+    4.5
+   ],
+   "turn": 90,
+   "color": "#c89078"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    6.4,
+    0,
+    -3.5
+   ],
+   "turn": -90,
+   "color": "#c6a47e"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    6.4,
+    0,
+    -11.5
+   ],
+   "turn": -90,
+   "color": "#98a4be"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    6.4,
+    0,
+    4.5
+   ],
+   "turn": -90,
+   "color": "#d4a674"
+  },
+  {
+   "use": "neon_pho_sign",
+   "at": [
+    -3.85,
+    2.2,
+    -2.2
+   ],
+   "turn": 12
+  },
+  {
+   "use": "neon_cafe_sign",
+   "at": [
+    3.85,
+    2.2,
+    -3.2
+   ],
+   "turn": -12
+  },
+  {
+   "use": "ac_unit",
+   "at": [
+    -3.95,
+    3.2,
+    -5.8
+   ],
+   "turn": 90
+  },
+  {
+   "use": "ac_unit",
+   "at": [
+    3.95,
+    3.4,
+    -6.5
+   ],
+   "turn": -90
+  },
+  {
+   "use": "pho_cart",
+   "at": [
+    -2.35,
+    0.14,
+    -4.6
+   ],
+   "turn": 16
+  },
+  {
+   "use": "plastic_table_vn",
+   "at": [
+    2.25,
+    0.14,
+    -3.6
+   ]
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    1.65,
+    0.14,
+    -3.6
+   ],
+   "color": "#d83830"
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    2.85,
+    0.14,
+    -3.6
+   ],
+   "color": "#2868c8"
+  },
+  {
+   "use": "plastic_table_vn",
+   "at": [
+    2.35,
+    0.14,
+    -6.6
+   ]
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    1.8,
+    0.14,
+    -6.6
+   ],
+   "color": "#2868c8"
+  },
+  {
+   "use": "plastic_stool",
+   "at": [
+    2.9,
+    0.14,
+    -6.6
+   ],
+   "color": "#d83830"
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    4.4,
+    -2.5
+   ]
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    4.5,
+    -7.8
+   ]
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    4.6,
+    -13.2
+   ]
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    -3.6,
+    0.14,
+    -0.5
+   ],
+   "turn": 90
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    3.6,
+    0.14,
+    -8.5
+   ],
+   "turn": -90
+  },
+  {
+   "use": "plant",
+   "at": [
+    -3.5,
+    0.14,
+    -2.0
+   ]
+  },
+  {
+   "use": "plant",
+   "at": [
+    3.5,
+    0.14,
+    -1.6
+   ]
+  },
+  {
+   "use": "motorbike",
+   "at": [
+    0.15,
+    0,
+    -14
+   ],
+   "turn": 0,
+   "color": "#e03838",
+   "anim": {
+    "kind": "slideZ",
+    "dz": 26,
+    "t0": 0,
+    "t1": 7.5,
+    "loop": true
+   }
+  },
+  {
+   "use": "motorbike",
+   "at": [
+    -3.1,
+    0.14,
+    -7.8
+   ],
+   "turn": 72,
+   "color": "#2b78c8"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    -2.6,
+    0,
+    -18.5
+   ],
+   "turn": 12,
+   "color": "#c9a074"
+  },
+  {
+   "use": "vietnam_shophouse",
+   "at": [
+    3.4,
+    0,
+    -19.5
+   ],
+   "turn": -14,
+   "color": "#89a4b0"
+  },
+  {
+   "use": "lantern_string",
+   "at": [
+    0,
+    3.6,
+    -13.0
+   ]
+  },
+  {
+   "use": "streetlamp",
+   "at": [
+    3.1,
+    0,
+    -13.8
+   ],
+   "turn": -90
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    0.5,
+    -6,
+    -46
+   ],
+   "scale": 0.9,
+   "color": "#1e2748"
+  }
+ ],
+ "name": "open_world_vietnam_alley"
+}

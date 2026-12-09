@@ -1,0 +1,285 @@
+{
+ "name": "open_world_livingroom",
+ "sky": [
+  "#4c86d4",
+  "#8ebef0",
+  "#dcebf8"
+ ],
+ "ground": {
+  "color": "#a47a52",
+  "pattern": "planks",
+  "tile": 1.4
+ },
+ "sun": {
+  "dir": [
+   -3.2,
+   3,
+   -8.5
+  ],
+  "strength": 2.3,
+  "color": "#fff0d4",
+  "range": 16
+ },
+ "ambient": 1.35,
+ "fill": 0.55,
+ "shade": "#7c88a8",
+ "camera": {
+  "from": [
+   0.2,
+   1.55,
+   7.2
+  ],
+  "to": [
+   -0.2,
+   1.55,
+   6
+  ],
+  "look": [
+   0,
+   1.2,
+   -3
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "room",
+ "wind": 0,
+ "clouds": 0.25,
+ "parts": [
+  {
+   "wall": [
+    9.6,
+    3.4,
+    0.26
+   ],
+   "holes": [
+    [
+     -2,
+     0.95,
+     2.8,
+     1.75
+    ]
+   ],
+   "at": [
+    0,
+    0,
+    -3.5
+   ],
+   "color": "#e8dfd2",
+   "pattern": "stucco",
+   "tile": 1.8
+  },
+  {
+   "box": [
+    0.26,
+    3.4,
+    14
+   ],
+   "at": [
+    -4.7,
+    0,
+    3.5
+   ],
+   "color": "#dcd2c4",
+   "pattern": "stucco",
+   "tile": 1.8
+  },
+  {
+   "box": [
+    0.26,
+    3.4,
+    14
+   ],
+   "at": [
+    4.7,
+    0,
+    3.5
+   ],
+   "color": "#dcd2c4",
+   "pattern": "stucco",
+   "tile": 1.8
+  },
+  {
+   "box": [
+    9.8,
+    0.2,
+    16
+   ],
+   "at": [
+    0,
+    3.38,
+    3.5
+   ],
+   "color": "#f0ece4",
+   "pattern": "tiles",
+   "tile": 1.4
+  },
+  {
+   "use": "window_frame",
+   "at": [
+    -2,
+    0.95,
+    -3.5
+   ],
+   "scale": 1.25
+  },
+  {
+   "use": "apartment_block",
+   "at": [
+    -4.2,
+    -1.5,
+    -16
+   ],
+   "color": "#c2b6a8"
+  },
+  {
+   "use": "skyscraper",
+   "at": [
+    2.5,
+    -2.5,
+    -24
+   ],
+   "color": "#365682"
+  },
+  {
+   "box": [
+    4.4,
+    0.025,
+    2.8
+   ],
+   "at": [
+    0,
+    0.005,
+    0.2
+   ],
+   "color": "#4e6d88",
+   "pattern": "fabric",
+   "tile": 0.6
+  },
+  {
+   "box": [
+    3.9,
+    0.03,
+    2.3
+   ],
+   "at": [
+    0,
+    0.008,
+    0.2
+   ],
+   "color": "#d8ceb8",
+   "pattern": "fabric",
+   "tile": 0.6
+  },
+  {
+   "use": "fireplace",
+   "at": [
+    0.95,
+    0,
+    -3.05
+   ]
+  },
+  {
+   "use": "sofa",
+   "at": [
+    -0.8,
+    0,
+    -0.4
+   ],
+   "color": "#3c688c"
+  },
+  {
+   "use": "coffee_table",
+   "at": [
+    -0.8,
+    0,
+    0.65
+   ]
+  },
+  {
+   "use": "tv_stand",
+   "at": [
+    3.6,
+    0,
+    -1.4
+   ],
+   "turn": -65
+  },
+  {
+   "use": "gaming_desk",
+   "at": [
+    -3.5,
+    0,
+    -1.6
+   ],
+   "turn": 58
+  },
+  {
+   "use": "kitchen_counter",
+   "at": [
+    3.4,
+    0,
+    -2.9
+   ],
+   "turn": 0,
+   "scale": 0.85
+  },
+  {
+   "use": "fridge",
+   "at": [
+    4.1,
+    0,
+    1.4
+   ],
+   "turn": -90
+  },
+  {
+   "use": "bookshelf",
+   "at": [
+    -4.3,
+    0,
+    1.6
+   ],
+   "turn": 90
+  },
+  {
+   "use": "plant",
+   "at": [
+    -3.8,
+    0,
+    -2.9
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "picture",
+   "at": [
+    0.95,
+    2.1,
+    -3.32
+   ],
+   "scale": 1
+  },
+  {
+   "use": "ceiling_light",
+   "at": [
+    -1.8,
+    3.28,
+    -0.5
+   ]
+  },
+  {
+   "use": "ceiling_light",
+   "at": [
+    1.8,
+    3.28,
+    -0.5
+   ]
+  }
+ ],
+ "scatter": []
+}

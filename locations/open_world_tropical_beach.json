@@ -1,0 +1,205 @@
+{
+ "sky": [
+  "#4c5ea8",
+  "#f0a484",
+  "#ffd48c"
+ ],
+ "ground": {
+  "color": "#ecd09c",
+  "pattern": "stucco",
+  "tile": 2.4
+ },
+ "haze": [
+  "#f4bc90",
+  22,
+  145
+ ],
+ "sun": {
+  "dir": [
+   -3.5,
+   2.6,
+   -12
+  ],
+  "strength": 3.4,
+  "color": "#ffc074",
+  "range": 34
+ },
+ "ambient": 1.25,
+ "fill": 0.6,
+ "shade": "#78627a",
+ "camera": {
+  "from": [
+   0.2,
+   1.72,
+   7.6
+  ],
+  "to": [
+   -0.2,
+   1.72,
+   6.4
+  ],
+  "look": [
+   0,
+   1.45,
+   -5
+  ],
+  "fov": 50
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "sea",
+ "wind": 1.0,
+ "clouds": 0.52,
+ "parts": [
+  {
+   "box": [
+    160,
+    0.14,
+    120
+   ],
+   "at": [
+    0,
+    -0.05,
+    -66
+   ],
+   "color": "#18a4be",
+   "pattern": "water",
+   "tile": 2.4
+  },
+  {
+   "box": [
+    140,
+    0.04,
+    1.6
+   ],
+   "at": [
+    0,
+    0.02,
+    -6.2
+   ],
+   "color": "#e8fbff",
+   "opacity": 0.65,
+   "shadow": false
+  },
+  {
+   "use": "tiki_bar",
+   "at": [
+    -3.2,
+    0,
+    -2.8
+   ],
+   "turn": 22
+  },
+  {
+   "use": "beach_lounger",
+   "at": [
+    2.2,
+    0,
+    -2.6
+   ],
+   "turn": -18,
+   "color": "#2898d8"
+  },
+  {
+   "use": "beach_lounger",
+   "at": [
+    3.5,
+    0,
+    -2.2
+   ],
+   "turn": -22,
+   "color": "#f26448"
+  },
+  {
+   "use": "surfboard_3d",
+   "at": [
+    -1.2,
+    0,
+    -3.6
+   ],
+   "turn": 16,
+   "color": "#ff6238"
+  },
+  {
+   "use": "surfboard_3d",
+   "at": [
+    -0.55,
+    0,
+    -3.8
+   ],
+   "turn": -12,
+   "color": "#24c4d8"
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -4.6,
+    0,
+    -1.2
+   ],
+   "turn": 30,
+   "scale": 1.08
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    4.6,
+    0,
+    -1.8
+   ],
+   "turn": -40,
+   "scale": 1.12
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -5.2,
+    0,
+    -5.2
+   ],
+   "turn": 75,
+   "scale": 0.96
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    5.4,
+    0,
+    -5.0
+   ],
+   "turn": -85,
+   "scale": 1.02
+  },
+  {
+   "use": "sailboat",
+   "at": [
+    1.8,
+    0.06,
+    -15.5
+   ],
+   "turn": -45,
+   "scale": 1.25,
+   "anim": {
+    "kind": "bobY",
+    "amp": 0.16,
+    "freq": 1.1,
+    "t0": 0,
+    "t1": 1,
+    "loop": true
+   }
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -5.6,
+    0,
+    -6.4
+   ],
+   "scale": 0.9
+  }
+ ],
+ "name": "open_world_tropical_beach"
+}

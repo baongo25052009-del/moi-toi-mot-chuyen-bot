@@ -1,0 +1,251 @@
+{
+ "name": "open_world_prehistoric_wild",
+ "sky": [
+  "#4c346e",
+  "#c26c58",
+  "#ffc278"
+ ],
+ "ground": {
+  "color": "#8c6e4c",
+  "pattern": "grass",
+  "tile": 2.2
+ },
+ "haze": [
+  "#e09670",
+  20,
+  138
+ ],
+ "sun": {
+  "dir": [
+   -3.6,
+   4.8,
+   -12
+  ],
+  "strength": 3.2,
+  "color": "#ffc274",
+  "range": 36
+ },
+ "ambient": 1.36,
+ "fill": 0.62,
+ "shade": "#5a3c54",
+ "camera": {
+  "from": [
+   0.3,
+   1.75,
+   8
+  ],
+  "to": [
+   -0.3,
+   1.75,
+   6.4
+  ],
+  "look": [
+   0,
+   1.6,
+   -5
+  ],
+  "fov": 52
+ },
+ "stage": [
+  0,
+  0,
+  1.6
+ ],
+ "ambience": "field",
+ "wind": 1.1,
+ "clouds": 0.55,
+ "parts": [
+  {
+   "use": "cave_arch_rock",
+   "at": [
+    -4.6,
+    0,
+    -4.6
+   ],
+   "turn": 28,
+   "scale": 1.1
+  },
+  {
+   "use": "campfire_3d",
+   "at": [
+    -1.4,
+    0,
+    -2.6
+   ],
+   "scale": 1.25
+  },
+  {
+   "use": "volcano_peak",
+   "at": [
+    8.5,
+    -0.5,
+    -34
+   ],
+   "scale": 1.25
+  },
+  {
+   "use": "giant_fern",
+   "at": [
+    -3.8,
+    0,
+    -0.8
+   ],
+   "scale": 1.15
+  },
+  {
+   "use": "giant_fern",
+   "at": [
+    3.6,
+    0,
+    -2.2
+   ],
+   "scale": 1.25
+  },
+  {
+   "use": "giant_fern",
+   "at": [
+    5.4,
+    0,
+    -5
+   ],
+   "scale": 1.35
+  },
+  {
+   "use": "giant_fern",
+   "at": [
+    -5.6,
+    0,
+    2.8
+   ],
+   "scale": 1.2
+  },
+  {
+   "use": "giant_fern",
+   "at": [
+    5.2,
+    0,
+    2.4
+   ],
+   "scale": 1.2
+  },
+  {
+   "use": "log",
+   "at": [
+    1.8,
+    0,
+    -2.4
+   ],
+   "turn": -24
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    4.8,
+    0,
+    -6.5
+   ],
+   "scale": 1.7
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -7.4,
+    0,
+    -8
+   ],
+   "scale": 1.9
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    -6.8,
+    0,
+    -5.5
+   ],
+   "scale": 1.35,
+   "color": "#3d7a3e"
+  },
+  {
+   "use": "palm_tree",
+   "at": [
+    7.2,
+    0,
+    -7.2
+   ],
+   "scale": 1.45,
+   "color": "#3d7a3e"
+  },
+  {
+   "use": "pine",
+   "at": [
+    -11.5,
+    0,
+    -14
+   ],
+   "scale": 2.1,
+   "color": "#365c3a"
+  },
+  {
+   "use": "pine",
+   "at": [
+    12,
+    0,
+    -15
+   ],
+   "scale": 2.2,
+   "color": "#365c3a"
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    -10,
+    0,
+    9
+   ],
+   "scale": 2.2
+  },
+  {
+   "use": "boulder_cluster",
+   "at": [
+    10,
+    0,
+    9
+   ],
+   "scale": 2.2
+  }
+ ],
+ "scatter": [
+  {
+   "use": "rock",
+   "count": 32,
+   "area": [
+    -22,
+    -22,
+    22,
+    16
+   ],
+   "keepOut": 3.4,
+   "scale": [
+    0.5,
+    1.5
+   ],
+   "seed": 808
+  },
+  {
+   "use": "giant_fern",
+   "count": 22,
+   "area": [
+    -20,
+    -18,
+    20,
+    14
+   ],
+   "keepOut": 4.6,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "seed": 809
+  }
+ ]
+}
