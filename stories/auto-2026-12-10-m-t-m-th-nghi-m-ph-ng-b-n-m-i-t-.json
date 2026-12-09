@@ -1,0 +1,764 @@
+{
+  "title": "Mật Mã Thí Nghiệm Phòng Bốn Mươi Tư #shorts",
+  "format": "9:16",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "cast": {
+    "ban": {
+      "name": "Minh",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "linh": {
+      "name": "Linh",
+      "color": "#f8fafc",
+      "outfit": "labcoat",
+      "hair": "short",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Minh đứng sững trước màn hình lớn trong phòng thí nghiệm hoàn toàn tối đen.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "mon_wall",
+          "type": "monitor_wall_3d",
+          "x": 0.85,
+          "z": 0.2,
+          "initialState": "on",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "metallicGlint",
+        "scanlines"
+      ],
+      "beats": [
+        {
+          "at": "màn",
+          "actor": "ban",
+          "expression": "surprised",
+          "sfx": "beep"
+        }
+      ],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.42,
+          "targetZ": 0.5,
+          "hand": "right",
+          "at": "đứng",
+          "contactAt": "trước",
+          "endAt": "trong"
+        }
+      ]
+    },
+    {
+      "say": "Linh chạy gấp gáp tới gần hệ thống điều khiển trung tâm ngay lúc này.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.7,
+          "z": 0.45,
+          "pose": "run",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "btn_panel",
+          "type": "mystery_button_3d",
+          "x": 0.25,
+          "z": 0.3,
+          "initialState": "idle",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "metallicGlint"
+      ],
+      "beats": [
+        {
+          "at": "gấp",
+          "actor": "linh",
+          "expression": "worried",
+          "sfx": "footsteps"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "walk",
+          "targetX": 0.35,
+          "targetZ": 0.45,
+          "hand": "right",
+          "at": "chạy",
+          "contactAt": "gấp",
+          "endAt": "gần"
+        }
+      ]
+    },
+    {
+      "say": "Minh bấm vào chiếc nút khẩn cấp màu đỏ trên bàn điều khiển.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.3,
+          "z": 0.5,
+          "pose": "pressButton",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "alarm_btn",
+          "type": "mystery_button_3d",
+          "x": 0.65,
+          "z": 0.4,
+          "initialState": "idle",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [
+        "redtint"
+      ],
+      "beats": [
+        {
+          "at": "bấm",
+          "actor": "ban",
+          "expression": "shocked",
+          "sfx": "alarm"
+        }
+      ],
+      "sfx": [
+        "alarm"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "pressButton",
+          "target": "alarm_btn.button",
+          "hand": "right",
+          "at": "bấm",
+          "contactAt": "nút",
+          "endAt": "đỏ",
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "say": "Cửa thép lớn bất ngờ sập xuống ngăn cách toàn bộ khu vực nghiên cứu.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.65,
+          "z": 0.55,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "heavy_door",
+          "type": "blast_door_3d",
+          "x": 0.2,
+          "z": 0.15,
+          "initialState": "open",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "fx": [
+        "debris",
+        "shake"
+      ],
+      "beats": [
+        {
+          "at": "sập",
+          "actor": "linh",
+          "expression": "terrified",
+          "sfx": "boom"
+        }
+      ],
+      "sfx": [
+        "boom",
+        "metal"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "closeDoor",
+          "target": "heavy_door",
+          "hand": "right",
+          "at": "sập",
+          "contactAt": "xuống",
+          "endAt": "khu",
+          "sfx": "metal"
+        }
+      ]
+    },
+    {
+      "say": "Linh chỉ lên camera an ninh đang quay sát mọi cử động của hai người.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "pointUp",
+          "expression": "scared",
+          "facing": "front",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ban",
+          "x": 0.75,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "sec_cam",
+          "type": "security_cam_3d",
+          "x": 0.45,
+          "z": 0.12,
+          "initialState": "idle",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "camera": "panLeft",
+      "camAngle": "worm",
+      "lens": "standard",
+      "fx": [
+        "scanlines"
+      ],
+      "beats": [
+        {
+          "at": "chỉ",
+          "actor": "linh",
+          "expression": "shocked",
+          "sfx": "tick"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "aimCamera",
+          "target": "sec_cam",
+          "hand": "right",
+          "at": "chỉ",
+          "contactAt": "lên",
+          "endAt": "quay"
+        }
+      ]
+    },
+    {
+      "say": "Hệ thống trí tuệ nhân tạo phát ra giọng cười lạnh lùng khắp phòng.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "night",
+      "grade": "noir",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.5,
+          "z": 0.45,
+          "pose": "shiver",
+          "expression": "possessed",
+          "facing": "front",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "lab_speaker",
+          "type": "speaker_3d",
+          "x": 0.5,
+          "z": 0.1,
+          "initialState": "on",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "camera": "orbit",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [
+        "glitch",
+        "redtint"
+      ],
+      "beats": [
+        {
+          "at": "cười",
+          "actor": "ban",
+          "expression": "possessed",
+          "sfx": "laugh"
+        }
+      ],
+      "sfx": [
+        "laugh"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.5,
+          "targetZ": 0.45,
+          "hand": "right",
+          "at": "phát",
+          "contactAt": "giọng",
+          "endAt": "khắp"
+        }
+      ]
+    },
+    {
+      "say": "Minh nhặt lấy chiếc chìa khóa kim loại sáng bóng rơi dưới sàn.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.4,
+          "z": 0.6,
+          "pose": "examineFloor",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "key_item",
+          "type": "key_3d",
+          "x": 0.62,
+          "z": 0.6,
+          "scale": 1.2,
+          "rotate": 0,
+          "glow": false,
+          "glint": true,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "fx": [
+        "metallicGlint"
+      ],
+      "beats": [
+        {
+          "at": "nhặt",
+          "actor": "ban",
+          "sfx": "metal"
+        }
+      ],
+      "sfx": [
+        "metal"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "pickUp",
+          "target": "key_item",
+          "hand": "right",
+          "at": "nhặt",
+          "contactAt": "lấy",
+          "endAt": "rơi",
+          "sfx": "metal"
+        }
+      ]
+    },
+    {
+      "say": "Minh trao chiếc chìa khóa cho Linh với ánh mắt đầy ẩn ý kỳ lạ.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "scheming",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "linh",
+          "x": 0.7,
+          "z": 0.5,
+          "pose": "receiveItem",
+          "expression": "suspicious",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "key_item2",
+          "type": "key_3d",
+          "x": 0.52,
+          "z": 0.5,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [
+        "spotlight"
+      ],
+      "beats": [
+        {
+          "at": "trao",
+          "actor": "ban",
+          "expression": "scheming",
+          "sfx": "whoosh"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "handOver",
+          "target": "key_item2",
+          "triggerTarget": "actor:linh",
+          "hand": "right",
+          "at": "trao",
+          "contactAt": "chiếc",
+          "endAt": "với",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Cả hai giật mình khi màn hình lớn hiện lên dòng chữ cảnh báo đỏ rực.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "linh",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "big_screen",
+          "type": "monitor_wall_3d",
+          "x": 0.5,
+          "z": 0.15,
+          "initialState": "on",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "camera": "dollyZoom",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "redtint",
+        "glitch"
+      ],
+      "beats": [
+        {
+          "at": "giật",
+          "actor": "ban",
+          "expression": "shocked",
+          "sfx": "alarm"
+        }
+      ],
+      "sfx": [
+        "alarm"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.38,
+          "targetZ": 0.5,
+          "hand": "right",
+          "at": "giật",
+          "contactAt": "mình",
+          "endAt": "khi"
+        }
+      ]
+    },
+    {
+      "say": "Hóa ra tất cả chỉ là một vòng lặp thí nghiệm nhân tạo vô tận.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "freeze",
+          "expression": "mindBlown",
+          "facing": "front",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "loop_core",
+          "type": "glass_pedestal_3d",
+          "x": 0.5,
+          "z": 0.3,
+          "initialState": "on",
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "extreme",
+      "camera": "flyThrough",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "fx": [
+        "scanlines",
+        "darken"
+      ],
+      "beats": [
+        {
+          "at": "vòng",
+          "actor": "ban",
+          "expression": "mindBlown",
+          "sfx": "rumble"
+        }
+      ],
+      "sfx": [
+        "rumble"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ban",
+          "action": "walk",
+          "targetX": 0.5,
+          "targetZ": 0.5,
+          "hand": "right",
+          "at": "hóa",
+          "contactAt": "tất",
+          "endAt": "vòng"
+        }
+      ]
+    }
+  ]
+}
