@@ -18,6 +18,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { InkPass, noInkFallback } from "./ink";
 import { BLOOM_PARAMS } from "./Bloom";
+import { isSoftwareWebGL } from "./Location3D";
 
 export type CinemaOpts = {
   /** 0 = off (razor-sharp), > 0 = bokeh blur radius in UV fraction (e.g. 0.004 subtle, 0.009 cinematic). */
@@ -229,32 +230,42 @@ export const PostChain: React.FC<{ cinema?: CinemaOpts; ready?: boolean }> = ({ 
   const readyRef = useRef(ready);
   readyRef.current = ready;
   const stack = useMemo(() => {
-    const rt = new THREE.WebGLRenderTarget(size.width * gl.getPixelRatio(), size.height * gl.getPixelRatio(), {
+    const softGl = isSoftwareWebGL(gl);
+    const rtW = Math.max(1, Math.round(size.width * gl.getPixelRatio()));
+    const rtH = Math.max(1, Math.round(size.height * gl.getPixelRatio()));
+    const rt = new THREE.WebGLRenderTarget(rtW, rtH, {
       type: THREE.HalfFloatType,
-      samples: 4,
-      depthTexture: new THREE.DepthTexture(size.width * gl.getPixelRatio(), size.height * gl.getPixelRatio(), THREE.UnsignedIntType),
+      samples: softGl ? 0 : 4,
+      depthTexture: new THREE.DepthTexture(rtW, rtH, THREE.UnsignedIntType),
     });
     const c = new EffectComposer(gl, rt);
+    if (!c.writeBuffer.depthTexture) {
+      c.writeBuffer.depthTexture = new THREE.DepthTexture(rtW, rtH, THREE.UnsignedIntType);
+    }
     const ink = new InkPass(scene, camera as THREE.PerspectiveCamera);
     const cinemaPass = new CinemaPass(ink, camera as THREE.PerspectiveCamera);
     c.addPass(new RenderPass(scene, camera));
     c.addPass(ink);
-    c.addPass(
-      new UnrealBloomPass(
-        new THREE.Vector2(size.width / 2, size.height / 2),
-        BLOOM_PARAMS.strength,
-        BLOOM_PARAMS.radius,
-        BLOOM_PARAMS.threshold,
-      ),
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(size.width / (softGl ? 4 : 2), size.height / (softGl ? 4 : 2)),
+      BLOOM_PARAMS.strength,
+      BLOOM_PARAMS.radius,
+      BLOOM_PARAMS.threshold,
     );
+    c.addPass(bloomPass);
     c.addPass(cinemaPass);
     c.addPass(new OutputPass());
-    return { composer: c, cinemaPass };
+    return { composer: c, cinemaPass, bloomPass, softGl };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gl, scene, camera]);
   useEffect(() => {
     stack.composer.setSize(size.width, size.height);
-  }, [stack, size]);
+    if (stack.softGl) {
+      // UnrealBloomPass internally halves the size passed to setSize(), so passing half pixel dims yields crisp 1/4-res bloom (4x faster on CPU SwiftShader)
+      const dpr = gl.getPixelRatio();
+      stack.bloomPass.setSize(Math.max(1, Math.round((size.width * dpr) / 2)), Math.max(1, Math.round((size.height * dpr) / 2)));
+    }
+  }, [stack, size, gl]);
   useEffect(() => () => stack.composer.dispose(), [stack]);
   useFrame(() => {
     if (!readyRef.current) return;

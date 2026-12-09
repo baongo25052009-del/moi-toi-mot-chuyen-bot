@@ -55,6 +55,21 @@ export const LFB = THREE.ShaderChunk.lights_fragment_begin
   );
 if (!LFB.includes("directLight.color *= sunVis")) throw new Error("shade.ts: three lights_fragment_begin changed");
 
+// Direct shadow-only prelude for twoTone materials: skips Three.js's built-in 8-point-light + 3-dir-light
+// Phong/Lambert evaluation whose reflectedLight output is completely overwritten by TWO_TONE below.
+const FAST_SUN_VIS = /* glsl */ `
+vec3 geometryPosition = - vViewPosition;
+vec3 geometryNormal = normal;
+vec3 geometryViewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
+float sunVis = 1.0;
+#if NUM_DIR_LIGHTS > 0 && defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+  if ( directionalLights[ 0 ].color != vec3( 0.0 ) && receiveShadow ) {
+    DirectionalLightShadow dShadow = directionalLightShadows[ 0 ];
+    sunVis = getShadow( directionalShadowMap[ 0 ], dShadow.shadowMapSize, dShadow.shadowIntensity, dShadow.shadowBias, dShadow.shadowRadius, vDirectionalShadowCoord[ 0 ] );
+  }
+#endif
+`;
+
 const TWO_TONE = /* glsl */ `
 #if NUM_DIR_LIGHTS > 0
 {
@@ -94,14 +109,16 @@ const TWO_TONE = /* glsl */ `
     #pragma unroll_loop_start
     for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
       getPointLightInfo( pointLights[ i ], geometryPosition, pl );
-      pRaw = dot( geometryNormal, pl.direction );
-      pStep = smoothstep( -0.10, 0.42, pRaw );
-      pWrap = clamp( pRaw * 0.5 + 0.5, 0.0, 1.0 );
-      ptLight += pl.color * ( 0.72 * pStep + 0.28 * pWrap );
-      // Local specular reflections on wet streets, wood floors, metal, water & marble!
-      pHalf = normalize( pl.direction + geometryViewDir );
-      pSpec = pow( max( dot( geometryNormal, pHalf ), 0.0 ), max( 16.0, effPow * 0.75 ) );
-      specLight += pl.color * pSpec * effSpec * ( 0.48 + wetUp * 0.85 );
+      if ( pl.visible ) {
+        pRaw = dot( geometryNormal, pl.direction );
+        pStep = smoothstep( -0.10, 0.42, pRaw );
+        pWrap = clamp( pRaw * 0.5 + 0.5, 0.0, 1.0 );
+        ptLight += pl.color * ( 0.72 * pStep + 0.28 * pWrap );
+        // Local specular reflections on wet streets, wood floors, metal, water & marble!
+        pHalf = normalize( pl.direction + geometryViewDir );
+        pSpec = pow( max( dot( geometryNormal, pHalf ), 0.0 ), max( 16.0, effPow * 0.75 ) );
+        specLight += pl.color * pSpec * effSpec * ( 0.48 + wetUp * 0.85 );
+      }
     }
     #pragma unroll_loop_end
     // Soft Reinhard compression keeps warm/neon light pools vibrant without scorching ceilings into bloom
@@ -184,11 +201,21 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
           `\n#define SPEC_POW ${specPow.toFixed(1)}` +
           `\n#define WET_K ${wetK.toFixed(3)}`,
       )
-      .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE);
+      .replace(
+        "#include <lights_fragment_begin>",
+        `#if NUM_DIR_LIGHTS > 0\n${FAST_SUN_VIS}\n#else\nfloat sunVis = 1.0;\n${LFB}\n#endif`,
+      )
+      .replace(
+        "#include <lights_fragment_maps>",
+        `#if NUM_DIR_LIGHTS == 0\n#include <lights_fragment_maps>\n#endif`,
+      )
+      .replace(
+        "#include <lights_fragment_end>",
+        `#if NUM_DIR_LIGHTS == 0\n#include <lights_fragment_end>\n#else\n${TWO_TONE}\n#endif`,
+      );
   };
   m.customProgramCacheKey = () =>
-    `twoTone8_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}|` +
+    `twoTone9_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}|` +
     (prevKey ? prevKey.call(m) : m.type);
   return m;
 }

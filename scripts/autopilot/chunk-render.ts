@@ -59,6 +59,7 @@ async function main() {
   const chunkFrames = Math.max(90, Number(args.find((a) => a.startsWith("--chunk-frames="))?.split("=")[1] ?? "300"));
   const scaleRaw = args.find((a) => a.startsWith("--scale="))?.split("=")[1];
   const scale = scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
+  const upscaleRaw = args.find((a) => a.startsWith("--upscale="))?.split("=")[1];
   const cfg = DEFAULT_CONFIG(root);
 
   const log = (s: string) => console.log(`[chunk-render ${new Date().toISOString()}] ${s}`);
@@ -100,7 +101,8 @@ async function main() {
 
     const totalFrames = timeline.durationInFrames;
     const totalChunks = Math.ceil(totalFrames / chunkFrames);
-    log(`Plan: ${slug} (${lane}) | ${totalFrames} frames -> ${totalChunks} chunks × ${chunkFrames}f`);
+    const conc = renderConcurrency(p.uses3d);
+    log(`Plan: ${slug} (${lane}) | ${totalFrames} frames -> ${totalChunks} chunks × ${chunkFrames}f | scale=${scale.toFixed(3)}${upscaleRaw ? ` -> upscale=${upscaleRaw}` : ""} | concurrency=${conc}`);
 
     const serveUrl = await bundleProject();
     const inputProps = timeline as unknown as Record<string, unknown>;
@@ -136,6 +138,8 @@ async function main() {
       for (let attempt = 1; attempt <= 2; attempt++) {
         fs.rmSync(partChunk, { force: true });
         log(`  rendering chunk ${idx + 1}/${totalChunks} [${startFrame}..${endFrame}]${attempt > 1 ? ` (retry ${attempt}/2)` : ""}...`);
+        const chunkT0 = Date.now();
+        let nextLogFrame = 100;
         try {
           await renderMedia({
             composition,
@@ -150,7 +154,15 @@ async function main() {
             scale,
             crf: 18,
             timeoutInMilliseconds: 90000,
-            concurrency: renderConcurrency(p.uses3d),
+            concurrency: conc,
+            onProgress: ({ renderedFrames }) => {
+              if (renderedFrames >= nextLogFrame || (renderedFrames === expected && nextLogFrame <= expected)) {
+                const elapsedSec = (Date.now() - chunkT0) / 1000;
+                const msPerF = Math.round((elapsedSec * 1000) / Math.max(1, renderedFrames));
+                log(`    chunk ${idx + 1}/${totalChunks}: ${renderedFrames}/${expected}f (${elapsedSec.toFixed(0)}s, ${msPerF}ms/f)`);
+                nextLogFrame = renderedFrames >= expected ? expected + 1 : renderedFrames + 100;
+              }
+            },
           });
           if (isValidChunk(partChunk, expected)) {
             lastChunkErr = undefined;
@@ -189,7 +201,29 @@ async function main() {
     await masterAudio(rawOut, m4a, log);
     const candidate = path.join(outDir, `${slug}-candidate.mp4`);
     const candidateTmp = path.join(outDir, `${slug}-candidate.tmp.mp4`);
-    await ff(["-y", "-v", "error", "-i", rawOut, "-i", m4a, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp]);
+    const isWide = timeline.story.format === "16:9";
+    const targetDims =
+      upscaleRaw === "720p" && scale < 2 / 3 - 0.01
+        ? isWide
+          ? "1280:720"
+          : "720:1280"
+        : upscaleRaw === "1080p" && scale < 0.99
+          ? isWide
+            ? "1920:1080"
+            : "1080:1920"
+          : null;
+    if (targetDims) {
+      log(`Upscaling final master -> ${targetDims} (Lanczos + subtle crispness)...`);
+      await ff([
+        "-y", "-v", "error", "-i", rawOut, "-i", m4a,
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-vf", `scale=${targetDims}:flags=lanczos,unsharp=3:3:0.35:3:3:0.0`,
+        "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:a", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp,
+      ]);
+    } else {
+      await ff(["-y", "-v", "error", "-i", rawOut, "-i", m4a, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp]);
+    }
     fs.renameSync(candidateTmp, candidate);
     fs.rmSync(rawOut, { force: true });
     fs.rmSync(m4a, { force: true });

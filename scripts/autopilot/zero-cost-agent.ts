@@ -1543,13 +1543,24 @@ async function main() {
     return;
   }
 
-  // Render crisp HD 720x1280 9:16 Short + -14.0 LUFS master + separate Vietnamese .srt
-  console.log(`\n🎬 Bắt đầu render HD 720x1280 (9:16)...`);
-  execFileSync(
-    "npx",
-    ["tsx", "scripts/autopilot/chunk-render.ts", relStoryPath, "--lane=shorts", "--scale=720p", "--chunk-frames=300"],
-    { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env, BEAN_CONCURRENCY: process.env.BEAN_CONCURRENCY ?? "2" } },
-  );
+  // Render crisp HD 720x1280 9:16 Short + -14.0 LUFS master + separate Vietnamese .srt.
+  // On CPU software WebGL (swangle / headless Linux), render 540x960 (~1.8x faster) and finish to HD 720x1280 via Lanczos.
+  const isCpuSwangle =
+    process.env.BEAN_GL === "swangle" ||
+    process.env.BEAN_GL === "swiftshader" ||
+    (process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY && !process.env.BEAN_GL);
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? (isCpuSwangle ? "540p" : "720p");
+  const chunkArgs = [
+    "tsx",
+    "scripts/autopilot/chunk-render.ts",
+    relStoryPath,
+    "--lane=shorts",
+    `--scale=${renderScale}`,
+    ...(renderScale === "540p" ? ["--upscale=720p"] : []),
+    "--chunk-frames=300",
+  ];
+  console.log(`\n🎬 Bắt đầu render HD 720x1280 (9:16, internal=${renderScale})...`);
+  execFileSync("npx", chunkArgs, { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env } });
 
   const outDir = path.join(REPO_ROOT, "out", slug);
   const mp4Path = path.join(outDir, `${slug}-candidate.mp4`);

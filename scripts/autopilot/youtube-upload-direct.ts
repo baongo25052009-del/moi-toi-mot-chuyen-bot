@@ -93,6 +93,7 @@ async function uploadResumable(
           },
           status: buildStatus(withSchedule),
         }),
+        signal: AbortSignal.timeout(30_000),
       },
     );
 

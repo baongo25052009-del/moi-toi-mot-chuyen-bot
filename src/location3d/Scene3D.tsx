@@ -429,7 +429,7 @@ export const Scene3D: React.FC<{
     <AbsoluteFill>
       <AbsoluteFill style={{ backgroundColor: "#000", filter: mask ? undefined : gradeFilterFor(shot.grade, "3d") }}>
         <AbsoluteFill style={{ visibility: matte ? "hidden" : undefined }}>
-          <ThreeCanvas width={cw} height={ch} {...CANVAS}>
+          <ThreeCanvas width={cw} height={ch} {...CANVAS} gl={mask ? CANVAS.gl : { ...CANVAS.gl, antialias: false }}>
             <Location3D location={location} objects={objects} view={view} extras={extras} time={clock} shotTime={t} worldFx={shot.worldFx} qa={qa} light={activeLight} postInk={!mask} />
             {shadows}
             {USE_3D_BILLBOARDS && !mask && <Billboards chars={bakedCards} texState={texState} frame={frame} onFrameRenderedRef={onFrameRenderedRef} />}

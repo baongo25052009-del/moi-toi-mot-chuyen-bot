@@ -20,7 +20,8 @@ export const VB_TOP = 430;
 export const VB_BOTTOM = 10;
 export const VB_W = 440;
 const M_PER_UNIT = 1.7 / 362;
-const PX = 2.0; // Crisp high-DPI baking (880 x 880 px per card, razor-sharp on 1080p)
+const VIEW_DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
+const PX = VIEW_DPR < 0.8 ? 1.25 : 2.0; // Crisp baking scaled to render DPR (550px on 720p, 880px on 1080p)
 
 export type BakedCard = {
   key: string;
@@ -48,6 +49,7 @@ type CachedSurface = {
   tex: THREE.CanvasTexture;
   w: number;
   h: number;
+  lastSvg: string;
 };
 
 // DOM side: renders hidden SVGs and bakes crisp CanvasTextures.
@@ -134,6 +136,10 @@ export const CharTextureBaker: React.FC<{
             console.warn("[Billboard] serialize failed", c.key, e);
             return resolve([c.key, null]);
           }
+          const existing = cache.get(c.key);
+          if (existing && existing.w === targetW && existing.h === targetH && existing.lastSvg === str) {
+            return resolve([c.key, existing.tex]);
+          }
           const img = new Image();
           img.onload = () => {
             if (cancelled) return resolve([c.key, null]);
@@ -145,16 +151,17 @@ export const CharTextureBaker: React.FC<{
               cv.height = targetH;
               const tex = new THREE.CanvasTexture(cv);
               tex.colorSpace = THREE.SRGBColorSpace;
-              tex.anisotropy = 8;
-              tex.minFilter = THREE.LinearMipmapLinearFilter;
+              tex.anisotropy = 1; // camera-facing billboard is always perpendicular to view ray
+              tex.minFilter = VIEW_DPR < 0.8 ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
               tex.magFilter = THREE.LinearFilter;
-              tex.generateMipmaps = true;
-              surface = { canvas: cv, tex, w: targetW, h: targetH };
+              tex.generateMipmaps = VIEW_DPR >= 0.8;
+              surface = { canvas: cv, tex, w: targetW, h: targetH, lastSvg: "" };
               cache.set(c.key, surface);
             }
             const g = surface.canvas.getContext("2d")!;
             g.clearRect(0, 0, targetW, targetH);
             g.drawImage(img, 0, 0, targetW, targetH);
+            surface.lastSvg = str;
             surface.tex.needsUpdate = true;
             resolve([c.key, surface.tex]);
           };

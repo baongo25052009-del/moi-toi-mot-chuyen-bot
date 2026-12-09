@@ -94,7 +94,7 @@ void main() {
   vec3 n;
   if (dot(vN, vN) < 1e-8) n = normalize(cross(dFdx(vV), dFdy(vV)));   // geometry without normals
   else n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);            // back faces of double-sided planes
-  gl_FragColor = vec4(n, 1.0);
+  gl_FragColor = vec4(n * 0.5 + 0.5, 1.0);
 }`;
 
 const MASK_FRAG = /* glsl */ `
@@ -140,7 +140,8 @@ vec3 viewPos(vec2 uv, float d) { vec2 n = uv * 2.0 - 1.0; return vec3(n.x * d / 
 float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
   vec4 nq = textureLod(tNormal, uq, 0.0);
   if (nq.a < 0.5 || abs(zq - zc) > zc * depthLo) return 0.0;       // sky / depth jump: not a crease
-  float k = 1.0 - smoothstep(cosHi, cosLo, dot(n0, nq.xyz));
+  vec3 nn = nq.xyz * 2.0 - 1.0;
+  float k = 1.0 - smoothstep(cosHi, cosLo, dot(n0, nn));
   if (dot(viewPos(uq, zq) - P0, n0) > 0.0) k *= concaveGain;        // neighbour in front of our tangent plane: concave
   return k;
 }
@@ -148,23 +149,25 @@ float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
 void main() {
   vec4 nc = textureLod(tNormal, vUv, 0.0);
   if (nc.a < 0.5) { gl_FragColor = vec4(0.0); return; }          // sky / empty: ink lives on the near object only
-  float zc = dist(tDepth, vUv);
+  float dc = textureLod(tDepth, vUv, 0.0).x;
+  float zc = -perspectiveDepthToViewZ(dc, cNear, cFar);
 
   // characters, cards etc. (not in the world buffer) in front of this pixel: no world ink over them
   if (useMain > 0.5) {
-    float zm = dist(tMainDepth, vUv);
-    zm = min(zm, dist(tMainDepth, vUv + vec2(texel.x, 0.0)));
-    zm = min(zm, dist(tMainDepth, vUv - vec2(texel.x, 0.0)));
-    zm = min(zm, dist(tMainDepth, vUv + vec2(0.0, texel.y)));
-    zm = min(zm, dist(tMainDepth, vUv - vec2(0.0, texel.y)));
+    float dm = textureLod(tMainDepth, vUv, 0.0).x;
+    dm = min(dm, textureLod(tMainDepth, vUv + vec2(texel.x, 0.0), 0.0).x);
+    dm = min(dm, textureLod(tMainDepth, vUv - vec2(texel.x, 0.0), 0.0).x);
+    dm = min(dm, textureLod(tMainDepth, vUv + vec2(0.0, texel.y), 0.0).x);
+    dm = min(dm, textureLod(tMainDepth, vUv - vec2(0.0, texel.y), 0.0).x);
+    float zm = -perspectiveDepthToViewZ(dm, cNear, cFar);
     if (zm < zc * 0.985 - 0.03) { gl_FragColor = vec4(0.0); return; }
   }
 
   float t = clamp(log(zc / dNear) / log(dFar / dNear), 0.0, 1.0);
   float w = mix(wNear, wFar, t) * pxScale;           // silhouette line width (output px) at this distance, near side only
   float hc = 0.5 * w * creaseScale;                  // crease line half width (px), drawn on both faces
-  float Wc = 1.0 / zc;
-  vec3 n0 = nc.xyz;
+  float invDenom = 1.0 / max(cFar / (cFar - cNear) - dc, 1e-6);
+  vec3 n0 = nc.xyz * 2.0 - 1.0;
   vec3 P0 = viewPos(vUv, zc);
   float eD = 0.0, eN = 0.0;
   for (int a = 0; a < 4; a++) {
@@ -174,12 +177,17 @@ void main() {
       float cw = clamp(w + 0.5 - d, 0.0, 1.0);       // continuous coverage -> no width popping, built-in AA
       float ch = clamp(hc + 0.5 - d, 0.0, 1.0);
       if (cw <= 0.0 && ch <= 0.0) break;
-      float z1 = dist(tDepth, vUv - o), z2 = dist(tDepth, vUv + o);
-      // depth jump: this pixel is in front of its neighbours (2nd difference of 1/z < 0; exactly 0 on planes)
-      float s = (1.0 / z1 + 1.0 / z2 - 2.0 * Wc) / Wc;
+      float d1 = textureLod(tDepth, vUv - o, 0.0).x;
+      float d2 = textureLod(tDepth, vUv + o, 0.0).x;
+      // depth jump: 1/z is linear in raw depth d, so (1/z1 + 1/z2 - 2/zc)/(1/zc) == (2*dc - d1 - d2)/(f/(f-n) - dc)
+      float s = (2.0 * dc - d1 - d2) * invDenom;
       eD = max(eD, smoothstep(depthLo, depthHi, -s) * cw);
       // crease: normal turns towards a neighbour at the same depth
-      if (ch > 0.0) eN = max(eN, max(crease(n0, P0, zc, vUv - o, z1), crease(n0, P0, zc, vUv + o, z2)) * ch);
+      if (ch > 0.0) {
+        float z1 = -perspectiveDepthToViewZ(d1, cNear, cFar);
+        float z2 = -perspectiveDepthToViewZ(d2, cNear, cFar);
+        eN = max(eN, max(crease(n0, P0, zc, vUv - o, z1), crease(n0, P0, zc, vUv + o, z2)) * ch);
+      }
     }
   }
 
@@ -206,7 +214,8 @@ void main() {
     + m(1.0, 1.0) + m(-1.0, 1.0) + m(1.0, -1.0) + m(-1.0, -1.0)) / 16.0;   // 1-2-1 tent = anti-aliasing
   vec4 c = texture2D(inputBuffer, vUv);
   if (debug == 1) { gl_FragColor = vec4(vec3(1.0 - a), 1.0); return; }               // mask only
-  if (debug == 2) { gl_FragColor = vec4(texture2D(tNormal, vUv).xyz * 0.5 + 0.5, 1.0); return; } // world normals
+  if (debug == 2) { gl_FragColor = vec4(texture2D(tNormal, vUv).xyz, 1.0); return; } // world normals
+  if (a <= 0.001) { gl_FragColor = c; return; }
   // blend in display (gamma) space like Canvas2D does for the character drawings: coverage -> darkness is linear
   // on screen, so the measured line widths equal the coverage widths (a linear-light blend reads ~30 % thinner)
   float fk = texture2D(tMask, vUv).g;                       // fog amount of the line (max over the AA footprint)
@@ -248,10 +257,10 @@ export class InkPass extends Pass {
     this.world = scene;
     this.cam = camera;
     this.cam.layers.enable(NOINK); // the main render still shows the NOINK layer (and its shadows)
-    this.needsSwap = false; // writes back into the input buffer (keeps the composer's depth texture intact)
+    this.needsSwap = true; // writes composite directly into writeBuffer (skips redundant tmpRT + copy pass)
 
     this.rt = new THREE.WebGLRenderTarget(1, 1, {
-      type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+      type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
       generateMipmaps: false, depthBuffer: true, samples: 0,
       depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
     });
@@ -324,12 +333,11 @@ export class InkPass extends Pass {
   override setSize(width: number, height: number) {
     this.rt.setSize(width, height);
     this.maskRT.setSize(width, height);
-    this.tmpRT.setSize(width, height);
     (this.maskMat.uniforms.texel.value as THREE.Vector2).set(1 / width, 1 / height);
     this.maskMat.uniforms.pxScale.value = width > height ? Math.max(height / 1920, 0.72) : height / 1920; // crisp outlines on both 1080x1920 and 1920x1080
   }
 
-  override render(renderer: THREE.WebGLRenderer, _writeBuffer: THREE.WebGLRenderTarget, readBuffer: THREE.WebGLRenderTarget) {
+  override render(renderer: THREE.WebGLRenderer, writeBuffer: THREE.WebGLRenderTarget, readBuffer: THREE.WebGLRenderTarget) {
     // three/examples EffectComposer calls render(renderer, writeBuffer, readBuffer): the scene colour lives in
     // readBuffer at this point (RenderPass renders into it, needsSwap=false), so it is the input buffer.
     const inputBuffer = readBuffer;
@@ -373,14 +381,11 @@ export class InkPass extends Pass {
     renderer.setRenderTarget(this.maskRT);
     renderer.render(this.fsScene, this.fsCam);
 
-    // 3) composite into a temp target, 4) copy back into the input buffer (colour only; depth untouched)
+    // 3) composite directly into writeBuffer (needsSwap=true swaps composer buffers with zero extra copy pass)
     this.compMat.uniforms.inputBuffer.value = inputBuffer.texture;
     this.compMat.uniforms.debug.value = this.debug;
     this.quad.material = this.compMat;
-    renderer.setRenderTarget(this.tmpRT);
-    renderer.render(this.fsScene, this.fsCam);
-    this.quad.material = this.copyMat;
-    renderer.setRenderTarget(this.renderToScreen ? null : inputBuffer);
+    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
     renderer.render(this.fsScene, this.fsCam);
 
     renderer.autoClear = autoClear;

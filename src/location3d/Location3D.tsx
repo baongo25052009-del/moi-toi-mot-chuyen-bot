@@ -31,6 +31,29 @@ export const CANVAS = {
 };
 const SHADOW_MAP = DPR < 0.6 ? 2048 : 4096;
 
+const SW_GL_CACHE = new WeakMap<THREE.WebGLRenderer, boolean>();
+let lastDetectedSoftGl = false;
+/** Detects CPU software WebGL (SwiftShader/llvmpipe) so headless CI renders stay fast without degrading GPU builds. */
+export function isSoftwareWebGL(gl: THREE.WebGLRenderer): boolean {
+  const cached = SW_GL_CACHE.get(gl);
+  if (cached !== undefined) return cached;
+  let soft = false;
+  try {
+    const ctx = gl.getContext();
+    const dbg = ctx.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(
+      dbg ? ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : ctx.getParameter(ctx.RENDERER) ?? "",
+    );
+    soft = /swiftshader|llvmpipe|software|mesa offscreen|lavapipe/i.test(renderer);
+  } catch {
+    soft = false;
+  }
+  SW_GL_CACHE.set(gl, soft);
+  if (soft) lastDetectedSoftGl = true;
+  return soft;
+}
+const texAniso = (want: number): number => (lastDetectedSoftGl ? Math.min(2, want) : want);
+
 const CACHE = new Map<string, unknown>();
 const once = <T,>(key: string, make: () => T): T => {
   if (!CACHE.has(key)) CACHE.set(key, make());
@@ -370,7 +393,7 @@ const patternTexture = (pattern: string, tile: number) =>
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(1 / tile, 1 / tile);
-    t.anisotropy = 8;
+    t.anisotropy = texAniso(8);
     return t;
   });
 
@@ -453,7 +476,7 @@ const patternBumpTexture = (pattern: string, tile: number) =>
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(1 / tile, 1 / tile);
-    t.anisotropy = 4;
+    t.anisotropy = texAniso(4);
     return t;
   });
 
@@ -482,7 +505,7 @@ const signTexture = (text: string, bg: string, fg: string, w: number, h: number)
     lines.forEach((l, i) => g.fillText(l, c.width / 2, R / 2 + (i - (lines.length - 1) / 2) * size * 1.18));
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 16;
+    t.anisotropy = texAniso(16);
     t.generateMipmaps = true;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     return t;
@@ -638,7 +661,7 @@ const marksTexture = (kind: Marks) =>
       for (let i = 0; i < 220; i++) { const x = r() * S, y = r() * S, q = 3 + r() * 3.5; tiled((ox, oy) => { g.fillStyle = r() > 0.4 ? "rgb(170,0,0)" : "rgb(0,200,0)"; g.beginPath(); g.arc(x + ox, y + oy, q, 0, 7); g.fill(); }); }
     }
     const t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = texAniso(16); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
     return t;
   });
 
@@ -1157,7 +1180,7 @@ const SkyDome: React.FC<{
     <mesh
       material={material}
       scale={1400}
-      renderOrder={-1}
+      renderOrder={10}
       frustumCulled={false}
       ref={(m) => {
         if (m) m.layers.set(NOINK);
@@ -1529,6 +1552,10 @@ export const Location3D: React.FC<{
   const near = layer === "near";
   const { name, sky, ground, terrain, haze, sun, ambient, shade, camera: cam, parts, scatter } = location;
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const gl = useThree((s) => s.gl);
+  const softGl = isSoftwareWebGL(gl);
+  if (softGl && gl.shadowMap.type === THREE.PCFSoftShadowMap) gl.shadowMap.type = THREE.PCFShadowMap;
+  const shadowMapSize = softGl ? 1024 : SHADOW_MAP;
   if (view) aimCamera(camera, view);
   else {
     camera.position.set(...cam.from).lerp(new THREE.Vector3(...cam.to), t);
@@ -1802,7 +1829,7 @@ export const Location3D: React.FC<{
         intensity={dark ? 0 : sun.strength * (indoor ? blackoutMul : Math.max(0.25, blackoutMul))}
         color={isNight ? presetFog.sunCol : sun.color}
         castShadow={qa !== "noshadow"}
-        shadow-mapSize={[SHADOW_MAP, SHADOW_MAP]}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-bias={-0.0005}
         shadow-normalBias={0.03}
         shadow-camera-left={-r}

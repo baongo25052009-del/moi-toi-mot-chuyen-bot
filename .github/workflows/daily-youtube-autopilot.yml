@@ -91,7 +91,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BEAN_GL: swangle
-          BEAN_CONCURRENCY: "2"
         run: |
           GENRE="${{ github.event.inputs.genre || 'auto' }}"
           SLOT="${{ github.event.inputs.slot || 'auto' }}"
