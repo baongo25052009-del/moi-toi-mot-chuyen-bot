@@ -1,0 +1,128 @@
+name: Daily 0-VND YouTube 3D Shorts Autopilot
+
+on:
+  schedule:
+    # 07:00 UTC = 14:00 Vietnam time (GMT+7) every day.
+    # Finishes rendering ~14:35 VN and auto-schedules for the channel's peak VN golden hour
+    # (20:30 VN for Horror & Wed/Fri, 19:00 VN for Mon/Tue/Thu/Sat, 11:15 VN for Sun)!
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      genre:
+        description: "Thể loại video (auto xoay vòng horror -> scifi -> whatif)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - horror
+          - scifi
+          - whatif
+      slot:
+        description: "Khung giờ vàng VN (auto = thông minh theo ngày & thể loại, hoặc gõ HH:MM)"
+        required: true
+        default: "auto"
+        type: string
+      dry_run:
+        description: "Chỉ chạy thử tạo & kiểm định kịch bản (không render/đăng)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beanmen-zero-cost-autopilot
+  cancel-in-progress: false
+
+jobs:
+  produce-and-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system deps (FFmpeg + Chrome check)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb || sudo apt-get -f install -y -qq
+            rm -f google-chrome-stable_current_amd64.deb
+          fi
+          google-chrome --version
+
+      - name: Install Node & Python packages (0-VND stack)
+        run: |
+          npm ci --no-audit --no-fund
+          pip install --quiet edge-tts numpy scipy
+
+      - name: Cache procedural sound library
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/sfx
+            public/music
+            public/ambience
+            public/.audio-version
+          key: beanmen-audio-v3-${{ hashFiles('scripts/gen_audio_assets.py') }}
+
+      - name: Run 0-VND Autonomous YouTube Shorts Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BEAN_GL: swangle
+          BEAN_CONCURRENCY: "2"
+        run: |
+          GENRE="${{ github.event.inputs.genre || 'auto' }}"
+          SLOT="${{ github.event.inputs.slot || 'auto' }}"
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA="--dry-run"
+          elif [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$YT_REFRESH_TOKEN" ]; then
+            echo "⚠️ Thiếu YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN trong GitHub Secrets -> chạy chế độ --skip-upload."
+            EXTRA="--skip-upload"
+          fi
+          npm run agent:zero -- --genre="$GENRE" --slot="$SLOT" $EXTRA
+
+      - name: Upload rendered MP4, Thumbnail & SRT as downloadable Artifact (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beanmen-daily-short-${{ github.run_number }}
+          path: |
+            out/*/*-candidate.mp4
+            out/*/*-thumb-1280x720.jpg
+            out/*/*.srt
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Persist published history & auto-generated story to repo
+        if: success() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "beanmen-zero-cost-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/published-history.json stories/auto-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): record daily auto-scheduled Short [skip ci]"
+            git push
+          fi
