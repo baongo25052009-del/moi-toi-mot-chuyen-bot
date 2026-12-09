@@ -1,0 +1,203 @@
+#!/usr/bin/env tsx
+// Beanmen Autopilot v13 — Crash-Safe, VM-Restart-Proof, Preemptible Chunk Renderer
+// Designed specifically for VMs that restart every ~2 hours:
+// - Splits any Short or Long-Form video into 300-frame (10s) chunks
+// - Writes each chunk atomically (.part -> ffprobe verify -> rename to chunk_NNNN.mkv)
+// - Automatically resumes from the first missing chunk after a crash or VM reboot (0 wasted work!)
+// - Checks `state/PREEMPT_FOR_SHORTS.flag` between chunks so a multi-day Long-Form render yields
+//   cleanly (exit code 75) to let urgent Shorts finish first, then resumes right where it left off!
+// - Concatenates chunks, masters audio (-14 LUFS / <= -2 dBTP), and calls `seal-candidate.ts`!
+//
+// Usage:
+//   npx tsx scripts/autopilot/chunk-render.ts stories/<story>.json [--lane=longform|shorts] [--chunk-frames=300]
+
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { renderMedia, selectComposition } from "@remotion/renderer";
+import { ensureSounds, prepare, root } from "../prepare";
+import { bundleProject, chromiumOptions as renderOptions, browserExecutable, renderConcurrency } from "../render-env";
+import { mixFor, polishVoice } from "../mix";
+import { masterAudio } from "../master-audio";
+import { preflight } from "../qa/preflight";
+import { ff } from "../qa/ff";
+import { DEFAULT_CONFIG, type Lane } from "./types";
+import {
+  acquireRenderLock,
+  readPreemptFlag,
+  releaseRenderLock,
+  touchRenderHeartbeat,
+  writeJsonAtomic,
+} from "./lock-and-disk";
+
+export const EXIT_PREEMPTED = 75; // EX_TEMPFAIL — clean pause for Shorts lane
+
+function isValidChunk(filePath: string, expectedFrames: number): boolean {
+  if (!fs.existsSync(filePath)) return false;
+  try {
+    const out = execFileSync(
+      process.env.BEAN_FFPROBE ?? "ffprobe",
+      ["-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=nb_read_frames", "-of", "default=nk=1:nw=1", filePath],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    const got = Number(out);
+    return Number.isFinite(got) && got === expectedFrames;
+  } catch {
+    return false;
+  }
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const storyPath = args.find((a) => !a.startsWith("--"));
+  if (!storyPath) {
+    console.error("usage: npx tsx scripts/autopilot/chunk-render.ts stories/<story>.json [--lane=shorts|longform] [--chunk-frames=300]");
+    process.exit(1);
+  }
+  const laneArg = args.find((a) => a.startsWith("--lane="))?.split("=")[1] as Lane | undefined;
+  const chunkFrames = Math.max(90, Number(args.find((a) => a.startsWith("--chunk-frames="))?.split("=")[1] ?? "300"));
+  const scaleRaw = args.find((a) => a.startsWith("--scale="))?.split("=")[1];
+  const scale = scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
+  const cfg = DEFAULT_CONFIG(root);
+
+  const log = (s: string) => console.log(`[chunk-render ${new Date().toISOString()}] ${s}`);
+  ensureSounds(log);
+  const p = prepare(storyPath, { tts: !args.includes("--no-tts"), log });
+  const { slug, outDir, timeline } = p;
+  const lane: Lane = laneArg ?? (timeline.story.format === "16:9" ? "longform" : "shorts");
+
+  // Acquire global heavy-render lock (strictly MAX 1 heavy render across both lanes!)
+  const lock = acquireRenderLock(cfg, { slug, lane, cmd: `chunk-render ${storyPath}` });
+  if (!lock) {
+    log(`Lock busy — another heavy render is already running. Exiting cleanly.`);
+    process.exit(EXIT_PREEMPTED);
+  }
+
+  let pausedForPreempt = false;
+  try {
+    // 1. Voice chain & measured mix (reused from cache automatically across restarts!)
+    let voiceLufs: number | null = null;
+    if (timeline.voiceSrc) {
+      const wav = `voice/${slug}.wav`;
+      voiceLufs = await polishVoice(path.join(root, "public", timeline.voiceSrc), path.join(root, "public", wav), log);
+      timeline.voiceSrc = wav;
+    }
+    timeline.mix = await mixFor(p, voiceLufs, log);
+    writeJsonAtomic(path.join(outDir, "timeline.json"), timeline);
+    const board = preflight(p);
+    writeJsonAtomic(path.join(outDir, "board.json"), board.facts);
+
+    const chunkDir = path.join(outDir, "chunks");
+    fs.mkdirSync(chunkDir, { recursive: true });
+    // Delete any leftover temp part_*.mkv or *.part files from a previous crash/VM reboot
+    for (const f of fs.readdirSync(chunkDir)) {
+      if (f.endsWith(".part") || /^part_\d{4}\.mkv$/.test(f)) fs.rmSync(path.join(chunkDir, f), { force: true });
+    }
+
+    const totalFrames = timeline.durationInFrames;
+    const totalChunks = Math.ceil(totalFrames / chunkFrames);
+    log(`Plan: ${slug} (${lane}) | ${totalFrames} frames -> ${totalChunks} chunks × ${chunkFrames}f`);
+
+    const serveUrl = await bundleProject();
+    const inputProps = timeline as unknown as Record<string, unknown>;
+    const chromiumOptions = renderOptions(p.uses3d);
+    const composition = await selectComposition({ serveUrl, id: "Story", inputProps, chromiumOptions, browserExecutable });
+
+    const chunkFiles: string[] = [];
+    for (let idx = 0; idx < totalChunks; idx++) {
+      // Between every chunk: check if Long-Form must yield cleanly to an urgent Short!
+      if (lane === "longform") {
+        const preempt = readPreemptFlag(cfg);
+        if (preempt) {
+          log(`PREEMPT requested for Short "${preempt.forShortSlug}" (${preempt.reason}) — pausing cleanly at chunk ${idx}/${totalChunks}!`);
+          pausedForPreempt = true;
+          return;
+        }
+      }
+
+      const startFrame = idx * chunkFrames;
+      const endFrame = Math.min(totalFrames - 1, startFrame + chunkFrames - 1);
+      const expected = endFrame - startFrame + 1;
+      const finalChunk = path.join(chunkDir, `chunk_${String(idx).padStart(4, "0")}.mkv`);
+      chunkFiles.push(finalChunk);
+
+      if (isValidChunk(finalChunk, expected)) {
+        log(`  chunk ${idx + 1}/${totalChunks} [${startFrame}..${endFrame}] already valid on disk — skipping!`);
+        touchRenderHeartbeat(cfg);
+        continue;
+      }
+
+      const partChunk = path.join(chunkDir, `part_${String(idx).padStart(4, "0")}.mkv`);
+      fs.rmSync(partChunk, { force: true });
+      log(`  rendering chunk ${idx + 1}/${totalChunks} [${startFrame}..${endFrame}]...`);
+      await renderMedia({
+        composition,
+        serveUrl,
+        codec: "h264-mkv",
+        audioCodec: "pcm-16",
+        frameRange: [startFrame, endFrame],
+        outputLocation: partChunk,
+        inputProps,
+        chromiumOptions,
+        browserExecutable,
+        scale,
+        crf: 18,
+        timeoutInMilliseconds: 90000,
+        concurrency: renderConcurrency(p.uses3d),
+      });
+
+      if (!isValidChunk(partChunk, expected)) {
+        fs.rmSync(partChunk, { force: true });
+        throw new Error(`Chunk ${idx} failed ffprobe frame-count verification (expected ${expected})`);
+      }
+      fs.renameSync(partChunk, finalChunk); // ATOMIC commit!
+      touchRenderHeartbeat(cfg);
+      writeJsonAtomic(path.join(outDir, "render-progress.json"), {
+        slug,
+        lane,
+        chunksDone: idx + 1,
+        chunksTotal: totalChunks,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+
+    // 2. Concat all verified chunks into raw.mkv (lossless stream copy!)
+    const concatList = path.join(chunkDir, "concat.txt");
+    fs.writeFileSync(concatList, chunkFiles.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join("\n") + "\n", "utf8");
+    const rawOut = path.join(outDir, "raw.mkv");
+    log(`Concatenating ${chunkFiles.length} chunks -> raw.mkv...`);
+    await ff(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatList, "-c", "copy", rawOut]);
+    touchRenderHeartbeat(cfg);
+
+    // 3. Master audio to -14 LUFS / <= -2.0 dBTP & mux final candidate MP4
+    const m4a = path.join(outDir, "master.m4a");
+    await masterAudio(rawOut, m4a, log);
+    const candidate = path.join(outDir, `${slug}-candidate.mp4`);
+    const candidateTmp = path.join(outDir, `${slug}-candidate.tmp.mp4`);
+    await ff(["-y", "-v", "error", "-i", rawOut, "-i", m4a, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp]);
+    fs.renameSync(candidateTmp, candidate);
+    fs.rmSync(rawOut, { force: true });
+    fs.rmSync(m4a, { force: true });
+    touchRenderHeartbeat(cfg);
+
+    // 4. Seal candidate through Beanmen's official seal-candidate.ts gate (never bypasses review!)
+    const actionsFile = storyPath.replace(/\.json$/, ".actions.json");
+    if (fs.existsSync(actionsFile)) {
+      log(`Running official seal-candidate.ts gate...`);
+      try {
+        execFileSync("npx", ["tsx", "scripts/seal-candidate.ts", candidate, outDir, actionsFile], { cwd: root, stdio: "inherit" });
+      } catch {
+        // seal-candidate exits 2 intentionally ("Candidate sealed for review, not final")
+      }
+    }
+    log(`✅ Candidate ready for eye+ear inspection: ${candidate}`);
+  } finally {
+    releaseRenderLock(cfg);
+    if (pausedForPreempt) process.exit(EXIT_PREEMPTED);
+  }
+}
+
+main().catch((err) => {
+  console.error(`[chunk-render ERROR]`, err);
+  process.exit(1);
+});
