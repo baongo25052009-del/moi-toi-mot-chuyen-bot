@@ -39,8 +39,9 @@
       "scheduledAtUTC": "2026-12-10T12:00:00Z",
       "scheduledAtVN": "2026-12-10T19:00:00+07:00",
       "pendingComment": "Bạn có kịp phát hiện chi tiết bất thường ngay ở giây đầu tiên không?! 😱 Thử kéo lại 0:01 kiểm tra rồi bình luận bên dưới nhé! 👇",
-      "commentPosted": false,
-      "createdAt": "2026-12-09T13:35:14.677Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-09T13:35:14.677Z",
+      "commentId": "Ugwfci0gxeJB_lxRNWh4AaABAg"
     }
   ]
 }
