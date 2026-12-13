@@ -1,0 +1,1267 @@
+{
+  "title": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "characterStyle": "figurine3d",
+  "cast": {
+    "tit": {
+      "name": "Tít",
+      "color": "#e8943a",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#523222",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "may": {
+      "name": "Mây",
+      "color": "#2f6f73",
+      "outfit": "sweater",
+      "hair": "bob",
+      "hairColor": "#1f2e3a",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "round",
+      "build": "tall",
+      "lashes": true
+    },
+    "nut": {
+      "name": "Nút",
+      "color": "#c8d8b4",
+      "outfit": "shirt",
+      "hair": "none",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "kid",
+      "lashes": false,
+      "species": "creature",
+      "accentColor": "#e8846b"
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa quán cà phê ấm áp, Tít vừa nhấc chiếc cốc sứ thì mọi ma sát bỗng biến mất sạch.",
+      "bg": "void",
+      "location": "open_world_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.34,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "crossed",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cafe_table",
+          "type": "table",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "mug",
+          "type": "ceramic_mug_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.76,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "none",
+      "fx": [
+        "dust",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "chiếc",
+          "actor": "tit",
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "biến",
+          "actor": "may",
+          "pose": "shockJump",
+          "expression": "surprised",
+          "sfx": "gasp"
+        }
+      ],
+      "sfx": [
+        "swish",
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tit",
+          "action": "liftToEye",
+          "target": "mug",
+          "hand": "right",
+          "at": "vừa",
+          "contactAt": "nhấc",
+          "endAt": "cốc",
+          "sfx": "swish"
+        }
+      ],
+      "worldRule": {
+        "kind": "zero_friction",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 30
+      }
+    },
+    {
+      "say": "Cốc sứ trượt vù qua bàn gỗ, kéo Tít ngã sóng soài khiến Mây hốt hoảng kêu lên.",
+      "bg": "void",
+      "location": "open_world_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "dodge",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "facepalm",
+          "expression": "shocked",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cafe_table",
+          "type": "table",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "mug",
+          "type": "ceramic_mug_3d",
+          "x": 0.64,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "cafe_chair",
+          "type": "chair",
+          "x": 0.24,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "panRight",
+      "camAngle": "low",
+      "lens": "standard",
+      "camShake": "impact",
+      "fx": [
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "kéo",
+          "actor": "tit",
+          "pose": "fall",
+          "expression": "scared",
+          "sfx": "thud"
+        },
+        {
+          "at": "hốt",
+          "actor": "may",
+          "pose": "armsUp",
+          "expression": "terrified",
+          "sfx": "gasp"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "thud"
+      ],
+      "transition": "whipRight",
+      "worldRule": {
+        "kind": "zero_friction",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 30
+      }
+    },
+    {
+      "say": "Cả hai vội chạy ra khu chợ, nhưng mặt đường trơn tuột làm Tít trượt dài như băng.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.24,
+          "z": 0.54,
+          "pose": "run",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.76,
+          "z": 0.36,
+          "pose": "wave",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "market_crate",
+          "type": "crate",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "market_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "tit",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "wide",
+      "camShake": "run",
+      "fx": [
+        "dust",
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "mặt",
+          "actor": "tit",
+          "pose": "dodge",
+          "expression": "surprised",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "trượt",
+          "actor": "may",
+          "pose": "slapForehead",
+          "expression": "sweatSmile"
+        }
+      ],
+      "sfx": [
+        "crowd",
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tit",
+          "action": "walk",
+          "targetX": 0.56,
+          "hand": "right",
+          "at": "vội",
+          "endAt": "đường",
+          "sfx": "footsteps"
+        }
+      ],
+      "worldRule": {
+        "kind": "zero_friction",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 30
+      }
+    },
+    {
+      "say": "Mây cố bấm phím đặt lại đồng hồ mười phút, nhưng ngón tay cứ tuột khỏi mặt kính.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.36,
+          "z": 0.52,
+          "pose": "inspect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.7,
+          "z": 0.52,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "timer_btn",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "market_clock",
+          "type": "clock",
+          "x": 0.72,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "may",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "portrait",
+      "camShake": "none",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "nhưng",
+          "actor": "may",
+          "pose": "shrug",
+          "expression": "sad",
+          "sfx": "buzz"
+        },
+        {
+          "at": "tuột",
+          "actor": "tit",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "beep",
+        "buzz"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "may",
+          "action": "pressButton",
+          "target": "timer_btn",
+          "hand": "right",
+          "at": "cố",
+          "contactAt": "bấm",
+          "endAt": "đồng",
+          "sfx": "beep"
+        }
+      ]
+    },
+    {
+      "say": "Ngoài công viên, Nút chẳng hay biết gì, vẫn hí hửng ngồi ôm hũ bánh quy.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.5,
+          "z": 0.54,
+          "pose": "sitLow",
+          "expression": "happy",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "park_bench",
+          "type": "bench",
+          "x": 0.26,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "nut_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.5,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "park_books",
+          "type": "book_stack_3d",
+          "x": 0.74,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "nut",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "wide",
+      "camShake": "none",
+      "fx": [
+        "leaves",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "vẫn",
+          "actor": "nut",
+          "pose": "cheer",
+          "expression": "grin",
+          "sfx": "birds"
+        }
+      ],
+      "sfx": [
+        "birds"
+      ],
+      "transition": "matchCut"
+    },
+    {
+      "say": "Bỗng hũ bánh trượt vèo qua ghế, Nút giật mình chồm tới nhưng chân cũng lướt băng băng.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.48,
+          "z": 0.54,
+          "pose": "reach",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "nut_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.72,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "park_bench",
+          "type": "bench",
+          "x": 0.26,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "park_fountain",
+          "type": "fountain",
+          "x": 0.5,
+          "z": 0.28,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nut",
+      "camera": "arcLeft",
+      "camAngle": "low",
+      "lens": "standard",
+      "camShake": "handheld",
+      "fx": [
+        "leaves",
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "giật",
+          "actor": "nut",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "gasp"
+        },
+        {
+          "at": "lướt",
+          "actor": "nut",
+          "pose": "sprintRace",
+          "expression": "crazy",
+          "sfx": "whoosh"
+        }
+      ],
+      "sfx": [
+        "gasp",
+        "whoosh"
+      ],
+      "transition": "cut",
+      "worldRule": {
+        "kind": "zero_friction",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 30
+      }
+    },
+    {
+      "say": "Tít nảy sáng kiến dùng chồng sách làm ván trượt, tự tin kéo Mây lao vút đi.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.34,
+          "z": 0.52,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "worried",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "surf_books",
+          "type": "book_stack_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "park_chair",
+          "type": "chair",
+          "x": 0.24,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "craneDown",
+      "camAngle": "high",
+      "lens": "standard",
+      "camShake": "run",
+      "fx": [
+        "debris",
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "tự",
+          "actor": "tit",
+          "pose": "hero",
+          "expression": "smug",
+          "sfx": "whoosh"
+        },
+        {
+          "at": "lao",
+          "actor": "may",
+          "pose": "dodge",
+          "expression": "scared",
+          "sfx": "wind"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "wind"
+      ],
+      "transition": "whipLeft",
+      "worldRule": {
+        "kind": "zero_friction",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 30
+      }
+    },
+    {
+      "say": "Cả ba trôi tuột qua cửa phòng khách, khi Tít vừa đẩy cánh cửa giữ lấy Nút.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.22,
+          "z": 0.54,
+          "pose": "openDoor",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.5,
+          "z": 0.54,
+          "pose": "dodge",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nut",
+          "x": 0.78,
+          "z": 0.54,
+          "pose": "sitLow",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "room_door",
+          "type": "door",
+          "x": 0.22,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "room_sofa",
+          "type": "sofa",
+          "x": 0.54,
+          "z": 0.32,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "room_mug",
+          "type": "ceramic_mug_3d",
+          "x": 0.76,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "subtle",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "khách",
+          "actor": "may",
+          "pose": "clap",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "giữ",
+          "actor": "tit",
+          "pose": "receive",
+          "expression": "happy",
+          "sfx": "thud"
+        }
+      ],
+      "sfx": [
+        "door",
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tit",
+          "action": "openDoor",
+          "target": "room_door",
+          "hand": "right",
+          "at": "vừa",
+          "contactAt": "đẩy",
+          "endAt": "lấy",
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "say": "Nút tưởng đây là trò trượt băng vui nhộn, liền hào phóng đưa hũ bánh cho Tít.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.22,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "grin",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.5,
+          "z": 0.54,
+          "pose": "receiveItem",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.78,
+          "z": 0.54,
+          "pose": "hips",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "nut_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.36,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "coffee_tbl",
+          "type": "coffee_table",
+          "x": 0.64,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nut",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "none",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "vui",
+          "actor": "may",
+          "pose": "facepalm",
+          "expression": "smirk"
+        },
+        {
+          "at": "bánh",
+          "actor": "tit",
+          "pose": "receive",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "rustle"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nut",
+          "action": "handOver",
+          "target": "nut_jar",
+          "triggerTarget": "actor:tit",
+          "hand": "right",
+          "at": "hào",
+          "contactAt": "đưa",
+          "endAt": "bánh",
+          "sfx": "rustle"
+        }
+      ]
+    },
+    {
+      "say": "Lên sân thượng đúng phút thứ mười, đồng hồ reo vang và lực ma sát bỗng quay lại.",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.22,
+          "z": 0.52,
+          "pose": "checkWatch",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "pointUp",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nut",
+          "x": 0.78,
+          "z": 0.54,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "roof_clock",
+          "type": "clock",
+          "x": 0.36,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "roof_chair",
+          "type": "chair",
+          "x": 0.64,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "roof_mug",
+          "type": "ceramic_mug_3d",
+          "x": 0.78,
+          "z": 0.34,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "may",
+      "camera": "craneUp",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "impact",
+      "fx": [
+        "lensflare",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "reo",
+          "actor": "may",
+          "pose": "cheer",
+          "expression": "happy",
+          "sfx": "bell"
+        },
+        {
+          "at": "quay",
+          "actor": "tit",
+          "pose": "clap",
+          "expression": "grin",
+          "sfx": "impact"
+        }
+      ],
+      "sfx": [
+        "bell",
+        "impact"
+      ],
+      "transition": "whipUp"
+    },
+    {
+      "say": "Tít và Mây cười phào nhẹ nhõm, riêng Nút vẫn ôm chặt hũ bánh sợ nó chạy mất.",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.22,
+          "z": 0.52,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nut",
+          "x": 0.78,
+          "z": 0.54,
+          "pose": "hold",
+          "expression": "worried",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "nut_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.78,
+          "z": 0.36,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "roof_bench",
+          "type": "bench",
+          "x": 0.36,
+          "z": 0.32,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nut",
+      "camera": "orbit",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "camShake": "none",
+      "fx": [
+        "bokeh",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "nhõm",
+          "actor": "may",
+          "pose": "clap",
+          "expression": "grin",
+          "sfx": "laugh"
+        },
+        {
+          "at": "chặt",
+          "actor": "nut",
+          "pose": "hugSelf",
+          "expression": "puppyEyes",
+          "sfx": "rustle"
+        }
+      ],
+      "sfx": [
+        "laugh",
+        "rustle"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nut",
+          "action": "pickUp",
+          "target": "nut_jar",
+          "hand": "right",
+          "at": "vẫn",
+          "contactAt": "ôm",
+          "endAt": "bánh",
+          "sfx": "rustle"
+        }
+      ]
+    }
+  ]
+}
