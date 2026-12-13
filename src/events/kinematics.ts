@@ -210,9 +210,16 @@ export function estimateActorHandWorld(
   } else if (pose === "throwArm") {
     lx = 0.44 * dir * scale;
     ly = 1.18 * scale;
-  } else if (pose === "handOver" || pose === "receiveItem") {
-    lx = 0.46 * dir * scale;
-    ly = 1.04 * scale;
+  } else if (pose === "handOver") {
+    lx = 0.42 * dir * scale;
+    ly = 1.02 * scale;
+  } else if (pose === "receiveItem") {
+    lx = 0.28 * dir * scale;
+    ly = 0.96 * scale;
+  } else if (pose === "hold" && !isHeavyCarry) {
+    // Character "hold" pose cups hands in front of chest/waist (-148 SVG units = 0.69m) — keep prop right inside hands!
+    lx = 0.11 * dir * scale;
+    ly = 0.69 * scale;
   } else if (pose === "pressButton" || pose === "holdHandle" || pose === "grabCollar") {
     lx = 0.42 * dir * scale;
     ly = 1.12 * scale;
@@ -522,12 +529,29 @@ export function evaluateShotEvents(
       continue;
     }
 
-    // -------------------------------- 4. PICK UP (crouch down -> touch prop on ground -> stand up carrying prop!)
+    // -------------------------------- 4. PICK UP (approach if needed -> crouch down -> touch prop -> stand up carrying prop!)
     if (ev.action === "pickUp" && propIdx >= 0) {
       const p = shot.props[propIdx];
       const ps = propMap.get(propIdx)!;
       ps.renderState.ignoreZeroG = true;
+      const needsStep = Math.abs(act.x - p.x) > 0.15;
+      const sideSign = act.x <= p.x ? -1 : 1;
+      const standX = needsStep ? clamp(p.x + sideSign * 0.12, 0.08, 0.92) : act.x;
+      const standZ = needsStep ? clamp(p.z + 0.03, 0.08, 0.92) : act.z;
+      const moveDx = standX - act.x;
+      const moveDz = standZ - act.z;
+      const detourZ = needsStep ? computeWalkDetourZ(act.x, act.z, standX, standZ, gatherWalkObstacles(ev.actor, propIdx)) : 0;
       const propGround = propAnchorWorld(axes, p, { x: p.x, z: p.z, liftPx: p.y ?? 0, rotYDeg: camTurnDeg + p.rotate }, "center", ps.renderState);
+      if (frame >= prepF) {
+        if (needsStep) {
+          act.d.dx += moveDx * prepU;
+          act.d.dz += moveDz * prepU + detourZ * Math.sin(prepU * Math.PI);
+          if (frame < contF) {
+            act.d.walkDistMetres += (Math.hypot(moveDx * STAGE_W, moveDz * STAGE_D) + Math.abs(detourZ * STAGE_D) * 1.3) * prepU;
+          }
+        }
+        act.d.facing = p.x >= act.base.x + act.d.dx ? "right" : "left";
+      }
       if (frame >= prepF && frame < contF) {
         // Prepare: crouch knees bent and extend hand right onto the prop on the ground
         act.d.poseOverride = "crouchPick";
@@ -803,7 +827,7 @@ export function evaluateShotEvents(
 
       // Stand cleanly in front/side of the door jamb so torso NEVER clips through the door slab!
       const clearX = ev.targetX ?? clamp(doorProp.x - 0.16, 0.08, 0.92);
-      const clearZ = ev.targetZ ?? clamp(doorProp.z + 0.10, 0.10, 0.95);
+      const clearZ = ev.targetZ ?? clamp(doorProp.z + 0.14, 0.14, 0.95);
       const moveDx = clearX - act.x;
       const moveDz = clearZ - act.z;
 
@@ -902,15 +926,26 @@ export function evaluateShotEvents(
           // Ownership transfers cleanly to receiver at exact contactFrame!
           heldByProp.set(propIdx, { actorId: recv.base.id, hand: "right", sinceFrame: contF });
           ps.attachedTo = { actorId: recv.base.id, hand: "right" };
-          const pullBack = 1 - smoothstep((frame - contF) / Math.max(1, endF - contF));
+          const settleU = smoothstep((frame - contF) / Math.max(1, endF - contF));
+          const pullBack = 1 - settleU;
           act.d.poseOverride = frame <= endF ? "handOver" : "stand";
           act.d.poseAgeFrames = frame - contF;
           act.d.handTargetWorld = midPoint;
           act.d.handWeight = pullBack * 0.65;
-          recv.d.poseOverride = frame <= contF + 8 ? "receiveItem" : "hold";
+          const rDir = recv.d.facing === "left" ? -1 : 1;
+          const recvHold: V3 = [
+            rFoot[0] + axes.right[0] * (0.24 * rDir * recv.base.scale),
+            rFoot[1] + 0.96 * recv.base.scale,
+            rFoot[2] + axes.right[2] * (0.24 * rDir * recv.base.scale) + 0.06,
+          ];
+          recv.d.poseOverride = "receiveItem";
           recv.d.poseAgeFrames = frame - contF;
-          recv.d.handTargetWorld = midPoint;
-          recv.d.handWeight = pullBack;
+          recv.d.handTargetWorld = [
+            lerp(midPoint[0], recvHold[0], settleU),
+            lerp(midPoint[1], recvHold[1], settleU),
+            lerp(midPoint[2], recvHold[2], settleU),
+          ];
+          recv.d.handWeight = 0.95;
         }
       }
       continue;

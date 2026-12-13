@@ -13,47 +13,35 @@
   - **Ưu tiên tự làm tối đa** thay vì bắt chủ kênh thao tác rườm rà.
   - **Trung thực 100%:** Chỉ báo hoàn thành phần đã thực sự chạy và kiểm tra; nếu thiếu đạo cụ/động tác hoặc vướng lỗi thì báo rõ, không che giấu.
 - **Luật sáng tạo & chất lượng video (tuyệt đối không vi phạm):**
-  1. **Cấm làm lặp lại chủ đề Crush / Tình yêu / Hẹn hò.** Xoay vòng sáng tạo: **Kinh dị đêm khuya → Khoa học viễn tưởng → Giả tưởng "Sẽ Ra Sao Nếu"**.
-  2. **Không lặp lại các chủ đề đã làm / đã lấy ví dụ:** *mất trọng lực 24h*, *kim loại biến mất 24h*, *2.000đ mỗi lời nói dối*, *thí nghiệm 100 tỷ*, *thời gian sống còn lại*, *IQ vô cực*, *giàu như Elon Musk*, *IQ 1000 vs EQ 1000*, *tầng 13 lúc 3 giờ sáng (`U7xPranEsUE`)*, *mỗi nhịp tim +20.000đ (`wEBwtzSe_qw`)*, *mật mã thí nghiệm phòng 44 (`dJbE_1K8Sac`)*.
-  3. **Phong cách hình ảnh (tham khảo kênh Ricks Clips):**
-     - `cleanMode: true`: **KHÔNG đốt phụ đề vào video**, **KHÔNG chèn khung chữ/bảng chữ quá nhiều**. Luôn tải phụ đề rời Tiếng Việt (`.srt`) lên YouTube qua `captions.insert`.
-     - Ưu tiên định dạng **Shorts dọc `9:16` (`720×1280`, ~45–55 giây)** vì dữ liệu thực cho thấy Shorts đạt 1.200–9.228 view/video, còn video dài mới chỉ đạt ~10 view trên kênh 23 sub.
-  4. **Hành động phải khớp 1:1 với lời kể:**
-     - Nhân vật thực sự làm động tác đang kể (*với tay, nắm, kéo, đẩy, cầm, buông, ném, nhấn nút, mở/đóng cửa, bám, bước đi không trượt chân, trôi, rơi, va chạm, trao đồ, xoay camera...*) theo đủ 3 nhịp: **Chuẩn bị → Tiếp xúc → Kết quả**, khóa theo mốc từ của giọng đọc thật (sai số < 0,2–0,3s).
-     - Không thay cảnh khó bằng nhân vật đứng vung tay nói chung chung hay rung màn hình.
-     - Không để nhân vật đi xuyên vật thể/bệ nút/xe cộ, không để cửa lơ lửng không dính tường, đủ đúng số nhân vật mà lời kể nhắc tới.
-  5. **Bảo toàn dữ liệu cũ:** Không ghi đè video cũ và **không tự ý xóa video cũ trên YouTube** (trên kênh có 1 video tải lỗi cũ `PunKd1IU5ys` dài `0 giây / 0 view` trùng tên *Tiếng Chuông Dưới Mộ* — chỉ nhắc chủ kênh tự xóa).
-  6. **Chi phí bắt buộc: 0 đồng ($0/tháng):** Chạy hoàn toàn trên GitHub Actions + API miễn phí (Gemini Free / Groq Free + `edge-tts` 0đ + YouTube Data API v3 miễn phí 10.000 quota/ngày).
+  1. **Cấm làm lặp lại chủ đề Crush / Tình yêu / Hẹn hò, và cấm lặp kinh dị tối om liên tiếp.** Xoay vòng 7 thể loại đa dạng: **`rule_bent` ("Thế Giới Lệch Một Luật" — series chủ lực) → `history_weird` → `whatif` → `clever_trick` → `science_mystery` → `scifi` → `horror`**.
+  2. **Không lặp lại các chủ đề đã làm / đã lấy ví dụ:** *mất trọng lực 24h*, *kim loại biến mất 24h*, *2.000đ mỗi lời nói dối*, *thí nghiệm 100 tỷ*, *thời gian sống còn lại*, *IQ vô cực*, *giàu như Elon Musk*, *IQ 1000 vs EQ 1000*, *tầng 13 lúc 3 giờ sáng (`U7xPranEsUE`)*, *mỗi nhịp tim +20.000đ (`wEBwtzSe_qw`)*, *mật mã thí nghiệm phòng 44 (`dJbE_1K8Sac` — đã loại bỏ theo yêu cầu chủ kênh)*, *Olympic 1904*, *đà điểu*, *pachinko*.
+  3. **Ngôn ngữ hình ảnh mới (v17 — "Thế Giới Lệch Một Luật"):**
+     - **Nhân vật 3D mô hình thủ công (`src/location3d/Character3D.tsx`, `characterStyle: "figurine3d"` mặc định):** khối 3D đất sét/vinyl nhám mịn, tóc/áo/kính/giày điêu khắc 3D + mặt 2D biểu cảm cong ôm đầu siêu nét trên màn hình điện thoại (không còn stickman phẳng 2D!), có archetype sinh vật nhỏ riêng (`species: "creature"`).
+     - **Bộ 3 nhân vật cố định:** **Tít** (tò mò hay thử mẹo, hoodie cam đất `#e8943a`, tóc spiky), **Mây** (thực tế hơi cầu toàn, áo len xanh cổ vịt `#2f6f73`, tóc bob + kính tròn đồng), **Nút** (sinh vật nhỏ mập mạp xanh cốm `#c9dab4`, bụng san hô `#eb8066`, chuông đồng cổ).
+     - **Biến đổi vật lý thực khi lệch luật (`src/location3d/RulePhysics.tsx`, `shot.worldRule`):** vòng la bàn đồng–san hô (Rule-Seam) + đồ vật rời trượt/lật/bay **trước**, nhân vật mất thăng bằng & bám điểm tựa **sau**.
+     - **Ánh sáng chủ đạo:** `diorama_warm` (nắng kem ấm + bóng xanh đá trầm + viền sáng đồng).
+     - `cleanMode: true`: **KHÔNG đốt phụ đề vào video**, luôn tải phụ đề rời Tiếng Việt (`.srt`) qua `captions.insert`.
+  4. **Hành động khớp 1:1 & chống lỗi CI:**
+     - `src/location3d/stage.ts` đã thêm kiểm tra `clearEye` trên mọi đường bay camera giữa các setup và giữa các shot (`flightClean`), loại bỏ triệt để lỗi camera bay xuyên cây thông/tường từng khiến `picture.sharp` FAIL 3 ngày liên tiếp (`48677224426`, `48905306822`, `49037534819`).
+     - Chặn toàn bộ transition gây mờ (`dissolve`, `zoom`, `flash`, `wipePass`, `iris`, `whip` → `cut`).
+     - `Character3D` bỏ bước bake SVG billboard mỗi frame → render **native HD `720×1280`** nhanh hơn ~2.2× (`~1.65s/frame` trên 2-vCPU, ~35–45 phút/Short 45s trên CI).
+  5. **Bảo toàn dữ liệu cũ:** Không tự ý xóa video `public` trên YouTube (`--cancel-scheduled=<id>` có khóa an toàn chỉ xóa video `private`).
+  6. **Chi phí bắt buộc: 0 đồng ($0/tháng):** GitHub Actions + Gemini/Groq Free + `edge-tts` + YouTube Data API v3.
 
 ---
 
-## 2. KIẾN TRÚC MÃ NGUỒN BEANMEN v16 + TỐI ƯU 0-VND CI (ĐÃ KIỂM CHỨNG)
+## 2. KIẾN TRÚC MÃ NGUỒN BEANMEN v17 + BOT 0-VND CI
 
-Bộ mã nguồn đã được nâng cấp qua các đợt **v14 → v15 → v16 → 0-VND CI Production Fixes** (`npx tsc --noEmit` = **0 lỗi**, `npm test` = **135/135 PASS**):
-
-### A. Hệ thống sự kiện nhân–quả & đồng bộ giọng đọc (`src/events/`)
-- **`src/events/schema.ts`**, **`resolver.ts`**, **`kinematics.ts`**, **`validator.ts`**: chuỗi sự kiện nhân–quả gắn mốc từ TTS (`maxSyncError <= 20ms`), né vật thể `computeWalkDetourZ`, chống trượt chân `walkDist`, kiểm tra va chạm dày mỗi 4 frame (`v16:BODY_PROP_CLIPPING`, `ACTOR_OVERLAP`) và khớp nội dung lời kể (`--zero-dumb`).
-
-### B. Đồ họa 3D & tối ưu tốc độ render CPU SwiftShader (`src/location3d/`, `src/character/`, `src/scene/`)
-- **`src/location3d/articulate.ts`**: tự động gắn cửa sát tường/trần + khớp động cho `security_cam_3d`, `cable_run_3d`, `speaker_3d`, `monitor_wall_3d`, `invitation_card_3d`, `glint`.
-- **Tối ưu render 2-vCPU SwiftShader (~3× nhanh hơn, giảm từ >130 phút xuống ~48 phút/video):**
-  - `src/location3d/shade.ts`: bỏ tính lại ánh sáng Phong/Lambert mặc định của Three.js bị `twoTone` ghi đè.
-  - `src/location3d/Location3D.tsx`: `SkyDome` `renderOrder=10` (early-Z), `isSoftwareWebGL(gl)` hạ shadow map `1024` PCF và giới hạn anisotropy `<= 2` trên CPU.
-  - `src/location3d/PostChain.tsx`, `Scene3D.tsx`, `ink.ts`, `BillboardProbe.tsx`: tắt MSAA thừa trên SwiftShader, bloom 1/4-res sau `setSize`, `InkPass` dùng `UnsignedByteType` + bỏ pass copy thừa + fast-path pixel không có viền, cache SVG nhân vật không đổi.
-- **Đủ 65/65 SFX (`scripts/gen_audio_assets.py` + `scripts/prepare.ts`, `AUDIO_VERSION="4"`):** đã bổ sung tổng hợp `shutter`, `meow`, `bark` và kiểm tra fail-fast sau khi tạo thư viện âm thanh.
-
-### C. Bộ Bot Tự Động 0 Đồng (`scripts/autopilot/` & `.github/workflows/`)
-- **`scripts/autopilot/zero-cost-agent.ts`** (`npm run agent:zero`):
-  - Xoay vòng `horror → scifi → whatif`, tự chặn chủ đề crush & toàn bộ chủ đề đã xuất bản.
-  - Chuỗi model AI miễn phí: `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite` (+ retry 503/timeout, 4 vòng tự sửa lỗi, `normalizeRawAiStory`, `validateStoryComplete` kiểm tra Schema + Zero-Dumb + Sound-Audit + Preflight trước khi render).
-  - Tự chọn `concurrency=1` trên runner 2-vCPU, render nội bộ `540p` → upscale Lanczos HD `720×1280` trong `chunk-render.ts`, xuất phụ đề tiếng Việt rời `.srt` (`scripts/autopilot/srt.ts`), kiểm định `quality-gate.ts`, trích thumbnail `1280×720`, gắn playlist thật (`PL...` 13+ ký tự), hẹn lịch khung giờ vàng VN.
-- **`scripts/autopilot/youtube-upload-direct.ts`**: resumable 8 MB/chunk (retry 5xx + timeout), tự fallback `videos.update` nếu `publishAt` bị từ chối lúc init, gắn `.srt` qua `captions.insert`, bỏ gọi `commentThreads.insert` khi video còn `private`.
-- **`.github/workflows/daily-youtube-autopilot.yml`**: chạy hàng ngày `07:00 UTC` (**14:00 VN**), `timeout-minutes: 120`, lưu MP4 + Thumbnail + SRT vào Artifacts 7 ngày, commit `state/published-history.json`, `state/playlists.json`, `stories/auto-*.json` với retry `git pull --rebase`.
-- **`.github/workflows/post-publish-engagement.yml`**: chạy sau các khung giờ vàng (`19:05`, `20:35`, `21:05`, `11:20 CN` giờ VN) để tự đăng bình luận kéo tương tác sau khi video chuyển sang `public`.
+- **`src/location3d/Character3D.tsx`**: nhân vật 3D thủ công (người + sinh vật `creature`), IK 2 xương 3D, mặt 2D CanvasTexture cached, đổ bóng 3D thật.
+- **`src/location3d/RulePhysics.tsx`**: vật lý lệch luật `gravity_tilt | gravity_up | zero_friction | time_freeze | bounce_world | heavy_light | magnet_pull` + hiệu ứng nhận diện vòng đồng–san hô `RuleSeamFX`.
+- **`src/location3d/shade.ts` & `lights.ts` & `ink.ts`**: hạt đất sét thủ công trong shader, preset `diorama_warm`, viền mực ấm tinh gọn `#231726`, FXAA trên SwiftShader (`PostChain.tsx`).
+- **`src/location3d/stage.ts`**: camera theo chuyển động sự kiện + `clearEye` chặn bay xuyên vật cản (`picture.sharp == 0`).
+- **`scripts/autopilot/zero-cost-agent.ts`**: xoay vòng 7 thể loại (`rule_bent` đứng đầu), render native `720p`, bộ lọc đa dạng ≥3 bối cảnh / nhân vật khác tạo hình / cấm phòng tối cho thể loại sáng, hỗ trợ `--cancel-scheduled=<id>`.
+- **Tập thí điểm mẫu:** `stories/pilot-the-gioi-lech-mot-luat-ep01-sample.json` + đạo cụ 3D mới trong `locations/_objects.json` (`ceramic_mug_3d`, `biscuit_jar_3d`, `book_stack_3d`).
 
 ---
 
-## 3. DỮ LIỆU THẬT & TRẠNG THÁI KÊNH YOUTUBE (CẬP NHẬT 09/12/2026)
+## 3. DỮ LIỆU THẬT & TRẠNG THÁI KÊNH YOUTUBE (CẬP NHẬT 13/12/2026)
 
 ### A. Playlist công khai trên kênh (`state/playlists.json`)
 - `PLZ5lEXIkKfG8` — *👻 Truyện Kinh Dị & Bí Ẩn Đêm Khuya — Hoạt Hình 3D*
@@ -62,16 +50,15 @@ Bộ mã nguồn đã được nâng cấp qua các đợt **v14 → v15 → v16
 
 ### B. Khung giờ vàng đã chứng minh từ số liệu kênh
 - **20:30 VN (Kinh dị mọi ngày & Thứ 4 / Thứ 6):** Top 1 kênh (`RIAo6I_WE9U`) đạt 9.228 view.
-- **19:00 VN (Thứ 2, 3, 5, 7 — Sci-Fi / What-If):** Top 2 kênh (`_N5U1WTH8H0`) đạt 4.770 view.
-- **11:15 trưa VN (Chủ Nhật — Sci-Fi / What-If):** `KfIfgGFWuY4` đạt 2.103 view.
+- **19:00 VN (Thứ 2, 3, 5, 7 — Series / Sci-Fi / What-If):** Top 2 kênh (`_N5U1WTH8H0`) đạt 4.770 view.
+- **11:15 trưa VN (Chủ Nhật):** `KfIfgGFWuY4` đạt 2.103 view.
 
-### C. Lịch sử video mới nhất (đã ghi đồng bộ trong `state/published-history.json`)
-- **`U7xPranEsUE`** (*Đừng Bấm Tầng 13 Lúc 3 Giờ Sáng... #shorts*, `horror`): **Đã công khai `20:30` 09/12/2026**, đã có bình luận chủ kênh (`UgzTZj04PnBMs7q5F4N4AaABAg`, `commentPosted: true`).
-- **`wEBwtzSe_qw`** (*Sẽ Ra Sao Nếu Mỗi Lần Tim Đập, Bạn Lại Có Thêm 20.000 Đồng?*, `whatif` long-form 5p38s): Hẹn công khai **20:00 Thứ Năm, 10/12/2026** (`2026-12-10T13:00:00.000Z`, `commentPosted: true`).
-- **`dJbE_1K8Sac`** (*Mật Mã Thí Nghiệm Phòng Bốn Mươi Tư #shorts*, `scifi` 38.37s HD 720×1280 — chạy thật thành công ở GitHub Actions run `48305163116`, `48m26s`, FLOOR PASS 100%, SRT đã upload): Hẹn công khai **19:00 Thứ Năm, 10/12/2026** (`2026-12-10T12:00:00Z`, `commentPosted: false` — chờ tự đăng bình luận sau khi công khai).
-  - *Lưu ý:* `dJbE_1K8Sac` (19:00 10/12) và `wEBwtzSe_qw` (20:00 10/12) nằm cùng tối Thứ Năm 10/12 — chủ kênh có thể dời `dJbE_1K8Sac` sang `20:30 Thứ Sáu 11/12` trong YouTube Studio nếu muốn tránh trùng tối. Video tự động tiếp theo sẽ tự xếp từ **11/12/2026** trở đi.
+### C. Lịch sử video trong `state/published-history.json`
+- **`U7xPranEsUE`** (*Đừng Bấm Tầng 13 Lúc 3 Giờ Sáng... #shorts*, `horror`): Đã công khai `20:30` 09/12/2026 (`commentPosted: true`).
+- **`wEBwtzSe_qw`** (*Sẽ Ra Sao Nếu Mỗi Lần Tim Đập, Bạn Lại Có Thêm 20.000 Đồng?*, `whatif` long-form): Công khai 10/12/2026 (`commentPosted: true`).
+- **`dJbE_1K8Sac`** (*Mật Mã Thí Nghiệm Phòng 44*): Đã gỡ khỏi repo & lịch sử theo yêu cầu chủ kênh (và thêm vào danh sách cấm lặp).
 
 ### D. Lưu ý tài khoản YouTube & Google Cloud
-- Kênh chưa xác minh số điện thoại trong YouTube Studio nên `thumbnails.set` trả `403` (bot tự bỏ qua nhẹ nhàng, Shorts vẫn lấy ảnh khung hình tự động).
+- Kênh chưa xác minh số điện thoại trong YouTube Studio nên `thumbnails.set` trả `403` (bot tự bỏ qua nhẹ nhàng).
 - Google Cloud `moi-toi-mot-chuyen-uploader`: đảm bảo *OAuth Consent Screen* ở trạng thái **Production** để `YT_REFRESH_TOKEN` không hết hạn sau 7 ngày.
-- Video cũ tải lỗi trên kênh `PunKd1IU5ys` (0s / 0 view, trùng tên *Tiếng Chuông Dưới Mộ*) chỉ nhắc chủ kênh tự xóa, bot không tự xóa.
+- Video cũ tải lỗi trên kênh `PunKd1IU5ys` (0s / 0 view) chỉ nhắc chủ kênh tự xóa.

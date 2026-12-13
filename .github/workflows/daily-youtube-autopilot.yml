@@ -9,15 +9,19 @@ on:
   workflow_dispatch:
     inputs:
       genre:
-        description: "Thể loại video (auto xoay vòng horror -> scifi -> whatif)"
+        description: "Thể loại video (auto xoay vòng 7 chủ đề: Thế Giới Lệch Một Luật, lịch sử kỳ dị, giả tưởng, mánh khóe, khoa học, viễn tưởng, kinh dị)"
         required: true
         default: "auto"
         type: choice
         options:
           - auto
-          - horror
-          - scifi
+          - rule_bent
+          - history_weird
+          - clever_trick
+          - science_mystery
           - whatif
+          - scifi
+          - horror
       slot:
         description: "Khung giờ vàng VN (auto = thông minh theo ngày & thể loại, hoặc gõ HH:MM)"
         required: true
@@ -28,6 +32,11 @@ on:
         required: false
         default: false
         type: boolean
+      cancel_video_id:
+        description: "Tùy chọn: ID video nháp đang hẹn giờ (private) muốn hủy xóa trước khi chạy"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -94,12 +103,16 @@ jobs:
         run: |
           GENRE="${{ github.event.inputs.genre || 'auto' }}"
           SLOT="${{ github.event.inputs.slot || 'auto' }}"
+          CANCEL_ID="${{ github.event.inputs.cancel_video_id || '' }}"
           EXTRA=""
+          if [ -n "$CANCEL_ID" ]; then
+            EXTRA="$EXTRA --cancel-scheduled=$CANCEL_ID"
+          fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            EXTRA="--dry-run"
+            EXTRA="$EXTRA --dry-run"
           elif [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$YT_REFRESH_TOKEN" ]; then
             echo "⚠️ Thiếu YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN trong GitHub Secrets -> chạy chế độ --skip-upload."
-            EXTRA="--skip-upload"
+            EXTRA="$EXTRA --skip-upload"
           fi
           npm run agent:zero -- --genre="$GENRE" --slot="$SLOT" $EXTRA
 

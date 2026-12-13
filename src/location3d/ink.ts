@@ -54,12 +54,11 @@ export type InkOptions = {
 };
 
 const DEF: Required<InkOptions> = {
-  // v8 Masterpiece studio ink: crisp warm plum-black #1a1122 near camera, tapering cleanly
-  // with distance so far architecture & mountains melt gracefully into aerial haze.
-  color: "#1a1122", strength: 0.94,
-  widthNear: 3.1, widthFar: 1.5, distNear: 5, distFar: 75, creaseScale: 0.62,
-  depthLo: 0.016, depthHi: 0.048, angleLo: 44, angleHi: 64, concaveGain: 0.58,
-  farOpacity: 0.72, fadeNear: 80, fadeFar: 260,
+  // Handcrafted miniature studio ink: warm espresso-plum #231726 on clean silhouettes, softer selective creases
+  color: "#231726", strength: 0.84,
+  widthNear: 2.35, widthFar: 1.05, distNear: 5, distFar: 75, creaseScale: 0.46,
+  depthLo: 0.018, depthHi: 0.052, angleLo: 54, angleHi: 74, concaveGain: 0.45,
+  farOpacity: 0.65, fadeNear: 75, fadeFar: 240,
 };
 
 const FS_VERT = /* glsl */ `

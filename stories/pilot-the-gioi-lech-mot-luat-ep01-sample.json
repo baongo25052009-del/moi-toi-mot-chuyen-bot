@@ -1,0 +1,146 @@
+{
+  "title": "Thế Giới Lệch Một Luật — Tập 1: Ngày Trọng Lực Nghiêng 30 Độ (Pilot Sample)",
+  "format": "9:16",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "music": "upbeat",
+  "cleanMode": true,
+  "noTransitionSfx": true,
+  "characterStyle": "figurine3d",
+  "cast": {
+    "tit": {
+      "name": "Tít",
+      "color": "#e8943a",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#4f2f1f",
+      "skin": "#ffdfc0",
+      "accentColor": "#2f6f73",
+      "build": "normal"
+    },
+    "may": {
+      "name": "Mây",
+      "color": "#2f6f73",
+      "outfit": "sweater",
+      "hair": "bob",
+      "hairColor": "#1e2c3a",
+      "skin": "#ffe4c8",
+      "glasses": "round",
+      "accentColor": "#f0b84c",
+      "build": "tall",
+      "lashes": true
+    },
+    "nut": {
+      "name": "Nút",
+      "species": "creature",
+      "color": "#c9dab4",
+      "accentColor": "#eb8066",
+      "outfit": "tshirt",
+      "hair": "none",
+      "hairColor": "#c9dab4",
+      "skin": "#c9dab4",
+      "build": "kid"
+    }
+  },
+  "shots": [
+    {
+      "say": "Tít thề hôm nay quán sẽ gọn gàng.",
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "sfx": ["pop"],
+      "actors": [
+        { "id": "tit", "x": 0.34, "z": 0.56, "pose": "pointDown", "expression": "smug", "facing": "right", "talking": true },
+        { "id": "may", "x": 0.70, "z": 0.54, "pose": "hips", "expression": "suspicious", "facing": "left", "talking": false },
+        { "id": "nut", "x": 0.52, "z": 0.68, "pose": "stand", "expression": "neutral", "facing": "front", "talking": false }
+      ],
+      "props": [
+        { "id": "cafe_tbl", "type": "coffee_table", "x": 0.52, "z": 0.54, "scale": 1.0, "anchored": true },
+        { "id": "mug_1", "type": "ceramic_mug_3d", "x": 0.43, "z": 0.56, "y": 134, "scale": 1.05 },
+        { "id": "jar_1", "type": "biscuit_jar_3d", "x": 0.53, "z": 0.56, "y": 134, "scale": 1.08 },
+        { "id": "books_1", "type": "book_stack_3d", "x": 0.62, "z": 0.52, "y": 134, "scale": 0.95 }
+      ],
+      "beats": [
+        { "at": "thề", "actor": "tit", "pose": "pointUp", "expression": "grin" },
+        { "at": "gọn", "actor": "may", "pose": "crossed", "expression": "suspicious" },
+        { "at": "gàng", "actor": "nut", "pose": "armsUp", "expression": "starstruck" }
+      ]
+    },
+    {
+      "say": "Bỗng trọng lực nghiêng hẳn ba mươi độ sang phải!",
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "framing": "full",
+      "focus": "tit",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "wide",
+      "transition": "cut",
+      "sfx": ["chime", "slide", "thud"],
+      "worldRule": {
+        "kind": "gravity_tilt",
+        "triggerAt": 0.45,
+        "angleDeg": 32,
+        "intensity": 1.15,
+        "originX": 0.50
+      },
+      "actors": [
+        { "id": "tit", "x": 0.34, "z": 0.56, "pose": "stand", "expression": "surprised", "facing": "right", "talking": false },
+        { "id": "may", "x": 0.72, "z": 0.52, "pose": "barricade", "expression": "determined", "facing": "left", "gravityMode": "anchored", "talking": false },
+        { "id": "nut", "x": 0.50, "z": 0.68, "pose": "stand", "expression": "happy", "facing": "right", "talking": false }
+      ],
+      "props": [
+        { "id": "cafe_tbl", "type": "coffee_table", "x": 0.52, "z": 0.54, "scale": 1.0, "anchored": true },
+        { "id": "mug_1", "type": "ceramic_mug_3d", "x": 0.43, "z": 0.56, "y": 134, "scale": 1.05 },
+        { "id": "jar_1", "type": "biscuit_jar_3d", "x": 0.53, "z": 0.56, "y": 134, "scale": 1.08 },
+        { "id": "books_1", "type": "book_stack_3d", "x": 0.62, "z": 0.52, "y": 134, "scale": 0.95 }
+      ],
+      "beats": [
+        { "at": "trọng", "actor": "tit", "pose": "shockJump", "expression": "shocked", "sfx": "gasp" },
+        { "at": "nghiêng", "actor": "tit", "pose": "holdHandle", "expression": "scared", "sfx": "slide" },
+        { "at": "phải", "actor": "nut", "pose": "cheer", "expression": "happy", "sfx": "boing" }
+      ]
+    },
+    {
+      "say": "Cả quán trượt sạch, mỗi Nút ôm trọn hũ bánh quy!",
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "nut",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "sfx": ["ding", "pop"],
+      "worldRule": {
+        "kind": "gravity_tilt",
+        "triggerAt": 0.0,
+        "angleDeg": 22,
+        "intensity": 0.85,
+        "originX": 0.52
+      },
+      "actors": [
+        { "id": "nut", "x": 0.52, "z": 0.66, "pose": "hold", "expression": "smug", "facing": "front", "gravityMode": "anchored", "talking": false },
+        { "id": "tit", "x": 0.30, "z": 0.52, "pose": "holdHandle", "expression": "sweatSmile", "facing": "right", "gravityMode": "anchored", "talking": false },
+        { "id": "may", "x": 0.72, "z": 0.50, "pose": "facepalm", "expression": "worried", "facing": "left", "gravityMode": "anchored", "talking": false }
+      ],
+      "props": [
+        { "id": "cafe_tbl", "type": "coffee_table", "x": 0.48, "z": 0.50, "scale": 1.0, "anchored": true },
+        { "id": "jar_saved", "type": "biscuit_jar_3d", "x": 0.45, "z": 0.67, "y": 0, "scale": 0.92, "anchored": true },
+        { "id": "mug_tipped", "type": "ceramic_mug_3d", "x": 0.68, "z": 0.62, "y": 14, "tiltZ": -76, "scale": 1.0, "anchored": true }
+      ],
+      "beats": [
+        { "at": "ôm", "actor": "nut", "pose": "cheer", "expression": "happy", "sfx": "sparkle" },
+        { "at": "quy", "actor": "may", "pose": "facepalm", "expression": "disgusted" }
+      ]
+    }
+  ]
+}

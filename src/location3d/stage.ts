@@ -110,6 +110,8 @@ export type Plan = {
   shotIndex: number;
   /** True when a camera here is above the ground, sees the lead, and spoils no sign. */
   ok: (c: Comp, frame: number) => boolean;
+  /** True when the camera eye is above the floor with an unobstructed line of sight to the lead (no wall/tree clipping mid-flight). */
+  clearEye: (c: Comp) => boolean;
   /** Active canvas dimensions & video format for this plan (default 1080x1920 9:16; 1920x1080 for 16:9). */
   w?: number;
   h?: number;
@@ -155,15 +157,104 @@ const LABEL_FACE: Record<string, Box> = { sign: [-136, -SIGN_LIFT - 146, 136, -S
 /** Flat props big enough to hide a sign behind them. */
 const BIG_FLAT = new Set(["car", "truck", "train", "ship", "boat", "rocket", "bed", "couch", "desk", "table", "shelf", "door", "tv", "board", "sign", "chart", "map"]);
 
-/** Where an actor stands (story x) at a frame of its shot: the same walk-in, walk and walk-out as resolveActors in scene/Scene.tsx. */
-export const actorXAt = (shot: Pick<ResolvedShot, "duration">, a: ResolvedShot["actors"][number], frame: number): number => {
+const evSmooth = (u: number) => {
+  const c = clamp(u, 0, 1);
+  return c * c * (3 - 2 * c);
+};
+
+type EventShotLike = Pick<ResolvedShot, "duration"> & Partial<Pick<ResolvedShot, "eventsResolved" | "props" | "actors">>;
+
+/** Deterministic stage (dx, dz) contributed by causal events so camera planning tracks animated actors accurately. */
+const actorEventPos = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): { dx: number; dz: number } => {
+  const events = shot.eventsResolved;
+  if (!events || events.length === 0) return { dx: 0, dz: 0 };
+  const props = shot.props ?? [];
+  const actors = shot.actors ?? [];
+  const findProp = (ref?: string) => {
+    if (!ref || ref === "ground" || ref.startsWith("actor:")) return undefined;
+    const id = ref.split(".")[0];
+    return props.find((p) => p.id === id) ?? props.find((p) => p.type === id);
+  };
+  let dx = 0, dz = 0;
+  for (const ev of events) {
+    if (frame < ev.prepareFrame) continue;
+    const prepF = ev.prepareFrame, contF = ev.contactFrame, endF = ev.endFrame;
+    const approachU = contF > prepF ? evSmooth((frame - prepF) / (contF - prepF)) : 1;
+    const resU = endF > contF ? evSmooth((frame - contF) / (endF - contF)) : frame >= endF ? 1 : 0;
+    const curX = a.x + dx;
+    const curZ = clamp(a.z + dz, 0, 1);
+
+    if (ev.actor === a.id && (ev.action === "walk" || ev.action === "step")) {
+      const dirSign = ev.direction === "left" ? -1 : ev.direction === "right" ? 1 : a.facing === "left" ? -1 : 1;
+      const targetX = ev.targetX ?? (curX + dirSign * (ev.distance ?? 0.22));
+      const targetZ = ev.targetZ ?? curZ;
+      const u = endF > prepF ? evSmooth((frame - prepF) / (endF - prepF)) : 1;
+      dx += (targetX - curX) * u;
+      dz += (targetZ - curZ) * u;
+    } else if (ev.actor === a.id && ev.action === "pressButton") {
+      const p = findProp(ev.target);
+      if (p) {
+        const sideSign = a.x <= p.x ? -1 : 1;
+        const standX = ev.targetX ?? clamp(p.x + sideSign * 0.17, 0.08, 0.92);
+        const standZ = ev.targetZ ?? clamp(p.z + 0.05, 0.05, 0.95);
+        dx += (standX - curX) * approachU;
+        dz += (standZ - curZ) * approachU;
+      }
+    } else if (ev.actor === a.id && (ev.action === "openDoor" || ev.action === "closeDoor")) {
+      const p = findProp(ev.target);
+      if (p) {
+        const clearX = ev.targetX ?? clamp(p.x - 0.16, 0.08, 0.92);
+        const clearZ = ev.targetZ ?? clamp(p.z + 0.14, 0.14, 0.95);
+        dx += (clearX - curX) * approachU;
+        dz += (clearZ - curZ) * approachU;
+      }
+    } else if (ev.actor === a.id && ev.action === "pickUp") {
+      const p = findProp(ev.target);
+      if (p && Math.abs(curX - p.x) > 0.15) {
+        const sideSign = curX <= p.x ? -1 : 1;
+        const standX = clamp(p.x + sideSign * 0.12, 0.08, 0.92);
+        const standZ = clamp(p.z + 0.03, 0.08, 0.92);
+        dx += (standX - curX) * approachU;
+        dz += (standZ - curZ) * approachU;
+      }
+    } else if (ev.action === "pullCollar" || (ev.action === "pull" && ev.target?.startsWith("actor:"))) {
+      const vicId = ev.target?.startsWith("actor:") ? ev.target.slice(6).split(".")[0] : undefined;
+      const vic = vicId ? actors.find((x) => x.id === vicId) : undefined;
+      if (vic) {
+        const dirSign = ev.direction === "left" ? -1 : ev.direction === "right" ? 1 : a.facing === "left" ? -1 : 1;
+        const pullDx = ev.targetX !== undefined ? ev.targetX - vic.x : dirSign * (ev.distance ?? 0.24);
+        const pullDz = ev.targetZ !== undefined ? ev.targetZ - vic.z : 0;
+        if (ev.actor === a.id) {
+          const meetGap = 0.095;
+          const approachX = vic.x - (pullDx >= 0 ? -meetGap : meetGap);
+          dx += (approachX - curX) * approachU;
+          if (frame >= contF) {
+            dx += pullDx * resU;
+            dz += pullDz * resU;
+          }
+        } else if (vic.id === a.id && frame >= contF) {
+          dx += pullDx * resU;
+          dz += pullDz * resU;
+        }
+      }
+    }
+  }
+  return { dx, dz };
+};
+
+/** Where an actor stands (story x) at a frame of its shot: includes walk-in, moveTo, walk-out, and v16 causal events. */
+export const actorXAt = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): number => {
   // moveDelay (E22 v4): the walk to moveTo starts this many seconds into the shot, not at frame 0
   const delayF = (a.moveDelay ?? 0) * 30;
   let x = a.moveTo !== undefined ? lerp(a.x, a.moveTo, ease(clamp((frame - delayF) / Math.max(1, shot.duration - delayF)))) : a.x;
   if (a.enter === "left" || a.enter === "right") x = lerp(a.enter === "left" ? -0.35 : 1.35, x, easeOut(clamp(frame / 16)));
   if ((a.exit === "left" || a.exit === "right") && frame > shot.duration - 16) { const q = clamp((frame - (shot.duration - 16)) / 16); x = lerp(x, a.exit === "left" ? -0.4 : 1.4, q * q); }
-  return x;
+  return x + actorEventPos(shot, a, frame).dx;
 };
+
+/** Where an actor stands (story z) at a frame of its shot: includes base z plus any causal event depth shift. */
+export const actorZAt = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): number =>
+  clamp(a.z + actorEventPos(shot, a, frame).dz, 0, 1);
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const mixComp = (a: Comp, b: Comp, t: number): Comp => ({
@@ -270,19 +361,21 @@ const targetOf = (shot: ResolvedShot, axes: Axes, framing: Framing, who: string 
     const p = shot.props[parseInt(id.slice(5), 10) || 0];
     if (p) return make(p.x, p.z, 0.35);
   }
-  const mid = (a: ResolvedShot["actors"][number]) => (a.moveTo !== undefined ? lerp(a.x, a.moveTo, 0.5) : a.x);
+  const midX = (a: ResolvedShot["actors"][number]) => (actorXAt(shot, a, 0) + actorXAt(shot, a, Math.max(0, shot.duration - 1))) * 0.5;
+  const midZ = (a: ResolvedShot["actors"][number]) => (actorZAt(shot, a, 0) + actorZAt(shot, a, Math.max(0, shot.duration - 1))) * 0.5;
   const actor = shot.actors.find((a) => a.id === id) ?? shot.actors[0];
   if (!actor) return make(0.5, 0.45, aim);
-  let x = mid(actor);
+  let x = midX(actor);
+  const z = midZ(actor);
   const lying = ["lie", "liePull"].includes(poseAt(shot, actor, when));
   if (lying) x -= 0.2; // a lying figure stretches to the left of its feet
   const group = framing === "vast" || framing === "wide" || framing === "full" || framing === "medium";
   if (shot.actors.length > 1 && group) {
-    const xs = shot.actors.map(mid);
+    const xs = shot.actors.map(midX);
     x = lerp(x, (Math.min(...xs) + Math.max(...xs)) / 2, who ? 0.25 : 0.85); // keep the pair in frame, unless this set-up is one person's reaction
   }
   if (framing === "wide" || framing === "vast") x = lerp(0.5, x, 0.35);
-  return make(x, actor.z, aim, lying);
+  return make(x, z, aim, lying);
 };
 
 // ---------------------------------------------------------------- the plan for one shot
@@ -332,7 +425,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   const wide = format === "16:9";
   const proj = (v: View) => projector(v, FW, FH);
   const v9Key = `${shot.camAngle ?? ""}|${shot.lens ?? ""}|${shot.camFov ?? ""}|${shot.camRoll ?? ""}|${shot.camSpeed ?? ""}|${shot.camOffset ?? ""}`;
-  const key = `${format}|${location.name}|${location.sun.dir.join(",")}|${shot.index}|${shot.from}|${shot.duration}|${shot.framing}|${shot.establish ? "E" : ""}|${shot.camera}|${v9Key}|${shot.focus}|${(shot.setups ?? []).join(",")}|${shot.say}|${hashStr(JSON.stringify([shot.actors, shot.props, shot.insert, shot.beatsResolved, shot.aim, cast ?? {}]))}`;
+  const key = `${format}|${location.name}|${location.sun.dir.join(",")}|${shot.index}|${shot.from}|${shot.duration}|${shot.framing}|${shot.establish ? "E" : ""}|${shot.camera}|${v9Key}|${shot.focus}|${(shot.setups ?? []).join(",")}|${shot.say}|${hashStr(JSON.stringify([shot.actors, shot.props, shot.insert, shot.beatsResolved, shot.eventsResolved ?? [], shot.aim, cast ?? {}]))}`;
   const cached = PLANS.get(key);
   if (cached) return cached;
 
@@ -542,7 +635,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const project = proj(view);
     return shot.actors.map((a) => {
       if (a.flip || (a.enter !== "none" && frame < 16) || (a.exit !== "none" && frame > shot.duration - 17)) return "free";
-      const q = project(worldOf(axes, actorXAt(shot, a, frame), a.z));
+      const q = project(worldOf(axes, actorXAt(shot, a, frame), actorZAt(shot, a, frame)));
       if (q.depth < 0.3) return "out";
       const k = q.s * a.scale, pose = poseAt(shot, a, frame), lying = pose === "lie" || pose === "liePull";
       // everything of it that can show: the widest the pose gets, the hat, and what it holds
@@ -580,7 +673,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const bArea = beanAreaFor(format);
     let taken = insertShare;
     for (const a of shot.actors) {
-      const q = project(worldOf(axes, actorXAt(shot, a, frame), a.z));
+      const q = project(worldOf(axes, actorXAt(shot, a, frame), actorZAt(shot, a, frame)));
       if (q.depth < 0.3) continue;
       const k = q.s * a.scale, tall = UNITS * k;
       taken += bArea * (tall / FH) ** 2 * part([q.x - 105 * k, q.y - 1.12 * tall, q.x + 105 * k, q.y]);
@@ -594,7 +687,10 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     return 1 - Math.min(0.95, taken);
   };
   /** Nothing in the shot walks, changes pose or zooms: one frame of a set-up then tells the same as any other. */
-  const still = shot.camera !== "crashZoom" && shot.actors.every((a) => a.moveTo === undefined && a.enter === "none" && a.exit === "none") && !shot.beatsResolved.some((b) => b.zoom || b.pose);
+  const hasEventMotion = (shot.eventsResolved ?? []).some((ev) =>
+    ev.action === "walk" || ev.action === "step" || ev.action === "pressButton" || ev.action === "openDoor" || ev.action === "closeDoor" || ev.action === "pickUp" || ev.action === "pullCollar" || ev.action === "pull",
+  );
+  const still = !hasEventMotion && shot.camera !== "crashZoom" && shot.actors.every((a) => a.moveTo === undefined && a.enter === "none" && a.exit === "none") && !shot.beatsResolved.some((b) => b.zoom || b.pose);
   const spanOf = (f0: number, f1: number): number[] => {
     if (still) return [f0];
     const frames = [f0, Math.floor((f0 + f1) / 2), f1 - 1];
@@ -1226,14 +1322,19 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     }
   }
 
-  // ---- between two set-ups the camera flies. If that flight would drag a sign across the edge of the frame or behind a bean,
+  // ---- between two set-ups the camera flies. If that flight would clip a tree/wall/floor, drag a sign across the edge of the frame or behind a bean,
   //      or if a sign is left out of one of the two set-ups, the camera cuts instead: a cut shows no frame in between.
   for (let k = 1; k < setups.length; k++) {
     const s0 = setups[k - 1], s1 = setups[k];
     if (hiddenIn[k].size !== hiddenIn[k - 1].size || [...hiddenIn[k]].some((i) => !hiddenIn[k - 1].has(i))) s1.cut = true;
-    if (signs.length) for (let f = s1.from - MOVE / 2; f <= s1.from + MOVE / 2 && !s1.cut; f++) {
+    const chest0 = targetOf(shot, axes, s0.framing, undefined, s1.from, location, objects).chest;
+    const chest1 = targetOf(shot, axes, s1.framing, undefined, s1.from, location, objects).chest;
+    for (let f = s1.from - MOVE / 2; f <= s1.from + MOVE / 2 && !s1.cut; f++) {
       const c = mixComp(track(s0, f), track(s1, f), inOut((f - (s1.from - MOVE / 2)) / MOVE));
-      if (probe(viewOf(dress(shot, c, f)), f, SL).some(badSign)) s1.cut = true;
+      const eye = eyeOf(c, axes);
+      const chest = f < s1.from ? chest0 : chest1;
+      if (eye[1] < scenery.floorFor(eye[0], eye[2]) || scenery.reach(chest, eye) < 0.999) { s1.cut = true; break; }
+      if (signs.length && probe(viewOf(dress(shot, c, f)), f, SL).some(badSign)) s1.cut = true;
     }
   }
 
@@ -1266,9 +1367,12 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     }
   }
   const leadChest = targetOf(shot, axes, setups[0].framing, undefined, 0, location, objects).chest;
-  const ok = (c: Comp, frame: number): boolean => {
+  const clearEye = (c: Comp): boolean => {
     const eye = eyeOf(c, axes);
-    if (eye[1] < scenery.floorFor(eye[0], eye[2]) || scenery.reach(leadChest, eye) < 0.999) return false;
+    return eye[1] >= scenery.floorFor(eye[0], eye[2]) && scenery.reach(leadChest, eye) >= 0.999;
+  };
+  const ok = (c: Comp, frame: number): boolean => {
+    if (!clearEye(c)) return false;
     if (probe(viewOf(c), frame, SL).some(badSign)) return false;
     // the arrival must not push the lead actor's head out of the picture (E22 #6:
     // a walking actor starts at the frame edge, the 7-degree arrival offset shoved
@@ -1298,7 +1402,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   const plan: Plan = {
     setups, fov, axes, lit: anyLit, smallest: Math.min(...setups.map((s) => s.size)), vastFrames, opening,
     signTexts: signs.map((g) => g.text), signOwn: signs.map((g) => g.prop !== undefined),
-    props: place, hidden: (prop, frame) => hiddenProps[kOf(frame)].has(prop), probe, beans, ok, slack: SL, shotIndex: shot.index,
+    props: place, hidden: (prop, frame) => hiddenProps[kOf(frame)].has(prop), probe, beans, ok, clearEye, slack: SL, shotIndex: shot.index,
     w: FW, h: FH, format,
   };
   return {
@@ -1445,13 +1549,15 @@ const flightClean = (a: Plan, aDuration: number, b: Plan, aShot: (c: Comp, f: nu
   const hasSigns = a.signTexts.length + b.signTexts.length > 0;
   for (let f = -MOVE / 2; f < MOVE / 2 && clean; f++) {
     const c = mixComp(within(a, aDuration + f), within(b, f), inOut((f + MOVE / 2) / MOVE));
+    const dressed = f < 0 ? aShot(c, aDuration + f) : bShot(c, f);
+    if (!(f < 0 ? a.clearEye(dressed) : b.clearEye(dressed))) { clean = false; break; }
     const view = (x: Comp): View => ({ from: eyeOf(x, a.axes), look: lookOf(x, Math.tan(rad(a.fov) / 2)), fov: a.fov, roll: x.roll });
-    if (hasSigns) clean = f < 0 ? !a.probe(view(aShot(c, aDuration + f)), aDuration + f, a.slack).some(badSign) : !b.probe(view(bShot(c, f)), f, b.slack).some(badSign);
+    if (hasSigns) clean = f < 0 ? !a.probe(view(dressed), aDuration + f, a.slack).some(badSign) : !b.probe(view(dressed), f, b.slack).some(badSign);
     // the fly-in must not push the destination shot's cast out of the picture (E22 #6:
     // the camera flies in from the previous shot; a walking actor starting at the frame
     // edge is off-screen for the first frames, so the walk's clause start fails).
     // "free" (entering/leaving by design) is exempt; "out" or "cut" is not.
-    if (clean && f >= 0 && b.beans(view(bShot(c, f)), f, b.slack).some((s) => s === "out" || s === "cut")) clean = false;
+    if (clean && f >= 0 && b.beans(view(dressed), f, b.slack).some((s) => s === "out" || s === "cut")) clean = false;
   }
   inner.set(b, clean);
   return clean;
@@ -1555,14 +1661,18 @@ export const shotView = (shot: ResolvedShot, plan: Plan, frame: number, before?:
     }
   }
 
-  // 3) Smooth lateral tracking when camera === "tracking" and focus actor walks/runs (moveTo)
+  // 3) Smooth lateral tracking when camera === "tracking" and focus actor walks/runs (moveTo or causal event)
   // When 3D signage exists in the location, rely on planShot's sign-safe tracking drift so signs are never clipped.
   let trackDx = 0;
   if (shot.camera === "tracking" && plan.signTexts.length === 0) {
     const focusActor = shot.actors.find((a) => a.id === shot.focus) ?? shot.actors[0];
-    if (focusActor && focusActor.moveTo !== undefined) {
-      const midX = lerp(focusActor.x, focusActor.moveTo, 0.5);
-      trackDx = (actorXAt(shot, focusActor, frame) - midX) * STAGE_W * 0.28;
+    if (focusActor) {
+      const x0 = actorXAt(shot, focusActor, 0);
+      const x1 = actorXAt(shot, focusActor, Math.max(0, shot.duration - 1));
+      if (Math.abs(x1 - x0) > 0.02) {
+        const midX = (x0 + x1) * 0.5;
+        trackDx = (actorXAt(shot, focusActor, frame) - midX) * STAGE_W * 0.45;
+      }
     }
   }
 

@@ -14,7 +14,9 @@ import { H, W, clamp, easeOut, easeOutBack, hashStr, lerp, rand, canvasSize, typ
 import { CANVAS, Location3D } from "./Location3D";
 import { PostChain } from "./PostChain";
 import { Billboards, CharTextureBaker, type BakedCard, type BakedTexState } from "./BillboardProbe";
+import { Character3D } from "./Character3D";
 import { inferLightPreset, type LightName } from "./lights";
+import { evaluateWorldRule, RuleSeamFX } from "./RulePhysics";
 import { sampleRig, samplePoleAim } from "./rigFrame";
 import { poleLengthFor } from "./rigGeometry";
 import { evaluateShotEvents } from "../events/kinematics";
@@ -46,11 +48,13 @@ export const Scene3D: React.FC<{
   light?: LightName;
   format?: VideoFormat;
   cleanMode?: boolean;
-}> = ({ shot, cast, location, objects, frame, fps, before, after, locations, qa, light, format = "9:16", cleanMode = false }) => {
+  characterStyle?: "figurine3d" | "bean2d";
+}> = ({ shot, cast, location, objects, frame, fps, before, after, locations, qa, light, format = "9:16", cleanMode = false, characterStyle = "figurine3d" }) => {
   const { w: cw, h: ch } = canvasSize(format);
   const activeLight = inferLightPreset(location, light);
   const isNight = activeLight === "night" || activeLight === "cyberpunk" || activeLight === "horror_moon" || activeLight === "noir_detective";
   const mask = qa === "matte" || qa === "lights";
+  const use3dFigs = characterStyle === "figurine3d" && !mask;
   const [texState, setTexState] = useState<BakedTexState>(() => ({ frame: -1, map: new Map() }));
   const onFrameRenderedRef = useRef<(f: number) => void>(() => {});
   const t = frame / fps, clock = (shot.from + frame) / fps;
@@ -58,7 +62,9 @@ export const Scene3D: React.FC<{
   const planOf = (s: ResolvedShot | undefined) => (s?.location && locations?.[s.location] ? planShot(s, locations[s.location], objects, cast, format) : null);
   const nb: (Neighbour & { shot: ResolvedShot }) | undefined = before && { plan: planOf(before), samePlace: before.location === shot.location, duration: before.duration, shot: before };
   const na = after && { plan: planOf(after), samePlace: after.location === shot.location, duration: after.duration, flies: after.transition === "fly" || after.transition === "whip", shot: after };
-  const view = shotView(shot, plan, frame, nb, na);
+  const ruleEval = evaluateWorldRule(shot, t, fps);
+  const rawView = shotView(shot, plan, frame, nb, na);
+  const view = Math.abs(ruleEval.camRollDeg) > 0.01 ? { ...rawView, roll: rawView.roll + ruleEval.camRollDeg } : rawView;
   const project = projector(view, cw, ch);
   const camTurn = (Math.atan2(axes.back[0], axes.back[2]) * 180) / Math.PI;
 
@@ -91,6 +97,7 @@ export const Scene3D: React.FC<{
     const pKin = kin.props.get(pi);
     if (pKin && !pKin.visible) return;
     const object = object3dFor(p.type, objects, !p.label && !p.glow), stand = plan.props[pi] ?? p;
+    const pr = ruleEval.propDelta(p, pi);
     for (let i = 0; i < p.count; i++) {
       const perRow = Math.min(p.count, 6), row = Math.floor(i / perRow), col = i % perRow;
       const dx = p.count > 1 ? (col - (Math.min(p.count - row * perRow, perRow) - 1) / 2) * 0.13 : 0;
@@ -107,17 +114,19 @@ export const Scene3D: React.FC<{
       const mv = propMoveAt3D(p.moves, t);
       op *= mv.opacity;
       if (op <= 0.01) continue;
-      const z = clamp(zBase + mv.dz, 0, 1);
-      const lift2 = lift + mv.dy;
+      const z = clamp(zBase + mv.dz + pr.dz, 0, 1);
+      const lift2 = lift + mv.dy + pr.dy;
       const at: V3 = (i === 0 && pKin?.overrideWorldAt)
         ? pKin.overrideWorldAt
-        : worldOf(axes, stand.x + dx * p.scale + mv.dx + slide / W, z, lift2 / METRE);
+        : worldOf(axes, stand.x + dx * p.scale + mv.dx + pr.dx + slide / W, z, lift2 / METRE);
       if (object) {
         const yTurn = camTurn + p.rotate + mv.rot;
+        const tx = (p.tiltX ?? 0) + pr.tiltX;
+        const tz = (p.tiltZ ?? 0) + pr.tiltZ;
         const turn: Extra["turn"] = (i === 0 && pKin?.overrideRotDeg)
           ? pKin.overrideRotDeg
-          : (p.tiltX || p.tiltZ)
-            ? [p.tiltX ?? 0, yTurn, p.tiltZ ?? 0]
+          : (tx || tz)
+            ? [tx, yTurn, tz]
             : yTurn;
         extras.push({
           use: object,
@@ -164,25 +173,28 @@ export const Scene3D: React.FC<{
     }
   });
 
-  // ------------------------------------------------ bean characters
-  const actors = resolveActors(shot, FLAT_FLOOR, frame, shot.duration, fps).map((s) => {
+  // ------------------------------------------------ stylized 3D figurines (default) or legacy 2D bean characters
+  const actorRuleMap = new Map<string, { squashY: number; flailWeight: number }>();
+  const actors = resolveActors(shot, FLAT_FLOOR, frame, shot.duration, fps).map((s, idx) => {
     const ad = kin.actors.get(s.a.id);
-    if (!ad) return s;
-    const nextX = s.x + ad.dx * W;
-    const nextZ = clamp(s.zPos + ad.dz, 0, 1);
-    const nextYOff = s.yOff - ad.dy;
-    const nextPose = ad.poseOverride ?? s.pose;
-    const nextPoseAge = ad.poseAgeFrames !== undefined ? ad.poseAgeFrames : s.poseAge;
-    const nextFacing = ad.facing ?? s.facing;
-    const nextWalking = ad.walkingOverride !== undefined ? ad.walkingOverride : s.walking;
+    const basePose = ad?.poseOverride ?? s.pose;
+    const ar = ruleEval.actorDelta(s.a, cast[s.a.id], idx, basePose);
+    actorRuleMap.set(s.a.id, { squashY: ar.squashY, flailWeight: ar.flailWeight });
+    const nextX = s.x + ((ad?.dx ?? 0) + ar.dx) * W;
+    const nextZ = clamp(s.zPos + (ad?.dz ?? 0), 0, 1);
+    const nextYOff = s.yOff - (ad?.dy ?? 0) - ar.dy;
+    const nextPose = basePose;
+    const nextPoseAge = ad?.poseAgeFrames !== undefined ? ad.poseAgeFrames : s.poseAge;
+    const nextFacing = ad?.facing ?? s.facing;
+    const nextWalking = ad?.walkingOverride !== undefined ? ad.walkingOverride : s.walking;
     return {
       ...s,
       x: nextX,
       zPos: nextZ,
       yOff: nextYOff,
-      rotateDeg: s.rotateDeg + ad.rotateDeg,
+      rotateDeg: s.rotateDeg + (ad?.rotateDeg ?? 0) + ar.rotateDeg,
       pose: nextPose,
-      prevPose: ad.poseOverride && ad.poseOverride !== s.pose ? s.pose : s.prevPose,
+      prevPose: ad?.poseOverride && ad.poseOverride !== s.pose ? s.pose : s.prevPose,
       poseAge: nextPoseAge,
       facing: nextFacing,
       walking: nextWalking,
@@ -197,16 +209,61 @@ export const Scene3D: React.FC<{
     : placed.flatMap(({ state: s, foot }) => {
         const ch = cast[s.a.id];
         if (!ch || s.a.flip || s.opacity < 0.4 || Math.abs(s.yOff) > 140) return [];
+        const contactScale = s.a.scale * s.sMul * (ch.species === "creature" ? 0.65 : 1);
+        if (use3dFigs) {
+          // 3D figurines cast real 3D sun shadows natively; keep crisp ContactShadow grounding under shoes
+          return [<ContactShadow key={`c${s.a.id}`} foot={foot} scale={contactScale} />];
+        }
         const figure: Figure = { ch, id: s.a.id, pose: s.pose, prevPose: s.prevPose, poseAge: s.poseAge, seated: s.seated, prevSeated: s.prevSeated, seatedDrop: s.seatedDrop, walking: s.walking, facing: s.facing, t };
         return [
-          <ContactShadow key={`c${s.a.id}`} foot={foot} scale={s.a.scale * s.sMul} />,
+          <ContactShadow key={`c${s.a.id}`} foot={foot} scale={contactScale} />,
           <StickShadow key={s.a.id} figure={figure} foot={foot} right={camRight} scale={s.a.scale * s.sMul} />,
         ];
       });
 
+  const figures3d: React.ReactNode[] = [];
   placed.forEach(({ state: s, screen, foot }, i) => {
     const ch = cast[s.a.id];
     if (!ch || screen.depth < 0.2) return;
+    const ad = kin.actors.get(s.a.id);
+
+    if (use3dFigs) {
+      const ar = actorRuleMap.get(s.a.id);
+      const camYaw = Math.atan2(view.from[0] - foot[0], view.from[2] - foot[2]);
+      figures3d.push(
+        <Character3D
+          key={`fig_${s.a.id}_${i}`}
+          id={s.a.id}
+          ch={ch}
+          foot={foot}
+          scale={s.a.scale * s.sMul}
+          facing={s.facing}
+          camYaw={camYaw}
+          pose={s.pose}
+          prevPose={s.prevPose}
+          poseAge={s.poseAge}
+          seated={s.seated}
+          prevSeated={s.prevSeated}
+          seatedDrop={s.seatedDrop}
+          expression={s.expression}
+          talking={s.a.talking ?? shot.quote === s.a.id}
+          walking={s.walking}
+          walkDist={ad && ad.walkDistMetres > 0 ? ad.walkDistMetres : undefined}
+          rotateDeg={s.rotateDeg}
+          squashY={ar?.squashY}
+          flailWeight={ar?.flailWeight}
+          t={t}
+          frame={frame}
+          opacity={s.opacity}
+          handTargetWorld={ad?.handTargetWorld}
+          handWeight={ad?.handWeight}
+          leftHandTargetWorld={ad?.leftHandTargetWorld}
+          leftHandWeight={ad?.leftHandWeight}
+        />,
+      );
+      return;
+    }
+
     const strikeTimes = shot.beatsResolved.filter((b) => b.sfx === "knock" && (b.actor ?? shot.actors[0]?.id) === s.a.id).map((b) => b.frame / fps);
     let heldAngle: number | undefined;
     const rig = sampleRig(shot, cast, s, frame, fps, axes, project, plan, objects);
@@ -215,7 +272,6 @@ export const Scene3D: React.FC<{
     const heldLen = poleLengthFor(shot, af);
 
     // v15: project causal event 3D hand targets directly into character card-local IK coordinates!
-    const ad = kin.actors.get(s.a.id);
     const scale = screen.s * s.a.scale * s.sMul;
     const cardLean = lean(foot, screen) + s.rotateDeg;
     const worldToCardLocal = (wp: V3): [number, number] | undefined => {
@@ -308,6 +364,8 @@ export const Scene3D: React.FC<{
   });
 
   const bakedCards = useMemo(() => baked, [frame, shot.index]); // eslint-disable-line react-hooks/exhaustive-deps
+  const needsBillboardBake = USE_3D_BILLBOARDS && !mask && bakedCards.length > 0;
+  const ruleOrigin = worldOf(axes, shot.worldRule?.originX ?? 0.5, 0.45, 0);
   items.sort((a, b) => b.depth - a.depth);
 
   // ------------------------------------------------ atmospheric sun/lamp screen glow (daytime sun rays ONLY in day/golden, subtle lunar halo at night)
@@ -432,11 +490,13 @@ export const Scene3D: React.FC<{
           <ThreeCanvas width={cw} height={ch} {...CANVAS} gl={mask ? CANVAS.gl : { ...CANVAS.gl, antialias: false }}>
             <Location3D location={location} objects={objects} view={view} extras={extras} time={clock} shotTime={t} worldFx={shot.worldFx} qa={qa} light={activeLight} postInk={!mask} />
             {shadows}
-            {USE_3D_BILLBOARDS && !mask && <Billboards chars={bakedCards} texState={texState} frame={frame} onFrameRenderedRef={onFrameRenderedRef} />}
-            {!mask && <PostChain cinema={cinemaOpts} ready={!USE_3D_BILLBOARDS || texState.frame === frame} />}
+            {figures3d}
+            {!mask && <RuleSeamFX evalRule={ruleEval} origin={ruleOrigin} t={t} />}
+            {needsBillboardBake && <Billboards chars={bakedCards} texState={texState} frame={frame} onFrameRenderedRef={onFrameRenderedRef} />}
+            {!mask && <PostChain cinema={cinemaOpts} ready={!needsBillboardBake || texState.frame === frame} />}
           </ThreeCanvas>
         </AbsoluteFill>
-        {USE_3D_BILLBOARDS && !mask && <CharTextureBaker chars={bakedCards} frame={frame} onBaked={setTexState} onFrameRenderedRef={onFrameRenderedRef} />}
+        {needsBillboardBake && <CharTextureBaker chars={bakedCards} frame={frame} onBaked={setTexState} onFrameRenderedRef={onFrameRenderedRef} />}
         {flare && (
           <AbsoluteFill style={{ mixBlendMode: "screen" }}>
             <svg viewBox={`0 0 ${cw} ${ch}`} width={cw} height={ch}>

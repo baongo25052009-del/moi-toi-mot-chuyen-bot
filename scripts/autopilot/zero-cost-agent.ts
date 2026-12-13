@@ -70,7 +70,14 @@ const STATE_DIR = path.join(REPO_ROOT, "state");
 const HISTORY_PATH = path.join(STATE_DIR, "published-history.json");
 const PLAYLISTS_PATH = path.join(STATE_DIR, "playlists.json");
 
-export type Genre = "horror" | "scifi" | "whatif";
+export type Genre =
+  | "rule_bent"
+  | "history_weird"
+  | "clever_trick"
+  | "science_mystery"
+  | "whatif"
+  | "scifi"
+  | "horror";
 
 export type HistoryEntry = {
   id: string;
@@ -94,40 +101,178 @@ export type PublishedHistory = {
 };
 
 const CRUSH_BLOCK_RE = /(crush|tình yêu|tỏ tình|người yêu|hẹn hò|đám cưới|hôn nhau|bạn gái|bạn trai|trà sữa.*nữ)/i;
-const GENRE_ROTATION: Genre[] = ["horror", "scifi", "whatif"];
+export const GENRE_ROTATION: Genre[] = [
+  "rule_bent",
+  "history_weird",
+  "whatif",
+  "clever_trick",
+  "science_mystery",
+  "scifi",
+  "horror",
+];
 
 export const ALLOWED_LOCATIONS = [
-  "open_world_elevator_13",
-  "open_world_haunted_house",
-  "open_world_cyber_lab",
-  "open_world_workshop",
-  "open_world_dark_forest",
+  // Bright outdoor, historical, travel & everyday worlds
+  "open_world_city",
+  "open_world_comedy_market",
+  "open_world_park",
+  "open_world_harbor",
+  "open_world_tropical_beach",
+  "open_world_desert_island",
+  "open_world_village",
+  "open_world_school_track",
+  "open_world_snow_mountain",
+  "open_world_rooftop_sunset",
+  "open_world_cable_car_sky",
+  "open_world_temple_bamboo",
+  "open_world_camp_forest",
+  "open_world_carnival_ferris",
+  "open_world_prehistoric_wild",
+  "open_world_underwater_ocean",
+  "stadium",
+  "racetrack",
+  "desert",
+  "plains",
+  "harbor",
+  "deck",
+  "railway",
+  "street",
+  // Bright & varied indoor worlds
+  "open_world_cafe",
+  "open_world_courtroom",
+  "open_world_classroom",
+  "open_world_livingroom",
+  "open_world_penthouse_office",
+  "open_world_school_corridor",
   "open_world_hospital",
-  "open_world_subway_train",
-  "open_world_bunker_shelter",
-  "open_world_white_room_billion",
+  "open_world_workshop",
   "open_world_spaceport",
+  "open_world_white_room_billion",
+  "gallery",
+  "office",
+  "bankvault",
+  "gameshow",
+  "cockpit",
+  "palace132",
+  "temple",
+  // Night / moody / horror worlds (reserved for horror & explicit night beats)
+  "open_world_vietnam_alley",
   "open_world_night_neon",
   "open_world_detective_office",
-  "open_world_city",
-  "open_world_vietnam_alley",
+  "open_world_subway_train",
+  "open_world_dark_forest",
+  "open_world_haunted_house",
+  "open_world_bunker_shelter",
+  "open_world_elevator_13",
+  "open_world_cyber_lab",
 ] as const;
 
+export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
+  rule_bent: [
+    "open_world_cafe", "open_world_livingroom", "open_world_comedy_market", "open_world_park",
+    "open_world_city", "open_world_workshop", "open_world_rooftop_sunset", "open_world_classroom",
+    "open_world_village", "open_world_harbor", "office", "street",
+  ],
+  history_weird: [
+    "stadium", "racetrack", "desert", "harbor", "deck", "street", "railway", "plains",
+    "gallery", "palace132", "temple", "open_world_city", "open_world_village",
+    "open_world_harbor", "open_world_courtroom", "open_world_comedy_market", "open_world_snow_mountain",
+  ],
+  clever_trick: [
+    "open_world_comedy_market", "open_world_cafe", "open_world_courtroom", "open_world_city",
+    "open_world_park", "open_world_penthouse_office", "open_world_livingroom", "open_world_classroom",
+    "office", "bankvault", "gameshow", "street", "gallery", "open_world_rooftop_sunset",
+  ],
+  science_mystery: [
+    "open_world_underwater_ocean", "open_world_snow_mountain", "open_world_desert_island",
+    "open_world_tropical_beach", "open_world_prehistoric_wild", "open_world_cable_car_sky",
+    "open_world_harbor", "open_world_camp_forest", "open_world_spaceport", "cockpit",
+    "desert", "deck", "railway", "open_world_workshop", "open_world_city",
+  ],
+  whatif: [
+    "open_world_city", "open_world_park", "open_world_tropical_beach", "open_world_rooftop_sunset",
+    "open_world_cafe", "open_world_comedy_market", "open_world_school_track", "open_world_carnival_ferris",
+    "open_world_snow_mountain", "open_world_desert_island", "open_world_penthouse_office",
+    "open_world_livingroom", "open_world_village", "open_world_cable_car_sky", "stadium",
+  ],
+  scifi: [
+    "open_world_spaceport", "open_world_city", "open_world_rooftop_sunset", "open_world_cable_car_sky",
+    "open_world_penthouse_office", "open_world_white_room_billion", "open_world_underwater_ocean",
+    "open_world_workshop", "cockpit", "open_world_carnival_ferris", "open_world_night_neon",
+  ],
+  horror: [
+    "open_world_haunted_house", "open_world_dark_forest", "open_world_vietnam_alley",
+    "open_world_subway_train", "open_world_detective_office", "open_world_hospital",
+    "open_world_camp_forest", "open_world_temple_bamboo", "open_world_bunker_shelter", "open_world_night_neon",
+  ],
+};
+
+export const DARK_HORROR_LOCATIONS = new Set([
+  "open_world_cyber_lab",
+  "open_world_haunted_house",
+  "open_world_elevator_13",
+  "open_world_bunker_shelter",
+  "open_world_dark_forest",
+]);
+
+export const DARK_HORROR_LIGHTS = new Set(["horror_moon", "night", "noir_detective"]);
+
 export const ALLOWED_PROPS = [
+  // Rich 3D furniture & interactive props
   "door",
   "blast_door_3d",
+  "desk",
+  "table",
+  "coffee_table",
+  "ceramic_mug_3d",
+  "biscuit_jar_3d",
+  "book_stack_3d",
+  "chair",
+  "sofa",
+  "bench",
+  "crate",
+  "clock",
+  "bookshelf",
+  "fountain",
+  "car",
+  "bicycle",
+  "telescope_3d",
+  "campfire_3d",
+  "chalkboard_3d",
+  "surfboard_3d",
+  "money_pile_3d",
+  "safe_vault_3d",
+  "treasure_chest_3d",
+  "scoreboard_3d",
   "mystery_button_3d",
+  "glass_pedestal_3d",
   "security_cam_3d",
   "cable_run_3d",
   "speaker_3d",
   "monitor_wall_3d",
   "invitation_card_3d",
+  "envelope_3d",
+  "note_card_3d",
   "key_3d",
-  "flashlight_prop",
+  "coin_gold_3d",
   "briefcase_3d",
+  "water_bottle_3d",
+  "camera_tripod",
+  // Crisp 2D billboard / handheld storytelling props
   "phone",
-  "coffee_table",
-  "glass_pedestal_3d",
+  "laptop",
+  "book",
+  "paper",
+  "trophy",
+  "magnifier",
+  "camera",
+  "megaphone",
+  "map",
+  "globe",
+  "cup",
+  "guitar",
+  "flashlight_prop",
+  "walkietalkie",
 ] as const;
 
 const PROMPT_DYNAMIC_CAMERAS = [
@@ -140,16 +285,25 @@ const PROMPT_DYNAMIC_CAMERAS = [
   "craneUp",
   "craneDown",
   "dollyZoom",
-  "crashZoom",
   "orbit",
   "tracking",
-  "flyThrough",
 ] as const;
 
-const PROMPT_SAFE_TRANSITIONS = ["cut", "flash", "whipLeft", "whipRight", "whipUp", "wipePass", "matchCut"] as const;
+const PROMPT_SAFE_TRANSITIONS = ["cut", "whipLeft", "whipRight", "whipUp", "wipePass", "matchCut"] as const;
 const PROMPT_SAFE_SFX = SFX.filter((s) => !NIGHT_MOODY_BLACKLIST_SFX.has(s));
+const UGLY_CLUTTER_FX = new Set([
+  "scanlines", "metallicGlint", "spotlight", "darken", "redtint", "bluetint", "glitch",
+  "hearts", "magicCircle", "portalSwirl", "glowUp", "heartbeatEcg",
+]);
+const PROMPT_BRIGHT_FX = [
+  "dust", "godrays", "leaves", "petals", "rain", "snow", "fireflies", "embers",
+  "bokeh", "speedlines", "shockwave", "debris", "smoke", "ripples", "bubbles", "lensflare",
+] as const;
+const PROMPT_HORROR_FX = [
+  "fogCrawl", "vignettePulse", "bloodVignette", "rain", "lightning", "dust", "debris", "smoke", "spotlightScan",
+] as const;
 const PROMPT_SAFE_FX = FX.filter(
-  (f) => !NIGHT_MOODY_TRAP_FX.has(f) && !NIGHT_MOODY_BLACKLIST_SFX.has(f) && !["hearts", "magicCircle", "portalSwirl"].includes(f),
+  (f) => !NIGHT_MOODY_TRAP_FX.has(f) && !NIGHT_MOODY_BLACKLIST_SFX.has(f) && !UGLY_CLUTTER_FX.has(f),
 );
 const PROMPT_EVENT_ACTIONS = [
   "pickUp",
@@ -185,17 +339,17 @@ const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const DEFAULT_CAST_COLORS = ["#3b82f6", "#e2e8f0", "#111827", "#ef4444"];
 
 const STORY_ALLOWED_KEYS = new Set([
-  "title", "format", "voice", "rate", "music", "noTransitionSfx", "loopBack", "cleanMode", "cast", "shots",
+  "title", "format", "voice", "rate", "music", "noTransitionSfx", "loopBack", "cleanMode", "characterStyle", "cast", "shots",
 ]);
 const CHAR_ALLOWED_KEYS = new Set([
   "name", "color", "outfit", "hair", "hairColor", "hat", "hatColor", "skin",
-  "tie", "bowtie", "badge", "mustache", "beard", "glasses", "build", "lashes",
+  "tie", "bowtie", "badge", "mustache", "beard", "glasses", "build", "lashes", "species", "accentColor",
 ]);
 const SHOT_ALLOWED_KEYS = new Set([
   "say", "bg", "location", "time", "light", "grade", "tint", "wall",
   "actors", "props", "framing", "focus", "setups", "camera",
   "camAngle", "lens", "camFov", "camRoll", "camSpeed", "camStart", "camDuration", "camEase", "camOffset", "camShake",
-  "transitionFrames", "fx", "beats", "sfx", "transition", "quote", "worldFx", "events", "gravityMode", "narrativeMode",
+  "transitionFrames", "fx", "beats", "sfx", "transition", "quote", "worldFx", "worldRule", "events", "gravityMode", "narrativeMode",
 ]);
 const ACTOR_ALLOWED_KEYS = new Set([
   "id", "x", "z", "pose", "expression", "facing", "holding", "holdingLabel",
@@ -237,10 +391,30 @@ function saveHistory(h: PublishedHistory): void {
 }
 
 export function pickNextGenre(argGenre: string | undefined, history: PublishedHistory): Genre {
-  if (argGenre === "horror" || argGenre === "scifi" || argGenre === "whatif") return argGenre;
-  const uploadedCount = history.entries.filter((e) => Boolean(e.videoId)).length;
-  const count = uploadedCount > 0 ? uploadedCount : history.entries.length;
-  return GENRE_ROTATION[count % GENRE_ROTATION.length];
+  if (argGenre && (GENRE_ROTATION as readonly string[]).includes(argGenre)) {
+    return argGenre as Genre;
+  }
+  const uploaded = history.entries.filter((e) => Boolean(e.videoId));
+  const pool = uploaded.length > 0 ? uploaded : history.entries;
+  const counts = new Map<Genre, number>();
+  const lastIdx = new Map<Genre, number>();
+  for (const g of GENRE_ROTATION) {
+    counts.set(g, 0);
+    lastIdx.set(g, -1);
+  }
+  pool.forEach((e, idx) => {
+    if (counts.has(e.genre)) {
+      counts.set(e.genre, (counts.get(e.genre) ?? 0) + 1);
+      lastIdx.set(e.genre, idx);
+    }
+  });
+  return [...GENRE_ROTATION].sort((a, b) => {
+    const dc = (counts.get(a) ?? 0) - (counts.get(b) ?? 0);
+    if (dc !== 0) return dc;
+    const dl = (lastIdx.get(a) ?? -1) - (lastIdx.get(b) ?? -1);
+    if (dl !== 0) return dl;
+    return GENRE_ROTATION.indexOf(a) - GENRE_ROTATION.indexOf(b);
+  })[0];
 }
 
 /**
@@ -514,10 +688,13 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
     if (typeof cleanChar.color !== "string" || !HEX_COLOR_RE.test(cleanChar.color)) {
       cleanChar.color = DEFAULT_CAST_COLORS[idx % DEFAULT_CAST_COLORS.length];
     }
-    for (const colorKey of ["hairColor", "hatColor", "skin", "tie", "bowtie"]) {
+    for (const colorKey of ["hairColor", "hatColor", "skin", "tie", "bowtie", "accentColor"]) {
       if (cleanChar[colorKey] !== undefined && (typeof cleanChar[colorKey] !== "string" || !HEX_COLOR_RE.test(cleanChar[colorKey] as string))) {
         delete cleanChar[colorKey];
       }
+    }
+    if (cleanChar.species !== undefined && cleanChar.species !== "human" && cleanChar.species !== "creature") {
+      delete cleanChar.species;
     }
     castOut[id] = cleanChar;
   });
@@ -526,7 +703,19 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
   // Determine whether this story is late-night/moody so we sanitize banned cartoon SFX/FX cleanly
   const rawShots = Array.isArray(src.shots) ? src.shots : [];
   const allText = `${String(src.title ?? "")} ${rawShots.map((s) => (s && typeof s === "object" ? String((s as Record<string, unknown>).say ?? "") : "")).join(" ")}`;
-  const musicRaw = mapAlias(src.music, VALID_MUSIC, { thriller: "tense", suspense: "mystery", horror: "mystery", dark: "mystery" }, genre === "horror" ? "mystery" : "tense")!;
+  const isBrightGenre = Boolean(genre && genre !== "horror");
+  const defaultMusicForGenre = (g?: Genre): string => {
+    if (g === "horror") return "mystery";
+    if (g === "history_weird" || g === "science_mystery") return "curious";
+    if (g === "clever_trick") return "upbeat";
+    return "tense";
+  };
+  const musicRaw = mapAlias(
+    src.music,
+    VALID_MUSIC,
+    { thriller: "tense", suspense: "mystery", horror: "mystery", dark: "mystery", fun: "upbeat", comedy: "upbeat", adventure: "curious" },
+    defaultMusicForGenre(genre),
+  )!;
   out.music = musicRaw;
   const isMoody =
     genre === "horror" ||
@@ -554,6 +743,8 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
     const mapped = mapAlias(val, VALID_FX, { fog: "fogCrawl", mist: "fogCrawl", vignette: "vignettePulse", redVignette: "bloodVignette", glint: "metallicGlint" });
     if (!mapped) return undefined;
     if (isMoody && NIGHT_MOODY_TRAP_FX.has(mapped)) return undefined;
+    if (mapped === "scanlines" || mapped === "darken") return undefined;
+    if (isBrightGenre && UGLY_CLUTTER_FX.has(mapped)) return undefined;
     return mapped;
   };
 
@@ -563,23 +754,26 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
     .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === "object"))
     .map((shot) => {
       const s = pickKeys(shot, SHOT_ALLOWED_KEYS);
-      // Camera & crisp transitions (no dissolve/zoom blur, no static/locked low-motion!)
+      // Camera & crisp transitions (no dissolve/zoom/flash/wipePass/iris blur, no static/locked low-motion!)
       const cam = mapAlias(s.camera, VALID_CAMERAS, CAMERA_ALIASES, "pushIn")!;
       s.camera = cam === "static" || cam === "locked" || cam === "drift" ? "pushIn" : cam;
       const tr = mapAlias(s.transition, VALID_TRANSITIONS, { fade: "cut", none: "cut", hardCut: "cut" }, "cut")!;
-      s.transition = tr === "dissolve" || tr === "zoom" ? "cut" : tr;
+      s.transition = tr === "dissolve" || tr === "zoom" || tr === "flash" || tr === "wipePass" || tr === "iris" || tr === "whip" ? "cut" : tr;
 
       if (s.location !== undefined) {
         const loc = String(s.location).trim();
         if (!VALID_LOCATIONS_SET.has(loc) && !lib.locations.some((l) => l.name === loc)) {
-          s.location = genre === "horror" ? "open_world_haunted_house" : "open_world_cyber_lab";
+          s.location = genre === "horror" ? "open_world_haunted_house" : genre === "rule_bent" ? "open_world_cafe" : "open_world_city";
         }
       }
+      const defaultBrightLight = genre === "rule_bent" ? "diorama_warm" : "day";
       if (s.light !== undefined) {
-        s.light = mapAlias(s.light, VALID_LIGHTS, { dark: "horror_moon", neon: "cyberpunk", cold: "horror_moon" }, "dramatic");
+        s.light = mapAlias(s.light, VALID_LIGHTS, { dark: "horror_moon", neon: "cyberpunk", cold: "horror_moon", sunny: "day", bright: defaultBrightLight, warm: "diorama_warm", diorama: "diorama_warm", sunset: "sunset_crimson" }, isBrightGenre ? defaultBrightLight : "dramatic");
+      } else if (isBrightGenre) {
+        s.light = defaultBrightLight;
       }
       if (s.grade !== undefined) {
-        s.grade = mapAlias(s.grade, VALID_GRADES, { dark: "horror_cold", cold: "horror_cold", scifi: "teal_orange" }, "cinematic");
+        s.grade = mapAlias(s.grade, VALID_GRADES, { dark: "horror_cold", cold: "horror_cold", scifi: "teal_orange", bright: "golden_anime", vibrant: "golden_anime" }, "cinematic");
       }
       if (s.framing !== undefined) {
         s.framing = mapAlias(s.framing, VALID_FRAMINGS, { closeup: "close", mediumClose: "medium", long: "wide" }, "full");
@@ -595,6 +789,24 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       }
       if (s.tint !== undefined && (typeof s.tint !== "string" || !HEX_COLOR_RE.test(s.tint))) delete s.tint;
       if (s.wall !== undefined && (typeof s.wall !== "string" || !HEX_COLOR_RE.test(s.wall))) delete s.wall;
+      if (s.worldRule !== undefined) {
+        if (!s.worldRule || typeof s.worldRule !== "object") {
+          delete s.worldRule;
+        } else {
+          const wr = s.worldRule as Record<string, unknown>;
+          const validKinds = new Set(["gravity_tilt", "gravity_up", "zero_friction", "time_freeze", "bounce_world", "heavy_light", "magnet_pull"]);
+          if (typeof wr.kind !== "string" || !validKinds.has(wr.kind)) {
+            delete s.worldRule;
+          } else {
+            const cleanWr: Record<string, unknown> = { kind: wr.kind };
+            if (typeof wr.triggerAt === "number" || (typeof wr.triggerAt === "string" && wr.triggerAt.trim())) cleanWr.triggerAt = wr.triggerAt;
+            if (typeof wr.intensity === "number") cleanWr.intensity = Math.max(0, Math.min(2, wr.intensity));
+            if (typeof wr.angleDeg === "number") cleanWr.angleDeg = Math.max(-75, Math.min(75, wr.angleDeg));
+            if (typeof wr.originX === "number") cleanWr.originX = Math.max(0, Math.min(1, wr.originX));
+            s.worldRule = cleanWr;
+          }
+        }
+      }
 
       // SFX & FX
       if (Array.isArray(s.sfx)) {
@@ -612,12 +824,12 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
 
       // Actors
       if (Array.isArray(s.actors)) {
-        s.actors = s.actors
+        const cleanedActors = s.actors
           .filter((a): a is Record<string, unknown> => Boolean(a && typeof a === "object"))
           .map((aRaw) => {
             const a = pickKeys(aRaw, ACTOR_ALLOWED_KEYS);
             if (a.pose !== undefined) a.pose = mapAlias(a.pose, VALID_POSES, POSE_ALIASES, "stand");
-            if (a.expression !== undefined) a.expression = mapAlias(a.expression, VALID_EXPRESSIONS, EXPR_ALIASES, "worried");
+            if (a.expression !== undefined) a.expression = mapAlias(a.expression, VALID_EXPRESSIONS, EXPR_ALIASES, isBrightGenre ? "determined" : "worried");
             if (a.facing !== undefined) {
               const f = String(a.facing).trim().toLowerCase();
               a.facing = f === "left" || f === "right" || f === "front" ? f : "front";
@@ -631,6 +843,11 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
             if (typeof a.z === "number") a.z = Math.max(0, Math.min(1, a.z));
             return a;
           });
+        s.actors = cleanedActors;
+        if (!s.focus && cleanedActors.length > 0) {
+          const leadId = cleanedActors[0].id;
+          if (typeof leadId === "string" && leadId) s.focus = leadId;
+        }
       }
 
       // Props
@@ -645,6 +862,9 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
               if (alias && (VALID_PROPS_2D.has(alias) || lib.objects[alias])) {
                 p.type = alias;
               }
+            }
+            if (p.type === "key_3d" && (typeof p.scale !== "number" || p.scale > 0.8)) {
+              p.scale = 0.72; // natural hand-sized key instead of giant 50cm cartoon key
             }
             if (typeof p.initialState === "string") {
               const st = STATE_ALIASES[p.initialState] ?? p.initialState;
@@ -767,7 +987,7 @@ export function formatValidationError(err: unknown): string {
  */
 export function validateStoryComplete(
   story: Story,
-  opts: { requireAiQuality?: boolean } = {},
+  opts: { requireAiQuality?: boolean; genre?: Genre } = {},
 ): { ok: true } | { ok: false; report: string } {
   const errors: string[] = [];
   const lib = getLibrary();
@@ -804,6 +1024,54 @@ export function validateStoryComplete(
       }
     }
   });
+
+  if (opts.requireAiQuality) {
+    if (usedLocNames.size < 3) {
+      errors.push(`[diversity] Phim phải dùng ít nhất 3 bối cảnh 3D (location) khác nhau để hình ảnh đa dạng, không bị nhàm chán (hiện chỉ có ${usedLocNames.size}: ${[...usedLocNames].join(", ")}).`);
+    }
+    const framings = new Set(story.shots.map((s) => s.framing));
+    if (framings.size < 2) {
+      errors.push(`[cinema] Cần đổi cỡ cảnh (framing) linh hoạt ít nhất 2-3 cỡ khác nhau giữa wide, full, medium, close.`);
+    }
+    const shotsWithExprBeats = story.shots.filter((s) => s.beats.some((b) => Boolean(b.pose || b.expression))).length;
+    if (shotsWithExprBeats < Math.ceil(story.shots.length * 0.5)) {
+      errors.push(`[animation] Cần ít nhất ${Math.ceil(story.shots.length * 0.5)} cảnh có beats đổi biểu cảm/động tác (pose/expression) giữa câu để hoạt hình sinh động (hiện có ${shotsWithExprBeats}).`);
+    }
+    // Reject fake zero-distance micro-walks in events
+    story.shots.forEach((s, i) => {
+      for (const ev of s.events ?? []) {
+        if ((ev.action === "walk" || ev.action === "step") && (ev.targetX !== undefined || ev.targetZ !== undefined)) {
+          const act = s.actors.find((a) => a.id === ev.actor);
+          if (act) {
+            const dist = Math.hypot((ev.targetX ?? act.x) - act.x, (ev.targetZ ?? act.z) - act.z);
+            if (dist < 0.08) {
+              errors.push(`[animation] Shot ${i}: sự kiện walk cho "${ev.actor}" đi khoảng cách quá ngắn (${dist.toFixed(2)} < 0.08). Hãy cho nhân vật bước thật >= 0.16 hoặc đổi sang action/pose phù hợp!`);
+            }
+          }
+        }
+      }
+    });
+    // Genre-specific diversity, brightness & distinct character design enforcement
+    if (opts.genre) {
+      const castList = Object.values(story.cast);
+      if (castList.length >= 2) {
+        const sigs = new Set(
+          castList.map((c) => `${c.hair}|${c.hairColor ?? ""}|${c.hat}|${c.glasses}|${c.outfit}`),
+        );
+        if (sigs.size < castList.length) {
+          errors.push(`[cast] Các nhân vật trông quá giống nhau! Hãy đặt khác nhau hair (spiky/bun/long/ponytail/curly/messy/old), hairColor, hat, glasses và outfit cho từng nhân vật.`);
+        }
+      }
+      if (opts.genre !== "horror") {
+        const darkShots = story.shots.filter(
+          (s) => (s.location && DARK_HORROR_LOCATIONS.has(s.location)) || (s.light && DARK_HORROR_LIGHTS.has(s.light)),
+        ).length;
+        if (darkShots > Math.floor(story.shots.length * 0.3)) {
+          errors.push(`[diversity] Thể loại "${opts.genre}" KHÔNG được tối om kiểu phòng lab kinh dị (${darkShots}/${story.shots.length} cảnh tối)! Hãy dùng bối cảnh tươi sáng/ngoài trời và light: "day" / "golden" / "sunset_crimson" / "dawn".`);
+        }
+      }
+    }
+  }
 
   if (errors.length > 0) {
     return { ok: false, report: errors.slice(0, 15).join("\n") };
@@ -882,12 +1150,16 @@ function extractJsonObject(raw: string): string {
 }
 
 async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
-  const models = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  // Prefer flagship reasoning models first (retry brief 503s once before falling back to flash-lite)
+  const tiers: string[][] = [
+    ["gemini-4-hydrogen", "gemini-3.8-flash"],
+    ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
+  ];
   let lastErr = "unknown";
 
-  for (let round = 1; round <= 2; round++) {
+  for (let round = 0; round < tiers.length; round++) {
     let sawTransient = false;
-    for (const model of models) {
+    for (const model of tiers[round]) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
       try {
         const resp = await fetch(url, {
@@ -897,6 +1169,7 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: {
               responseMimeType: "application/json",
+              temperature: 0.9,
             },
           }),
           signal: AbortSignal.timeout(90_000),
@@ -907,7 +1180,7 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
           console.warn(`⚠️ Gemini ${model}: HTTP ${resp.status}`);
           if (resp.status === 429 || resp.status >= 500) {
             sawTransient = true;
-            await new Promise((r) => setTimeout(r, 2500));
+            await new Promise((r) => setTimeout(r, 3000));
           }
           continue;
         }
@@ -927,9 +1200,9 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
         sawTransient = true;
       }
     }
-    if (!sawTransient || round === 2) break;
-    console.warn(`⏳ Các model Gemini đang bận (503/timeout), thử lại vòng ${round + 1}/2 sau 5s...`);
-    await new Promise((r) => setTimeout(r, 5000));
+    if (!sawTransient || round === tiers.length - 1) break;
+    console.warn(`⏳ Các model mạnh Gemini đang bận (503/timeout), thử lại vòng 2 sau 6s...`);
+    await new Promise((r) => setTimeout(r, 6000));
   }
   throw new Error(`Gemini Free API failed: ${lastErr}`);
 }
@@ -943,7 +1216,7 @@ async function callGroqFree(apiKey: string, prompt: string): Promise<string> {
     },
     body: JSON.stringify({
       model: "llama-3.3-70b-versatile",
-      temperature: 0.85,
+      temperature: 0.9,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: "Bạn là đạo diễn hoạt hình 3D Beanmen v16. Chỉ trả về duy nhất 1 JSON hợp lệ." },
@@ -962,87 +1235,146 @@ async function callGroqFree(apiKey: string, prompt: string): Promise<string> {
 }
 
 export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string): string {
+  const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
-    horror:
-      "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA (ba giờ sáng, tầng bị cấm, căn phòng lạ, bóng đen, đồ vật bị nguyền, cú twist khiến người xem phải kéo lại giây đầu kiểm tra chi tiết cài cắm).",
-    scifi:
-      "Thể loại: KHOA HỌC VIỄN TƯỞNG KỊCH TÍNH (AI nổi loạn, thí nghiệm phòng lab, vòng lặp thời gian, cửa thép khẩn cấp, camera an ninh theo dõi, cú twist bất ngờ cuối phim).",
+    rule_bent:
+      'Thể loại SERIES CHỦ LỰC "THẾ GIỚI LỆCH MỘT LUẬT": Một quy luật đời thường bất ngờ bị bẻ lệch (VD: trọng lực nghiêng 30°, ma sát biến mất 10 phút, đồ càng nhẹ càng nặng, mọi vật rơi chậm 5 giây, tiếng vang biến thành vật rắn...). BỘ 3 NHÂN VẬT CỐ ĐỊNH: 1) "tit" (Tít — tò mò, hay thử mẹo, áo hoodie cam đất #e8943a, tóc spiky nâu #523222, build normal), 2) "may" (Mây — thực tế, hơi cầu toàn, áo len xanh cổ vịt #2f6f73, tóc bob xanh đen #1f2e3a, kính tròn glasses="round", build tall), 3) "nut" (Nút — sinh vật nhỏ mập mạp kỳ quặc species="creature", màu xanh cốm #c8d8b4, accentColor="#e8846b", build kid — luôn hiểu thế giới theo kiểu đồ ăn/giấc ngủ nhưng vô tình cứu bồ bằng hành động!). BẮT BUỘC dùng "light": "diorama_warm" ở đa số cảnh, đặt "worldRule": {"kind": "gravity_tilt"|"gravity_up"|"zero_friction"|"time_freeze"|"bounce_world"|"heavy_light"|"magnet_pull", "triggerAt": 0.4, "angleDeg": 30} ở các cảnh luật bị lệch để đồ vật (ceramic_mug_3d, biscuit_jar_3d, book_stack_3d, chair) TRƯỢT/LẬT/BAY TRƯỚC rồi nhân vật mới mất thăng bằng! Hài duyên dáng từ tính cách & hậu quả, KHÔNG kinh dị, KHÔNG tối om!',
+    history_weird:
+      "Thể loại: CHUYỆN CÓ THẬT KỲ DỊ TRONG LỊCH SỬ (phong cách Ricks Clips — những sự kiện có thật ngoài đời khó tin đến mức tưởng bịa: giải đấu kỳ quặc, phát minh điên rồ, vụ lách luật lịch sử, vụ trộm kinh điển, chiến lược thiên tài, sự cố hài hước có thật!). KHÔNG kinh dị, KHÔNG phòng thí nghiệm tối — hãy dùng bối cảnh BAN NGÀY / HOÀNG HÔN tươi sáng, ngoài trời, rực rỡ và kể chuyện duyên dáng, cuốn hút!",
+    clever_trick:
+      "Thể loại: MÁNH KHÓE THÔNG MINH / LÁCH LUẬT / PHẢN ĐÒN CỰC GẮT (chuyện đời thường, thương trường, chợ, quán cà phê, tòa án, văn phòng, gameshow: một nhân vật bị chèn ép hoặc gặp luật lệ oái oăm rồi dùng trí thông minh lật ngược tình thế cực hả hê!). Bối cảnh BAN NGÀY tươi sáng, biểu cảm hài hước — TUYỆT ĐỐI KHÔNG kinh dị, KHÔNG tối om!",
+    science_mystery:
+      "Thể loại: BÍ ẨN KHOA HỌC & HIỆN TƯỢNG TỰ NHIÊN / SINH TỒN CÓ THẬT (hiện tượng kỳ lạ ngoài đại dương, núi tuyết, sa mạc, rừng rậm, đảo hoang, bầu trời, tàu thủy hoặc trạm không gian: mở đầu bằng câu hỏi/sự cố gây sốc rồi giải mã bằng vật lý/sinh tồn cực thông minh!). Ánh sáng ban ngày/hoàng hôn sống động — KHÔNG làm phòng thí nghiệm kinh dị!",
     whatif:
-      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' ĐỘC LẠ (tuyệt đối KHÔNG lặp các chủ đề đã làm: mất trọng lực 24h, kim loại biến mất 24h, nói dối kiếm tiền 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, mỗi nhịp tim +20.000đ, hay tình yêu/crush — hãy nghĩ ý tưởng mới hoàn toàn sáng tạo, giàu hành động vật lý rõ nét!).",
+      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' ĐỘC LẠ ĐA BỐI CẢNH (ý tưởng mới hoàn toàn chưa từng làm — VD: mọi âm thanh trên Trái Đất biến mất một ngày, bạn đột nhiên nói được tiếng động vật, mọi người đều thấy thanh pin năng lượng trên đầu, tiền giấy biến thành thời gian... Bối cảnh ban ngày/hoàng hôn đa dạng từ thành phố, công viên, bãi biển tới quán cà phê!).",
+    scifi:
+      "Thể loại: KHOA HỌC VIỄN TƯỞNG TƯƠI SÁNG & PHIÊU LƯU (du hành thời gian, cảng vũ trụ, thành phố tương lai ban ngày, robot đời thường giúp việc tạo tình huống dở khóc dở cười, công nghệ đọc ký ức hay dịch chuyển tức thời — CẤM mô-típ phòng lab tối om / camera an ninh / sập cửa khóa nhốt kiểu kinh dị!).",
+    horror:
+      "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA CÓ TWIST THÔNG MINH (câu chuyện lạ lùng ở rừng đêm, tàu điện ngầm cuối ngày, con hẻm cũ, căn nhà cổ hay ngôi đền tre — CẤM lặp tầng 13, thang máy, 3 giờ sáng hay phòng thí nghiệm khóa cửa!).",
   };
 
-  const recentList = usedTitles.slice(-15).map((t) => `- ${t}`).join("\n") || "(chưa có)";
+  const allowedLocs = GENRE_LOCATIONS[genre];
+  const allowedFx = isHorror ? PROMPT_HORROR_FX : PROMPT_BRIGHT_FX;
+  const recommendedMusic =
+    genre === "horror"
+      ? "mystery"
+      : genre === "rule_bent" || genre === "clever_trick"
+        ? "upbeat"
+        : genre === "history_weird" || genre === "science_mystery"
+          ? "curious"
+          : "tense";
+  const recommendedLights = isHorror
+    ? ["horror_moon", "night", "noir_detective", "dramatic"]
+    : ["diorama_warm", "day", "golden", "dawn", "sunset_crimson", "dramatic"];
+  const recommendedGrades = isHorror
+    ? ["horror_cold", "noir", "cinematic", "teal_orange"]
+    : ["warm", "cinematic", "golden_anime", "teal_orange", "default"];
 
-  return `Bạn là đạo diễn hoạt hình 3D Beanmen v16 cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+  const sampleShot = isHorror
+    ? `{
+  "say": "Khánh bước nhanh qua hành lang tối rồi cúi nhặt chiếc chìa khóa cũ trên sàn.",
+  "location": "open_world_haunted_house",
+  "light": "horror_moon",
+  "grade": "horror_cold",
+  "framing": "full",
+  "focus": "khanh",
+  "camera": "tracking",
+  "camAngle": "low",
+  "lens": "standard",
+  "transition": "cut",
+  "fx": ["fogCrawl"],
+  "sfx": ["footsteps", "metal"],
+  "actors": [{ "id": "khanh", "x": 0.30, "z": 0.56, "pose": "sneak", "expression": "worried", "facing": "right", "talking": false }],
+  "props": [{ "id": "old_key", "type": "key_3d", "x": 0.54, "z": 0.56, "scale": 0.72 }],
+  "beats": [{ "at": "chìa", "actor": "khanh", "pose": "examineFloor", "expression": "surprised", "sfx": "metal" }],
+  "events": [{ "actor": "khanh", "action": "pickUp", "target": "old_key", "at": "cúi", "contactAt": "nhặt", "endAt": "sàn", "sfx": "metal" }]
+}`
+    : `{
+  "say": "Giữa khu chợ nắng gắt, Nam mỉm cười trao chiếc phong bì vàng khiến ông chủ sững sờ.",
+  "location": "open_world_comedy_market",
+  "light": "day",
+  "grade": "golden_anime",
+  "framing": "medium",
+  "focus": "nam",
+  "camera": "arcRight",
+  "camAngle": "eye",
+  "lens": "standard",
+  "transition": "cut",
+  "fx": ["dust", "godrays"],
+  "sfx": ["crowd", "paper"],
+  "actors": [
+    { "id": "nam", "x": 0.34, "z": 0.52, "pose": "talk", "expression": "smug", "facing": "right", "talking": true },
+    { "id": "ongchu", "x": 0.68, "z": 0.52, "pose": "crossed", "expression": "suspicious", "facing": "left", "talking": false }
+  ],
+  "props": [{ "id": "gold_env", "type": "envelope_3d", "x": 0.50, "z": 0.52, "scale": 0.9 }],
+  "beats": [
+    { "at": "mỉm", "actor": "nam", "pose": "handOver", "expression": "grin" },
+    { "at": "sững", "actor": "ongchu", "pose": "jawDrop", "expression": "shocked", "sfx": "gasp" }
+  ],
+  "events": [{ "actor": "nam", "action": "handOver", "target": "gold_env", "triggerTarget": "actor:ongchu", "at": "trao", "contactAt": "phong", "endAt": "chủ", "sfx": "paper" }]
+}`;
+
+  const recentList = usedTitles.slice(-18).map((t) => `- ${t}`).join("\n") || "(chưa có)";
+
+  return `Bạn là đạo diễn hoạt hình 3D Beanmen v16 (phong cách kể chuyện trực quan sắc nét như Ricks Clips) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
 Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (42–55 giây, 10–11 cảnh, tổng 165–205 từ).
 
 ${genreBrief[genre]}
 
-LUẬT BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
-1. TUYỆT ĐỐI KHÔNG làm chủ đề tình yêu / crush / hẹn hò, và KHÔNG lặp lại bất kỳ chủ đề đã làm nào (mất trọng lực, kim loại biến mất, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ) hoặc bất kỳ tiêu đề nào sau đây:
+LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
+1. CHỐNG LẶP CHỦ ĐỀ TUYỆT ĐỐI:
+   - CẤM làm chủ đề tình yêu / crush / hẹn hò.
+   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, hay các tiêu đề sau:
 ${recentList}
-2. Trả về DUY NHẤT 1 JSON hợp lệ theo Beanmen v16 StorySchema (KHÔNG thêm trường lạ ngoài danh sách):
+2. ĐA DẠNG BỐI CẢNH & ÁNH SÁNG ĐẸP SẮC NÉT:
+   - BẮT BUỘC dùng ít nhất **3 đến 5 bối cảnh 3D (location) khác nhau** xuyên suốt 10–11 cảnh (KHÔNG bao giờ quay cả 10 cảnh trong 1 căn phòng duy nhất!).
+   - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
+   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
+   - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
+   - CẤM dùng hiệu ứng làm bẩn/mờ/tối ảnh như scanlines, darken, spotlight, glitch, metallicGlint!
+3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & HOẠT HÌNH BIỂU CẢM NHƯ PHIM RICKS CLIPS:
+   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — KHÔNG bao giờ để 2 nhân vật trùng kiểu tóc nâu mặc định!
+     Ví dụ tạo hình đẹp:
+     {"nam":{"name":"Nam","color":"#2563eb","outfit":"hoodie","hair":"spiky","hairColor":"#1e293b","hat":"none","glasses":"none","build":"normal"},
+      "mai":{"name":"Mai","color":"#e11d48","outfit":"vest","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#f59e0b","lashes":true,"glasses":"round"},
+      "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
+   - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
+   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close") và góc máy "camAngle" ("eye", "low", "high", "ots").
+   - Bật "talking": true trên nhân vật đang nói/giải thích/phản ứng bằng lời để chạy hoạt hình nhép miệng 5-viseme + cử chỉ tay sống động!
+   - Ít nhất 7–8 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose giàu diễn xuất: talk, point, pointUp, think, accuse, hero, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
+   - Bắt buộc có ít nhất 4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
+   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn" (KHÔNG pan ngược chiều bước đi!). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
+   - Chỉ dùng "closeDoor"/"openDoor" khi chính nhân vật đưa tay đẩy/mở cửa thật sự.
+4. CẤU TRÚC JSON BEANMEN v16 CHUẨN 100%:
    - Các trường gốc được phép: title, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn, gây tò mò (< 85 ký tự, kết thúc bằng "#shorts").
-   - "format": "9:16"
-   - "cleanMode": true
-   - "noTransitionSfx": true
-   - "voice": "vi-VN-HoaiMyNeural"
-   - "rate": "+8%"
-   - "music": "${genre === "horror" ? "mystery" : "tense"}"
-   - "cast": OBJECT (KHÔNG phải array) gồm 2–3 nhân vật theo key, ví dụ: {"ban":{"name":"Minh","color":"#2563eb","outfit":"hoodie"},"linh":{"name":"Linh","color":"#f8fafc","outfit":"labcoat"}}. Các actors[].id PHẢI là key có thật trong cast.
-   - "shots": đúng 10 hoặc 11 cảnh. Các trường được phép trong mỗi shot: say, location, light, grade, framing, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx.
-   - Giá trị enum PHẢI lấy ĐÚNG 100% trong các danh sách sau (tuyệt đối không tự bịa tên ngoài danh sách):
+   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "vi-VN-HoaiMyNeural", "rate": "+8%", "music": "${recommendedMusic}".
+   - "shots": 10 hoặc 11 cảnh. Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx.
+   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
+   - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
-     camera (CHỈ dùng camera động): ${JSON.stringify(PROMPT_DYNAMIC_CAMERAS)}
-     transition (CHỈ dùng chuyển cảnh sắc nét, CẤM dissolve/zoom): ${JSON.stringify(PROMPT_SAFE_TRANSITIONS)}
-     actors[].pose và beats[].pose: ${JSON.stringify(POSES)}
-     actors[].expression và beats[].expression: ${JSON.stringify(EXPRESSIONS)}
-     actors[].facing: ["left","right","front"]
-     sfx, beats[].sfx và events[].sfx (đã lọc sạch tiếng hoạt hình cấm): ${JSON.stringify(PROMPT_SAFE_SFX)}
-     fx (đã lọc sạch hiệu ứng bẫy): ${JSON.stringify(PROMPT_SAFE_FX)}
-     light: ${JSON.stringify(LIGHT_PRESETS)}
-     grade: ${JSON.stringify(COLOR_GRADES)}
+     camera: ${JSON.stringify(PROMPT_DYNAMIC_CAMERAS)}
+     transition: ${JSON.stringify(PROMPT_SAFE_TRANSITIONS)}
+     pose: ${JSON.stringify(POSES)}
+     expression: ${JSON.stringify(EXPRESSIONS)}
+     facing: ["left","right","front"]
+     sfx: ${JSON.stringify(PROMPT_SAFE_SFX)}
+     fx: ${JSON.stringify(allowedFx)}
      framing: ${JSON.stringify(FRAMINGS)}
      camAngle: ${JSON.stringify(CAM_ANGLES)}
      camShake: ${JSON.stringify(CAM_SHAKES)}
      lens: ${JSON.stringify(LENS_PRESETS)}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
-3. MỖI CẢNH PHẢI SẠCH 0 LỖI ZERO-DUMB, SOUND-AUDIT & PREFLIGHT:
-   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
-   - "location": CHỈ chọn trong danh sách này: ${ALLOWED_LOCATIONS.join(", ")}.
-   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Luôn tách ngang giữa nhân vật và prop >= 0.18 (hoặc khác z >= 0.14) để KHÔNG xuyên vật thể!
-   - Đặt mọi actors[].x an toàn trong khoảng 0.22..0.78 và z trong 0.26..0.68 để không bị cắt mép khung hình! Nhân vật cùng 1 cảnh phải cách nhau >= 0.24 theo trục x.
-   - Nhân vật nào được nhắc TÊN trong "say" (ví dụ "Minh", "Linh") PHẢI có mặt trong actors[] của cảnh đó! Nếu "say" nói "hai người" / "cả hai" thì phải có >= 2 actors; "ba người" thì >= 3 actors.
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (ví dụ: "ba giờ sáng", "tầng mười ba", "mười giây" — KHÔNG viết số "3", "13", "10" trong "say") để khớp chuẩn 100% mốc từ Edge-TTS!
-   - Mọi cảnh PHẢI có camera động trong PROMPT_DYNAMIC_CAMERAS và ít nhất 1 "beats" hoặc "events" với "at" là 1 TỪ TIẾNG VIỆT CHÍNH XÁC xuất hiện nguyên văn trong "say" của cảnh đó!
-   - Bắt buộc có ít nhất 4 sự kiện nhân-quả trong "events" suốt phim (dùng: "pickUp", "pressButton", "openDoor", "closeDoor", "handOver", "pullCollar", "aimCamera", "walk", "liftToEye").
-   - events[].target phải là id đạo cụ có thật trong props[] của cảnh đó (hoặc "<propId>.button" / "<propId>.handle"), hoặc "actor:<id>" / "actor:<id>.collar". handOver dùng target="<propId>" và triggerTarget="actor:<id người nhận>". pullCollar dùng target="actor:<id người bị kéo>.collar". walk dùng targetX/targetZ (số trong 0.22..0.78 và 0.26..0.68).
-   - Cảnh S00 (mở đầu) KHÔNG chào hỏi, vào thẳng sự kiện kỳ lạ + cài cắm 1 chi tiết bí ẩn (VD bóng đen / vật thể lạ) để cú twist ở cảnh cuối tạo hiệu ứng xem lại.
-   - Mỗi cảnh viết đúng 1–2 câu "say" trọn vẹn, ngắn gọn 14–22 từ, khớp 100% với nhân vật & đạo cụ đang có trong cảnh.
+   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.18 (hoặc khác z >= 0.14) để không xuyên vật thể. Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
+   - Đặt actors[].x trong 0.22..0.78 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.26 theo x.
+   - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "mười giây" — KHÔNG viết chữ số "1904", "200000", "10" trong "say") để khớp 100% mốc từ TTS!
+   - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
+   - Cảnh S00 (mở đầu) vào thẳng tình huống hấp dẫn/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi). Mỗi cảnh 1–2 câu "say" ngắn gọn 14–22 từ, khớp 1:1 với hình ảnh đang diễn ra.
 
-VÍ DỤ CẤU TRÚC 1 SHOT HỢP LỆ:
-{
-  "say": "Minh cúi xuống nhặt chiếc chìa khóa lạnh buốt dưới sàn hành lang.",
-  "location": "open_world_workshop",
-  "light": "horror_moon",
-  "grade": "horror_cold",
-  "framing": "wide",
-  "camera": "pushIn",
-  "camAngle": "low",
-  "lens": "standard",
-  "transition": "cut",
-  "fx": ["fogCrawl"],
-  "sfx": ["heartbeat"],
-  "actors": [{ "id": "ban", "x": 0.40, "z": 0.60, "pose": "examineFloor", "expression": "worried", "facing": "right" }],
-  "props": [
-    { "id": "corridor_door", "type": "door", "x": 0.80, "z": 0.14, "initialState": "closed", "anchored": true },
-    { "id": "floor_key", "type": "key_3d", "x": 0.58, "z": 0.60, "scale": 1.35, "glint": true }
-  ],
-  "beats": [{ "at": "lạnh", "actor": "ban", "expression": "scared", "sfx": "metal" }],
-  "events": [{ "actor": "ban", "action": "pickUp", "target": "floor_key", "at": "cúi", "contactAt": "nhặt", "endAt": "sàn", "sfx": "metal" }]
-}
+VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
+${sampleShot}
 ${prevError ? `\n⚠️ LẦN TRƯỚC BỊ LỖI KIỂM ĐỊNH SAU — HÃY SỬA SẠCH 100% CÁC LỖI NÀY:\n${prevError}\n` : ""}
 Trả về JSON thuần (không giải thích thêm):`;
 }
@@ -1076,8 +1408,15 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     delete copy.motionBlur;
     delete copy.sub;
 
-    // Keep transitions crisp so quality-gate picture.sharp == 0
-    if (copy.transition === "dissolve" || copy.transition === "zoom") {
+    // Keep transitions crisp so quality-gate picture.sharp == 0 (never dissolve/zoom/flash/wipePass/whip blur)
+    if (
+      copy.transition === "dissolve" ||
+      copy.transition === "zoom" ||
+      copy.transition === "flash" ||
+      copy.transition === "wipePass" ||
+      copy.transition === "iris" ||
+      copy.transition === "whip"
+    ) {
       copy.transition = "cut";
     }
     if (copy.camera === "static" || copy.camera === "locked" || copy.camera === "drift") {
@@ -1130,6 +1469,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     format: "9:16",
     cleanMode: true,
     noTransitionSfx: true,
+    characterStyle: "figurine3d",
     voice: raw.voice || "vi-VN-HoaiMyNeural",
     rate: raw.rate || "+8%",
     shots: cleanShots,
@@ -1153,7 +1493,8 @@ function listFallbackCandidates(genre: Genre, history: PublishedHistory): Script
   }
   const matchesGenre = (ep: ScriptEpisode) => {
     if (genre === "horror") return ep.cat === 7;
-    if (genre === "scifi") return ep.cat === 5 || ep.cat === 8;
+    if (genre === "scifi" || genre === "science_mystery") return ep.cat === 5 || ep.cat === 8;
+    if (genre === "clever_trick" || genre === "history_weird" || genre === "rule_bent") return ep.cat === 6 || ep.cat === 10 || ep.cat === 4;
     return ep.cat === 4 || ep.cat === 6 || ep.cat === 10 || ep.cat === 1;
   };
   const preferred = nonCrush.filter(matchesGenre);
@@ -1209,6 +1550,25 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   });
 }
 
+function defaultOwnerCommentForGenre(genre: Genre): string {
+  switch (genre) {
+    case "rule_bent":
+      return "Nếu quy luật này bị lệch thật ngoài đời, bạn sẽ tận dụng giống Tít, cố sửa giống Mây hay cứ kệ như Nút?! 😂 Gợi ý quy luật tập sau bên dưới nhé! 👇";
+    case "history_weird":
+      return "Chuyện có thật ngoài đời mà nghe cứ như bịa đúng không?! 🤯 Bạn còn biết câu chuyện lịch sử nào bá đạo hơn nữa không, kể bên dưới nhé! 👇";
+    case "clever_trick":
+      return "Pha xử lý này bạn chấm mấy điểm trên 10?! 😂 Nếu là bạn ở tình huống đó thì bạn sẽ giải quyết thế nào? Bình luận bên dưới nhé! 👇";
+    case "science_mystery":
+      return "Trước khi xem hết video bạn có đoán đúng lời giải thích khoa học này không?! 🔬 Bình luận đáp án của bạn bên dưới nhé! 👇";
+    case "whatif":
+      return "Nếu điều này thật sự xảy ra ngay ngày mai, việc đầu tiên bạn sẽ làm là gì?! 🤔 Bình luận ý tưởng bá đạo nhất của bạn bên dưới nhé! 👇";
+    case "scifi":
+      return "Nếu công nghệ này xuất hiện ngoài đời thật bạn có dám thử không?! 🚀 Bình luận lựa chọn của bạn bên dưới nhé! 👇";
+    case "horror":
+      return "Bạn có kịp phát hiện chi tiết bất thường ngay ở giây đầu tiên không?! 😱 Thử kéo lại 0:01 kiểm tra rồi bình luận bên dưới nhé! 👇";
+  }
+}
+
 async function generateVerifiedStory(
   genre: Genre,
   history: PublishedHistory,
@@ -1233,20 +1593,19 @@ async function generateVerifiedStory(
         const normalized = normalizeRawAiStory(rawObj, genre);
         const parsed = StorySchema.parse(normalized);
         if (CRUSH_BLOCK_RE.test(`${parsed.title} ${parsed.shots.map((s) => s.say).join(" ")}`)) {
-          lastError = "Kịch bản vi phạm luật cấm chủ đề crush/tình yêu. Hãy đổi sang cốt truyện kinh dị/giả tưởng thuần túy.";
+          lastError = "Kịch bản vi phạm luật cấm chủ đề crush/tình yêu. Hãy đổi sang cốt truyện mới phù hợp thể loại.";
           continue;
         }
         const cleaned = sanitizeStoryForCleanShort(parsed);
-        const audit = validateStoryComplete(cleaned, { requireAiQuality: true });
+        const audit = validateStoryComplete(cleaned, { requireAiQuality: true, genre });
         if (audit.ok) {
           fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
           fs.writeFileSync(outStoryPath, JSON.stringify(cleaned, null, 2) + "\n", "utf8");
-          console.log(`✅ [${provider.name}] Kịch bản đạt chuẩn 0 lỗi Schema + Zero-Dumb + Sound-Audit + Preflight ở lần ${attempt}!`);
+          console.log(`✅ [${provider.name}] Kịch bản đạt chuẩn 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight ở lần ${attempt}!`);
           return {
             story: cleaned,
             source: provider.name,
-            ownerComment:
-              "Bạn có kịp phát hiện chi tiết bất thường ngay ở giây đầu tiên không?! 😱 Thử kéo lại 0:01 kiểm tra rồi bình luận bên dưới nhé! 👇",
+            ownerComment: defaultOwnerCommentForGenre(genre),
           };
         }
         lastError = audit.report.slice(0, 1800);
@@ -1276,7 +1635,7 @@ async function generateVerifiedStory(
         story,
         source: "script-bank-100",
         episodeId: ep.id,
-        ownerComment: ep.pinnedComment || "Nếu rơi vào tình huống này bạn sẽ chọn cách nào? Bình luận ngay bên dưới nhé! 👇",
+        ownerComment: ep.pinnedComment || defaultOwnerCommentForGenre(genre),
       };
     }
     failures.push(`${ep.id}: ${audit.report.split("\n")[0]}`);
@@ -1381,6 +1740,60 @@ async function resolveLivePlaylists(): Promise<{ horror?: string; whatif?: strin
 }
 
 /**
+ * Safely deletes an UNPUBLISHED private/scheduled YouTube draft when explicitly requested by the channel owner.
+ * Hard safety lock: REFUSES to delete any public or unlisted video!
+ */
+async function cancelScheduledVideo(videoId: string): Promise<void> {
+  const cleanId = videoId.trim();
+  if (!/^[A-Za-z0-9_-]{8,16}$/.test(cleanId)) {
+    throw new Error(`Invalid YouTube videoId for --cancel-scheduled: ${cleanId}`);
+  }
+  const autopilotCfg = DEFAULT_CONFIG(REPO_ROOT);
+  const auth = await getAccessToken(autopilotCfg);
+  if (!auth.ok) {
+    console.warn(`⚠️ Không thể hủy video ${cleanId} trên YouTube do thiếu OAuth: ${auth.error}`);
+    return;
+  }
+  const checkResp = await fetch(
+    `https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=${encodeURIComponent(cleanId)}`,
+    { headers: { Authorization: `Bearer ${auth.accessToken}` }, signal: AbortSignal.timeout(20_000) },
+  );
+  if (!checkResp.ok) {
+    throw new Error(`Failed checking video ${cleanId}: HTTP ${checkResp.status}`);
+  }
+  consumeQuota(autopilotCfg, 1);
+  const data = (await checkResp.json()) as {
+    items?: Array<{ status?: { privacyStatus?: string }; snippet?: { title?: string } }>;
+  };
+  const item = data.items?.[0];
+  if (!item) {
+    console.log(`ℹ️ Video ${cleanId} không còn tồn tại trên YouTube (đã được xóa trước đó).`);
+  } else {
+    const privacy = item.status?.privacyStatus;
+    if (privacy !== "private") {
+      throw new Error(`SAFETY LOCK: Refusing to delete non-private video ${cleanId} (privacyStatus=${privacy})`);
+    }
+    const delResp = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${encodeURIComponent(cleanId)}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${auth.accessToken}` },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!delResp.ok) {
+      throw new Error(`Failed deleting private draft ${cleanId}: HTTP ${delResp.status} ${(await delResp.text()).slice(0, 200)}`);
+    }
+    consumeQuota(autopilotCfg, 50);
+    console.log(`🗑️ Đã hủy & xóa bản nháp hẹn giờ "${item.snippet?.title ?? cleanId}" (${cleanId}) trên YouTube!`);
+  }
+
+  const history = loadHistory();
+  const kept = history.entries.filter((e) => e.videoId !== cleanId);
+  if (kept.length !== history.entries.length) {
+    saveHistory({ entries: kept });
+    console.log(`🧹 Đã gỡ ${cleanId} khỏi state/published-history.json.`);
+  }
+}
+
+/**
  * Checks previously scheduled videos in published-history.json:
  * Once a video has passed its scheduled time AND YouTube confirms privacyStatus === "public",
  * automatically posts the channel-owner engagement/rewatch comment!
@@ -1473,10 +1886,24 @@ export function buildUploadMetadata(
     playlists.shorts,
   ].filter((id): id is string => Boolean(id && /^PL[A-Za-z0-9_-]{8,}$/.test(id)));
 
-  const hashtags =
-    genre === "horror"
-      ? "#MoiToiMotChuyen #Shorts #HoatHinhKinhDi #HoatHinh3D #TruyenMaDemKhuya"
-      : "#MoiToiMotChuyen #Shorts #SeRaSaoNeu #HoatHinh3D #GiaTuong";
+  const hashtagsByGenre: Record<Genre, string> = {
+    rule_bent: "#MoiToiMotChuyen #TheGioiLechMotLuat #Shorts #HoatHinh3D #HaiTinhHuong",
+    history_weird: "#MoiToiMotChuyen #Shorts #ChuyenCoThat #LichSuKyLa #HoatHinh3D",
+    clever_trick: "#MoiToiMotChuyen #Shorts #ThongMinh #ChuyenLaCoThat #HoatHinh3D",
+    science_mystery: "#MoiToiMotChuyen #Shorts #BiAnKhoaHoc #KienThucThuVi #HoatHinh3D",
+    whatif: "#MoiToiMotChuyen #Shorts #SeRaSaoNeu #HoatHinh3D #GiaTuong",
+    scifi: "#MoiToiMotChuyen #Shorts #KhoaHocVienTuong #HoatHinh3D #SeRaSaoNeu",
+    horror: "#MoiToiMotChuyen #Shorts #HoatHinhKinhDi #HoatHinh3D #TruyenMaDemKhuya",
+  };
+  const tagsByGenre: Record<Genre, string[]> = {
+    rule_bent: ["Mỗi Tối Một Chuyện", "Thế Giới Lệch Một Luật", "hoạt hình 3D", "hài tình huống", "sẽ ra sao nếu", "youtube shorts", "shorts"],
+    history_weird: ["Mỗi Tối Một Chuyện", "chuyện có thật", "lịch sử kỳ lạ", "hoạt hình 3D", "kiến thức thú vị", "youtube shorts", "shorts"],
+    clever_trick: ["Mỗi Tối Một Chuyện", "mánh khóe thông minh", "lách luật", "hoạt hình 3D", "hài hước thông minh", "youtube shorts", "shorts"],
+    science_mystery: ["Mỗi Tối Một Chuyện", "bí ẩn khoa học", "hiện tượng tự nhiên", "hoạt hình 3D", "sinh tồn", "youtube shorts", "shorts"],
+    whatif: ["Mỗi Tối Một Chuyện", "sẽ ra sao nếu", "hoạt hình 3D", "hoạt hình giả tưởng", "youtube shorts", "shorts"],
+    scifi: ["Mỗi Tối Một Chuyện", "khoa học viễn tưởng", "hoạt hình 3D", "sẽ ra sao nếu", "youtube shorts", "shorts"],
+    horror: ["Mỗi Tối Một Chuyện", "hoạt hình kinh dị", "hoạt hình 3D", "truyện ma đêm khuya", "kinh dị việt nam", "youtube shorts", "shorts"],
+  };
 
   const hook = story.shots[0]?.say ?? story.title;
   const description = [
@@ -1486,21 +1913,21 @@ export function buildUploadMetadata(
     "",
     `👇 ${ownerComment}`,
     "",
-    "🔔 Đăng ký kênh Mỗi Tối Một Chuyện (@moitoimotchuyenofficial) và bật chuông để xem hoạt hình 3D kinh dị & giả tưởng mới mỗi tối!",
+    "🔔 Đăng ký kênh Mỗi Tối Một Chuyện (@moitoimotchuyenofficial) và bật chuông để xem hoạt hình 3D siêu cuốn, đa dạng chủ đề mới mỗi tối!",
     "",
-    hashtags,
+    hashtagsByGenre[genre],
   ].join("\n");
 
-  const tags =
-    genre === "horror"
-      ? ["Mỗi Tối Một Chuyện", "hoạt hình kinh dị", "hoạt hình 3D", "truyện ma đêm khuya", "kinh dị việt nam", "youtube shorts", "shorts"]
-      : ["Mỗi Tối Một Chuyện", "sẽ ra sao nếu", "hoạt hình 3D", "hoạt hình giả tưởng", "khoa học viễn tưởng", "youtube shorts", "shorts"];
-
-  return { description, tags, playlistIds };
+  return { description, tags: tagsByGenre[genre], playlistIds };
 }
 
 async function main() {
   const args = process.argv.slice(2);
+  const cancelArg = args.find((a) => a.startsWith("--cancel-scheduled="))?.split("=")[1]?.trim();
+  if (cancelArg) {
+    await cancelScheduledVideo(cancelArg);
+    if (args.includes("--cancel-only")) return;
+  }
   if (args.includes("--post-comments")) {
     await postPendingEngagementComments();
     return;
@@ -1539,17 +1966,13 @@ async function main() {
   console.log(`📝 Kịch bản đã lưu: ${relStoryPath}`);
 
   if (dryRun) {
-    console.log(`\n✅ DRY-RUN THÀNH CÔNG! Kịch bản hợp lệ, 0 lỗi Schema + Zero-Dumb + Sound-Audit + Preflight, lịch hẹn: ${slot.labelVN}`);
+    console.log(`\n✅ DRY-RUN THÀNH CÔNG! Kịch bản hợp lệ, 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight, lịch hẹn: ${slot.labelVN}`);
     return;
   }
 
-  // Render crisp HD 720x1280 9:16 Short + -14.0 LUFS master + separate Vietnamese .srt.
-  // On CPU software WebGL (swangle / headless Linux), render 540x960 (~1.8x faster) and finish to HD 720x1280 via Lanczos.
-  const isCpuSwangle =
-    process.env.BEAN_GL === "swangle" ||
-    process.env.BEAN_GL === "swiftshader" ||
-    (process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY && !process.env.BEAN_GL);
-  const renderScale = process.env.BEAN_RENDER_SCALE ?? (isCpuSwangle ? "540p" : "720p");
+  // Render native HD 720x1280 9:16 Short + -14.0 LUFS master + separate Vietnamese .srt.
+  // Character3D removes per-frame SVG billboard baking (~1.67s/f at native 720p -> ~35-45 min on 2-vCPU CI).
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? "720p";
   const chunkArgs = [
     "tsx",
     "scripts/autopilot/chunk-render.ts",

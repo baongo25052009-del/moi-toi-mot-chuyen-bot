@@ -197,10 +197,69 @@ test("zero-cost-agent: pickSmartPeakSlotVN ignores skip-upload entries without v
     ],
   };
 
-  assert.equal(pickNextGenre("auto", history), "scifi");
-  const slot = pickSmartPeakSlotVN("scifi", history, "auto", now);
+  assert.equal(pickNextGenre("auto", history), "rule_bent");
+  const slot = pickSmartPeakSlotVN("rule_bent", history, "auto", now);
   assert.equal(slot.dateKey, "2026-12-10", "Skip-upload entry without videoId must not block 2026-12-10");
   assert.equal(slot.vnIso, "2026-12-10T19:00:00+07:00");
+});
+
+test("zero-cost-agent: pickNextGenre rotates through all 7 diverse genres (starting with rule_bent) before repeating horror", () => {
+  const history: PublishedHistory = { entries: [] };
+  const picked: string[] = [];
+  for (let i = 0; i < 7; i++) {
+    const g = pickNextGenre("auto", history);
+    picked.push(g);
+    history.entries.push({
+      id: `v${i}`,
+      slug: `v${i}`,
+      title: `Video ${i}`,
+      genre: g,
+      source: "gemini-free",
+      storyPath: `stories/v${i}.json`,
+      videoId: `vid_${i}`,
+      createdAt: new Date().toISOString(),
+    });
+  }
+  assert.equal(new Set(picked).size, 7, `Expected 7 distinct genres in first cycle, got: ${picked.join(", ")}`);
+  assert.equal(picked[0], "rule_bent");
+  assert.equal(picked[6], "horror");
+});
+
+test("zero-cost-agent: bright genres reject dark horror labs, 1-location clones, identical cast twins, and zero-distance walks", () => {
+  const brightPrompt = buildDirectorPrompt("history_weird", []);
+  assert.ok(!brightPrompt.includes("open_world_cyber_lab"), "Bright history prompt must not suggest cyber lab");
+  assert.ok(!brightPrompt.includes('"scanlines"'), "Prompt must never suggest dirty scanlines FX");
+
+  const darkClone = StorySchema.parse({
+    title: "Test Clone #shorts",
+    format: "9:16",
+    cleanMode: true,
+    noTransitionSfx: true,
+    music: "tense",
+    cast: {
+      a: { name: "Minh", color: "#2563eb", outfit: "hoodie", hair: "short", hairColor: "#8a4b24" },
+      b: { name: "Linh", color: "#f8fafc", outfit: "hoodie", hair: "short", hairColor: "#8a4b24" },
+    },
+    shots: Array.from({ length: 8 }, (_, idx) => ({
+      say: "Minh đứng nhìn chiếc cửa thép trong phòng thí nghiệm tối om.",
+      location: "open_world_cyber_lab",
+      light: "horror_moon",
+      grade: "horror_cold",
+      framing: "wide",
+      camera: "pushIn",
+      actors: [{ id: "a", x: 0.4, z: 0.5, pose: "stand", expression: "worried", facing: "right" }],
+      beats: [{ at: "nhìn", actor: "a", expression: "scared" }],
+      events: idx < 3 ? [{ actor: "a", action: "walk", targetX: 0.41, targetZ: 0.5, at: "đứng", contactAt: "nhìn", endAt: "cửa" }] : [],
+    })),
+  });
+  const res = validateStoryComplete(darkClone, { requireAiQuality: true, genre: "history_weird" });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.ok(res.report.includes("3 bối cảnh"), "Must enforce >= 3 distinct locations");
+    assert.ok(res.report.includes("quá ngắn"), "Must reject fake micro-walks");
+    assert.ok(res.report.includes("quá giống nhau"), "Must enforce distinct character silhouettes");
+    assert.ok(res.report.includes("KHÔNG được tối om"), "Must reject dark horror styling on bright genres");
+  }
 });
 
 test("zero-cost-agent: every catalog SFX, AMBIENCE, and MUSIC has a generator in gen_audio_assets.py and matching AUDIO_VERSION", () => {
@@ -228,6 +287,9 @@ test("zero-cost-agent: buildUploadMetadata preserves live 13-char YouTube PL pla
   };
   const scifiMeta = buildUploadMetadata(nh06, "scifi", "Bình luận test", live);
   assert.deepEqual(scifiMeta.playlistIds, [live.whatif, live.shorts]);
+  const histMeta = buildUploadMetadata(nh06, "history_weird", "Bình luận test", live);
+  assert.deepEqual(histMeta.playlistIds, [live.whatif, live.shorts]);
+  assert.ok(histMeta.description.includes("#ChuyenCoThat"));
   const horrorMeta = buildUploadMetadata(nh06, "horror", "Bình luận test", live);
   assert.deepEqual(horrorMeta.playlistIds, [live.horror, live.shorts]);
   const badMeta = buildUploadMetadata(nh06, "scifi", "Bình luận test", { whatif: "invalid", shorts: "" });

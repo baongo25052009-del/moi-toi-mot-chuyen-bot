@@ -689,14 +689,14 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       );
     }
     case "metallicGlint": {
-      // v16 crisp specular star-glint flash for metallic clues & gleaming gold/steel reflections
+      // v16 refined specular star-glint flash (crisp & subtle, never blocks character faces)
       const pulse = 0.5 + 0.5 * Math.sin(t * 7.5);
-      const sc = (0.75 + 0.65 * pulse) * sz;
+      const sc = (0.42 + 0.32 * pulse) * sz;
       return svg(
-        <g transform={`translate(${focus.x} ${focus.y}) rotate(${t * 22}) scale(${sc})`}>
-          <circle r={52} fill="rgba(254,240,138,0.34)" />
-          <path d="M 0 -92 L 14 -14 L 92 0 L 14 14 L 0 92 L -14 14 L -92 0 L -14 -14 Z" fill="#ffffff" stroke="#fde047" strokeWidth={4} />
-          <path d="M -46 -46 L 0 -10 L 46 -46 L 10 0 L 46 46 L 0 10 L -46 46 L -10 0 Z" fill="#fef08a" opacity={0.85} />
+        <g transform={`translate(${focus.x + 28 * sz} ${focus.y - 24 * sz}) rotate(${t * 18}) scale(${sc})`} opacity={0.78}>
+          <circle r={24} fill="rgba(255,250,210,0.28)" />
+          <path d="M 0 -54 L 6 -6 L 54 0 L 6 6 L 0 54 L -6 6 L -54 0 L -6 -6 Z" fill="#ffffff" stroke="#fde68a" strokeWidth={2.2} />
+          <path d="M -24 -24 L 0 -5 L 24 -24 L 5 0 L 24 24 L 0 5 L -24 24 L -5 0 Z" fill="#fef9c3" opacity={0.75} />
         </g>,
         "screen",
       );

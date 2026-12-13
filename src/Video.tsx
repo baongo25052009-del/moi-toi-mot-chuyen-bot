@@ -116,7 +116,7 @@ const ShotScene: React.FC<{ shot: ResolvedShot; timeline: Timeline }> = ({ shot,
   if (location) {
     return (
       <Scene3D shot={shot} cast={cast} location={location} objects={timeline.objects ?? {}} frame={f} fps={fps}
-        before={timeline.shots[shot.index - 1]} after={timeline.shots[shot.index + 1]} locations={timeline.locations} qa={timeline.qa} light={shot.light ?? timeline.lightPreset} format={format} cleanMode={timeline.story.cleanMode} />
+        before={timeline.shots[shot.index - 1]} after={timeline.shots[shot.index + 1]} locations={timeline.locations} qa={timeline.qa} light={shot.light ?? timeline.lightPreset} format={format} cleanMode={timeline.story.cleanMode} characterStyle={timeline.story.characterStyle} />
     );
   }
   return <Scene shot={shot} cast={cast} frame={f} fps={fps} />;

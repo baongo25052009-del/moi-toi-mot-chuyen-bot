@@ -550,7 +550,7 @@ const geometryOf = (p: Part): THREE.BufferGeometry => {
       return g.translate(0, h / 2, 0);
     }
     if (p.cyl) { const [a, b, h] = p.cyl.length === 2 ? [p.cyl[0], p.cyl[0], p.cyl[1]] : p.cyl; return new THREE.CylinderGeometry(a, b, h, p.seg ?? 32).translate(0, h / 2, 0); }
-    if (p.cone) { const [r, h] = p.cone; return new THREE.ConeGeometry(r, h, p.seg ?? 24).translate(0, h / 2, 0); }
+    if (p.cone) { const [r, h] = p.cone; return new THREE.ConeGeometry(r, h, Math.max(16, p.seg ?? 24)).translate(0, h / 2, 0); }
     if (p.ball !== undefined) return new THREE.SphereGeometry(p.ball, 24, 16).translate(0, p.ball, 0);
     if (p.rock !== undefined) return lump(p.rock, 1, 0.35).translate(0, p.rock * 0.65, 0);
     if (p.blob !== undefined) return lump(p.blob, 3, 0.3).translate(0, p.blob * 0.85, 0);
@@ -1368,6 +1368,7 @@ const Atmosphere3D: React.FC<{
     horror_moon:    ["#74ffe8", "#98b8d0", 0.34],
     noir_detective: ["#ffd488", "#949cb0", 0.26],
     fantasy_aurora: ["#6effec", "#c47eff", 0.44],
+    diorama_warm:   ["#ffe6a8", "#f4b898", indoor ? 0.26 : 0.22],
   };
   const [cA, cB, alpha] = palette[lightName];
   mat.uniforms.uTime.value = time;

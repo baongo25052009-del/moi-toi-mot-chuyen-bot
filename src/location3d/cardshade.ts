@@ -74,12 +74,14 @@ void main() {
   litFactor = min(litFactor, vec3(1.01));
   vec3 shaded = col * mix(vec3(1.0), litFactor, inkMask);
 
-  // True silhouette-edge directional rim light (samples alpha toward light direction!)
-  float aToward = texture2D(map, clamp(vUv + vec2(litSign * 0.0085, 0.006), 0.0, 1.0)).a;
-  float aUp = texture2D(map, clamp(vUv + vec2(0.0, 0.0085), 0.0, 1.0)).a;
-  float edgeRim = clamp((1.0 - smoothstep(0.25, 0.72, aToward)) * 0.85 + (1.0 - smoothstep(0.25, 0.72, aUp)) * 0.45, 0.0, 1.0);
-  float topGlow = smoothstep(0.50, 0.92, vUv.y) * inkMask;
-  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.52 * smoothstep(0.12, 0.45, vUv.y) + 0.07 * topGlow);
+  // True silhouette-edge directional rim light — strictly masked to painted interior fills
+  // (never bleeds over plum-black ink outlines or semi-transparent edge pixels -> zero halo!)
+  float aToward = texture2D(map, clamp(vUv + vec2(litSign * 0.0065, 0.0045), 0.0, 1.0)).a;
+  float aUp = texture2D(map, clamp(vUv + vec2(0.0, 0.0065), 0.0, 1.0)).a;
+  float solidFill = inkMask * smoothstep(0.76, 0.96, tex.a);
+  float edgeRim = clamp((1.0 - smoothstep(0.30, 0.78, aToward)) * 0.75 + (1.0 - smoothstep(0.30, 0.78, aUp)) * 0.35, 0.0, 1.0) * solidFill;
+  float topGlow = smoothstep(0.50, 0.92, vUv.y) * solidFill;
+  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.42 * smoothstep(0.14, 0.45, vUv.y) + 0.06 * topGlow);
 
   gl_FragColor = vec4(shaded, tex.a * uOpacity);
 

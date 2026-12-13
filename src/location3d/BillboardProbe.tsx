@@ -21,7 +21,7 @@ export const VB_BOTTOM = 10;
 export const VB_W = 440;
 const M_PER_UNIT = 1.7 / 362;
 const VIEW_DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
-const PX = VIEW_DPR < 0.8 ? 1.25 : 2.0; // Crisp baking scaled to render DPR (550px on 720p, 880px on 1080p)
+const PX = VIEW_DPR < 0.75 ? 1.85 : 2.0; // Crisp high-DPI baking for 2D signs/props
 
 export type BakedCard = {
   key: string;
@@ -152,9 +152,9 @@ export const CharTextureBaker: React.FC<{
               const tex = new THREE.CanvasTexture(cv);
               tex.colorSpace = THREE.SRGBColorSpace;
               tex.anisotropy = 1; // camera-facing billboard is always perpendicular to view ray
-              tex.minFilter = VIEW_DPR < 0.8 ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+              tex.minFilter = THREE.LinearMipmapLinearFilter;
               tex.magFilter = THREE.LinearFilter;
-              tex.generateMipmaps = VIEW_DPR >= 0.8;
+              tex.generateMipmaps = true;
               surface = { canvas: cv, tex, w: targetW, h: targetH, lastSvg: "" };
               cache.set(c.key, surface);
             }

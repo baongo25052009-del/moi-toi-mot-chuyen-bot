@@ -327,7 +327,7 @@ export const FX = [
   "metallicGlint", // crisp high-contrast specular metallic star-glint flash
 ] as const;
 
-export const LIGHT_PRESETS = ["day", "golden", "night", "dawn", "cyberpunk", "overcast", "dramatic", "sunset_crimson", "emerald_mystic", "horror_moon", "noir_detective", "fantasy_aurora"] as const;
+export const LIGHT_PRESETS = ["day", "golden", "night", "dawn", "cyberpunk", "overcast", "dramatic", "sunset_crimson", "emerald_mystic", "horror_moon", "noir_detective", "fantasy_aurora", "diorama_warm"] as const;
 export const COLOR_GRADES = ["default", "cinematic", "warm", "cool", "noir", "neon", "vintage", "dream", "golden_anime", "teal_orange", "horror_cold", "fantasy_glow"] as const;
 
 export const SFX = [

@@ -25,6 +25,8 @@ export const CharacterSchema = z.object({
   glasses: z.enum(["none", "round", "square", "sunglasses"]).default("none"),
   build: z.enum(BUILDS).default("normal"),
   lashes: z.boolean().default(false),
+  species: z.enum(["human", "creature"]).optional().describe("3D rig archetype: handcrafted miniature human figurine or quirky small creature"),
+  accentColor: color.optional().describe("secondary tactile trim/belly/collar accent hex color"),
 }).strict();
 
 const at = z.union([z.string().trim().min(1), z.number().finite().min(0)]).describe(
@@ -262,6 +264,14 @@ export const ShotSchema = z.object({
   events: z.array(ActionEventSchema).optional().describe("v15: structured causal event chain (who, action, target, direction, before/after state, real TTS word-clock timing)"),
   gravityMode: z.enum(["normal", "zeroG"]).optional().describe("v15: consistent gravity rule for this shot"),
   narrativeMode: z.enum(["present", "flashback", "hypothetical"]).optional().describe("v15: distinguishes active plot action from flashbacks and hypotheticals"),
+  // World-With-One-Rule-Bent physical transformation (props slide/float/freeze/bounce FIRST, then actors react!)
+  worldRule: z.object({
+    kind: z.enum(["gravity_tilt", "gravity_up", "zero_friction", "time_freeze", "bounce_world", "heavy_light", "magnet_pull"]),
+    triggerAt: moveAt.default(0).describe("seconds or word cue when the rule physically bends"),
+    intensity: z.number().min(0).max(2).default(1),
+    angleDeg: z.number().min(-75).max(75).optional().describe("direction angle in degrees for gravity_tilt (e.g. 32 tilts right)"),
+    originX: z.number().min(0).max(1).optional().describe("stage-x origin of the signature brass Rule-Seam ripple"),
+  }).strict().optional(),
 }).strict();
 
 export const ThumbnailSchema = z.object({
@@ -300,6 +310,8 @@ export const StorySchema = z.object({
   loopBack: z.boolean().optional().default(false),
   // v14: Ricks Clips-style clean visual mode — zero burned-in subtitles and zero floating HUD/chapter/callout boxes
   cleanMode: z.boolean().optional().default(false),
+  // Character rendering style: volumetric 3D handcrafted figurines with 2D expressive faces (default) or legacy 2D billboards
+  characterStyle: z.enum(["figurine3d", "bean2d"]).optional().default("figurine3d"),
   // v11: optional built-in 1280x720 YouTube viral thumbnail blueprint (rendered via `npm run thumb`)
   thumbnail: ThumbnailSchema.optional(),
   cast: z.record(z.string(), CharacterSchema),
@@ -310,6 +322,7 @@ export type Story = z.infer<typeof StorySchema>;
 export type StoryInput = z.input<typeof StorySchema>;
 export type Shot = z.infer<typeof ShotSchema>;
 export type WorldFx = NonNullable<Shot["worldFx"]>;
+export type WorldRule = NonNullable<Shot["worldRule"]>;
 export type Actor = z.infer<typeof ActorSchema>;
 export type PropSpec = z.infer<typeof PropSchema>;
 export type Character = z.infer<typeof CharacterSchema>;

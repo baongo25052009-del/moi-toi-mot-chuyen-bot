@@ -16,6 +16,8 @@ import { Pass, FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js"
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { FXAAShader } from "three/examples/jsm/shaders/FXAAShader.js";
 import { InkPass, noInkFallback } from "./ink";
 import { BLOOM_PARAMS } from "./Bloom";
 import { isSoftwareWebGL } from "./Location3D";
@@ -255,7 +257,13 @@ export const PostChain: React.FC<{ cinema?: CinemaOpts; ready?: boolean }> = ({ 
     c.addPass(bloomPass);
     c.addPass(cinemaPass);
     c.addPass(new OutputPass());
-    return { composer: c, cinemaPass, bloomPass, softGl };
+    let fxaaPass: ShaderPass | null = null;
+    if (softGl) {
+      fxaaPass = new ShaderPass(FXAAShader);
+      fxaaPass.material.uniforms["resolution"].value.set(1 / rtW, 1 / rtH);
+      c.addPass(fxaaPass);
+    }
+    return { composer: c, cinemaPass, bloomPass, fxaaPass, softGl };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gl, scene, camera]);
   useEffect(() => {
@@ -263,7 +271,12 @@ export const PostChain: React.FC<{ cinema?: CinemaOpts; ready?: boolean }> = ({ 
     if (stack.softGl) {
       // UnrealBloomPass internally halves the size passed to setSize(), so passing half pixel dims yields crisp 1/4-res bloom (4x faster on CPU SwiftShader)
       const dpr = gl.getPixelRatio();
-      stack.bloomPass.setSize(Math.max(1, Math.round((size.width * dpr) / 2)), Math.max(1, Math.round((size.height * dpr) / 2)));
+      const pxW = Math.max(1, Math.round(size.width * dpr));
+      const pxH = Math.max(1, Math.round(size.height * dpr));
+      stack.bloomPass.setSize(Math.max(1, Math.round(pxW / 2)), Math.max(1, Math.round(pxH / 2)));
+      if (stack.fxaaPass) {
+        stack.fxaaPass.material.uniforms["resolution"].value.set(1 / pxW, 1 / pxH);
+      }
     }
   }, [stack, size, gl]);
   useEffect(() => () => stack.composer.dispose(), [stack]);

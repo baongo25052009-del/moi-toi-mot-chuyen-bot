@@ -129,9 +129,14 @@ const TWO_TONE = /* glsl */ `
   // Cap specular gracefully below blinding washout while keeping gleaming wet reflections vivid
   specLight = specLight / ( vec3( 1.0 ) + specLight * 1.15 );
 
+  // Handcrafted miniature tactile grain: tiny matte-clay micro-variation so surfaces feel crafted, not flat plastic
+  vec3 gp = floor( geometryPosition * 95.0 + geometryNormal * 7.0 );
+  float craftTooth = fract( sin( dot( gp, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ) - 0.5;
+  alb *= ( 1.0 + craftTooth * 0.032 );
+
   // v12 Ultra-Cinema 3-band stylized terminator + warm subsurface glow along light/shadow border!
   float termBand = smoothstep( 0.0, 0.5, sunTerm ) * ( 1.0 - smoothstep( 0.5, 1.0, sunTerm ) );
-  vec3 sssWarmth = mix( vec3( 1.0, 0.58, 0.34 ), uRimCol, 0.45 ) * termBand * 0.14 * ( 1.0 - uIndoor * 0.45 );
+  vec3 sssWarmth = mix( vec3( 1.0, 0.62, 0.38 ), uRimCol, 0.42 ) * termBand * 0.17 * ( 1.0 - uIndoor * 0.40 );
 
   // Sculpted Fresnel rim light on 3D edges so silhouettes separate crisply from backgrounds
   float fresnel = pow( 1.0 - facing, 2.55 );
@@ -141,7 +146,7 @@ const TWO_TONE = /* glsl */ `
   vec3 skySheen = mix( uShadeCol, uLitCol, 0.55 ) * pow( 1.0 - facing, 3.2 ) * smoothstep( 0.18, 0.85, upDot ) * 0.19;
 
   // Warm ground bounce into shadow undersides
-  vec3 bounceFill = uBounce * ( 0.38 + 0.62 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.72 );
+  vec3 bounceFill = uBounce * ( 0.42 + 0.58 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.68 );
 
   vec3 baseLight = mix( uShadeCol, lit, sunTerm ) * skyK + bounceFill + ptLight + sssWarmth;
   vec3 shaded = alb * baseLight + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + specLight;
@@ -215,8 +220,28 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
       );
   };
   m.customProgramCacheKey = () =>
-    `twoTone9_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}|` +
+    `twoTone10_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}|` +
     (prevKey ? prevKey.call(m) : m.type);
+  return m;
+}
+
+const CLAY_MAT_CACHE = new Map<string, THREE.MeshPhongMaterial>();
+/** Cached handcrafted matte-clay / painted-vinyl material sharing the scene's stylized lighting. */
+export function clayMat(color: string, opts: { specK?: number; specPow?: number; emissive?: string; liftK?: number } = {}): THREE.MeshPhongMaterial {
+  const key = `${color}|${opts.specK ?? 0.11}|${opts.specPow ?? 18}|${opts.emissive ?? ""}|${opts.liftK ?? 0.85}`;
+  let m = CLAY_MAT_CACHE.get(key);
+  if (!m) {
+    m = twoTone(
+      new THREE.MeshPhongMaterial({
+        color,
+        shininess: opts.specPow ?? 18,
+        ...(opts.emissive ? { emissive: opts.emissive, emissiveIntensity: 0.4 } : {}),
+      }),
+      opts.liftK ?? 0.85,
+      { specK: opts.specK ?? 0.11, specPow: opts.specPow ?? 18, wetK: 0.04 },
+    );
+    CLAY_MAT_CACHE.set(key, m);
+  }
   return m;
 }
 

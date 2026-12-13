@@ -31,7 +31,8 @@ export type LightName =
   | "emerald_mystic"
   | "horror_moon"
   | "noir_detective"
-  | "fantasy_aurora";
+  | "fantasy_aurora"
+  | "diorama_warm";
 
 export const LIGHTS: Record<LightName, LightPreset> = {
   day: {
@@ -203,6 +204,20 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     sunCol: "#a8ecff", sunI: 2.8, sky: "#2e3272", ground: "#221e44", hemiI: 0.58,
     bias: -0.0005, normalBias: 0.025,
   },
+  diorama_warm: {
+    // Signature handcrafted miniature daylight for "Thế Giới Lệch Một Luật": warm honey key + deep slate-teal shadows + crisp brass rim
+    az: 42, el: 34,
+    lit: [1.58, 1.40, 1.16], shade: [0.27, 0.34, 0.49], lift: [0.020, 0.026, 0.048], lambert: 0.44, sideK: 0.85, term: 0.24,
+    rimCol: [1.0, 0.86, 0.56], rimStr: 0.52,
+    atmoCol: [0.70, 0.78, 0.88], atmoSunCol: [1.0, 0.90, 0.70], atmoNear: 20, atmoFar: 135, atmoStr: 0.30,
+    wet: 0.05, specBoost: 0.82,
+    charTint: [1.0, 0.97, 0.93], charShade: 0.90, charGrad: 0.06, bodyGrad: 0.14, sideTint: [0.88, 0.91, 0.97],
+    charRimCol: [1.0, 0.86, 0.58], charRimStr: 0.44,
+    blob: [0.42, 0.44, 0.56], actorShadow: true,
+    top: "#447bc0", hor: "#f5d7b0", skyCurve: [0.03, 0.52, 0.85], fog: "#e8d2b8", fogNear: 28, fogFar: 220, sunDisc: "#fff2cc",
+    sunCol: "#ffebd0", sunI: 3.4, sky: "#dce8f6", ground: "#b88a64", hemiI: 0.56,
+    bias: -0.0003, normalBias: 0.02,
+  },
 };
 
 export type WorldLook = {
@@ -297,6 +312,13 @@ export const LOOK: Record<LightName, WorldLook> = {
     cloud: { lit: "#a2ffe8", mid: "#6c76c8", shade: "#2c2264" },
     bounce: [0.04, 0.06, 0.085],
     sat: 1.24,
+  },
+  diorama_warm: {
+    sky: { c: ["#f5dec2", "#e8d2be", "#a8c2dc", "#6d9bd2", "#4e84c4"], e: [0, 3, 9, 18, 40] },
+    water: { near: "#3898a8", mid: "#287696", far: "#4c7c9e", crest: "#c8ece8", trough: "#1e4e6e", glint: "#fff6dc", shade: [0.46, 0.54, 0.66] },
+    cloud: { lit: "#fff9ee", mid: "#efe3d6", shade: "#c0c8d8" },
+    bounce: [0.082, 0.052, 0.032],
+    sat: 1.12,
   },
 };
 

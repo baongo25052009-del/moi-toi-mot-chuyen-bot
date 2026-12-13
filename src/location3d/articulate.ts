@@ -227,15 +227,15 @@ export function buildWallMountedDoorParts(
 /** Append an animated 3D specular metallic 4-point star-glint directly onto a metallic prop. */
 export function appendMetallicGlintParts(parts: Part[], phaseSec: number, yCenter = 0.20): Part[] {
   const pulse = 0.55 + 0.45 * Math.sin(phaseSec * 7.2);
-  const armLen = 0.34 * (0.72 + 0.45 * pulse);
-  const armThin = 0.036;
+  const armLen = 0.11 * (0.72 + 0.45 * pulse);
+  const armThin = 0.012;
   const spinDeg = (phaseSec * 42) % 360;
   return [
     ...parts,
-    // Bright gleaming core flash
+    // Crisp gleaming core flash
     mkPart({
-      ball: 0.068 * (0.8 + 0.35 * pulse),
-      at: [0.02, yCenter, 0.04],
+      ball: 0.022 * (0.8 + 0.35 * pulse),
+      at: [0.02, yCenter, 0.03],
       color: "#ffffff",
       glow: true,
       ink: false,
