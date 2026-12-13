@@ -73,7 +73,7 @@ export const prepare = (storyPath: string, opts: { tts: boolean; log: (s: string
     const voiceDir = path.join(root, "public/voice");
     fs.mkdirSync(voiceDir, { recursive: true });
     const textFile = path.join(outDir, "script.txt");
-    fs.writeFileSync(textFile, story.shots.map((s) => s.say.trim()).join(" "));
+    fs.writeFileSync(textFile, story.shots.map((s) => s.say.trim()).join("\n"));
     const mp3 = path.join(voiceDir, `${slug}.mp3`), wj = path.join(outDir, "words.json"), keyFile = path.join(outDir, "narration.key");
     // the same words in the same voice don't need the network again, and keep their exact timing
     const key = JSON.stringify([fs.readFileSync(textFile, "utf8"), story.voice, story.rate]);

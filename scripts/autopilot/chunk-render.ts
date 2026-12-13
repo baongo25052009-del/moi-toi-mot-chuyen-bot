@@ -58,7 +58,7 @@ async function main() {
   const laneArg = args.find((a) => a.startsWith("--lane="))?.split("=")[1] as Lane | undefined;
   const chunkFrames = Math.max(90, Number(args.find((a) => a.startsWith("--chunk-frames="))?.split("=")[1] ?? "300"));
   const scaleRaw = args.find((a) => a.startsWith("--scale="))?.split("=")[1];
-  const scale = scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
+  const scale = scaleRaw === "1080p" ? 1 : scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
   const upscaleRaw = args.find((a) => a.startsWith("--upscale="))?.split("=")[1];
   const cfg = DEFAULT_CONFIG(root);
 

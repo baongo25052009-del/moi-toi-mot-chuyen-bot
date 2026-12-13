@@ -225,21 +225,131 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
   return m;
 }
 
+// Dedicated warm illustrated character shader (v18): eliminates dead-gray indoor shadow washout
+// and glossy PVC plastic sheen. Combines wrapped half-Lambert portrait key lighting, warm peach
+// subsurface terminator bleed, soft gouache surface grain, and velvety silhouette Fresnel rim.
+const CHAR_TOON = /* glsl */ `
+#if NUM_DIR_LIGHTS > 0
+{
+  vec3 sunV = directionalLights[ 0 ].direction;
+  vec3 upV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
+  // Blend scene sun direction with a soft upper-3/4 camera-relative studio portrait key
+  // so characters stay warm & luminous even indoors under roofs/ceilings!
+  vec3 studioKey = normalize( vec3( 0.42, 0.62, 0.66 ) );
+  vec3 keyDir = normalize( mix( sunV, studioKey, mix( 0.42, 0.78, uIndoor ) ) );
+
+  float ndl = dot( geometryNormal, keyDir );
+  // Wrapped half-Lambert -> lush painterly 2.5-band gradient (zero harsh plastic cliff)
+  float wrap = clamp( ndl * 0.52 + 0.54, 0.0, 1.0 );
+  float litBand = smoothstep( 0.34, 0.72, wrap );
+  float upDot = dot( geometryNormal, upV );
+  float facing = max( dot( geometryNormal, geometryViewDir ), 0.0 );
+
+  float lumAlb = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+  vec3 alb = max( mix( vec3( lumAlb ), diffuseColor.rgb, max( uSat, 1.14 ) ), 0.0 );
+
+  // Subtle hand-crafted gouache / matte-clay fine tooth (zero shiny PVC smoothness)
+  vec3 gp = floor( geometryPosition * 120.0 + geometryNormal * 6.0 );
+  float tooth = fract( sin( dot( gp, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ) - 0.5;
+  alb *= ( 1.0 + tooth * 0.022 );
+
+  // Soft warm sunlit key vs rich rosy/plum shadow (never dead blue-gray!)
+  vec3 sceneWarm = clamp( uLitCol * 0.78, vec3( 0.88, 0.84, 0.78 ), vec3( 1.24, 1.16, 1.04 ) );
+  vec3 litCol = mix( vec3( 1.06, 1.02, 0.96 ), sceneWarm, 0.45 );
+  vec3 coolShadow = mix( vec3( 0.66, 0.62, 0.74 ), clamp( uShadeCol * 1.45, vec3( 0.48, 0.50, 0.62 ), vec3( 0.78, 0.76, 0.86 ) ), 0.40 );
+  // Skin/warm surfaces (SSS_K > 0) shift shadow toward warm apricot-coral instead of gray!
+  vec3 warmShadow = vec3( 0.84, 0.64, 0.58 );
+  vec3 shadeTint = mix( coolShadow, warmShadow, SSS_K );
+
+  // Warm subsurface scatter band right along the light-to-shadow terminator (Pixar/Ghibli skin glow!)
+  float termGlow = smoothstep( 0.24, 0.52, wrap ) * ( 1.0 - smoothstep( 0.52, 0.82, wrap ) );
+  vec3 sss = vec3( 1.0, 0.48, 0.32 ) * termGlow * ( 0.08 + 0.22 * SSS_K );
+
+  // Gentle top-down sculptural sky-to-bounce gradient so forms feel soft & volumetric
+  float vertSculpt = mix( 0.90, 1.06, clamp( upDot * 0.5 + 0.5, 0.0, 1.0 ) );
+
+  // Crisp satin highlight ONLY on metallic/glossy accents (brass glasses, bells, sneakers: SPEC_K > 0.15)
+  vec3 specLight = vec3( 0.0 );
+  if ( SPEC_K > 0.05 ) {
+    vec3 hVec = normalize( keyDir + geometryViewDir );
+    float sp = pow( max( dot( geometryNormal, hVec ), 0.0 ), SPEC_POW );
+    float spStep = smoothstep( 0.35, 0.72, sp ) * 0.6 + sp * 0.4;
+    specLight = uRimCol * SPEC_K * spStep * 0.45;
+  }
+
+  // Velvety warm Fresnel silhouette rim light separating characters cleanly from any backdrop
+  float fresnel = pow( 1.0 - facing, 2.7 );
+  float rimMask = 0.42 + 0.58 * smoothstep( -0.25, 0.75, ndl );
+  vec3 rim = mix( vec3( 1.0, 0.93, 0.76 ), uRimCol, 0.5 ) * ( 0.28 + 0.16 * SSS_K ) * fresnel * rimMask;
+
+  // Local warm lamps contribute soft gentle bounce without blowing out faces
+  vec3 ptLight = vec3( 0.0 );
+  #if NUM_POINT_LIGHTS > 0
+  {
+    IncidentLight pl;
+    #pragma unroll_loop_start
+    for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+      getPointLightInfo( pointLights[ i ], geometryPosition, pl );
+      if ( pl.visible ) {
+        float pw = clamp( dot( geometryNormal, pl.direction ) * 0.5 + 0.5, 0.0, 1.0 );
+        ptLight += pl.color * pw * 0.24;
+      }
+    }
+    #pragma unroll_loop_end
+    ptLight = ptLight / ( vec3( 1.0 ) + ptLight * 1.4 );
+  }
+  #endif
+
+  vec3 shaded = alb * ( mix( shadeTint, litCol, litBand ) * vertSculpt + sss + ptLight ) + rim + specLight;
+  reflectedLight.directDiffuse = shaded;
+  reflectedLight.indirectDiffuse = vec3( 0.0 );
+  reflectedLight.directSpecular = vec3( 0.0 );
+  reflectedLight.indirectSpecular = vec3( 0.0 );
+}
+#endif
+`;
+
 const CLAY_MAT_CACHE = new Map<string, THREE.MeshPhongMaterial>();
-/** Cached handcrafted matte-clay / painted-vinyl material sharing the scene's stylized lighting. */
-export function clayMat(color: string, opts: { specK?: number; specPow?: number; emissive?: string; liftK?: number } = {}): THREE.MeshPhongMaterial {
-  const key = `${color}|${opts.specK ?? 0.11}|${opts.specPow ?? 18}|${opts.emissive ?? ""}|${opts.liftK ?? 0.85}`;
+/** Cached warm illustrated matte-clay / gouache character material (zero dead-gray indoor washout or PVC plastic glare). */
+export function clayMat(
+  color: string,
+  opts: { specK?: number; specPow?: number; emissive?: string; liftK?: number; sssK?: number } = {},
+): THREE.MeshPhongMaterial {
+  const specK = opts.specK ?? 0.0;
+  const specPow = opts.specPow ?? 18;
+  const sssK = opts.sssK ?? 0.22;
+  const key = `char18|${color}|${specK.toFixed(2)}|${specPow.toFixed(0)}|${sssK.toFixed(2)}|${opts.emissive ?? ""}`;
   let m = CLAY_MAT_CACHE.get(key);
   if (!m) {
-    m = twoTone(
-      new THREE.MeshPhongMaterial({
-        color,
-        shininess: opts.specPow ?? 18,
-        ...(opts.emissive ? { emissive: opts.emissive, emissiveIntensity: 0.4 } : {}),
-      }),
-      opts.liftK ?? 0.85,
-      { specK: opts.specK ?? 0.11, specPow: opts.specPow ?? 18, wetK: 0.04 },
-    );
+    m = new THREE.MeshPhongMaterial({
+      color,
+      shininess: specPow,
+      ...(opts.emissive ? { emissive: opts.emissive, emissiveIntensity: 0.4 } : {}),
+    });
+    m.onBeforeCompile = (sh: any) => {
+      Object.assign(sh.uniforms, TONE);
+      sh.fragmentShader = sh.fragmentShader
+        .replace(
+          "#include <common>",
+          DECL +
+            `\n#define SPEC_K ${specK.toFixed(3)}` +
+            `\n#define SPEC_POW ${specPow.toFixed(1)}` +
+            `\n#define SSS_K ${sssK.toFixed(3)}`,
+        )
+        .replace(
+          "#include <lights_fragment_begin>",
+          `#if NUM_DIR_LIGHTS > 0\n${FAST_SUN_VIS}\n#else\nfloat sunVis = 1.0;\n${LFB}\n#endif`,
+        )
+        .replace(
+          "#include <lights_fragment_maps>",
+          `#if NUM_DIR_LIGHTS == 0\n#include <lights_fragment_maps>\n#endif`,
+        )
+        .replace(
+          "#include <lights_fragment_end>",
+          `#if NUM_DIR_LIGHTS == 0\n#include <lights_fragment_end>\n#else\n${CHAR_TOON}\n#endif`,
+        );
+    };
+    m.customProgramCacheKey = () => `charToon18_${specK.toFixed(2)}_${specPow.toFixed(0)}_${sssK.toFixed(2)}`;
     CLAY_MAT_CACHE.set(key, m);
   }
   return m;

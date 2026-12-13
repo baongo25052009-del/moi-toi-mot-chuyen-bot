@@ -1348,8 +1348,8 @@ ${recentList}
 4. CẤU TRÚC JSON BEANMEN v16 CHUẨN 100%:
    - Các trường gốc được phép: title, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn, gây tò mò (< 85 ký tự, kết thúc bằng "#shorts").
-   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "vi-VN-HoaiMyNeural", "rate": "+8%", "music": "${recommendedMusic}".
-   - "shots": 10 hoặc 11 cảnh. Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx.
+   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+5%", "music": "${recommendedMusic}".
+   - "shots": 10 hoặc 11 cảnh. Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -1470,8 +1470,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     cleanMode: true,
     noTransitionSfx: true,
     characterStyle: "figurine3d",
-    voice: raw.voice || "vi-VN-HoaiMyNeural",
-    rate: raw.rate || "+8%",
+    voice: "Ngọc Huyền",
+    rate: raw.rate && raw.rate !== "+8%" ? raw.rate : "+5%",
     shots: cleanShots,
   };
   delete storyObj.thumbnail;
@@ -1544,8 +1544,8 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   return sanitizeStoryForCleanShort({
     ...base,
     title: ep.title,
-    voice: "vi-VN-HoaiMyNeural",
-    rate: "+8%",
+    voice: "Ngọc Huyền",
+    rate: "+5%",
     shots,
   });
 }
@@ -1970,9 +1970,8 @@ async function main() {
     return;
   }
 
-  // Render native HD 720x1280 9:16 Short + -14.0 LUFS master + separate Vietnamese .srt.
-  // Character3D removes per-frame SVG billboard baking (~1.67s/f at native 720p -> ~35-45 min on 2-vCPU CI).
-  const renderScale = process.env.BEAN_RENDER_SCALE ?? "720p";
+  // Render native Full HD 1080x1920 9:16 Short + 48kHz Ngoc Huyen voice + -14.0 LUFS master + separate .srt.
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? "1080p";
   const chunkArgs = [
     "tsx",
     "scripts/autopilot/chunk-render.ts",
@@ -1982,7 +1981,7 @@ async function main() {
     ...(renderScale === "540p" ? ["--upscale=720p"] : []),
     "--chunk-frames=300",
   ];
-  console.log(`\n🎬 Bắt đầu render HD 720x1280 (9:16, internal=${renderScale})...`);
+  console.log(`\n🎬 Bắt đầu render Full HD 1080x1920 (9:16, internal=${renderScale})...`);
   execFileSync("npx", chunkArgs, { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env } });
 
   const outDir = path.join(REPO_ROOT, "out", slug);

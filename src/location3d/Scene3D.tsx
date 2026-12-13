@@ -230,6 +230,8 @@ export const Scene3D: React.FC<{
     if (use3dFigs) {
       const ar = actorRuleMap.get(s.a.id);
       const camYaw = Math.atan2(view.from[0] - foot[0], view.from[2] - foot[2]);
+      const spokenNow = shot.words.find((w) => clock >= w.start - 0.02 && clock <= w.end + 0.04);
+      const isLeadTalk = s.a.talking ?? shot.quote === s.a.id;
       figures3d.push(
         <Character3D
           key={`fig_${s.a.id}_${i}`}
@@ -242,11 +244,13 @@ export const Scene3D: React.FC<{
           pose={s.pose}
           prevPose={s.prevPose}
           poseAge={s.poseAge}
+          exprAge={s.exprAge}
           seated={s.seated}
           prevSeated={s.prevSeated}
           seatedDrop={s.seatedDrop}
           expression={s.expression}
-          talking={s.a.talking ?? shot.quote === s.a.id}
+          talking={isLeadTalk && (shot.words.length === 0 || Boolean(spokenNow))}
+          activeWord={spokenNow?.text}
           walking={s.walking}
           walkDist={ad && ad.walkDistMetres > 0 ? ad.walkDistMetres : undefined}
           rotateDeg={s.rotateDeg}
