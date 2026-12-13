@@ -2,12 +2,9 @@ name: Post-Publish Auto-Comment Engagement Bot (0-VND)
 
 on:
   schedule:
-    # Runs 5 minutes after every peak VN slot:
-    # 12:05 UTC = 19:05 VN | 13:35 UTC = 20:35 VN | 14:05 UTC = 21:05 VN (backup) | 04:20 UTC = 11:20 VN (Sun)
-    - cron: "5 12 * * *"
-    - cron: "35 13 * * *"
-    - cron: "5 14 * * *"
-    - cron: "20 4 * * 0"
+    # 24/24 check every 2 hours so ANY custom publish hour set on Web Studio
+    # automatically receives its owner engagement comment shortly after going live (~22s/run).
+    - cron: "15 */2 * * *"
   workflow_dispatch:
 
 permissions:

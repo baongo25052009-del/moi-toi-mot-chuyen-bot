@@ -69,6 +69,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const STATE_DIR = path.join(REPO_ROOT, "state");
 const HISTORY_PATH = path.join(STATE_DIR, "published-history.json");
 const PLAYLISTS_PATH = path.join(STATE_DIR, "playlists.json");
+const STUDIO_CONFIG_PATH = path.join(STATE_DIR, "studio-config.json");
 
 export type Genre =
   | "rule_bent"
@@ -78,6 +79,33 @@ export type Genre =
   | "whatif"
   | "scifi"
   | "horror";
+
+export type StudioQueueItem = {
+  id: string;
+  topic: string;
+  genre?: Genre | "auto";
+  slot?: string;
+  priority?: "normal" | "now";
+  status: "pending" | "done";
+  createdAt: string;
+  completedAt?: string;
+  videoId?: string;
+  title?: string;
+};
+
+export type StudioConfig = {
+  enabled: boolean;
+  mode?: "auto_24_7" | "manual";
+  videosPerDay: number;
+  publishSlotsVN: string[];
+  preferredGenres: Genre[];
+  renderProfile: "balanced_1080p" | "ultra_1080p";
+  autoRetryOnFail: boolean;
+  maxDailyRetries?: number;
+  autoCommentAfterPublish: boolean;
+  queue: StudioQueueItem[];
+  updatedAt?: string;
+};
 
 export type HistoryEntry = {
   id: string;
@@ -390,15 +418,61 @@ function saveHistory(h: PublishedHistory): void {
   writeJsonAtomic(HISTORY_PATH, h);
 }
 
-export function pickNextGenre(argGenre: string | undefined, history: PublishedHistory): Genre {
+export function loadStudioConfig(): StudioConfig {
+  const defaults: StudioConfig = {
+    enabled: true,
+    mode: "auto_24_7",
+    videosPerDay: 1,
+    publishSlotsVN: ["19:00", "20:30", "11:15"],
+    preferredGenres: [...GENRE_ROTATION],
+    renderProfile: "balanced_1080p",
+    autoRetryOnFail: true,
+    maxDailyRetries: 3,
+    autoCommentAfterPublish: true,
+    queue: [],
+  };
+  const raw = readJsonSafe<Partial<StudioConfig>>(STUDIO_CONFIG_PATH);
+  if (!raw || typeof raw !== "object") return defaults;
+  const preferredGenres = Array.isArray(raw.preferredGenres)
+    ? raw.preferredGenres.filter((g): g is Genre => (GENRE_ROTATION as readonly string[]).includes(String(g)))
+    : defaults.preferredGenres;
+  const publishSlotsVN = Array.isArray(raw.publishSlotsVN)
+    ? raw.publishSlotsVN.filter((s): s is string => typeof s === "string" && /^\d{1,2}:\d{2}$/.test(s.trim()))
+    : defaults.publishSlotsVN;
+  return {
+    ...defaults,
+    ...raw,
+    videosPerDay: Math.max(1, Math.min(3, Number(raw.videosPerDay) || 1)),
+    preferredGenres: preferredGenres.length > 0 ? preferredGenres : defaults.preferredGenres,
+    publishSlotsVN: publishSlotsVN.length > 0 ? publishSlotsVN : defaults.publishSlotsVN,
+    renderProfile: raw.renderProfile === "ultra_1080p" ? "ultra_1080p" : "balanced_1080p",
+    queue: Array.isArray(raw.queue) ? raw.queue : [],
+  };
+}
+
+export function saveStudioConfig(cfg: StudioConfig): void {
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  writeJsonAtomic(STUDIO_CONFIG_PATH, { ...cfg, updatedAt: new Date().toISOString() });
+}
+
+export function pickNextGenre(
+  argGenre: string | undefined,
+  history: PublishedHistory,
+  allowedGenres?: readonly Genre[],
+): Genre {
   if (argGenre && (GENRE_ROTATION as readonly string[]).includes(argGenre)) {
     return argGenre as Genre;
   }
+  const rotation: readonly Genre[] =
+    allowedGenres && allowedGenres.length > 0
+      ? allowedGenres.filter((g) => (GENRE_ROTATION as readonly string[]).includes(g))
+      : GENRE_ROTATION;
+  const activeRotation = rotation.length > 0 ? rotation : GENRE_ROTATION;
   const uploaded = history.entries.filter((e) => Boolean(e.videoId));
   const pool = uploaded.length > 0 ? uploaded : history.entries;
   const counts = new Map<Genre, number>();
   const lastIdx = new Map<Genre, number>();
-  for (const g of GENRE_ROTATION) {
+  for (const g of activeRotation) {
     counts.set(g, 0);
     lastIdx.set(g, -1);
   }
@@ -408,12 +482,12 @@ export function pickNextGenre(argGenre: string | undefined, history: PublishedHi
       lastIdx.set(e.genre, idx);
     }
   });
-  return [...GENRE_ROTATION].sort((a, b) => {
+  return [...activeRotation].sort((a, b) => {
     const dc = (counts.get(a) ?? 0) - (counts.get(b) ?? 0);
     if (dc !== 0) return dc;
     const dl = (lastIdx.get(a) ?? -1) - (lastIdx.get(b) ?? -1);
     if (dl !== 0) return dl;
-    return GENRE_ROTATION.indexOf(a) - GENRE_ROTATION.indexOf(b);
+    return activeRotation.indexOf(a) - activeRotation.indexOf(b);
   })[0];
 }
 
@@ -424,7 +498,7 @@ export function pickNextGenre(argGenre: string | undefined, history: PublishedHi
  *   - Wed (3) & Fri (5): 20:30 VN (midweek & Friday night peak)
  *   - Sun (0): 11:15 VN (Sunday lunch Shorts surge — channel hit 2,103 views at Sun 11:00!)
  *   - Mon/Tue/Thu/Sat (1,2,4,6): 19:00 VN (prime-time dinner peak — channel #2 hit got 4,770 views at Sat 19:00!)
- * Users can override via --slot=HH:MM (e.g. --slot=20:30).
+ * Users can override via --slot=HH:MM (e.g. --slot=20:30) or configure multi-video-per-day slots in state/studio-config.json.
  */
 export function pickSmartPeakSlotVN(
   genre: Genre,
@@ -432,59 +506,88 @@ export function pickSmartPeakSlotVN(
   slotOverride = "auto",
   now: Date = new Date(),
   minLeadHours = 2,
+  scheduleOpts?: { videosPerDay?: number; preferredSlots?: string[] },
 ): { vnIso: string; utcIso: string; labelVN: string; dateKey: string; reason: string } {
   const minUtcMs = now.getTime() + minLeadHours * 3600 * 1000;
+  const videosPerDay = Math.max(1, Math.min(3, scheduleOpts?.videosPerDay ?? 1));
+  const uploadedScheduled = history.entries.filter((e) => Boolean(e.videoId && e.scheduledAtVN));
   // Only dates with an actual uploaded videoId reserve a slot (skip-upload runs don't block real schedules)
-  const takenDates = new Set(
-    history.entries
-      .filter((e) => Boolean(e.videoId && e.scheduledAtVN))
-      .map((e) => e.scheduledAtVN!.slice(0, 10)),
-  );
+  const takenDates = new Set(uploadedScheduled.map((e) => e.scheduledAtVN!.slice(0, 10)));
+  const takenDateSlots = new Set(uploadedScheduled.map((e) => e.scheduledAtVN!.slice(0, 16)));
+  const countByDate = new Map<string, number>();
+  for (const e of uploadedScheduled) {
+    const dk = e.scheduledAtVN!.slice(0, 10);
+    countByDate.set(dk, (countByDate.get(dk) ?? 0) + 1);
+  }
 
   const customMatch = /^(\d{1,2}):(\d{2})$/.exec(slotOverride.trim());
   const weekdayVN = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
   const vnNow = toVnParts(now);
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   for (let offset = 0; offset < 60; offset++) {
     const probe = new Date(Date.UTC(vnNow.year, vnNow.month - 1, vnNow.day + offset, 12, 0, 0) - 7 * 3600 * 1000);
     const p = toVnParts(probe);
-    if (takenDates.has(p.dateKey)) continue;
+    if (videosPerDay <= 1 && takenDates.has(p.dateKey)) continue;
+    if ((countByDate.get(p.dateKey) ?? 0) >= videosPerDay) continue;
 
-    let hour: number;
-    let minute: number;
-    let reason: string;
+    const candidates: Array<{ hour: number; minute: number; reason: string }> = [];
     if (customMatch) {
-      hour = Math.max(0, Math.min(23, Number(customMatch[1])));
-      minute = Math.max(0, Math.min(59, Number(customMatch[2])));
-      reason = `Khung giờ tùy chọn ${slotOverride} VN`;
+      candidates.push({
+        hour: Math.max(0, Math.min(23, Number(customMatch[1]))),
+        minute: Math.max(0, Math.min(59, Number(customMatch[2]))),
+        reason: `Khung giờ tùy chọn ${slotOverride} VN`,
+      });
+    } else if (videosPerDay > 1 && scheduleOpts?.preferredSlots && scheduleOpts.preferredSlots.length > 0) {
+      for (const rawSlot of scheduleOpts.preferredSlots) {
+        const m = /^(\d{1,2}):(\d{2})$/.exec(rawSlot.trim());
+        if (!m) continue;
+        candidates.push({
+          hour: Math.max(0, Math.min(23, Number(m[1]))),
+          minute: Math.max(0, Math.min(59, Number(m[2]))),
+          reason: `Lịch tự động ${videosPerDay} video/ngày — khung ${rawSlot.trim()} VN`,
+        });
+      }
+      // Sort chronologically within the day so earliest free slot is filled first
+      candidates.sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute));
     } else if (genre === "horror") {
-      hour = 20;
-      minute = 30;
-      reason = "Khung vàng Kinh Dị Đêm Khuya (top 1 kênh: 9.228 view lúc 20:48)";
+      candidates.push({
+        hour: 20,
+        minute: 30,
+        reason: "Khung vàng Kinh Dị Đêm Khuya (top 1 kênh: 9.228 view lúc 20:48)",
+      });
     } else if (p.dayOfWeek === 3 || p.dayOfWeek === 5) {
-      hour = 20;
-      minute = 30;
-      reason = "Khung vàng tối Thứ 4 / Thứ 6 (cao điểm Shorts giải trí)";
+      candidates.push({
+        hour: 20,
+        minute: 30,
+        reason: "Khung vàng tối Thứ 4 / Thứ 6 (cao điểm Shorts giải trí)",
+      });
     } else if (p.dayOfWeek === 0) {
-      hour = 11;
-      minute = 15;
-      reason = "Khung vàng trưa Chủ Nhật (đã đạt 2.103 view lúc 11:00 CN)";
+      candidates.push({
+        hour: 11,
+        minute: 15,
+        reason: "Khung vàng trưa Chủ Nhật (đã đạt 2.103 view lúc 11:00 CN)",
+      });
     } else {
-      hour = 19;
-      minute = 0;
-      reason = "Khung vàng Giờ Cơm Tối (top 2 kênh: 4.770 view lúc 19:00)";
+      candidates.push({
+        hour: 19,
+        minute: 0,
+        reason: "Khung vàng Giờ Cơm Tối (top 2 kênh: 4.770 view lúc 19:00)",
+      });
     }
 
-    const slot = makeVnSlot(p.year, p.month, p.day, hour, minute);
-    if (slot.utcMs < minUtcMs) continue;
-    const pad = (n: number) => String(n).padStart(2, "0");
-    return {
-      vnIso: slot.vnIso,
-      utcIso: slot.utcIso,
-      dateKey: slot.dateKey,
-      labelVN: `${pad(hour)}:${pad(minute)} ${weekdayVN[p.dayOfWeek]}, ${pad(p.day)}/${pad(p.month)}/${p.year} (GMT+7)`,
-      reason,
-    };
+    for (const c of candidates) {
+      const slot = makeVnSlot(p.year, p.month, p.day, c.hour, c.minute);
+      if (slot.utcMs < minUtcMs) continue;
+      if (takenDateSlots.has(slot.vnIso.slice(0, 16))) continue;
+      return {
+        vnIso: slot.vnIso,
+        utcIso: slot.utcIso,
+        dateKey: slot.dateKey,
+        labelVN: `${pad(c.hour)}:${pad(c.minute)} ${weekdayVN[p.dayOfWeek]}, ${pad(p.day)}/${pad(p.month)}/${p.year} (GMT+7)`,
+        reason: c.reason,
+      };
+    }
   }
   throw new Error("Could not find an open VN peak slot within 60 days");
 }
@@ -1234,7 +1337,7 @@ async function callGroqFree(apiKey: string, prompt: string): Promise<string> {
   return text;
 }
 
-export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string): string {
+export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string, customTopic?: string): string {
   const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
     rule_bent:
@@ -1316,9 +1419,13 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
 
   const recentList = usedTitles.slice(-18).map((t) => `- ${t}`).join("\n") || "(chưa có)";
 
-  return `Bạn là đạo diễn hoạt hình 3D Beanmen v16 (phong cách kể chuyện trực quan sắc nét như Ricks Clips) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (42–55 giây, 10–11 cảnh, tổng 165–205 từ).
+  const topicDirective = customTopic?.trim()
+    ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 52–62 giây cực cuốn, rõ đầu-cuối, dễ hiểu ngay lập tức!\n`
+    : "";
 
+  return `Bạn là đạo diễn hoạt hình 3D Beanmen v16 (phong cách kể chuyện trực quan sắc nét như Ricks Clips) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (52–62 giây, 12–14 cảnh, tổng 235–275 từ, BẮT BUỘC từ 50 giây trở lên).
+${topicDirective}
 ${genreBrief[genre]}
 
 LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
@@ -1327,7 +1434,7 @@ LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
    - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, hay các tiêu đề sau:
 ${recentList}
 2. ĐA DẠNG BỐI CẢNH & ÁNH SÁNG ĐẸP SẮC NÉT:
-   - BẮT BUỘC dùng ít nhất **3 đến 5 bối cảnh 3D (location) khác nhau** xuyên suốt 10–11 cảnh (KHÔNG bao giờ quay cả 10 cảnh trong 1 căn phòng duy nhất!).
+   - BẮT BUỘC dùng ít nhất **4 đến 6 bối cảnh 3D (location) khác nhau** xuyên suốt 12–14 cảnh (KHÔNG bao giờ quay cả bộ phim trong 1 căn phòng duy nhất!).
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
@@ -1471,7 +1578,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     noTransitionSfx: true,
     characterStyle: "bean2d",
     voice: "Ngọc Huyền",
-    rate: raw.rate && raw.rate !== "+8%" ? raw.rate : "+5%",
+    rate: raw.rate && raw.rate !== "+8%" ? raw.rate : "+0%",
     shots: cleanShots,
   };
   delete storyObj.thumbnail;
@@ -1573,6 +1680,7 @@ async function generateVerifiedStory(
   genre: Genre,
   history: PublishedHistory,
   outStoryPath: string,
+  customTopic?: string,
 ): Promise<{ story: Story; source: "gemini-free" | "groq-free" | "script-bank-100"; episodeId?: string; ownerComment: string }> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
@@ -1585,9 +1693,9 @@ async function generateVerifiedStory(
   for (const provider of providers) {
     let lastError: string | undefined;
     for (let attempt = 1; attempt <= 4; attempt++) {
-      console.log(`🤖 [${provider.name}] Đang sáng tác kịch bản ${genre} (lần ${attempt}/4)...`);
+      console.log(`🤖 [${provider.name}] Đang sáng tác kịch bản ${genre}${customTopic ? ` (ý tưởng: ${customTopic.slice(0, 50)})` : ""} (lần ${attempt}/4)...`);
       try {
-        const prompt = buildDirectorPrompt(genre, usedTitles, lastError);
+        const prompt = buildDirectorPrompt(genre, usedTitles, lastError, customTopic);
         const rawText = await provider.call(prompt);
         const rawObj = JSON.parse(extractJsonObject(rawText));
         const normalized = normalizeRawAiStory(rawObj, genre);
@@ -1923,40 +2031,75 @@ export function buildUploadMetadata(
 
 async function main() {
   const args = process.argv.slice(2);
+  const studioCfg = loadStudioConfig();
+
   const cancelArg = args.find((a) => a.startsWith("--cancel-scheduled="))?.split("=")[1]?.trim();
   if (cancelArg) {
     await cancelScheduledVideo(cancelArg);
     if (args.includes("--cancel-only")) return;
   }
   if (args.includes("--post-comments")) {
+    if (!studioCfg.autoCommentAfterPublish) {
+      console.log("💬 Đang tắt tự động bình luận trên Web Studio (autoCommentAfterPublish=false) -> bỏ qua.");
+      return;
+    }
     await postPendingEngagementComments();
     return;
   }
 
   const dryRun = args.includes("--dry-run");
   const skipUpload = args.includes("--skip-upload");
-  const genreArg = args.find((a) => a.startsWith("--genre="))?.split("=")[1];
-  const slotArg = args.find((a) => a.startsWith("--slot="))?.split("=")[1] ?? "auto";
+  const genreArgRaw = args.find((a) => a.startsWith("--genre="))?.slice("--genre=".length)?.trim();
+  const slotArgRaw = args.find((a) => a.startsWith("--slot="))?.slice("--slot=".length)?.trim() ?? "auto";
+  const topicArgRaw = args.find((a) => a.startsWith("--topic="))?.slice("--topic=".length)?.trim() ?? "";
+  const queueIdArg = args.find((a) => a.startsWith("--queue-id="))?.slice("--queue-id=".length)?.trim() ?? "";
+  const profileArgRaw = args.find((a) => a.startsWith("--render-profile="))?.slice("--render-profile=".length)?.trim() ?? "auto";
+
+  // Pick a matching pending idea from studio-config queue if --queue-id was specified, topic matches a queued item, or no manual topic was given
+  const activeQueueItem = queueIdArg
+    ? studioCfg.queue.find((q) => q.id === queueIdArg && q.status === "pending")
+    : topicArgRaw
+      ? studioCfg.queue.find((q) => q.status === "pending" && q.topic.trim() === topicArgRaw)
+      : studioCfg.queue.find((q) => q.status === "pending" && q.priority === "now") ??
+        studioCfg.queue.find((q) => q.status === "pending" && q.topic.trim().length > 0);
+
+  const customTopic = topicArgRaw || activeQueueItem?.topic?.trim() || "";
+  const effectiveGenreArg =
+    genreArgRaw && genreArgRaw !== "auto"
+      ? genreArgRaw
+      : activeQueueItem?.genre && activeQueueItem.genre !== "auto"
+        ? activeQueueItem.genre
+        : genreArgRaw;
+  const effectiveSlotArg =
+    slotArgRaw && slotArgRaw !== "auto"
+      ? slotArgRaw
+      : activeQueueItem?.slot && activeQueueItem.slot !== "auto"
+        ? activeQueueItem.slot
+        : "auto";
 
   // Step 0: Post any pending owner comments on previously published videos that are now Public!
-  if (!dryRun && !skipUpload) {
+  if (!dryRun && !skipUpload && studioCfg.autoCommentAfterPublish) {
     await postPendingEngagementComments();
   }
 
   const history = loadHistory();
-  const genre = pickNextGenre(genreArg, history);
-  const slot = pickSmartPeakSlotVN(genre, history, slotArg);
+  const genre = pickNextGenre(effectiveGenreArg, history, studioCfg.preferredGenres);
+  const slot = pickSmartPeakSlotVN(genre, history, effectiveSlotArg, new Date(), 2, {
+    videosPerDay: studioCfg.videosPerDay,
+    preferredSlots: studioCfg.publishSlotsVN,
+  });
   const runStamp = slot.dateKey;
   const storyDir = dryRun ? path.join(REPO_ROOT, "out", "_dry_run") : path.join(REPO_ROOT, "stories");
   const tempStoryPath = path.join(storyDir, `auto-${runStamp}-${genre}.json`);
 
   console.log(`\n🚀 BEANMEN ZERO-COST AUTOPILOT AGENT ($0)`);
   console.log(`   Thể loại:   ${genre.toUpperCase()}`);
+  if (customTopic) console.log(`   Ý tưởng:    ${customTopic}`);
   console.log(`   Giờ vàng:   ${slot.labelVN} (${slot.utcIso})`);
   console.log(`   Lý do chọn: ${slot.reason}`);
   console.log(`   Chế độ:     ${dryRun ? "DRY-RUN (chỉ tạo & kiểm định kịch bản)" : skipUpload ? "RENDER-ONLY" : "FULL AUTO (tạo -> render -> kiểm chất lượng -> hẹn lịch YouTube)"}\n`);
 
-  const { story, source, episodeId, ownerComment } = await generateVerifiedStory(genre, history, tempStoryPath);
+  const { story, source, episodeId, ownerComment } = await generateVerifiedStory(genre, history, tempStoryPath, customTopic || undefined);
   const slug = slugOf(story.title);
   const finalStoryPath = path.join(storyDir, `auto-${runStamp}-${slug.slice(0, 32)}.json`);
   if (finalStoryPath !== tempStoryPath) {
@@ -1970,18 +2113,23 @@ async function main() {
     return;
   }
 
-  // Render native Full HD 1080x1920 9:16 Short + 48kHz Ngoc Huyen voice + -14.0 LUFS master + separate .srt.
-  const renderScale = process.env.BEAN_RENDER_SCALE ?? "1080p";
+  // Render crisp Full HD 1080x1920 9:16 Short + 48kHz Ngoc Huyen voice + -14.0 LUFS master + separate .srt.
+  // Default "balanced_1080p" renders 720p -> Lanczos upscale 1080p (~2.5x faster, stays safely inside 24/24 free GitHub Actions quota).
+  const effectiveProfile =
+    profileArgRaw === "ultra_1080p" || profileArgRaw === "balanced_1080p"
+      ? profileArgRaw
+      : studioCfg.renderProfile;
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? (effectiveProfile === "ultra_1080p" ? "1080p" : "720p");
   const chunkArgs = [
     "tsx",
     "scripts/autopilot/chunk-render.ts",
     relStoryPath,
     "--lane=shorts",
     `--scale=${renderScale}`,
-    ...(renderScale === "540p" ? ["--upscale=720p"] : []),
+    ...(renderScale === "720p" ? ["--upscale=1080p"] : renderScale === "540p" ? ["--upscale=720p"] : []),
     "--chunk-frames=300",
   ];
-  console.log(`\n🎬 Bắt đầu render Full HD 1080x1920 (9:16, internal=${renderScale})...`);
+  console.log(`\n🎬 Bắt đầu render Full HD 1080x1920 (9:16, profile=${effectiveProfile}, internal=${renderScale})...`);
   execFileSync("npx", chunkArgs, { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env } });
 
   const outDir = path.join(REPO_ROOT, "out", slug);
@@ -2078,6 +2226,16 @@ async function main() {
     createdAt: new Date().toISOString(),
   });
   saveHistory(history);
+
+  if (activeQueueItem) {
+    activeQueueItem.status = "done";
+    activeQueueItem.completedAt = new Date().toISOString();
+    activeQueueItem.videoId = videoId;
+    activeQueueItem.title = story.title;
+    saveStudioConfig(studioCfg);
+    console.log(`✅ Đã đánh dấu hoàn thành ý tưởng hàng chờ: ${activeQueueItem.id}`);
+  }
+
   console.log(`\n🎉 HOÀN TẤT ZERO-COST AGENT!${videoId ? ` YouTube Studio: https://studio.youtube.com/video/${videoId}/edit` : ""}`);
 }
 

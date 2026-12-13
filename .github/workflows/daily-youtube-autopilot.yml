@@ -2,14 +2,17 @@ name: Daily 0-VND YouTube 3D Shorts Autopilot
 
 on:
   schedule:
-    # 07:00 UTC = 14:00 Vietnam time (GMT+7) every day.
-    # Finishes rendering ~14:35 VN and auto-schedules for the channel's peak VN golden hour
-    # (20:30 VN for Horror & Wed/Fri, 19:00 VN for Mon/Tue/Thu/Sat, 11:15 VN for Sun)!
-    - cron: "0 7 * * *"
+    # 24/24 Watchdog every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC
+    # = 07:00, 11:00, 15:00, 19:00, 23:00, 03:00 Vietnam time GMT+7).
+    # Job 1 (`scheduler-guard`) checks state/studio-config.json + published-history.json in ~8 seconds:
+    # - Automatically retries if an earlier run failed
+    # - Automatically respects videosPerDay (1-3/day), pause/resume toggle, and idea queue
+    # - Sleeps cleanly in ~8 seconds when today's quota is already met!
+    - cron: "0 */4 * * *"
   workflow_dispatch:
     inputs:
       genre:
-        description: "Thể loại video (auto xoay vòng 7 chủ đề: Thế Giới Lệch Một Luật, lịch sử kỳ dị, giả tưởng, mánh khóe, khoa học, viễn tưởng, kinh dị)"
+        description: "Thể loại video (auto xoay vòng theo cấu hình Web Studio)"
         required: true
         default: "auto"
         type: choice
@@ -23,20 +26,39 @@ on:
           - scifi
           - horror
       slot:
-        description: "Khung giờ vàng VN (auto = thông minh theo ngày & thể loại, hoặc gõ HH:MM)"
+        description: "Khung giờ vàng VN (auto = thông minh theo ngày & thể loại, hoặc HH:MM)"
         required: true
         default: "auto"
         type: string
+      topic:
+        description: "Tùy chọn: Ý tưởng/chủ đề tiếng Việt cụ thể do chủ kênh nhập từ Web Studio"
+        required: false
+        default: ""
+        type: string
+      render_profile:
+        description: "Chất lượng render (auto = theo Web Studio, balanced_1080p = nhanh 24/24, ultra_1080p = gốc 1080p)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - balanced_1080p
+          - ultra_1080p
       dry_run:
         description: "Chỉ chạy thử tạo & kiểm định kịch bản (không render/đăng)"
         required: false
         default: false
         type: boolean
       cancel_video_id:
-        description: "Tùy chọn: ID video nháp đang hẹn giờ (private) muốn hủy xóa trước khi chạy"
+        description: "Tùy chọn: ID video đang hẹn giờ (private) muốn hủy xóa"
         required: false
         default: ""
         type: string
+      cancel_only:
+        description: "Chỉ hủy lịch video ở trên rồi dừng ngay (không tạo video mới)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -46,7 +68,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scheduler-guard:
+    name: Kiểm tra lịch tự động 24/24
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.guard.outputs.should_run }}
+      reason: ${{ steps.guard.outputs.reason }}
+      genre: ${{ steps.guard.outputs.genre }}
+      slot: ${{ steps.guard.outputs.slot }}
+      topic: ${{ steps.guard.outputs.topic }}
+      queue_id: ${{ steps.guard.outputs.queue_id }}
+      render_profile: ${{ steps.guard.outputs.render_profile }}
+      is_cancel_only: ${{ steps.guard.outputs.is_cancel_only }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Evaluate 24/24 schedule & queue
+        id: guard
+        env:
+          INPUT_GENRE: ${{ github.event.inputs.genre || 'auto' }}
+          INPUT_SLOT: ${{ github.event.inputs.slot || 'auto' }}
+          INPUT_TOPIC: ${{ github.event.inputs.topic || '' }}
+          INPUT_RENDER_PROFILE: ${{ github.event.inputs.render_profile || 'auto' }}
+          INPUT_CANCEL_VIDEO_ID: ${{ github.event.inputs.cancel_video_id || '' }}
+          INPUT_CANCEL_ONLY: ${{ github.event.inputs.cancel_only || 'false' }}
+        run: |
+          node scripts/autopilot/studio-guard.mjs
+          if [ -n "$INPUT_CANCEL_VIDEO_ID" ] && [ "$INPUT_CANCEL_ONLY" = "true" ]; then
+            echo "is_cancel_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_cancel_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  cancel-scheduled-only:
+    name: Hủy lịch video theo yêu cầu
+    needs: scheduler-guard
+    if: needs.scheduler-guard.outputs.should_run == 'true' && needs.scheduler-guard.outputs.is_cancel_only == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node packages
+        run: npm ci --no-audit --no-fund
+
+      - name: Cancel scheduled YouTube video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          CANCEL_ID: ${{ github.event.inputs.cancel_video_id }}
+        run: npm run agent:zero -- --cancel-scheduled="$CANCEL_ID" --cancel-only
+
+      - name: Save updated published history
+        run: |
+          git config user.name "beanmen-zero-cost-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/published-history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): remove cancelled scheduled video [skip ci]"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi
+
   produce-and-schedule:
+    name: Sản xuất & hẹn lịch YouTube Full HD
+    needs: scheduler-guard
+    if: needs.scheduler-guard.outputs.should_run == 'true' && needs.scheduler-guard.outputs.is_cancel_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
@@ -106,21 +208,31 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BEAN_GL: swangle
+          AGENT_GENRE: ${{ needs.scheduler-guard.outputs.genre }}
+          AGENT_SLOT: ${{ needs.scheduler-guard.outputs.slot }}
+          AGENT_TOPIC: ${{ needs.scheduler-guard.outputs.topic }}
+          AGENT_QUEUE_ID: ${{ needs.scheduler-guard.outputs.queue_id }}
+          AGENT_RENDER_PROFILE: ${{ needs.scheduler-guard.outputs.render_profile }}
+          AGENT_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          AGENT_CANCEL_ID: ${{ github.event.inputs.cancel_video_id || '' }}
         run: |
-          GENRE="${{ github.event.inputs.genre || 'auto' }}"
-          SLOT="${{ github.event.inputs.slot || 'auto' }}"
-          CANCEL_ID="${{ github.event.inputs.cancel_video_id || '' }}"
-          EXTRA=""
-          if [ -n "$CANCEL_ID" ]; then
-            EXTRA="$EXTRA --cancel-scheduled=$CANCEL_ID"
+          ARGS=("--genre=${AGENT_GENRE:-auto}" "--slot=${AGENT_SLOT:-auto}" "--render-profile=${AGENT_RENDER_PROFILE:-balanced_1080p}")
+          if [ -n "$AGENT_TOPIC" ]; then
+            ARGS+=("--topic=$AGENT_TOPIC")
           fi
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            EXTRA="$EXTRA --dry-run"
+          if [ -n "$AGENT_QUEUE_ID" ]; then
+            ARGS+=("--queue-id=$AGENT_QUEUE_ID")
+          fi
+          if [ -n "$AGENT_CANCEL_ID" ]; then
+            ARGS+=("--cancel-scheduled=$AGENT_CANCEL_ID")
+          fi
+          if [ "$AGENT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
           elif [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$YT_REFRESH_TOKEN" ]; then
             echo "⚠️ Thiếu YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN trong GitHub Secrets -> chạy chế độ --skip-upload."
-            EXTRA="$EXTRA --skip-upload"
+            ARGS+=("--skip-upload")
           fi
-          npm run agent:zero -- --genre="$GENRE" --slot="$SLOT" $EXTRA
+          npm run agent:zero -- "${ARGS[@]}"
 
       - name: Upload rendered MP4, Thumbnail & SRT as downloadable Artifact (7 days)
         if: always()
@@ -134,12 +246,12 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Persist published history & auto-generated story to repo
+      - name: Persist published history, studio queue & auto-generated story to repo
         if: success() && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/published-history.json state/playlists.json
+          git add state/published-history.json state/playlists.json state/studio-config.json
           shopt -s nullglob
           AUTO_STORIES=(stories/auto-*.json)
           if [ ${#AUTO_STORIES[@]} -gt 0 ]; then

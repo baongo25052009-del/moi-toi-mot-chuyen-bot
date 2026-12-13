@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "mode": "auto_24_7",
+  "videosPerDay": 1,
+  "publishSlotsVN": [
+    "19:00",
+    "20:30",
+    "11:15"
+  ],
+  "preferredGenres": [
+    "rule_bent",
+    "history_weird",
+    "whatif",
+    "clever_trick",
+    "science_mystery",
+    "scifi",
+    "horror"
+  ],
+  "renderProfile": "balanced_1080p",
+  "autoRetryOnFail": true,
+  "maxDailyRetries": 3,
+  "autoCommentAfterPublish": true,
+  "queue": [],
+  "updatedAt": "2026-12-13T19:35:00.000Z"
+}
