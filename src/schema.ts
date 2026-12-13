@@ -311,7 +311,7 @@ export const StorySchema = z.object({
   // v14: Ricks Clips-style clean visual mode — zero burned-in subtitles and zero floating HUD/chapter/callout boxes
   cleanMode: z.boolean().optional().default(false),
   // Character rendering style: volumetric 3D handcrafted figurines with 2D expressive faces (default) or legacy 2D billboards
-  characterStyle: z.enum(["figurine3d", "bean2d"]).optional().default("figurine3d"),
+  characterStyle: z.enum(["figurine3d", "bean2d"]).optional().default("bean2d"),
   // v11: optional built-in 1280x720 YouTube viral thumbnail blueprint (rendered via `npm run thumb`)
   thumbnail: ThumbnailSchema.optional(),
   cast: z.record(z.string(), CharacterSchema),

@@ -10,6 +10,7 @@ import type { Timeline } from "./schema";
 import { LocationsPreview, SHOT_FRAMES } from "./location3d/LocationsPreview";
 import type { LocationSet } from "./location3d/schema";
 import { ThumbnailStudio, THUMB_W, THUMB_H, type ThumbnailProps } from "./dev/ThumbnailStudio";
+import { CupButtonVastShort, type CupButtonVastProps } from "./vastshort/CupButtonVastShort";
 
 const calc: CalculateMetadataFunction<Timeline> = ({ props }) => {
   const { w, h } = canvasSize(props.story?.format);
@@ -22,6 +23,8 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Story" component={StoryVideo} width={W} height={H} fps={FPS} durationInFrames={300}
       defaultProps={buildTimeline(demo as never, null, null, null)} calculateMetadata={calc} />
+    <Composition id="CupButtonVast" component={CupButtonVastShort} width={1080} height={1920} fps={30} durationInFrames={450}
+      defaultProps={{ location: null as unknown as CupButtonVastProps["location"], objects: {}, audioSrc: "" }} />
     <Composition id="Thumbnail" component={ThumbnailStudio} width={THUMB_W} height={THUMB_H} fps={FPS} durationInFrames={1}
       defaultProps={{ story: demo as never, location: null, objects: {} } as ThumbnailProps} />
     <Composition id="EnvTest" component={StoryVideo} width={W} height={H} fps={FPS} durationInFrames={300}

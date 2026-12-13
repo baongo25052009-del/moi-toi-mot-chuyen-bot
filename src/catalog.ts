@@ -222,7 +222,7 @@ export const HATS = [
 
 export const OUTFITS = [
   "shirt", "suit", "overalls", "apron", "uniform", "dress", "labcoat", "prisoner",
-  "tshirt", "hoodie", "vest", "sweater", "spacesuit", "robe", "jersey",
+  "tshirt", "hoodie", "jacket", "vest", "sweater", "spacesuit", "robe", "jersey",
 ] as const;
 
 export const BUILDS = ["normal", "big", "skinny", "kid", "tall"] as const;

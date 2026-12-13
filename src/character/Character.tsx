@@ -2,7 +2,7 @@ import React from "react";
 import { INK, clamp, easeOut, hashStr, mix, shade } from "../theme";
 import { FONT } from "../font";
 import type { Character as CharDef } from "../schema";
-import { Face, type Expression } from "./faces";
+import { Face, type Expression, type FaceOverride } from "./faces";
 import { HairShape, HatShape, Star } from "./headwear";
 import { poseDefFor, lerpPose, type ArmT, type LegT, type Pose, type PoseDef } from "./poses";
 import { strikeSwing, rightHand } from "../location3d/aim";
@@ -10,6 +10,7 @@ import { CONTACT_HAND } from "./contactGeometry";
 import { curvePath, jointedLimbPath, limbPath, solveJoint2Bone, type ArmCurve } from "./limb";
 
 type Vec = [number, number];
+export type HandShape2D = "relaxed" | "open" | "grip" | "splay" | "rim";
 
 /** A visible grip over the cloth edge; the arm underneath still uses the same
  * constrained wrist. Scenery in the near layer may still occlude this hand. */
@@ -53,17 +54,286 @@ export type CharacterProps = {
   leftHandWeight?: number;
   softReach?: boolean;
   light?: { side: number; color: string; strength: number }; // rim light
+  // Pure-code direct acting & physics overrides (used by high-craft action choreography!)
+  customLegs?: {
+    lf: Vec;
+    rf: Vec;
+    kneeBendL?: number;
+    kneeBendR?: number;
+    shoeAngleL?: number;
+    shoeAngleR?: number;
+  };
+  customArms?: {
+    lh?: Vec;
+    rh?: Vec;
+    elbowBendL?: number;
+    elbowBendR?: number;
+    handShapeL?: HandShape2D;
+    handShapeR?: HandShape2D;
+  };
+  bodyTiltOverride?: number;
+  headTiltOverride?: number;
+  bodyDropOverride?: number;
+  squashY?: number;
+  glassesTilt?: number;
+  hoodieStretchTarget?: Vec;
+  hoodieStretchAmt?: number;
+  faceOverride?: FaceOverride;
+  hairFlatten?: number;
+  earTilt?: number;
 };
 
+/** Structured stylized streetwear/jacket torso silhouette (defined shoulders + tapered waist — NEVER a shapeless bean!) */
 const bodyPath = (w: number, yT: number, yB: number, flare = 0) => {
   const h = yB - yT;
-  const wb = w * (0.5 + flare);
-  return `M 0 ${yT} C ${w * 0.47} ${yT} ${w * 0.52} ${yT + h * 0.22} ${w * 0.5} ${yT + h * 0.52} C ${wb} ${yB - h * 0.06} ${wb * 0.66} ${yB} 0 ${yB} C ${-wb * 0.66} ${yB} ${-wb} ${yB - h * 0.06} ${-w * 0.5} ${yT + h * 0.52} C ${-w * 0.52} ${yT + h * 0.22} ${-w * 0.47} ${yT} 0 ${yT} Z`;
+  const sw = w * 0.54;
+  const ww = w * (0.47 + flare);
+  return `M 0 ${yT}
+    C ${sw * 0.65} ${yT} ${sw * 1.04} ${yT + h * 0.08} ${sw * 1.02} ${yT + h * 0.24}
+    L ${ww} ${yB - h * 0.08}
+    Q ${ww * 0.94} ${yB} ${ww * 0.70} ${yB}
+    L ${-ww * 0.70} ${yB}
+    Q ${-ww * 0.94} ${yB} ${-ww} ${yB - h * 0.08}
+    L ${-sw * 1.02} ${yT + h * 0.24}
+    C ${-sw * 1.04} ${yT + h * 0.08} ${-sw * 0.65} ${yT} 0 ${yT} Z`;
+};
+
+/** Sculpted angular teen/adult anime-cartoon head silhouette — ZERO round circle/ball heads! */
+const headContourPath = (look: number): string => {
+  if (look > 0) {
+    // Crisp 3/4 angular profile: full back cranium, defined back jaw corner, tapered chin (+10, 68), sharp front cheek plane!
+    return `M -2 -68
+      C 32 -68 53 -48 53 -16
+      L 55 8
+      C 55 24 46 38 30 52
+      L 12 68
+      C 4 70 -6 66 -18 58
+      L -46 34
+      C -54 24 -56 6 -56 -16
+      C -56 -50 -34 -68 -2 -68 Z`;
+  }
+  // Crisp front-facing angular silhouette: angled temples, cheekbone taper, sharp V-chin (0, 68)
+  return `M 0 -68
+    C 34 -68 55 -48 55 -16
+    L 53 14
+    C 51 30 40 44 22 56
+    L 0 68
+    L -22 56
+    C -40 44 -51 30 -53 14
+    L -55 -16
+    C -55 -48 -34 -68 0 -68 Z`;
+};
+
+/** Readable 4-finger + thumb cartoon hand oriented cleanly along the forearm direction. */
+const HandSvg: React.FC<{
+  pos: Vec;
+  from: Vec;
+  skin: string;
+  shape: HandShape2D;
+  side: number;
+}> = ({ pos, from, skin, shape, side }) => {
+  const dx = pos[0] - from[0];
+  const dy = pos[1] - from[1];
+  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const s = { fill: skin, stroke: INK, strokeWidth: 4.2, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  if (shape === "grip" || shape === "rim") {
+    return (
+      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+        <rect x={-4} y={-12} width={22} height={24} rx={8} {...s} />
+        {/* Crisp curled knuckle lines */}
+        <line x1={8} y1={-10} x2={8} y2={10} stroke={INK} strokeWidth={2.6} />
+        <line x1={13} y1={-9} x2={13} y2={9} stroke={INK} strokeWidth={2.4} />
+        {/* Clamped thumb across knuckles */}
+        <path d={`M -2 ${-side * 10} Q 10 ${-side * 15} 14 ${-side * 3}`} fill={skin} stroke={INK} strokeWidth={4.0} strokeLinecap="round" />
+      </g>
+    );
+  }
+  const spread = shape === "splay" ? 24 : shape === "open" ? 15 : 7;
+  return (
+    <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+      {/* Palm */}
+      <path d="M -5 -10 Q 8 -13 14 -8 L 16 8 Q 8 13 -5 10 Z" {...s} />
+      {/* Expressive thumb */}
+      <path d={`M 0 ${-side * 9} L 10 ${-side * 20} Q 15 ${-side * 21} 15 ${-side * 15} L 7 ${-side * 7}`} {...s} />
+      {/* 4 tapered cartoon fingers */}
+      {[-1.5, -0.5, 0.5, 1.5].map((fi, i) => (
+        <g key={i} transform={`translate(12 ${fi * 4.6}) rotate(${fi * spread * 0.55})`}>
+          <rect x={-1} y={-2.8} width={i === 1 || i === 2 ? 17 : 14} height={5.6} rx={2.8} fill={skin} stroke={INK} strokeWidth={3.2} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Pure-code stylized sneaker / combat boot with white sole and bendable toe orientation. */
+const ShoeSvg: React.FC<{
+  pos: Vec;
+  angleDeg: number;
+  color: string;
+  look: number;
+  side: number;
+}> = ({ pos, angleDeg, color, look, side }) => {
+  const dir = look > 0 ? 1 : side;
+  const cx = pos[0] + dir * 7;
+  const cy = pos[1] - 4;
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(${angleDeg}) scale(${dir} 1)`}>
+      {/* Upper shoe body */}
+      <path
+        d="M -16 -12 L 4 -12 C 14 -12 24 -4 25 4 L -17 4 Z"
+        fill={color}
+        stroke={INK}
+        strokeWidth={4.6}
+        strokeLinejoin="round"
+      />
+      {/* Crisp white sneaker toe-cap & thick vulcanized sole */}
+      <path d="M 14 -6 C 21 -4 24 0 25 4 L 14 4 Z" fill="#f7f2e8" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+      <rect x={-18} y={2} width={44} height={8} rx={3.5} fill="#faf6ee" stroke={INK} strokeWidth={4.2} />
+      {/* Subtle lace ticks */}
+      <line x1={3} y1={-8} x2={9} y2={-6} stroke="#faf6ee" strokeWidth={3} strokeLinecap="round" />
+      <line x1={6} y1={-4} x2={12} y2={-2} stroke="#faf6ee" strokeWidth={3} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Pure-Code Faceted Geometric Terracotta-and-Moss Stone-Golem Mascot (Nút — ZERO round balls!). */
+const CreatureCharacter: React.FC<CharacterProps> = (p) => {
+  const { ch, t, frame } = p;
+  const seed = hashStr(p.id);
+  const mirror = p.facing === "left" ? -1 : 1;
+  const look = p.facing === "front" ? 0 : 1;
+  const baseTerra = ch.color || "#c86d4c";
+  const moss = ch.accentColor || "#8fa884";
+  const terraHi = shade(baseTerra, 0.22);
+  const terraLo = shade(baseTerra, -0.24);
+  const mossHi = shade(moss, 0.18);
+  const mossLo = shade(moss, -0.22);
+  const blink = p.faceOverride?.blink ?? ((frame + Math.floor(seed * 170)) % 108 < 4);
+  const bob = Math.sin(t * 2.6 + seed * 5) * 3;
+  const sqY = p.squashY ?? 1;
+  const sqX = 1 / Math.sqrt(Math.max(0.75, sqY));
+  const earT = p.earTilt ?? Math.sin(t * 2.2) * 4;
+  const tailWag = Math.sin(t * (p.faceOverride?.innocent ? 14 : 4.5)) * (p.faceOverride?.innocent ? 18 : 6);
+
+  // Articulated chunky stone paws (can reach exact world-projected button coordinates!)
+  const lSh: Vec = [-58, -104 + bob];
+  const rSh: Vec = [58, -104 + bob];
+  const lh: Vec = p.customArms?.lh ?? p.leftHandTarget ?? [-74, -56 + bob];
+  const rh: Vec = p.customArms?.rh ?? p.handTarget ?? [74, -56 + bob];
+
+  const drawStoneArm = (sh: Vec, hand: Vec, side: number) => {
+    const mid = solveJoint2Bone(sh, hand, 36, 36, side);
+    const d = jointedLimbPath(sh, mid, hand);
+    return (
+      <g>
+        <path d={d} stroke={INK} strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={side > 0 ? baseTerra : terraLo} strokeWidth={18} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Faceted hexagonal stone paw */}
+        <polygon
+          points={`${hand[0] - 13},${hand[1] - 10} ${hand[0] + 13},${hand[1] - 10} ${hand[0] + 16},${hand[1] + 2} ${hand[0] + 8},${hand[1] + 13} ${hand[0] - 8},${hand[1] + 13} ${hand[0] - 16},${hand[1] + 2}`}
+          fill={moss}
+          stroke={INK}
+          strokeWidth={4.8}
+          strokeLinejoin="round"
+        />
+      </g>
+    );
+  };
+
+  return (
+    <g transform={`scale(${mirror} 1)`}>
+      <ellipse cx={0} cy={2} rx={68} ry={10} fill="rgba(22,14,30,0.22)" />
+      <g transform={`scale(${sqX} ${sqY}) rotate(${p.bodyTiltOverride ?? 0} 0 -60)`}>
+        {/* Signature Brass Hexagonal Lug-Nut Tail! */}
+        <g transform={`translate(-60 -52) rotate(${-18 + tailWag})`}>
+          <line x1={0} y1={0} x2={-42} y2={-16} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+          <line x1={0} y1={0} x2={-42} y2={-16} stroke="#d9a536" strokeWidth={5.5} strokeLinecap="round" />
+          <g transform="translate(-48 -18)">
+            <polygon points="-16,-9 0,-18 16,-9 16,9 0,18 -16,9" fill="#f0bd48" stroke={INK} strokeWidth={4.8} strokeLinejoin="round" />
+            <circle cx={0} cy={0} r={6} fill="#6b4a1e" stroke={INK} strokeWidth={3.2} />
+          </g>
+        </g>
+
+        {/* Back stone arm (moves in front of torso when folded symmetrically under chin!) */}
+        {!(p.faceOverride?.innocent || lh[0] > -46) && drawStoneArm(lSh, lh, -1)}
+
+        {/* Stubby faceted stone legs */}
+        <polygon points="-44,-44 -16,-44 -14,-2 -46,-2" fill={terraLo} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+        <polygon points="16,-44 44,-44 46,-2 14,-2" fill={baseTerra} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+        <polygon points="20,-24 44,-24 45,-2 16,-2" fill={mossLo} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+
+        {/* Faceted polygonal stone torso */}
+        <g transform={`translate(0 ${bob})`}>
+          <polygon
+            points="-54,-116 54,-116 64,-70 46,-36 -46,-36 -64,-70"
+            fill={baseTerra}
+            stroke={INK}
+            strokeWidth={6}
+            strokeLinejoin="round"
+          />
+          {/* Mossy sage-green polygonal chest facets */}
+          <polygon points="-34,-114 30,-114 42,-74 4,-46 -38,-68" fill={moss} stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
+          <polygon points="-34,-114 30,-114 8,-86 -26,-90" fill={mossHi} opacity={0.7} />
+          <polygon points="30,-114 54,-116 64,-70 46,-36 4,-46 42,-74" fill={terraLo} opacity={0.45} />
+        </g>
+
+        {/* Chiseled Faceted Head (Angular Hexagon — ZERO round ball!) */}
+        <g transform={`translate(0 ${-168 + bob}) rotate(${p.headTiltOverride ?? 0})`}>
+          {/* Faceted crystal-stone angular ears */}
+          <g transform={`translate(-46 -50) rotate(${-22 - earT})`}>
+            <polygon points="-14,16 -24,-42 2,-64 22,-32 14,16" fill={baseTerra} stroke={INK} strokeWidth={5.6} strokeLinejoin="round" />
+            <polygon points="-10,-32 2,-56 14,-28 6,6 -8,6" fill={moss} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+          </g>
+          <g transform={`translate(46 -50) rotate(${22 + earT})`}>
+            <polygon points="-14,16 -22,-32 -2,-64 24,-42 14,16" fill={baseTerra} stroke={INK} strokeWidth={5.6} strokeLinejoin="round" />
+            <polygon points="-14,-28 -2,-56 10,-32 8,6 -6,6" fill={mossHi} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+          </g>
+
+          {/* Angular hexagonal head block */}
+          <polygon
+            points="-46,-56 46,-56 76,-12 72,32 42,58 -42,58 -72,32 -76,-12"
+            fill={baseTerra}
+            stroke={INK}
+            strokeWidth={6.4}
+            strokeLinejoin="round"
+          />
+          {/* Sculpted light/shadow stone bevel facets */}
+          <polygon points="-46,-56 46,-56 36,-34 -36,-34" fill={terraHi} opacity={0.78} />
+          <polygon points="46,-56 76,-12 72,32 42,58 32,34 54,-8" fill={terraLo} opacity={0.34} />
+          {/* Asymmetric sage-moss stone corner inlays */}
+          <polygon points="-76,-12 -46,-56 -32,-26 -54,12" fill={moss} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+          <polygon points="42,58 72,32 54,14 34,42" fill={mossLo} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+
+          {/* Crisp expressive deadpan / side-eye / ultra-innocent face */}
+          <g transform="translate(0 4) scale(1.06)">
+            <Face
+              expression={p.expression}
+              blink={blink}
+              talk={0}
+              look={look * 0.5}
+              t={t}
+              irisColor={INK}
+              hideNose
+              override={p.faceOverride}
+            />
+          </g>
+        </g>
+
+        {/* Folded left paw renders cleanly in front of chest when innocent */}
+        {(p.faceOverride?.innocent || lh[0] > -46) && drawStoneArm(lSh, lh, -1)}
+
+        {/* Front stone arm (reaches forward cleanly onto the 3D red button!) */}
+        {drawStoneArm(rSh, rh, 1)}
+      </g>
+    </g>
+  );
 };
 
 const limb = limbPath;
 
 export const Character: React.FC<CharacterProps> = (p) => {
+  if (p.ch.species === "creature") return <CreatureCharacter {...p} />;
+
   const { ch, t, frame } = p;
   const b = BUILD[ch.build] ?? BUILD.normal;
   const seed = hashStr(p.id);
@@ -72,7 +342,7 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const mirror = p.facing === "left" ? -1 : 1;
   const look = p.facing === "front" ? 0 : 1;
 
-  // ---------------- pose blending (v10: honors seated posture lock across upper-body beats!) ----------------
+  // ---------------- pose blending (honors seated posture lock across upper-body beats!) ----------------
   const dropSeat = p.seatedDrop ?? 58;
   const target = poseDefFor(p.pose, !!p.seated, dropSeat);
   const from = p.prevPose ? poseDefFor(p.prevPose, p.prevSeated ?? !!p.seated, dropSeat) : target;
@@ -81,10 +351,10 @@ export const Character: React.FC<CharacterProps> = (p) => {
 
   // ---------------- body metrics & continuous living idle ----------------
   const isSleepy = p.expression === "sleepy" || p.pose === "leanBack";
-  const breathe = Math.sin(t * (isSleepy ? 1.55 : 2.5) + seed * 6) * (isSleepy ? 0.024 : 0.018);
-  const idleSway = Math.sin(t * 1.4 + seed * 9) * (isSleepy ? 2.4 : 1.3);
+  const breathe = Math.sin(t * (isSleepy ? 1.55 : 2.5) + seed * 6) * (isSleepy ? 0.020 : 0.014);
+  const idleSway = Math.sin(t * 1.4 + seed * 9) * (isSleepy ? 2.2 : 1.0);
   const drowsyNod = isSleepy ? Math.sin(t * 1.55 + seed * 6) * 4.5 : 0;
-  const talkNod = p.talking ? Math.sin(t * 9.5 + seed * 4) * 3.8 + Math.sin(t * 3.1 + seed) * 1.6 : 0;
+  const talkNod = p.talking ? Math.sin(t * 9.5 + seed * 4) * 3.4 + Math.sin(t * 3.1 + seed) * 1.4 : 0;
   const walking = p.walking ?? (p.pose === "walk" ? 1 : p.pose === "run" ? 1.8 : p.pose === "sprintRace" ? 2.1 : 0);
   const phase = p.walkDist !== undefined && walking > 0.05
     ? (p.walkDist / 0.85) * Math.PI * 2 + seed * 10
@@ -119,19 +389,19 @@ export const Character: React.FC<CharacterProps> = (p) => {
                               : p.pose === "brawlFight"
                                 ? Math.abs(Math.sin(t * 11.5 + seed * 3)) * 8
                                 : 0;
-  const bob = (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob;
+  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob;
 
   const leg = b.leg;
-  const drop = pd.drop;
+  const drop = p.bodyDropOverride ?? pd.drop;
   const yB = -leg + 8 + drop - bob; // body bottom
   const yT = yB - b.bh * (1 + breathe); // body top
-  const headR = 68 * b.head;
-  const headY = yT - headR * 0.68;
-  const shoulderY = yT + 34;
-  const sx = b.bw * 0.4;
-  const hipY = yB - 6;
+  const headR = 64 * b.head;
+  const headY = yT - headR * 0.92; // Leaves clean sculpted neck visible!
+  const shoulderY = yT + 24;
+  const sx = b.bw * 0.45;
+  const hipY = yB - 10;
 
-  // ---------------- arms (using exact shared rig math for contact/grip parity) ----------------
+  // ---------------- arms (exact shared rig math + optional direct IK overrides) ----------------
   const hammerSwing = p.pose === "hammer" ? strikeSwing(t, p.strikeTimes ?? []) : 0;
   const rig = rightHand({
     pose: p.pose,
@@ -154,10 +424,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
     softReach: p.softReach,
     talking: p.talking,
   });
-  const lh: Vec = rig.leftRaw, rh: Vec = rig.handRaw;
-  const ls: Vec = [-sx, shoulderY], rs: Vec = [sx, shoulderY];
+  const lh: Vec = p.customArms?.lh ?? rig.leftRaw;
+  const rh: Vec = p.customArms?.rh ?? rig.handRaw;
+  const ls: Vec = [-sx, shoulderY];
+  const rs: Vec = [sx, shoulderY];
 
-  // ---------------- articulated 2-bone IK legs (ZERO seated frog-legs, clean profile/front knees!) ----------------
+  // ---------------- articulated 2-bone IK legs ----------------
   const foot = (lg: LegT, side: number, ph: number): { pos: Vec; liftNorm: number; stepX: number } => {
     const stride = walking ? (walking > 1.2 ? 42 : 28) : 0;
     const liftMax = walking ? (walking > 1.2 ? 30 : 16) : 0;
@@ -173,34 +445,42 @@ export const Character: React.FC<CharacterProps> = (p) => {
             ? Math.sin(t * 2.1 + (side > 0 ? 1.8 : 0)) * 12
             : 0;
     return {
-      pos: [side * (22 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
+      pos: [side * (24 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
       liftNorm: swingUp,
       stepX,
     };
   };
+  const tilt = p.bodyTiltOverride ?? (pd.tilt + (walking ? 2 : 0));
+  const tiltRad = (tilt * Math.PI) / 180;
+  const rotHip = (pt: Vec): Vec => {
+    const dx = pt[0], dy = pt[1] - yB;
+    return [dx * Math.cos(tiltRad) - dy * Math.sin(tiltRad), yB + dx * Math.sin(tiltRad) + dy * Math.cos(tiltRad)];
+  };
   const lfObj = foot(pd.ll, -1, phase);
   const rfObj = foot(pd.rl, 1, phase + Math.PI);
-  const lhip: Vec = [-b.bw * 0.2, hipY], rhip: Vec = [b.bw * 0.2, hipY];
+  const lhip: Vec = rotHip([-b.bw * 0.22, hipY]);
+  const rhip: Vec = rotHip([b.bw * 0.22, hipY]);
 
-  const thighLen = leg * 0.56;
-  const shinLen = leg * 0.56;
+  const thighLen = leg * 0.57;
+  const shinLen = leg * 0.57;
   const seated = drop > 30 && p.pose !== "meditate" && p.pose !== "rideBike" && p.pose !== "crawl" && p.pose !== "beg" && p.pose !== "collapse" && p.pose !== "buildFire" && p.pose !== "crouchPick" && p.pose !== "examineFloor";
 
-  const resolveLeg = (hip: Vec, baseFoot: Vec, lg: LegT, side: number, liftNorm: number): { path: string; foot: Vec } => {
+  const resolveLeg = (hip: Vec, baseFoot: Vec, lg: LegT, side: number, liftNorm: number, customFoot?: Vec, customBend?: number): { path: string; foot: Vec } => {
+    if (customFoot) {
+      const knee = solveJoint2Bone(hip, customFoot, thighLen, shinLen, customBend ?? 1);
+      return { path: jointedLimbPath(hip, knee, customFoot), foot: customFoot };
+    }
     if (p.pose === "crouchPick" || p.pose === "examineFloor") {
-      // Grounded athletic crouch: knees project forward cleanly while both feet stay planted on the ground
       const planted: Vec = [baseFoot[0], 0];
       const knee = solveJoint2Bone(hip, planted, thighLen, shinLen, 1);
       return { path: jointedLimbPath(hip, knee, planted), foot: planted };
     }
     if (p.pose === "meditate") {
-      // Symmetrical zen lotus knees tucked cleanly under body
       const knee: Vec = [hip[0] + side * 38, hip[1] + 24];
       const f: Vec = [side * 10, hip[1] + 34];
       return { path: jointedLimbPath(hip, knee, f), foot: f };
     }
     if (p.pose === "rideBike") {
-      // Smooth opposite-phase cycling pedaling motion
       const cyc = t * 8.5 + (side > 0 ? Math.PI : 0);
       const pedal: Vec = [hip[0] + 18 + Math.cos(cyc) * 20, Math.min(-6, hip[1] + 50 + Math.sin(cyc) * 16)];
       const knee = solveJoint2Bone(hip, pedal, leg * 0.50, leg * 0.50, 1);
@@ -208,16 +488,14 @@ export const Character: React.FC<CharacterProps> = (p) => {
     }
     if (seated) {
       if (look > 0) {
-        // Side-profile seated: both thighs project cleanly forward (+x), shins hang straight down to grounded feet
-        const kx = hip[0] + (side > 0 ? 34 : 28);
+        const kx = hip[0] + (side > 0 ? 36 : 28);
         const ky = Math.min(-14, hip[1] + 12);
         const f: Vec = [kx + 4, 0];
         return { path: jointedLimbPath(hip, [kx, ky], f), foot: f };
       }
-      // Front-facing seated: neat natural knees aligned near hip width — ZERO splayed frog legs!
-      const kx = hip[0] + side * 5;
+      const kx = hip[0] + side * 6;
       const ky = Math.min(-16, (hip[1] + baseFoot[1]) * 0.52);
-      const f: Vec = [hip[0] + side * 6, 0];
+      const f: Vec = [hip[0] + side * 8, 0];
       return { path: jointedLimbPath(hip, [kx, ky], f), foot: f };
     }
     if (walking > 0.1) {
@@ -228,14 +506,15 @@ export const Character: React.FC<CharacterProps> = (p) => {
       }
       return { path: jointedLimbPath(hip, knee, baseFoot), foot: baseFoot };
     }
-    return { path: limb(hip, baseFoot, lg.bend, side), foot: baseFoot };
+    const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, look > 0 ? 1 : side);
+    return { path: jointedLimbPath(hip, knee, baseFoot), foot: baseFoot };
   };
 
-  const lLeg = resolveLeg(lhip, lfObj.pos, pd.ll, -1, lfObj.liftNorm);
-  const rLeg = resolveLeg(rhip, rfObj.pos, pd.rl, 1, rfObj.liftNorm);
+  const lLeg = resolveLeg(lhip, lfObj.pos, pd.ll, -1, lfObj.liftNorm, p.customLegs?.lf, p.customLegs?.kneeBendL);
+  const rLeg = resolveLeg(rhip, rfObj.pos, pd.rl, 1, rfObj.liftNorm, p.customLegs?.rf, p.customLegs?.kneeBendR);
   const lf = lLeg.foot, rf = rLeg.foot;
 
-  // ---------------- face timing ----------------
+  // ---------------- face timing & colors ----------------
   const blinkPeriod = 96 + Math.floor(seed * 50);
   const blink = walking <= 1.2 && (frame + Math.floor(seed * 200)) % blinkPeriod < 4;
   const talk = p.talking
@@ -243,75 +522,159 @@ export const Character: React.FC<CharacterProps> = (p) => {
     : 0;
   const pop = p.exprAge !== undefined && p.exprAge < 8 ? 1 + 0.07 * Math.sin((p.exprAge / 8) * Math.PI) : 1;
 
-  // ---------------- stylized 2-tone cel colors ----------------
   const light = p.light ?? { side: -0.6, color: "#fff4dc", strength: 0.5 };
   const lightSide = light.side * mirror;
-  const litDir = lightSide < 0 ? -1 : 1; // -1 = light from left, +1 = light from right
-  const hi = shade(base, 0.20), lo = shade(base, -0.26);
-  // Crisp warm-ivory bean face (never dull grey, never realistic skin nose)
-  const skin = ch.skin === "#ffffff" ? "#faf8f4" : ch.skin;
-  const headShadow = mix(skin, "#c6b8c4", 0.34);
-  const red = p.expression === "furious" ? 0.55 : p.expression === "angry" ? 0.14 : 0;
+  const litDir = lightSide < 0 ? -1 : 1;
+  const hi = shade(base, 0.20), lo = shade(base, -0.24);
+  // Warm natural skin tone (NEVER ghostly flat white!)
+  const skin = ch.skin === "#ffffff" ? "#fde0c2" : ch.skin;
+  const headShadow = mix(skin, "#c97468", 0.34);
+  const red = p.expression === "furious" ? 0.48 : p.expression === "angry" ? 0.14 : 0;
+  const irisHex = ch.outfit === "jacket" || ch.color.startsWith("#1") || ch.color.startsWith("#2") ? "#275464" : "#6c3e20";
+  const pantsCol = "#2b3240";
+  const shoeCol = ch.outfit === "hoodie" ? shade(base, -0.14) : "#382a26";
 
-  const SW = 8.5; // Crisp thick Ricks-style plum-black outline
+  const SW = 6.2; // Crisp modern anime-cartoon contour line (not clunky 8.5px blob!)
   const flare = ch.outfit === "dress" || ch.outfit === "robe" ? 0.14 : 0;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
-  const arm = (s: Vec, h: Vec, bend: number, side: number) => {
-    const d = limb(s, h, bend, side);
+  // ---------------- Clothed 2-bone IK Sleeves + Readable 4-Finger Skin Hands! ----------------
+  const armLen = b.bh * 0.48;
+  const drawClothedArm = (s: Vec, h: Vec, bend: number, side: number, shape: HandShape2D, elbowOverride?: number) => {
+    const elbowDir = elbowOverride ?? (look > 0 ? -1 : side);
+    const elbow = solveJoint2Bone(s, h, armLen, armLen * 0.96, elbowDir);
+    const d = jointedLimbPath(s, elbow, h);
+    const sleeveFill = side < 0 ? shade(base, -0.10) : base;
     return (
       <g>
-        <path d={d} stroke={INK} strokeWidth={11.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Rounded cartoon mitten hand */}
-        <ellipse cx={h[0]} cy={h[1]} rx={10.5} ry={9.2} fill={INK} />
+        {/* Outer ink contour */}
+        <path d={d} stroke={INK} strokeWidth={27} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Inner colored sleeve */}
+        <path d={d} stroke={sleeveFill} strokeWidth={16.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Rolled wrist cuff */}
+        <circle cx={h[0] - (h[0] - elbow[0]) * 0.08} cy={h[1] - (h[1] - elbow[1]) * 0.08} r={9.5} fill={shade(base, -0.22)} stroke={INK} strokeWidth={3.5} />
+        {/* Expressive 4-finger skin hand */}
+        <HandSvg pos={h} from={elbow} skin={skin} shape={shape} side={side} />
       </g>
     );
   };
 
-  const legW = 9.2;
-  const shoeAngleL = walking > 0.1 ? -lfObj.liftNorm * 22 : 0;
-  const shoeAngleR = walking > 0.1 ? -rfObj.liftNorm * 22 : 0;
-  const legs = (
+  // ---------------- Tailored Trousers + Stylized Sneakers (with Tiptoe Angle!) ----------------
+  const shoeAngleL = p.customLegs?.shoeAngleL ?? (walking > 0.1 ? -lfObj.liftNorm * 22 : 0);
+  const shoeAngleR = p.customLegs?.shoeAngleR ?? (walking > 0.1 ? -rfObj.liftNorm * 22 : 0);
+  const drawLeg = (pathD: string, f: Vec, angle: number, side: number, darker: boolean) => (
     <g>
-      <path d={lLeg.path} stroke={INK} strokeWidth={legW} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={rLeg.path} stroke={INK} strokeWidth={legW} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx={lf[0] - 3 + look * 7} cy={lf[1] - 2} rx={14.5} ry={8.5} fill={INK} transform={`rotate(${shoeAngleL} ${lf[0]} ${lf[1]})`} />
-      <ellipse cx={rf[0] + 3 + look * 7} cy={rf[1] - 2} rx={14.5} ry={8.5} fill={INK} transform={`rotate(${shoeAngleR} ${rf[0]} ${rf[1]})`} />
+      <path d={pathD} stroke={INK} strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={pathD} stroke={darker ? shade(pantsCol, -0.14) : pantsCol} strokeWidth={17.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <ShoeSvg pos={f} angleDeg={angle} color={shoeCol} look={look} side={side} />
     </g>
   );
 
+  // ---------------- Sculpted Angular Non-Round Head + Ear + Shaded Neck ----------------
+  const headPathD = headContourPath(look);
   const headClipId = `hc${uid}`;
+  const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod);
   const head = (
-    <g transform={`translate(0 ${headY}) rotate(${pd.headTilt + idleSway + drowsyNod + talkNod}) scale(${b.head * pop})`}>
+    <g transform={`translate(0 ${headY}) rotate(${headTilt}) scale(${b.head * pop})`}>
       <defs>
         <clipPath id={headClipId}>
-          <circle cx={0} cy={0} r={67} />
+          <path d={headPathD} />
         </clipPath>
-        <radialGradient id={`hg${uid}`} cx={0.5 - litDir * 0.16} cy={0.34} r={0.78}>
-          <stop offset="0.62" stopColor={mix(skin, "#ff4b3e", red)} />
+        <linearGradient id={`hg${uid}`} x1={litDir > 0 ? 1 : 0} y1={0.1} x2={litDir > 0 ? 0 : 1} y2={0.9}>
+          <stop offset="0" stopColor={mix(skin, "#fff7ee", 0.22)} />
+          <stop offset="0.58" stopColor={mix(skin, "#ff4b3e", red)} />
           <stop offset="1" stopColor={mix(headShadow, "#c8241e", red)} />
-        </radialGradient>
+        </linearGradient>
       </defs>
-      <circle cx={0} cy={0} r={68} fill={`url(#hg${uid})`} />
-      {/* Crisp cel shadow crescent on the shadow side — clean white face with zero stray edge spots */}
+
+      {/* Shaded neck connecting angular jaw smoothly into clothing collar */}
+      <path d="M -18 46 L -16 96 L 16 96 L 18 46 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
+      <path d="M -16 52 L 16 52 L 8 76 L -16 68 Z" fill={headShadow} opacity={0.62} />
+
+      {/* Crisp side ear(s) */}
+      {look > 0 ? (
+        <g transform="translate(-54 8)">
+          <path d="M 4 -14 C -12 -16 -14 14 2 18 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
+          <path d="M -3 -5 C -7 0 -5 8 0 10" fill="none" stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+        </g>
+      ) : (
+        <>
+          <path d="M -52 -6 C -65 -8 -66 20 -52 24 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
+          <path d="M 52 -6 C 65 -8 66 20 52 24 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
+        </>
+      )}
+
+      {/* Angular non-round head silhouette */}
+      <path d={headPathD} fill={`url(#hg${uid})`} />
+      {/* Crisp graphic-novel cel shadow hugging the shadow cheek & jawline */}
       <g clipPath={`url(#${headClipId})`}>
         <path
-          d={`M ${-litDir * 10} -74 C ${-litDir * 68} -48 ${-litDir * 64} 42 ${-litDir * 4} 72 C ${-litDir * 58} 76 ${-litDir * 82} 28 ${-litDir * 80} -24 C ${-litDir * 78} -64 ${-litDir * 44} -76 ${-litDir * 10} -74 Z`}
-          fill={mix(headShadow, "#6c5b7b", 0.22)}
-          opacity={0.38}
+          d={
+            litDir < 0
+              ? "M 22 -74 C 46 -26 42 28 8 74 L 68 74 L 68 -74 Z"
+              : "M -22 -74 C -46 -26 -42 28 -8 74 L -68 74 L -68 -74 Z"
+          }
+          fill={mix(headShadow, "#7a5468", 0.20)}
+          opacity={0.34}
         />
       </g>
-      <circle cx={0} cy={0} r={68} fill="none" stroke={INK} strokeWidth={SW} />
-      <Face expression={p.expression} blink={blink} talk={talk} look={look} t={t} />
+      <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+
+      <Face
+        expression={p.expression}
+        blink={blink}
+        talk={talk}
+        look={look}
+        t={t}
+        irisColor={irisHex}
+        override={p.faceOverride}
+      />
       {ch.mustache && (
-        <path d={`M ${look * 16 - 22} 22 q 10 -10 22 -2 q 12 -8 22 2 q -10 10 -22 0 q -12 10 -22 0 Z`} fill={mix(ch.hairColor, INK, 0.3)} stroke={INK} strokeWidth={3} />
+        <path d={`M ${look * 14 - 22} 25 q 10 -10 22 -2 q 12 -8 22 2 q -10 10 -22 0 q -12 10 -22 0 Z`} fill={mix(ch.hairColor, INK, 0.3)} stroke={INK} strokeWidth={3} />
       )}
-      {ch.beard && <path d="M -60 20 Q -56 86 0 92 Q 56 86 60 20 Q 40 54 0 54 Q -40 54 -60 20 Z" fill={ch.hairColor} stroke={INK} strokeWidth={4.5} />}
-      {ch.glasses !== "none" && <Glasses kind={ch.glasses} look={look} />}
-      <HairShape hair={ch.hair} color={ch.hairColor} look={look} />
+      {ch.beard && <path d="M -48 24 Q -42 74 0 78 Q 42 74 48 24 Q 30 50 0 50 Q -30 50 -48 24 Z" fill={ch.hairColor} stroke={INK} strokeWidth={4.5} />}
+      {ch.glasses !== "none" && <Glasses kind={ch.glasses} look={look} tilt={p.glassesTilt} />}
+      <HairShape hair={ch.hair} color={ch.hairColor} look={look} flatten={p.hairFlatten} />
       <HatShape hat={ch.hat} color={ch.hatColor} look={look} />
     </g>
   );
+
+  // ---------------- Deformable Stretched Hoodie Cloth (pulls taut right into May's clenched fists!) ----------------
+  const stretchAmt = p.hoodieStretchAmt ?? 0;
+  const stretchNode =
+    p.hoodieStretchTarget && stretchAmt > 0.04 ? (
+      (() => {
+        const tx = p.hoodieStretchTarget[0];
+        const ty = p.hoodieStretchTarget[1];
+        const sideDir = tx >= 0 ? 1 : -1;
+        const ox1 = sideDir * (b.bw * 0.32);
+        const oy1 = yB - 54;
+        const ox2 = sideDir * (b.bw * 0.28);
+        const oy2 = yB - 8;
+        const mx1 = (ox1 + tx) * 0.5, my1 = (oy1 + ty) * 0.5;
+        const mx2 = (ox2 + tx) * 0.5, my2 = (oy2 + ty) * 0.5;
+        const dx = tx - ox1, dy = ty - oy1;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        const ux = dx / len, uy = dy / len;
+        return (
+          <g>
+            <path
+              d={`M ${ox1} ${oy1} L ${tx} ${ty - 9} L ${tx} ${ty + 11} L ${ox2} ${oy2} Z`}
+              fill={base}
+              stroke={INK}
+              strokeWidth={5.6}
+              strokeLinejoin="round"
+            />
+            {/* Sculpted diagonal cloth tension creases */}
+            <line x1={ox1 + ux * 12} y1={oy1 + uy * 12 + 8} x2={tx - ux * 8} y2={ty - 2} stroke={lo} strokeWidth={4} strokeLinecap="round" />
+            <line x1={ox2 + ux * 12} y1={oy2 + uy * 12 - 8} x2={tx - ux * 8} y2={ty + 4} stroke={lo} strokeWidth={3.5} strokeLinecap="round" />
+            {/* Graphic crisp white fabric-strain accent streaks */}
+            <line x1={mx1 - ux * 16} y1={my1 - uy * 16 - 14} x2={mx1 + ux * 18} y2={my1 + uy * 18 - 10} stroke="#fff8e0" strokeWidth={3.8} strokeLinecap="round" opacity={0.88 * stretchAmt} />
+            <line x1={mx2 - ux * 14} y1={my2 - uy * 14 + 14} x2={mx2 + ux * 18} y2={my2 + uy * 18 + 12} stroke="#fff8e0" strokeWidth={3.8} strokeLinecap="round" opacity={0.88 * stretchAmt} />
+          </g>
+        );
+      })()
+    ) : null;
 
   const clipId = `bc${uid}`;
   const body = (
@@ -320,29 +683,27 @@ export const Character: React.FC<CharacterProps> = (p) => {
         <clipPath id={clipId}>
           <path d={bp} />
         </clipPath>
-        <linearGradient id={`bg${uid}`} x1={litDir > 0 ? 1 : 0} y1={0} x2={litDir > 0 ? 0 : 1} y2={0.28}>
+        <linearGradient id={`bg${uid}`} x1={litDir > 0 ? 1 : 0} y1={0} x2={litDir > 0 ? 0 : 1} y2={0.32}>
           <stop offset="0" stopColor={hi} />
-          <stop offset="0.48" stopColor={base} />
+          <stop offset="0.52" stopColor={base} />
           <stop offset="1" stopColor={lo} />
         </linearGradient>
       </defs>
       <path d={bp} fill={`url(#bg${uid})`} />
       <g clipPath={`url(#${clipId})`}>
         <Outfit ch={ch} w={b.bw} yT={yT} yB={yB} />
-        {/* Crisp 2-tone shadow flank on shadow side */}
-        <rect x={litDir > 0 ? -b.bw : b.bw * 0.22} y={yT - 10} width={b.bw * 0.78} height={b.bh + 30} fill="rgba(28,18,44,0.18)" />
-        {/* Grounding cast shadow directly beneath the chin */}
-        <ellipse cx={0} cy={yT + 8} rx={b.bw * 0.44} ry={22} fill="rgba(28,18,44,0.22)" />
-        {/* Bottom occlusion */}
-        <ellipse cx={0} cy={yB + 10} rx={b.bw * 0.6} ry={34} fill="rgba(20,14,32,0.18)" />
+        {/* Crisp 2-tone cel shadow plane on shadow side */}
+        <rect x={litDir > 0 ? -b.bw : b.bw * 0.24} y={yT - 10} width={b.bw * 0.78} height={b.bh + 30} fill="rgba(28,18,44,0.16)" />
+        {/* Subtle cloth fold creases */}
+        <path d={`M ${-b.bw * 0.34} ${yT + b.bh * 0.44} Q ${-b.bw * 0.14} ${yT + b.bh * 0.48} ${-b.bw * 0.04} ${yT + b.bh * 0.42}`} stroke={lo} strokeWidth={3.2} fill="none" strokeLinecap="round" opacity={0.65} />
         {/* Clean INNER rim-light highlight along the lit edge */}
         <path
           d={bp}
           fill="none"
           stroke={light.color}
-          strokeWidth={13}
+          strokeWidth={11}
           opacity={0.42 * light.strength}
-          transform={`translate(${-litDir * 6} 2)`}
+          transform={`translate(${-litDir * 5} 2)`}
         />
       </g>
       <path d={bp} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
@@ -351,23 +712,35 @@ export const Character: React.FC<CharacterProps> = (p) => {
   );
 
   const lieRot = (p.pose === "lie" || p.pose === "liePull") ? -90 : 0;
-  const tilt = pd.tilt + (walking ? 2 : 0);
   const heldPos: Vec = rig.held;
+  const sqY = p.squashY ?? 1;
+  const sqX = 1 / Math.sqrt(Math.max(0.75, sqY));
+
+  const handShapeL: HandShape2D = p.customArms?.handShapeL ?? (p.pose === "hold" || p.pose === "holdHandle" ? "grip" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : "relaxed");
+  const handShapeR: HandShape2D = p.customArms?.handShapeR ?? (p.held || p.pose === "hold" || p.pose === "holdHandle" || p.pose === "grabCollar" ? "grip" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : p.pose === "reach" ? "open" : "relaxed");
 
   return (
     <g transform={lieRot ? `translate(0 -60) rotate(${lieRot})` : undefined}>
-      {/* Subtle immediate sole shadow (3D ContactShadow handles the floor pool) */}
       <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.65} ry={lieRot ? 180 : 9} fill="rgba(22,14,30,0.16)" />
-      <g transform={`scale(${mirror} 1)`}>
+      <g transform={`scale(${mirror * sqX} ${sqY})`}>
+        {/* Articulated legs rendered OUTSIDE torso tilt so planted boots NEVER clip into the ground! */}
+        {drawLeg(lLeg.path, lf, shoeAngleL, -1, true)}
+        {drawLeg(rLeg.path, rf, shoeAngleR, 1, false)}
         <g transform={`rotate(${tilt} 0 ${yB})`}>
-          <g transform={`translate(0 ${headY}) rotate(${pd.headTilt + idleSway + drowsyNod}) scale(${b.head * pop})`}>
-            <HairShape hair={ch.hair} color={ch.hairColor} look={look} behind />
+          {/* Back hair behind torso/neck */}
+          <g transform={`translate(0 ${headY}) rotate(${headTilt}) scale(${b.head * pop})`}>
+            <HairShape hair={ch.hair} color={ch.hairColor} look={look} behind flatten={p.hairFlatten} />
           </g>
-          {legs}
+          {/* Back arm behind torso */}
+          {drawClothedArm(ls, lh, pd.l.bend, -1, handShapeL, p.customArms?.elbowBendL)}
+          {/* Deformable stretched hoodie cloth */}
+          {stretchNode}
+          {/* Structured torso & clothing */}
           {body}
+          {/* Sculpted angular head & face */}
           {head}
-          {arm(ls, lh, pd.l.bend, -1)}
-          {arm(rs, rh, pd.r.bend, 1)}
+          {/* Front arm over torso */}
+          {drawClothedArm(rs, rh, pd.r.bend, 1, handShapeR, p.customArms?.elbowBendR)}
         </g>
       </g>
       {p.held && (
@@ -385,7 +758,7 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
   const c = ch.color;
   const tie = ch.tie ? <Tie x={0} y={yT + 6} color={ch.tie} h={h * 0.5} /> : null;
   const bow = ch.bowtie ? <Bowtie x={0} y={yT + 14} color={ch.bowtie} /> : null;
-  const S = { stroke: INK, strokeWidth: 4, strokeLinejoin: "round" as const };
+  const S = { stroke: INK, strokeWidth: 3.8, strokeLinejoin: "round" as const };
   switch (ch.outfit) {
     case "shirt":
       return (
@@ -407,6 +780,30 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
           <circle cx={0} cy={yT + h * 0.82} r={4.5} fill={INK} />
         </g>
       );
+    case "jacket": {
+      // Structured streetwear utility jacket with lapels, warm mustard neck scarf, chest pocket & brass buttons!
+      const scarfCol = ch.accentColor ?? "#f2b83e";
+      return (
+        <g>
+          {/* Under-shirt vertical center strip */}
+          <rect x={-11} y={yT} width={22} height={h} fill="#8c806a" {...S} strokeWidth={3} />
+          {/* Structured jacket lapels */}
+          <path d={`M -11 ${yT + 14} L -34 ${yT + 34} L -26 ${yT + 4} L -8 ${yT - 2} Z`} fill={shade(c, 0.12)} {...S} strokeWidth={3.2} />
+          <path d={`M 11 ${yT + 14} L 34 ${yT + 34} L 26 ${yT + 4} L 8 ${yT - 2} Z`} fill={shade(c, 0.12)} {...S} strokeWidth={3.2} />
+          {/* Utility patch pockets */}
+          <rect x={-w * 0.42} y={yT + h * 0.54} width={w * 0.28} height={h * 0.24} rx={4} fill={shade(c, -0.12)} {...S} strokeWidth={3} />
+          <rect x={w * 0.14} y={yT + h * 0.54} width={w * 0.28} height={h * 0.24} rx={4} fill={shade(c, -0.12)} {...S} strokeWidth={3} />
+          {/* Brass jacket buttons */}
+          {[0.40, 0.58, 0.76].map((f) => (
+            <circle key={f} cx={8} cy={yT + h * f} r={4} fill="#f0ba46" stroke={INK} strokeWidth={2.2} />
+          ))}
+          {/* Warm ochre/mustard tied neck scarf */}
+          <path d={`M -34 ${yT - 2} Q 0 ${yT + 22} 34 ${yT - 2} L 28 ${yT + 18} Q 0 ${yT + 32} -28 ${yT + 18} Z`} fill={scarfCol} {...S} strokeWidth={3.6} />
+          <path d={`M -4 ${yT + 20} L -14 ${yT + 50} L -2 ${yT + 46} L 6 ${yT + 22} Z`} fill={shade(scarfCol, -0.10)} {...S} strokeWidth={3.2} />
+          <path d={`M 6 ${yT + 20} L 18 ${yT + 48} L 4 ${yT + 44} L -2 ${yT + 20} Z`} fill={scarfCol} {...S} strokeWidth={3.2} />
+        </g>
+      );
+    }
     case "overalls":
       return (
         <g>
@@ -482,9 +879,13 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
     case "hoodie":
       return (
         <g>
-          <path d={`M -40 ${yT - 6} Q 0 ${yT + 34} 40 ${yT - 6}`} fill={shade(c, -0.15)} {...S} />
-          <path d={`M -8 ${yT + 18} l -2 30 M 8 ${yT + 18} l 2 30`} stroke="#f4f4f2" strokeWidth={4} strokeLinecap="round" />
-          <path d={`M -${w * 0.3} ${yT + h * 0.62} L ${w * 0.3} ${yT + h * 0.62} L ${w * 0.36} ${yT + h * 0.84} L -${w * 0.36} ${yT + h * 0.84} Z`} fill={shade(c, -0.1)} {...S} strokeWidth={3} />
+          {/* Layered draped hood collar */}
+          <path d={`M -42 ${yT - 4} C -36 ${yT + 28} 36 ${yT + 28} 42 ${yT - 4} Q 0 ${yT + 12} -42 ${yT - 4} Z`} fill={shade(c, -0.14)} {...S} />
+          <path d={`M -10 ${yT + 16} l -3 34 M 10 ${yT + 16} l 3 34`} stroke="#faf5eb" strokeWidth={4.2} strokeLinecap="round" />
+          {/* Structured front kangaroo pouch */}
+          <path d={`M -${w * 0.32} ${yT + h * 0.58} L ${w * 0.32} ${yT + h * 0.58} L ${w * 0.38} ${yT + h * 0.84} L -${w * 0.38} ${yT + h * 0.84} Z`} fill={shade(c, -0.10)} {...S} strokeWidth={3.2} />
+          {/* Ribbed hoodie waist hem */}
+          <rect x={-w} y={yB - 14} width={w * 2} height={16} fill={shade(c, -0.16)} stroke={INK} strokeWidth={3.2} />
         </g>
       );
     case "vest":
@@ -532,7 +933,6 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
       return (
         <g>
           <path d={`M -22 ${yT - 2} L 0 ${yT + 18} L 22 ${yT - 2}`} fill="none" stroke="#ffffff" strokeWidth={7} />
-          {/* the outline is painted first and the white number on top of it: at small sizes an outline over the fill eats the digits and makes them shimmer */}
           <text x={0} y={yT + h * 0.62} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill="#ffffff" stroke={INK} strokeWidth={7} strokeLinejoin="round" paintOrder="stroke" style={{ letterSpacing: 1 }} textRendering="geometricPrecision">
             {Math.floor(hashStr(c) * 98 + 1)}
           </text>
@@ -574,11 +974,11 @@ const Badge: React.FC<{ yT: number; w: number }> = ({ yT, w }) => (
   </g>
 );
 
-const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses"; look: number }> = ({ kind, look }) => {
-  const ox = look * 16;
+const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses"; look: number; tilt?: number }> = ({ kind, look, tilt = 0 }) => {
+  const ox = look * 13;
   if (kind === "sunglasses")
     return (
-      <g>
+      <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined}>
         <path d={`M ${ox - 42} -8 L ${ox - 4} -8 L ${ox - 8} 14 Q ${ox - 24} 22 ${ox - 38} 12 Z M ${ox + 4} -8 L ${ox + 42} -8 L ${ox + 38} 12 Q ${ox + 24} 22 ${ox + 8} 14 Z`} fill="#15151b" stroke={INK} strokeWidth={4} />
         <line x1={ox - 6} y1={-6} x2={ox + 6} y2={-6} stroke={INK} strokeWidth={4} />
         <path d={`M ${ox - 34} -4 l 10 0`} stroke="#ffffff" strokeWidth={3} opacity={0.6} />
@@ -586,19 +986,20 @@ const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses"; look: number 
     );
   const r = 17;
   return (
-    <g fill="rgba(255,255,255,0.15)" stroke={INK} strokeWidth={4}>
+    <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined} fill="rgba(255,255,255,0.16)" stroke={INK} strokeWidth={3.8} strokeLinejoin="round">
       {kind === "round" ? (
         <>
-          <circle cx={ox - 23} cy={2} r={r} />
-          <circle cx={ox + 23} cy={2} r={r} />
+          <circle cx={ox - 22} cy={2} r={r} />
+          <circle cx={ox + 22} cy={2} r={r} />
         </>
       ) : (
         <>
-          <rect x={ox - 40} y={-12} width={34} height={27} rx={5} />
-          <rect x={ox + 6} y={-12} width={34} height={27} rx={5} />
+          {/* Sharp modern geometric thin-framed rectangular glasses */}
+          <path d={`M ${ox - 40} -10 L ${ox - 6} -10 L ${ox - 8} 13 L ${ox - 36} 14 Z`} />
+          <path d={`M ${ox + 6} -10 L ${ox + 40} -10 L ${ox + 36} 14 L ${ox + 8} 13 Z`} />
         </>
       )}
-      <line x1={ox - 6} y1={0} x2={ox + 6} y2={0} />
+      <line x1={ox - 6} y1={-1} x2={ox + 6} y2={-1} />
     </g>
   );
 };

@@ -8,84 +8,156 @@ export type Hat = (typeof HATS)[number];
 const R = 68;
 const SW = 5.5;
 
-// Hair is drawn ON TOP of the head circle. Head center (0,0), radius 68.
-export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behind?: boolean }> = ({ hair, color, look, behind }) => {
-  const dark = shade(color, -0.35);
-  const s = { fill: color, stroke: INK, strokeWidth: SW, strokeLinejoin: "round" as const };
+// Hair is drawn ON TOP of the angular sculpted head silhouette (width ~±55, crown -68, chin +68).
+export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behind?: boolean; flatten?: number }> = ({
+  hair, color, look, behind, flatten = 0,
+}) => {
+  const dark = shade(color, -0.28);
+  const hi = shade(color, 0.28);
+  const s = { fill: color, stroke: INK, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const lx = look * 6;
+  const flatScaleY = 1 - Math.max(0, Math.min(1, flatten)) * 0.72;
+
   if (behind) {
-    // parts that sit behind the head (long hair, ponytail, bun)
-    if (hair === "long" || hair === "bob")
+    if (hair === "long") {
       return (
         <path
-          d={hair === "long" ? `M -66 -10 Q -84 70 -60 96 L 60 96 Q 84 70 66 -10 Z` : `M -66 -10 Q -80 44 -62 62 L 62 62 Q 80 44 66 -10 Z`}
+          d={`M -56 -18 C -72 28 -68 78 -50 108 L 50 108 C 68 78 72 28 56 -18 Z`}
           {...s}
+          fill={dark}
         />
       );
-    if (hair === "ponytail") return <path d={`M 50 -40 Q 110 -30 96 40 Q 90 64 74 70 Q 92 20 52 -10 Z`} {...s} />;
-    if (hair === "bun") return <circle cx={0} cy={-76} r={26} {...s} />;
+    }
+    if (hair === "bob") {
+      return (
+        <path
+          d={`M -58 -14 C -74 20 -68 58 -48 74 L -26 66 L 26 66 L 50 74 C 70 58 72 20 56 -14 Z`}
+          {...s}
+          fill={dark}
+        />
+      );
+    }
+    if (hair === "messy" || hair === "spiky") {
+      return (
+        <path
+          d={`M -56 -8 L -68 20 L -46 34 L -56 50 L -32 46 L 44 38 L 62 12 L 52 -16 Z`}
+          {...s}
+          fill={dark}
+        />
+      );
+    }
+    if (hair === "ponytail") return <path d={`M 42 -42 Q 102 -30 88 42 Q 82 66 64 72 Q 82 20 44 -10 Z`} {...s} />;
+    if (hair === "bun") return <circle cx={0} cy={-78} r={24} {...s} />;
     return null;
   }
+
   switch (hair) {
     case "none":
       return null;
     case "short":
       return (
         <g>
-          <path d={`M -67 -8 C -70 -60 -30 -76 0 -76 C 34 -76 72 -58 67 -8 C 54 -26 30 -36 ${8 + lx} -34 C -20 -34 -50 -26 -67 -8 Z`} {...s} />
-          <path d={`M -30 -60 Q -10 -66 12 -62`} stroke={dark} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d={`M -56 -10 C -62 -56 -28 -78 2 -78 C 34 -78 62 -58 56 -14 L 46 -32 L 26 -24 L ${10 + lx} -38 L -14 -24 L -34 -36 L -50 -16 Z`} {...s} />
+          <path d={`M -28 -58 Q -4 -68 24 -58`} stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.75} />
         </g>
       );
     case "parted":
       return (
         <g>
-          <path d={`M -67 -4 C -72 -62 -30 -77 2 -77 C 36 -77 74 -58 67 -4 C 60 -26 44 -42 ${14 + lx} -40 C -8 -40 -44 -30 -67 -4 Z`} {...s} />
-          <path d={`M ${-14 + lx} -76 Q ${-20 + lx} -56 ${-12 + lx} -40`} stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
-          <path d={`M 18 -68 Q 40 -64 54 -46`} stroke={shade(color, 0.25)} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d={`M -56 -8 C -64 -58 -26 -80 4 -80 C 36 -80 64 -56 56 -10 C 48 -28 34 -42 ${12 + lx} -38 C -8 -36 -38 -28 -56 -8 Z`} {...s} />
+          <path d={`M ${-14 + lx} -78 Q ${-20 + lx} -58 ${-12 + lx} -40`} stroke={INK} strokeWidth={3.8} fill="none" strokeLinecap="round" />
+          <path d={`M 14 -64 Q 34 -60 46 -44`} stroke={hi} strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.8} />
         </g>
       );
     case "spiky":
       return (
-        <path
-          d={`M -66 -14 L -74 -46 L -48 -50 L -52 -84 L -20 -66 L -6 -98 L 12 -68 L 40 -90 L 42 -56 L 74 -60 L 66 -14 C 50 -30 24 -36 0 -36 C -26 -36 -50 -30 -66 -14 Z`}
-          {...s}
-        />
+        <g>
+          {/* Solid base cap covering crown cleanly even when flattened */}
+          <path d="M -56 -12 C -62 -56 -28 -74 0 -74 C 30 -74 62 -56 56 -16 L 44 -34 L 24 -24 L 8 -40 L -14 -24 L -34 -36 L -48 -14 Z" {...s} />
+          <g transform={`translate(0 -66) scale(1 ${1 - Math.max(0, Math.min(1, flatten)) * 0.55}) translate(0 66)`}>
+            <path d="M -56 -22 L -74 -36 L -52 -46 L -60 -80 L -26 -64 L -12 -100 L 14 -72 L 46 -94 L 44 -58 L 76 -62 L 56 -24 Q 0 -46 -56 -22 Z" {...s} />
+            <path d="M -26 -62 Q 0 -76 30 -60" stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.78} />
+          </g>
+        </g>
       );
+    case "messy": {
+      // Signature dynamic anime-cartoon swept messy hair: solid crown + smooth layered bangs above brows,
+      // separate sideburn tufts so bounding box never spans across eyes, while crown spikes compress on bonk!
+      const spikeScale = 1 - Math.max(0, Math.min(1, flatten)) * 0.56;
+      return (
+        <g>
+          {/* Separate left & right temple sideburn locks */}
+          <path d="M -56 -24 L -59 -4 L -48 -14 L -45 -24 Z" {...s} />
+          <path d="M 56 -24 L 58 -6 L 47 -16 L 44 -24 Z" {...s} />
+          {/* Animated crown spikes (squash gently on bonk while keeping top >= -72!) */}
+          <g transform={`translate(0 -66) scale(1 ${spikeScale}) translate(0 66)`}>
+            <path
+              d="M -56 -24 L -72 -32 L -56 -44 L -66 -72 L -36 -66 L -34 -92 L -6 -76 L 14 -98 L 28 -74 L 62 -86 L 52 -56 L 78 -56 L 56 -24 Z"
+              {...s}
+            />
+          </g>
+          {/* Solid upper crown & crisp layered bangs (entire path stays cleanly above brows!) */}
+          <path
+            d="M -57 -22 C -60 -56 -30 -72 2 -72 C 34 -72 60 -56 56 -22 Q 48 -32 42 -32 Q 34 -22 26 -24 Q 19 -36 12 -36 Q 2 -24 -8 -24 Q -17 -36 -26 -36 Q -35 -24 -42 -24 Q -50 -30 -57 -22 Z"
+            {...s}
+          />
+          <path d="M -32 -58 Q -2 -68 34 -58" stroke={hi} strokeWidth={5.5} fill="none" strokeLinecap="round" opacity={0.76} />
+          <path d="M -18 -46 L -4 -36 M 18 -48 L 32 -38" stroke={dark} strokeWidth={3.2} fill="none" strokeLinecap="round" />
+        </g>
+      );
+    }
     case "curly":
       return (
         <g {...s}>
-          {[-56, -34, -10, 14, 38, 58].map((x, i) => (
-            <circle key={i} cx={x} cy={-50 - (i % 2) * 14 + Math.abs(x) * 0.18} r={22} />
+          {[-48, -28, -8, 12, 32, 50].map((x, i) => (
+            <circle key={i} cx={x} cy={-50 - (i % 2) * 14 + Math.abs(x) * 0.16} r={20} />
           ))}
-          <path d={`M -66 -20 C -40 -34 40 -34 66 -20 L 60 -48 L -60 -48 Z`} stroke="none" />
+          <path d={`M -56 -20 C -34 -34 34 -34 56 -20 L 52 -48 L -52 -48 Z`} stroke="none" />
         </g>
       );
     case "bob":
+      // Sleek asymmetrical angled petrol-teal bob: separate cheek-framing side locks + smooth crown bangs above brows + brass hairclip!
+      return (
+        <g>
+          {/* Left & right sculpted cheek-framing bob locks */}
+          <path d="M -58 -24 C -62 6 -60 34 -58 48 L -40 58 L -46 12 C -47 -8 -44 -20 -42 -28 Z" {...s} />
+          <path d="M 58 -24 C 62 6 58 36 52 56 L 38 44 L 46 -18 C 45 -24 47 -28 52 -28 Z" {...s} />
+          {/* Sculpted top crown & smooth asymmetrical swept bangs (stays cleanly above brows!) */}
+          <path
+            d="M -58 -22 C -62 -60 -28 -80 2 -80 C 34 -80 62 -60 58 -22 Q 40 -34 16 -36 Q 0 -36 -12 -34 Q -20 -24 -25 -24 Q -29 -34 -34 -36 Q -48 -32 -58 -22 Z"
+            {...s}
+          />
+          <path d="M -28 -58 Q 4 -70 36 -54" stroke={hi} strokeWidth={5.5} fill="none" strokeLinecap="round" opacity={0.82} />
+          {/* Signature crisp brass hairclip */}
+          <rect x={24} y={-44} width={18} height={6} rx={2.5} fill="#f2ba48" stroke={INK} strokeWidth={2.8} transform="rotate(14 33 -41)" />
+        </g>
+      );
     case "long":
-      return <path d={`M -68 6 C -76 -64 -30 -78 0 -78 C 30 -78 76 -64 68 6 C 62 -20 52 -34 30 -38 C 10 -30 -14 -30 -30 -38 C -52 -34 -62 -20 -68 6 Z`} {...s} />;
+      return (
+        <g>
+          <path
+            d={`M -58 6 C -64 -58 -28 -80 2 -80 C 34 -80 64 -58 58 6 C 50 -20 42 -34 22 -38 C 6 -28 -14 -28 -26 -38 C -44 -34 -50 -20 -58 6 Z`}
+            {...s}
+          />
+          <path d="M -26 -58 Q 2 -68 32 -56" stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.78} />
+        </g>
+      );
     case "ponytail":
       return (
         <g>
-          <path d={`M -67 -6 C -72 -64 -30 -78 0 -78 C 34 -78 72 -60 67 -6 C 56 -30 30 -40 0 -40 C -30 -40 -56 -30 -67 -6 Z`} {...s} />
-          <circle cx={56} cy={-40} r={8} fill="#e2507a" stroke={INK} strokeWidth={4} />
+          <path d={`M -57 -8 C -62 -58 -26 -78 2 -78 C 34 -78 62 -58 57 -8 C 48 -30 24 -40 0 -40 C -26 -40 -48 -30 -57 -8 Z`} {...s} />
+          <circle cx={48} cy={-42} r={8} fill="#e2507a" stroke={INK} strokeWidth={3.8} />
         </g>
       );
     case "bun":
-      return <path d={`M -67 -6 C -72 -64 -30 -78 0 -78 C 34 -78 72 -60 67 -6 C 56 -30 30 -40 0 -40 C -30 -40 -56 -30 -67 -6 Z`} {...s} />;
+      return <path d={`M -57 -8 C -62 -58 -26 -78 2 -78 C 34 -78 62 -58 57 -8 C 48 -30 24 -40 0 -40 C -26 -40 -48 -30 -57 -8 Z`} {...s} />;
     case "mohawk":
-      return <path d={`M -14 -66 L -10 -110 L 0 -92 L 6 -118 L 14 -94 L 24 -112 L 22 -64 Q 4 -70 -14 -66 Z`} {...s} />;
-    case "messy":
-      return (
-        <path
-          d={`M -68 -4 C -80 -40 -64 -70 -40 -72 L -44 -88 L -18 -78 L -10 -96 L 8 -80 L 30 -92 L 32 -74 C 60 -70 80 -40 68 -4 C 58 -24 50 -30 40 -24 L 30 -38 L 16 -28 L 0 -40 L -14 -28 L -30 -38 L -42 -24 C -54 -30 -62 -22 -68 -4 Z`}
-          {...s}
-        />
-      );
+      return <path d={`M -14 -64 L -10 -106 L 0 -88 L 6 -114 L 14 -90 L 24 -108 L 22 -62 Q 4 -68 -14 -64 Z`} {...s} />;
     case "old":
       return (
         <g {...s} fill="#e8e8ee">
-          <path d={`M -68 4 C -74 -14 -66 -34 -54 -40 C -48 -24 -58 -10 -60 6 Z`} />
-          <path d={`M 68 4 C 74 -14 66 -34 54 -40 C 48 -24 58 -10 60 6 Z`} />
+          <path d={`M -58 4 C -64 -14 -56 -34 -46 -40 C -40 -24 -48 -10 -50 6 Z`} />
+          <path d={`M 58 4 C 64 -14 56 -34 46 -40 C 40 -24 48 -10 50 6 Z`} />
         </g>
       );
   }

@@ -49,7 +49,7 @@ export const Scene3D: React.FC<{
   format?: VideoFormat;
   cleanMode?: boolean;
   characterStyle?: "figurine3d" | "bean2d";
-}> = ({ shot, cast, location, objects, frame, fps, before, after, locations, qa, light, format = "9:16", cleanMode = false, characterStyle = "figurine3d" }) => {
+}> = ({ shot, cast, location, objects, frame, fps, before, after, locations, qa, light, format = "9:16", cleanMode = false, characterStyle = "bean2d" }) => {
   const { w: cw, h: ch } = canvasSize(format);
   const activeLight = inferLightPreset(location, light);
   const isNight = activeLight === "night" || activeLight === "cyberpunk" || activeLight === "horror_moon" || activeLight === "noir_detective";

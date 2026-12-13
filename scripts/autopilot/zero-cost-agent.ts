@@ -1469,7 +1469,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     format: "9:16",
     cleanMode: true,
     noTransitionSfx: true,
-    characterStyle: "figurine3d",
+    characterStyle: "bean2d",
     voice: "Ngọc Huyền",
     rate: raw.rate && raw.rate !== "+8%" ? raw.rate : "+5%",
     shots: cleanShots,
