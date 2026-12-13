@@ -1,0 +1,407 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Có Thể Thở Dưới Nước Mãi Mãi? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "curious",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#e2e8f0",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng bạn trượt chân rơi xuống đáy biển sâu mười mét, bạn nhắm mắt chuẩn bị sặc nước — nhưng kỳ lạ thay, bạn vẫn hít thở nhẹ nhàng dưới lòng đại dương như đang hít gió trời!",
+      "bg": "void",
+      "location": "open_world_underwater_ocean",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "moveTo": 0.39,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "moveTo": 0.63,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "bubbles",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "nhưng",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Bạn bơi tung tăng giữa những rặng san hô phát sáng, chơi đùa cùng sứa khổng lồ và phát hiện cả một rương kho báu cổ chìm dưới đáy cát vàng rực rỡ!",
+      "bg": "void",
+      "location": "open_world_underwater_ocean",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.41,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.6,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "bubbles"
+      ],
+      "beats": [
+        {
+          "at": "sứa",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "pop"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "whipRight"
+    },
+    {
+      "say": "Càng lặn sâu xuống rãnh đại dương tối đen, bạn càng kinh ngạc: áp suất nước không nghiền nát bạn, và phía dưới đáy biển sâu thẳm lại hiện ra những ánh đèn của một nền văn minh cổ đại đang gọi tên bạn!",
+      "bg": "void",
+      "location": "open_world_tropical_beach",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "barricade",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.59,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "bubbles",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "dưới",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban"
+    },
+    {
+      "say": "Bạn bơi qua rặng san hô phát quang tiến sát cánh cổng đá cổ xưa — nhưng vừa chạm tay vào, bạn giật mình nhận ra một cái bóng người que áo vàng cũng đang bơi tới từ phía đối diện!",
+      "bg": "void",
+      "location": "open_world_tropical_beach",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.38,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "reachGlass",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.62,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "bạn",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "matchCut"
+    },
+    {
+      "say": "Bạn trợn mắt không tin nổi: đó là Crush đang mỉm cười vẫy tay dưới làn bọt biển lấp lánh!",
+      "bg": "void",
+      "location": "open_world_magic_portal",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "reachGlass",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.57,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "bubbles",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "lánh",
+          "actor": "ban",
+          "pose": "armsUp",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "quote": "ban"
+    },
+    {
+      "say": "Cả hai nắm tay nhau bơi xuyên qua rạn san hô lên mặt biển đón hoàng hôn — sở hữu cả một thế giới bí mật dưới đại dương chỉ của riêng hai người!",
+      "bg": "void",
+      "location": "open_world_magic_portal",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.42,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "blushShy",
+          "expression": "love",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "hữu",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "cut"
+    }
+  ]
+}
