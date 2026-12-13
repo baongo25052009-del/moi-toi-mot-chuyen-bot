@@ -122,9 +122,9 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           {/* Left & right sculpted cheek-framing bob locks */}
           <path d="M -58 -24 C -62 6 -60 34 -58 48 L -40 58 L -46 12 C -47 -8 -44 -20 -42 -28 Z" {...s} />
           <path d="M 58 -24 C 62 6 58 36 52 56 L 38 44 L 46 -18 C 45 -24 47 -28 52 -28 Z" {...s} />
-          {/* Sculpted top crown & smooth asymmetrical swept bangs (stays cleanly above brows!) */}
+          {/* Sculpted top crown & smooth asymmetrical swept bangs (zero tight loop / zero Skia hairline!) */}
           <path
-            d="M -58 -22 C -62 -60 -28 -80 2 -80 C 34 -80 62 -60 58 -22 Q 40 -34 16 -36 Q 0 -36 -12 -34 Q -20 -24 -25 -24 Q -29 -34 -34 -36 Q -48 -32 -58 -22 Z"
+            d="M -58 -22 C -62 -60 -28 -80 2 -80 C 34 -80 62 -60 58 -22 C 42 -34 16 -38 -12 -34 C -30 -32 -46 -26 -58 -22 Z"
             {...s}
           />
           <path d="M -28 -58 Q 4 -70 36 -54" stroke={hi} strokeWidth={5.5} fill="none" strokeLinecap="round" opacity={0.82} />

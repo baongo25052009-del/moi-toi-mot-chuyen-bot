@@ -57,6 +57,7 @@ async function main() {
   }
   const laneArg = args.find((a) => a.startsWith("--lane="))?.split("=")[1] as Lane | undefined;
   const chunkFrames = Math.max(90, Number(args.find((a) => a.startsWith("--chunk-frames="))?.split("=")[1] ?? "300"));
+  const maxChunks = Number(args.find((a) => a.startsWith("--max-chunks="))?.split("=")[1] ?? "0") || 0;
   const scaleRaw = args.find((a) => a.startsWith("--scale="))?.split("=")[1];
   const scale = scaleRaw === "1080p" ? 1 : scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
   const upscaleRaw = args.find((a) => a.startsWith("--upscale="))?.split("=")[1];
@@ -110,6 +111,7 @@ async function main() {
     const composition = await selectComposition({ serveUrl, id: "Story", inputProps, chromiumOptions, browserExecutable });
 
     const chunkFiles: string[] = [];
+    let renderedThisRun = 0;
     for (let idx = 0; idx < totalChunks; idx++) {
       // Between every chunk: check if Long-Form must yield cleanly to an urgent Short!
       if (lane === "longform") {
@@ -178,6 +180,7 @@ async function main() {
       if (lastChunkErr) throw lastChunkErr;
 
       fs.renameSync(partChunk, finalChunk); // ATOMIC commit!
+      renderedThisRun++;
       touchRenderHeartbeat(cfg);
       writeJsonAtomic(path.join(outDir, "render-progress.json"), {
         slug,
@@ -186,6 +189,10 @@ async function main() {
         chunksTotal: totalChunks,
         updatedAt: new Date().toISOString(),
       });
+      if (maxChunks > 0 && renderedThisRun >= maxChunks && idx + 1 < totalChunks) {
+        log(`Reached --max-chunks=${maxChunks} (${idx + 1}/${totalChunks} chunks done) — exiting cleanly for next slice.`);
+        return;
+      }
     }
 
     // 2. Concat all verified chunks into raw.mkv (lossless stream copy!)

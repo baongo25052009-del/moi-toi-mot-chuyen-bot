@@ -7,7 +7,7 @@ import { HairShape, HatShape, Star } from "./headwear";
 import { poseDefFor, lerpPose, type ArmT, type LegT, type Pose, type PoseDef } from "./poses";
 import { strikeSwing, rightHand } from "../location3d/aim";
 import { CONTACT_HAND } from "./contactGeometry";
-import { curvePath, jointedLimbPath, limbPath, solveJoint2Bone, type ArmCurve } from "./limb";
+import { curvePath, jointedLimbPath, limbControl, limbPath, solveJoint2Bone, type ArmCurve } from "./limb";
 
 type Vec = [number, number];
 export type HandShape2D = "relaxed" | "open" | "grip" | "splay" | "rim";
@@ -83,45 +83,44 @@ export type CharacterProps = {
   earTilt?: number;
 };
 
-/** Structured stylized streetwear/jacket torso silhouette (defined shoulders + tapered waist — NEVER a shapeless bean!) */
+/** Sleek tapered stylized streetwear/jacket torso silhouette (sloped shoulders + natural waist — NEVER a boxy slab or bean!) */
 const bodyPath = (w: number, yT: number, yB: number, flare = 0) => {
   const h = yB - yT;
-  const sw = w * 0.54;
-  const ww = w * (0.47 + flare);
+  const sw = w * 0.50;
+  const ww = w * (0.43 + flare);
   return `M 0 ${yT}
-    C ${sw * 0.65} ${yT} ${sw * 1.04} ${yT + h * 0.08} ${sw * 1.02} ${yT + h * 0.24}
-    L ${ww} ${yB - h * 0.08}
-    Q ${ww * 0.94} ${yB} ${ww * 0.70} ${yB}
-    L ${-ww * 0.70} ${yB}
-    Q ${-ww * 0.94} ${yB} ${-ww} ${yB - h * 0.08}
-    L ${-sw * 1.02} ${yT + h * 0.24}
-    C ${-sw * 1.04} ${yT + h * 0.08} ${-sw * 0.65} ${yT} 0 ${yT} Z`;
+    C ${sw * 0.52} ${yT} ${sw * 0.94} ${yT + h * 0.10} ${sw * 0.98} ${yT + h * 0.26}
+    C ${sw * 1.00} ${yT + h * 0.56} ${ww * 1.04} ${yB - h * 0.15} ${ww} ${yB - h * 0.05}
+    Q ${ww * 0.88} ${yB + 2} 0 ${yB + 2}
+    Q ${-ww * 0.88} ${yB + 2} ${-ww} ${yB - h * 0.05}
+    C ${-ww * 1.04} ${yB - h * 0.15} ${-sw * 1.00} ${yT + h * 0.56} ${-sw * 0.98} ${yT + h * 0.26}
+    C ${-sw * 0.94} ${yT + h * 0.10} ${-sw * 0.52} ${yT} 0 ${yT} Z`;
 };
 
-/** Sculpted angular teen/adult anime-cartoon head silhouette — ZERO round circle/ball heads! */
+/** Sculpted angular teen/adult anime-cartoon head silhouette centered cleanly over the neck pivot (ZERO round ball heads!) */
 const headContourPath = (look: number): string => {
   if (look > 0) {
-    // Crisp 3/4 angular profile: full back cranium, defined back jaw corner, tapered chin (+10, 68), sharp front cheek plane!
-    return `M -2 -68
-      C 32 -68 53 -48 53 -16
-      L 55 8
-      C 55 24 46 38 30 52
-      L 12 68
-      C 4 70 -6 66 -18 58
-      L -46 34
-      C -54 24 -56 6 -56 -16
-      C -56 -50 -34 -68 -2 -68 Z`;
+    // Balanced 3/4 angular profile: full cranium, sculpted jaw, chin (+4, 65) centered naturally over neck (x=0)!
+    return `M -2 -66
+      C 30 -66 52 -46 52 -15
+      L 53 9
+      C 52 26 42 42 24 55
+      L 4 65
+      C -6 66 -18 61 -30 51
+      L -46 32
+      C -53 21 -54 4 -54 -16
+      C -54 -48 -33 -66 -2 -66 Z`;
   }
-  // Crisp front-facing angular silhouette: angled temples, cheekbone taper, sharp V-chin (0, 68)
-  return `M 0 -68
-    C 34 -68 55 -48 55 -16
-    L 53 14
-    C 51 30 40 44 22 56
-    L 0 68
-    L -22 56
-    C -40 44 -51 30 -53 14
-    L -55 -16
-    C -55 -48 -34 -68 0 -68 Z`;
+  // Balanced front-facing angular silhouette: angled temples, cheekbone taper, crisp V-chin (0, 65)
+  return `M 0 -66
+    C 33 -66 54 -46 54 -15
+    L 52 13
+    C 50 29 38 43 20 55
+    L 0 65
+    L -20 55
+    C -38 43 -50 29 -52 13
+    L -54 -15
+    C -54 -46 -33 -66 0 -66 Z`;
 };
 
 /** Readable 4-finger + thumb cartoon hand oriented cleanly along the forearm direction. */
@@ -396,9 +395,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const yB = -leg + 8 + drop - bob; // body bottom
   const yT = yB - b.bh * (1 + breathe); // body top
   const headR = 64 * b.head;
-  const headY = yT - headR * 0.92; // Leaves clean sculpted neck visible!
-  const shoulderY = yT + 24;
-  const sx = b.bw * 0.45;
+  const headY = yT - headR * 0.96; // Natural anatomical neck spacing between jaw and collar
+  const shoulderY = yT + 26;
+  const sx = b.bw * 0.41;
   const hipY = yB - 10;
 
   // ---------------- arms (exact shared rig math + optional direct IK overrides) ----------------
@@ -534,25 +533,28 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const pantsCol = "#2b3240";
   const shoeCol = ch.outfit === "hoodie" ? shade(base, -0.14) : "#382a26";
 
-  const SW = 6.2; // Crisp modern anime-cartoon contour line (not clunky 8.5px blob!)
+  const SW = 6.0; // Crisp modern anime-cartoon contour line (not clunky 8.5px blob!)
   const flare = ch.outfit === "dress" || ch.outfit === "robe" ? 0.14 : 0;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
-  // ---------------- Clothed 2-bone IK Sleeves + Readable 4-Finger Skin Hands! ----------------
+  // ---------------- Clothed Sleeves + Readable 4-Finger Skin Hands! ----------------
   const armLen = b.bh * 0.48;
   const drawClothedArm = (s: Vec, h: Vec, bend: number, side: number, shape: HandShape2D, elbowOverride?: number) => {
-    const elbowDir = elbowOverride ?? (look > 0 ? -1 : side);
-    const elbow = solveJoint2Bone(s, h, armLen, armLen * 0.96, elbowDir);
-    const d = jointedLimbPath(s, elbow, h);
+    const elbow = elbowOverride !== undefined
+      ? solveJoint2Bone(s, h, armLen, armLen * 0.96, elbowOverride)
+      : limbControl(s, h, bend, side);
+    const d = elbowOverride !== undefined
+      ? jointedLimbPath(s, elbow, h)
+      : `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${elbow[0].toFixed(1)} ${elbow[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`;
     const sleeveFill = side < 0 ? shade(base, -0.10) : base;
     return (
       <g>
         {/* Outer ink contour */}
-        <path d={d} stroke={INK} strokeWidth={27} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={INK} strokeWidth={25.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {/* Inner colored sleeve */}
-        <path d={d} stroke={sleeveFill} strokeWidth={16.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={sleeveFill} strokeWidth={15.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {/* Rolled wrist cuff */}
-        <circle cx={h[0] - (h[0] - elbow[0]) * 0.08} cy={h[1] - (h[1] - elbow[1]) * 0.08} r={9.5} fill={shade(base, -0.22)} stroke={INK} strokeWidth={3.5} />
+        <circle cx={h[0] - (h[0] - elbow[0]) * 0.08} cy={h[1] - (h[1] - elbow[1]) * 0.08} r={9} fill={shade(base, -0.22)} stroke={INK} strokeWidth={3.4} />
         {/* Expressive 4-finger skin hand */}
         <HandSvg pos={h} from={elbow} skin={skin} shape={shape} side={side} />
       </g>
@@ -564,18 +566,47 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const shoeAngleR = p.customLegs?.shoeAngleR ?? (walking > 0.1 ? -rfObj.liftNorm * 22 : 0);
   const drawLeg = (pathD: string, f: Vec, angle: number, side: number, darker: boolean) => (
     <g>
-      <path d={pathD} stroke={INK} strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={pathD} stroke={darker ? shade(pantsCol, -0.14) : pantsCol} strokeWidth={17.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={pathD} stroke={INK} strokeWidth={27} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={pathD} stroke={darker ? shade(pantsCol, -0.14) : pantsCol} strokeWidth={17} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <ShoeSvg pos={f} angleDeg={angle} color={shoeCol} look={look} side={side} />
     </g>
   );
 
-  // ---------------- Sculpted Angular Non-Round Head + Ear + Shaded Neck ----------------
+  // ---------------- Anatomically Locked Tapered Neck + Sculpted Angular Head (Pivots on Neck Joint!) ----------------
   const headPathD = headContourPath(look);
   const headClipId = `hc${uid}`;
   const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod);
+  const neckShift = Math.sin((headTilt * Math.PI) / 180) * 3.5;
+  const neckTopY = headY + 34;
+  const neckBotY = yT + 9;
+  const neck = (
+    <g>
+      {/* Tapered anatomical neck anchored dead-center inside the collar (NEVER detaches when head tilts!) */}
+      <path
+        d={`M ${-12 + neckShift} ${neckTopY} C ${-12 + neckShift * 0.4} ${yT - 4} -13 ${yT + 4} -14 ${neckBotY} Q 0 ${neckBotY + 8} 14 ${neckBotY} C 13 ${yT + 4} ${12 + neckShift * 0.4} ${yT - 4} ${12 + neckShift} ${neckTopY} Z`}
+        fill={skin}
+      />
+      {/* Natural cast shadow from chin/jawline onto neck */}
+      <path
+        d={`M ${-12 + neckShift} ${headY + 46} Q ${neckShift} ${headY + 66} ${12 + neckShift} ${headY + 46} L ${12 + neckShift} ${neckTopY} L ${-12 + neckShift} ${neckTopY} Z`}
+        fill={headShadow}
+        opacity={0.62}
+      />
+      {/* Crisp tapered side outlines + curved collar seam (zero boxy square overhang!) */}
+      <path
+        d={`M ${-12 + neckShift} ${neckTopY + 4} C ${-12 + neckShift * 0.4} ${yT - 3} -13 ${yT + 4} -14 ${neckBotY} Q 0 ${neckBotY + 8} 14 ${neckBotY} C 13 ${yT + 4} ${12 + neckShift * 0.4} ${yT - 3} ${12 + neckShift} ${neckTopY + 4}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth={4.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+
+  // Head pivots directly on the exact anatomical neck-skull joint (0, 48) — ZERO sideways drift!
   const head = (
-    <g transform={`translate(0 ${headY}) rotate(${headTilt}) scale(${b.head * pop})`}>
+    <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 48) scale(${b.head * pop})`}>
       <defs>
         <clipPath id={headClipId}>
           <path d={headPathD} />
@@ -587,20 +618,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
         </linearGradient>
       </defs>
 
-      {/* Shaded neck connecting angular jaw smoothly into clothing collar */}
-      <path d="M -18 46 L -16 96 L 16 96 L 18 46 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
-      <path d="M -16 52 L 16 52 L 8 76 L -16 68 Z" fill={headShadow} opacity={0.62} />
-
       {/* Crisp side ear(s) */}
       {look > 0 ? (
-        <g transform="translate(-54 8)">
-          <path d="M 4 -14 C -12 -16 -14 14 2 18 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
-          <path d="M -3 -5 C -7 0 -5 8 0 10" fill="none" stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+        <g transform="translate(-52 7)">
+          <path d="M 4 -13 C -11 -15 -13 13 2 17 Z" fill={skin} stroke={INK} strokeWidth={5.0} strokeLinejoin="round" />
+          <path d="M -3 -5 C -7 0 -5 7 0 9" fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
         </g>
       ) : (
         <>
-          <path d="M -52 -6 C -65 -8 -66 20 -52 24 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
-          <path d="M 52 -6 C 65 -8 66 20 52 24 Z" fill={skin} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />
+          <path d="M -51 -6 C -64 -8 -65 19 -51 23 Z" fill={skin} stroke={INK} strokeWidth={5.0} strokeLinejoin="round" />
+          <path d="M 51 -6 C 64 -8 65 19 51 23 Z" fill={skin} stroke={INK} strokeWidth={5.0} strokeLinejoin="round" />
         </>
       )}
 
@@ -727,8 +754,8 @@ export const Character: React.FC<CharacterProps> = (p) => {
         {drawLeg(lLeg.path, lf, shoeAngleL, -1, true)}
         {drawLeg(rLeg.path, rf, shoeAngleR, 1, false)}
         <g transform={`rotate(${tilt} 0 ${yB})`}>
-          {/* Back hair behind torso/neck */}
-          <g transform={`translate(0 ${headY}) rotate(${headTilt}) scale(${b.head * pop})`}>
+          {/* Back hair behind torso/neck (pivots on exact same neck-skull joint (0, 48)!) */}
+          <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 48) scale(${b.head * pop})`}>
             <HairShape hair={ch.hair} color={ch.hairColor} look={look} behind flatten={p.hairFlatten} />
           </g>
           {/* Back arm behind torso */}
@@ -737,7 +764,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
           {stretchNode}
           {/* Structured torso & clothing */}
           {body}
-          {/* Sculpted angular head & face */}
+          {/* Anatomically locked tapered neck rising out of collar */}
+          {neck}
+          {/* Sculpted angular head & face pivoting directly on top of neck */}
           {head}
           {/* Front arm over torso */}
           {drawClothedArm(rs, rh, pd.r.bend, 1, handShapeR, p.customArms?.elbowBendR)}

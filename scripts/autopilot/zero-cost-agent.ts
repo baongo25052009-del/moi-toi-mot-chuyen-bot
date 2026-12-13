@@ -1238,7 +1238,7 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
   const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
     rule_bent:
-      'Thể loại SERIES CHỦ LỰC "THẾ GIỚI LỆCH MỘT LUẬT": Một quy luật đời thường bất ngờ bị bẻ lệch (VD: trọng lực nghiêng 30°, ma sát biến mất 10 phút, đồ càng nhẹ càng nặng, mọi vật rơi chậm 5 giây, tiếng vang biến thành vật rắn...). BỘ 3 NHÂN VẬT CỐ ĐỊNH: 1) "tit" (Tít — tò mò, hay thử mẹo, áo hoodie cam đất #e8943a, tóc spiky nâu #523222, build normal), 2) "may" (Mây — thực tế, hơi cầu toàn, áo len xanh cổ vịt #2f6f73, tóc bob xanh đen #1f2e3a, kính tròn glasses="round", build tall), 3) "nut" (Nút — sinh vật nhỏ mập mạp kỳ quặc species="creature", màu xanh cốm #c8d8b4, accentColor="#e8846b", build kid — luôn hiểu thế giới theo kiểu đồ ăn/giấc ngủ nhưng vô tình cứu bồ bằng hành động!). BẮT BUỘC dùng "light": "diorama_warm" ở đa số cảnh, đặt "worldRule": {"kind": "gravity_tilt"|"gravity_up"|"zero_friction"|"time_freeze"|"bounce_world"|"heavy_light"|"magnet_pull", "triggerAt": 0.4, "angleDeg": 30} ở các cảnh luật bị lệch để đồ vật (ceramic_mug_3d, biscuit_jar_3d, book_stack_3d, chair) TRƯỢT/LẬT/BAY TRƯỚC rồi nhân vật mới mất thăng bằng! Hài duyên dáng từ tính cách & hậu quả, KHÔNG kinh dị, KHÔNG tối om!',
+      'Thể loại SERIES CHỦ LỰC "THẾ GIỚI LỆCH MỘT LUẬT": Một quy luật đời thường bất ngờ bị bẻ lệch (VD: trọng lực nghiêng 30°, ma sát biến mất 10 phút, đồ càng nhẹ càng nặng, mọi vật rơi chậm 5 giây, tiếng vang biến thành vật rắn...). BỘ 3 NHÂN VẬT CỐ ĐỊNH: 1) "tit" (Tít — tò mò, hay thử mẹo, áo hoodie cam #ec7026, tóc messy nâu #5e331c, skin="#fbd9b6", build normal), 2) "may" (Mây — thực tế, hơi cầu toàn, áo khoác jacket xanh cổ vịt #1f6f70, accentColor="#f2ba40", tóc bob xanh đen #173440, glasses="square", skin="#fde0c2", build normal), 3) "nut" (Nút — linh vật đá nhỏ kỳ quặc species="creature", color="#c86c4a", accentColor="#8ea882", build kid — luôn hiểu thế giới theo kiểu đồ ăn/giấc ngủ nhưng vô tình cứu bồ bằng hành động!). BẮT BUỘC dùng "light": "diorama_warm" ở đa số cảnh, đặt "worldRule": {"kind": "gravity_tilt"|"gravity_up"|"zero_friction"|"time_freeze"|"bounce_world"|"heavy_light"|"magnet_pull", "triggerAt": 0.4, "angleDeg": 30} ở các cảnh luật bị lệch để đồ vật (ceramic_mug_3d, biscuit_jar_3d, book_stack_3d, chair) TRƯỢT/LẬT/BAY TRƯỚC rồi nhân vật mới mất thăng bằng! Hài duyên dáng từ tính cách & hậu quả, KHÔNG kinh dị, KHÔNG tối om!',
     history_weird:
       "Thể loại: CHUYỆN CÓ THẬT KỲ DỊ TRONG LỊCH SỬ (phong cách Ricks Clips — những sự kiện có thật ngoài đời khó tin đến mức tưởng bịa: giải đấu kỳ quặc, phát minh điên rồ, vụ lách luật lịch sử, vụ trộm kinh điển, chiến lược thiên tài, sự cố hài hước có thật!). KHÔNG kinh dị, KHÔNG phòng thí nghiệm tối — hãy dùng bối cảnh BAN NGÀY / HOÀNG HÔN tươi sáng, ngoài trời, rực rỡ và kể chuyện duyên dáng, cuốn hút!",
     clever_trick:
@@ -1348,8 +1348,8 @@ ${recentList}
 4. CẤU TRÚC JSON BEANMEN v16 CHUẨN 100%:
    - Các trường gốc được phép: title, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn, gây tò mò (< 85 ký tự, kết thúc bằng "#shorts").
-   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+5%", "music": "${recommendedMusic}".
-   - "shots": 10 hoặc 11 cảnh. Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule.
+   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
+   - "shots": 12 đến 14 cảnh (tổng 235–275 từ tiếng Việt để video đạt 52–62 giây, TUYỆT ĐỐI từ 50 giây trở lên). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -1371,7 +1371,7 @@ ${recentList}
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
    - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "mười giây" — KHÔNG viết chữ số "1904", "200000", "10" trong "say") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh S00 (mở đầu) vào thẳng tình huống hấp dẫn/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi). Mỗi cảnh 1–2 câu "say" ngắn gọn 14–22 từ, khớp 1:1 với hình ảnh đang diễn ra.
+   - Cảnh S00 (mở đầu) vào thẳng tình huống hấp dẫn/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi). Mỗi cảnh 1–2 câu "say" rõ ràng 18–24 từ, khớp 1:1 với hình ảnh đang diễn ra để người xem hiểu ngay mạch truyện.
 
 VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
