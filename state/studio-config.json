@@ -1,6 +1,8 @@
 {
   "enabled": true,
   "mode": "auto_24_7",
+  "productionMode": "continuous_24_7",
+  "targetBufferVideos": 7,
   "videosPerDay": 1,
   "publishSlotsVN": [
     "19:00",
@@ -21,5 +23,5 @@
   "maxDailyRetries": 3,
   "autoCommentAfterPublish": true,
   "queue": [],
-  "updatedAt": "2026-12-13T19:35:00.000Z"
+  "updatedAt": "2026-12-14T05:20:00.000Z"
 }

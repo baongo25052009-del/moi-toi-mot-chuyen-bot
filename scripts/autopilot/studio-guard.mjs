@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Fast (<1s, zero-dependency) 24/24 scheduler guard for GitHub Actions.
-// Decides whether this 4-hour heartbeat needs to render & schedule a new video
-// based on `state/studio-config.json` and `state/published-history.json`.
+// Decides whether this 3-hour 24/24 heartbeat should immediately produce & schedule the next video.
+// Modes:
+// - continuous_24_7 (default): keeps producing every 3-hour cycle 24/24 until `targetBufferVideos`
+//   upcoming scheduled videos are queued on YouTube (or non-stop forever when targetBufferVideos >= 999).
+// - daily_quota: produces `videosPerDay` videos per VN calendar day (auto-retrying on failure).
 
 import fs from "node:fs";
 import path from "node:path";
@@ -51,6 +54,8 @@ export function evaluateGuard({
 } = {}) {
   const cfg = {
     enabled: true,
+    productionMode: "continuous_24_7",
+    targetBufferVideos: 7,
     videosPerDay: 1,
     renderProfile: "balanced_1080p",
     autoRetryOnFail: true,
@@ -63,15 +68,16 @@ export function evaluateGuard({
       ? inputRenderProfile
       : cfg.renderProfile || "balanced_1080p";
 
-  // 1. Manual trigger from Web Studio or GitHub UI -> always run immediately!
+  // 1. Manual trigger from Web Studio -> always run immediately!
   if (eventName === "workflow_dispatch") {
     return {
       should_run: "true",
-      reason: inputCancelId && inputCancelOnly === "true"
-        ? `Hủy lịch video ${inputCancelId} theo yêu cầu từ Web Studio`
-        : inputTopic
-          ? `Chạy ngay theo ý tưởng từ Web Studio: ${inputTopic.slice(0, 60)}`
-          : "Chạy ngay theo lệnh từ Web Studio",
+      reason:
+        inputCancelId && inputCancelOnly === "true"
+          ? `Hủy lịch video ${inputCancelId} theo yêu cầu từ Web Studio`
+          : inputTopic
+            ? `Chạy ngay theo ý tưởng từ Web Studio: ${inputTopic.slice(0, 60)}`
+            : "Chạy ngay theo lệnh từ Web Studio",
       genre: inputGenre || "auto",
       slot: inputSlot || "auto",
       topic: inputTopic || "",
@@ -96,14 +102,14 @@ export function evaluateGuard({
   const entries = Array.isArray(history.entries) ? history.entries : [];
   const todayVN = vnDateKey(now);
   const targetPerDay = Math.max(1, Math.min(3, Number(cfg.videosPerDay) || 1));
+  const targetBuffer = Math.max(1, Number(cfg.targetBufferVideos) || 7);
+  const mode = cfg.productionMode === "daily_quota" ? "daily_quota" : "continuous_24_7";
 
-  // Count real uploaded videos created today (VN calendar day)
   const createdToday = entries.filter((e) => {
     if (!e || !e.videoId || !e.createdAt) return false;
     return vnDateKey(new Date(e.createdAt)) === todayVN;
   }).length;
 
-  // Count upcoming scheduled videos still waiting to go live on YouTube
   const nowMs = now.getTime();
   const upcomingScheduled = entries.filter((e) => {
     if (!e || !e.videoId || !e.scheduledAtUTC) return false;
@@ -116,15 +122,23 @@ export function evaluateGuard({
   const urgentQueueItem = pendingQueue.find((q) => q.priority === "now");
   const nextQueueItem = urgentQueueItem || pendingQueue[0];
 
-  // Decide if a new video is needed right now:
-  // - Urgent queue item waiting -> produce now
-  // - Today's production quota not yet met -> produce now (also serves as automatic retry if an earlier run failed!)
-  // - Zero upcoming videos buffered on YouTube -> produce now so channel never runs dry!
   let shouldRun = false;
   let reason = "";
+
   if (urgentQueueItem) {
     shouldRun = true;
     reason = `Ưu tiên sản xuất ý tưởng từ hàng chờ: ${urgentQueueItem.topic.slice(0, 60)}`;
+  } else if (mode === "continuous_24_7") {
+    if (targetBuffer >= 999) {
+      shouldRun = true;
+      reason = `Chế độ 24/24 chạy liên tục không giới hạn (hiện có ${upcomingScheduled} video chờ lên sóng) — tiếp tục sản xuất`;
+    } else if (upcomingScheduled < targetBuffer) {
+      shouldRun = true;
+      reason = `Chế độ 24/24: kho chờ lên sóng đang có ${upcomingScheduled}/${targetBuffer} video — tự động sản xuất thêm`;
+    } else {
+      shouldRun = false;
+      reason = `Kho hẹn giờ đã đủ ${upcomingScheduled}/${targetBuffer} video — tạm nghỉ chờ đến khi có video công khai`;
+    }
   } else if (createdToday < targetPerDay) {
     shouldRun = true;
     reason = `Chưa đủ chỉ tiêu hôm nay (${createdToday}/${targetPerDay} video ngày ${todayVN}) — tự động sản xuất & hẹn lịch`;
@@ -133,7 +147,7 @@ export function evaluateGuard({
     reason = `Kho hẹn giờ YouTube đang trống (0 video chờ lên sóng) — tự động sản xuất dự phòng`;
   } else {
     shouldRun = false;
-    reason = `Hôm nay đã hoàn thành ${createdToday}/${targetPerDay} video và đang có ${upcomingScheduled} video chờ lên sóng — ngủ chờ lượt kế tiếp`;
+    reason = `Hôm nay đã hoàn thành ${createdToday}/${targetPerDay} video và đang có ${upcomingScheduled} video chờ lên sóng`;
   }
 
   return {

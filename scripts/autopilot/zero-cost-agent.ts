@@ -28,6 +28,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { StorySchema, type AmbienceCue, type Shot, type Story, type Timeline } from "../../src/schema";
 import {
+  BUILDS,
   CAM_ANGLES,
   CAM_SHAKES,
   CAMERA_MOVES,
@@ -35,9 +36,12 @@ import {
   EXPRESSIONS,
   FRAMINGS,
   FX,
+  HAIR,
+  HATS,
   LENS_PRESETS,
   LIGHT_PRESETS,
   MUSIC,
+  OUTFITS,
   POSES,
   PROPS,
   SFX,
@@ -96,6 +100,8 @@ export type StudioQueueItem = {
 export type StudioConfig = {
   enabled: boolean;
   mode?: "auto_24_7" | "manual";
+  productionMode?: "continuous_24_7" | "daily_quota";
+  targetBufferVideos?: number;
   videosPerDay: number;
   publishSlotsVN: string[];
   preferredGenres: Genre[];
@@ -786,6 +792,12 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
         )
       : [];
 
+  const validHair = new Set<string>(HAIR);
+  const validOutfits = new Set<string>(OUTFITS);
+  const validHats = new Set<string>(HATS);
+  const validBuilds = new Set<string>(BUILDS);
+  const validGlasses = new Set<string>(["none", "round", "square", "sunglasses"]);
+
   castEntries.forEach(([id, charObj], idx) => {
     const cleanChar = pickKeys(charObj, CHAR_ALLOWED_KEYS);
     if (typeof cleanChar.color !== "string" || !HEX_COLOR_RE.test(cleanChar.color)) {
@@ -795,6 +807,46 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       if (cleanChar[colorKey] !== undefined && (typeof cleanChar[colorKey] !== "string" || !HEX_COLOR_RE.test(cleanChar[colorKey] as string))) {
         delete cleanChar[colorKey];
       }
+    }
+    if (cleanChar.hair !== undefined) {
+      cleanChar.hair = mapAlias(
+        cleanChar.hair,
+        validHair,
+        { slick: "parted", slicked: "parted", combed: "parted", bald: "none", buzz: "short", wavy: "curly", braids: "ponytail", pigtails: "ponytail", afro: "curly", bobcut: "bob", shaggy: "messy", receding: "old" },
+        "short",
+      );
+    }
+    if (cleanChar.outfit !== undefined) {
+      cleanChar.outfit = mapAlias(
+        cleanChar.outfit,
+        validOutfits,
+        { coat: "jacket", trench: "jacket", trenchcoat: "jacket", blazer: "suit", tuxedo: "suit", sweater: "hoodie", pullover: "hoodie", polo: "shirt", blouse: "shirt", robe: "dress", gown: "dress", armor: "uniform", casual: "tshirt", sporty: "tracksuit", athletic: "tracksuit", vestcoat: "vest", lab: "labcoat" },
+        "shirt",
+      );
+    }
+    if (cleanChar.hat !== undefined) {
+      cleanChar.hat = mapAlias(
+        cleanChar.hat,
+        validHats,
+        { fedora: "bowler", trilby: "bowler", baseball: "cap", baseball_cap: "cap", sunhat: "straw", helmet: "hardhat", beret_hat: "beret", hood: "none", headband: "none", glasses: "none" },
+        "none",
+      );
+    }
+    if (cleanChar.build !== undefined) {
+      cleanChar.build = mapAlias(
+        cleanChar.build,
+        validBuilds,
+        { slim: "skinny", thin: "skinny", slender: "skinny", lean: "skinny", muscular: "big", stocky: "big", bulky: "big", heavy: "big", fat: "big", child: "kid", small: "kid", short: "kid", average: "normal", medium: "normal", lanky: "tall" },
+        "normal",
+      );
+    }
+    if (cleanChar.glasses !== undefined) {
+      cleanChar.glasses = mapAlias(
+        cleanChar.glasses,
+        validGlasses,
+        { oval: "round", wire: "round", reading: "round", rectangular: "square", rectangle: "square", shades: "sunglasses", dark: "sunglasses", aviators: "sunglasses", specs: "round", true: "round", false: "none" },
+        "none",
+      );
     }
     if (cleanChar.species !== undefined && cleanChar.species !== "human" && cleanChar.species !== "creature") {
       delete cleanChar.species;
