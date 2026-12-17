@@ -2248,7 +2248,19 @@ async function main() {
         ? activeQueueItem.slot
         : "auto";
 
-  // Step 0: Post any pending owner comments on previously published videos that are now Public!
+  // Step 0a: Fail-fast YouTube OAuth pre-flight before burning 40-60 min rendering on CI!
+  if (!dryRun && !skipUpload) {
+    const authCheck = await getAccessToken(DEFAULT_CONFIG(REPO_ROOT));
+    if (!authCheck.ok) {
+      throw new Error(
+        `YouTube OAuth đã hết hạn hoặc bị thu hồi (${authCheck.code}: ${authCheck.error}). ` +
+          `Dừng sớm để không lãng phí phút GitHub Actions! ` +
+          `Hãy chuyển Google Cloud OAuth Consent Screen sang chế độ Production (để token không hết hạn sau 7 ngày) rồi cập nhật lại secret YT_REFRESH_TOKEN trong GitHub Repo → Settings → Secrets → Actions.`,
+      );
+    }
+  }
+
+  // Step 0b: Post any pending owner comments on previously published videos that are now Public!
   if (!dryRun && !skipUpload && studioCfg.autoCommentAfterPublish) {
     await postPendingEngagementComments();
   }
