@@ -300,6 +300,9 @@ export const Scene3D: React.FC<{
           );
         })()
       : null;
+    const ar2d = actorRuleMap.get(s.a.id);
+    const spokenNow2d = shot.words.find((w) => clock >= w.start - 0.02 && clock <= w.end + 0.05);
+    const isLeadTalk2d = s.a.talking ?? shot.quote === s.a.id;
     const charEl = (
       <Character
         ch={ch}
@@ -313,7 +316,7 @@ export const Scene3D: React.FC<{
         expression={s.expression}
         exprAge={s.exprAge}
         facing={s.facing}
-        talking={s.a.talking ?? shot.quote === s.a.id}
+        talking={isLeadTalk2d && (shot.words.length === 0 || Boolean(spokenNow2d))}
         t={t}
         frame={frame}
         walking={s.walking}
@@ -326,6 +329,8 @@ export const Scene3D: React.FC<{
         leftHandTarget={eventLeftHandTarget}
         leftHandWeight={eventLeftHandTarget ? ad!.leftHandWeight : undefined}
         softReach={useSoftReach}
+        squashY={ar2d && Math.abs(ar2d.squashY - 1) > 0.002 ? ar2d.squashY : undefined}
+        flailWeight={ar2d && ar2d.flailWeight > 0.01 ? ar2d.flailWeight : undefined}
         light={{
           side: clamp(sunSide + (screen.x < W / 2 ? 0.25 : -0.25), -1, 1),
           color: isNight ? "#ffdca8" : sun.color,

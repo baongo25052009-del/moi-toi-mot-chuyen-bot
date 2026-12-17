@@ -21,7 +21,9 @@ export const VB_BOTTOM = 10;
 export const VB_W = 440;
 const M_PER_UNIT = 1.7 / 362;
 const VIEW_DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
-const PX = VIEW_DPR < 0.75 ? 1.85 : 2.0; // Crisp high-DPI baking for 2D signs/props
+const PX_CHAR = VIEW_DPR < 0.8 ? 1.45 : 1.85; // ~2x supersampled over screen pixels without choking CPU SwiftShader
+const PX_SIGN = 1.9; // Static unlit signs are SVG-cached and only baked once per shot
+const pxFor = (c: BakedCard) => (c.unlit ? PX_SIGN : PX_CHAR);
 
 export type BakedCard = {
   key: string;
@@ -113,9 +115,9 @@ export const CharTextureBaker: React.FC<{
     if (timerRef.current) clearTimeout(timerRef.current);
     const timer = setTimeout(() => {
       if (cancelled) return;
-      console.warn(`[Billboard] bake/paint timeout after 25s on frame ${frame}, releasing`);
+      console.warn(`[Billboard] bake/paint timeout after 45s on frame ${frame}, releasing`);
       releaseForFrame(frame);
-    }, 25000);
+    }, 45000);
     timerRef.current = timer;
 
     const cache = surfaceCacheRef.current;
@@ -124,11 +126,12 @@ export const CharTextureBaker: React.FC<{
         new Promise<[string, THREE.CanvasTexture | null]>((resolve) => {
           const svg = refs.current.get(c.key);
           if (!svg) return resolve([c.key, null]);
+          const px = pxFor(c);
           const vbW = c.vbW ?? VB_W;
           const vbTop = c.vbTop ?? VB_TOP;
           const vbBottom = c.vbBottom ?? VB_BOTTOM;
-          const targetW = Math.round(vbW * PX);
-          const targetH = Math.round((vbTop + vbBottom) * PX);
+          const targetW = Math.round(vbW * px);
+          const targetH = Math.round((vbTop + vbBottom) * px);
           let str: string;
           try {
             str = new XMLSerializer().serializeToString(svg);
@@ -141,7 +144,9 @@ export const CharTextureBaker: React.FC<{
             return resolve([c.key, existing.tex]);
           }
           const img = new Image();
+          const blobUrl = URL.createObjectURL(new Blob([str], { type: "image/svg+xml;charset=utf-8" }));
           img.onload = () => {
+            URL.revokeObjectURL(blobUrl);
             if (cancelled) return resolve([c.key, null]);
             let surface = cache.get(c.key);
             if (!surface || surface.w !== targetW || surface.h !== targetH) {
@@ -152,9 +157,10 @@ export const CharTextureBaker: React.FC<{
               const tex = new THREE.CanvasTexture(cv);
               tex.colorSpace = THREE.SRGBColorSpace;
               tex.anisotropy = 1; // camera-facing billboard is always perpendicular to view ray
-              tex.minFilter = THREE.LinearMipmapLinearFilter;
+              const useMips = Boolean(c.unlit); // signs are static & cached; animated characters skip per-frame CPU mipmap rebuilds
+              tex.minFilter = useMips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
               tex.magFilter = THREE.LinearFilter;
-              tex.generateMipmaps = true;
+              tex.generateMipmaps = useMips;
               surface = { canvas: cv, tex, w: targetW, h: targetH, lastSvg: "" };
               cache.set(c.key, surface);
             }
@@ -166,10 +172,11 @@ export const CharTextureBaker: React.FC<{
             resolve([c.key, surface.tex]);
           };
           img.onerror = (e) => {
+            URL.revokeObjectURL(blobUrl);
             console.warn("[Billboard] image load failed", c.key, e);
             resolve([c.key, null]);
           };
-          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
+          img.src = blobUrl;
         }),
     );
 
@@ -193,6 +200,7 @@ export const CharTextureBaker: React.FC<{
       aria-hidden
     >
       {chars.map((c) => {
+        const px = pxFor(c);
         const vbW = c.vbW ?? VB_W;
         const vbTop = c.vbTop ?? VB_TOP;
         const vbBottom = c.vbBottom ?? VB_BOTTOM;
@@ -203,8 +211,8 @@ export const CharTextureBaker: React.FC<{
               refs.current.set(c.key, el);
             }}
             xmlns="http://www.w3.org/2000/svg"
-            width={Math.round(vbW * PX)}
-            height={Math.round((vbTop + vbBottom) * PX)}
+            width={Math.round(vbW * px)}
+            height={Math.round((vbTop + vbBottom) * px)}
             viewBox={`-${vbW / 2} -${vbTop} ${vbW} ${vbTop + vbBottom}`}
           >
             {c.node}

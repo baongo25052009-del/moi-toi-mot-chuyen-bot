@@ -143,6 +143,7 @@ async function main() {
         const chunkT0 = Date.now();
         let nextLogFrame = 100;
         try {
+          const attemptConc = attempt > 1 ? 1 : conc;
           await renderMedia({
             composition,
             serveUrl,
@@ -155,8 +156,8 @@ async function main() {
             browserExecutable,
             scale,
             crf: 18,
-            timeoutInMilliseconds: 90000,
-            concurrency: conc,
+            timeoutInMilliseconds: 150000,
+            concurrency: attemptConc,
             onProgress: ({ renderedFrames }) => {
               if (renderedFrames >= nextLogFrame || (renderedFrames === expected && nextLogFrame <= expected)) {
                 const elapsedSec = (Date.now() - chunkT0) / 1000;

@@ -1,5 +1,5 @@
 import React from "react";
-import { INK, clamp, easeOut, hashStr, mix, shade } from "../theme";
+import { INK, clamp, easeOut, hashStr, lerp, mix, shade } from "../theme";
 import { FONT } from "../font";
 import type { Character as CharDef } from "../schema";
 import { Face, type Expression, type FaceOverride } from "./faces";
@@ -75,6 +75,7 @@ export type CharacterProps = {
   headTiltOverride?: number;
   bodyDropOverride?: number;
   squashY?: number;
+  flailWeight?: number;
   glassesTilt?: number;
   hoodieStretchTarget?: Vec;
   hoodieStretchAmt?: number;
@@ -82,6 +83,34 @@ export type CharacterProps = {
   hairFlatten?: number;
   earTilt?: number;
 };
+
+const UPWARD_POP_POSES = new Set([
+  "shockJump", "cheer", "armsUp", "jawDrop", "pointUp", "accuse", "punch", "kick", "wave", "hero", "holdUp", "levitate", "flySuper",
+]);
+const WEIGHTY_SQUASH_POSES = new Set([
+  "collapse", "cower", "crouchPick", "examineFloor", "sit", "sitLow", "facepalm", "slapForehead", "dodge", "bow",
+]);
+const INTENSE_POP_EXPRS = new Set(["shocked", "mindBlown", "terrified", "furious", "laugh", "starstruck"]);
+
+function proceduralSquashY(pose: Pose, poseT: number | undefined, expression: Expression, exprAge: number | undefined, walking: number, walkPhase: number): number {
+  let sq = 1;
+  const pt = poseT ?? 1;
+  if (pt >= 0 && pt < 1.35) {
+    const u = clamp(pt / 1.35);
+    const wave = Math.sin(u * Math.PI) * Math.exp(-u * 1.45);
+    if (UPWARD_POP_POSES.has(pose)) sq *= 1 + 0.095 * wave;
+    else if (WEIGHTY_SQUASH_POSES.has(pose)) sq *= 1 - 0.085 * wave;
+    else sq *= 1 + 0.032 * wave;
+  }
+  if (exprAge !== undefined && exprAge >= 0 && exprAge < 10 && INTENSE_POP_EXPRS.has(expression)) {
+    const eu = exprAge / 10;
+    sq *= 1 + 0.042 * Math.sin(eu * Math.PI);
+  }
+  if (walking > 0.1) {
+    sq *= 1 + Math.sin(walkPhase * 2) * (walking > 1.2 ? 0.034 : 0.018);
+  }
+  return clamp(sq, 0.84, 1.18);
+}
 
 /** Sleek tapered stylized streetwear/jacket torso silhouette (sloped shoulders + natural waist — NEVER a boxy slab or bean!) */
 const bodyPath = (w: number, yT: number, yB: number, flare = 0) => {
@@ -207,18 +236,80 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
   const terraLo = shade(baseTerra, -0.24);
   const mossHi = shade(moss, 0.18);
   const mossLo = shade(moss, -0.22);
+  const walking = p.walking ?? (p.pose === "walk" ? 1 : p.pose === "run" || p.pose === "sprintRace" ? 1.8 : 0);
+  const walkPhase = p.walkDist !== undefined && walking > 0.05
+    ? (p.walkDist / 0.72) * Math.PI * 2 + seed * 10
+    : t * Math.PI * 2 * (walking > 1.2 ? 3.0 : 2.1) + seed * 10;
   const blink = p.faceOverride?.blink ?? ((frame + Math.floor(seed * 170)) % 108 < 4);
-  const bob = Math.sin(t * 2.6 + seed * 5) * 3;
-  const sqY = p.squashY ?? 1;
+  const hopBob = walking > 0.05
+    ? -Math.abs(Math.sin(walkPhase)) * (walking > 1.2 ? 15 : 9)
+    : p.pose === "cheer" || p.pose === "shockJump"
+      ? -Math.abs(Math.sin(t * 9.5)) * 16
+      : p.pose === "dance"
+        ? -Math.abs(Math.sin(t * 7.5)) * 11
+        : Math.sin(t * 2.6 + seed * 5) * 3;
+  const bob = hopBob;
+  const autoSq = proceduralSquashY(p.pose, p.poseT, p.expression, p.exprAge, walking, walkPhase);
+  const sqY = p.squashY !== undefined ? p.squashY : autoSq;
   const sqX = 1 / Math.sqrt(Math.max(0.75, sqY));
-  const earT = p.earTilt ?? Math.sin(t * 2.2) * 4;
-  const tailWag = Math.sin(t * (p.faceOverride?.innocent ? 14 : 4.5)) * (p.faceOverride?.innocent ? 18 : 6);
+  const flail = clamp(p.flailWeight ?? 0);
 
-  // Articulated chunky stone paws (can reach exact world-projected button coordinates!)
+  // Emotion-reactive crystal ears & brass lug-nut tail
+  const exprEarBias =
+    p.expression === "shocked" || p.expression === "surprised" || p.expression === "mindBlown" || p.expression === "starstruck"
+      ? -12
+      : p.expression === "sad" || p.expression === "scared" || p.expression === "worried" || p.expression === "terrified"
+        ? 16
+        : p.expression === "angry" || p.expression === "furious"
+          ? 20
+          : 0;
+  const earT = p.earTilt ?? (exprEarBias + Math.sin(t * (walking > 0.1 ? 8 : 2.4)) * (walking > 0.1 ? 7 : 4));
+  const happyTail = p.faceOverride?.innocent || p.expression === "happy" || p.expression === "grin" || p.expression === "laugh" || p.expression === "starstruck";
+  const tailWag = Math.sin(t * (happyTail ? 14 : flail > 0.2 ? 18 : 4.5)) * (happyTail ? 18 : flail > 0.2 ? 22 : 6);
+  const talkVal = p.talking
+    ? clamp(0.5 + 0.45 * Math.sin(t * 2 * Math.PI * 6.8 + seed * 5) + 0.2 * Math.sin(t * 27))
+    : 0;
+  const bodyTilt = p.bodyTiltOverride ?? (
+    walking > 0.1
+      ? Math.sin(walkPhase) * (walking > 1.2 ? 8 : 5)
+      : p.pose === "dodge" || p.pose === "fall"
+        ? -14
+        : p.pose === "sneak" || p.pose === "inspect"
+          ? 9
+          : Math.sin(t * 1.9 + seed * 4) * 1.6
+  );
+
+  // Articulated chunky stone paws (pose-driven + RulePhysics flail + exact world-projected IK targets!)
   const lSh: Vec = [-58, -104 + bob];
   const rSh: Vec = [58, -104 + bob];
-  const lh: Vec = p.customArms?.lh ?? p.leftHandTarget ?? [-74, -56 + bob];
-  const rh: Vec = p.customArms?.rh ?? p.handTarget ?? [74, -56 + bob];
+  const swingPaw = walking > 0.05 ? Math.sin(walkPhase) * 20 : 0;
+  let defaultLh: Vec = [-74 - swingPaw * 0.4, -56 + bob - Math.max(0, swingPaw) * 0.7];
+  let defaultRh: Vec = [74 + swingPaw * 0.4, -56 + bob - Math.max(0, -swingPaw) * 0.7];
+  if (p.pose === "shockJump" || p.pose === "armsUp" || p.pose === "cheer" || p.pose === "fall") {
+    const waveY = Math.sin(t * 12 + seed) * 12;
+    defaultLh = [-84, -158 + bob + waveY];
+    defaultRh = [84, -158 + bob - waveY];
+  } else if (p.pose === "point" || p.pose === "pointUp" || p.pose === "accuse") {
+    defaultLh = [-72, -62 + bob];
+    defaultRh = [96, p.pose === "pointUp" ? -162 + bob : -112 + bob];
+  } else if (p.pose === "facepalm" || p.pose === "slapForehead" || p.pose === "cower") {
+    defaultLh = [-34, -138 + bob];
+    defaultRh = [34, -138 + bob];
+  } else if (p.pose === "dance" || p.pose === "laughBelly") {
+    defaultLh = [-78, -108 + bob + Math.sin(t * 10) * 22];
+    defaultRh = [78, -108 + bob - Math.sin(t * 10) * 22];
+  } else if (p.pose === "talk" || p.talking) {
+    defaultRh = [82, -96 + bob + Math.sin(t * 8 + seed) * 12];
+  }
+  if (flail > 0.05) {
+    const fWave = Math.sin(t * 20 + seed * 4) * 32 * flail;
+    defaultLh = [lerp(defaultLh[0], -86, flail), lerp(defaultLh[1], -150 + bob + fWave, flail)];
+    defaultRh = [lerp(defaultRh[0], 86, flail), lerp(defaultRh[1], -150 + bob - fWave, flail)];
+  }
+  const lh: Vec = p.customArms?.lh ?? p.leftHandTarget ?? defaultLh;
+  const rh: Vec = p.customArms?.rh ?? p.handTarget ?? defaultRh;
+  const legLiftL = walking > 0.05 ? Math.max(0, Math.sin(walkPhase)) * 15 : 0;
+  const legLiftR = walking > 0.05 ? Math.max(0, -Math.sin(walkPhase)) * 15 : 0;
 
   const drawStoneArm = (sh: Vec, hand: Vec, side: number) => {
     const mid = solveJoint2Bone(sh, hand, 36, 36, side);
@@ -242,7 +333,7 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
   return (
     <g transform={`scale(${mirror} 1)`}>
       <ellipse cx={0} cy={2} rx={68} ry={10} fill="rgba(22,14,30,0.22)" />
-      <g transform={`scale(${sqX} ${sqY}) rotate(${p.bodyTiltOverride ?? 0} 0 -60)`}>
+      <g transform={`scale(${sqX} ${sqY}) rotate(${bodyTilt} 0 -60)`}>
         {/* Signature Brass Hexagonal Lug-Nut Tail! */}
         <g transform={`translate(-60 -52) rotate(${-18 + tailWag})`}>
           <line x1={0} y1={0} x2={-42} y2={-16} stroke={INK} strokeWidth={12} strokeLinecap="round" />
@@ -256,10 +347,14 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
         {/* Back stone arm (moves in front of torso when folded symmetrically under chin!) */}
         {!(p.faceOverride?.innocent || lh[0] > -46) && drawStoneArm(lSh, lh, -1)}
 
-        {/* Stubby faceted stone legs */}
-        <polygon points="-44,-44 -16,-44 -14,-2 -46,-2" fill={terraLo} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
-        <polygon points="16,-44 44,-44 46,-2 14,-2" fill={baseTerra} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
-        <polygon points="20,-24 44,-24 45,-2 16,-2" fill={mossLo} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        {/* Stubby faceted stone legs with waddle/hop lift */}
+        <g transform={legLiftL > 0.1 ? `translate(0 ${-legLiftL.toFixed(1)})` : undefined}>
+          <polygon points="-44,-44 -16,-44 -14,-2 -46,-2" fill={terraLo} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+        </g>
+        <g transform={legLiftR > 0.1 ? `translate(0 ${-legLiftR.toFixed(1)})` : undefined}>
+          <polygon points="16,-44 44,-44 46,-2 14,-2" fill={baseTerra} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+          <polygon points="20,-24 44,-24 45,-2 16,-2" fill={mossLo} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        </g>
 
         {/* Faceted polygonal stone torso */}
         <g transform={`translate(0 ${bob})`}>
@@ -277,7 +372,7 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
         </g>
 
         {/* Chiseled Faceted Head (Angular Hexagon — ZERO round ball!) */}
-        <g transform={`translate(0 ${-168 + bob}) rotate(${p.headTiltOverride ?? 0})`}>
+        <g transform={`translate(0 ${-168 + bob}) rotate(${p.headTiltOverride ?? (p.talking ? Math.sin(t * 9 + seed) * 3 : 0)})`}>
           {/* Faceted crystal-stone angular ears */}
           <g transform={`translate(-46 -50) rotate(${-22 - earT})`}>
             <polygon points="-14,16 -24,-42 2,-64 22,-32 14,16" fill={baseTerra} stroke={INK} strokeWidth={5.6} strokeLinejoin="round" />
@@ -308,7 +403,7 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
             <Face
               expression={p.expression}
               blink={blink}
-              talk={0}
+              talk={talkVal}
               look={look * 0.5}
               t={t}
               irisColor={INK}
@@ -388,7 +483,8 @@ export const Character: React.FC<CharacterProps> = (p) => {
                               : p.pose === "brawlFight"
                                 ? Math.abs(Math.sin(t * 11.5 + seed * 3)) * 8
                                 : 0;
-  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob;
+  const talkLift = p.talking && !p.seated ? Math.max(0, Math.sin(t * 10.5 + seed * 4)) * 2.6 : 0;
+  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob + talkLift;
 
   const leg = b.leg;
   const drop = p.bodyDropOverride ?? pd.drop;
@@ -423,8 +519,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
     softReach: p.softReach,
     talking: p.talking,
   });
-  const lh: Vec = p.customArms?.lh ?? rig.leftRaw;
-  const rh: Vec = p.customArms?.rh ?? rig.handRaw;
+  const flail = clamp(p.flailWeight ?? 0);
+  const flailWave = flail > 0.04 ? Math.sin(t * 19 + seed * 5) * 28 * flail : 0;
+  const rawLh: Vec = p.customArms?.lh ?? rig.leftRaw;
+  const rawRh: Vec = p.customArms?.rh ?? rig.handRaw;
+  const lh: Vec = flail > 0.04 && !p.customArms?.lh && !p.leftHandTarget
+    ? [lerp(rawLh[0], -sx - 66, flail), lerp(rawLh[1], shoulderY - 58 + flailWave, flail)]
+    : rawLh;
+  const rh: Vec = flail > 0.04 && !p.customArms?.rh && !p.handTarget
+    ? [lerp(rawRh[0], sx + 66, flail), lerp(rawRh[1], shoulderY - 58 - flailWave, flail)]
+    : rawRh;
   const ls: Vec = [-sx, shoulderY];
   const rs: Vec = [sx, shoulderY];
 
@@ -654,7 +758,14 @@ export const Character: React.FC<CharacterProps> = (p) => {
         look={look}
         t={t}
         irisColor={irisHex}
-        override={p.faceOverride}
+        override={
+          p.faceOverride ??
+          (p.expression === "furious"
+            ? { angerVein: true }
+            : (p.expression === "worried" || p.expression === "scared" || p.expression === "terrified") && p.exprAge !== undefined && p.exprAge < 24
+              ? { sweat: true }
+              : undefined)
+        }
       />
       {ch.mustache && (
         <path d={`M ${look * 14 - 22} 25 q 10 -10 22 -2 q 12 -8 22 2 q -10 10 -22 0 q -12 10 -22 0 Z`} fill={mix(ch.hairColor, INK, 0.3)} stroke={INK} strokeWidth={3} />
@@ -740,14 +851,21 @@ export const Character: React.FC<CharacterProps> = (p) => {
 
   const lieRot = (p.pose === "lie" || p.pose === "liePull") ? -90 : 0;
   const heldPos: Vec = rig.held;
-  const sqY = p.squashY ?? 1;
+  // Preserve exact contact geometry when an IK handTarget or carried pole is active; add lively squash-and-stretch everywhere else!
+  const allowAutoSq = !p.handTarget && !p.leftHandTarget && p.pose !== "hammer" && p.pose !== "carryPole";
+  const autoSq = allowAutoSq ? proceduralSquashY(p.pose, p.poseT, p.expression, p.exprAge, walking, phase) : 1;
+  const sqY = p.squashY !== undefined ? p.squashY : autoSq;
   const sqX = 1 / Math.sqrt(Math.max(0.75, sqY));
+  const fearTrembleX =
+    allowAutoSq && (p.expression === "terrified" || p.pose === "shiver")
+      ? Math.sin(t * 46 + seed * 7) * 2.1
+      : 0;
 
-  const handShapeL: HandShape2D = p.customArms?.handShapeL ?? (p.pose === "hold" || p.pose === "holdHandle" ? "grip" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : "relaxed");
-  const handShapeR: HandShape2D = p.customArms?.handShapeR ?? (p.held || p.pose === "hold" || p.pose === "holdHandle" || p.pose === "grabCollar" ? "grip" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : p.pose === "reach" ? "open" : "relaxed");
+  const handShapeL: HandShape2D = p.customArms?.handShapeL ?? (p.pose === "hold" || p.pose === "holdHandle" ? "grip" : p.pose === "fall" || p.pose === "shockJump" || flail > 0.2 ? "splay" : "relaxed");
+  const handShapeR: HandShape2D = p.customArms?.handShapeR ?? (p.held || p.pose === "hold" || p.pose === "holdHandle" || p.pose === "grabCollar" ? "grip" : p.pose === "fall" || p.pose === "shockJump" || flail > 0.2 ? "splay" : p.pose === "reach" ? "open" : "relaxed");
 
   return (
-    <g transform={lieRot ? `translate(0 -60) rotate(${lieRot})` : undefined}>
+    <g transform={lieRot ? `translate(0 -60) rotate(${lieRot})` : fearTrembleX ? `translate(${fearTrembleX.toFixed(1)} 0)` : undefined}>
       <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.65} ry={lieRot ? 180 : 9} fill="rgba(22,14,30,0.16)" />
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
         {/* Articulated legs rendered OUTSIDE torso tilt so planted boots NEVER clip into the ground! */}

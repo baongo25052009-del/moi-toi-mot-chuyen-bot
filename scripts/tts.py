@@ -73,8 +73,8 @@ def synthesize_vieneu(text: str, voice_name: str, rate: str, out_mp3: str):
     if not lines:
         lines = [text.strip()]
 
-    # Natural breathing pause between shots (in raw seconds before tempo scaling)
-    shot_gap_sec = 0.24
+    # Crisp viral Shorts breathing pause between shots (zero dead air, still natural)
+    shot_gap_sec = 0.14
     raw_chunks = []
     # Track exact active speech span for every shot so words.json locks to real spoken boundaries!
     shot_spans = []  # (line_text, speech_start_sec, speech_end_sec)

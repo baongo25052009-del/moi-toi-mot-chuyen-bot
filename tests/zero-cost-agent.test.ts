@@ -17,7 +17,9 @@ import {
   buildDirectorPrompt,
   buildFallbackShortFromBank,
   buildUploadMetadata,
+  extractOwnerComment,
   formatValidationError,
+  listFallbackCandidates,
   normalizeRawAiStory,
   pickNextGenre,
   pickSmartPeakSlotVN,
@@ -294,6 +296,69 @@ test("zero-cost-agent: buildUploadMetadata preserves live 13-char YouTube PL pla
   assert.deepEqual(horrorMeta.playlistIds, [live.horror, live.shorts]);
   const badMeta = buildUploadMetadata(nh06, "scifi", "Bình luận test", { whatif: "invalid", shorts: "" });
   assert.deepEqual(badMeta.playlistIds, []);
+  assert.ok(scifiMeta.description.includes("?sub_confirmation=1"), "Description should include 1-tap subscribe confirmation link");
 });
+
+test("zero-cost-agent: v22 auto-repairs seated beat breaks, prop clipping overlap, all-act crush leaks, and bespoke ownerComment", () => {
+  const repaired = StorySchema.parse(
+    normalizeRawAiStory(
+      {
+        title: "Chủ Quán Ra Luật Lạ Và Pha Phản Đòn #shorts",
+        ownerComment: "Nếu gặp ông chủ quán này bạn chọn lách luật (A) hay bỏ về (B)? 👇",
+        format: "9:16",
+        cleanMode: true,
+        music: "upbeat",
+        cast: {
+          minh: { name: "Minh", color: "#2563eb", outfit: "hoodie", hair: "spiky", hairColor: "#111827" },
+        },
+        shots: [
+          {
+            say: "Minh đang ngồi uống cà phê thì nghe hóa đơn một tỷ.",
+            location: "open_world_cafe",
+            light: "diorama_warm",
+            grade: "warm",
+            framing: "medium",
+            camera: "pushIn",
+            quote: "minh",
+            actors: [{ id: "minh", x: 0.45, z: 0.5, pose: "sit", seated: true, expression: "neutral", facing: "right" }],
+            props: [{ id: "desk1", type: "table", x: 0.46, z: 0.52 }],
+            beats: [{ at: "nghe", actor: "minh", pose: "shockJump", expression: "shocked" }],
+          },
+        ],
+      },
+      "clever_trick",
+    ),
+  );
+  assert.equal(repaired.shots[0].beats[0].pose, "jawDrop", "Seated actor beat must not break into standing shockJump");
+  assert.equal(repaired.shots[0].actors[0].talking, true, "Quoted speaker must auto-enable talking lip-sync");
+  const dx = Math.abs(repaired.shots[0].props[0].x - repaired.shots[0].actors[0].x);
+  const dz = Math.abs(repaired.shots[0].props[0].z - repaired.shots[0].actors[0].z);
+  assert.ok(dx >= 0.17 || dz >= 0.16, `Overlapping prop must be separated from actor (got dx=${dx}, dz=${dz})`);
+
+  // Ensure E031 (which mentions Crush in climax) is strictly blocked from fallback candidates
+  const candidates = listFallbackCandidates("history_weird", { entries: [] });
+  assert.ok(!candidates.some((ep) => ep.id === "E031"), "E031 mentions Crush in climax and must be excluded from fallback");
+  for (const ep of candidates) {
+    const story = buildFallbackShortFromBank(ep);
+    for (const s of story.shots) {
+      assert.ok(!s.actors.some((a) => a.pose === "blushShy" || a.expression === "love"), `Fallback ${ep.id} must not use blushShy/love`);
+    }
+  }
+
+  // Custom ownerComment extraction accepts genuine story question and rejects crush/URL spam
+  assert.equal(
+    extractOwnerComment({ ownerComment: "Nếu gặp luật này bạn chọn A hay B? 👇" }, "rule_bent"),
+    "Nếu gặp luật này bạn chọn A hay B? 👇",
+  );
+  assert.ok(
+    !extractOwnerComment({ ownerComment: "Bấm link https://spam.example ngay!" }, "rule_bent").includes("spam.example"),
+    "Must reject URL spam in ownerComment",
+  );
+  assert.ok(
+    !extractOwnerComment({ ownerComment: "Bạn có thích Crush của mình không?" }, "rule_bent").includes("Crush"),
+    "Must reject crush content in ownerComment",
+  );
+});
+
 
 
