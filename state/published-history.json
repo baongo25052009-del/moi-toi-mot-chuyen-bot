@@ -73,6 +73,21 @@
       "commentPosted": true,
       "createdAt": "2026-12-13T21:56:57.307Z",
       "commentId": "UgwIbWDyS2qLffg2usB4AaABAg"
+    },
+    {
+      "id": "auto-2026-12-18-1797530411504",
+      "slug": "th-m-t-s-1-th-gi-i-u-k-n-i-d-i-ho-n-h-o-nh-t-shorts",
+      "title": "Thám Tử Số 1 Thế Giới Đấu Kẻ Nói Dối Hoàn Hảo Nhất! #shorts",
+      "genre": "clever_trick",
+      "source": "script-bank-100",
+      "episodeId": "E054",
+      "storyPath": "stories/auto-2026-12-18-th-m-t-s-1-th-gi-i-u-k-n-i-d-i-h.json",
+      "videoId": "kFOWoS5K1J4",
+      "scheduledAtUTC": "2026-12-18T13:30:00Z",
+      "scheduledAtVN": "2026-12-18T20:30:00+07:00",
+      "pendingComment": "Bạn tự tin mình đoán ra cú bẫy của Thám tử trước khi kết tập không? Comment A (Đoán ra) hay B (Bị lừa)! 👇",
+      "commentPosted": false,
+      "createdAt": "2026-12-17T18:00:11.504Z"
     }
   ]
 }

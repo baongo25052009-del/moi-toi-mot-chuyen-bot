@@ -1,0 +1,397 @@
+{
+  "title": "Thám Tử Số 1 Thế Giới Đấu Kẻ Nói Dối Hoàn Hảo Nhất! #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#e2e8f0",
+      "outfit": "suit",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "square",
+      "build": "normal",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng viên kim cương trăm tỷ biến mất khỏi phòng khóa kín và nghi phạm duy nhất là Trùm Nói Dối chưa từng bị máy phát hiện nói dối bắt bài một lần nào — còn bạn là Thám Tử số 1 thế giới!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "noir",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "inspect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "spotlightScan",
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "chưa",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "click",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Bạn hỏi mười câu cực hóc búa: nhịp tim hắn vẫn đều tăm tắp sáu mươi nhịp, ánh mắt không hề chớp, lời khai khớp từng giây từng phút như một cuốn sách giáo khoa!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "noir",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "spotlightScan"
+      ],
+      "beats": [
+        {
+          "at": "mươi",
+          "actor": "crush",
+          "pose": "point",
+          "expression": "cool",
+          "sfx": "click"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "whipRight",
+      "quote": "ban"
+    },
+    {
+      "say": "Cả phòng xử án tưởng hắn sắp được thả tự do vì không tìm ra một sai sót nào — bất ngờ bạn đập mạnh hồ sơ xuống bàn mỉm cười: Chính sự hoàn hảo một trăm phần trăm của anh là bằng chứng!",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "spotlightScan",
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "bạn",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban"
+    },
+    {
+      "say": "Bạn hỏi bâng quơ: 'Lúc tám giờ tối anh có thấy bảo vệ mặc áo khoác ĐỎ đi ngang không?' — Hắn tự tin đáp ngay: 'Không hề, tôi thấy anh ta mặc áo XANH!'",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "noir",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "crossed",
+          "expression": "scheming",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "ngang",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "matchCut",
+      "quote": "ban"
+    },
+    {
+      "say": "Cả phòng ồ lên chấn động: sự thật là tám giờ tối hôm đó KHÔNG HỀ CÓ bảo vệ nào đi ngang cả — chỉ có người thực sự đứng trong căn phòng tối nhìn qua khe cửa lúc bảy giờ mới thấy chiếc áo xanh đó!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "spotlightScan",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "cả",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "quote": "ban"
+    },
+    {
+      "say": "Trùm Nói Dối cứng họng lần đầu tiên trong đời! Bạn có nhận ra cái bẫy câu hỏi này không? Comment phe Thám tử (A) hay Trùm dối (B) nhé!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "nhận",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "suspense"
+        }
+      ],
+      "sfx": [
+        "suspense",
+        "click"
+      ],
+      "transition": "cut"
+    }
+  ]
+}
