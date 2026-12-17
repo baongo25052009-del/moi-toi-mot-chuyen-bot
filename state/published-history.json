@@ -54,8 +54,9 @@
       "scheduledAtUTC": "2026-12-14T12:00:00Z",
       "scheduledAtVN": "2026-12-14T19:00:00+07:00",
       "pendingComment": "Nếu quy luật này bị lệch thật ngoài đời, bạn sẽ tận dụng giống Tít, cố sửa giống Mây hay cứ kệ như Nút?! 😂 Gợi ý quy luật tập sau bên dưới nhé! 👇",
-      "commentPosted": false,
-      "createdAt": "2026-12-13T07:45:56.815Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-13T07:45:56.815Z",
+      "commentId": "UgzPTFfe8Okbmp_bkwB4AaABAg"
     },
     {
       "id": "auto-2026-12-15-1797199017307",
@@ -69,8 +70,9 @@
       "scheduledAtUTC": "2026-12-15T12:00:00Z",
       "scheduledAtVN": "2026-12-15T19:00:00+07:00",
       "pendingComment": "Nếu thở dưới nước mãi mãi, bạn đi tìm kho báu Titanic (A) hay xây nhà dưới đáy biển sống luôn (B)? Comment! 👇",
-      "commentPosted": false,
-      "createdAt": "2026-12-13T21:56:57.307Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-13T21:56:57.307Z",
+      "commentId": "UgwIbWDyS2qLffg2usB4AaABAg"
     }
   ]
 }
