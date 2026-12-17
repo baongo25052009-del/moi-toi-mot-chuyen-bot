@@ -107,9 +107,9 @@
   {
    "use": "vietnam_shophouse",
    "at": [
-    -6.4,
+    -10.2,
     0,
-    4.5
+    -23.5
    ],
    "turn": 90,
    "color": "#c89078"
@@ -137,9 +137,9 @@
   {
    "use": "vietnam_shophouse",
    "at": [
-    6.4,
+    10.2,
     0,
-    4.5
+    -23.5
    ],
    "turn": -90,
    "color": "#d4a674"
@@ -302,17 +302,17 @@
   {
    "use": "motorbike",
    "at": [
-    0.15,
-    0,
-    -14
+    -11,
+    0.02,
+    -14.8
    ],
    "turn": 0,
    "color": "#e03838",
    "anim": {
-    "kind": "slideZ",
-    "dz": 26,
+    "kind": "slideX",
+    "dx": 22,
     "t0": 0,
-    "t1": 7.5,
+    "t1": 6.4,
     "loop": true
    }
   },

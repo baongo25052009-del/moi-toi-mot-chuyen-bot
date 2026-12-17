@@ -783,7 +783,8 @@ const profileFor = (pattern?: string, isGlass?: boolean): MatProfile => {
 };
 
 const materialOf = (p: Part, color: string, doubleSided: boolean, land = false): THREE.Material => {
-  const facets = p.flat ?? (p.rock !== undefined || p.blob !== undefined || (p.cone !== undefined && (p.seg ?? 24) < 14));
+  // Smooth sculptural shading on organic foliage blobs; keep crisp facets on chiseled rocks & low-seg cones only
+  const facets = p.flat ?? (p.rock !== undefined || (p.cone !== undefined && (p.seg ?? 24) < 14));
   const map = p.sign ? signTexture(p.text ?? "", color, p.textColor ?? "#22160e", p.sign[0], p.sign[1]) : p.pattern ? patternTexture(p.pattern, p.tile ?? 1) : null;
   const bumpMap = !p.sign && !p.glow && p.pattern ? patternBumpTexture(p.pattern, p.tile ?? 1) : null;
   const isWater = p.pattern === "water";

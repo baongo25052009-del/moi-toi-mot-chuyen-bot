@@ -36,31 +36,31 @@ export type LightName =
 
 export const LIGHTS: Record<LightName, LightPreset> = {
   day: {
-    // Crisp Ghibli sunlit day: warm creamy sun key + azure-violet shadow depth + gentle sunlit horizon haze
+    // Crisp sunlit cinema daylight: warm natural sun key + clean cool-slate shadow depth (no muddy purple sidewalks)
     az: 75, el: 48,
-    lit: [1.52, 1.46, 1.32], shade: [0.34, 0.39, 0.56], lift: [0.048, 0.064, 0.125], lambert: 0.36, sideK: 0.84, term: 0.22,
-    rimCol: [1.0, 0.96, 0.84], rimStr: 0.34,
-    atmoCol: [0.58, 0.74, 0.96], atmoSunCol: [1.0, 0.94, 0.78], atmoNear: 18, atmoFar: 135, atmoStr: 0.42,
-    wet: 0.12, specBoost: 1.0,
-    charTint: [1.0, 0.98, 0.96], charShade: 0.91, charGrad: 0.07, bodyGrad: 0.15, sideTint: [0.90, 0.92, 0.99],
-    charRimCol: [1.0, 0.96, 0.82], charRimStr: 0.34,
-    blob: [0.58, 0.56, 0.62], actorShadow: false,
+    lit: [1.46, 1.42, 1.32], shade: [0.44, 0.48, 0.58], lift: [0.026, 0.034, 0.062], lambert: 0.38, sideK: 0.86, term: 0.24,
+    rimCol: [1.0, 0.96, 0.84], rimStr: 0.32,
+    atmoCol: [0.62, 0.76, 0.94], atmoSunCol: [1.0, 0.95, 0.82], atmoNear: 22, atmoFar: 145, atmoStr: 0.36,
+    wet: 0.10, specBoost: 1.0,
+    charTint: [1.0, 0.99, 0.97], charShade: 0.92, charGrad: 0.06, bodyGrad: 0.13, sideTint: [0.92, 0.94, 0.99],
+    charRimCol: [1.0, 0.96, 0.84], charRimStr: 0.32,
+    blob: [0.56, 0.56, 0.60], actorShadow: false,
     top: "#2f74d8", hor: "#c0daf8", skyCurve: [0.0, 0.5, 0.6], fog: "#b6d2f2", fogNear: 28, fogFar: 280, sunDisc: "#fff7dc",
     sunCol: "#fff3dd", sunI: 2.9, sky: "#dcecff", ground: "#b89c78", hemiI: 0.55,
     bias: -0.00025, normalBias: 0.015,
   },
   golden: {
-    // Rich Makoto Shinkai golden hour: honey-amber sunbeams vs deep lavender-indigo shadows & blazing horizon rim
-    az: 6, el: 9,
-    lit: [1.56, 0.94, 0.50], shade: [0.25, 0.23, 0.44], lift: [0.055, 0.052, 0.145], lambert: 0.35, sideK: 0.82, term: 0.15,
-    rimCol: [1.0, 0.74, 0.38], rimStr: 0.54,
-    atmoCol: [0.92, 0.62, 0.50], atmoSunCol: [1.0, 0.82, 0.46], atmoNear: 14, atmoFar: 115, atmoStr: 0.52,
-    wet: 0.22, specBoost: 1.25,
-    charTint: [1.0, 0.93, 0.83], charShade: 0.89, charGrad: 0.08, bodyGrad: 0.18, sideTint: [0.86, 0.82, 0.97],
-    charRimCol: [1.0, 0.78, 0.42], charRimStr: 0.46,
-    blob: [0.72, 0.70, 0.9], actorShadow: true,
+    // Rich Makoto Shinkai golden hour: warm honey-amber sunbeams vs clean slate-violet shadows (no heavy purple floor wash!)
+    az: 18, el: 16,
+    lit: [1.48, 1.06, 0.68], shade: [0.36, 0.36, 0.48], lift: [0.028, 0.026, 0.058], lambert: 0.36, sideK: 0.84, term: 0.18,
+    rimCol: [1.0, 0.80, 0.48], rimStr: 0.48,
+    atmoCol: [0.90, 0.68, 0.56], atmoSunCol: [1.0, 0.86, 0.56], atmoNear: 18, atmoFar: 125, atmoStr: 0.42,
+    wet: 0.18, specBoost: 1.18,
+    charTint: [1.0, 0.95, 0.88], charShade: 0.90, charGrad: 0.07, bodyGrad: 0.15, sideTint: [0.90, 0.88, 0.97],
+    charRimCol: [1.0, 0.82, 0.50], charRimStr: 0.42,
+    blob: [0.64, 0.62, 0.74], actorShadow: true,
     top: "#5c4388", hor: "#ffc97c", skyCurve: [0.05, 0.6, 1.0], fog: "#f0ad7e", fogNear: 42, fogFar: 320, sunDisc: "#ffd69e",
-    sunCol: "#ffab58", sunI: 5.5, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
+    sunCol: "#ffab58", sunI: 5.0, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
     bias: -0.0006, normalBias: 0.03,
   },
   night: {

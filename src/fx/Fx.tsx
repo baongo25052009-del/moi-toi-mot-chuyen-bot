@@ -265,13 +265,25 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       return svg(
         <g>
           <defs>
-            <linearGradient id="gr" x1={0} y1={0} x2={1} y2={1}>
-              <stop offset="0" stopColor="#fff6d8" stopOpacity={0.55} />
-              <stop offset="1" stopColor="#fff6d8" stopOpacity={0} />
+            <radialGradient id={`grSoft${Math.round(seed * 999)}`} cx="0.18" cy="-0.05" r="0.88">
+              <stop offset="0" stopColor="#fff4d2" stopOpacity={0.18} />
+              <stop offset="0.45" stopColor="#ffe8b0" stopOpacity={0.07} />
+              <stop offset="1" stopColor="#ffe8b0" stopOpacity={0} />
+            </radialGradient>
+            <linearGradient id={`grShaft${Math.round(seed * 999)}`} x1={0} y1={0} x2={0.8} y2={1}>
+              <stop offset="0" stopColor="#fff6d8" stopOpacity={0.11} />
+              <stop offset="0.65" stopColor="#fff2c8" stopOpacity={0.03} />
+              <stop offset="1" stopColor="#fff2c8" stopOpacity={0} />
             </linearGradient>
           </defs>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <polygon key={i} points={`${-100 + i * 120},-100 ${-20 + i * 120 + Math.sin(t + i) * 10},-100 ${700 + i * 260},${H} ${500 + i * 230},${H}`} fill="url(#gr)" opacity={0.5 + 0.2 * Math.sin(t * 1.3 + i)} />
+          <rect width={W} height={H} fill={`url(#grSoft${Math.round(seed * 999)})`} />
+          {[0, 1, 2].map((i) => (
+            <polygon
+              key={i}
+              points={`${-80 + i * 240},-120 ${120 + i * 240 + Math.sin(t * 0.7 + i) * 14},-120 ${680 + i * 310},${H} ${340 + i * 290},${H}`}
+              fill={`url(#grShaft${Math.round(seed * 999)})`}
+              opacity={0.55 + 0.15 * Math.sin(t * 0.9 + i * 1.4)}
+            />
           ))}
         </g>,
         "screen",

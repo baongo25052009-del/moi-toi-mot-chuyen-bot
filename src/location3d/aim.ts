@@ -93,13 +93,13 @@ export const rightHand = (o: HandOpts): { hand: V2; handRaw: V2; leftRaw: V2; he
   // the pole still at the side.
   const swingR = o.pose === "carryPole" ? 0 : -swingL;
   const swing = o.pose === "hammer" ? strikeSwing(o.t, o.strikeTimes ?? []) : 0;
-  const gest = o.pose === "talk" ? Math.sin(o.t * 6.5 + seed) * 14 : 0;
-  // v16: living conversational gesture emphasis when talking in stand/sit/talk (zero frozen statues!)
+  const gest = o.pose === "talk" ? Math.sin(o.t * 3.8 + seed) * 7 : 0;
+  // v23: natural composed conversational hand rhythm (single lead hand accent, zero frantic double-arm waving!)
   const talkActive = !!o.talking && !o.handTarget && (o.pose === "stand" || o.pose === "talk" || o.pose === "sit" || o.pose === "sitLow");
-  const talkGestX = talkActive ? Math.sin(o.t * 4.8 + seed * 3) * 14 + (o.pose === "stand" ? 18 : 0) : 0;
-  const talkGestY = talkActive ? Math.cos(o.t * 6.4 + seed * 5) * 16 - (o.pose === "stand" ? 24 : 0) : 0;
-  const talkLeftY = talkActive ? Math.sin(o.t * 4.1 + seed * 2) * 10 - (o.pose === "stand" ? 10 : 0) : 0;
-  const wave = o.pose === "wave" ? Math.sin(o.t * 14) * 18 : 0;
+  const talkGestX = talkActive ? Math.sin(o.t * 3.1 + seed * 3) * 7 + (o.pose === "stand" ? 10 : 0) : 0;
+  const talkGestY = talkActive ? Math.cos(o.t * 3.8 + seed * 5) * 8 - (o.pose === "stand" ? 14 : 0) : 0;
+  const talkLeftY = talkActive ? Math.sin(o.t * 2.4 + seed * 2) * 3.5 : 0;
+  const wave = o.pose === "wave" ? Math.sin(o.t * 10) * 14 : 0;
   const rub = o.pose === "rubEyes" ? Math.sin(o.t * 14) * 10 : 0; // B02 R6: eye-rub scrub (smaller than wave)
   const typeJig = o.pose === "type" ? Math.sin(o.t * 30) * 3 : 0;
   // v8 living expressive action loops (zero frozen robot poses!)

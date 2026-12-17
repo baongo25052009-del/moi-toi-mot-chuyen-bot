@@ -40,7 +40,7 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
     if (hair === "messy" || hair === "spiky") {
       return (
         <path
-          d={`M -56 -8 L -68 20 L -46 34 L -56 50 L -32 46 L 44 38 L 62 12 L 52 -16 Z`}
+          d={`M -54 -14 C -62 6 -58 28 -44 40 C -34 46 -18 46 0 44 C 22 44 42 40 50 28 C 58 14 58 -4 52 -16 Z`}
           {...s}
           fill={dark}
         />
@@ -57,7 +57,7 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
     case "short":
       return (
         <g>
-          <path d={`M -56 -10 C -62 -56 -28 -78 2 -78 C 34 -78 62 -58 56 -14 L 46 -32 L 26 -24 L ${10 + lx} -38 L -14 -24 L -34 -36 L -50 -16 Z`} {...s} />
+          <path d={`M -56 -10 C -62 -56 -28 -78 2 -78 C 34 -78 62 -58 56 -14 C 46 -28 34 -30 22 -24 C 14 -34 4 -38 -6 -30 C -18 -22 -30 -32 -42 -26 C -48 -22 -52 -16 -56 -10 Z`} {...s} />
           <path d={`M -28 -58 Q -4 -68 24 -58`} stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.75} />
         </g>
       );
@@ -72,37 +72,36 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
     case "spiky":
       return (
         <g>
-          {/* Solid base cap covering crown cleanly even when flattened */}
-          <path d="M -56 -12 C -62 -56 -28 -74 0 -74 C 30 -74 62 -56 56 -16 L 44 -34 L 24 -24 L 8 -40 L -14 -24 L -34 -36 L -48 -14 Z" {...s} />
-          <g transform={`translate(0 -66) scale(1 ${1 - Math.max(0, Math.min(1, flatten)) * 0.55}) translate(0 66)`}>
-            <path d="M -56 -22 L -74 -36 L -52 -46 L -60 -80 L -26 -64 L -12 -100 L 14 -72 L 46 -94 L 44 -58 L 76 -62 L 56 -24 Q 0 -46 -56 -22 Z" {...s} />
-            <path d="M -26 -62 Q 0 -76 30 -60" stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.78} />
+          <path d="M -56 -14 C -62 -56 -28 -74 0 -74 C 30 -74 62 -56 56 -16 C 46 -30 32 -32 20 -24 C 12 -36 2 -38 -8 -28 C -20 -22 -34 -34 -46 -22 Z" {...s} />
+          <g transform={`translate(0 -66) scale(1 ${1 - Math.max(0, Math.min(1, flatten)) * 0.52}) translate(0 66)`}>
+            <path d="M -56 -24 Q -68 -44 -48 -56 Q -52 -78 -24 -70 Q -12 -96 10 -76 Q 36 -90 46 -62 Q 66 -54 56 -24 Q 28 -44 -2 -44 Q -32 -44 -56 -24 Z" {...s} />
+            <path d="M -26 -60 Q 0 -72 30 -58" stroke={hi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.78} />
           </g>
         </g>
       );
     case "messy": {
-      // Signature dynamic anime-cartoon swept messy hair: solid crown + smooth layered bangs above brows,
-      // separate sideburn tufts so bounding box never spans across eyes, while crown spikes compress on bonk!
-      const spikeScale = 1 - Math.max(0, Math.min(1, flatten)) * 0.56;
+      // Sleek curved modern anime-cartoon windswept hair (clean organic locks — zero jagged sawtooth triangles!)
+      const spikeScale = 1 - Math.max(0, Math.min(1, flatten)) * 0.52;
       return (
         <g>
-          {/* Separate left & right temple sideburn locks */}
-          <path d="M -56 -24 L -59 -4 L -48 -14 L -45 -24 Z" {...s} />
-          <path d="M 56 -24 L 58 -6 L 47 -16 L 44 -24 Z" {...s} />
-          {/* Animated crown spikes (squash gently on bonk while keeping top >= -72!) */}
+          {/* Tapered sideburns framing the ears cleanly */}
+          <path d="M -56 -24 C -60 -12 -56 -2 -49 -6 C -46 -12 -46 -18 -45 -24 Z" {...s} />
+          <path d="M 56 -24 C 60 -12 56 -2 49 -6 C 46 -12 46 -18 45 -24 Z" {...s} />
+          {/* Curved sculpted crown hair tufts (compress cleanly on bonk) */}
           <g transform={`translate(0 -66) scale(1 ${spikeScale}) translate(0 66)`}>
             <path
-              d="M -56 -24 L -72 -32 L -56 -44 L -66 -72 L -36 -66 L -34 -92 L -6 -76 L 14 -98 L 28 -74 L 62 -86 L 52 -56 L 78 -56 L 56 -24 Z"
+              d="M -56 -24 C -66 -40 -58 -62 -38 -68 C -36 -84 -16 -92 2 -82 C 18 -96 42 -86 48 -64 C 66 -60 66 -38 56 -24 Z"
               {...s}
             />
           </g>
-          {/* Solid upper crown & crisp layered bangs (entire path stays cleanly above brows!) */}
+          {/* Smooth sweeping layered fringe above eyebrows */}
           <path
-            d="M -57 -22 C -60 -56 -30 -72 2 -72 C 34 -72 60 -56 56 -22 Q 48 -32 42 -32 Q 34 -22 26 -24 Q 19 -36 12 -36 Q 2 -24 -8 -24 Q -17 -36 -26 -36 Q -35 -24 -42 -24 Q -50 -30 -57 -22 Z"
+            d="M -57 -20 C -60 -56 -28 -74 4 -74 C 36 -74 60 -56 56 -20 C 46 -32 34 -34 24 -25 C 16 -36 4 -38 -8 -26 C -18 -36 -30 -36 -40 -26 C -48 -30 -53 -26 -57 -20 Z"
             {...s}
           />
-          <path d="M -32 -58 Q -2 -68 34 -58" stroke={hi} strokeWidth={5.5} fill="none" strokeLinecap="round" opacity={0.76} />
-          <path d="M -18 -46 L -4 -36 M 18 -48 L 32 -38" stroke={dark} strokeWidth={3.2} fill="none" strokeLinecap="round" />
+          {/* Clean comic gloss highlight arc + soft hair-strand accents */}
+          <path d="M -30 -58 Q 2 -68 34 -56" stroke={hi} strokeWidth={5.2} fill="none" strokeLinecap="round" opacity={0.78} />
+          <path d="M -18 -44 Q -8 -36 0 -32 M 18 -46 Q 28 -38 34 -32" stroke={dark} strokeWidth={3.0} fill="none" strokeLinecap="round" opacity={0.7} />
         </g>
       );
     }

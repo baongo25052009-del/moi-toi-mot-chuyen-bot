@@ -769,6 +769,311 @@ const SAFE_MOODY_SFX_REPLACEMENT: Record<string, string> = {
   slide: "rustle",
 };
 
+const INDOOR_OR_DARK_GODRAY_BLOCK_LOCS = new Set([
+  "open_world_cafe",
+  "open_world_courtroom",
+  "open_world_classroom",
+  "open_world_livingroom",
+  "open_world_penthouse_office",
+  "open_world_school_corridor",
+  "open_world_hospital",
+  "open_world_workshop",
+  "open_world_white_room_billion",
+  "open_world_night_neon",
+  "open_world_vietnam_alley",
+  "open_world_detective_office",
+  "open_world_subway_train",
+  "open_world_dark_forest",
+  "open_world_haunted_house",
+  "open_world_bunker_shelter",
+  "open_world_elevator_13",
+  "open_world_cyber_lab",
+  "open_world_underwater_ocean",
+  "gallery",
+  "office",
+  "bankvault",
+  "gameshow",
+  "cockpit",
+  "palace132",
+  "temple",
+]);
+const NIGHT_GODRAY_BLOCK_LIGHTS = new Set(["night", "cyberpunk", "horror_moon", "noir_detective"]);
+const OUTDOOR_BARE_STREET_LOCS = new Set([
+  "open_world_city",
+  "open_world_night_neon",
+  "open_world_vietnam_alley",
+  "open_world_dark_forest",
+  "open_world_underwater_ocean",
+  "open_world_tropical_beach",
+  "open_world_desert_island",
+  "open_world_snow_mountain",
+  "street",
+  "railway",
+  "desert",
+]);
+const CAFE_TABLETOP_PROPS = new Set(["ceramic_mug_3d", "biscuit_jar_3d"]);
+const SUPPORT_SURFACE_PROPS = new Set(["table", "desk", "coffee_table", "bench", "crate"]);
+const GENERIC_OR_WAVING_POSES = new Set([
+  "stand", "talk", "wave", "point", "pointUp", "pointBrain", "hero", "armsUp",
+  "barricade", "reachGlass", "crossed", "dodge", "protect", "freeze", "lookL", "lookR",
+]);
+const DRY_COAST_LOCS = new Set(["open_world_tropical_beach", "open_world_desert_island", "open_world_harbor"]);
+
+const UNDERWATER_BIOME_RE = /(đáy biển|dưới đáy|rãnh mariana|dưới nước|đáy đại dương|áp suất nước|lặn xuống|dưới biển sâu)/i;
+const SWIM_ACTION_RE = /(bơi lội|đang bơi|bơi xuống|bơi lên|lặn sâu|lặn xuống|dưới đáy biển|dưới nước)/i;
+const FALL_ACTION_RE = /(ngã sóng soài|ngã nhào|ngã xuống|trượt ngã|vấp ngã|té ngã|rơi tự do|rơi xuống|lộn nhào)/i;
+const RUN_ACTION_RE = /(chạy thục mạng|bỏ chạy|chạy trốn|chạy bán sống|chạy nước rút|lao vút|lao đi|phóng vút|phóng đi|đuổi theo|trượt dài|chạy thật nhanh|chạy ngay)/i;
+const CROUCH_PICK_ACTION_RE = /(cúi xuống nhặt|cúi người nhặt|nhặt chiếc|nhặt lên từ sàn|cúi sát sàn|quỳ xuống nhặt)/i;
+const WAVE_JUSTIFIED_RE = /(vẫy tay|chào |xin chào|tạm biệt|ra hiệu)/i;
+const BARRICADE_JUSTIFIED_RE = /(chặn cửa|đóng sập|giữ cửa|đẩy cửa|chống cửa|cản cửa|tì cửa)/i;
+const GLASS_JUSTIFIED_RE = /(cửa kính|tấm kính|cửa sổ|màn hình|với tay|chạm kính|đập kính)/i;
+const ARMSUP_JUSTIFIED_RE = /(giơ hai tay|giơ tay lên|đầu hàng|hoan hô|ăn mừng|chiến thắng|hét lên)/i;
+const SMILE_POSITIVE_RE = /(mỉm cười|cười tươi|cười toe|cười phá|vui vẻ|hí hửng|phấn khích|thở phào|nhẹ nhõm|hài lòng)/i;
+const CONTRAST_OR_FEAR_RE = /(nhưng|bỗng|đột nhiên|chợt|tuy nhiên|nhưng rồi|hốt hoảng|kinh hoàng|sợ hãi|khóc|hoảng loạn|giật mình|tái mặt)/i;
+const PANIC_FEAR_RE = /(hốt hoảng|kinh hoàng|hoảng loạn|sợ hãi|rùng mình|tái mặt|chết khiếp|run rẩy)/i;
+const POSITIVE_CONTRAST_RE = /(nhưng|bỗng|mỉm cười|cười|thở phào|nhẹ nhõm|may mắn)/i;
+
+/**
+ * v23 Deterministic 1:1 Narration-to-Action Auto-Choreographer:
+ * Enforces physical alignment between Vietnamese narration (`say`) and rendered visuals:
+ *   - Biome coherence (deep ocean narration never plays on sunny beach)
+ *   - Strips misplaced indoor/night `godrays` and stray outdoor street mugs
+ *   - Enforces swim/fall/run/crouchPick poses + real `moveTo` locomotion
+ *   - Eliminates random arm-waving (`wave`, `barricade`, `reachGlass`, `armsUp`)
+ *   - Enforces expression-to-tone consistency (never crying while smiling)
+ *   - Clamps two-actor horizontal framing cleanly inside 9:16 safe margins `[0.28, 0.72]`
+ */
+export function alignShotActionToNarration(s: Record<string, unknown>, lib: LoadedLibrary): void {
+  const sayStr = String(s.say ?? "");
+  let locName = typeof s.location === "string" ? s.location.trim() : "";
+
+  // 1. Deep underwater biome fix: never depict deep ocean/trench narration on a sunny beach
+  if (UNDERWATER_BIOME_RE.test(sayStr) && DRY_COAST_LOCS.has(locName)) {
+    locName = "open_world_underwater_ocean";
+    s.location = locName;
+    const fxArr = Array.isArray(s.fx) ? (s.fx as string[]) : [];
+    const nextFx = fxArr.filter((f) => f !== "godrays");
+    if (!nextFx.includes("bubbles")) nextFx.push("bubbles");
+    s.fx = nextFx;
+  }
+
+  // 2. Strip sunlight godrays indoors, underwater, or at night/cyberpunk/horror lighting
+  const locObj = locName ? lib.locations.find((l) => l.name === locName) : undefined;
+  const isIndoorLoc = locObj ? sceneryOf(locObj, lib.objects).indoor : false;
+  const lightName = typeof s.light === "string" ? s.light : "";
+  const blockGodrays =
+    isIndoorLoc ||
+    INDOOR_OR_DARK_GODRAY_BLOCK_LOCS.has(locName) ||
+    NIGHT_GODRAY_BLOCK_LIGHTS.has(lightName);
+  if (blockGodrays) {
+    if (Array.isArray(s.fx)) {
+      s.fx = (s.fx as string[]).filter((f) => f !== "godrays");
+    }
+    if (Array.isArray(s.beats)) {
+      for (const b of s.beats as Array<Record<string, unknown>>) {
+        if (b.fx === "godrays") delete b.fx;
+      }
+    }
+  }
+
+  // 3. Remove misplaced cafe props (mugs/biscuit jars) sitting randomly on bare outdoor streets
+  const eventsArr = Array.isArray(s.events) ? (s.events as Array<Record<string, unknown>>) : [];
+  const referencedPropIds = new Set(
+    eventsArr
+      .flatMap((ev) => [ev.target, ev.triggerTarget])
+      .filter((v): v is string => typeof v === "string")
+      .map((v) => v.split(".")[0]),
+  );
+  if (Array.isArray(s.props) && OUTDOOR_BARE_STREET_LOCS.has(locName)) {
+    const propsArr = s.props as Array<Record<string, unknown>>;
+    const hasSupportSurface = propsArr.some((p) => SUPPORT_SURFACE_PROPS.has(String(p.type ?? "")));
+    const mentionsDrinkOrSnack = /(cốc|tách|ly |cà phê|trà|bánh quy|lọ bánh)/i.test(sayStr);
+    if (!hasSupportSurface && !mentionsDrinkOrSnack) {
+      s.props = propsArr.filter((p) => {
+        const ptype = String(p.type ?? "");
+        const pid = String(p.id ?? "");
+        return !CAFE_TABLETOP_PROPS.has(ptype) || referencedPropIds.has(pid);
+      });
+    }
+  }
+
+  const actorsArr = Array.isArray(s.actors) ? (s.actors as Array<Record<string, unknown>>) : [];
+  if (actorsArr.length === 0) return;
+  const beatsArr = Array.isArray(s.beats) ? (s.beats as Array<Record<string, unknown>>) : [];
+  const eventActorIds = new Set(
+    eventsArr.map((ev) => String(ev.actor ?? "")).filter(Boolean),
+  );
+  const tokens = tokenize(sayStr);
+
+  // 4. Strip unjustified arm-waving / cliché poses across all actors & beats
+  const sanitizeWavingPose = (pose: unknown, isTalking: boolean, expr: unknown): string | undefined => {
+    if (typeof pose !== "string") return undefined;
+    if (pose === "wave" && !WAVE_JUSTIFIED_RE.test(sayStr)) return isTalking ? "talk" : "inspect";
+    if (pose === "barricade" && !BARRICADE_JUSTIFIED_RE.test(sayStr)) {
+      return expr === "scared" || expr === "terrified" || expr === "worried" ? "shiver" : "inspect";
+    }
+    if (pose === "reachGlass" && !GLASS_JUSTIFIED_RE.test(sayStr)) return "inspect";
+    if (pose === "armsUp" && !ARMSUP_JUSTIFIED_RE.test(sayStr)) {
+      return expr === "shocked" || expr === "terrified" || expr === "scared" ? "shockJump" : "point";
+    }
+    return pose;
+  };
+  for (const a of actorsArr) {
+    if (typeof a.pose === "string") {
+      a.pose = sanitizeWavingPose(a.pose, a.talking === true, a.expression);
+    }
+  }
+  for (const b of beatsArr) {
+    if (typeof b.pose === "string") {
+      b.pose = sanitizeWavingPose(b.pose, false, b.expression);
+    }
+  }
+
+  // 5. Physical verb 1:1 choreography (swim, fall, run, crouchPick)
+  const lead = actorsArr[0];
+  const leadId = String(lead.id ?? "");
+  const isUnderwater = locName === "open_world_underwater_ocean" || SWIM_ACTION_RE.test(sayStr);
+
+  if (isUnderwater) {
+    actorsArr.forEach((a, idx) => {
+      const aid = String(a.id ?? "");
+      if (a.seated === true || eventActorIds.has(aid)) return;
+      const curPose = String(a.pose ?? "stand");
+      if (!["swim", "treadWater", "fall", "dive", "cower"].includes(curPose)) {
+        a.pose = idx === 0 || /(cùng bơi|cả hai.*bơi|đuổi)/i.test(sayStr) ? "swim" : "treadWater";
+      }
+      if (a.pose === "swim" && typeof a.moveTo !== "number") {
+        const x0 = typeof a.x === "number" ? a.x : 0.36;
+        const other = actorsArr.find((o) => o !== a && typeof o.x === "number");
+        if (other && typeof other.x === "number") {
+          // Swim cleanly away from or parallel to co-star so bodies never overlap underwater
+          const awayDir = x0 <= other.x ? -1 : 1;
+          const target = Math.max(0.20, Math.min(0.80, x0 + awayDir * 0.14));
+          if (Math.abs(target - x0) >= 0.10) {
+            a.facing = awayDir > 0 ? "right" : "left";
+            a.moveTo = Number(target.toFixed(2));
+          } else {
+            // Both glide forward together in parallel lanes
+            a.facing = "right";
+            a.moveTo = Number(Math.min(0.46, x0 + 0.12).toFixed(2));
+            if (typeof other.moveTo !== "number") {
+              other.facing = "right";
+              other.moveTo = Number(Math.min(0.82, other.x + 0.12).toFixed(2));
+            }
+          }
+        } else {
+          const dir = a.facing === "left" ? -1 : 1;
+          a.moveTo = Number(Math.max(0.24, Math.min(0.76, x0 + dir * 0.16)).toFixed(2));
+        }
+      }
+    });
+    for (const b of beatsArr) {
+      if (typeof b.pose === "string" && ["pointUp", "armsUp", "barricade", "reachGlass", "wave", "cheer", "facepalm", "stand", "walk", "run"].includes(b.pose)) {
+        b.pose = "treadWater";
+      }
+    }
+  } else {
+    const leadSeated = lead.seated === true || (typeof lead.pose === "string" && (SEATED_POSES as ReadonlySet<string>).has(lead.pose));
+    if (!leadSeated && !eventActorIds.has(leadId)) {
+      if (FALL_ACTION_RE.test(sayStr)) {
+        const alreadyFalls =
+          lead.pose === "fall" ||
+          beatsArr.some((b) => (b.actor === undefined || b.actor === leadId) && b.pose === "fall");
+        if (!alreadyFalls) {
+          const cueIdx = tokens.findIndex((tok) => /^(ngã|té|rơi|trượt|vấp|sóng|nhào|lộn)$/i.test(tok));
+          if (cueIdx >= 2) {
+            const cueWord = tokens[cueIdx];
+            const existing = beatsArr.find((b) => (b.actor === undefined || b.actor === leadId) && b.at === cueWord);
+            if (existing) {
+              existing.pose = "fall";
+              if (!existing.expression || ["happy", "grin", "neutral"].includes(String(existing.expression))) {
+                existing.expression = "shocked";
+              }
+            } else {
+              beatsArr.push({ at: cueWord, actor: leadId, pose: "fall", expression: "shocked" });
+              s.beats = beatsArr;
+            }
+          } else if (GENERIC_OR_WAVING_POSES.has(String(lead.pose ?? "stand"))) {
+            lead.pose = "fall";
+          }
+        }
+      } else if (RUN_ACTION_RE.test(sayStr)) {
+        if (GENERIC_OR_WAVING_POSES.has(String(lead.pose ?? "stand"))) {
+          lead.pose = /(đua|nước rút|vượt mặt)/i.test(sayStr) ? "sprintRace" : "run";
+        }
+        const x0 = typeof lead.x === "number" ? lead.x : 0.32;
+        if (typeof lead.moveTo !== "number" || Math.abs(lead.moveTo - x0) < 0.14) {
+          const goRight = x0 <= 0.50;
+          lead.facing = goRight ? "right" : "left";
+          lead.moveTo = Number((goRight ? Math.min(0.74, x0 + 0.24) : Math.max(0.26, x0 - 0.24)).toFixed(2));
+        }
+      } else if (CROUCH_PICK_ACTION_RE.test(sayStr)) {
+        if (GENERIC_OR_WAVING_POSES.has(String(lead.pose ?? "stand"))) {
+          lead.pose = "crouchPick";
+        }
+      }
+    }
+  }
+
+  // 6. Emotion consistency guard (never cry during cheerful smiling lines; never grin during terror)
+  const isPurePositive = SMILE_POSITIVE_RE.test(sayStr) && !CONTRAST_OR_FEAR_RE.test(sayStr);
+  const isPurePanic = PANIC_FEAR_RE.test(sayStr) && !POSITIVE_CONTRAST_RE.test(sayStr);
+  if (isPurePositive) {
+    const sadOrFear = new Set(["cry", "terrified", "furious", "scared", "sad"]);
+    for (const a of actorsArr) {
+      if (typeof a.expression === "string" && sadOrFear.has(a.expression)) a.expression = "happy";
+    }
+    for (const b of beatsArr) {
+      if (typeof b.expression === "string" && sadOrFear.has(b.expression)) b.expression = "grin";
+    }
+  } else if (isPurePanic) {
+    const cheerful = new Set(["happy", "grin", "laugh", "starstruck"]);
+    for (const a of actorsArr) {
+      if (typeof a.expression === "string" && cheerful.has(a.expression)) a.expression = "scared";
+    }
+    for (const b of beatsArr) {
+      if (typeof b.expression === "string" && cheerful.has(b.expression)) b.expression = "terrified";
+    }
+  }
+
+  // 7. 9:16 safe two-actor framing clamp (prevent co-stars from being cropped at screen edges)
+  if (actorsArr.length === 2) {
+    const [a0, a1] = actorsArr;
+    const hasWalkOut = eventsArr.some(
+      (ev) =>
+        (ev.action === "walk" || ev.action === "step") &&
+        typeof ev.targetX === "number" &&
+        (ev.targetX < 0.22 || ev.targetX > 0.78),
+    );
+    const x0 = typeof a0.x === "number" ? a0.x : 0.34;
+    const x1 = typeof a1.x === "number" ? a1.x : 0.66;
+    const offscreenIntent =
+      Boolean(a0.enter || a0.exit || a1.enter || a1.exit) ||
+      x0 < 0.05 ||
+      x0 > 0.95 ||
+      x1 < 0.05 ||
+      x1 > 0.95 ||
+      hasWalkOut;
+    if (!offscreenIntent) {
+      let cx0 = Math.max(0.28, Math.min(0.72, x0));
+      let cx1 = Math.max(0.28, Math.min(0.72, x1));
+      if (Math.abs(cx0 - cx1) < 0.24) {
+        if (cx0 <= cx1) {
+          cx0 = 0.34;
+          cx1 = 0.66;
+        } else {
+          cx0 = 0.66;
+          cx1 = 0.34;
+        }
+      }
+      a0.x = Number(cx0.toFixed(2));
+      a1.x = Number(cx1.toFixed(2));
+      if (typeof a0.moveTo === "number") a0.moveTo = Number(Math.max(0.24, Math.min(0.76, a0.moveTo)).toFixed(2));
+      if (typeof a1.moveTo === "number") a1.moveTo = Number(Math.max(0.24, Math.min(0.76, a1.moveTo)).toFixed(2));
+    }
+  }
+}
+
 /**
  * Normalizes harmless LLM formatting quirks (e.g. cast-as-array, "pullBack"->"pullOut",
  * "footstep"->"footsteps", "idle"->"stand", unknown extra fields) BEFORE strict StorySchema validation.
@@ -779,6 +1084,8 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
   }
   const src = raw as Record<string, unknown>;
   const out = pickKeys(src, STORY_ALLOWED_KEYS);
+  // HARD VISUAL STYLE LOCK: always render crisp 2D illustrated characters inside 3D worlds (never plastic round 3D dolls)
+  out.characterStyle = "bean2d";
 
   // Normalize cast: convert array [{id, name, color...}] -> Record<id, Character>
   const castOut: Record<string, Record<string, unknown>> = {};
@@ -1129,6 +1436,9 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
           }
         }
       }
+
+      // Deterministic auto-repair #1b (v23): 1:1 narration-to-action choreography, biome/FX coherence & 9:16 framing
+      alignShotActionToNarration(s, lib);
 
       // Deterministic auto-repair #2: separate overlapping actor & prop coordinates to eliminate BODY_PROP_CLIPPING
       const propsArr = Array.isArray(s.props) ? (s.props as Array<Record<string, unknown>>) : [];
@@ -1547,7 +1857,7 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 50–58 giây cực cuốn, rõ đầu-cuối, dễ hiểu ngay lập tức!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 3D Beanmen v22 (phong cách kể chuyện trực quan sắc nét như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+  return `Bạn là đạo diễn hoạt hình 3D Beanmen v23 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D chân thật như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
 Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (50–58 giây, 12–14 cảnh, tổng 225–265 từ, nhịp nhanh gọn cuốn hút, BẮT BUỘC từ 50 giây trở lên).
 ${topicDirective}
 ${genreBrief[genre]}
@@ -1570,7 +1880,8 @@ ${recentList}
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
    - CẤM dùng hiệu ứng làm bẩn/mờ/tối ảnh như scanlines, darken, spotlight, glitch, metallicGlint!
-3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & HOẠT HÌNH BIỂU CẢM NHƯ PHIM RICKS CLIPS:
+   - TUYỆT ĐỐI KHÔNG dùng fx godrays trong nhà (cafe/phòng khách/lớp học/văn phòng/bệnh viện), dưới đáy biển hoặc ban đêm!
+3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & DIỄN XUẤT KHỚP 1:1 LỜI KỂ (KIỂU RICKS CLIPS):
    - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — KHÔNG bao giờ để 2 nhân vật trùng kiểu tóc nâu mặc định!
      Ví dụ tạo hình đẹp:
      {"nam":{"name":"Nam","color":"#2563eb","outfit":"hoodie","hair":"spiky","hairColor":"#1e293b","hat":"none","glasses":"none","build":"normal"},
@@ -1578,8 +1889,15 @@ ${recentList}
       "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
    - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close") và góc máy "camAngle" ("eye", "low", "high", "ots").
-   - Bật "talking": true trên nhân vật đang nói/giải thích/phản ứng bằng lời để chạy hoạt hình nhép miệng 5-viseme + cử chỉ tay sống động!
-   - Ít nhất 8–10 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose giàu diễn xuất: talk, point, pointUp, think, accuse, hero, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
+   - Bật "talking": true trên nhân vật đang nói/giải thích/phản ứng bằng lời để chạy hoạt hình nhép miệng 5-viseme + cử chỉ tay tự nhiên!
+   - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ (CẤM ĐỌC MỘT ĐẰNG LÀM MỘT NẺO, CẤM VƠ TAY MÚA CHÂN VÔ NGHĨA):
+     * Lời kể nói bơi/lặn/đáy biển -> BẮT BUỘC location "open_world_underwater_ocean", pose "swim"/"treadWater" + moveTo lướt + fx ["bubbles"].
+     * Lời kể nói chạy/lao đi/đuổi theo -> BẮT BUỘC pose "run"/"sprintRace" + moveTo di chuyển thật (>= 0.20) hoặc event "walk".
+     * Lời kể nói ngã/trượt/rơi -> BẮT BUỘC beat đổi sang pose "fall" đúng từ "ngã"/"trượt"/"rơi".
+     * Lời kể nói cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng event thật (pickUp, openDoor, pressButton, handOver) hoặc pose "crouchPick".
+     * CẤM spam các pose vẫy tay vô cớ (wave, armsUp, barricade, reachGlass) khi lời kể KHÔNG hề vẫy tay, chặn cửa hay chạm kính!
+     * Biểu cảm PHẢI khớp cảm xúc câu nói (đang cười vui KHÔNG để expression cry/scared; đang kinh hoàng KHÔNG để happy/grin).
+   - Ít nhất 8–10 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose thực tế: talk, point, think, accuse, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm, swim, fall — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
    - Bắt buộc có ít nhất 4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
    - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn" (KHÔNG pan ngược chiều bước đi!). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
    - Chỉ dùng "closeDoor"/"openDoor" khi chính nhân vật đưa tay đẩy/mở cửa thật sự.
@@ -1605,8 +1923,8 @@ ${recentList}
      lens: ${JSON.stringify(LENS_PRESETS)}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
-   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
-   - Đặt actors[].x trong 0.22..0.78 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.26 theo x.
+   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. KHÔNG đặt cốc cà phê (ceramic_mug_3d) hay lọ bánh (biscuit_jar_3d) bừa bãi giữa lòng đường phố ngoài trời khi không có bàn! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
+   - Đặt actors[].x trong 0.28..0.72 (giữ cả 2 nhân vật trọn vẹn trong khung dọc 9:16, không bị cắt mép!) và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.24 theo x.
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
    - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "mười giây" — KHÔNG viết chữ số "1904", "200000", "10" trong "say") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
@@ -1784,15 +2102,23 @@ function keepCompleteSentences(text: string, maxWords = 36): string {
 
 export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   const base = episodeToStory(ep);
+  const lib = getLibrary();
   const shots = base.shots.map((s) => {
     const say = keepCompleteSentences(s.say, 36);
     const tokens = tokenize(say);
     const normed = tokens.map(normWord);
-    const fixedActors = s.actors.map((a) => ({
-      ...a,
-      pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
-      expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
-    }));
+    const fixedActors = s.actors.map((a) => {
+      const next = {
+        ...a,
+        pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
+        expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
+      };
+      // Remove decorative 5cm shuffle jitter so characters plant feet cleanly unless narration drives real locomotion
+      if (typeof next.moveTo === "number" && Math.abs(next.moveTo - next.x) < 0.10) {
+        delete next.moveTo;
+      }
+      return next;
+    });
     const fixedBeats = (s.beats ?? []).map((b) => {
       const cleanBeat = {
         ...b,
@@ -1808,13 +2134,15 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
       const fallbackToken = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.5))];
       return { ...cleanBeat, at: fallbackToken ?? 1.2 };
     });
-    return {
+    const shotObj: Record<string, unknown> = {
       ...s,
       say,
       actors: fixedActors,
       beats: fixedBeats,
       framing: s.framing === "vast" ? ("wide" as const) : s.framing,
     };
+    alignShotActionToNarration(shotObj, lib);
+    return shotObj as Shot;
   });
   return sanitizeStoryForCleanShort({
     ...base,

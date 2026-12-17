@@ -360,5 +360,93 @@ test("zero-cost-agent: v22 auto-repairs seated beat breaks, prop clipping overla
   );
 });
 
+test("zero-cost-agent: v23 locks bean2d style and enforces 1:1 narration-to-action choreography, FX hygiene, emotion sync & 9:16 margins", () => {
+  const raw = {
+    title: "Thử Thách Dưới Đáy Biển Và Đường Phố #shorts",
+    format: "9:16",
+    cleanMode: true,
+    characterStyle: "figurine3d",
+    music: "curious",
+    cast: {
+      nam: { name: "Nam", color: "#2563eb", outfit: "hoodie", hair: "spiky", hairColor: "#1e293b" },
+      mai: { name: "Mai", color: "#e11d48", outfit: "vest", hair: "bob", hairColor: "#173440", lashes: true },
+    },
+    shots: [
+      {
+        say: "Trong quán cà phê ấm áp, Nam mỉm cười vui vẻ trò chuyện cùng Mai.",
+        location: "open_world_cafe",
+        light: "diorama_warm",
+        framing: "medium",
+        camera: "pushIn",
+        fx: ["godrays", "dust"],
+        actors: [
+          { id: "nam", x: 0.12, z: 0.52, pose: "wave", expression: "cry", facing: "right", talking: true },
+          { id: "mai", x: 0.88, z: 0.52, pose: "reachGlass", expression: "sad", facing: "left", talking: false },
+        ],
+      },
+      {
+        say: "Nam lặn xuống đáy biển sâu tối đen giữa áp suất nước khủng khiếp.",
+        location: "open_world_tropical_beach",
+        light: "day",
+        framing: "wide",
+        camera: "tracking",
+        fx: ["godrays"],
+        actors: [{ id: "nam", x: 0.34, z: 0.54, pose: "barricade", expression: "scared", facing: "right" }],
+      },
+      {
+        say: "Giữa phố đông, Nam bỏ chạy thật nhanh để kịp chuyến xe cuối.",
+        location: "open_world_city",
+        light: "day",
+        framing: "full",
+        camera: "tracking",
+        actors: [{ id: "nam", x: 0.30, z: 0.54, pose: "pointBrain", expression: "worried", facing: "right" }],
+        props: [{ id: "stray_mug", type: "ceramic_mug_3d", x: 0.65, z: 0.52 }],
+      },
+      {
+        say: "Nam bất ngờ vấp dây điện rồi ngã sóng soài xuống nền gạch.",
+        location: "open_world_city",
+        light: "day",
+        framing: "full",
+        camera: "pushIn",
+        actors: [{ id: "nam", x: 0.45, z: 0.54, pose: "hero", expression: "neutral", facing: "right" }],
+      },
+    ],
+  };
+
+  const parsed = StorySchema.parse(normalizeRawAiStory(raw, "whatif"));
+  assert.equal(parsed.characterStyle, "bean2d", "HARD RULE: must always force bean2d, never figurine3d");
+
+  // Shot 0: indoor cafe -> godrays stripped, wave/reachGlass replaced, crying fixed to happy, 2 actors clamped inside [0.28, 0.72]
+  const s0 = parsed.shots[0];
+  assert.ok(!s0.fx.includes("godrays"), "Indoor cafe must never keep godrays");
+  assert.notEqual(s0.actors[0].pose, "wave", "Unjustified wave must be replaced");
+  assert.notEqual(s0.actors[1].pose, "reachGlass", "Unjustified reachGlass must be replaced");
+  assert.equal(s0.actors[0].expression, "happy", "Smiling narration must not render cry expression");
+  assert.equal(s0.actors[1].expression, "happy", "Smiling narration must not render sad expression");
+  assert.ok(s0.actors[0].x >= 0.28 && s0.actors[0].x <= 0.72, `Actor 0 x=${s0.actors[0].x} must stay inside 9:16 safe bounds`);
+  assert.ok(s0.actors[1].x >= 0.28 && s0.actors[1].x <= 0.72, `Actor 1 x=${s0.actors[1].x} must stay inside 9:16 safe bounds`);
+  assert.ok(Math.abs(s0.actors[1].x - s0.actors[0].x) >= 0.24, "Two actors must stay separated >= 0.24");
+
+  // Shot 1: deep ocean narration -> switches beach to open_world_underwater_ocean, pose=swim, adds bubbles + moveTo
+  const s1 = parsed.shots[1];
+  assert.equal(s1.location, "open_world_underwater_ocean");
+  assert.equal(s1.actors[0].pose, "swim");
+  assert.ok(typeof s1.actors[0].moveTo === "number" && Math.abs(s1.actors[0].moveTo - s1.actors[0].x) >= 0.14);
+  assert.ok(s1.fx.includes("bubbles") && !s1.fx.includes("godrays"));
+
+  // Shot 2: running narration -> pose=run + real moveTo locomotion + stray outdoor mug removed
+  const s2 = parsed.shots[2];
+  assert.equal(s2.actors[0].pose, "run");
+  assert.ok(typeof s2.actors[0].moveTo === "number" && Math.abs(s2.actors[0].moveTo - s2.actors[0].x) >= 0.16);
+  assert.equal(s2.props.length, 0, "Stray ceramic_mug_3d on bare city street without table must be removed");
+
+  // Shot 3: falling narration -> beat injected on cue word with pose=fall & timeline compiles cleanly
+  const s3 = parsed.shots[3];
+  assert.ok(s3.beats.some((b) => b.pose === "fall"), "Falling narration must trigger pose='fall' beat");
+  const tl = buildTimeline(parsed, null, null, null);
+  assert.ok(tl.durationInFrames > 0);
+});
+
+
 
 

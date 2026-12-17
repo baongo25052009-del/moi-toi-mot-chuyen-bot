@@ -10,7 +10,7 @@ import { CONTACT_HAND } from "./contactGeometry";
 import { curvePath, jointedLimbPath, limbControl, limbPath, solveJoint2Bone, type ArmCurve } from "./limb";
 
 type Vec = [number, number];
-export type HandShape2D = "relaxed" | "open" | "grip" | "splay" | "rim";
+export type HandShape2D = "relaxed" | "open" | "grip" | "splay" | "rim" | "point";
 
 /** A visible grip over the cloth edge; the arm underneath still uses the same
  * constrained wrist. Scenery in the near layer may still occlude this hand. */
@@ -98,18 +98,18 @@ function proceduralSquashY(pose: Pose, poseT: number | undefined, expression: Ex
   if (pt >= 0 && pt < 1.35) {
     const u = clamp(pt / 1.35);
     const wave = Math.sin(u * Math.PI) * Math.exp(-u * 1.45);
-    if (UPWARD_POP_POSES.has(pose)) sq *= 1 + 0.095 * wave;
-    else if (WEIGHTY_SQUASH_POSES.has(pose)) sq *= 1 - 0.085 * wave;
-    else sq *= 1 + 0.032 * wave;
+    if (UPWARD_POP_POSES.has(pose)) sq *= 1 + 0.085 * wave;
+    else if (WEIGHTY_SQUASH_POSES.has(pose)) sq *= 1 - 0.075 * wave;
+    else sq *= 1 + 0.028 * wave;
   }
   if (exprAge !== undefined && exprAge >= 0 && exprAge < 10 && INTENSE_POP_EXPRS.has(expression)) {
     const eu = exprAge / 10;
-    sq *= 1 + 0.042 * Math.sin(eu * Math.PI);
+    sq *= 1 + 0.036 * Math.sin(eu * Math.PI);
   }
   if (walking > 0.1) {
-    sq *= 1 + Math.sin(walkPhase * 2) * (walking > 1.2 ? 0.034 : 0.018);
+    sq *= 1 + Math.sin(walkPhase * 2) * (walking > 1.2 ? 0.030 : 0.016);
   }
-  return clamp(sq, 0.84, 1.18);
+  return clamp(sq, 0.86, 1.15);
 }
 
 /** Sleek tapered stylized streetwear/jacket torso silhouette (sloped shoulders + natural waist — NEVER a boxy slab or bean!) */
@@ -152,7 +152,7 @@ const headContourPath = (look: number): string => {
     C -54 -46 -33 -66 0 -66 Z`;
 };
 
-/** Readable 4-finger + thumb cartoon hand oriented cleanly along the forearm direction. */
+/** Expressive sleek cartoon hand (natural relaxed contour, crisp pointing index, clenched grip, or splayed open hand). */
 const HandSvg: React.FC<{
   pos: Vec;
   from: Vec;
@@ -163,37 +163,53 @@ const HandSvg: React.FC<{
   const dx = pos[0] - from[0];
   const dy = pos[1] - from[1];
   const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-  const s = { fill: skin, stroke: INK, strokeWidth: 4.2, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const s = { fill: skin, stroke: INK, strokeWidth: 4.0, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   if (shape === "grip" || shape === "rim") {
     return (
       <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-        <rect x={-4} y={-12} width={22} height={24} rx={8} {...s} />
-        {/* Crisp curled knuckle lines */}
-        <line x1={8} y1={-10} x2={8} y2={10} stroke={INK} strokeWidth={2.6} />
-        <line x1={13} y1={-9} x2={13} y2={9} stroke={INK} strokeWidth={2.4} />
-        {/* Clamped thumb across knuckles */}
-        <path d={`M -2 ${-side * 10} Q 10 ${-side * 15} 14 ${-side * 3}`} fill={skin} stroke={INK} strokeWidth={4.0} strokeLinecap="round" />
+        <rect x={-4} y={-11} width={21} height={22} rx={8} {...s} />
+        <line x1={7} y1={-9} x2={7} y2={9} stroke={INK} strokeWidth={2.4} />
+        <line x1={12} y1={-8} x2={12} y2={8} stroke={INK} strokeWidth={2.2} />
+        <path d={`M -2 ${-side * 9} Q 9 ${-side * 14} 13 ${-side * 3}`} fill={skin} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
       </g>
     );
   }
-  const spread = shape === "splay" ? 24 : shape === "open" ? 15 : 7;
+  if (shape === "point") {
+    return (
+      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+        {/* Curled lower fist + crisp extended pointing index finger */}
+        <path d={`M -4 -9 Q 8 -11 14 -6 L 14 9 Q 6 12 -4 9 Z`} {...s} />
+        <path d={`M 8 ${-side * 7} L 28 ${-side * 7} Q 32 ${-side * 4} 28 ${-side * 1} L 8 ${-side * 1} Z`} {...s} strokeWidth={3.6} />
+        <path d={`M -1 ${-side * 8} Q 8 ${-side * 15} 12 ${-side * 7}`} fill={skin} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (shape === "relaxed") {
+    // Sleek natural anime/cartoon resting hand (no fork-like splayed fingers when idle or talking!)
+    return (
+      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+        <path d={`M -5 -9 C 6 -12 18 -10 24 -4 C 26 2 22 9 14 10 C 6 11 -1 10 -5 8 Z`} {...s} />
+        <path d={`M -1 ${-side * 8} Q 8 ${-side * 16} 14 ${-side * 10} Q 13 ${-side * 5} 6 ${-side * 4}`} {...s} strokeWidth={3.6} />
+        <line x1={12} y1={-3} x2={20} y2={-2} stroke={INK} strokeWidth={2.2} strokeLinecap="round" opacity={0.75} />
+        <line x1={11} y1={3} x2={18} y2={3.5} stroke={INK} strokeWidth={2.2} strokeLinecap="round" opacity={0.75} />
+      </g>
+    );
+  }
+  const spread = shape === "splay" ? 20 : 12;
   return (
     <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-      {/* Palm */}
-      <path d="M -5 -10 Q 8 -13 14 -8 L 16 8 Q 8 13 -5 10 Z" {...s} />
-      {/* Expressive thumb */}
-      <path d={`M 0 ${-side * 9} L 10 ${-side * 20} Q 15 ${-side * 21} 15 ${-side * 15} L 7 ${-side * 7}`} {...s} />
-      {/* 4 tapered cartoon fingers */}
-      {[-1.5, -0.5, 0.5, 1.5].map((fi, i) => (
-        <g key={i} transform={`translate(12 ${fi * 4.6}) rotate(${fi * spread * 0.55})`}>
-          <rect x={-1} y={-2.8} width={i === 1 || i === 2 ? 17 : 14} height={5.6} rx={2.8} fill={skin} stroke={INK} strokeWidth={3.2} />
+      <path d="M -5 -9 Q 7 -12 13 -7 L 14 7 Q 7 12 -5 9 Z" {...s} />
+      <path d={`M 0 ${-side * 8} L 9 ${-side * 18} Q 14 ${-side * 19} 14 ${-side * 13} L 6 ${-side * 6}`} {...s} strokeWidth={3.6} />
+      {[-1.3, -0.45, 0.45, 1.3].map((fi, i) => (
+        <g key={i} transform={`translate(11 ${fi * 4.4}) rotate(${fi * spread * 0.5})`}>
+          <rect x={-1} y={-2.5} width={i === 1 || i === 2 ? 15 : 12.5} height={5.0} rx={2.5} fill={skin} stroke={INK} strokeWidth={3.0} />
         </g>
       ))}
     </g>
   );
 };
 
-/** Pure-code stylized sneaker / combat boot with white sole and bendable toe orientation. */
+/** Pure-code stylized sneaker planted flush on ground y=0 with crisp vulcanized sole and bendable toe orientation. */
 const ShoeSvg: React.FC<{
   pos: Vec;
   angleDeg: number;
@@ -203,23 +219,22 @@ const ShoeSvg: React.FC<{
 }> = ({ pos, angleDeg, color, look, side }) => {
   const dir = look > 0 ? 1 : side;
   const cx = pos[0] + dir * 7;
-  const cy = pos[1] - 4;
+  const cy = pos[1] - 8;
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${angleDeg}) scale(${dir} 1)`}>
       {/* Upper shoe body */}
       <path
-        d="M -16 -12 L 4 -12 C 14 -12 24 -4 25 4 L -17 4 Z"
+        d="M -16 -12 L 4 -12 C 14 -12 24 -4 25 3 L -17 3 Z"
         fill={color}
         stroke={INK}
-        strokeWidth={4.6}
+        strokeWidth={4.4}
         strokeLinejoin="round"
       />
-      {/* Crisp white sneaker toe-cap & thick vulcanized sole */}
-      <path d="M 14 -6 C 21 -4 24 0 25 4 L 14 4 Z" fill="#f7f2e8" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
-      <rect x={-18} y={2} width={44} height={8} rx={3.5} fill="#faf6ee" stroke={INK} strokeWidth={4.2} />
-      {/* Subtle lace ticks */}
-      <line x1={3} y1={-8} x2={9} y2={-6} stroke="#faf6ee" strokeWidth={3} strokeLinecap="round" />
-      <line x1={6} y1={-4} x2={12} y2={-2} stroke="#faf6ee" strokeWidth={3} strokeLinecap="round" />
+      {/* Crisp white sneaker toe-cap & thick vulcanized sole flush with ground */}
+      <path d="M 14 -6 C 21 -4 24 -1 25 3 L 14 3 Z" fill="#f7f2e8" stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
+      <rect x={-18} y={2} width={44} height={7.5} rx={3.2} fill="#faf6ee" stroke={INK} strokeWidth={4.0} />
+      <line x1={3} y1={-8} x2={9} y2={-6} stroke="#faf6ee" strokeWidth={2.8} strokeLinecap="round" />
+      <line x1={6} y1={-4} x2={12} y2={-2} stroke="#faf6ee" strokeWidth={2.8} strokeLinecap="round" />
     </g>
   );
 };
@@ -302,9 +317,10 @@ const CreatureCharacter: React.FC<CharacterProps> = (p) => {
     defaultRh = [82, -96 + bob + Math.sin(t * 8 + seed) * 12];
   }
   if (flail > 0.05) {
-    const fWave = Math.sin(t * 20 + seed * 4) * 32 * flail;
-    defaultLh = [lerp(defaultLh[0], -86, flail), lerp(defaultLh[1], -150 + bob + fWave, flail)];
-    defaultRh = [lerp(defaultRh[0], 86, flail), lerp(defaultRh[1], -150 + bob - fWave, flail)];
+    const fAmt = Math.min(0.55, flail);
+    const fWave = Math.sin(t * 7.8 + seed * 4) * 12 * fAmt;
+    defaultLh = [lerp(defaultLh[0], -84, fAmt), lerp(defaultLh[1], -108 + bob + fWave, fAmt)];
+    defaultRh = [lerp(defaultRh[0], 84, fAmt), lerp(defaultRh[1], -108 + bob - fWave, fAmt)];
   }
   const lh: Vec = p.customArms?.lh ?? p.leftHandTarget ?? defaultLh;
   const rh: Vec = p.customArms?.rh ?? p.handTarget ?? defaultRh;
@@ -519,15 +535,22 @@ export const Character: React.FC<CharacterProps> = (p) => {
     softReach: p.softReach,
     talking: p.talking,
   });
-  const flail = clamp(p.flailWeight ?? 0);
-  const flailWave = flail > 0.04 ? Math.sin(t * 19 + seed * 5) * 28 * flail : 0;
+  const DELIBERATE_ARM_POSES = new Set([
+    "openDoor", "pressButton", "hold", "holdUp", "holdHandle", "holdEyeLevel", "handOver", "receiveItem",
+    "point", "pointUp", "pointBrain", "accuse", "checkWatch", "phone", "selfie", "think", "crossed",
+    "hips", "facepalm", "slapForehead", "crouchPick", "examineFloor", "sit", "sitLow", "drive", "barricade",
+  ]);
+  const rawFlail = clamp(p.flailWeight ?? 0);
+  const flail = DELIBERATE_ARM_POSES.has(p.pose) ? 0 : Math.min(0.55, rawFlail);
+  const flailWave = flail > 0.04 ? Math.sin(t * 7.5 + seed * 5) * 11 * flail : 0;
   const rawLh: Vec = p.customArms?.lh ?? rig.leftRaw;
   const rawRh: Vec = p.customArms?.rh ?? rig.handRaw;
+  // Natural human balance-recovery stance (arms extended horizontally for balance, NEVER frantic overhead flapping!)
   const lh: Vec = flail > 0.04 && !p.customArms?.lh && !p.leftHandTarget
-    ? [lerp(rawLh[0], -sx - 66, flail), lerp(rawLh[1], shoulderY - 58 + flailWave, flail)]
+    ? [lerp(rawLh[0], -sx - 56, flail), lerp(rawLh[1], shoulderY + 14 + flailWave, flail)]
     : rawLh;
   const rh: Vec = flail > 0.04 && !p.customArms?.rh && !p.handTarget
-    ? [lerp(rawRh[0], sx + 66, flail), lerp(rawRh[1], shoulderY - 58 - flailWave, flail)]
+    ? [lerp(rawRh[0], sx + 56, flail), lerp(rawRh[1], shoulderY + 14 - flailWave, flail)]
     : rawRh;
   const ls: Vec = [-sx, shoulderY];
   const rs: Vec = [sx, shoulderY];
@@ -850,6 +873,11 @@ export const Character: React.FC<CharacterProps> = (p) => {
   );
 
   const lieRot = (p.pose === "lie" || p.pose === "liePull") ? -90 : 0;
+  const actionRot = !lieRot && p.pose === "swim"
+    ? 48 * mirror
+    : !lieRot && p.pose === "fall"
+      ? -36 * mirror
+      : 0;
   const heldPos: Vec = rig.held;
   // Preserve exact contact geometry when an IK handTarget or carried pole is active; add lively squash-and-stretch everywhere else!
   const allowAutoSq = !p.handTarget && !p.leftHandTarget && p.pose !== "hammer" && p.pose !== "carryPole";
@@ -858,15 +886,26 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const sqX = 1 / Math.sqrt(Math.max(0.75, sqY));
   const fearTrembleX =
     allowAutoSq && (p.expression === "terrified" || p.pose === "shiver")
-      ? Math.sin(t * 46 + seed * 7) * 2.1
+      ? Math.sin(t * 42 + seed * 7) * 1.8
       : 0;
 
-  const handShapeL: HandShape2D = p.customArms?.handShapeL ?? (p.pose === "hold" || p.pose === "holdHandle" ? "grip" : p.pose === "fall" || p.pose === "shockJump" || flail > 0.2 ? "splay" : "relaxed");
-  const handShapeR: HandShape2D = p.customArms?.handShapeR ?? (p.held || p.pose === "hold" || p.pose === "holdHandle" || p.pose === "grabCollar" ? "grip" : p.pose === "fall" || p.pose === "shockJump" || flail > 0.2 ? "splay" : p.pose === "reach" ? "open" : "relaxed");
+  const isPointPose = p.pose === "point" || p.pose === "pointUp" || p.pose === "accuse" || p.pose === "pointBrain";
+  const handShapeL: HandShape2D = p.customArms?.handShapeL ?? (p.pose === "hold" || p.pose === "holdHandle" ? "grip" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : p.pose === "wave" || p.pose === "armsUp" ? "open" : "relaxed");
+  const handShapeR: HandShape2D = p.customArms?.handShapeR ?? (p.held || p.pose === "hold" || p.pose === "holdHandle" || p.pose === "grabCollar" ? "grip" : isPointPose ? "point" : p.pose === "fall" || p.pose === "shockJump" ? "splay" : p.pose === "reach" || p.pose === "wave" || p.pose === "armsUp" ? "open" : "relaxed");
+
+  const outerTransform = lieRot
+    ? `translate(0 -60) rotate(${lieRot})`
+    : actionRot
+      ? `translate(0 ${p.pose === "swim" ? -68 : -24}) rotate(${actionRot} 0 -140)`
+      : fearTrembleX
+        ? `translate(${fearTrembleX.toFixed(1)} 0)`
+        : undefined;
 
   return (
-    <g transform={lieRot ? `translate(0 -60) rotate(${lieRot})` : fearTrembleX ? `translate(${fearTrembleX.toFixed(1)} 0)` : undefined}>
-      <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.65} ry={lieRot ? 180 : 9} fill="rgba(22,14,30,0.16)" />
+    <g transform={outerTransform}>
+      {!actionRot && (
+        <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.65} ry={lieRot ? 180 : 9} fill="rgba(22,14,30,0.16)" />
+      )}
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
         {/* Articulated legs rendered OUTSIDE torso tilt so planted boots NEVER clip into the ground! */}
         {drawLeg(lLeg.path, lf, shoeAngleL, -1, true)}

@@ -88,6 +88,28 @@ export const Scene3D: React.FC<{
   const baked: BakedCard[] = [];
 
   // ------------------------------------------------ props: 3D object if available, otherwise 3D billboard (never dropped!)
+  const SURFACE_HEIGHT_M: Record<string, number> = {
+    table: 0.78,
+    desk: 0.78,
+    coffee_table: 0.46,
+    bench: 0.46,
+    crate: 0.62,
+  };
+  const TABLETOP_PROP_TYPES = new Set([
+    "ceramic_mug_3d", "biscuit_jar_3d", "book_stack_3d", "water_bottle_3d",
+    "note_card_3d", "envelope_3d", "invitation_card_3d", "key_3d", "coin_gold_3d",
+    "cup", "mug", "coffee", "bowl", "plate", "food", "book", "laptop", "phone",
+    "lamp", "candle", "clock", "bottle", "glass", "jar", "radio", "camera",
+  ]);
+  const surfaces = shot.props
+    .map((sp, spi) => ({
+      h: SURFACE_HEIGHT_M[sp.type],
+      x: (plan.props[spi] ?? sp).x,
+      z: (plan.props[spi] ?? sp).z,
+      scale: sp.scale ?? 1,
+    }))
+    .filter((s) => s.h !== undefined);
+
   shot.props.forEach((p, pi) => {
     if (plan.hidden(pi, frame)) return;
     const showAtSec = typeof p.showAt === "number" ? p.showAt : undefined;
@@ -98,6 +120,12 @@ export const Scene3D: React.FC<{
     if (pKin && !pKin.visible) return;
     const object = object3dFor(p.type, objects, !p.label && !p.glow), stand = plan.props[pi] ?? p;
     const pr = ruleEval.propDelta(p, pi);
+    // Auto-rest tabletop props ON TOP of a nearby table/desk/coffee_table/bench when no explicit elevation y was provided
+    let autoTableLiftPx = 0;
+    if ((p.y === undefined || p.y === 0) && TABLETOP_PROP_TYPES.has(p.type) && !pKin?.attachedTo) {
+      const host = surfaces.find((s) => Math.abs(s.x - stand.x) <= 0.28 * s.scale && Math.abs(s.z - stand.z) <= 0.16 * s.scale);
+      if (host) autoTableLiftPx = host.h * host.scale * METRE;
+    }
     for (let i = 0; i < p.count; i++) {
       const perRow = Math.min(p.count, 6), row = Math.floor(i / perRow), col = i % perRow;
       const dx = p.count > 1 ? (col - (Math.min(p.count - row * perRow, perRow) - 1) / 2) * 0.13 : 0;
@@ -110,7 +138,7 @@ export const Scene3D: React.FC<{
       else if (p.enter === "fade") op = clamp((showF - delay) / 10);
       else if (p.enter === "left") slide = -(1 - easeOut(clamp(showF / 14))) * 900;
       else if (p.enter === "right") slide = (1 - easeOut(clamp(showF / 14))) * 900;
-      const lift = (p.y ?? 0) + drop + (p.float ? Math.sin(t * 2.4 + i) * 14 : 0);
+      const lift = (p.y ?? 0) + autoTableLiftPx + drop + (p.float ? Math.sin(t * 2.4 + i) * 14 : 0);
       const mv = propMoveAt3D(p.moves, t);
       op *= mv.opacity;
       if (op <= 0.01) continue;
@@ -564,7 +592,25 @@ export const Scene3D: React.FC<{
           </AbsoluteFill>
         )}
         {shot.tint && !mask && <AbsoluteFill style={{ backgroundColor: shot.tint, opacity: 0.22, mixBlendMode: "soft-light" }} />}
-        {!lightsOnly && !matte && <Fx shot={shot} frame={frame} fps={fps} focus={focus} head={head} zoom={charScale / 1.25} format={format} />}
+        {!lightsOnly && !matte && (
+          <Fx
+            shot={
+              scenery.indoor || isNight
+                ? {
+                    ...shot,
+                    fx: shot.fx.filter((f) => f !== "godrays"),
+                    beatsResolved: shot.beatsResolved.map((b) => (b.fx === "godrays" ? { ...b, fx: undefined } : b)),
+                  }
+                : shot
+            }
+            frame={frame}
+            fps={fps}
+            focus={focus}
+            head={head}
+            zoom={charScale / 1.25}
+            format={format}
+          />
+        )}
         {!mask && shot.letterbox && <Letterbox frame={frame} format={format} />}
       </AbsoluteFill>
       {hasInsert && (

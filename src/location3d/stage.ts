@@ -1619,30 +1619,30 @@ export const shotView = (shot: ResolvedShot, plan: Plan, frame: number, before?:
   if (shakeMode === "none") {
     jx = 0; jy = 0;
   } else if (shakeMode === "subtle") {
-    jx = Math.sin(frame / 26 + seed * 10) * 1.5;
-    jy = Math.cos(frame / 31 + seed * 7) * 1.4;
+    jx = Math.sin(frame / 34 + seed * 10) * 0.7;
+    jy = Math.cos(frame / 41 + seed * 7) * 0.6;
   } else if (shakeMode === "handheld" || (!shakeMode && shot.camAngle === "pov")) {
-    jx = Math.sin(frame / 19 + seed * 10) * 5.2 + Math.sin(frame / 8.5 + seed) * 2.4;
-    jy = Math.cos(frame / 23 + seed * 7) * 4.8 + Math.sin(frame / 12 + seed * 3) * 1.8;
-    jRoll = Math.sin(frame / 27 + seed * 5) * 0.65;
+    jx = Math.sin(frame / 22 + seed * 10) * 3.6 + Math.sin(frame / 10 + seed) * 1.4;
+    jy = Math.cos(frame / 27 + seed * 7) * 3.2 + Math.sin(frame / 13 + seed * 3) * 1.1;
+    jRoll = Math.sin(frame / 31 + seed * 5) * 0.45;
   } else if (shakeMode === "run") {
     const stride = (frame / 30) * Math.PI * 2 * 2.7;
-    jx = Math.sin(stride * 0.5) * 4.5 + Math.sin(frame / 11 + seed) * 1.6;
-    jy = Math.abs(Math.sin(stride)) * 8.5 - 4.2;
-    jRoll = Math.sin(stride * 0.5) * 0.9;
+    jx = Math.sin(stride * 0.5) * 3.6 + Math.sin(frame / 11 + seed) * 1.2;
+    jy = Math.abs(Math.sin(stride)) * 6.5 - 3.2;
+    jRoll = Math.sin(stride * 0.5) * 0.65;
   } else if (shakeMode === "earthquake") {
     jx = (rand(frame * 2.3 + seed) - 0.5) * 18 + Math.sin(frame * 1.1) * 5;
     jy = (rand(frame * 3.7 + seed) - 0.5) * 18 + Math.cos(frame * 1.3) * 5;
     jRoll = (rand(frame * 1.9 + seed) - 0.5) * 2.4;
   } else if (shakeMode === "impact") {
-    const k = Math.max(0, 1 - frame / 16) * 26;
+    const k = Math.max(0, 1 - frame / 16) * 24;
     jx = (rand(frame * 1.7 + seed) - 0.5) * k;
     jy = (rand(frame * 3.1 + seed) - 0.5) * k;
-    jRoll = (rand(frame * 2.1 + seed) - 0.5) * (k * 0.1);
+    jRoll = (rand(frame * 2.1 + seed) - 0.5) * (k * 0.08);
   } else {
-    // Original default gentle handheld breath
-    jx = Math.sin(frame / 23 + seed * 10) * 3 + Math.sin(frame / 11 + seed) * 1.5;
-    jy = Math.cos(frame / 29 + seed * 7) * 3;
+    // Smooth composed cinema gimbal breathing (zero cheap shaky handheld jitter on calm shots!)
+    jx = Math.sin(frame / 36 + seed * 10) * 0.9;
+    jy = Math.cos(frame / 44 + seed * 7) * 0.8;
   }
 
   const shakes: { f0: number; mag: number }[] = [

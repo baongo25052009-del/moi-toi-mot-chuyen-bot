@@ -6,7 +6,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StorySchema, type StoryInput } from "../src/schema";
 import { buildTimeline } from "../src/timeline";
-import { axesOf } from "../src/location3d/stage";
+import { axesOf, worldOf } from "../src/location3d/stage";
 import { articulateExtras, inferRoomWallMeta } from "../src/location3d/articulate";
 import { evaluateShotEvents, estimateActorHandWorld } from "../src/events/kinematics";
 import { auditTimelineEvents } from "../src/events/validator";
@@ -247,3 +247,70 @@ test("v16 #6: open_world_city places stage on the safe foreground sidewalk behin
     assert.ok(v.at[2] < city.stage[2] - 2.0, `vehicle ${v.use} at z=${v.at[2]} must pass behind stage z=${city.stage[2]}`);
   }
 });
+
+test("v23 #7: Zero vehicle-to-actor collisions and zero head-on lane collisions across ALL open_world_*.json locations", () => {
+  const VEHICLE_USES = new Set(["city_bus", "taxi", "police_car", "motorbike", "car", "truck", "van"]);
+  const locDir = path.join(ROOT, "locations");
+  const openWorldFiles = fs.readdirSync(locDir).filter((f) => f.startsWith("open_world_") && f.endsWith(".json")).sort();
+  assert.ok(openWorldFiles.length >= 10);
+
+  for (const file of openWorldFiles) {
+    const loc: LocationData = JSON.parse(fs.readFileSync(path.join(locDir, file), "utf8"));
+    const axes = axesOf(loc);
+    // Compute world-space actor stage rectangle for x in [0.15, 0.85], z in [0.20, 0.80]
+    const corners: Array<[number, number]> = [];
+    for (const sx of [0.15, 0.85]) {
+      for (const sz of [0.2, 0.8]) {
+        const [wx, , wz] = worldOf(axes, sx, sz, 0);
+        corners.push([wx, wz]);
+      }
+    }
+    const stageXMin = Math.min(...corners.map((c) => c[0]));
+    const stageXMax = Math.max(...corners.map((c) => c[0]));
+    const stageZMin = Math.min(...corners.map((c) => c[1]));
+    const stageZMax = Math.max(...corners.map((c) => c[1]));
+
+    const movingVehicles = loc.parts.filter(
+      (p) => p.use && VEHICLE_USES.has(p.use) && p.anim && (p.anim.kind === "slideX" || p.anim.kind === "slideZ"),
+    );
+
+    for (const v of movingVehicles) {
+      const anim = v.anim as { kind: "slideX" | "slideZ"; dx?: number; dz?: number; amp?: number };
+      const dist = anim.kind === "slideX" ? (anim.dx ?? anim.amp ?? 0) : (anim.dz ?? anim.amp ?? 0);
+      const halfPad = 1.1;
+      const vxMin = (anim.kind === "slideX" ? Math.min(v.at[0], v.at[0] + dist) : v.at[0]) - halfPad;
+      const vxMax = (anim.kind === "slideX" ? Math.max(v.at[0], v.at[0] + dist) : v.at[0]) + halfPad;
+      const vzMin = (anim.kind === "slideZ" ? Math.min(v.at[2], v.at[2] + dist) : v.at[2]) - halfPad;
+      const vzMax = (anim.kind === "slideZ" ? Math.max(v.at[2], v.at[2] + dist) : v.at[2]) + halfPad;
+      const intersectsStage = vxMax >= stageXMin && vxMin <= stageXMax && vzMax >= stageZMin && vzMin <= stageZMax;
+      assert.equal(
+        intersectsStage,
+        false,
+        `${file}: vehicle "${v.use}" sweep x=[${vxMin.toFixed(1)},${vxMax.toFixed(1)}], z=[${vzMin.toFixed(1)},${vzMax.toFixed(1)}] collides with actor stage x=[${stageXMin.toFixed(1)},${stageXMax.toFixed(1)}], z=[${stageZMin.toFixed(1)},${stageZMax.toFixed(1)}]`,
+      );
+    }
+
+    // Ensure no two slideX vehicles share the same Z lane going opposite directions
+    const slideXVehicles = movingVehicles.filter((v) => v.anim?.kind === "slideX");
+    for (let i = 0; i < slideXVehicles.length; i++) {
+      for (let j = i + 1; j < slideXVehicles.length; j++) {
+        const a = slideXVehicles[i];
+        const b = slideXVehicles[j];
+        const dxA = (a.anim as { dx?: number; amp?: number }).dx ?? (a.anim as { amp?: number }).amp ?? 0;
+        const dxB = (b.anim as { dx?: number; amp?: number }).dx ?? (b.anim as { amp?: number }).amp ?? 0;
+        if (Math.sign(dxA) !== Math.sign(dxB)) {
+          assert.ok(
+            Math.abs(a.at[2] - b.at[2]) >= 1.3,
+            `${file}: opposite-direction vehicles "${a.use}" (z=${a.at[2]}) and "${b.use}" (z=${b.at[2]}) collide head-on!`,
+          );
+        }
+      }
+    }
+  }
+
+  // Ensure skyscraper object uses architectural tiled glass instead of blinding daylight neon strips
+  const objs = loadObjects();
+  const glowingSkyscraperStrips = objs.skyscraper.parts.filter((p) => p.glow === true && Boolean(p.box));
+  assert.equal(glowingSkyscraperStrips.length, 0, "skyscraper must not have daylight glowing neon strips");
+});
+
