@@ -106,17 +106,33 @@ export function oauthPathOf(cfg: AutopilotConfig): string {
   return path.join(cfg.stateDir, "youtube-oauth.json");
 }
 
+function cleanSecret(v: string | undefined): string {
+  return (v ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").trim();
+}
+
 export function loadOAuthConfig(cfg: AutopilotConfig, env: NodeJS.ProcessEnv = process.env): OAuthConfig | null {
-  if (env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN) {
-    return {
-      client_id: env.YT_CLIENT_ID,
-      client_secret: env.YT_CLIENT_SECRET,
-      refresh_token: env.YT_REFRESH_TOKEN,
-    };
+  const client_id = cleanSecret(env.YT_CLIENT_ID);
+  const client_secret = cleanSecret(env.YT_CLIENT_SECRET);
+  const refresh_token = cleanSecret(env.YT_REFRESH_TOKEN);
+  if (client_id && client_secret && refresh_token) {
+    return { client_id, client_secret, refresh_token };
   }
   const fromDisk = readJsonSafe<OAuthConfig>(oauthPathOf(cfg));
   if (fromDisk?.client_id && fromDisk?.client_secret && fromDisk?.refresh_token) return fromDisk;
   return null;
+}
+
+function classifyOAuthFormat(oauth: OAuthConfig): string {
+  const rtKind = oauth.refresh_token.startsWith("1//")
+    ? "refresh_token(1//)"
+    : oauth.refresh_token.startsWith("4/")
+      ? "WRONG_AUTH_CODE(4/)"
+      : oauth.refresh_token.startsWith("ya29.")
+        ? "WRONG_ACCESS_TOKEN(ya29.)"
+        : `UNKNOWN_FORMAT(len=${oauth.refresh_token.length})`;
+  const cidOk = oauth.client_id.endsWith(".apps.googleusercontent.com") ? "ok" : "non-standard";
+  const secOk = oauth.client_secret.startsWith("GOCSPX-") ? "GOCSPX" : `len=${oauth.client_secret.length}`;
+  return `client_id=${cidOk}, client_secret=${secOk}, refresh_token=${rtKind}`;
 }
 
 export async function getAccessToken(
@@ -160,7 +176,8 @@ export async function getAccessToken(
   };
 
   if (!resp.ok || !json.access_token) {
-    const errMsg = `${resp.status} ${json.error ?? "oauth_error"}: ${json.error_description ?? "Refresh token hết hạn hoặc bị thu hồi"}`;
+    const diag = classifyOAuthFormat(oauth);
+    const errMsg = `${resp.status} ${json.error ?? "oauth_error"}: ${json.error_description ?? "Refresh token hết hạn hoặc bị thu hồi"} [${diag}]`;
     return { ok: false, code: "AUTH_EXPIRED", error: errMsg };
   }
 
