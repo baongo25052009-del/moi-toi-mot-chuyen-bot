@@ -86,8 +86,9 @@
       "scheduledAtUTC": "2026-12-18T13:30:00Z",
       "scheduledAtVN": "2026-12-18T20:30:00+07:00",
       "pendingComment": "Bạn tự tin mình đoán ra cú bẫy của Thám tử trước khi kết tập không? Comment A (Đoán ra) hay B (Bị lừa)! 👇",
-      "commentPosted": false,
-      "createdAt": "2026-12-17T18:00:11.504Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-17T18:00:11.504Z",
+      "commentId": "UgyET-U81ElM_a3TLfh4AaABAg"
     },
     {
       "id": "auto-2026-12-19-1797552396035",
