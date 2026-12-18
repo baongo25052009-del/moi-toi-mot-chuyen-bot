@@ -1,0 +1,861 @@
+{
+  "title": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "linh": {
+      "name": "Linh",
+      "color": "#db2777",
+      "outfit": "vest",
+      "hair": "ponytail",
+      "hairColor": "#451a03",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "round",
+      "build": "normal",
+      "lashes": true
+    },
+    "ongba": {
+      "name": "Ông Ba",
+      "color": "#0d9488",
+      "outfit": "suit",
+      "hair": "old",
+      "hairColor": "#94a3b8",
+      "hat": "bowler",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": true,
+      "beard": false,
+      "glasses": "none",
+      "build": "big",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Bóng đen của Nam bỗng giật mình tách rời khỏi mặt đất ngay giữa công viên buổi sáng.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "camShake": "subtle",
+      "fx": [
+        "leaves",
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "giật",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "drop",
+          "hand": "right",
+          "at": "bỗng",
+          "contactAt": "tách",
+          "endAt": "đất",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Nó hiên ngang đứng dậy, vươn vai chào người qua đường rồi bước đi trước sự ngỡ ngàng.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "linh",
+          "x": 0.7,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "wide",
+      "fx": [
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "vươn",
+          "actor": "nam",
+          "pose": "point",
+          "expression": "smug"
+        },
+        {
+          "at": "bước",
+          "actor": "nam",
+          "pose": "walk",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "whipRight",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "bước",
+          "contactAt": "đi",
+          "endAt": "trước",
+          "sfx": "footsteps"
+        }
+      ]
+    },
+    {
+      "say": "Linh hốt hoảng nhìn chiếc bóng của chính mình đang lén lút cuỗm lấy ly nước trên bàn.",
+      "bg": "void",
+      "location": "open_world_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "scared",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cup_cafe",
+          "type": "ceramic_mug_3d",
+          "x": 0.5,
+          "z": 0.4,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "linh",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "lén",
+          "actor": "linh",
+          "pose": "point",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "glass"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "pickUp",
+          "target": "cup_cafe",
+          "hand": "right",
+          "at": "cuỗm",
+          "contactAt": "lấy",
+          "endAt": "bàn",
+          "sfx": "glass"
+        }
+      ]
+    },
+    {
+      "say": "Cô định tóm lại nhưng cái bóng đã nhanh chân nhảy vọt qua hàng rào công viên.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.4,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "angry",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "linh",
+      "camera": "panLeft",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "leaves"
+      ],
+      "beats": [
+        {
+          "at": "nhảy",
+          "actor": "linh",
+          "pose": "run",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "swoosh"
+      ],
+      "transition": "whipLeft",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "nhảy",
+          "contactAt": "vọt",
+          "endAt": "viên",
+          "sfx": "swoosh"
+        }
+      ]
+    },
+    {
+      "say": "Trên bãi biển lộng gió, hàng chục chiếc bóng đang rủ nhau chơi bóng chuyền say sưa.",
+      "bg": "void",
+      "location": "open_world_tropical_beach",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.38,
+          "z": 0.5,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongba",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "dance",
+          "expression": "grin",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "nam",
+      "camera": "arcRight",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "fx": [
+        "ripples"
+      ],
+      "beats": [
+        {
+          "at": "rủ",
+          "actor": "nam",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ],
+      "sfx": [
+        "splash",
+        "crowd"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "left",
+          "hand": "right",
+          "at": "chơi",
+          "contactAt": "bóng",
+          "endAt": "sưa",
+          "sfx": "splash"
+        }
+      ]
+    },
+    {
+      "say": "Ông Ba tức giận quát lớn yêu cầu bóng của mình phải quay về nhập thể ngay lập tức.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "default",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "accuse",
+          "expression": "furious",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ongba",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "quát",
+          "actor": "ongba",
+          "pose": "shakeL",
+          "expression": "angry"
+        }
+      ],
+      "sfx": [
+        "boom"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ongba",
+          "action": "pullCollar",
+          "hand": "right",
+          "at": "yêu",
+          "contactAt": "cầu",
+          "endAt": "lập",
+          "sfx": "boom"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng chiếc bóng quay đầu lườm nguýt rồi thản nhiên lè lưỡi trêu tức khổ chủ.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ongba",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "lườm",
+          "actor": "ongba",
+          "pose": "slapForehead",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "matchCut",
+      "events": [
+        {
+          "actor": "ongba",
+          "action": "drop",
+          "hand": "right",
+          "at": "thản",
+          "contactAt": "nhiên",
+          "endAt": "chủ",
+          "sfx": "gasp"
+        }
+      ]
+    },
+    {
+      "say": "Trên mái nhà hoàng hôn, hàng nghìn người đang bất lực nhìn bóng mình tụ tập mở tiệc.",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.34,
+          "z": 0.5,
+          "pose": "shrug",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "linh",
+          "x": 0.66,
+          "z": 0.5,
+          "pose": "facepalm",
+          "expression": "sad",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "nam",
+      "camera": "craneUp",
+      "camAngle": "bird",
+      "lens": "ultraWide",
+      "fx": [
+        "bokeh",
+        "embers"
+      ],
+      "beats": [
+        {
+          "at": "nghìn",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "crowd"
+      ],
+      "transition": "whipUp",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "forward",
+          "hand": "right",
+          "at": "tụ",
+          "contactAt": "tập",
+          "endAt": "tiệc",
+          "sfx": "crowd"
+        }
+      ]
+    },
+    {
+      "say": "Không còn cái bóng đi kèm, ai nấy đều trở nên nhẹ bẫng và bay lơ lửng trên không trung.",
+      "bg": "void",
+      "location": "open_world_cable_car_sky",
+      "time": "day",
+      "light": "dawn",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "linh",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "floatZeroG",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "linh",
+      "camera": "orbit",
+      "camAngle": "high",
+      "lens": "wide",
+      "fx": [
+        "godrays",
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "nhẹ",
+          "actor": "linh",
+          "pose": "levitate",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "linh",
+          "action": "drop",
+          "hand": "right",
+          "at": "bay",
+          "contactAt": "lơ",
+          "endAt": "trung",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Nam thử vẫy tay chào nhưng đám đông trên trời chỉ mải mê ca hát nhảy múa tưng bừng.",
+      "bg": "void",
+      "location": "open_world_cable_car_sky",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "vẫy",
+          "actor": "nam",
+          "pose": "wave",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "up",
+          "hand": "right",
+          "at": "chào",
+          "contactAt": "nhảy",
+          "endAt": "bừng"
+        }
+      ]
+    },
+    {
+      "say": "Bỗng nhiên bầu trời tối sầm lại khi toàn bộ chiếc bóng bắt đầu họp kín với nhau.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "ongba",
+      "camera": "craneDown",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "fx": [
+        "smoke",
+        "debris"
+      ],
+      "beats": [
+        {
+          "at": "tối",
+          "actor": "ongba",
+          "pose": "shockJump",
+          "expression": "scared"
+        }
+      ],
+      "sfx": [
+        "rumble",
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ongba",
+          "action": "drop",
+          "hand": "right",
+          "at": "bỗng",
+          "contactAt": "tối",
+          "endAt": "nhau",
+          "sfx": "thunder"
+        }
+      ]
+    },
+    {
+      "say": "Chúng quyết định bỏ trốn sang hành tinh khác và để lại loài người kẹt mãi trên mây.",
+      "bg": "void",
+      "location": "open_world_cable_car_sky",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.34,
+          "z": 0.5,
+          "pose": "cry",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "linh",
+          "x": 0.66,
+          "z": 0.5,
+          "pose": "collapse",
+          "expression": "dead",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "bird",
+      "lens": "wide",
+      "fx": [
+        "speedlines",
+        "embers"
+      ],
+      "beats": [
+        {
+          "at": "quyết",
+          "actor": "nam",
+          "pose": "pointUp",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "boom"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "back",
+          "hand": "right",
+          "at": "trốn",
+          "contactAt": "sang",
+          "endAt": "mây",
+          "sfx": "boom"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng điều đáng sợ nhất là cái bóng của bạn đang đứng ngay sau lưng và mỉm cười.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "ngay",
+          "actor": "nam",
+          "pose": "fixTurn",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "heartbeat",
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "drop",
+          "hand": "right",
+          "at": "đáng",
+          "contactAt": "sợ",
+          "endAt": "cười",
+          "sfx": "heartbeat"
+        }
+      ]
+    }
+  ]
+}
