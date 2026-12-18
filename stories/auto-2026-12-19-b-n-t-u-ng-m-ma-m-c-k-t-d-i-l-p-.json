@@ -1,0 +1,771 @@
+{
+  "title": "Bí Ẩn Tàu Ngầm Ma Mắc Kẹt Dưới Lớp Băng Dày Chín Mét #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#1e3a8a",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#0f172a",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "mai": {
+      "name": "Mai",
+      "color": "#b91c1c",
+      "outfit": "vest",
+      "hair": "ponytail",
+      "hairColor": "#451a03",
+      "hat": "beanie",
+      "hatColor": "#fde047",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa vùng núi tuyết trắng xóa, con tàu khổng lồ bất ngờ chìm sâu xuống mặt hồ đông cứng!",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.32,
+          "z": 0.45,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "snow"
+      ],
+      "beats": [
+        {
+          "at": "chìm",
+          "actor": "nam",
+          "pose": "fall",
+          "expression": "scared"
+        }
+      ],
+      "sfx": [
+        "rumble",
+        "wind"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nam hoảng loạn lao ra mạn tàu khi lớp băng dày chín mét nứt toác phát ra âm thanh chói tai.",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "snow",
+        "debris"
+      ],
+      "beats": [
+        {
+          "at": "nứt",
+          "actor": "nam",
+          "pose": "sprintRace",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "crash"
+      ],
+      "transition": "whipRight",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "forward",
+          "hand": "right",
+          "at": "lao",
+          "contactAt": "mạn",
+          "endAt": "tàu"
+        }
+      ]
+    },
+    {
+      "say": "Mai đứng quan sát từ bến cảng băng giá, tay cầm ống nhòm định vị chính xác vị trí tâm chấn.",
+      "bg": "void",
+      "location": "open_world_harbor",
+      "time": "day",
+      "light": "golden",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "mai",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "inspect",
+          "expression": "determined",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "t_scope",
+          "type": "telescope_3d",
+          "x": 0.68,
+          "z": 0.42,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "mai",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "cầm",
+          "actor": "mai",
+          "pose": "holdEyeLevel",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "wind"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "mai",
+          "action": "liftToEye",
+          "target": "t_scope",
+          "hand": "right",
+          "at": "cầm",
+          "contactAt": "ống",
+          "endAt": "nhòm"
+        }
+      ]
+    },
+    {
+      "say": "Không thể dùng bom phá băng, vì sóng xung kích sẽ làm sập toàn bộ hệ thống hang ngầm bên dưới.",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.48,
+          "pose": "think",
+          "expression": "worried",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "orbit",
+      "camAngle": "high",
+      "lens": "telephoto",
+      "fx": [
+        "snow"
+      ],
+      "beats": [
+        {
+          "at": "sập",
+          "actor": "nam",
+          "pose": "facepalm",
+          "expression": "scared"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "whipLeft",
+      "events": []
+    },
+    {
+      "say": "Mai chạy nhanh đến trạm điều khiển trung tâm rồi bấm nút kích hoạt hệ thống bơm nhiệt lượng mặt trời.",
+      "bg": "void",
+      "location": "open_world_workshop",
+      "time": "day",
+      "light": "day",
+      "grade": "default",
+      "actors": [
+        {
+          "id": "mai",
+          "x": 0.62,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "determined",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "m_btn",
+          "type": "mystery_button_3d",
+          "x": 0.38,
+          "z": 0.48,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "mai",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "bấm",
+          "actor": "mai",
+          "pose": "pressButton",
+          "expression": "genius"
+        }
+      ],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "mai",
+          "action": "pressButton",
+          "target": "m_btn",
+          "hand": "right",
+          "at": "bấm",
+          "contactAt": "nút",
+          "endAt": "kích",
+          "sfx": "click"
+        }
+      ]
+    },
+    {
+      "say": "Từng chùm tia sáng hội tụ qua lớp thấu kính băng tự nhiên, tạo ra nhiệt lượng cực lớn nung chảy băng.",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.48,
+          "z": 0.52,
+          "pose": "pointUp",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "arcRight",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "godrays",
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "nhiệt",
+          "actor": "nam",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Mặt nước sủi bọt trắng xóa, lực đẩy nổi đột ngột đẩy thân tàu bay vọt lên khỏi mặt hồ băng giá.",
+      "bg": "void",
+      "location": "open_world_underwater_ocean",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "mai",
+          "x": 0.5,
+          "z": 0.45,
+          "pose": "swim",
+          "expression": "happy",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.66,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "mai",
+      "camera": "craneUp",
+      "camAngle": "worm",
+      "lens": "standard",
+      "fx": [
+        "bubbles",
+        "ripples"
+      ],
+      "beats": [
+        {
+          "at": "vọt",
+          "actor": "mai",
+          "pose": "treadWater",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "splash",
+        "water"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nam nhảy cẫng lên reo hò khi thấy con tàu thoát nạn ngoạn mục trong gang tấc.",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "snow"
+      ],
+      "beats": [
+        {
+          "at": "reo",
+          "actor": "nam",
+          "pose": "clap",
+          "expression": "laugh"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Tuy nhiên, radar bất ngờ phát hiện thêm một vật thể khổng lồ đang dịch chuyển dưới đáy hồ sâu.",
+      "bg": "void",
+      "location": "open_world_workshop",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "mai",
+          "x": 0.5,
+          "z": 0.48,
+          "pose": "phoneLook",
+          "expression": "suspicious",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "m_wall",
+          "type": "monitor_wall_3d",
+          "x": 0.72,
+          "z": 0.32,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "mai",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "phát",
+          "actor": "mai",
+          "pose": "inspect",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "alarm",
+        "beep"
+      ],
+      "transition": "whipUp",
+      "events": []
+    },
+    {
+      "say": "Đó không phải sinh vật biển bình thường, mà là một cấu trúc kim loại cổ đại tự phát sáng.",
+      "bg": "void",
+      "location": "open_world_underwater_ocean",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.55,
+          "pose": "treadWater",
+          "expression": "mindBlown",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "fx": [
+        "bubbles",
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "kim",
+          "actor": "nam",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "rumble"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Mai nhanh chóng mở két sắt lấy ra bản đồ từ trường cổ đại để giải mã tín hiệu.",
+      "bg": "void",
+      "location": "open_world_workshop",
+      "time": "day",
+      "light": "day",
+      "grade": "default",
+      "actors": [
+        {
+          "id": "mai",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "inspect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "s_vault",
+          "type": "safe_vault_3d",
+          "x": 0.25,
+          "z": 0.5,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "map_prop",
+          "type": "map",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "mai",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "mở",
+          "actor": "mai",
+          "pose": "openDoor",
+          "expression": "scheming"
+        }
+      ],
+      "sfx": [
+        "door"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "mai",
+          "action": "openDoor",
+          "target": "s_vault",
+          "hand": "right",
+          "at": "mở",
+          "contactAt": "két",
+          "endAt": "sắt",
+          "sfx": "creak"
+        }
+      ]
+    },
+    {
+      "say": "Bản đồ lập tức phát sáng rực rỡ khi chạm vào nguồn năng lượng lạ phát ra từ đáy hồ.",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "holdUp",
+          "expression": "starstruck",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "map_prop2",
+          "type": "map",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "godrays",
+        "snow"
+      ],
+      "beats": [
+        {
+          "at": "sáng",
+          "actor": "nam",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "sub",
+        "bell"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cả hai sững sờ nhận ra tín hiệu không phải cầu cứu, mà là lời chào từ nền văn minh khác!",
+      "bg": "void",
+      "location": "open_world_snow_mountain",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.32,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "mai",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "mai",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "snow",
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "nhận",
+          "actor": "mai",
+          "pose": "point",
+          "expression": "surprised"
+        },
+        {
+          "at": "khác",
+          "actor": "nam",
+          "pose": "slapForehead",
+          "expression": "terrified",
+          "sfx": "suspense"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": []
+    }
+  ]
+}
