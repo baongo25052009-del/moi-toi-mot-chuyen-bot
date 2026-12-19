@@ -101,8 +101,9 @@
       "scheduledAtUTC": "2026-12-19T12:00:00Z",
       "scheduledAtVN": "2026-12-19T19:00:00+07:00",
       "pendingComment": "Bạn chọn phe nào? Do lực đẩy Archimedes hay hiện tượng thấu kính tự nhiên dưới băng? Bình luận ngay! 👇🧊",
-      "commentPosted": false,
-      "createdAt": "2026-12-18T00:06:36.035Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-18T00:06:36.035Z",
+      "commentId": "UgwYR2aXHq_H71ApGVB4AaABAg"
     },
     {
       "id": "auto-2026-12-20-1797579322721",
