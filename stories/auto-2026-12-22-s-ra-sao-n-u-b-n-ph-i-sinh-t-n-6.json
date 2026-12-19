@@ -1,0 +1,397 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Phải Sinh Tồn 60 Ngày Trên Sân Thượng Giữa Dịch Zombie? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#e2e8f0",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Tưởng tượng toàn bộ thành phố thất thủ sau một đêm, bạn chạy kịp lên sân thượng tòa chung cư khóa chặt cửa sắt!",
+      "bg": "void",
+      "location": "open_world_zombie_apocalypse",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "flashlight",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "flashlight_prop",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "radioTalk",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "fogCrawl",
+        "embers"
+      ],
+      "beats": [
+        {
+          "at": "cư",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "click",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Bạn hứng nước mưa vào thùng nhựa, trồng rau trong chậu cảnh và dùng bộ đàm nghe tin tức. Đêm nào bạn cũng ngồi một mình nhìn thành phố tối đen không một bóng người.",
+      "bg": "void",
+      "location": "open_world_zombie_apocalypse",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "sit",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "flashlight_prop",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "seated": true,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "fogCrawl"
+      ],
+      "beats": [
+        {
+          "at": "đàm",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "click"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "whipRight"
+    },
+    {
+      "say": "Đêm thứ bốn mươi tám, từ sân thượng tòa nhà đối diện cách một con phố bỗng có ánh đèn pin nhấp nháy mã Morse: 'CÒN AI SỐNG KHÔNG?' — Bạn mừng phát khóc rọi đèn trả lời ngay lập tức!",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "shiver",
+          "expression": "terrified",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "fogCrawl",
+        "embers"
+      ],
+      "beats": [
+        {
+          "at": "pin",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban"
+    },
+    {
+      "say": "Người sống sót bên kia hóa ra là cô bạn cùng lớp đang bị thương chân!",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "cô",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "matchCut"
+    },
+    {
+      "say": "Túi thuốc và thức ăn trượt êm ru sang bên kia cứu sống cô ấy đúng lúc! Hai đứa gửi thư qua lại trên sợi dây ròng rọc suốt mười hai ngày còn lại.",
+      "bg": "void",
+      "location": "open_world_bunker_shelter",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "fogCrawl",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "lúc",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Ngày sáu mươi trực thăng cứu hộ đáp xuống đón cả hai tòa nhà cùng lúc — cuối cùng bạn cũng được bắt tay người bạn đồng hành trên không trung!",
+      "bg": "void",
+      "location": "open_world_bunker_shelter",
+      "time": "day",
+      "light": "dawn",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "cùng",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "suspense"
+        }
+      ],
+      "sfx": [
+        "suspense",
+        "click"
+      ],
+      "transition": "cut"
+    }
+  ]
+}
