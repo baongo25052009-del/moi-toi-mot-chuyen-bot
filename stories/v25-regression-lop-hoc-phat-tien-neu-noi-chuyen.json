@@ -170,11 +170,11 @@
       "location": "open_world_classroom",
       "light": "diorama_warm",
       "grade": "warm",
-      "framing": "medium",
+      "framing": "full",
       "focus": "may",
       "camera": "pushIn",
       "camAngle": "eye",
-      "lens": "portrait",
+      "lens": "standard",
       "transition": "cut",
       "fx": [],
       "sfx": [],
@@ -184,6 +184,7 @@
       ],
       "props": [],
       "beats": [
+        { "at": "nhặt", "actor": "tit", "pose": "pointUp", "expression": "happy" },
         { "at": "gật", "actor": "may", "pose": "nod", "expression": "happy" }
       ]
     },

@@ -170,7 +170,7 @@
       ]
     },
     {
-      "say": "Nhưng khoan — Nam chợt nhớ ngay tới lời hứa tăng lương cuối năm của Sếp Mai trên công ty!",
+      "say": "Nhưng khoan — Nam chợt nhớ ngay tới lời hứa tăng lương cuối năm của sếp trên công ty!",
       "location": "open_world_park",
       "light": "golden",
       "grade": "cinematic",
@@ -183,13 +183,12 @@
       "fx": [],
       "sfx": [],
       "actors": [
-        { "id": "nam", "x": 0.50, "z": 0.54, "pose": "pointBrain", "expression": "genius", "facing": "right" },
-        { "id": "mai", "x": 0.72, "z": 0.36, "pose": "hips", "expression": "smug", "facing": "left" }
+        { "id": "nam", "x": 0.50, "z": 0.54, "pose": "pointBrain", "expression": "genius", "facing": "right" }
       ],
       "props": [],
       "beats": [
         { "at": "nhớ", "actor": "nam", "pose": "think", "expression": "suspicious" },
-        { "at": "Sếp", "actor": "nam", "pose": "pointUp", "expression": "determined" }
+        { "at": "sếp", "actor": "nam", "pose": "pointUp", "expression": "determined" }
       ]
     },
     {

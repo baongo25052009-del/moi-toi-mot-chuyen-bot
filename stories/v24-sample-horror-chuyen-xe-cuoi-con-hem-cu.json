@@ -246,11 +246,11 @@
       "fx": ["sweat", "vignettePulse"],
       "sfx": ["heartbeat"],
       "actors": [
-        { "id": "minh", "x": 0.50, "z": 0.54, "pose": "shiver", "expression": "scared", "facing": "front", "holding": "paper" }
+        { "id": "minh", "x": 0.50, "z": 0.54, "pose": "shiver", "expression": "scared", "facing": "front" }
       ],
       "props": [],
       "beats": [
-        { "at": "mong", "actor": "minh", "pose": "pray", "expression": "worried" }
+        { "at": "mong", "actor": "minh", "pose": "freeze", "expression": "worried" }
       ]
     },
     {
@@ -326,25 +326,26 @@
     {
       "say": "Giấy viết: Có thứ gì đó theo cậu từ hẻm cũ — và ngay sau lưng, tiếng bước chân dừng lại!",
       "location": "open_world_vietnam_alley",
-      "light": "night",
-      "grade": "horror_cold",
-      "framing": "full",
+      "light": "horror_moon",
+      "grade": "cinematic",
+      "framing": "medium",
       "focus": "minh",
       "camera": "pushIn",
-      "camAngle": "low",
+      "camAngle": "dutch",
+      "camShake": "subtle",
       "lens": "standard",
       "transition": "cut",
       "silenceDrop": true,
-      "fx": ["vignettePulse", "fogCrawl"],
+      "fx": ["fogCrawl", "vignettePulse"],
       "sfx": [],
       "actors": [
-        { "id": "minh", "x": 0.40, "z": 0.56, "pose": "shiver", "expression": "scared", "facing": "right" },
-        { "id": "bongden", "x": 0.68, "z": 0.46, "pose": "sneak", "expression": "possessed", "facing": "left" }
+        { "id": "minh", "x": 0.40, "z": 0.56, "pose": "freeze", "expression": "terrified", "facing": "left" },
+        { "id": "bongden", "x": 0.68, "z": 0.44, "pose": "sneak", "expression": "possessed", "facing": "left", "enter": "fade" }
       ],
       "props": [],
       "beats": [
-        { "at": "bước", "actor": "bongden", "pose": "peek", "expression": "possessed", "sfx": "footsteps" },
-        { "at": "lại", "actor": "minh", "pose": "shockJump", "expression": "shocked" }
+        { "at": "bước", "actor": "minh", "pose": "shiver", "expression": "scared", "sfx": "footsteps" },
+        { "at": "lại", "actor": "minh", "pose": "shockJump", "expression": "terrified" }
       ]
     }
   ]
