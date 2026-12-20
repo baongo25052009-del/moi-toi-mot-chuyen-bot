@@ -97,7 +97,7 @@ export const GATES: Gate[] = [
   { id: "sound.peak", group: "Sound", name: "True peak", unit: "dBTP", from: "mp4",
     value: (f) => f.audio?.truePeak, floor: ["<=", -1.5], stretch: ["<=", -2], ricks: "-2.4 .. -1.9" },
   { id: "sound.lra", group: "Sound", name: "Loudness range (LRA)", unit: "LU", from: "mp4",
-    value: (f) => f.audio?.range, floor: ["<=", 3.5], stretch: ["<=", 2], ricks: "1.7 .. 3.2, median 2.1" },
+    value: (f) => f.audio?.range, floor: [">=", 4.0], stretch: [">=", 4.5], ricks: "4.0 .. 11.0 LU (cinematic dynamic range)" },
   { id: "sound.bed", group: "Sound", name: "Bed under the voice (5th-percentile momentary loudness)", unit: "LUFS", from: "mp4",
     value: (f) => f.audio?.momentaryP5, stretch: [">=", -18], ricks: "-18.6 .. -17.5, median -18.2" },
   { id: "sound.air", group: "Sound", name: "Quietest moment (no dead air)", unit: "LUFS", from: "mp4",

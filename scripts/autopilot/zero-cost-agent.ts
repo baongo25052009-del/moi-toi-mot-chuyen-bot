@@ -119,7 +119,7 @@ export type HistoryEntry = {
   slug: string;
   title: string;
   genre: Genre;
-  source: "gemini-free" | "groq-free" | "script-bank-100";
+  source: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local" | "script-bank-100";
   episodeId?: string;
   storyPath: string;
   videoId?: string;
@@ -332,7 +332,7 @@ const UGLY_CLUTTER_FX = new Set([
 ]);
 const PROMPT_BRIGHT_FX = [
   "dust", "godrays", "leaves", "petals", "rain", "snow", "fireflies", "embers",
-  "bokeh", "speedlines", "shockwave", "debris", "smoke", "ripples", "bubbles", "lensflare",
+  "bokeh", "speedlines", "shockwave", "debris", "smoke", "ripples", "bubbles", "lensflare", "redSiren",
 ] as const;
 const PROMPT_HORROR_FX = [
   "fogCrawl", "vignettePulse", "bloodVignette", "rain", "lightning", "dust", "debris", "smoke", "spotlightScan",
@@ -1772,6 +1772,77 @@ async function callGroqFree(apiKey: string, prompt: string): Promise<string> {
   return text;
 }
 
+async function callOpenRouterFree(apiKey: string, prompt: string): Promise<string> {
+  const models = [
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "google/gemini-2.0-flash-exp:free",
+    "qwen/qwen3-32b:free",
+  ];
+  let lastErr = "unknown";
+  for (const model of models) {
+    try {
+      const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://github.com/baongo25052009-del/moi-toi-mot-chuyen-bot",
+          "X-Title": "MoiToiMotChuyen-ZeroCost-Autopilot",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.85,
+          messages: [
+            { role: "system", content: "Bạn là đạo diễn hoạt hình 3D Beanmen v25. Chỉ trả về duy nhất 1 JSON hợp lệ." },
+            { role: "user", content: prompt },
+          ],
+        }),
+        signal: AbortSignal.timeout(75_000),
+      });
+      if (!resp.ok) {
+        lastErr = `${model} (${resp.status}): ${(await resp.text()).slice(0, 220)}`;
+        continue;
+      }
+      const json = (await resp.json()) as { choices?: Array<{ message?: { content?: string } }> };
+      const text = json.choices?.[0]?.message?.content ?? "";
+      if (text.trim()) {
+        console.log(`🤖 OpenRouter Free model đã phản hồi: ${model}`);
+        return text;
+      }
+      lastErr = `${model}: empty content`;
+    } catch (e) {
+      lastErr = `${model}: ${String(e).slice(0, 200)}`;
+    }
+  }
+  throw new Error(`OpenRouter Free API failed: ${lastErr}`);
+}
+
+async function callOllamaLocal(baseUrl: string, prompt: string): Promise<string> {
+  const model = process.env.OLLAMA_MODEL?.trim() || "qwen2.5:7b-instruct";
+  const resp = await fetch(`${baseUrl.replace(/\/$/, "")}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      stream: false,
+      format: "json",
+      messages: [
+        { role: "system", content: "Bạn là đạo diễn hoạt hình 3D Beanmen v25. Chỉ trả về duy nhất 1 JSON hợp lệ." },
+        { role: "user", content: prompt },
+      ],
+    }),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!resp.ok) {
+    throw new Error(`Ollama (${resp.status}): ${(await resp.text()).slice(0, 220)}`);
+  }
+  const json = (await resp.json()) as { message?: { content?: string } };
+  const text = json.message?.content ?? "";
+  if (!text.trim()) throw new Error("Ollama returned empty content");
+  console.log(`🤖 Ollama local model đã phản hồi: ${model}`);
+  return text;
+}
+
 export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string, customTopic?: string): string {
   const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
@@ -1904,12 +1975,12 @@ ${recentList}
    - Ít nhất 7–9 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose thực tế: talk, point, think, accuse, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, shiver, backAway, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm, swim, fall — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
    - Bắt buộc có ít nhất 3–4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
    - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn". TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v24 CHUẨN 100%:
+4. CẤU TRÚC JSON BEANMEN v25 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
    - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
    - "ownerComment": bình luận chủ kênh bám sát nội dung tập này để kéo tranh luận & xem lại (45–180 ký tự).
-   - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+6%", "music": "${recommendedMusic}".
+   - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+2%", "music": "${recommendedMusic}".
    - "shots": **10 đến 13 cảnh** (tổng **130–168 từ tiếng Việt**, mỗi cảnh 1 câu gọn sắc 10–16 từ để video đạt độ dài vàng **30–44 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, voiceOverride, whisper.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
@@ -1932,7 +2003,7 @@ ${recentList}
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
    - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "ba giờ sáng" — KHÔNG viết chữ số "1904", "200000", "3" trong "say") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh S00 (mở đầu) vào thẳng tình huống sốc/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi, KHÔNG "Tưởng tượng..."). Mỗi cảnh 1 câu gọn sắc 10–16 từ khớp 1:1 với hình ảnh đang diễn ra.
+   - Cảnh S00 (mở đầu) vào thẳng tình huống sốc/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi, KHÔNG "Tưởng tượng..."). Mỗi cảnh 1 câu gọn sắc 10–16 từ khớp 1:1 với hình ảnh đang diễn ra. Cảnh cuối PHẢI kết trọn câu có pay-off rõ ràng (tuyệt đối không bỏ lửng giữa câu!). Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm (không dùng trong toa tàu/phòng kín).
 
 VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
@@ -1956,10 +2027,12 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
   };
 
   const WHISPER_RE = /(thì thầm|im lặng|nín thở|rợn gáy|lặng thinh|lạnh sống lưng|tiếng gõ cửa|bóng đen)/i;
+  const INDOOR_LOC_RE = /(office|classroom|corridor|cafe|subway|train|room|bedroom|kitchen|lab|hospital|court|shop|store|library|hall|elevator|studio)/i;
   let whisperCount = 0;
+  let fogCrawlCount = 0;
 
   const cleanShots: Shot[] = raw.shots.map((s, idx) => {
-    const copy = { ...s } as Record<string, unknown>;
+    const copy = { ...s, say: s.say.normalize("NFC") } as Record<string, unknown>;
     delete copy.chapter;
     delete copy.callout;
     delete copy.ctaOverlay;
@@ -1993,14 +2066,21 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       whisperCount += 1;
     }
 
-    // Sanitize blacklisted SFX/FX on moody/late-night shorts
+    // Sanitize blacklisted SFX/FX on moody/late-night shorts + never flood indoor floors with fogCrawl
     const sfxList = [...new Set(s.sfx.map(cleanSfx).filter((x): x is Shot["sfx"][number] => Boolean(x)))];
     copy.sfx = /gõ cửa/i.test(s.say) && sfxList.includes("thud") && !sfxList.includes("knock")
       ? sfxList.map((x) => (x === "thud" ? "knock" : x))
       : sfxList;
-    copy.fx = isMoody ? s.fx.filter((f) => !NIGHT_MOODY_TRAP_FX.has(f)) : s.fx;
+    const isIndoor = INDOOR_LOC_RE.test(String(s.location ?? ""));
+    const filteredFx = (isMoody ? s.fx.filter((f) => !NIGHT_MOODY_TRAP_FX.has(f)) : s.fx).filter((f) => {
+      if (f !== "fogCrawl") return true;
+      if (isIndoor || fogCrawlCount >= 2) return false;
+      fogCrawlCount += 1;
+      return true;
+    });
+    copy.fx = filteredFx;
     copy.beats = s.beats.map((b) => {
-      const nb = { ...b };
+      const nb = { ...b, at: typeof b.at === "string" ? b.at.normalize("NFC") : b.at };
       if (nb.sfx) {
         const mapped = cleanSfx(nb.sfx);
         if (mapped) nb.sfx = mapped;
@@ -2014,7 +2094,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     return copy as Shot;
   });
 
-  // Auto-mark dramatic 0.62s silence drop right before the final twist when none was specified
+  // Auto-mark dramatic 0.72s silence drop right before the final twist when none was specified
   if (cleanShots.length >= 6 && !cleanShots.some((s) => s.silenceDrop === true)) {
     const twistIdx = cleanShots.length - 1;
     cleanShots[twistIdx] = { ...cleanShots[twistIdx], silenceDrop: true };
@@ -2030,7 +2110,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     ]),
   );
 
-  const coreTitle = raw.title.replace(/\s*#shorts\s*$/i, "").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+  const coreTitle = raw.title.normalize("NFC").replace(/\s*#shorts\s*$/i, "").replace(/\s+/g, " ").trim().slice(0, 60).trim();
   const title = `${coreTitle} #shorts`;
 
   const music = isMoody && raw.music === "upbeat" ? "tense" : raw.music;
@@ -2047,7 +2127,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     noTransitionSfx: true,
     characterStyle: "bean2d",
     voice: "Ngọc Huyền",
-    rate: raw.rate && raw.rate !== "+8%" && raw.rate !== "+0%" ? raw.rate : "+6%",
+    rate: raw.rate && !["+8%", "+6%", "+0%"].includes(raw.rate) ? raw.rate : "+2%",
     shots: cleanShots,
   };
   delete storyObj.thumbnail;
@@ -2393,7 +2473,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
     ...base,
     title: ep.title,
     voice: "Ngọc Huyền",
-    rate: "+6%",
+    rate: "+2%",
     burnCaptions: true,
     loopBack: true,
     shots: expandedShots,
@@ -2426,18 +2506,22 @@ async function generateVerifiedStory(
   customTopic?: string,
 ): Promise<{
   story: Story;
-  source: "gemini-free" | "groq-free" | "script-bank-100";
+  source: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local" | "script-bank-100";
   episodeId?: string;
   ownerComment: string;
   titleVariants: [string, string, string];
 }> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+  const ollamaUrl = process.env.OLLAMA_URL?.trim();
   const usedTitles = history.entries.map((e) => e.title);
 
-  const providers: Array<{ name: "gemini-free" | "groq-free"; call: (p: string) => Promise<string> }> = [];
+  const providers: Array<{ name: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local"; call: (p: string) => Promise<string> }> = [];
   if (geminiKey) providers.push({ name: "gemini-free", call: (p) => callGeminiFree(geminiKey, p) });
   if (groqKey) providers.push({ name: "groq-free", call: (p) => callGroqFree(groqKey, p) });
+  if (openRouterKey) providers.push({ name: "openrouter-free", call: (p) => callOpenRouterFree(openRouterKey, p) });
+  if (ollamaUrl) providers.push({ name: "ollama-local", call: (p) => callOllamaLocal(ollamaUrl, p) });
 
   for (const provider of providers) {
     let lastError: string | undefined;
@@ -2882,20 +2966,21 @@ async function main() {
   }
 
   // Render crisp Full HD 1080x1920 9:16 Short + 48kHz Ngoc Huyen voice + -14.0 LUFS master + separate .srt.
-  // Default "balanced_1080p" renders 720p -> Lanczos upscale 1080p (~2.5x faster, stays safely inside 24/24 free GitHub Actions quota).
+  // Default "balanced_1080p" renders 540p -> Lanczos+unsharp upscale 1080p (~2.5x faster, crisp Full HD, stays safely inside 2,000 free CI min/month forever).
   const effectiveProfile =
     profileArgRaw === "ultra_1080p" || profileArgRaw === "balanced_1080p"
       ? profileArgRaw
       : studioCfg.renderProfile;
-  const renderScale = process.env.BEAN_RENDER_SCALE ?? (effectiveProfile === "ultra_1080p" ? "1080p" : "720p");
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? (effectiveProfile === "ultra_1080p" ? "1080p" : "540p");
   const chunkArgs = [
     "tsx",
     "scripts/autopilot/chunk-render.ts",
     relStoryPath,
     "--lane=shorts",
     `--scale=${renderScale}`,
-    ...(renderScale === "720p" ? ["--upscale=1080p"] : renderScale === "540p" ? ["--upscale=720p"] : []),
+    ...(renderScale === "720p" || renderScale === "540p" ? ["--upscale=1080p"] : []),
     "--chunk-frames=300",
+    "--strict-board",
   ];
   console.log(`\n🎬 Bắt đầu render Full HD 1080x1920 (9:16, profile=${effectiveProfile}, internal=${renderScale})...`);
   execFileSync("npx", chunkArgs, { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env } });
@@ -2929,11 +3014,33 @@ async function main() {
 
   const thumbPath = buildAutoThumbnail(mp4Path, story.title, path.join(outDir, `${slug}-thumb-1280x720.jpg`));
 
-  // Generate 0.5s frame contact sheet & 1-10 QA scorecard (non-blocking visual report artifact)
+  // Generate 0.5s frame contact sheet & 1-10 QA scorecard
   try {
     execFileSync("npx", ["tsx", "scripts/qa/self-check.ts", mp4Path], { cwd: REPO_ROOT, stdio: "inherit" });
   } catch (e) {
-    console.warn(`⚠️ self-check.ts cảnh báo (không chặn upload vì quality-gate đã PASS): ${String(e)}`);
+    console.warn(`⚠️ self-check.ts cảnh báo: ${String(e)}`);
+  }
+
+  // Strict v25 Full QA Gate: BT.709 yuv420p + LRA >= 4.0 LU + true silence <-45dB + NFC/compound captions + Whisper VI ASR
+  console.log(`\n🛡️ Chạy cổng kiểm định toàn diện v25 (full-gate.ts)...`);
+  const fullGateArgs = ["tsx", "scripts/qa/full-gate.ts", mp4Path];
+  if (process.env.SKIP_WHISPER_ASR === "true") fullGateArgs.push("--skip-asr");
+  try {
+    execFileSync("npx", fullGateArgs, { cwd: REPO_ROOT, stdio: "inherit" });
+  } catch (e) {
+    throw new Error(`Full QA Gate (full-gate.ts) failed — aborting upload to protect channel quality! (${String(e).slice(0, 220)})`);
+  }
+
+  // Strict 0-VND CPU Pixel Visual QA (+ optional Gemini 2.5 Flash Free Tier Vision contact-sheet review)
+  console.log(`\n👁️ Chạy kiểm định hình ảnh 0-VND (visual-pixel-qa.ts)...`);
+  const vqaArgs = ["tsx", "scripts/qa/visual-pixel-qa.ts", mp4Path];
+  if (process.env.ENABLE_FREE_VISION_QA === "true" && process.env.GEMINI_API_KEY?.trim()) {
+    vqaArgs.push("--with-vision");
+  }
+  try {
+    execFileSync("npx", vqaArgs, { cwd: REPO_ROOT, stdio: "inherit" });
+  } catch (e) {
+    throw new Error(`Visual Pixel QA failed — aborting upload to protect channel quality! (${String(e).slice(0, 220)})`);
   }
 
   // Always emit complete metadata.json bundle (3 A/B titles, description, tags, ownerComment, asset paths)

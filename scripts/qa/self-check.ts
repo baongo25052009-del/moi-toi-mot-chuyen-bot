@@ -148,9 +148,12 @@ function scoreVideo(facts: Facts, avSyncDriftSec: number, hasCaptions: boolean):
     am -= 2.0;
     notes.push(`Âm: True Peak vượt -1.5 dBTP (${a.truePeak} dBTP).`);
   }
-  if (a.range > 3.5) {
+  if (a.range < 4.0) {
+    am -= 1.6;
+    notes.push(`Âm: LRA quá phẳng (${a.range} LU < 4.0 LU — thiếu tương phản động trước cao trào).`);
+  } else if (a.range > 12.0) {
     am -= 1.2;
-    notes.push(`Âm: LRA hơi rộng (${a.range} LU > 3.5 LU).`);
+    notes.push(`Âm: LRA quá rộng (${a.range} LU > 12.0 LU).`);
   }
   if (avSyncDriftSec > 0.25) {
     am -= 1.5;

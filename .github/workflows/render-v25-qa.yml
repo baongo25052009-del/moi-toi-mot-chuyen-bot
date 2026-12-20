@@ -1,0 +1,119 @@
+name: Render & Full QA Showcase Story (0-VND On-Demand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_path:
+        description: "Relative path to story JSON (e.g. stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json)"
+        required: true
+        type: string
+      scale:
+        description: "Internal render scale (upscaled cleanly to 1080x1920 BT.709)"
+        required: false
+        default: "540p"
+        type: choice
+        options:
+          - 540p
+          - 720p
+          - 1080p
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-qa:
+    name: Render Full HD & Run Full QA (${{ github.event.inputs.story_path }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system deps (FFmpeg + Chrome)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb || sudo apt-get -f install -y -qq
+            rm -f google-chrome-stable_current_amd64.deb
+          fi
+
+      - name: Install Node & Python packages (0-VND stack)
+        run: |
+          npm ci --no-audit --no-fund
+          pip install --quiet -r requirements.txt
+          python3 -c "import tokenizers, vieneu, faster_whisper, PIL; assert hasattr(tokenizers.Tokenizer, 'encode'); print('All Python QA+TTS deps OK')"
+
+      - name: Cache procedural sound library
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/sfx
+            public/music
+            public/ambience
+            public/.audio-version
+          key: beanmen-audio-v4-${{ hashFiles('scripts/gen_audio_assets.py') }}
+
+      - name: Cache HuggingFace (VieNeu-TTS + faster-whisper)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vieneu-tts-v3-turbo-v2
+
+      - name: Render Full HD 1080x1920 BT.709 Short
+        env:
+          BEAN_GL: swangle
+          BEAN_CONCURRENCY: "1"
+          STORY_PATH: ${{ github.event.inputs.story_path }}
+          RENDER_SCALE: ${{ github.event.inputs.scale || '540p' }}
+        run: |
+          UPSCALE_ARG=""
+          if [ "$RENDER_SCALE" != "1080p" ]; then
+            UPSCALE_ARG="--upscale=1080p"
+          fi
+          npx tsx scripts/autopilot/chunk-render.ts "$STORY_PATH" --lane=shorts --scale="$RENDER_SCALE" $UPSCALE_ARG --chunk-frames=300 --strict-board
+
+      - name: Run Full Automated QA Suite (Self-Check + Full Gate + Whisper VI ASR + Pixel Visual QA)
+        id: qa
+        continue-on-error: true
+        run: |
+          MP4=$(ls out/*/*-candidate.mp4 | head -1)
+          echo "MP4=$MP4"
+          npx tsx scripts/quality-gate.ts "$MP4" || true
+          npx tsx scripts/qa/self-check.ts "$MP4" || true
+          npx tsx scripts/qa/full-gate.ts "$MP4"
+          npx tsx scripts/qa/visual-pixel-qa.ts "$MP4"
+
+      - name: Upload Rendered MP4, SRT, Contact Sheet & Full QA Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v25-qa-${{ github.run_id }}
+          path: |
+            out/*/*-candidate.mp4
+            out/*/*.srt
+            out/*/*-qa-sheet.png
+            out/*/*-qa-report.json
+            out/*/*-full-gate.json
+            out/*/*-visual-qa.json
+            out/*/board.json
+            out/*/timeline.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Fail job if Full QA failed
+        if: steps.qa.outcome != 'success'
+        run: exit 1

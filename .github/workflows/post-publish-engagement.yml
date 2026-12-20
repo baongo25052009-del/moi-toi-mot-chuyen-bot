@@ -22,16 +22,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Fast zero-dep check for pending comments
+        id: pending
+        run: |
+          node -e '
+            const fs = require("fs");
+            let has = false;
+            try {
+              const cfg = JSON.parse(fs.readFileSync("state/studio-config.json", "utf8"));
+              if (cfg.autoCommentAfterPublish === false) { console.log("has_pending=false"); process.exit(0); }
+              const h = JSON.parse(fs.readFileSync("state/published-history.json", "utf8"));
+              has = (h.entries || []).some(e => e && e.videoId && e.pendingComment && !e.commentPosted);
+            } catch {}
+            console.log("has_pending=" + has);
+          ' >> "$GITHUB_OUTPUT"
+
       - name: Setup Node.js 22
+        if: steps.pending.outputs.has_pending == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install Node dependencies
+        if: steps.pending.outputs.has_pending == 'true'
         run: npm ci --no-audit --no-fund
 
       - name: Post pending owner engagement comments on newly public videos
+        if: steps.pending.outputs.has_pending == 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -39,6 +57,7 @@ jobs:
         run: npm run agent:zero -- --post-comments
 
       - name: Save updated comment status
+        if: steps.pending.outputs.has_pending == 'true'
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"

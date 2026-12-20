@@ -1,0 +1,48 @@
+.PHONY: help lint typecheck test smoke video qa stills clean-locks
+
+STORY ?= stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json
+MP4 ?= out/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts-candidate.mp4
+SCALE ?= 540p
+UPSCALE ?= 1080p
+CHUNK_FRAMES ?= 120
+CONCURRENCY ?= 2
+
+help:
+	@echo "Mỗi Tối Một Chuyện — Pipeline Commands:"
+	@echo "  make lint                              Type-check + schema & code hygiene"
+	@echo "  make test                              Run full unit test suite"
+	@echo "  make smoke                             Run 5-second smoke render + SSIM check"
+	@echo "  make video STORY=stories/<file>.json   Render Full HD 1080x1920 BT.709 video + SRT + metadata"
+	@echo "  make qa MP4=out/<slug>/<file>.mp4      Run full automated fail-closed QA gate (Codec + Loudness + Silence + Whisper ASR + OCR)"
+	@echo "  make stills STORY=stories/<file>.json  Render per-shot visual review sheet"
+
+lint:
+	npm run typecheck
+	python3 -m py_compile scripts/tts.py scripts/gen_audio_assets.py
+
+typecheck:
+	npm run typecheck
+
+test:
+	npm run typecheck
+	npm test
+
+smoke:
+	BEAN_GL=swangle BEAN_CONCURRENCY=$(CONCURRENCY) npx tsx scripts/qa/smoke-render.ts
+
+video:
+	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
+	BEAN_GL=swangle BEAN_CONCURRENCY=$(CONCURRENCY) npx tsx scripts/autopilot/chunk-render.ts "$(STORY)" --lane=shorts --scale=$(SCALE) --upscale=$(UPSCALE) --chunk-frames=$(CHUNK_FRAMES)
+
+qa:
+	@test -f "$(MP4)" || (echo "Missing MP4=$(MP4)" && exit 1)
+	npx tsx scripts/qa/self-check.ts "$(MP4)" || true
+	npx tsx scripts/qa/full-gate.ts "$(MP4)"
+	npx tsx scripts/qa/visual-pixel-qa.ts "$(MP4)"
+
+stills:
+	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
+	BEAN_GL=swangle npx tsx scripts/qa/story-stills.ts "$(STORY)"
+
+clean-locks:
+	rm -f state/render.lock

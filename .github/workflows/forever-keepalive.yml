@@ -1,0 +1,63 @@
+name: Forever Keep-Alive & Self-Test Guard (0-VND, 0 Antigravity Quota)
+
+on:
+  schedule:
+    # Runs twice per month (1st & 15th at 02:13 UTC) to:
+    # 1. Run full lint + unit tests to guard pipeline health automatically
+    # 2. Prevent GitHub's 60-day inactivity rule from ever disabling scheduled workflows
+    - cron: "13 2 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beanmen-forever-keepalive
+  cancel-in-progress: false
+
+jobs:
+  health-and-keepalive:
+    name: Tự kiểm tra & giữ nhịp chạy vĩnh viễn
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node deps & run typecheck + tests
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test
+
+      - name: Refresh anti-sleep heartbeat only if repo idle >= 25 days
+        run: |
+          LAST_TS=$(git log -1 --format=%ct)
+          NOW_TS=$(date +%s)
+          IDLE_DAYS=$(( (NOW_TS - LAST_TS) / 86400 ))
+          echo "Repository idle days: ${IDLE_DAYS}"
+          if [ "$IDLE_DAYS" -ge 25 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mkdir -p state
+            cat > state/agent-heartbeat.json <<EOF
+          {
+            "lastVerifiedUtc": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")",
+            "testsPassed": true,
+            "mode": "forever-0-vnd-0-antigravity-quota"
+          }
+          EOF
+            git config user.name "beanmen-zero-cost-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add state/agent-heartbeat.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(keepalive): verify tests & keep scheduled autopilot active [skip ci]"
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"
+            fi
+          fi
