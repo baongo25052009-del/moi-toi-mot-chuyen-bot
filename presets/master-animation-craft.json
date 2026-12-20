@@ -31,17 +31,18 @@
       "longestCameraDeadRestFrames": 13
     },
     "sound": {
-      "voiceRateMax": "+2% to +3% (natural clarity)",
-      "musicUnderVoiceDb": "-15 to -20 dB",
-      "preTwistSilenceSec": "0.5-0.72s true silence < -45dB",
-      "lraTargetLu": "4.5..7.5 LU"
+      "voiceRateMax": "+0% (pure untouched 48kHz VieNeu-TTS Ngọc Huyền, zero atempo artifacts)",
+      "musicUnderVoiceDb": "-14.5 to -16 dB (warm felt piano / strings / marimba, zero chiptune saw waves)",
+      "preTwistSilenceSec": "0.65-0.72s true silence < -45dB",
+      "lraTargetLu": "4.5..7.5 LU",
+      "minShortDurationSec": 45
     }
   },
   "viralStoryCraft": [
-    "Open IN MEDIAS RES at frame 0 with an irreversible strange premise or mid-action shock (0s greeting/intro)",
-    "Escalate in 3 crisp beats: Everyday rule breaks -> Clever/desperate test -> Unexpected ironic twist",
-    "Visual clue planted BEFORE narrator explains it (show-don't-tell)",
-    "Last 2 seconds loop seamlessly back into the opening frame/premise for >100% average view duration",
-    "Never reuse identical setting+conflict combinations across consecutive episodes — invent fresh 3D worlds"
+    "Full 45-58s 4-act arc (12-15 shots, 185-235 Vietnamese words) so every viewer understands the plot clearly without rushing",
+    "Open IN MEDIAS RES at frame 0 with an unmistakable hook, then clearly explain the rule/situation in shots 1-2",
+    "Strict cause-and-effect continuity: never teleport randomly across unrelated rooms and never spawn unexplained props",
+    "Consistent single narrator voice (Ngọc Huyền 48kHz +0%) and 1:1 script-matched acoustic SFX only",
+    "Last 2 seconds deliver a crisp understandable twist that ties cleanly back to the opening hook"
   ]
 }

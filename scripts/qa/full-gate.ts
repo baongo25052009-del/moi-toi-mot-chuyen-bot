@@ -205,6 +205,7 @@ async function main() {
 
     { id: "motion.dead", group: "Motion", pass: video.deadSeconds.length === 0 && video.deadWindows === 0, measured: `deadSec=${video.deadSeconds.length}, deadWin=${video.deadWindows}`, target: "0 dead" },
     { id: "motion.sharp", group: "Picture", pass: video.softFrames === 0, measured: `${video.softFrames} soft frames`, target: "0 soft frames" },
+    ...(vDur >= 15 ? [{ id: "story.duration", group: "Story", pass: vDur >= 45.0 && vDur <= 65.0, measured: `${vDur.toFixed(2)}s`, target: "45.0 .. 65.0s (full story, not rushed)" }] : []),
   ];
 
   if (board) {

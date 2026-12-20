@@ -433,10 +433,10 @@ export function episodeToStory(ep: ScriptEpisode): Story {
   const rawStory = {
     title: ep.title,
     format: "16:9" as const,
-    voice: "vi-VN-NamMinhNeural",
-    rate: "+18%",
+    voice: "Ngọc Huyền",
+    rate: "+0%",
     music: ep.music,
-    noTransitionSfx: false,
+    noTransitionSfx: true,
     loopBack: true,
     thumbnail: {
       headlineWhite: ep.thumb.white,

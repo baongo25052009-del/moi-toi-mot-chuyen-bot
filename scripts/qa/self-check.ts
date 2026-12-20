@@ -161,13 +161,16 @@ function scoreVideo(facts: Facts, avSyncDriftSec: number, hasCaptions: boolean):
   }
   if (a.momentaryP5 >= -22) am += 0.2;
 
-  // 4. Nhịp (Pacing): Shorts sweet spot 26–48s, hard cuts/min, longest hold <= 2.5s, beats per shot
+  // 4. Nhịp (Pacing): Shorts full-story sweet spot 45–60s, hard cuts/min, longest hold <= 2.5s, beats per shot
   let nhip = 8.8;
-  if (v.duration >= 24 && v.duration <= 46) {
+  if (v.duration >= 45 && v.duration <= 60) {
     nhip += 0.6;
-  } else if (v.duration > 55) {
-    nhip -= 1.4;
-    notes.push(`Nhịp: video Shorts hơi dài (${v.duration}s > 55s).`);
+  } else if (v.duration < 44.5) {
+    nhip -= 1.6;
+    notes.push(`Nhịp: video Shorts quá ngắn (${v.duration}s < 45s — dễ bị cụt, thiếu diễn biến rõ ràng).`);
+  } else if (v.duration > 65) {
+    nhip -= 1.0;
+    notes.push(`Nhịp: video Shorts vượt 65s (${v.duration}s).`);
   }
   if (b) {
     if (b.longestHold > 3.2) {

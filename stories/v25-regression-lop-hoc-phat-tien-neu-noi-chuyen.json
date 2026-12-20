@@ -8,7 +8,7 @@
   "noTransitionSfx": true,
   "characterStyle": "bean2d",
   "voice": "Ngọc Huyền",
-  "rate": "+2%",
+  "rate": "+0%",
   "music": "curious",
   "cast": {
     "tit": {
@@ -46,7 +46,7 @@
   },
   "shots": [
     {
-      "say": "Tít vừa buột miệng chào một câu, đồng hồ trên bảng lập tức trừ mất mười nghìn!",
+      "say": "Tít vừa buột miệng chào một câu, bảng phạt trong lớp lập tức trừ mất mười nghìn!",
       "location": "open_world_classroom",
       "light": "diorama_warm",
       "grade": "warm",
@@ -58,18 +58,18 @@
       "lens": "standard",
       "transition": "cut",
       "fx": ["redSiren", "sweat"],
-      "sfx": ["gasp", "whoosh"],
+      "sfx": ["alarm"],
       "actors": [
         { "id": "tit", "x": 0.48, "z": 0.54, "pose": "jawDrop", "expression": "shocked", "facing": "right", "talking": true }
       ],
       "props": [],
       "beats": [
-        { "at": "lập", "actor": "tit", "pose": "shockJump", "expression": "shocked", "sfx": "gasp" },
+        { "at": "lập", "actor": "tit", "pose": "shockJump", "expression": "shocked" },
         { "at": "nghìn", "actor": "tit", "pose": "slapForehead", "expression": "sweatSmile" }
       ]
     },
     {
-      "say": "Sáng nay trường học áp dụng luật mới: ai nói một câu mất ngay mười nghìn đồng!",
+      "say": "Sáng nay trường áp dụng luật mới: trong tiết học, ai nói một câu mất ngay mười nghìn!",
       "location": "open_world_park",
       "light": "day",
       "grade": "golden_anime",
@@ -79,134 +79,216 @@
       "camAngle": "high",
       "lens": "wide",
       "transition": "cut",
-      "fx": ["dust"],
-      "sfx": ["crowd"],
+      "fx": [],
+      "sfx": [],
       "actors": [
-        { "id": "tit", "x": 0.34, "z": 0.56, "pose": "walk", "expression": "worried", "facing": "right", "moveTo": 0.62 }
+        { "id": "tit", "x": 0.40, "z": 0.52, "pose": "walk", "expression": "worried", "facing": "right", "moveTo": 0.58 }
       ],
       "props": [],
       "beats": [
-        { "at": "luật", "actor": "tit", "pose": "pointUp", "expression": "surprised" }
+        { "at": "mất", "actor": "tit", "pose": "think", "expression": "surprised" }
       ]
     },
     {
-      "say": "Ngoài hành lang, Mây bình tĩnh giơ tờ giấy cảnh báo khiến Tít vội im bặt.",
+      "say": "Đổi lại, ai im lặng trọn cả tiết sẽ được Thầy Hùng thưởng ngay năm trăm nghìn đồng!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "thay",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["cash"],
+      "actors": [
+        { "id": "thay", "x": 0.64, "z": 0.52, "pose": "holdUp", "expression": "happy", "facing": "left", "holding": "money", "talking": true },
+        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "think", "expression": "determined", "facing": "right" }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "thưởng", "actor": "tit", "pose": "pointUp", "expression": "happy" }
+      ]
+    },
+    {
+      "say": "Ngoài hành lang, Mây bình tĩnh giơ tờ giấy cảnh báo nhắc Tít tuyệt đối không mở lời.",
       "location": "open_world_school_corridor",
       "light": "day",
       "grade": "warm",
       "framing": "medium",
       "focus": "may",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": [],
+      "sfx": ["paper"],
+      "actors": [
+        { "id": "may", "x": 0.34, "z": 0.52, "pose": "holdEyeLevel", "expression": "determined", "facing": "right" },
+        { "id": "tit", "x": 0.68, "z": 0.54, "pose": "freeze", "expression": "worried", "facing": "left" }
+      ],
+      "props": [
+        { "id": "rule_note", "type": "warningnote", "x": 0.50, "z": 0.50, "scale": 0.56, "label": "IM LẶNG\n= 500K!" }
+      ],
+      "beats": [
+        { "at": "nhắc", "actor": "tit", "pose": "nod", "expression": "determined" }
+      ],
+      "events": [
+        { "actor": "may", "action": "liftToEye", "target": "rule_note", "at": "giơ", "contactAt": "giấy", "endAt": "lời", "sfx": "paper" }
+      ]
+    },
+    {
+      "say": "Vào lớp được mười phút, Tít làm rơi chìa khóa xuống sàn nhưng vẫn mím chặt môi.",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "tit",
       "camera": "arcRight",
       "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["dust"],
-      "sfx": ["paper"],
+      "fx": ["sweat"],
+      "sfx": ["thud"],
       "actors": [
-        { "id": "tit", "x": 0.32, "z": 0.54, "pose": "freeze", "expression": "surprised", "facing": "right" },
-        { "id": "may", "x": 0.66, "z": 0.54, "pose": "holdEyeLevel", "expression": "cool", "facing": "left" }
+        { "id": "tit", "x": 0.36, "z": 0.54, "pose": "crouchPick", "expression": "worried", "facing": "right" },
+        { "id": "may", "x": 0.68, "z": 0.52, "pose": "lookL", "expression": "surprised", "facing": "left" }
       ],
       "props": [
-        { "id": "rule_note", "type": "warningnote", "label": "IM LẶNG\nKẺO MẤT TIỀN!", "x": 0.52, "z": 0.52, "scale": 0.72 }
+        { "id": "desk_key", "type": "key_3d", "x": 0.52, "z": 0.52, "scale": 0.72 }
       ],
       "beats": [
-        { "at": "giấy", "actor": "tit", "pose": "shiver", "expression": "sweatSmile" }
+        { "at": "mím", "actor": "tit", "pose": "crouchPick", "expression": "determined" }
       ],
       "events": [
-        { "actor": "may", "action": "liftToEye", "target": "rule_note", "at": "giơ", "contactAt": "giấy", "endAt": "bặt", "sfx": "paper" }
+        { "actor": "tit", "action": "pickUp", "target": "desk_key", "at": "rơi", "contactAt": "sàn", "endAt": "môi", "sfx": "metal" }
       ]
     },
     {
-      "say": "Tít lỡ đánh rơi chiếc chìa khóa xuống sàn rồi vội cúi xuống nhặt trong im lặng.",
-      "location": "open_world_school_corridor",
-      "light": "day",
+      "say": "Cậu lặng lẽ nhặt đồ trong im lặng khiến Mây bên cạnh phải gật đầu thán phục.",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
       "grade": "warm",
       "framing": "medium",
-      "focus": "tit",
+      "focus": "may",
       "camera": "pushIn",
       "camAngle": "eye",
-      "lens": "standard",
+      "lens": "portrait",
       "transition": "cut",
-      "fx": ["sweat"],
-      "sfx": ["footsteps"],
+      "fx": [],
+      "sfx": [],
       "actors": [
-        { "id": "tit", "x": 0.36, "z": 0.56, "pose": "stand", "expression": "worried", "facing": "right" }
+        { "id": "tit", "x": 0.36, "z": 0.54, "pose": "hero", "expression": "smug", "facing": "right" },
+        { "id": "may", "x": 0.66, "z": 0.52, "pose": "clap", "expression": "happy", "facing": "left" }
       ],
-      "props": [
-        { "id": "dropped_key", "type": "key_3d", "x": 0.54, "z": 0.56 }
-      ],
+      "props": [],
       "beats": [
-        { "at": "rơi", "actor": "tit", "pose": "freeze", "expression": "surprised" }
-      ],
-      "events": [
-        { "actor": "tit", "action": "pickUp", "target": "dropped_key", "at": "cúi", "contactAt": "nhặt", "endAt": "lặng" }
+        { "at": "gật", "actor": "may", "pose": "nod", "expression": "happy" }
       ]
     },
     {
-      "say": "Nhưng khoan — đúng lúc sắp hết giờ học, Thầy Hùng bất ngờ gọi thẳng tên Tít!",
+      "say": "Nhưng khoan — còn đúng một phút cuối giờ, Thầy Hùng bất ngờ gọi thẳng tên Tít!",
       "location": "open_world_classroom",
       "light": "diorama_warm",
       "grade": "cinematic",
       "framing": "medium",
-      "focus": "tit",
-      "camera": "dollyZoom",
+      "focus": "thay",
+      "camera": "pushIn",
       "camAngle": "low",
-      "lens": "telephoto",
+      "lens": "portrait",
       "transition": "cut",
-      "fx": ["question"],
-      "sfx": ["whoosh"],
+      "fx": [],
+      "sfx": ["clock"],
       "actors": [
-        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "freeze", "expression": "shocked", "facing": "right" },
-        { "id": "thay", "x": 0.68, "z": 0.50, "pose": "point", "expression": "smirk", "facing": "left", "talking": true }
+        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "freeze", "expression": "surprised", "facing": "right" },
+        { "id": "thay", "x": 0.66, "z": 0.52, "pose": "point", "expression": "smug", "facing": "left", "talking": true }
       ],
       "props": [],
       "beats": [
-        { "at": "Thầy", "actor": "tit", "pose": "shiver", "expression": "worried" },
-        { "at": "tên", "actor": "tit", "pose": "shockJump", "expression": "shocked" }
+        { "at": "gọi", "actor": "thay", "pose": "accuse", "expression": "smug" }
       ]
     },
     {
-      "say": "Thầy Hùng mỉm cười trao tờ đề kiểm tra: Em có muốn nhận giải nhất hôm nay không?",
+      "say": "Thầy Hùng mỉm cười đặt câu hỏi bẫy: Em có muốn nhận thưởng năm trăm nghìn không?",
       "location": "open_world_classroom",
       "light": "diorama_warm",
       "grade": "warm",
-      "framing": "medium",
+      "framing": "full",
       "focus": "thay",
       "camera": "arcLeft",
       "camAngle": "ots",
       "lens": "standard",
       "transition": "cut",
-      "quote": "thay",
-      "voiceOverride": "Thiện Minh",
       "fx": [],
       "sfx": ["paper"],
       "actors": [
-        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "stand", "expression": "suspicious", "facing": "right", "talking": false },
-        { "id": "thay", "x": 0.66, "z": 0.54, "pose": "handOver", "expression": "grin", "facing": "left", "talking": true }
+        { "id": "thay", "x": 0.34, "z": 0.52, "pose": "talk", "expression": "happy", "facing": "right", "holding": "paper", "talking": true },
+        { "id": "tit", "x": 0.66, "z": 0.54, "pose": "think", "expression": "suspicious", "facing": "left" }
       ],
-      "props": [
-        { "id": "exam_env", "type": "envelope_3d", "x": 0.50, "z": 0.54 }
-      ],
+      "props": [],
       "beats": [
-        { "at": "giải", "actor": "tit", "pose": "think", "expression": "determined" }
-      ],
-      "events": [
-        { "actor": "thay", "action": "handOver", "target": "exam_env", "triggerTarget": "actor:tit", "at": "trao", "contactAt": "đề", "endAt": "không", "sfx": "paper" }
+        { "at": "nhận", "actor": "tit", "pose": "pointBrain", "expression": "genius" }
       ]
     },
     {
-      "say": "Tít không nói nửa lời, chỉ lặng lẽ ấn nút chuông trên bàn thay câu trả lời!",
+      "say": "Cả lớp nín thở nhìn Tít, chỉ cần buột miệng đáp một chữ có là mất trắng giải lớn!",
       "location": "open_world_classroom",
-      "light": "dramatic",
+      "light": "diorama_warm",
       "grade": "cinematic",
+      "framing": "close",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "transition": "cut",
+      "fx": ["sweat"],
+      "sfx": ["heartbeat"],
+      "actors": [
+        { "id": "tit", "x": 0.50, "z": 0.54, "pose": "think", "expression": "determined", "facing": "front" }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "mất", "actor": "tit", "pose": "pointBrain", "expression": "genius" }
+      ]
+    },
+    {
+      "say": "Không mắc bẫy, Tít bình tĩnh đưa tay tới chiếc chuông xác nhận đặt trên bàn thầy.",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "vast",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": [],
+      "sfx": [],
+      "actors": [
+        { "id": "tit", "x": 0.32, "z": 0.54, "pose": "walk", "expression": "genius", "facing": "right", "moveTo": 0.40 },
+        { "id": "thay", "x": 0.68, "z": 0.52, "pose": "stand", "expression": "surprised", "facing": "left" }
+      ],
+      "props": [
+        { "id": "bell_btn", "type": "mystery_button_3d", "x": 0.52, "z": 0.50, "scale": 0.68 }
+      ],
+      "beats": [
+        { "at": "chuông", "actor": "thay", "pose": "lookL", "expression": "surprised" }
+      ]
+    },
+    {
+      "say": "Cậu không nói nửa lời mà chỉ ấn nút chuông trên bàn rồi gật đầu thay câu trả lời!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
       "framing": "medium",
       "focus": "tit",
       "camera": "pushIn",
-      "camAngle": "low",
-      "lens": "standard",
+      "camAngle": "eye",
+      "lens": "portrait",
       "transition": "cut",
-      "fx": ["exclaim"],
-      "sfx": ["whoosh"],
+      "fx": [],
+      "sfx": ["click"],
       "actors": [
         { "id": "tit", "x": 0.32, "z": 0.54, "pose": "pressButton", "expression": "genius", "facing": "right" },
         { "id": "thay", "x": 0.68, "z": 0.52, "pose": "freeze", "expression": "surprised", "facing": "left" }
@@ -215,17 +297,17 @@
         { "id": "bell_btn", "type": "mystery_button_3d", "x": 0.48, "z": 0.50, "scale": 0.68 }
       ],
       "beats": [
-        { "at": "lặng", "actor": "thay", "pose": "jawDrop", "expression": "surprised" },
-        { "at": "trả", "actor": "tit", "pose": "pointBrain", "expression": "smug" }
+        { "at": "chuông", "actor": "thay", "pose": "jawDrop", "expression": "surprised" },
+        { "at": "gật", "actor": "tit", "pose": "nod", "expression": "smug" }
       ],
       "events": [
-        { "actor": "tit", "action": "pressButton", "target": "bell_btn", "at": "ấn", "contactAt": "nút", "endAt": "bàn" }
+        { "actor": "tit", "action": "pressButton", "target": "bell_btn", "at": "ấn", "contactAt": "nút", "endAt": "bàn", "sfx": "click" }
       ]
     },
     {
-      "say": "Cả lớp im phăng phắc chờ còi hú, nhưng chiếc đèn đỏ trên đầu Tít hoàn toàn tắt ngấm!",
+      "say": "Cả lớp im phăng phắc chờ còi phạt, nhưng bảng điểm của Tít vẫn không hề bị trừ!",
       "location": "open_world_classroom",
-      "light": "diorama_warm",
+      "light": "golden",
       "grade": "golden_anime",
       "framing": "close",
       "focus": "tit",
@@ -235,36 +317,42 @@
       "transition": "cut",
       "silenceDrop": true,
       "fx": ["sparkle"],
-      "sfx": ["gasp"],
+      "sfx": [],
       "actors": [
-        { "id": "tit", "x": 0.50, "z": 0.52, "pose": "hero", "expression": "grin", "facing": "front" }
+        { "id": "tit", "x": 0.50, "z": 0.52, "pose": "hero", "expression": "happy", "facing": "front" }
       ],
       "props": [],
       "beats": [
-        { "at": "nhưng", "actor": "tit", "pose": "cheer", "expression": "happy", "sfx": "gasp" },
-        { "at": "tắt", "actor": "tit", "pose": "pointUp", "expression": "grin" }
+        { "at": "nhưng", "actor": "tit", "pose": "cheer", "expression": "happy" },
+        { "at": "trừ", "actor": "tit", "pose": "pointUp", "expression": "smug" }
       ]
     },
     {
-      "say": "Tít vừa thắng giải lớn liền vui quá hét lên cảm ơn — thế là lại bị trừ mười nghìn!",
+      "say": "Thầy vừa trao phong bì thưởng, Tít vui quá hét cảm ơn — thế là lại bị trừ mười nghìn!",
       "location": "open_world_classroom",
       "light": "diorama_warm",
       "grade": "warm",
-      "framing": "close",
+      "framing": "full",
       "focus": "tit",
       "camera": "pullOut",
       "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
       "fx": ["redSiren", "sweat", "comicBam"],
-      "sfx": ["gasp"],
+      "sfx": ["alarm"],
       "actors": [
-        { "id": "tit", "x": 0.48, "z": 0.54, "pose": "cheer", "expression": "happy", "facing": "right", "talking": true }
+        { "id": "thay", "x": 0.34, "z": 0.52, "pose": "handOver", "expression": "happy", "facing": "right" },
+        { "id": "tit", "x": 0.66, "z": 0.54, "pose": "cheer", "expression": "happy", "facing": "left", "talking": true }
       ],
-      "props": [],
+      "props": [
+        { "id": "prize_env", "type": "envelope_3d", "x": 0.50, "z": 0.52, "scale": 0.85 }
+      ],
       "beats": [
-        { "at": "cảm", "actor": "tit", "pose": "slapForehead", "expression": "shocked", "sfx": "gasp" },
+        { "at": "cảm", "actor": "tit", "pose": "slapForehead", "expression": "shocked" },
         { "at": "nghìn", "actor": "tit", "pose": "shockJump", "expression": "sweatSmile" }
+      ],
+      "events": [
+        { "actor": "thay", "action": "handOver", "target": "prize_env", "triggerTarget": "actor:tit", "at": "trao", "contactAt": "phong", "endAt": "ơn", "sfx": "paper" }
       ]
     }
   ]

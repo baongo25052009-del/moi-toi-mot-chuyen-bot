@@ -113,17 +113,16 @@ def _ensure_tokenizers_compat():
 
 
 def _apply_whisper_intimacy(wav, sr: int):
-    """Subtle hushed-suspense voice sculpting for late-night horror beats (never robotic, still crystal clear)."""
+    """Subtle hushed-suspense voice sculpting for late-night horror beats (warm, crystal clear, never muffled)."""
     import numpy as np
     from scipy.signal import butter, filtfilt
 
     if wav.size < 256:
         return wav
-    # Gentle air soften (8.6kHz) + slight level intimacy (-1.5 dB) while preserving Vietnamese consonant clarity
     nyq = 0.5 * sr
-    b, a = butter(2, min(0.95, 8600.0 / nyq), btype="low")
+    b, a = butter(2, min(0.95, 9500.0 / nyq), btype="low")
     soft = filtfilt(b, a, wav).astype(np.float32)
-    return (0.62 * soft + 0.38 * wav) * 0.84
+    return (0.55 * soft + 0.45 * wav) * 0.88
 
 
 def load_shot_meta(text_file: str, line_count: int):
@@ -157,11 +156,14 @@ def synthesize_vieneu(text: str, voice_name: str, rate: str, out_mp3: str, shot_
     if not lines:
         lines = [text.strip()]
 
-    # Crisp viral Shorts breathing pause between shots (0.11s keeps energy tight & eliminates dead air)
-    base_shot_gap_sec = 0.11
+    # Natural human storytelling breath between shots (0.28s lets viewers absorb every plot beat comfortably!)
+    base_shot_gap_sec = 0.28
     raw_chunks = []
     shot_spans = []  # (clean_display_line, speech_start_sec, speech_end_sec)
     cursor_sec = 0.0
+
+    # Smooth, expressive VieNeu-TTS v3 Turbo sampling (eliminates erratic pitch jumps & slurred syllables)
+    infer_kwargs = dict(temperature=0.65, top_k=20, top_p=0.90, repetition_penalty=1.18)
 
     for idx, line in enumerate(lines):
         meta = shot_meta[idx] if idx < len(shot_meta) else {}
@@ -173,16 +175,17 @@ def synthesize_vieneu(text: str, voice_name: str, rate: str, out_mp3: str, shot_
             raw_chunks.append(np.zeros(gap_samples, dtype=np.float32))
             cursor_sec += gap_samples / sr
 
-        shot_voice_raw = str(meta.get("voice") or "").strip()
+        # Only switch narrator voice when explicitly marked pureDialogue (never jarring mid-narration voice flips!)
+        shot_voice_raw = str(meta.get("voice") or "").strip() if meta.get("pureDialogue") else ""
         shot_voice = resolve_vieneu_voice(shot_voice_raw) if shot_voice_raw else voice_name
         shot_voice = shot_voice or voice_name
         is_whisper = bool(meta.get("whisper", False))
 
         # Use custom Ngọc Huyền 2.0 reference clip if configured and this shot uses the lead narrator
         if clone_ref and shot_voice == "Ngọc Huyền":
-            wav = np.asarray(tts.infer(line, ref_audio=clone_ref, denoise=True), dtype=np.float32).reshape(-1)
+            wav = np.asarray(tts.infer(line, ref_audio=clone_ref, denoise=True, **infer_kwargs), dtype=np.float32).reshape(-1)
         else:
-            wav = np.asarray(tts.infer(line, voice=shot_voice), dtype=np.float32).reshape(-1)
+            wav = np.asarray(tts.infer(line, voice=shot_voice, **infer_kwargs), dtype=np.float32).reshape(-1)
 
         if wav.size == 0:
             continue
@@ -312,7 +315,7 @@ async def synthesize_edge(text, voice, rate, pitch, tries=4):
 async def main():
     text_file, out_mp3, out_json = sys.argv[1:4]
     voice = sys.argv[4] if len(sys.argv) > 4 else "Ngọc Huyền"
-    rate = sys.argv[5] if len(sys.argv) > 5 else "+2%"
+    rate = sys.argv[5] if len(sys.argv) > 5 else "+0%"
     pitch = sys.argv[6] if len(sys.argv) > 6 else "+0Hz"
     text = open(text_file, encoding="utf8").read()
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]

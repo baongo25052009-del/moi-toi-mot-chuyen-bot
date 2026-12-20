@@ -127,7 +127,7 @@ const ShotScene: React.FC<{ shot: ResolvedShot; timeline: Timeline }> = ({ shot,
 /** Every layer is written at half level so the sum cannot clip. The master (scripts/master-audio.ts) sets the final loudness. */
 const HEADROOM = 0.5;
 /** Used in the Studio preview. `npm run make` measures the real files and replaces these. */
-export const DEFAULT_MIX: Mix = { voice: 1, music: 0.14, musicGap: 0.36, ambience: 0.22, sfx: 0.68 };
+export const DEFAULT_MIX: Mix = { voice: 1, music: 0.14, musicGap: 0.30, ambience: 0.16, sfx: 0.46 };
 const FADE = 8; // frames an ambience takes to hand over to the next
 
 /**

@@ -208,8 +208,11 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
   }
 
   const sfx: SfxCue[] = [];
-  // the opening: a low hit under the first image, so the first frame already sounds like something is happening
-  sfx.push({ name: "sub", frame: 0, volume: 0.42 });
+  const isMoodyStory = story.music === "mystery" || story.music === "sad" || story.music === "none";
+  // Opening sub hit only if shot 0 does not already schedule its own deliberate opening sound
+  if (!noTransSfx || (shots[0]?.sfx.length ?? 0) === 0) {
+    sfx.push({ name: "sub", frame: 0, volume: 0.34 });
+  }
   if (!noTransSfx) sfx.push({ name: "whoosh", frame: 0, volume: 0.22 });
   shots.forEach((s, i) => {
     if (i > 0 && !noTransSfx) {
@@ -221,40 +224,57 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
       else if (tr === "iris") sfx.push({ name: "magic", frame: s.from, volume: 0.3 });
       else if (tr === "dissolve") sfx.push({ name: "whoosh", frame: s.from - 4, volume: 0.14 });
     }
-    // every camera move makes a little air: quiet, alternating, so it is felt more than heard
-    // (skipped entirely when noTransitionSfx — Bệ Hạ 23:44 11/11)
     if (!noTransSfx) s.setups.forEach((f, k) => { if (k > 0) sfx.push({ name: k % 3 === 2 ? "swoosh" : "swish", frame: s.from + f - 4, volume: k % 3 === 2 ? 0.11 : 0.15 }); });
     if (!noTransSfx && s.camera === "crashZoom") sfx.push({ name: "drop", frame: s.from, volume: 0.3 });
-    s.sfx.forEach((n) => sfx.push({ name: n, frame: s.from, volume: 0.5 }));
-    s.fx.forEach((f) => { const n = AUTO_FX_SFX[f]; if (n && !s.sfx.includes(n as never)) sfx.push({ name: n, frame: s.from + 2, volume: 0.32 }); });
+    // Deliberate script-authored SFX always play cleanly
+    s.sfx.forEach((n) => sfx.push({ name: n, frame: s.from, volume: 0.50 }));
+    // Only auto-attach FX sounds when NOT in clean/noTransitionSfx mode (except matching redSiren -> alarm if absent!)
+    if (!noTransSfx) {
+      s.fx.forEach((f) => {
+        const n = AUTO_FX_SFX[f];
+        if (!n || s.sfx.includes(n as never)) return;
+        if (isMoodyStory && ["pop", "boing", "squeak", "chime", "sparkle", "success"].includes(n)) return;
+        sfx.push({ name: n, frame: s.from + 2, volume: 0.26 });
+      });
+    } else if (s.fx.includes("redSiren") && !s.sfx.includes("alarm")) {
+      sfx.push({ name: "alarm", frame: s.from + 3, volume: 0.44 });
+    }
     s.beatsResolved.forEach((b) => {
-      if (b.sfx) sfx.push({ name: b.sfx, frame: s.from + b.frame, volume: 0.5 });
-      else if (b.fx && AUTO_FX_SFX[b.fx]) sfx.push({ name: AUTO_FX_SFX[b.fx], frame: s.from + b.frame, volume: 0.35 });
-      else if (b.expression && ["shocked", "surprised", "scared"].includes(b.expression)) sfx.push({ name: "pop", frame: s.from + b.frame, volume: 0.25 });
-      else if (b.pose) sfx.push({ name: "rustle", frame: s.from + b.frame, volume: 0.16 }); // a body moving is cloth moving
-      else if (b.expression) sfx.push({ name: "blip", frame: s.from + b.frame, volume: 0.1 });
-      if (!noTransSfx && b.zoom) sfx.push({ name: "swoosh", frame: s.from + b.frame - 1, volume: 0.2 });
+      if (b.sfx) sfx.push({ name: b.sfx, frame: s.from + b.frame, volume: 0.50 });
+      else if (!noTransSfx && b.fx && AUTO_FX_SFX[b.fx]) {
+        const n = AUTO_FX_SFX[b.fx];
+        if (!isMoodyStory || !["pop", "boing", "squeak", "chime", "sparkle"].includes(n)) {
+          sfx.push({ name: n, frame: s.from + b.frame, volume: 0.30 });
+        }
+      } else if (!noTransSfx && !isMoodyStory && b.expression && ["shocked", "surprised"].includes(b.expression)) {
+        sfx.push({ name: "pop", frame: s.from + b.frame, volume: 0.18 });
+      }
+      if (!noTransSfx && b.zoom) sfx.push({ name: "swoosh", frame: s.from + b.frame - 1, volume: 0.18 });
     });
     s.actors.forEach((a, ai) => {
-      if (a.enter === "pop") sfx.push({ name: "pop", frame: s.from, volume: 0.3 });
-      if (a.enter === "drop") sfx.push({ name: "thud", frame: s.from + 11, volume: 0.4 });
-      // feet: one step sound per stride, for as long as the bean is walking
-      const stride = a.pose === "run" ? 6 : 9, steps: number[] = [];
-      if (a.enter === "left" || a.enter === "right") for (let f = 2; f < 16; f += 5) steps.push(f);
-      if (a.moveTo !== undefined && Math.abs(a.moveTo - a.x) > 0.02) for (let f = 4 + Math.round((a.moveDelay ?? 0) * 30); f < s.duration - 2 && steps.length < 9; f += stride) steps.push(f); // steps start when the walk starts (moveDelay, E22 v4)
-      else if (a.pose === "walk" || a.pose === "run") for (let f = 3; f < s.duration - 2 && steps.length < 7; f += stride) steps.push(f);
-      if (a.exit === "left" || a.exit === "right") for (let f = s.duration - 15; f < s.duration - 1; f += 5) steps.push(f);
-      steps.forEach((f, k) => sfx.push({ name: "step", frame: s.from + f + ai * 2, volume: k % 2 ? 0.17 : 0.21 }));
+      if (a.enter === "pop" && !isMoodyStory) sfx.push({ name: "pop", frame: s.from, volume: 0.24 });
+      if (a.enter === "drop") sfx.push({ name: "thud", frame: s.from + 11, volume: 0.34 });
+      // Subtle footsteps ONLY when an actor physically walks/runs across a meaningful distance (never 25 thumps/video!)
+      const hasExplicitFootsteps = s.sfx.includes("footsteps") || s.beatsResolved.some((b) => b.sfx === "footsteps");
+      if (!hasExplicitFootsteps) {
+        const stride = a.pose === "run" ? 9 : 13;
+        const steps: number[] = [];
+        if (a.moveTo !== undefined && Math.abs(a.moveTo - a.x) >= 0.12) {
+          for (let f = 6 + Math.round((a.moveDelay ?? 0) * 30); f < s.duration - 4 && steps.length < 4; f += stride) steps.push(f);
+        } else if ((a.pose === "run" || a.pose === "sprintRace") && !noTransSfx) {
+          for (let f = 6; f < s.duration - 4 && steps.length < 3; f += stride) steps.push(f);
+        }
+        steps.forEach((f, k) => sfx.push({ name: "step", frame: s.from + f + ai * 2, volume: k % 2 ? 0.11 : 0.14 }));
+      }
     });
     s.props.forEach((p) => {
-      if (p.enter === "pop") sfx.push({ name: "pop", frame: s.from, volume: 0.25 });
-      if (p.enter === "drop") sfx.push({ name: "thud", frame: s.from + 11, volume: 0.35 });
-      if (p.enter === "left" || p.enter === "right") sfx.push({ name: "slide", frame: s.from, volume: 0.16 });
+      if (p.enter === "pop" && !isMoodyStory) sfx.push({ name: "pop", frame: s.from, volume: 0.20 });
+      if (p.enter === "drop") sfx.push({ name: "thud", frame: s.from + 11, volume: 0.30 });
+      if (p.enter === "left" || p.enter === "right") sfx.push({ name: "slide", frame: s.from, volume: 0.14 });
     });
     if (s.insert && s.insert.type !== "none") {
-      sfx.push({ name: s.insert.type === "counter" ? "riser" : s.insert.type === "bigtext" || s.insert.type === "versus" ? "impact" : "paper", frame: s.from, volume: 0.3 });
-      if (s.insert.type === "counter") sfx.push({ name: "ding", frame: s.from + Math.min(s.duration - 4, 34), volume: 0.24 });
-      s.insert.lines.slice(0, 4).forEach((_, k) => sfx.push({ name: "blip", frame: s.from + 6 + k * 5, volume: 0.12 }));
+      sfx.push({ name: s.insert.type === "counter" ? "riser" : s.insert.type === "bigtext" || s.insert.type === "versus" ? "impact" : "paper", frame: s.from, volume: 0.26 });
+      if (s.insert.type === "counter" && !isMoodyStory) sfx.push({ name: "ding", frame: s.from + Math.min(s.duration - 4, 34), volume: 0.20 });
     }
   });
   sfx.push(...eventSfx);

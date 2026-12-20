@@ -1532,8 +1532,12 @@ export function validateStoryComplete(
   const lib = getLibrary();
 
   if (opts.requireAiQuality) {
-    if (story.shots.length < 8) {
-      errors.push(`[structure] Cần tối thiểu 8 cảnh (hiện có ${story.shots.length}).`);
+    if (story.shots.length < 11) {
+      errors.push(`[structure] Cần tối thiểu 11–15 cảnh để video dài đủ 45–58 giây, kể trọn vẹn đầu-cuối dễ hiểu (hiện chỉ có ${story.shots.length} cảnh).`);
+    }
+    const wordCount = story.shots.reduce((n, s) => n + s.say.trim().split(/\s+/).filter(Boolean).length, 0);
+    if (wordCount < 190) {
+      errors.push(`[duration] Kịch bản quá ngắn (${wordCount} từ < 190 từ, sẽ dưới 45 giây và gây hụt/khó hiểu)! Hãy viết đầy đủ 195–245 từ tiếng Việt (46–57 giây).`);
     }
     const totalEvents = story.shots.reduce((n, s) => n + (s.events?.length ?? 0), 0);
     if (totalEvents < 3) {
@@ -1973,32 +1977,43 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
   const recentList = usedTitles.slice(-18).map((t) => `- ${t}`).join("\n") || "(chưa có)";
 
   const topicDirective = customTopic?.trim()
-    ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 32–44 giây cực cuốn, rõ đầu-cuối, xem xong muốn tua lại ngay!\n`
+    ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình **46–58 giây (TỐI THIỂU 45 GIÂY)** cực cuốn, mạch truyện rõ ràng dễ hiểu đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v25 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**30–44 giây — độ dài vàng Shorts vượt 100% tỷ lệ xem hết!**, **10–13 cảnh tốc độ cao**, mỗi cảnh chỉ **2.4–3.8 giây**, tổng **130–168 từ tiếng Việt** — KHÔNG kéo dài lê thê 60 giây!).
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v26 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — mạch truyện dễ hiểu 100%, âm thanh khớp 1:1 với kịch bản!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối rõ ràng, KHÔNG vội vàng khó hiểu!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.4 giây**, tổng **185–235 từ tiếng Việt**).
 ${topicDirective}
 ${genreBrief[genre]}
 ${evolutionSection}
 
-CÔNG THỨC KÉO 100K+ VIEW & TĂNG SUB NHANH (DỰA TRÊN SỐ LIỆU THỰC TẾ CỦA KÊNH):
-- HOOK 0–2 GIÂY (Cảnh S00 — MỞ THẲNG VÀO CAO TRÀO / NGHỊCH LÝ): Mở đầu ngay khoảnh khắc rợn người hoặc vô lý tột độ (<= 14 từ, hành động mạnh ngay khung đầu, sau đó mới kể ngược hoặc leo thang!). TUYỆT ĐỐI CẤM mở bài kiểu "Tưởng tượng...", "Xin chào...", "Ngày xưa...", "Hôm nay...", "Giữa một buổi sáng yên bình..."!
-- NHỊP THỊ GIÁC 2–4 GIÂY & MICRO-CLIFFHANGER (Cảnh S01–S08): Cứ 2–3.5 giây đổi góc máy, cỡ cảnh hoặc bước ngoặt mới. Ở giữa video (Cảnh S04–S05) đặt 1 câu chững nghi ngờ ("Nhưng khoan — có một chi tiết sai sai...") để giữ chân người xem qua mốc 50%.
-- KHOẢNG IM LẶNG TRƯỚC TWIST & CÚ LẬT CHỐT HẠ (Cảnh cuối): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (âm nhạc & nền sẽ tự cắt im lặng 0.72 giây trước cú chốt!). Cú twist ngắn gọn, bất ngờ đến mức người xem phải XEM LẠI giây đầu.
-- NỐI VÒNG LẶP MƯỢT (LOOP-BACK): Cảnh cuối khớp bối cảnh/cảm xúc để nối mượt về Cảnh S00. TUYỆT ĐỐI CẤM đọc lời kêu gọi ("Comment phe A/B nhé!", "Đăng ký kênh nhé!", "Bài học rút ra là...") ở cuối video!
-- DỌA BẰNG KHÔNG KHÍ (KHÔNG MÁU ME): Với kinh dị đêm khuya, dùng bóng tối, đèn nhấp nháy, tiếng gõ cửa, ánh mắt liếc ngang & \`"whisper": true\` — KHÔNG máu me lộ liễu.
+CÔNG THỨC KỂ CHUYỆN DỄ HIỂU & GIỮ CHÂN 45–58 GIÂY (BẮT BUỘC 4 HỒI MẠCH LẠC):
+- HỒI 1 — HOOK & LUẬT CHƠI RÕ RÀNG (Cảnh S00–S02, 0–12s): Mở đầu ngay khoảnh khắc bất thường gây tò mò (<= 16 từ), sau đó Cảnh S01–S02 giải thích THẬT RÕ RÀNG quy luật / bối cảnh để ai xem lần đầu cũng hiểu 100% chuyện gì đang xảy ra! CẤM mở bài kiểu "Tưởng tượng...", "Xin chào...", "Hôm nay...".
+- HỒI 2 — DIỄN BIẾN & BẰNG CHỨNG CỤ THỂ (Cảnh S03–S07, 12–30s): Nhân vật chính trực tiếp thử nghiệm hoặc trải qua hậu quả cụ thể từng bước có nguyên nhân – kết quả rõ ràng. KHÔNG nhảy bối cảnh loạn xạ; chỉ xoay quanh **2 đến 3 địa điểm gắn kết chặt** để khán giả dễ theo dõi!
+- HỒI 3 — BƯỚC NGOẶT & ĐẨY KỊCH TÍNH (Cảnh S08–S10, 30–43s): Tạo điểm ngoặt bất ngờ ("Nhưng khoan...") dẫn thẳng vào màn đối đầu / kiểm chứng quyết định. MỌI đạo cụ quan trọng (tờ giấy, điện thoại, chìa khóa, phong bì) PHẢI được giới thiệu rõ ở cảnh trước khi nhân vật dùng ở cảnh sau — TUYỆT ĐỐI KHÔNG để đồ vật xuất hiện từ hư không!
+- HỒI 4 — IM LẶNG TRƯỚC TWIST & CÚ LẬT TRỌN VẸN (Cảnh S11–S13, 43–56s): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (cắt im lặng thật 0.72 giây trước cú chốt!). Cú twist phải hợp lý, dễ hiểu ngay lập tức và nối tròn mạch với Cảnh S00. TUYỆT ĐỐI CẤM đọc lời kêu gọi ("Comment...", "Đăng ký kênh...") ở cuối video!
+- GIỌNG ĐỌC & ÂM THANH KHỚP 1:1 KỊCH BẢN (QUAN TRỌNG NHẤT):
+  * GIỮ 100% GIỌNG KỂ NHẤT QUÁN **"Ngọc Huyền" với \`"rate": "+0%"\`** (giọng 48kHz tự nhiên hoàn hảo, KHÔNG đổi \`voiceOverride\` nhảy giọng nam/nữ lung tung giữa câu dẫn chuyện!).
+  * CHỈ ĐẶT \`sfx\` KHI LỜI KỂ HOẶC HÌNH ẢNH CÓ ĐÚNG ÂM THANH ĐÓ (1–2 SFX đắt giá mỗi cảnh, CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!):
+    - Còi báo / đèn đỏ hú -> \`"alarm"\`
+    - Gõ kính / gõ cửa -> \`"knock"\`
+    - Mở / đóng cửa -> \`"door"\` hoặc \`"creak"\`
+    - Bước chân chạy / rình -> \`"footsteps"\`
+    - Tim đập hồi hộp -> \`"heartbeat"\`
+    - Rơi đồ / va chạm -> \`"thud"\` hoặc \`"impact"\`
+    - Mở tờ giấy / phong bì -> \`"paper"\`
+    - Bấm nút / điện thoại -> \`"click"\`
+    - Tiền thưởng / xu -> \`"cash"\` hoặc \`"coins"\`
 - 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt tự nhiên, gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag vào tiêu đề phụ!). Trường "title" chính lấy phương án mạnh nhất <= 60 ký tự.
-- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi ngắn (45–180 ký tự có emoji) thách người xem soi chi tiết giây 0:01 hoặc chọn phe A/B để kéo bình luận.
+- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi ngắn (45–180 ký tự có emoji) bám sát cú twist để kéo bình luận.
 
 LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. CHỐNG LẶP CHỦ ĐỀ TUYỆT ĐỐI:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
-   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, quy luật lạ ngoài phố) — KHÔNG làm lặp lại phòng thí nghiệm hay tàu ngầm xa lạ!
+   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, lớp học, quy luật lạ ngoài phố) — KHÔNG làm lặp lại phòng thí nghiệm hay tàu ngầm xa lạ!
    - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, hay các tiêu đề sau:
 ${recentList}
-2. ĐA DẠNG BỐI CẢNH & ÁNH SÁNG ĐIỆN ẢNH SẮC NÉT:
-   - BẮT BUỘC dùng ít nhất **3 đến 5 bối cảnh 3D (location) khác nhau** xuyên suốt 10–13 cảnh (KHÔNG quay cả phim trong 1 góc duy nhất!).
+2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG ĐIỆN ẢNH SẮC NÉT:
+   - Dùng **3 bối cảnh 3D (location) gắn kết chặt với mạch truyện** (mỗi không gian ở lại 3–5 cảnh để khán giả nắm rõ diễn biến, KHÔNG nhảy cảnh rời rạc mỗi 2 giây!).
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (đổi sắc độ ánh sáng theo nhịp truyện, không đơn điệu!).
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
@@ -2011,8 +2026,8 @@ ${recentList}
       "mai":{"name":"Mai","color":"#e11d48","outfit":"vest","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#f59e0b","lashes":true,"glasses":"round"},
       "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
-   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close" — cảnh cận "close" tự bật xóa phông bokeh cực đẹp!) và góc máy "camAngle" ("eye", "low", "high", "ots", "dutch").
-   - Bật "talking": true trên nhân vật đang nói để chạy nhép miệng 5-viseme + cử chỉ tay tự nhiên. Nếu nhân vật phụ nói câu thoại ngắn (có "quote"), có thể đặt \`"voiceOverride": "Thiện Minh"\` (nam) hoặc \`"Quỳnh Anh"\` (nữ) để tạo hội thoại đa giọng 48kHz cực sống!
+   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close") và góc máy "camAngle" ("eye", "low", "high", "ots", "dutch").
+   - Bật "talking": true trên nhân vật đang nói để chạy nhép miệng 5-viseme + cử chỉ tay tự nhiên. KHÔNG đặt \`voiceOverride\` trên câu kể chuyện ngôi thứ 3!
    - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ (CẤM ĐỌC MỘT ĐẰNG LÀM MỘT NẺO, CẤM VƠ TAY MÚA CHÂN VÔ NGHĨA):
      * Lời kể nói bơi/lặn/đáy biển -> BẮT BUỘC location "open_world_underwater_ocean", pose "swim"/"treadWater" + moveTo lướt + fx ["bubbles"].
      * Lời kể nói chạy/lao đi/đuổi theo -> BẮT BUỘC pose "run"/"sprintRace" + moveTo di chuyển thật (>= 0.20) hoặc event "walk".
@@ -2020,16 +2035,16 @@ ${recentList}
      * Lời kể nói cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng event thật (pickUp, openDoor, pressButton, handOver) hoặc pose "crouchPick".
      * CẤM spam các pose vẫy tay vô cớ (wave, armsUp, barricade, reachGlass) khi lời kể KHÔNG hề vẫy tay, chặn cửa hay chạm kính!
      * Biểu cảm PHẢI khớp cảm xúc câu nói (đang cười vui KHÔNG để expression cry/scared; đang kinh hoàng KHÔNG để happy/grin).
-   - Ít nhất 7–9 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose thực tế: talk, point, think, accuse, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, shiver, backAway, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm, swim, fall — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
+   - Ít nhất 8–11 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
    - Bắt buộc có ít nhất 3–4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
    - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn". TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v25 CHUẨN 100%:
+4. CẤU TRÚC JSON BEANMEN v26 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
    - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
    - "ownerComment": bình luận chủ kênh bám sát nội dung tập này để kéo tranh luận & xem lại (45–180 ký tự).
-   - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+2%", "music": "${recommendedMusic}".
-   - "shots": **10 đến 13 cảnh** (tổng **130–168 từ tiếng Việt**, mỗi cảnh 1 câu gọn sắc 10–16 từ để video đạt độ dài vàng **30–44 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, voiceOverride, whisper.
+   - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
+   - "shots": **12 đến 15 cảnh** (tổng **185–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt độ dài đầy đủ **46–58 giây — tối thiểu 45 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -2049,9 +2064,9 @@ ${recentList}
    - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. KHÔNG đặt cốc cà phê (ceramic_mug_3d) hay lọ bánh (biscuit_jar_3d) bừa bãi giữa lòng đường phố ngoài trời khi không có bàn! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
    - Đặt actors[].x trong 0.28..0.72 (giữ cả 2 nhân vật trọn vẹn trong khung dọc 9:16, không bị cắt mép!) và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.24 theo x.
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "ba giờ sáng" — KHÔNG viết chữ số "1904", "200000", "3" trong "say") để khớp 100% mốc từ TTS!
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "mười nghìn", "hai trăm nghìn", "ba giờ sáng" — KHÔNG viết chữ số "10000", "3" trong "say") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh S00 (mở đầu) vào thẳng tình huống sốc/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi, KHÔNG "Tưởng tượng..."). Mỗi cảnh 1 câu gọn sắc 10–16 từ khớp 1:1 với hình ảnh đang diễn ra. Cảnh cuối PHẢI kết trọn câu có pay-off rõ ràng (tuyệt đối không bỏ lửng giữa câu!). Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm (không dùng trong toa tàu/phòng kín).
+   - Cảnh cuối PHẢI kết trọn câu có pay-off rõ ràng (tuyệt đối không bỏ lửng giữa câu!). Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm (không dùng trong toa tàu/phòng kín).
 
 VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
@@ -2078,6 +2093,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
   const INDOOR_LOC_RE = /(office|classroom|corridor|cafe|subway|train|room|bedroom|kitchen|lab|hospital|court|shop|store|library|hall|elevator|studio)/i;
   let whisperCount = 0;
   let fogCrawlCount = 0;
+  let gaspCount = 0;
 
   const cleanShots: Shot[] = raw.shots.map((s, idx) => {
     const copy = { ...s, say: s.say.normalize("NFC") } as Record<string, unknown>;
@@ -2092,6 +2108,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     delete copy.dof;
     delete copy.motionBlur;
     delete copy.sub;
+    // Keep 100% consistent warm Ngọc Huyền narrator voice (no jarring voice switches mid-story!)
+    delete copy.voiceOverride;
 
     // Keep transitions crisp so quality-gate picture.sharp == 0 (never dissolve/zoom/flash/wipePass/whip blur)
     if (
@@ -2114,11 +2132,25 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       whisperCount += 1;
     }
 
-    // Sanitize blacklisted SFX/FX on moody/late-night shorts + never flood indoor floors with fogCrawl
-    const sfxList = [...new Set(s.sfx.map(cleanSfx).filter((x): x is Shot["sfx"][number] => Boolean(x)))];
-    copy.sfx = /gõ cửa/i.test(s.say) && sfxList.includes("thud") && !sfxList.includes("knock")
-      ? sfxList.map((x) => (x === "thud" ? "knock" : x))
-      : sfxList;
+    // Sanitize SFX strictly to match script meaning (no random crowd/laugh/excess gasp spam!)
+    const sayLower = s.say.toLowerCase();
+    const sfxMatched = (name: Shot["sfx"][number]): Shot["sfx"][number] | null => {
+      if (name === "crowd" && !/(đám đông|cả quán|cả lớp|cả chợ|mọi người|ồn ào|xôn xao)/i.test(sayLower)) return null;
+      if (name === "laugh" && !/(cười|bật cười|cười lớn|cười khẩy)/i.test(sayLower)) return null;
+      if (name === "gasp") {
+        if (gaspCount >= 2) return null;
+        gaspCount += 1;
+      }
+      return name;
+    };
+    let sfxList = [...new Set(s.sfx.map(cleanSfx).filter((x): x is Shot["sfx"][number] => Boolean(x)).map(sfxMatched).filter((x): x is Shot["sfx"][number] => Boolean(x)))];
+    if (/(gõ cửa|gõ kính)/i.test(sayLower) && sfxList.includes("thud") && !sfxList.includes("knock")) {
+      sfxList = sfxList.map((x) => (x === "thud" ? "knock" : x));
+    }
+    if (/(còi báo|còi hú|đèn đỏ.*hú|báo động)/i.test(sayLower) && !sfxList.includes("alarm")) {
+      sfxList = ["alarm", ...sfxList.filter((x) => x !== "gasp")];
+    }
+    copy.sfx = sfxList.slice(0, 2);
     const isIndoor = INDOOR_LOC_RE.test(String(s.location ?? ""));
     const filteredFx = (isMoody ? s.fx.filter((f) => !NIGHT_MOODY_TRAP_FX.has(f)) : s.fx).filter((f) => {
       if (f !== "fogCrawl") return true;
@@ -2131,7 +2163,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       const nb = { ...b, at: typeof b.at === "string" ? b.at.normalize("NFC") : b.at };
       if (nb.sfx) {
         const mapped = cleanSfx(nb.sfx);
-        if (mapped) nb.sfx = mapped;
+        const kept = mapped ? sfxMatched(mapped) : null;
+        if (kept) nb.sfx = kept;
         else delete nb.sfx;
       }
       if (nb.fx && isMoody && NIGHT_MOODY_TRAP_FX.has(nb.fx)) {
@@ -2175,7 +2208,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     noTransitionSfx: true,
     characterStyle: "bean2d",
     voice: "Ngọc Huyền",
-    rate: raw.rate && !["+8%", "+6%", "+0%"].includes(raw.rate) ? raw.rate : "+2%",
+    // Pure natural +0% rate so VieNeu-TTS 48kHz Ngọc Huyền skips FFmpeg atempo completely (zero vocal distortion!)
+    rate: "+0%",
     shots: cleanShots,
   };
   delete storyObj.thumbnail;

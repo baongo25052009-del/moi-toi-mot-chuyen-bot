@@ -96,7 +96,7 @@ test("v25 showcase and regression stories validate against StorySchema cleanly",
   }
 });
 
-test("v25 lighting & zero-cost sanitizer: night/horror shadows enabled, indoor fogCrawl stripped, NFC & +2% rate enforced", async () => {
+test("v26 lighting & zero-cost sanitizer: night/horror shadows enabled, indoor fogCrawl stripped, NFC, pure +0% rate & consistent narrator enforced", async () => {
   const { LIGHTS } = await import("../src/location3d/lights");
   const { sanitizeStoryForCleanShort } = await import("../scripts/autopilot/zero-cost-agent");
 
@@ -106,23 +106,25 @@ test("v25 lighting & zero-cost sanitizer: night/horror shadows enabled, indoor f
 
   const root = path.resolve(import.meta.dirname, "..");
   const raw = JSON.parse(fs.readFileSync(path.join(root, "stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json"), "utf8"));
-  // Inject NFD string, indoor fogCrawl, and +6% rate to verify sanitizer cleans them deterministically
+  // Inject NFD string, indoor fogCrawl, voiceOverride, and +6% rate to verify sanitizer cleans them deterministically
   raw.rate = "+6%";
   raw.shots[0].say = raw.shots[0].say.normalize("NFD");
   raw.shots[0].fx = ["fogCrawl", "vignettePulse"];
+  raw.shots[1].voiceOverride = "Thiện Minh";
   const cleaned = sanitizeStoryForCleanShort(StorySchema.parse(raw));
-  assert.equal(cleaned.rate, "+2%");
+  assert.equal(cleaned.rate, "+0%");
   assert.equal(cleaned.shots[0].say, cleaned.shots[0].say.normalize("NFC"));
   assert.equal(cleaned.shots[0].fx.includes("fogCrawl"), false, "indoor subway shot must not carry fogCrawl");
+  assert.equal(cleaned.shots[1].voiceOverride, undefined, "3rd-person narrator must stay consistent Ngọc Huyền");
   assert.ok(cleaned.shots.filter((s) => s.fx.includes("fogCrawl")).length <= 2, "at most 2 outdoor fogCrawl shots");
 });
 
-test("v25 self-evolving 2.5D R&D agent: presets valid, custom FX wired into StorySchema, silenceDrop never auto-assigned establish", async () => {
+test("v26 self-evolving 2.5D R&D agent & audio hygiene: presets valid, >=45s targets, no cartoon pop in horror, silenceDrop anti-establish", async () => {
   const root = path.resolve(import.meta.dirname, "..");
   const { CUSTOM_FX_REGISTRY } = await import("../src/extensions/custom-fx");
   const { buildTimeline } = await import("../src/timeline");
 
-  // 1. Reference channels & animation master craft presets exist and contain Ricks Clips 2.5D craft standards
+  // 1. Reference channels & animation master craft presets exist and enforce 45s+ & pure +0% voice
   const refChannels = JSON.parse(fs.readFileSync(path.join(root, "presets/reference-channels.json"), "utf8"));
   assert.ok(Array.isArray(refChannels.channels) && refChannels.channels.length >= 4);
   assert.ok(refChannels.channels.some((c: { name: string }) => /Ricks Clips/i.test(c.name)));
@@ -130,6 +132,7 @@ test("v25 self-evolving 2.5D R&D agent: presets valid, custom FX wired into Stor
   const craft = JSON.parse(fs.readFileSync(path.join(root, "presets/master-animation-craft.json"), "utf8"));
   assert.ok(Array.isArray(craft.disney12Principles) && craft.disney12Principles.length >= 6);
   assert.ok(craft.ricksClips25DBenchmarks && craft.ricksClips25DBenchmarks.motion.stillFrame1sMedian >= 12);
+  assert.ok(craft.ricksClips25DBenchmarks.sound.minShortDurationSec >= 45);
 
   const briefs = JSON.parse(fs.readFileSync(path.join(root, "presets/evolution-briefs.json"), "utf8"));
   assert.ok(Array.isArray(briefs.styleDirectives) && briefs.styleDirectives.length >= 3);
@@ -143,7 +146,7 @@ test("v25 self-evolving 2.5D R&D agent: presets valid, custom FX wired into Stor
   const parsedWithCustomFx = StorySchema.safeParse(raw);
   assert.ok(parsedWithCustomFx.success, "StorySchema must allow registered CUSTOM_FX_REGISTRY keys");
 
-  // 3. Timeline silenceDrop climax guard: silenceDrop shot must NEVER get auto-assigned establish=true
+  // 3. Timeline silenceDrop climax guard & zero cartoon pop/boing/rustle spam in moody noTransitionSfx stories
   const horrorRaw = JSON.parse(fs.readFileSync(path.join(root, "stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json"), "utf8"));
   const horrorStory = StorySchema.parse(horrorRaw);
   const tl = buildTimeline(horrorStory, null, null, null);
@@ -152,6 +155,8 @@ test("v25 self-evolving 2.5D R&D agent: presets valid, custom FX wired into Stor
       assert.notEqual(shot.establish, true, `silenceDrop climax shot #${shot.index} must never be auto-assigned establish=true`);
     }
   }
+  const bannedHorrorSfx = tl.sfx.filter((c) => ["pop", "boing", "blip", "rustle"].includes(c.name));
+  assert.equal(bannedHorrorSfx.length, 0, `Horror timeline must never spam cartoon/rustle SFX: ${JSON.stringify(bannedHorrorSfx)}`);
 });
 
 

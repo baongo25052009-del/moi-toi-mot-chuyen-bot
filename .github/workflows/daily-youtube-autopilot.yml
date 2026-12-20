@@ -190,7 +190,7 @@ jobs:
             public/music
             public/ambience
             public/.audio-version
-          key: beanmen-audio-v4-${{ hashFiles('scripts/gen_audio_assets.py') }}
+          key: beanmen-audio-v5-${{ hashFiles('scripts/gen_audio_assets.py') }}
 
       - name: Cache VieNeu-TTS v3 Turbo voice model (Ngọc Huyền 48kHz)
         uses: actions/cache@v4

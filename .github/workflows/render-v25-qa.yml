@@ -65,7 +65,7 @@ jobs:
             public/music
             public/ambience
             public/.audio-version
-          key: beanmen-audio-v4-${{ hashFiles('scripts/gen_audio_assets.py') }}
+          key: beanmen-audio-v5-${{ hashFiles('scripts/gen_audio_assets.py') }}
 
       - name: Cache HuggingFace (VieNeu-TTS + faster-whisper)
         uses: actions/cache@v4
