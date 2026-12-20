@@ -16,8 +16,8 @@ import { useThree } from "@react-three/fiber";
 import { NOINK } from "./ink";
 import { createCardDepthMaterial, createCardMaterial } from "./cardshade";
 
-export const VB_TOP = 430;
-export const VB_BOTTOM = 10;
+export const VB_TOP = 500;
+export const VB_BOTTOM = 28;
 export const VB_W = 440;
 const M_PER_UNIT = 1.7 / 362;
 const VIEW_DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);

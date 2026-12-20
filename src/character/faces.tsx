@@ -411,11 +411,11 @@ export const Face: React.FC<FaceProps> = ({ expression, blink, talk, look, t, ir
       eyes = dots;
       brows = (
         <>
-          <Brow x={L} y={-27} angle={-6} />
-          <Brow x={Rr} y={-27} angle={6} />
+          <Brow x={L} y={-28} angle={-7} />
+          <Brow x={Rr} y={-28} angle={7} />
         </>
       );
-      mouth = <Teeth x={ox} y={my + 2} w={40} h={18} />;
+      mouth = <OpenMouth x={ox} y={my + 2} w={38} h={19} shape="d" />;
       break;
     case "surprised":
       eyes = (

@@ -25,10 +25,10 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
   switch (name) {
     case "sparkle":
       return svg(
-        Array.from({ length: 16 }).map((_, i) => {
-          const a = R(i) * Math.PI * 2, d = (120 + R(i + 50) * 260) * sz;
+        Array.from({ length: 14 }).map((_, i) => {
+          const a = R(i) * Math.PI * 2, d = (165 + R(i + 50) * 230) * sz;
           const ph = (t * 2.2 + R(i + 9)) % 1;
-          const s = Math.sin(ph * Math.PI) * (0.5 + R(i + 3) * 0.9) * sz;
+          const s = Math.sin(ph * Math.PI) * (0.48 + R(i + 3) * 0.78) * sz;
           return <Sparkle key={i} x={focus.x + Math.cos(a) * d} y={focus.y + Math.sin(a) * d * 0.8} s={s} />;
         }),
         "screen",
@@ -201,8 +201,8 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       return svg(
         Array.from({ length: name === "exclaim" ? 1 : name === "question" ? 3 : 4 }).map((_, i) => {
           const life = name === "exclaim" || name === "question" ? 0 : (t * 0.7 + i / 4) % 1;
-          const x = head.x + (name === "question" ? (i - 1) * 90 * sz : 40 * sz + life * 80 + i * 10);
-          const y = head.y - 60 * sz - life * 260 * sz + (name === "question" ? Math.sin(t * 5 + i) * 12 - (i === 1 ? 30 : 0) : 0);
+          const x = head.x + (name === "question" ? (i - 1) * 90 * sz : name === "exclaim" ? 90 * sz : 40 * sz + life * 80 + i * 10);
+          const y = head.y - (name === "exclaim" ? 92 * sz : 60 * sz) - life * 260 * sz + (name === "question" ? Math.sin(t * 5 + i) * 12 - (i === 1 ? 30 : 0) : 0);
           const s = (name === "exclaim" ? easeOutBack(clamp(age / 8)) : name === "question" ? easeOutBack(clamp((age - i * 3) / 8)) : 1) * sz;
           const op = name === "hearts" || name === "zzz" ? 1 - life : 1;
           const txt = name === "zzz" ? "Z" : name === "question" ? "?" : "!";
@@ -449,21 +449,22 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       );
     }
     case "fogCrawl":
+      // Controlled low eerie mist wisps — NEVER swallows floor, shoes, or contact shadows!
       return svg(
         <g>
           <defs>
             <radialGradient id="fogPuff">
-              <stop offset="0" stopColor="#b8dce4" stopOpacity="0.34" />
-              <stop offset="0.55" stopColor="#7caab8" stopOpacity="0.18" />
+              <stop offset="0" stopColor="#a8d4e0" stopOpacity="0.14" />
+              <stop offset="0.55" stopColor="#7aa6b6" stopOpacity="0.06" />
               <stop offset="1" stopColor="#4c7a88" stopOpacity="0" />
             </radialGradient>
           </defs>
-          {Array.from({ length: 14 }).map((_, i) => {
-            const x = ((R(i) * (W + 460) + age * (1.8 + R(i + 2) * 2.2) * (i % 2 ? 1 : -1)) % (W + 460) + (W + 460)) % (W + 460) - 230;
-            const y = H - 110 - R(i + 5) * 320 + Math.sin(t * 1.1 + i) * 24;
-            const rx = 240 + R(i + 7) * 180;
-            const ry = 85 + R(i + 9) * 55;
-            return <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="url(#fogPuff)" opacity={0.85} />;
+          {Array.from({ length: 5 }).map((_, i) => {
+            const x = ((R(i) * (W + 420) + age * (1.4 + R(i + 2) * 1.6) * (i % 2 ? 1 : -1)) % (W + 420) + (W + 420)) % (W + 420) - 210;
+            const y = H - 68 - R(i + 5) * 115 + Math.sin(t * 1.1 + i) * 14;
+            const rx = 210 + R(i + 7) * 110;
+            const ry = 44 + R(i + 9) * 26;
+            return <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="url(#fogPuff)" opacity={0.34} />;
           })}
         </g>,
         "screen",
@@ -532,26 +533,73 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       );
     }
     case "comicBam": {
-      const pop = easeOutBack(clamp(age / 8));
-      const fade = clamp(1 - Math.max(0, age - 16) / 14);
+      // Hollow peripheral comic impact rays strictly outside the character's head/body (center stays 100% clear!)
+      const pop = easeOutBack(clamp(age / 7));
+      const fade = clamp(1 - Math.max(0, age - 14) / 12);
       if (fade <= 0) return null;
-      const pts = Array.from({ length: 24 }).map((_, i) => {
-        const a = (i / 24) * Math.PI * 2;
-        const r = (i % 2 === 0 ? 360 : 185) * sz * pop;
-        return `${focus.x + Math.cos(a) * r},${focus.y + Math.sin(a) * r}`;
-      });
+      const rIn = 235 * sz * pop;
+      const rOut = 375 * sz * pop;
       return svg(
         <g opacity={fade * 0.92}>
-          <polygon points={pts.join(" ")} fill="#ffe135" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-          <polygon
-            points={Array.from({ length: 16 }).map((_, i) => {
-              const a = (i / 16) * Math.PI * 2 + 0.2;
-              const r = (i % 2 === 0 ? 230 : 115) * sz * pop;
-              return `${focus.x + Math.cos(a) * r},${focus.y + Math.sin(a) * r}`;
-            }).join(" ")}
-            fill="#ff5c38"
-            opacity={0.85}
-          />
+          {Array.from({ length: 14 }).map((_, i) => {
+            const a = (i / 14) * Math.PI * 2 + 0.12;
+            const spread = 0.085;
+            const p1 = `${focus.x + Math.cos(a - spread) * rIn},${focus.y + Math.sin(a - spread) * rIn}`;
+            const pTip = `${focus.x + Math.cos(a) * (i % 2 === 0 ? rOut : rOut * 0.86)},${focus.y + Math.sin(a) * (i % 2 === 0 ? rOut : rOut * 0.86)}`;
+            const p2 = `${focus.x + Math.cos(a + spread) * rIn},${focus.y + Math.sin(a + spread) * rIn}`;
+            return (
+              <polygon
+                key={i}
+                points={`${p1} ${pTip} ${p2}`}
+                fill={i % 2 === 0 ? "#ffe135" : "#ff5c38"}
+                stroke={INK}
+                strokeWidth={5}
+                strokeLinejoin="round"
+              />
+            );
+          })}
+        </g>,
+      );
+    }
+    case "redSiren": {
+      // Pulsing crimson lie-detector siren beacon glowing cleanly ABOVE the character's head (zero hair/face overlap!)
+      const pulse = 0.62 + 0.38 * Math.pow(0.5 + 0.5 * Math.sin(t * 14), 2);
+      const sx = clamp(head.x, 120, W - 120);
+      const sy = Math.max(76, head.y - 168 * sz);
+      const bs = Math.max(0.72, Math.min(1.16, sz * 0.80));
+      return svg(
+        <g>
+          <defs>
+            <radialGradient id={`sirenGlow${seed}`}>
+              <stop offset="0" stopColor="#ff2438" stopOpacity={0.78 * pulse} />
+              <stop offset="0.45" stopColor="#ff1e30" stopOpacity={0.34 * pulse} />
+              <stop offset="1" stopColor="#ff1020" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx={sx} cy={sy - 14 * bs} r={145 * bs * (0.88 + 0.22 * pulse)} fill={`url(#sirenGlow${seed})`} />
+          {Array.from({ length: 8 }).map((_, i) => {
+            const a = (i / 8) * Math.PI * 2 + t * 2.4;
+            const r0 = 42 * bs;
+            const r1 = (78 + 24 * pulse) * bs;
+            return (
+              <line
+                key={i}
+                x1={sx + Math.cos(a) * r0}
+                y1={sy - 14 * bs + Math.sin(a) * r0}
+                x2={sx + Math.cos(a) * r1}
+                y2={sy - 14 * bs + Math.sin(a) * r1}
+                stroke="#ff4455"
+                strokeWidth={6 * bs}
+                strokeLinecap="round"
+                opacity={0.75 * pulse}
+              />
+            );
+          })}
+          <g transform={`translate(${sx} ${sy}) scale(${bs})`}>
+            <rect x={-32} y={2} width={64} height={16} rx={5} fill="#262938" stroke={INK} strokeWidth={4.5} />
+            <path d="M -24 2 L -20 -26 C -18 -44 18 -44 20 -26 L 24 2 Z" fill="#ef1828" stroke={INK} strokeWidth={4.5} />
+            <ellipse cx={-6} cy={-22} rx={6} ry={11} fill="#ffd6da" opacity={0.85 * pulse} />
+          </g>
         </g>,
       );
     }

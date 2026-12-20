@@ -284,13 +284,13 @@ export const POSE_DEFS: Record<Pose, PoseDef> = {
     ...legs, tilt: 5, drop: 0, headTilt: 14,
   },
   jawDrop: {
-    l: { out: 0, dy: 0, bend: 26, at: "face" }, r: { out: 0, dy: 0, bend: 26, at: "face" },
+    l: { out: 48, dy: -24, bend: 28 }, r: { out: 48, dy: -24, bend: 28 },
     ll: { out: 12, lift: 0, bend: 6 }, rl: { out: 12, lift: 0, bend: 6 },
-    tilt: -10, drop: 4, headTilt: -8,
+    tilt: -8, drop: 4, headTilt: -6,
   },
   slapForehead: {
-    l: { out: 14, dy: 78, bend: 20 }, r: { out: 0, dy: 0, bend: 28, at: "face" },
-    ...legs, tilt: -6, drop: 0, headTilt: -10,
+    l: { out: 14, dy: 78, bend: 20 }, r: { out: 34, dy: -66, bend: 30 },
+    ...legs, tilt: -5, drop: 0, headTilt: -8,
   },
   beg: {
     l: { out: -32, dy: 10, bend: 26 }, r: { out: -32, dy: 10, bend: 26 },
@@ -429,9 +429,9 @@ export const POSE_DEFS: Record<Pose, PoseDef> = {
   },
   // ==================== v15 Contact-Accurate Causal Interaction Poses (+5 -> 124 total!) ====================
   crouchPick: {
-    l: { out: 18, dy: 62, bend: 26 }, r: { out: 58, dy: 142, bend: 10 },
-    ll: { out: 14, dx: -14, lift: 0, bend: 36 }, rl: { out: 16, dx: 18, lift: 0, bend: 38 },
-    tilt: 28, drop: 52, headTilt: 24,
+    l: { out: 22, dy: 54, bend: 26 }, r: { out: 54, dy: 118, bend: 14 },
+    ll: { out: 16, dx: -16, lift: 0, bend: 38 }, rl: { out: 18, dx: 20, lift: 0, bend: 40 },
+    tilt: 13, drop: 44, headTilt: -5,
   },
   throwArm: {
     l: { out: -18, dy: 28, bend: 24 }, r: { out: 112, dy: -26, bend: 8 },
@@ -475,9 +475,9 @@ export const POSE_DEFS: Record<Pose, PoseDef> = {
     tilt: 8, drop: 4, headTilt: 4,
   },
   examineFloor: {
-    l: { out: 20, dy: 58, bend: 28 }, r: { out: 76, dy: 112, bend: 14 },
-    ll: { out: 14, dx: -16, lift: 0, bend: 34 }, rl: { out: 16, dx: 20, lift: 0, bend: 36 },
-    tilt: 30, drop: 46, headTilt: 28,
+    l: { out: 24, dy: 52, bend: 26 }, r: { out: 66, dy: 102, bend: 16 },
+    ll: { out: 16, dx: -18, lift: 0, bend: 36 }, rl: { out: 18, dx: 22, lift: 0, bend: 38 },
+    tilt: 14, drop: 40, headTilt: -4,
   },
 };
 

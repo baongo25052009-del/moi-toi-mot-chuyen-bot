@@ -198,40 +198,40 @@ export function estimateActorHandWorld(
 ): V3 {
   const dir = facing === "left" ? -1 : 1;
   const foot = worldOf(axes, stageX, stageZ, liftPx / METRE);
-  let lx = 0.34 * dir * scale;
-  let ly = 0.96 * scale;
+  let lx = 0.36 * dir * scale;
+  let ly = 0.78 * scale;
   const isHeavyCarry = propType === "briefcase_3d" || propType === "suitcase";
   if (pose === "crouchPick" || pose === "examineFloor") {
-    lx = 0.30 * dir * scale;
+    lx = 0.32 * dir * scale;
     ly = 0.14 * scale;
   } else if (pose === "holdEyeLevel" || pose === "holdUp") {
-    lx = 0.36 * dir * scale;
-    ly = isHeavyCarry ? 0.56 * scale : 1.46 * scale;
-  } else if (pose === "throwArm") {
     lx = 0.44 * dir * scale;
-    ly = 1.18 * scale;
+    ly = isHeavyCarry ? 0.56 * scale : 1.16 * scale;
+  } else if (pose === "throwArm") {
+    lx = 0.46 * dir * scale;
+    ly = 1.08 * scale;
   } else if (pose === "handOver") {
-    lx = 0.42 * dir * scale;
-    ly = 1.02 * scale;
+    lx = 0.44 * dir * scale;
+    ly = 0.80 * scale;
   } else if (pose === "receiveItem") {
-    lx = 0.28 * dir * scale;
-    ly = 0.96 * scale;
+    lx = 0.36 * dir * scale;
+    ly = 0.72 * scale;
   } else if (pose === "hold" && !isHeavyCarry) {
     // Character "hold" pose cups hands in front of chest/waist (-148 SVG units = 0.69m) — keep prop right inside hands!
-    lx = 0.11 * dir * scale;
-    ly = 0.69 * scale;
+    lx = 0.18 * dir * scale;
+    ly = 0.68 * scale;
   } else if (pose === "pressButton" || pose === "holdHandle" || pose === "grabCollar") {
-    lx = 0.42 * dir * scale;
-    ly = 1.12 * scale;
+    lx = 0.44 * dir * scale;
+    ly = 1.04 * scale;
   } else if (isHeavyCarry) {
     // Carry heavy briefcases/suitcases cleanly low at arm's length by the side — NEVER over the face!
     lx = 0.44 * dir * scale;
     ly = 0.44 * scale;
   }
   const natural: V3 = [
-    foot[0] + axes.right[0] * lx + axes.back[0] * 0.06,
+    foot[0] + axes.right[0] * lx + axes.back[0] * 0.04,
     foot[1] + ly,
-    foot[2] + axes.right[2] * lx + axes.back[2] * 0.06,
+    foot[2] + axes.right[2] * lx + axes.back[2] * 0.04,
   ];
   if (!handTargetWorld || handWeight <= 0.001) return natural;
   const w = clamp(handWeight, 0, 1);
@@ -240,6 +240,51 @@ export function estimateActorHandWorld(
     lerp(natural[1], handTargetWorld[1], w),
     lerp(natural[2], handTargetWorld[2], w),
   ];
+}
+
+/**
+ * Enforces the universal prop-socket safety rule: NO attached/held prop may sit inside
+ * the holder's face/mouth cylinder (y in [0.92..1.72]*scale and |lateral| < 0.34*scale).
+ * Shifts offending props cleanly outward to the character's facing side or waist level.
+ */
+export function clampPropClearOfFace(
+  propWorld: V3,
+  axes: Axes,
+  holderFoot: V3,
+  holderScale: number,
+  facing: "left" | "right" | "front",
+  preferSide = false,
+): V3 {
+  const relX = propWorld[0] - holderFoot[0];
+  const relY = propWorld[1] - holderFoot[1];
+  const relZ = propWorld[2] - holderFoot[2];
+  const lateral = relX * axes.right[0] + relZ * axes.right[2];
+  const depth = relX * axes.back[0] + relZ * axes.back[2];
+  const minClearLat = 0.46 * holderScale;
+  const faceMinY = 0.90 * holderScale;
+  const faceMaxY = 1.78 * holderScale;
+
+  if (relY > faceMinY && relY < faceMaxY && Math.abs(lateral) < minClearLat) {
+    const dir = facing === "left" ? -1 : 1;
+    if (preferSide || relY >= 1.12 * holderScale) {
+      const targetLat = (Math.abs(lateral) > 0.04 ? Math.sign(lateral) : dir) * minClearLat;
+      const dLat = targetLat - lateral;
+      return [
+        propWorld[0] + axes.right[0] * dLat,
+        propWorld[1],
+        propWorld[2] + axes.right[2] * dLat,
+      ];
+    }
+    // Lower waist/chest handovers cleanly below chin/mouth while keeping natural depth
+    const clampedDepth = clamp(depth, -0.10, 0.08);
+    const dDep = clampedDepth - depth;
+    return [
+      propWorld[0] + axes.back[0] * dDep,
+      holderFoot[1] + 0.78 * holderScale,
+      propWorld[2] + axes.back[2] * dDep,
+    ];
+  }
+  return propWorld;
 }
 
 /** Compute exact world position of a prop's named anchor (e.g. door.handle, mystery_button_3d.button). */
@@ -559,20 +604,24 @@ export function evaluateShotEvents(
         act.d.handTargetWorld = propGround;
         act.d.handWeight = prepU;
       } else if (frame >= contF) {
-        // Contact: attach prop to hand, then smoothly stand back up during contact -> end
+        // Contact: attach prop to hand, smoothly stand back up, and KEEP standing "hold" through shot end (zero crouch snap-back!)
         heldByProp.set(propIdx, { actorId: ev.actor, hand: ev.hand === "left" ? "left" : "right", sinceFrame: contF });
         ps.attachedTo = { actorId: ev.actor, hand: ev.hand === "left" ? "left" : "right" };
         if (frame <= endF) {
-          act.d.poseOverride = resU < 0.35 ? "crouchPick" : "hold";
+          act.d.poseOverride = resU < 0.30 ? "crouchPick" : "hold";
           act.d.poseAgeFrames = frame - contF;
           act.d.handTargetWorld = propGround;
           act.d.handWeight = 1 - smoothstep((frame - contF) / Math.max(1, (endF - contF) * 0.55));
+        } else {
+          act.d.poseOverride = "hold";
+          act.d.poseAgeFrames = frame - contF;
+          act.d.handWeight = 0;
         }
       }
       continue;
     }
 
-    // -------------------------------- 5. LIFT TO EYE (smoothly raise held prop right up to eye height!)
+    // -------------------------------- 5. LIFT TO EYE (smoothly raise held prop cleanly beside face at eye height!)
     if (ev.action === "liftToEye" && propIdx >= 0) {
       const ps = propMap.get(propIdx)!;
       ps.renderState.ignoreZeroG = true;
@@ -584,9 +633,9 @@ export function evaluateShotEvents(
         const dir = act.facing === "left" ? -1 : 1;
         const footW = worldOf(axes, act.x, act.z, act.liftPx / METRE);
         const eyePoint: V3 = [
-          footW[0] + axes.right[0] * (0.36 * dir * act.base.scale),
-          footW[1] + 1.46 * act.base.scale,
-          footW[2] + axes.right[2] * (0.36 * dir * act.base.scale) + axes.back[2] * 0.06,
+          footW[0] + axes.right[0] * (0.66 * dir * act.base.scale) + axes.back[0] * 0.05,
+          footW[1] + 1.42 * act.base.scale,
+          footW[2] + axes.right[2] * (0.66 * dir * act.base.scale) + axes.back[2] * 0.05,
         ];
         act.d.poseOverride = "holdEyeLevel";
         act.d.poseAgeFrames = frame - prepF;
@@ -885,7 +934,7 @@ export function evaluateShotEvents(
       continue;
     }
 
-    // -------------------------------- 11. HAND OVER (giver presents prop -> receiver accepts cleanly at contactFrame!)
+    // -------------------------------- 11. HAND OVER (giver presents prop -> receiver accepts cleanly at waist/chest height, NEVER over face!)
     if (ev.action === "handOver" && propIdx >= 0) {
       const ps = propMap.get(propIdx)!;
       ps.renderState.ignoreZeroG = true;
@@ -904,9 +953,9 @@ export function evaluateShotEvents(
         const gFoot = worldOf(axes, act.x, act.z, act.liftPx / METRE);
         const rFoot = worldOf(axes, recv.x, recv.z, recv.liftPx / METRE);
         const midPoint: V3 = [
-          (gFoot[0] + rFoot[0]) * 0.5,
-          Math.min(gFoot[1], rFoot[1]) + 1.06 * Math.min(act.base.scale, recv.base.scale),
-          (gFoot[2] + rFoot[2]) * 0.5 + 0.06,
+          (gFoot[0] + rFoot[0]) * 0.5 + axes.back[0] * 0.04,
+          Math.min(gFoot[1], rFoot[1]) + 0.84 * Math.min(act.base.scale, recv.base.scale),
+          (gFoot[2] + rFoot[2]) * 0.5 + axes.back[2] * 0.04,
         ];
         act.d.facing = recv.x >= act.x ? "right" : "left";
         recv.d.facing = act.x >= recv.x ? "right" : "left";
@@ -934,9 +983,9 @@ export function evaluateShotEvents(
           act.d.handWeight = pullBack * 0.65;
           const rDir = recv.d.facing === "left" ? -1 : 1;
           const recvHold: V3 = [
-            rFoot[0] + axes.right[0] * (0.24 * rDir * recv.base.scale),
-            rFoot[1] + 0.96 * recv.base.scale,
-            rFoot[2] + axes.right[2] * (0.24 * rDir * recv.base.scale) + 0.06,
+            rFoot[0] + axes.right[0] * (0.36 * rDir * recv.base.scale) + axes.back[0] * 0.04,
+            rFoot[1] + 0.74 * recv.base.scale,
+            rFoot[2] + axes.right[2] * (0.36 * rDir * recv.base.scale) + axes.back[2] * 0.04,
           ];
           recv.d.poseOverride = "receiveItem";
           recv.d.poseAgeFrames = frame - contF;
@@ -975,13 +1024,14 @@ export function evaluateShotEvents(
     }
   }
 
-  // Final pass: lock every currently attached prop directly onto its holder's live 3D hand position!
+  // Final pass: lock every currently attached prop directly onto its holder's live 3D hand socket
+  // AND enforce clampPropClearOfFace so NO prop can ever occlude a character's mouth/eyes!
   for (const [pi, link] of heldByProp.entries()) {
     const holder = liveActor(link.actorId);
     const ps = propMap.get(pi);
     const propSpec = shot.props[pi];
     if (!holder || !ps || !propSpec) continue;
-    ps.overrideWorldAt = estimateActorHandWorld(
+    const rawHand = estimateActorHandWorld(
       axes,
       holder.x,
       holder.z,
@@ -992,6 +1042,16 @@ export function evaluateShotEvents(
       holder.d.handTargetWorld,
       holder.d.handWeight,
       propSpec.type,
+    );
+    const holderFoot = worldOf(axes, holder.x, holder.z, holder.liftPx / METRE);
+    const preferSide = holder.pose === "holdEyeLevel" || holder.pose === "holdUp";
+    ps.overrideWorldAt = clampPropClearOfFace(
+      rawHand,
+      axes,
+      holderFoot,
+      holder.base.scale,
+      holder.facing,
+      preferSide,
     );
     ps.renderState.ignoreZeroG = true;
   }

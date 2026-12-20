@@ -318,7 +318,8 @@ export const Scene3D: React.FC<{
     const finalHandWeight = eventHandTarget ? ad!.handWeight : 1;
     const useSoftReach = !!eventHandTarget;
 
-    const held = s.holding
+    const hasAttachedProp = [...kin.props.values()].some((pk) => pk.visible && pk.attachedTo?.actorId === s.a.id);
+    const held = !hasAttachedProp && s.holding
       ? (() => {
           const h = HELD[s.holding as PropType] ?? { s: 0.6, dy: 40 };
           return (

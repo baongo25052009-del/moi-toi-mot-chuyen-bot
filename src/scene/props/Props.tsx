@@ -2674,14 +2674,38 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     }
-    case "warningnote":
+    case "warningnote": {
+      const lines = (o.label ?? "ĐỪNG MỞ!").split("\n").map((ln) => ln.trim()).filter(Boolean);
+      const fontSize = lines.length >= 2 ? 23 : 28;
       return (
-        <g transform={`rotate(${Math.sin(t * 3.5) * 3})`}>
-          <rect x={-118} y={-124} width={236} height={124} rx={8} {...s(c ?? "#f8ecd0", 5)} />
-          <rect x={-106} y={-112} width={212} height={100} rx={4} fill="none" stroke="#c8ad7f" strokeWidth={2.5} strokeDasharray="8 6" />
-          <Label x={0} y={-62} text={o.label ?? "ĐỪNG MỞ!"} size={36} color="#1d4ed8" w={196} />
+        <g transform={`rotate(${Math.sin(t * 3.0) * 2})`}>
+          <rect x={-92} y={-118} width={184} height={116} rx={8} {...s(c ?? "#fff8e6", 4.5)} />
+          <rect x={-83} y={-109} width={166} height={98} rx={5} fill="none" stroke="#c89d66" strokeWidth={2.2} strokeDasharray="6 5" />
+          <rect x={-32} y={-125} width={64} height={14} rx={3} fill="#e2c896" opacity={0.85} stroke={INK} strokeWidth={2.2} />
+          {lines.map((ln, idx) => {
+            const cy = lines.length === 1 ? -58 : -78 + idx * 34;
+            return (
+              <text
+                key={idx}
+                x={0}
+                y={cy}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontFamily={FONT}
+                fontWeight={900}
+                fontSize={fontSize}
+                fill="#b91c1c"
+                stroke="#fffdf8"
+                strokeWidth={4.5}
+                paintOrder="stroke fill"
+              >
+                {ln}
+              </text>
+            );
+          })}
         </g>
       );
+    }
     case "flashlight_prop":
       return (
         <g>
@@ -2721,7 +2745,7 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
 // (dx shifts the prop sideways from the hand in prop units, before the scale)
 export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number }>> = {
   phone: { s: 0.55, dy: 40 }, card: { s: 0.6, dy: 50 }, prizecard: { s: 0.3, dy: 10 }, cash: { s: 0.8, dy: 30 }, balltray: { s: 0.7, dy: 50 }, photo: { s: 0.6, dy: 50 }, playcard: { s: 0.6, dy: 50 }, ticket: { s: 0.6, dy: 50 },   sheet_b06: { s: 0.6, dy: 50 }, paper: { s: 0.55, dy: 60 }, // F04 v2 (QC v1 S11/S14): prizecard was 0.6/50 — the card rendered ~180px, ~90% of a head, floating off the hand; 0.3/10 makes it ~90px, palm-sized, sitting AT the hand
-  letter: { s: 0.55, dy: 60 }, coin: { s: 0.6, dy: 20 }, money: { s: 0.8, dy: 30 }, cup: { s: 0.6, dy: 30 },
+  letter: { s: 0.44, dy: 58, dx: 22 }, coin: { s: 0.6, dy: 20 }, money: { s: 0.8, dy: 30 }, cup: { s: 0.6, dy: 30 },
   mug: { s: 0.6, dy: 30 }, hammer: { s: 0.75, dy: 90 }, wrench: { s: 0.7, dy: 80 }, stopwatch: { s: 0.5, dy: 40 },
   magnifier: { s: 0.65, dy: 60 }, telescope: { s: 0.65, dy: 70 }, book: { s: 0.9, dy: 10 }, key: { s: 0.6, dy: 20 }, bottle: { s: 0.55, dy: 50 },
   potion: { s: 0.5, dy: 50 }, flask: { s: 0.5, dy: 50 }, gun: { s: 0.7, dy: 30 }, machinegun: { s: 0.5, dy: 40 }, sword: { s: 0.7, dy: 50 },

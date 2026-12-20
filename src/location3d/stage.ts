@@ -58,7 +58,7 @@ export const worldOf = ({ stage, right, back }: Axes, x: number, z: number, y = 
 export const LADDER = ["vast", "wide", "full", "medium", "close", "extreme"] as const;
 export type Framing = (typeof LADDER)[number];
 /** Stickman height as a share of the frame height. "vast" is the bean small inside a big world. */
-export const SIZE: Record<Framing, number> = { vast: 0.055, wide: 0.2, full: 0.34, medium: 0.47, close: 0.66, extreme: 0.8 };
+export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.22, full: 0.34, medium: 0.47, close: 0.66, extreme: 0.8 };
 const AIM: Record<Framing, number> = { vast: 0.5, wide: 0.5, full: 0.52, medium: 0.64, close: 0.84, extreme: 0.87 }; // which part of the body the camera frames
 
 /** Share of the frame one bean covers when it stands `size` tall (0.44 = its drawn area over its height squared, for a 9:16 frame). */
@@ -798,7 +798,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     hiddenIn[k].clear();
     // ---- how tight, and on whom
     let step = 0;
-    if (k % 2 === 1) step = fi >= 4 ? -1 : 1;
+    if (k % 2 === 1) step = shot.camera === "pushIn" || shot.camera === "crashZoom" ? 0 : (fi >= 4 ? -1 : 1);
     // a vast shot opens small and then goes in to the lead; with a pull-out it is the other way round, and ends on the vast picture
     // (a shot the engine chose for a vast establishing set-up, `establish`, gets exactly one such set-up and is otherwise framed as written)
     const vastHere = (shot.framing === "vast" || !!shot.establish) && (shot.camera === "pullOut" && starts.length > 1 ? k === starts.length - 1 : k === 0);
@@ -806,8 +806,9 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     if (insertShare > 0 && framing !== "vast") framing = "wide";
     const size = framing === "vast" ? SIZE.vast : Math.min(SIZE[framing], cap);
     const tight = size >= 0.4;
-    // on the odd set-ups of a two-hander, look at the other one: the reaction is half the joke
-    const who = !noReaction && k % 2 === 1 && tight && others.length ? others[(k >> 1) % others.length] : undefined;
+    // Never abandon an explicitly quoted/focused speaker off-screen on odd setups; only cut to reaction when focus is open
+    const lockFocus = Boolean(shot.quote || shot.focus);
+    const who = !noReaction && !lockFocus && k % 2 === 1 && tight && others.length ? others[(k >> 1) % others.length] : undefined;
     const target = targetOf(shot, axes, framing, who, to - 1, location, objects), aimedId = who ?? shot.focus ?? shot.actors[0]?.id;
     const under = cardFace ? (cardFace[3] + 30) / FH : 0; // under an insert card the head starts below the card
     const liftAt = (z: number) => liftFor(z, target.lying ? 0.5 : target.aim, under, wide);

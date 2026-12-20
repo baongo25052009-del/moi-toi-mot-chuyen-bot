@@ -318,6 +318,7 @@ export const FX = [
   "portalSwirl", // swirling neon-violet dimensional vortex (fantasy/sci-fi)
   "comicBam", // bold punchy halftone starburst lines on punchline (comedy/surprise)
   "spotlightScan", // sweeping detective/security beam cutting across the scene (mystery)
+  "redSiren", // pulsing crimson lie-detector siren beacon glowing cleanly above head
   // v12 Ultra-Cinema Viral VFX (+3 -> 48 total!)
   "heartbeatEcg", // glowing pink pulsing heart + live ECG pulse wave (+20.000đ per heartbeat!)
   "bubbles", // rising shimmering underwater bubbles + ocean caustic light rays
