@@ -18,7 +18,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { ensureSounds, prepare, root } from "../prepare";
 import { bundleProject, chromiumOptions as renderOptions, browserExecutable, renderConcurrency } from "../render-env";
 import { mixFor, polishVoice } from "../mix";
-import { masterAudio } from "../master-audio";
+import { extractMasterHints, masterAudio } from "../master-audio";
 import { preflight } from "../qa/preflight";
 import { ff, ffmpegPath } from "../qa/ff";
 import { DEFAULT_CONFIG, type Lane } from "./types";
@@ -104,6 +104,17 @@ async function main() {
     log(`Captions: wrote ${srtCues} Vietnamese SRT cues -> ${path.relative(root, srtPath)}`);
     const board = preflight(p);
     writeJsonAtomic(path.join(outDir, "board.json"), board.facts);
+    if (args.includes("--strict-board")) {
+      const f = board.facts;
+      const problems: string[] = [];
+      if (f.beanCutFrames > 0) problems.push(`beanCutFrames=${f.beanCutFrames}`);
+      if (f.lightless.length > 0) problems.push(`lightless=${f.lightless.length}`);
+      if (f.shadowless.length > 0) problems.push(`shadowless=${f.shadowless.length}`);
+      if (f.hookProblems.length > 0) problems.push(`hookProblems=${f.hookProblems.length}`);
+      if (problems.length > 0) {
+        throw new Error(`Strict pre-render board gate failed before frame 0 (${problems.join(", ")}) — aborting early to save render quota!`);
+      }
+    }
 
     const chunkDir = path.join(outDir, "chunks");
     fs.mkdirSync(chunkDir, { recursive: true });
@@ -216,9 +227,9 @@ async function main() {
     await ff(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatList, "-c", "copy", rawOut]);
     touchRenderHeartbeat(cfg);
 
-    // 3. Master audio to -14 LUFS / <= -2.0 dBTP & mux final candidate MP4
+    // 3. Master audio (-14 LUFS, <= -2.0 dBTP, LRA >= 4.0 LU, true pre-twist silence) & mux broadcast BT.709 yuv420p MP4
     const m4a = path.join(outDir, "master.m4a");
-    await masterAudio(rawOut, m4a, log);
+    await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
     const candidate = path.join(outDir, `${slug}-candidate.mp4`);
     const candidateTmp = path.join(outDir, `${slug}-candidate.tmp.mp4`);
     const isWide = timeline.story.format === "16:9";
@@ -232,18 +243,22 @@ async function main() {
             ? "1920:1080"
             : "1080:1920"
           : null;
-    if (targetDims) {
-      log(`Upscaling final master -> ${targetDims} (Lanczos + subtle crispness)...`);
-      await ff([
-        "-y", "-v", "error", "-i", rawOut, "-i", m4a,
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-vf", `scale=${targetDims}:flags=lanczos,unsharp=3:3:0.35:3:3:0.0`,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
-        "-c:a", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp,
-      ]);
-    } else {
-      await ff(["-y", "-v", "error", "-i", rawOut, "-i", m4a, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp]);
-    }
+    const vf = targetDims
+      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.35:3:3:0.0,format=yuv420p`
+      : `scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
+    log(`Encoding broadcast BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
+    await ff([
+      "-y", "-v", "error", "-i", rawOut, "-i", m4a,
+      "-map", "0:v:0", "-map", "1:a:0",
+      "-vf", vf,
+      "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+      "-pix_fmt", "yuv420p",
+      "-color_range", "tv",
+      "-colorspace", "bt709",
+      "-color_primaries", "bt709",
+      "-color_trc", "bt709",
+      "-c:a", "copy", "-movflags", "+faststart", "-f", "mp4", candidateTmp,
+    ]);
     fs.renameSync(candidateTmp, candidate);
     fs.rmSync(rawOut, { force: true });
     fs.rmSync(m4a, { force: true });

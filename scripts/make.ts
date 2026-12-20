@@ -22,7 +22,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { ensureSounds, prepare, root } from "./prepare";
 import { bundleProject, chromiumOptions as renderOptions, browserExecutable, glBackend, renderConcurrency } from "./render-env";
 import { mixFor, polishVoice } from "./mix";
-import { masterAudio } from "./master-audio";
+import { extractMasterHints, masterAudio } from "./master-audio";
 import { boardTable, preflight } from "./qa/preflight";
 import { checkActions } from "./qa/action-check";
 import { loadActionManifest, mayRenderCandidate, actionExitCode } from "./qa/action-policy";
@@ -105,7 +105,7 @@ if (flag("--sound")) {
   const composition = await selectComposition({ serveUrl, id: "Story", inputProps });
   const wav = path.join(outDir, "sound.wav"), out = path.join(outDir, `${slug}-sound.m4a`);
   await renderMedia({ composition, serveUrl, codec: "wav", outputLocation: wav, inputProps, concurrency: 1 });
-  await masterAudio(wav, out, log);
+  await masterAudio(wav, out, log, extractMasterHints(timeline));
   fs.rmSync(wav, { force: true });
   const results = evaluate({ audio: await measureAudio(out), board: board.facts }).filter((r) => r.gate.group === "Sound");
   console.log(report(results, tty));
@@ -177,12 +177,23 @@ await withRetry(() => renderMedia({
 }));
 process.stdout.write("\n");
 
-// ---------------------------------------------------------------- 8. audio master: -14 LUFS, true peak under -2 dBTP, narrow loudness range
+// ---------------------------------------------------------------- 8. audio master: -14 LUFS, <= -2 dBTP, dynamic LRA >= 4 LU & broadcast BT.709 yuv420p
 log("mastering the sound…");
 const m4a = path.join(outDir, "master.m4a");
-await masterAudio(rawOut, m4a, log);
+await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
 const final = path.join(outDir, `${slug}${preview ? "-preview" : "-candidate"}.mp4`);
-await ff(["-y", "-v", "error", "-i", rawOut, "-i", m4a, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", final]);
+await ff([
+  "-y", "-v", "error", "-i", rawOut, "-i", m4a,
+  "-map", "0:v:0", "-map", "1:a:0",
+  "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p",
+  "-c:v", "libx264", "-preset", "fast", "-crf", preview ? "24" : "19",
+  "-pix_fmt", "yuv420p",
+  "-color_range", "tv",
+  "-colorspace", "bt709",
+  "-color_primaries", "bt709",
+  "-color_trc", "bt709",
+  "-c:a", "copy", "-movflags", "+faststart", final,
+]);
 fs.rmSync(rawOut, { force: true });
 fs.rmSync(m4a, { force: true });
 

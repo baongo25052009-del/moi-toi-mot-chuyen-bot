@@ -127,26 +127,27 @@ const ShotScene: React.FC<{ shot: ResolvedShot; timeline: Timeline }> = ({ shot,
 /** Every layer is written at half level so the sum cannot clip. The master (scripts/master-audio.ts) sets the final loudness. */
 const HEADROOM = 0.5;
 /** Used in the Studio preview. `npm run make` measures the real files and replaces these. */
-export const DEFAULT_MIX: Mix = { voice: 1, music: 0.26, musicGap: 0.58, ambience: 0.5, sfx: 1.5 };
+export const DEFAULT_MIX: Mix = { voice: 1, music: 0.14, musicGap: 0.36, ambience: 0.22, sfx: 0.68 };
 const FADE = 8; // frames an ambience takes to hand over to the next
 
 /**
- * Builds a 0..1 attenuation envelope that drops music & ambience cleanly to near-silence (0.04)
- * for ~0.60s right before any shot marked `silenceDrop: true` so the twist hits with maximum shock!
+ * Builds a 0..1 attenuation envelope that drops music, ambience & SFX cleanly to true silence (0.0)
+ * for ~0.58-0.66s right before any shot marked `silenceDrop: true` so the twist hits with maximum shock!
  */
 const silenceDropCurve = (tl: Timeline, fps: number): Float32Array => {
   const n = tl.durationInFrames;
   const out = new Float32Array(n).fill(1);
-  const dropFrames = Math.round(0.60 * fps);
-  const rampOut = 4;
-  const rampIn = 3;
+  const rampOut = 3;
+  const rampIn = 2;
   for (const s of tl.shots) {
     if (!s.silenceDrop || s.index === 0) continue;
+    const prev = tl.shots[s.index - 1];
     const hitF = s.words[0] ? Math.round(s.words[0].start * fps) : s.from;
-    const startF = Math.max(0, hitF - dropFrames);
+    const prevEndF = prev?.words.length ? Math.ceil(prev.words[prev.words.length - 1].end * fps) : Math.max(0, hitF - Math.round(0.68 * fps));
+    const startF = Math.max(0, Math.min(hitF - Math.round(0.48 * fps), Math.max(prevEndF + 1, hitF - Math.round(0.68 * fps))));
     for (let f = startF; f < Math.min(n, hitF); f++) {
-      const aOut = f - startF < rampOut ? 1 - (1 - 0.04) * ((f - startF) / rampOut) : 0.04;
-      const aIn = hitF - f <= rampIn ? 0.04 + (1 - 0.04) * (1 - (hitF - f) / rampIn) : 0.04;
+      const aOut = f - startF < rampOut ? 1 - (f - startF) / rampOut : 0;
+      const aIn = hitF - f <= rampIn ? 1 - (hitF - f) / rampIn : 0;
       out[f] = Math.min(out[f], Math.max(aOut, aIn));
     }
   }
@@ -212,7 +213,7 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
       })}
       {tl.sfx.map((c, i) => (
         <Sequence key={`sfx${i}`} from={Math.max(0, c.frame)} durationInFrames={Math.max(1, Math.min(4 * fps, tl.durationInFrames - c.frame))} layout="none">
-          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={c.volume * mix.sfx * HEADROOM} />
+          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * mix.sfx * HEADROOM * (dropEnv[clamp(c.frame + f, 0, dropEnv.length - 1)] ?? 1)} />
         </Sequence>
       ))}
     </AbsoluteFill>

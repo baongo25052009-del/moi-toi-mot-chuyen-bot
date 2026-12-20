@@ -78,7 +78,7 @@ export const prepare = (storyPath: string, opts: { tts: boolean; log: (s: string
     const ttsMeta = story.shots.map((s) => ({
       ...(s.voiceOverride ? { voice: s.voiceOverride } : {}),
       ...(s.whisper ? { whisper: true } : {}),
-      ...(s.silenceDrop ? { prePauseSec: 0.62 } : {}),
+      ...(s.silenceDrop ? { prePauseSec: 0.72 } : {}),
     }));
     fs.writeFileSync(metaFile, JSON.stringify(ttsMeta, null, 2));
     const mp3 = path.join(voiceDir, `${slug}.mp3`), wj = path.join(outDir, "words.json"), keyFile = path.join(outDir, "narration.key");

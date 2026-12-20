@@ -119,11 +119,11 @@ def _apply_whisper_intimacy(wav, sr: int):
 
     if wav.size < 256:
         return wav
-    # Gentle low-shelf warmth + smooth high-end air soften (8.5kHz) + slight level intimacy (-2.2 dB)
+    # Gentle air soften (8.6kHz) + slight level intimacy (-1.5 dB) while preserving Vietnamese consonant clarity
     nyq = 0.5 * sr
-    b, a = butter(2, min(0.95, 7800.0 / nyq), btype="low")
+    b, a = butter(2, min(0.95, 8600.0 / nyq), btype="low")
     soft = filtfilt(b, a, wav).astype(np.float32)
-    return (0.72 * soft + 0.28 * wav) * 0.80
+    return (0.62 * soft + 0.38 * wav) * 0.84
 
 
 def load_shot_meta(text_file: str, line_count: int):
@@ -312,7 +312,7 @@ async def synthesize_edge(text, voice, rate, pitch, tries=4):
 async def main():
     text_file, out_mp3, out_json = sys.argv[1:4]
     voice = sys.argv[4] if len(sys.argv) > 4 else "Ngọc Huyền"
-    rate = sys.argv[5] if len(sys.argv) > 5 else "+6%"
+    rate = sys.argv[5] if len(sys.argv) > 5 else "+2%"
     pitch = sys.argv[6] if len(sys.argv) > 6 else "+0Hz"
     text = open(text_file, encoding="utf8").read()
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]

@@ -15,13 +15,13 @@ import { measureAudio } from "./qa/metrics";
 import { root, type Prepared } from "./prepare";
 
 export const VOICE_LUFS = -18;
-export const UNDER_VOICE = { music: 8.5, musicGap: 4.2, ambience: 10.5 } as const;
-const CHAIN_VERSION = "1";
+export const UNDER_VOICE = { music: 15.0, musicGap: 6.5, ambience: 21.0 } as const;
+const CHAIN_VERSION = "2";
 const CHAIN = [
   "highpass=f=75",                                  // rumble a phone cannot play anyway
   "equalizer=f=220:t=q:w=1:g=-1.5",                 // less boxiness
-  "equalizer=f=3200:t=q:w=1.2:g=2",                 // consonants cut through the music
-  "acompressor=threshold=-24dB:ratio=3.5:attack=5:release=110:knee=5:makeup=1", // even level from word to word
+  "equalizer=f=3200:t=q:w=1.2:g=2.8",               // Vietnamese consonants & tones cut cleanly through bed
+  "acompressor=threshold=-24dB:ratio=2.2:attack=8:release=120:knee=6:makeup=1", // gentle glue that preserves natural dynamics
 ].join(",");
 const db = (v: number) => 10 ** (v / 20);
 const stamp = (file: string) => { const s = fs.statSync(file); return `${s.size}:${Math.round(s.mtimeMs)}`; };
@@ -68,7 +68,7 @@ export const mixFor = async (p: Prepared, voiceLufs: number | null, log: (s: str
     music: music === null ? 0 : db(v - UNDER_VOICE.music - music),
     musicGap: music === null ? 0 : db(v - UNDER_VOICE.musicGap - music),
     ambience: loudestBed === null ? 0 : db(v - UNDER_VOICE.ambience - loudestBed),
-    sfx: 1.5,
+    sfx: 0.68,
   };
   log(`mix: voice ${v.toFixed(1)} LUFS${music === null ? "" : `, music ${music.toFixed(1)} → ×${mix.music.toFixed(2)} under words, ×${mix.musicGap.toFixed(2)} in gaps`}${loudestBed === null ? "" : `, ambience ${loudestBed.toFixed(1)} → ×${mix.ambience.toFixed(2)}`}`);
   return mix;
