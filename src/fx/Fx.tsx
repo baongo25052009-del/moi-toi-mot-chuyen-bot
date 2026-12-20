@@ -3,9 +3,10 @@ import { AbsoluteFill } from "remotion";
 import { INK, clamp, easeOut, easeOutBack, rand, canvasSize, type VideoFormat } from "../theme";
 import type { ResolvedShot } from "../schema";
 import type { FX } from "../catalog";
+import { CUSTOM_FX_REGISTRY } from "../extensions/custom-fx";
 import { FONT } from "../font";
 
-type FxName = (typeof FX)[number];
+type FxName = (typeof FX)[number] | (string & {});
 type Pt = { x: number; y: number };
 
 const Sparkle: React.FC<{ x: number; y: number; s: number; c?: string }> = ({ x, y, s, c = "#fff8d0" }) => (
@@ -763,6 +764,13 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
     }
     case "shake":
       return null;
+    default: {
+      const custom = CUSTOM_FX_REGISTRY[name];
+      if (custom) {
+        return svg(custom({ age, fps, focus, head, sz, seed, W, H }));
+      }
+      return null;
+    }
   }
   void total;
   return null;

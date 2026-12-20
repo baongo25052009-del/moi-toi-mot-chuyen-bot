@@ -1,0 +1,64 @@
+{
+  "updatedAt": "2026-12-20T17:12:27.678Z",
+  "source": "deterministic-craft",
+  "styleDirectives": [
+    "Giữ phong cách 2.5D chuẩn (nhân vật 2D biểu cảm sắc nét trong thế giới 3D có đèn thật, bóng tiếp xúc rõ, bóng đổ nghiêng tím lạnh/ấm tùy bối cảnh).",
+    "Mở cảnh 0 ngay giữa hành động bất thường (nhân vật chiếm 35–60% khung), không chào hỏi, không mở đầu tĩnh.",
+    "Áp dụng 12 nguyên lý hoạt hình: lấy đà trước khi bật (anticipation), chuỗi phản ứng nhân vật phụ trễ 0.2–0.3s, chuyển động máy quay 1 đỉnh mượt (smooth bell) thay vì rung lắc giả.",
+    "Cài manh mối thị giác trên khung hình TRƯỚC khi lời thoại giải thích; giữ khoảng lặng số thật 0.65–0.72s trước cú lật chốt hạ.",
+    "Luôn ưu tiên khai thác các bối cảnh 3D mới tự tiến hóa (locations/auto_*.json) để mỗi tập mang không gian mới lạ, không lặp bối cảnh cũ."
+  ],
+  "freshViralIdeas": [
+    {
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Mọi Người Thấy Đồng Hồ Đếm Ngược May Mắn?",
+      "hook": "Đồng hồ trên đầu Nam nhảy đỏ còn đúng mười giây may mắn cuối cùng giữa giờ kiểm tra!",
+      "twist": "Nam dùng hết mười giây chỉ để nhường ghế cho cụ bà, ai ngờ đồng hồ reset lại thành vô cực.",
+      "suggestedSetting": "Sân ga tàu cũ hoặc lớp học chiều nắng"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Thế Giới Mà Càng Nói To Đồ Vật Càng Biến Thành Khổng Lồ",
+      "hook": "Tít lỡ hắt xì một tiếng, chiếc bánh mì trên bàn phồng to bằng cả chiếc xe buýt!",
+      "twist": "Mây cố thì thầm nhưng Nút lại ngáy vang trời làm cả chiếc giường bay lên tận nóc nhà.",
+      "suggestedSetting": "Quán ăn sáng vỉa hè hoặc phòng khách chung cư"
+    },
+    {
+      "genre": "horror",
+      "title": "Đừng Nhấn Nút Tầng Không Có Số Trong Thang Máy Đêm",
+      "hook": "Bảng nút thang máy chung cư cũ bỗng sáng rực một phím trắng trơn không có số!",
+      "twist": "Khi cửa mở ra tầng quen thuộc, Minh nhận ra tấm gương hành lang phản chiếu chính mình đang đứng từ bên ngoài nhìn vào.",
+      "suggestedSetting": "Hành lang chung cư cũ ban đêm ánh đèn huỳnh quang lập lòe"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Thành Phố Từng Cấm Cười Ngoài Đường Suốt Một Tuần Có Thật?",
+      "hook": "Năm xưa có thị trấn từng ra lệnh phạt tiền bất cứ ai nhếch mép cười ngoài quảng trường!",
+      "twist": "Cuối cùng chính vị quan ra luật bật cười đầu tiên khi nhìn thấy con vịt đội mũ thẩm phán đi ngang tòa.",
+      "suggestedSetting": "Quảng trường cổ nắng vàng hoặc phiên chợ xưa"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Quán Phở Rao Miễn Phí Nếu Ăn Hết Trong Ba Phút Và Cái Kết",
+      "hook": "Chủ quán cười khẩy khi khách đặt cược ăn sạch tô phở khổng lồ nóng hổi trong ba phút!",
+      "twist": "Khách không thổi mà xin thêm hai viên đá sạch bỏ vào bát rồi húp gọn trong hai phút rưỡi.",
+      "suggestedSetting": "Quán phở góc phố ấm áp"
+    }
+  ],
+  "evolvedLocations": [
+    {
+      "name": "auto_lantern_night_pier",
+      "theme": "Bến tàu đèn lồng đêm sương lạnh ánh trăng xanh ngọc và cột đèn ấm tương phản",
+      "genre": "horror",
+      "createdAt": "2026-12-20T17:12:29.311Z"
+    }
+  ],
+  "evolvedFeatures": [],
+  "measuredBenchmarks": {
+    "targetMotion1sP10": 5.27,
+    "targetMotion1sMedian": 12.23,
+    "targetLraLu": 5.2,
+    "targetLufs": -14,
+    "targetAvgShotSec": 3
+  }
+}

@@ -18,25 +18,29 @@ flowchart LR
     K --> L["full-gate.ts (make qa)<br/>Codec + Loudness + Silence<br/>+ Whisper WER + OCR + SSIM"]
     L --> M["Independent QA-Hình & QA-Âm<br/>0.5s Crops + Audio Audit"]
     M --> N["zero-cost-agent.ts<br/>Metadata + Thumb + YouTube Schedule"]
+    R["Autonomous 2.5D R&D Agent<br/>(research-viral-channels.ts<br/>+ evolution-agent.ts)"] -->|"New 3D worlds (locations/auto_*.json)<br/>+ New 2.5D FX (custom-fx.tsx)<br/>+ Fresh Viral Briefs (tsc+test gated)"| A
 ```
 
 ---
 
 ## 2. Bản Đồ Thư Mục Chính
-- `presets/`: Cấu hình tách rời khỏi code cho từng series (`horror.json`, `comedy.json`, `whatif.json` — lighting, color grade, music, rate, silenceDrop, caption theme).
-- `src/schema.ts` & `src/catalog.ts`: Schema Zod & danh mục 129 poses, 37 expressions, 65 SFX, 45 FX, camera moves, framing ladder.
-- `src/timeline.ts`: Đồng bộ chính xác mốc từ TTS (`words.json`) với shots, beats, causal events (`src/events/resolver.ts`), và setups camera.
+- `presets/`: Cấu hình tách rời khỏi code cho từng series (`horror.json`, `comedy.json`, `whatif.json`) + thư viện nghiên cứu R&D tự tiến hóa (`reference-channels.json`, `master-animation-craft.json`, `evolution-briefs.json`).
+- `locations/`: Thư viện bối cảnh 3D mở (`open_world_*.json`, `_objects.json` gồm 280+ vật thể 3D) và các thế giới 3D mới do `evolution-agent.ts` tự sáng tạo (`auto_*.json`, tự động nạp bởi `scripts/location-lib.ts`).
+- `src/extensions/custom-fx.tsx`: Bộ mở rộng hiệu ứng 2.5D dạng module an toàn (do `evolution-agent.ts` tự viết thêm & kiểm chứng qua `tsc --noEmit` + `npm test`, gắn thẳng vào `Fx.tsx` & `schema.ts`).
+- `src/schema.ts` & `src/catalog.ts`: Schema Zod & danh mục 129 poses, 37 expressions, 65 SFX, 50+ FX (gồm cả `CUSTOM_FX_REGISTRY`), camera moves, framing ladder.
+- `src/timeline.ts`: Đồng bộ chính xác mốc từ TTS (`words.json`) với shots, beats, causal events (`src/events/resolver.ts`), setups camera và cơ chế khóa `silenceDrop` không bị gán `establish`.
 - `src/location3d/`:
   - `stage.ts`: Bộ lập kế hoạch góc máy 6-DoF (`planShot`, `shotView`), auto-framing, giữ nhân vật thoại trong khung, tránh tường/cột.
   - `Scene3D.tsx`: Hợp nhất thế giới 3D (`Location3D.tsx`), nhân vật 2D-trên-3D (`BillboardProbe.tsx` + `cardshade.ts`), bóng tiếp xúc (`StickShadow.tsx`), vật lý thế giới (`RulePhysics.tsx`), hậu kỳ (`PostChain.tsx`, `ink.ts`).
 - `src/character/`: `Character.tsx` (rig 2D, viseme, micro-motion), `poses.ts`, `faces.tsx`, `headwear.tsx`, `limb.ts`.
 - `src/events/kinematics.ts`: Hệ thống tương tác nhân-quả 3D (`pickUp`, `handOver`, `openDoor`, `pressButton`, `liftToEye`, `walk`) + luật **prop socket không che mặt/miệng**.
-- `src/scene/KaraokeCaptions.tsx`: Phụ đề karaoke tiếng Việt từng từ chuẩn NFC, không cắt đôi cụm từ ghép, giữ nguyên câu cuối tới hết video.
+- `src/scene/KaraokeCaptions.tsx`: Phụ đề karaoke tiếng Việt từng từ chuẩn NFC, không cắt đôi cụm từ ghép (tới 3 âm tiết liền kề), giữ nguyên câu cuối tới hết video.
 - `scripts/`:
   - `tts.py`: Động cơ giọng đọc 48kHz **VieNeu-TTS Ngọc Huyền** (+ hội thoại đa giọng + nhân bản Ngọc Huyền 2.0 + fail-closed).
   - `mix.ts` & `master-audio.ts`: Phối nhạc/SFX/thoại giữ độ rõ lời (`WER < 5%`) & động học điện ảnh (`LRA ≥ 4 LU`, khoảng lặng `< -45 dB`).
-  - `autopilot/chunk-render.ts`: Render phân đoạn có checkpoint `.mkv` + resume tự động + mã hóa H.264 `yuv420p` BT.709 `tv`.
-  - `qa/full-gate.ts`, `qa/self-check.ts`, `qa/preflight.ts`, `qa/gates.ts`: Cổng kiểm tra tự động fail-closed.
+  - `autopilot/chunk-render.ts`: Render phân đoạn có checkpoint `.mkv` + resume tự động + upscale 540p→1080p Lanczos sắc nét & mã hóa H.264 `yuv420p` BT.709 `tv`.
+  - `autopilot/research-viral-channels.ts` & `autopilot/evolution-agent.ts`: Tác nhân R&D 0đ tự tải & phân tích ngược video 2.5D triệu view (Ricks Clips, Fern, Nutshell, What If), tự tạo thế giới 3D mới và tự lập trình FX 2.5D mới kèm test & auto-rollback.
+  - `qa/full-gate.ts`, `qa/visual-pixel-qa.ts`, `qa/self-check.ts`, `qa/still_frame.py`, `qa/smooth_camera.py`, `qa/preflight.ts`, `qa/gates.ts`: Cổng kiểm tra tự động fail-closed (gồm cả chuẩn `ricksclips-style-shorts`).
 
 ---
 

@@ -1,0 +1,212 @@
+{
+  "name": "auto_lantern_night_pier",
+  "sky": [
+    "#07121e",
+    "#102838",
+    "#1d4450"
+  ],
+  "ground": {
+    "color": "#4e3e34",
+    "pattern": "planks",
+    "tile": 1.2
+  },
+  "sun": {
+    "dir": [
+      3.2,
+      4.4,
+      -10
+    ],
+    "strength": 1.8,
+    "color": "#9ce8e0",
+    "range": 20
+  },
+  "ambient": 0.72,
+  "fill": 0.42,
+  "shade": "#1b2c3d",
+  "camera": {
+    "from": [
+      -0.3,
+      1.6,
+      7.4
+    ],
+    "to": [
+      0.2,
+      1.6,
+      6
+    ],
+    "look": [
+      0,
+      1.2,
+      -3
+    ],
+    "fov": 50
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "night",
+  "wind": 0.4,
+  "clouds": 0.35,
+  "parts": [
+    {
+      "box": [
+        11,
+        0.28,
+        12
+      ],
+      "at": [
+        0,
+        -0.14,
+        -1
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#524034",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.24,
+        1.15,
+        0.24
+      ],
+      "at": [
+        -4.6,
+        0.58,
+        -4.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#3d2e24",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.24,
+        1.15,
+        0.24
+      ],
+      "at": [
+        0,
+        0.58,
+        -4.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#3d2e24",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.24,
+        1.15,
+        0.24
+      ],
+      "at": [
+        4.6,
+        0.58,
+        -4.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#3d2e24",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "box": [
+        9.6,
+        0.14,
+        0.14
+      ],
+      "at": [
+        0,
+        1,
+        -4.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#4a382b",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        -3.4,
+        0,
+        -3.5
+      ],
+      "turn": 15,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        3.5,
+        0,
+        -3.5
+      ],
+      "turn": -15,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "lantern",
+      "at": [
+        -1.4,
+        1.15,
+        -4.1
+      ],
+      "turn": 0,
+      "scale": 1.15,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "lantern",
+      "at": [
+        1.4,
+        1.15,
+        -4.1
+      ],
+      "turn": 0,
+      "scale": 1.15,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "crate",
+      "at": [
+        -3.2,
+        0,
+        -2
+      ],
+      "turn": 18,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "crate",
+      "at": [
+        3.1,
+        0,
+        -2.4
+      ],
+      "turn": -24,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    }
+  ],
+  "scatter": []
+}

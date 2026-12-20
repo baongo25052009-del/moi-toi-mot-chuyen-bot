@@ -1,0 +1,28 @@
+{
+  "description": "Curated watchlist of million-view 2.5D / 3D animated storytelling channels for 0-VND automated style, pacing, color, and camera research. Strictly learns craft & numbers — NEVER copies copyrighted assets or scripts.",
+  "maxVideosPerChannel": 2,
+  "maxDurationSec": 75,
+  "channels": [
+    {
+      "name": "Ricks Clips",
+      "url": "https://www.youtube.com/@RicksClips/shorts",
+      "focus": "2.5D flat bean-card characters in painted 3D worlds, fast physical gags, smooth bell cameras, crisp warm lamps & violet shadows"
+    },
+    {
+      "name": "Fern",
+      "url": "https://www.youtube.com/@Fern-tv/shorts",
+      "focus": "3D nocturnal mystery storytelling, volumetric atmosphere, tension pacing, pre-twist silence & suspense reveals"
+    },
+    {
+      "name": "Nutshell Animations",
+      "url": "https://www.youtube.com/@NutshellAnimations/shorts",
+      "focus": "Punchy comedic timing, exaggerated anticipation/overshoot poses, instant 0-2s hook clarity & rewatch loops"
+    },
+    {
+      "name": "What If",
+      "url": "https://www.youtube.com/@WhatIfScienceShow/shorts",
+      "focus": "High-CTR 'Sẽ Ra Sao Nếu' premises, concrete escalating consequences every 4-6s, visual scale contrast"
+    }
+  ],
+  "customUrls": []
+}

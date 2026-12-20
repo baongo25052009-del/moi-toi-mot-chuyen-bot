@@ -1,4 +1,4 @@
-.PHONY: help lint typecheck test smoke video qa stills clean-locks
+.PHONY: help lint typecheck test smoke video qa ricksclips stills research evolve clean-locks
 
 STORY ?= stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json
 MP4 ?= out/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts-candidate.mp4
@@ -15,6 +15,8 @@ help:
 	@echo "  make video STORY=stories/<file>.json   Render Full HD 1080x1920 BT.709 video + SRT + metadata"
 	@echo "  make qa MP4=out/<slug>/<file>.mp4      Run full automated fail-closed QA gate (Codec + Loudness + Silence + Whisper ASR + OCR)"
 	@echo "  make stills STORY=stories/<file>.json  Render per-shot visual review sheet"
+	@echo "  make research [URL=<youtube-url>]      Download & reverse-engineer viral 2.5D Shorts (0 VND)"
+	@echo "  make evolve [URL=<youtube-url>]        Self-evolving 2.5D R&D agent: new 3D worlds + self-tested FX code"
 
 lint:
 	npm run typecheck
@@ -48,6 +50,12 @@ ricksclips:
 stills:
 	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
 	BEAN_GL=swangle npx tsx scripts/qa/story-stills.ts "$(STORY)"
+
+research:
+	npx tsx scripts/autopilot/research-viral-channels.ts $(if $(URL),--url=$(URL),)
+
+evolve:
+	npx tsx scripts/autopilot/evolution-agent.ts --mode=full $(if $(URL),--url=$(URL),)
 
 clean-locks:
 	rm -f state/render.lock

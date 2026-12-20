@@ -1,0 +1,89 @@
+name: Autonomous 2.5D R&D & Self-Evolving Code Agent (0-VND, 0 Antigravity Quota)
+
+on:
+  schedule:
+    # Tự động nghiên cứu kênh triệu view (Ricks Clips, Fern, Nutshell, What If), tự viết bối cảnh 3D & code 2.5D mới
+    # 2 lần/tuần (Thứ 4 & Chủ Nhật lúc 03:23 UTC = 10:23 sáng VN) — tốn ~3 phút CI/lượt (0 đồng, 0 Antigravity quota!).
+    - cron: "23 3 * * 0,3"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Chế độ tự tiến hóa (full = nghiên cứu + bối cảnh 3D mới + code 2.5D mới)"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - full
+          - research
+          - location
+          - code
+      video_url:
+        description: "Tùy chọn: Dán link YouTube Short / kênh triệu view (VD Ricks Clips) để agent mổ xẻ riêng"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beanmen-rd-evolution-agent
+  cancel-in-progress: false
+
+jobs:
+  evolve-codebase-and-worlds:
+    name: Tự nghiên cứu kênh triệu view & tự phát triển code 2.5D
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg, Node deps & yt-dlp (0-VND)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          npm ci --no-audit --no-fund
+          pip install --quiet yt-dlp numpy Pillow
+
+      - name: Run 0-VND Autonomous 2.5D R&D & Self-Coding Evolution Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EVOLVE_MODE: ${{ github.event.inputs.mode || 'full' }}
+          EVOLVE_URL: ${{ github.event.inputs.video_url || '' }}
+        run: |
+          ARGS=("--mode=${EVOLVE_MODE}")
+          if [ -n "$EVOLVE_URL" ]; then
+            ARGS+=("--url=${EVOLVE_URL}")
+          fi
+          npx tsx scripts/autopilot/evolution-agent.ts "${ARGS[@]}"
+
+      - name: Commit & push verified new 3D worlds, 2.5D code & research insights
+        run: |
+          git config user.name "beanmen-evolution-agent"
+          git config user.email "bot@users.noreply.github.com"
+          git add locations/auto_*.json presets/evolution-briefs.json references/VIRAL_RESEARCH_LATEST.md src/extensions/custom-fx.tsx state/evolution-log.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(evolution): autonomous 2.5D R&D insights, new 3D world & verified code [skip ci]"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi

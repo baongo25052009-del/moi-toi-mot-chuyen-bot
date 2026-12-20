@@ -117,3 +117,41 @@ test("v25 lighting & zero-cost sanitizer: night/horror shadows enabled, indoor f
   assert.ok(cleaned.shots.filter((s) => s.fx.includes("fogCrawl")).length <= 2, "at most 2 outdoor fogCrawl shots");
 });
 
+test("v25 self-evolving 2.5D R&D agent: presets valid, custom FX wired into StorySchema, silenceDrop never auto-assigned establish", async () => {
+  const root = path.resolve(import.meta.dirname, "..");
+  const { CUSTOM_FX_REGISTRY } = await import("../src/extensions/custom-fx");
+  const { buildTimeline } = await import("../src/timeline");
+
+  // 1. Reference channels & animation master craft presets exist and contain Ricks Clips 2.5D craft standards
+  const refChannels = JSON.parse(fs.readFileSync(path.join(root, "presets/reference-channels.json"), "utf8"));
+  assert.ok(Array.isArray(refChannels.channels) && refChannels.channels.length >= 4);
+  assert.ok(refChannels.channels.some((c: { name: string }) => /Ricks Clips/i.test(c.name)));
+
+  const craft = JSON.parse(fs.readFileSync(path.join(root, "presets/master-animation-craft.json"), "utf8"));
+  assert.ok(Array.isArray(craft.disney12Principles) && craft.disney12Principles.length >= 6);
+  assert.ok(craft.ricksClips25DBenchmarks && craft.ricksClips25DBenchmarks.motion.stillFrame1sMedian >= 12);
+
+  const briefs = JSON.parse(fs.readFileSync(path.join(root, "presets/evolution-briefs.json"), "utf8"));
+  assert.ok(Array.isArray(briefs.styleDirectives) && briefs.styleDirectives.length >= 3);
+  assert.ok(Array.isArray(briefs.freshViralIdeas) && briefs.freshViralIdeas.length >= 3);
+
+  // 2. Custom FX registry keys pass StorySchema validation cleanly
+  const customKeys = Object.keys(CUSTOM_FX_REGISTRY);
+  assert.ok(customKeys.includes("luckyHalo"), "luckyHalo baseline custom 2.5D FX must exist");
+  const raw = JSON.parse(fs.readFileSync(path.join(root, "stories/v25-regression-lop-hoc-phat-tien-neu-noi-chuyen.json"), "utf8"));
+  raw.shots[0].fx = [...(raw.shots[0].fx ?? []), "luckyHalo"];
+  const parsedWithCustomFx = StorySchema.safeParse(raw);
+  assert.ok(parsedWithCustomFx.success, "StorySchema must allow registered CUSTOM_FX_REGISTRY keys");
+
+  // 3. Timeline silenceDrop climax guard: silenceDrop shot must NEVER get auto-assigned establish=true
+  const horrorRaw = JSON.parse(fs.readFileSync(path.join(root, "stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json"), "utf8"));
+  const horrorStory = StorySchema.parse(horrorRaw);
+  const tl = buildTimeline(horrorStory, null, null, null);
+  for (const shot of tl.shots) {
+    if (shot.silenceDrop) {
+      assert.notEqual(shot.establish, true, `silenceDrop climax shot #${shot.index} must never be auto-assigned establish=true`);
+    }
+  }
+});
+
+

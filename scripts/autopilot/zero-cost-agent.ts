@@ -27,6 +27,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { StorySchema, type AmbienceCue, type Shot, type Story, type Timeline } from "../../src/schema";
+import { CUSTOM_FX_REGISTRY } from "../../src/extensions/custom-fx";
 import {
   BUILDS,
   CAM_ANGLES,
@@ -356,7 +357,7 @@ const PROMPT_EVENT_ACTIONS = [
 const VALID_POSES = new Set<string>(POSES);
 const VALID_EXPRESSIONS = new Set<string>(EXPRESSIONS);
 const VALID_SFX = new Set<string>(SFX);
-const VALID_FX = new Set<string>(FX);
+const VALID_FX = new Set<string>([...FX, ...Object.keys(CUSTOM_FX_REGISTRY)]);
 const VALID_CAMERAS = new Set<string>(CAMERA_MOVES);
 const VALID_CAM_ANGLES = new Set<string>(CAM_ANGLES);
 const VALID_CAM_SHAKES = new Set<string>(CAM_SHAKES);
@@ -1862,8 +1863,54 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
       "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA CÓ TWIST THÔNG MINH (câu chuyện lạ lùng ở rừng đêm, tàu điện ngầm cuối ngày, con hẻm cũ, căn nhà cổ hay ngôi đền tre — CẤM lặp tầng 13, thang máy, 3 giờ sáng hay phòng thí nghiệm khóa cửa!).",
   };
 
-  const allowedLocs = GENRE_LOCATIONS[genre];
-  const allowedFx = isHorror ? PROMPT_HORROR_FX : PROMPT_BRIGHT_FX;
+  // Dynamically discover newly self-evolved 3D worlds (`locations/auto_*.json`) so videos NEVER stay stuck on old scenes!
+  const evolvedLocs: string[] = [];
+  try {
+    const locDir = path.join(REPO_ROOT, "locations");
+    if (fs.existsSync(locDir)) {
+      for (const fn of fs.readdirSync(locDir)) {
+        if (fn.startsWith("auto_") && fn.endsWith(".json")) {
+          evolvedLocs.push(fn.replace(/\.json$/, ""));
+        }
+      }
+    }
+  } catch {
+    // ignore fs error
+  }
+  const allowedLocs = [...new Set([...evolvedLocs, ...GENRE_LOCATIONS[genre]])];
+  const evolvedFx = Object.keys(CUSTOM_FX_REGISTRY);
+  const allowedFx = [...new Set([...(isHorror ? PROMPT_HORROR_FX : PROMPT_BRIGHT_FX), ...evolvedFx])];
+
+  // Load live R&D viral research briefs & master animation craft directives evolved by evolution-agent.ts
+  let evolutionSection = "";
+  try {
+    const briefsPath = path.join(REPO_ROOT, "presets", "evolution-briefs.json");
+    if (fs.existsSync(briefsPath)) {
+      const briefs = JSON.parse(fs.readFileSync(briefsPath, "utf8")) as {
+        styleDirectives?: string[];
+        freshViralIdeas?: Array<{ genre: string; title: string; hook: string; twist: string; suggestedSetting: string }>;
+      };
+      const dirs = (briefs.styleDirectives ?? []).slice(0, 5);
+      const matchingIdeas = (briefs.freshViralIdeas ?? []).filter((i) => i.genre === genre || genre === "whatif").slice(0, 2);
+      if (dirs.length || matchingIdeas.length || evolvedLocs.length) {
+        evolutionSection = [
+          `\nCHỈ DẪN NGHIÊN CỨU TỪ KÊNH TRIỆU VIEW & BẬC THẦY HOẠT HÌNH 2.5D (CẬP NHẬT TỰ ĐỘNG):`,
+          ...dirs.map((d) => `- ${d}`),
+          ...(evolvedLocs.length ? [`- ƯU TIÊN trải nghiệm các bối cảnh 3D mới tự tiến hóa (không lặp cảnh cũ): ${evolvedLocs.join(", ")}`] : []),
+          ...(matchingIdeas.length && !customTopic
+            ? [
+                `- Gợi ý nguồn cảm hứng tươi mới (tự biến tấu sáng tạo, không chép y nguyên): ${matchingIdeas
+                  .map((i) => `"${i.title}" (Hook: ${i.hook} | Twist: ${i.twist})`)
+                  .join(" ; ")}`,
+              ]
+            : []),
+        ].join("\n");
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+
   const recommendedMusic =
     genre === "horror"
       ? "mystery"
@@ -1929,15 +1976,16 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 32–44 giây cực cuốn, rõ đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 3D Beanmen v24 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**30–44 giây — độ dài vàng Shorts vượt 100% tỷ lệ xem hết!**, **10–13 cảnh tốc độ cao**, mỗi cảnh chỉ **2.4–3.8 giây**, tổng **130–168 từ tiếng Việt** — KHÔNG kéo dài lê thê 60 giây!).
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v25 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**30–44 giây — độ dài vàng Shorts vượt 100% tỷ lệ xem hết!**, **10–13 cảnh tốc độ cao**, mỗi cảnh chỉ **2.4–3.8 giây**, tổng **130–168 từ tiếng Việt** — KHÔNG kéo dài lê thê 60 giây!).
 ${topicDirective}
 ${genreBrief[genre]}
+${evolutionSection}
 
 CÔNG THỨC KÉO 100K+ VIEW & TĂNG SUB NHANH (DỰA TRÊN SỐ LIỆU THỰC TẾ CỦA KÊNH):
 - HOOK 0–2 GIÂY (Cảnh S00 — MỞ THẲNG VÀO CAO TRÀO / NGHỊCH LÝ): Mở đầu ngay khoảnh khắc rợn người hoặc vô lý tột độ (<= 14 từ, hành động mạnh ngay khung đầu, sau đó mới kể ngược hoặc leo thang!). TUYỆT ĐỐI CẤM mở bài kiểu "Tưởng tượng...", "Xin chào...", "Ngày xưa...", "Hôm nay...", "Giữa một buổi sáng yên bình..."!
 - NHỊP THỊ GIÁC 2–4 GIÂY & MICRO-CLIFFHANGER (Cảnh S01–S08): Cứ 2–3.5 giây đổi góc máy, cỡ cảnh hoặc bước ngoặt mới. Ở giữa video (Cảnh S04–S05) đặt 1 câu chững nghi ngờ ("Nhưng khoan — có một chi tiết sai sai...") để giữ chân người xem qua mốc 50%.
-- KHOẢNG IM LẶNG TRƯỚC TWIST & CÚ LẬT CHỐT HẠ (Cảnh cuối): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (âm nhạc & nền sẽ tự cắt im lặng 0.62 giây trước cú chốt!). Cú twist ngắn gọn, bất ngờ đến mức người xem phải XEM LẠI giây đầu.
+- KHOẢNG IM LẶNG TRƯỚC TWIST & CÚ LẬT CHỐT HẠ (Cảnh cuối): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (âm nhạc & nền sẽ tự cắt im lặng 0.72 giây trước cú chốt!). Cú twist ngắn gọn, bất ngờ đến mức người xem phải XEM LẠI giây đầu.
 - NỐI VÒNG LẶP MƯỢT (LOOP-BACK): Cảnh cuối khớp bối cảnh/cảm xúc để nối mượt về Cảnh S00. TUYỆT ĐỐI CẤM đọc lời kêu gọi ("Comment phe A/B nhé!", "Đăng ký kênh nhé!", "Bài học rút ra là...") ở cuối video!
 - DỌA BẰNG KHÔNG KHÍ (KHÔNG MÁU ME): Với kinh dị đêm khuya, dùng bóng tối, đèn nhấp nháy, tiếng gõ cửa, ánh mắt liếc ngang & \`"whisper": true\` — KHÔNG máu me lộ liễu.
 - 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt tự nhiên, gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag vào tiêu đề phụ!). Trường "title" chính lấy phương án mạnh nhất <= 60 ký tự.

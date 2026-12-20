@@ -5,8 +5,13 @@ import {
 } from "./catalog";
 import type { LocationData, Objects } from "./location3d/schema";
 import type { LightName } from "./location3d/lights";
+import { CUSTOM_FX_REGISTRY } from "./extensions/custom-fx";
 
 const color = z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "hex color like #f2b632");
+const fxName = z.string().refine(
+  (v) => (FX as readonly string[]).includes(v) || v in CUSTOM_FX_REGISTRY,
+  (v) => ({ message: `Unknown fx "${v}" (not in FX catalog or CUSTOM_FX_REGISTRY)` }),
+);
 
 export const CharacterSchema = z.object({
   name: z.string().optional(),
@@ -119,7 +124,7 @@ export const BeatSchema = z.object({
   actor: z.string().optional().describe("actor id; default = first actor"),
   pose: z.enum(POSES).optional(),
   expression: z.enum(EXPRESSIONS).optional(),
-  fx: z.enum(FX).optional(),
+  fx: fxName.optional(),
   sfx: z.enum(SFX).optional(),
   zoom: z.number().optional().describe("punch the camera zoom by this factor, e.g. 1.25"),
   roll: z.number().min(-28).max(28).optional().describe("v9: Dutch horizon tilt angle in degrees punched on this word"),
@@ -182,7 +187,7 @@ export const ShotSchema = z.object({
     actor: z.string().optional().describe("actor id holding the pole; default = first actor"),
   }).optional().describe("E22 v4: the knock target. The planner picks a viewpoint/drift that puts the pole tip near this point at every contact beat, and the renderer aims the pole at it per frame. A shot with `aim` and no contact beat (knock SFX or aim:true) fails the action check."),
   poleScale: z.number().finite().min(0.5).max(5).optional().describe("fixed tool length for the whole shot, used whether or not the shot aims (a no-aim shot must not silently shrink the pole back to 1 across a cut). Overrides aim.poleScale when both are set; the renderer and the aim sampler use this one value."),
-  fx: z.array(z.enum(FX)).default([]),
+  fx: z.array(fxName).default([]),
   beats: z.array(BeatSchema).default([]),
   sfx: z.array(z.enum(SFX)).default([]).describe("sounds at shot start"),
   insert: InsertSchema.optional().describe("a small card that floats over the scene; the world keeps moving behind it"),
