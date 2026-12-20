@@ -1,0 +1,1115 @@
+{
+  "title": "Khi Đồ Càng Nhẹ Càng Nặng Ngàn Cân Còn Két Sắt Lại Bay Lơ Lửng #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+5%",
+  "music": "upbeat",
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "cleanMode": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "tit": {
+      "name": "Tít",
+      "color": "#ec7026",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#5e331c",
+      "hat": "none",
+      "skin": "#fbd9b6",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "may": {
+      "name": "Mây",
+      "color": "#1f6f70",
+      "outfit": "vest",
+      "hair": "bob",
+      "hairColor": "#173440",
+      "hat": "none",
+      "skin": "#fde0c2",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "square",
+      "build": "normal",
+      "lashes": true,
+      "accentColor": "#f2ba40"
+    },
+    "nut": {
+      "name": "Nút",
+      "color": "#c86c4a",
+      "outfit": "shirt",
+      "hair": "short",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "kid",
+      "lashes": false,
+      "species": "creature",
+      "accentColor": "#8ea882"
+    }
+  },
+  "shots": [
+    {
+      "say": "Chiếc lông vũ rớt xuống sàn nhà phát ra tiếng nổ sập cả mặt bàn gỗ dày!",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.38,
+          "z": 0.48,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "jawDrop",
+          "expression": "terrified",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_living",
+          "type": "coffee_table",
+          "x": 0.52,
+          "z": 0.28,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "camShake": "impact",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "tiếng",
+          "actor": "tit",
+          "pose": "slapForehead",
+          "expression": "mindBlown",
+          "sfx": "boom"
+        },
+        {
+          "at": "sập",
+          "actor": "may",
+          "pose": "cower",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "crash",
+        "rumble"
+      ],
+      "transition": "cut",
+      "events": [],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.4,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    },
+    {
+      "say": "Tít hoảng hốt cúi xuống nhặt lá thư giấy mỏng dính nhưng hai tay run rẩy gồng cứng.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.46,
+          "z": 0.45,
+          "pose": "crouchPick",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "paper_note",
+          "type": "note_card_3d",
+          "x": 0.52,
+          "z": 0.45,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "tit",
+      "camera": "arcRight",
+      "camAngle": "low",
+      "lens": "portrait",
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "cúi",
+          "actor": "tit",
+          "pose": "crouchPick",
+          "expression": "worried"
+        },
+        {
+          "at": "gồng",
+          "actor": "tit",
+          "expression": "sweatSmile",
+          "sfx": "creak"
+        }
+      ],
+      "sfx": [
+        "creak"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tit",
+          "action": "pickUp",
+          "target": "paper_note",
+          "hand": "right",
+          "at": "nhặt",
+          "contactAt": "lá",
+          "endAt": "dính",
+          "sfx": "metal"
+        }
+      ],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.3,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    },
+    {
+      "say": "Mây đẩy cánh cửa kính quán cà phê quen thuộc rồi hét toáng vì chiếc cốc sứ trĩu nặng.",
+      "bg": "void",
+      "location": "open_world_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.4,
+          "z": 0.48,
+          "pose": "walk",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "inspect",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cafe_door",
+          "type": "door",
+          "x": 0.3,
+          "z": 0.28,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "mug_cafe",
+          "type": "ceramic_mug_3d",
+          "x": 0.56,
+          "z": 0.28,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "may",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "none",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đẩy",
+          "actor": "may",
+          "pose": "openDoor",
+          "expression": "neutral"
+        },
+        {
+          "at": "hét",
+          "actor": "may",
+          "pose": "jawDrop",
+          "expression": "scared",
+          "sfx": "glass"
+        }
+      ],
+      "sfx": [
+        "door",
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "may",
+          "action": "openDoor",
+          "target": "cafe_door",
+          "hand": "right",
+          "at": "đẩy",
+          "contactAt": "cánh",
+          "endAt": "cửa",
+          "sfx": "creak"
+        }
+      ]
+    },
+    {
+      "say": "Quy luật vật lý bị đảo lộn, vật càng có khối lượng nhỏ thì trọng lượng lại nhân gấp triệu lần!",
+      "bg": "void",
+      "location": "open_world_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nut",
+          "x": 0.62,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "puppyEyes",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "biscuit_jar",
+          "type": "biscuit_jar_3d",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "may",
+      "camera": "pushIn",
+      "camAngle": "high",
+      "lens": "standard",
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đảo",
+          "actor": "may",
+          "pose": "accuse",
+          "expression": "furious"
+        },
+        {
+          "at": "triệu",
+          "actor": "nut",
+          "pose": "shockJump",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "riser",
+        "alarm"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Chú bé Nút tinh nghịch nhảy phốc lên chiếc tủ két sắt khổng lồ giữa xưởng cơ khí.",
+      "bg": "void",
+      "location": "open_world_workshop",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.44,
+          "z": 0.46,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "reach",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "safe_vault",
+          "type": "safe_vault_3d",
+          "x": 0.45,
+          "z": 0.26,
+          "scale": 1.2,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nut",
+      "camera": "craneUp",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "none",
+      "fx": [],
+      "beats": [
+        {
+          "at": "nhảy",
+          "actor": "nut",
+          "pose": "hero",
+          "expression": "happy",
+          "sfx": "swish"
+        },
+        {
+          "at": "xưởng",
+          "actor": "tit",
+          "pose": "backAway",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "metal"
+      ],
+      "transition": "cut",
+      "events": [],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.2,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    },
+    {
+      "say": "Chiếc két nặng năm tấn bất ngờ bồng bềnh trôi lơ lửng như chùm bóng bay sắc màu rực rỡ.",
+      "bg": "void",
+      "location": "open_world_workshop",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.42,
+          "z": 0.42,
+          "pose": "dance",
+          "expression": "laugh",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.66,
+          "z": 0.52,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "safe_vault_float",
+          "type": "safe_vault_3d",
+          "x": 0.42,
+          "z": 0.22,
+          "scale": 1.2,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "nut",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "standard",
+      "camShake": "none",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "bồng",
+          "actor": "tit",
+          "pose": "pointUp",
+          "expression": "shocked"
+        },
+        {
+          "at": "bóng",
+          "actor": "nut",
+          "pose": "flex",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cả hai chạy vội ra đường phố lớn và chết lặng nhìn xe cộ lượn lờ giữa tầng mây.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.36,
+          "z": 0.5,
+          "pose": "sprintRace",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.62,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "floating_car",
+          "type": "car",
+          "x": 0.5,
+          "z": 0.28,
+          "scale": 1.1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "tit",
+      "camera": "panRight",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "camShake": "run",
+      "fx": [
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "tit",
+          "pose": "sprintRace",
+          "expression": "determined"
+        },
+        {
+          "at": "chết",
+          "actor": "may",
+          "pose": "freeze",
+          "expression": "shocked",
+          "sfx": "suspense"
+        }
+      ],
+      "sfx": [
+        "horn",
+        "wind"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Những tờ tiền giấy rơi vãi trên hè phố lại găm chặt xuống nền bê tông nứt toác.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.38,
+          "z": 0.52,
+          "pose": "examineFloor",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "shrug",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "heavy_money",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.32,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "may",
+      "camera": "pushIn",
+      "camAngle": "worm",
+      "lens": "portrait",
+      "camShake": "impact",
+      "fx": [
+        "dust",
+        "debris"
+      ],
+      "beats": [
+        {
+          "at": "găm",
+          "actor": "may",
+          "pose": "backAway",
+          "expression": "shocked",
+          "sfx": "thud"
+        },
+        {
+          "at": "nứt",
+          "actor": "tit",
+          "pose": "facepalm",
+          "expression": "worried"
+        }
+      ],
+      "sfx": [
+        "crash",
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.35,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    },
+    {
+      "say": "Một chú sâu nhỏ rớt khỏi tán cây công viên đè bẹp cả băng ghế dài bằng sắt.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "tit",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "dodge",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.64,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "park_bench",
+          "type": "bench",
+          "x": 0.52,
+          "z": 0.52,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "earthquake",
+      "fx": [
+        "leaves"
+      ],
+      "beats": [
+        {
+          "at": "sâu",
+          "actor": "tit",
+          "pose": "pointDown",
+          "expression": "shocked"
+        },
+        {
+          "at": "đè",
+          "actor": "may",
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "sfx": "crash"
+        }
+      ],
+      "sfx": [
+        "impact",
+        "metal"
+      ],
+      "transition": "cut",
+      "events": [],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.25,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    },
+    {
+      "say": "Mây gào thét bảo Tít phải vứt ngay chiếc túi bóng nhỏ xíu đang cầm trước khi gãy tay.",
+      "bg": "void",
+      "location": "open_world_park",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "may",
+          "x": 0.38,
+          "z": 0.48,
+          "pose": "accuse",
+          "expression": "furious",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "dropMoney",
+          "expression": "sweatSmile",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "tiny_envelope",
+          "type": "envelope_3d",
+          "x": 0.6,
+          "z": 0.3,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "may",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "gào",
+          "actor": "may",
+          "pose": "accuse",
+          "expression": "furious"
+        },
+        {
+          "at": "vứt",
+          "actor": "tit",
+          "pose": "fall",
+          "sfx": "drop"
+        }
+      ],
+      "sfx": [
+        "gasp",
+        "drop"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tit",
+          "action": "drop",
+          "target": "tiny_envelope",
+          "hand": "right",
+          "at": "vứt",
+          "contactAt": "ngay",
+          "endAt": "túi",
+          "sfx": "impact"
+        }
+      ]
+    },
+    {
+      "say": "Đúng lúc đó Nút cưỡi chiếc xe tải nặng mười tấn lướt bay tới bốc bổng cả hai người.",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.48,
+          "z": 0.4,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.32,
+          "z": 0.48,
+          "pose": "point",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.68,
+          "z": 0.48,
+          "pose": "shockJump",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "rescue_car",
+          "type": "car",
+          "x": 0.48,
+          "z": 0.22,
+          "scale": 1.2,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "nut",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "none",
+      "fx": [
+        "speedlines",
+        "lensflare"
+      ],
+      "beats": [
+        {
+          "at": "cưỡi",
+          "actor": "nut",
+          "pose": "hero",
+          "expression": "grin"
+        },
+        {
+          "at": "bốc",
+          "actor": "may",
+          "pose": "cheer",
+          "sfx": "bell"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Để giữ cho chiếc xe không trôi vào vũ trụ, Nút nhẹ nhàng kẹp một chiếc kẹp tăm lên mui xe!",
+      "bg": "void",
+      "location": "open_world_rooftop_sunset",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nut",
+          "x": 0.45,
+          "z": 0.46,
+          "pose": "placeCard",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "tit",
+          "x": 0.32,
+          "z": 0.5,
+          "pose": "jawDrop",
+          "expression": "genius",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "may",
+          "x": 0.66,
+          "z": 0.5,
+          "pose": "clap",
+          "expression": "mindBlown",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "heavy_clip",
+          "type": "key_3d",
+          "x": 0.5,
+          "z": 0.48,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nut",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camShake": "impact",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "kẹp",
+          "actor": "nut",
+          "pose": "chinSmug",
+          "expression": "smug",
+          "sfx": "click"
+        },
+        {
+          "at": "mui",
+          "actor": "tit",
+          "pose": "clap",
+          "expression": "starstruck",
+          "sfx": "thud"
+        }
+      ],
+      "sfx": [
+        "click",
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nut",
+          "action": "handOver",
+          "target": "heavy_clip",
+          "triggerTarget": "actor:tit",
+          "hand": "right",
+          "at": "kẹp",
+          "contactAt": "một",
+          "endAt": "chiếc",
+          "sfx": "click"
+        }
+      ],
+      "worldRule": {
+        "kind": "heavy_light",
+        "triggerAt": 0.5,
+        "intensity": 1,
+        "angleDeg": 0
+      }
+    }
+  ]
+}
