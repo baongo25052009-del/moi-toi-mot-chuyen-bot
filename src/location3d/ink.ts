@@ -54,11 +54,11 @@ export type InkOptions = {
 };
 
 const DEF: Required<InkOptions> = {
-  // Handcrafted miniature studio ink: warm espresso-plum #231726 on clean silhouettes, softer selective creases
-  color: "#231726", strength: 0.84,
-  widthNear: 2.35, widthFar: 1.05, distNear: 5, distFar: 75, creaseScale: 0.46,
-  depthLo: 0.018, depthHi: 0.052, angleLo: 54, angleHi: 74, concaveGain: 0.45,
-  farOpacity: 0.65, fadeNear: 75, fadeFar: 240,
+  // v24 Rick's Clips calibrated world ink (measured EW ~3.05px near -> 1.65px far, crisp #0b0a0c silhouettes, clean selective creases)
+  color: "#0b0a0c", strength: 0.90,
+  widthNear: 3.05, widthFar: 1.65, distNear: 5, distFar: 85, creaseScale: 0.56,
+  depthLo: 0.015, depthHi: 0.045, angleLo: 50, angleHi: 70, concaveGain: 0.42,
+  farOpacity: 0.72, fadeNear: 85, fadeFar: 280,
 };
 
 const FS_VERT = /* glsl */ `

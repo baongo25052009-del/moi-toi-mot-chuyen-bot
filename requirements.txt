@@ -1,8 +1,10 @@
-# Python-зависимости (озвучка, звуки, нормализация громкости)
-# Установка: pip install -r requirements.txt
-# Node-часть ставится отдельно: npm install
+# Python dependencies (VieNeu-TTS 48kHz Ngọc Huyền, audio mastering, sound synthesis)
+# Install: pip install -r requirements.txt
+# CRITICAL: tokenizers<1.0 MUST stay pinned because tokenizers 1.0.0 removed Tokenizer.encode() used by vieneu 3.8.x ONNX engine!
+tokenizers>=0.20.0,<1.0.0
+vieneu>=3.8.8
+soundfile>=0.12.1
 edge-tts>=7.3.1
-vieneu>=3.8.0
 imageio-ffmpeg>=0.7.0
-numpy>=2.5.4
-scipy>=1.18.1
+numpy>=2.1.0
+scipy>=1.14.0

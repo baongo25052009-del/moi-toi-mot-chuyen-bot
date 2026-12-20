@@ -15,7 +15,7 @@ import { measureAudio } from "./qa/metrics";
 import { root, type Prepared } from "./prepare";
 
 export const VOICE_LUFS = -18;
-export const UNDER_VOICE = { music: 11.5, musicGap: 4.5, ambience: 12 } as const;
+export const UNDER_VOICE = { music: 8.5, musicGap: 4.2, ambience: 10.5 } as const;
 const CHAIN_VERSION = "1";
 const CHAIN = [
   "highpass=f=75",                                  // rumble a phone cannot play anyway

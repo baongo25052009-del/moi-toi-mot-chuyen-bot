@@ -11,6 +11,7 @@ import { AUDIO_VERSION } from "../scripts/prepare";
 import { ALL_100_EPISODES } from "../scripts/script-bank-100";
 import { auditStoryAudio, NIGHT_MOODY_BLACKLIST_SFX, NIGHT_MOODY_TRAP_FX } from "../scripts/autopilot/sound-and-publish-gate";
 import { generateSrt } from "../scripts/autopilot/srt";
+import { buildCaptionChunks } from "../src/scene/KaraokeCaptions";
 import {
   ALLOWED_LOCATIONS,
   ALLOWED_PROPS,
@@ -18,11 +19,13 @@ import {
   buildFallbackShortFromBank,
   buildUploadMetadata,
   extractOwnerComment,
+  extractTitleVariants,
   formatValidationError,
   listFallbackCandidates,
   normalizeRawAiStory,
   pickNextGenre,
   pickSmartPeakSlotVN,
+  sanitizeStoryForCleanShort,
   validateStoryComplete,
   type PublishedHistory,
 } from "../scripts/autopilot/zero-cost-agent";
@@ -446,6 +449,62 @@ test("zero-cost-agent: v23 locks bean2d style and enforces 1:1 narration-to-acti
   const tl = buildTimeline(parsed, null, null, null);
   assert.ok(tl.durationInFrames > 0);
 });
+
+test("zero-cost-agent: v24 enables burnCaptions, loopBack, auto silenceDrop, 3 <=60-char A/B titles, fast fallback cuts, and karaoke chunks", () => {
+  const e042 = ALL_100_EPISODES.find((e) => e.id === "E042")!;
+  const fb = buildFallbackShortFromBank(e042);
+
+  assert.equal(fb.characterStyle, "bean2d");
+  assert.equal(fb.voice, "Ngọc Huyền");
+  assert.equal(fb.burnCaptions, true);
+  assert.equal(fb.loopBack, true);
+  assert.ok(fb.shots.length >= 8, `Fast-split fallback must expand to >= 8 snappy shots, got ${fb.shots.length}`);
+  assert.ok(!/^Tưởng tượng\b/i.test(fb.shots[0].say), `Shot 0 must strip 'Tưởng tượng' warm-up: ${fb.shots[0].say}`);
+  assert.ok(!/Comment/i.test(fb.shots[fb.shots.length - 1].say), `Last shot must strip spoken CTA: ${fb.shots[fb.shots.length - 1].say}`);
+  assert.ok(fb.shots.some((s) => s.silenceDrop === true), "Sanitized Short must auto-mark silenceDrop on twist shot");
+
+  const sanitized = sanitizeStoryForCleanShort(fb);
+  assert.equal(sanitized.shots[sanitized.shots.length - 1].silenceDrop, true);
+
+  const variants = extractTitleVariants(
+    {
+      titleVariants: [
+        "Tiếng Gõ Cửa Lúc Ba Giờ Sáng Ngoài Hành Lang #shorts",
+        "Đừng Bao Giờ Mở Cửa Khi Đồng Hồ Chỉ Ba Giờ Sáng Nhé Các Bạn Ơi Quá Dài Rồi",
+      ],
+    },
+    sanitized,
+    "horror",
+  );
+  assert.equal(variants.length, 3);
+  for (const v of variants) {
+    assert.ok(v.length >= 10 && v.length <= 60, `Title variant must be 10..60 chars, got ${v.length}: "${v}"`);
+    assert.ok(!/#shorts/i.test(v), `A/B title variant must not stuff #shorts: "${v}"`);
+  }
+  assert.equal(new Set(variants.map((v) => v.toLowerCase())).size, 3, "All 3 A/B title variants must be distinct");
+
+  const sampleWords = [
+    { text: "Ba", start: 0.0, end: 0.18 },
+    { text: "giờ", start: 0.19, end: 0.35 },
+    { text: "sáng,", start: 0.36, end: 0.60 },
+    { text: "tiếng", start: 0.70, end: 0.90 },
+    { text: "gõ", start: 0.91, end: 1.08 },
+    { text: "cửa", start: 1.09, end: 1.30 },
+    { text: "vang", start: 1.31, end: 1.50 },
+    { text: "lên", start: 1.51, end: 1.70 },
+    { text: "ngoài", start: 1.71, end: 1.92 },
+    { text: "hành", start: 1.93, end: 2.10 },
+    { text: "lang!", start: 2.11, end: 2.40 },
+  ];
+  const chunks = buildCaptionChunks(sampleWords);
+  assert.ok(chunks.length >= 2, `Expected >= 2 karaoke chunks, got ${chunks.length}`);
+  for (const ch of chunks) {
+    assert.ok(ch.words.length >= 1 && ch.words.length <= 5, `Chunk word count ${ch.words.length} exceeds 5`);
+    const text = ch.words.map((w) => w.text).join(" ");
+    assert.ok(text.length <= 32, `Chunk text too wide (${text.length} chars): "${text}"`);
+  }
+});
+
 
 
 

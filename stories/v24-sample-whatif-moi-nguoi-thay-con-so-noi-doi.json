@@ -1,0 +1,302 @@
+{
+  "title": "Sẽ Ra Sao Nếu Ai Nói Dối Sẽ Hiện Đèn Đỏ Trên Đầu? #shorts",
+  "seriesTag": "Sẽ Ra Sao Nếu #01",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "characterStyle": "bean2d",
+  "voice": "Ngọc Huyền",
+  "rate": "+6%",
+  "music": "curious",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "glasses": "none",
+      "build": "normal"
+    },
+    "ongba": {
+      "name": "Ông Ba",
+      "color": "#0f766e",
+      "outfit": "jacket",
+      "hair": "old",
+      "hairColor": "#cbd5e1",
+      "hat": "bowler",
+      "hatColor": "#78350f",
+      "mustache": true,
+      "glasses": "none",
+      "build": "big"
+    },
+    "sep": {
+      "name": "Sếp Mai",
+      "color": "#dc2626",
+      "outfit": "suit",
+      "hair": "ponytail",
+      "hairColor": "#3b1d0e",
+      "hat": "none",
+      "glasses": "square",
+      "lashes": true,
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Nam vừa nói sắp tới trong năm phút, còi báo nói dối lập tức hú vang cả quán!",
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "camShake": "impact",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["exclaim", "sweat"],
+      "sfx": ["gasp", "whoosh"],
+      "actors": [
+        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phone", "expression": "shocked", "facing": "right", "talking": true }
+      ],
+      "props": [
+        { "id": "cafe_desk", "type": "coffee_table", "x": 0.72, "z": 0.54 },
+        { "id": "cafe_mug", "type": "ceramic_mug_3d", "x": 0.72, "z": 0.34 }
+      ],
+      "beats": [
+        { "at": "nói", "actor": "nam", "pose": "shockJump", "expression": "shocked", "sfx": "gasp" },
+        { "at": "quán", "actor": "nam", "pose": "jawDrop", "expression": "sweatSmile" }
+      ]
+    },
+    {
+      "say": "Từ bảy giờ sáng nay, cả thành phố bỗng không ai nói dối nổi một câu.",
+      "location": "open_world_city",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "nam",
+      "camera": "craneDown",
+      "camAngle": "high",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["crowd"],
+      "actors": [
+        { "id": "nam", "x": 0.34, "z": 0.56, "pose": "walk", "expression": "surprised", "facing": "right", "moveTo": 0.62 }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "thành", "actor": "nam", "pose": "pointUp", "expression": "mindBlown" }
+      ]
+    },
+    {
+      "say": "Ngoài chợ nắng chang chang, Ông Ba vỗ ngực thề bán lỗ vốn không lấy lãi.",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "full",
+      "focus": "ongba",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "quote": "ongba",
+      "voiceOverride": "Thiện Minh",
+      "fx": ["dust"],
+      "sfx": ["crowd"],
+      "actors": [
+        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "inspect", "expression": "suspicious", "facing": "right", "talking": false },
+        { "id": "ongba", "x": 0.72, "z": 0.54, "pose": "hero", "expression": "smug", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "market_box", "type": "crate", "x": 0.48, "z": 0.34 }
+      ],
+      "beats": [
+        { "at": "lỗ", "actor": "ongba", "pose": "jawDrop", "expression": "shocked", "sfx": "gasp" }
+      ]
+    },
+    {
+      "say": "Tiếng báo đỏ rực nổ ra khiến Ông Ba giật mình đánh rơi tập tiền xuống đất.",
+      "location": "open_world_comedy_market",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "ongba",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["sweat", "exclaim"],
+      "sfx": ["gasp", "paper"],
+      "actors": [
+        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "laughBelly", "expression": "laugh", "facing": "right" },
+        { "id": "ongba", "x": 0.70, "z": 0.54, "pose": "crouchPick", "expression": "sweatSmile", "facing": "left" }
+      ],
+      "props": [
+        { "id": "market_money", "type": "envelope_3d", "x": 0.50, "z": 0.56 }
+      ],
+      "beats": [
+        { "at": "giật", "actor": "ongba", "pose": "slapForehead", "expression": "shocked" }
+      ],
+      "events": [
+        { "actor": "ongba", "action": "pickUp", "target": "market_money", "at": "đánh", "contactAt": "tiền", "endAt": "đất", "sfx": "paper" }
+      ]
+    },
+    {
+      "say": "Nhưng khoan — lời nói dối nguy hiểm nhất hôm nay lại không nằm ở ngoài chợ!",
+      "location": "open_world_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "close",
+      "focus": "nam",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "telephoto",
+      "transition": "cut",
+      "fx": ["question"],
+      "sfx": ["whoosh"],
+      "actors": [
+        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "think", "expression": "determined", "facing": "right" }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "khoan", "actor": "nam", "pose": "pointBrain", "expression": "genius" }
+      ]
+    },
+    {
+      "say": "Nam chạy vội vào văn phòng đúng lúc Sếp Mai đang giơ phong bì hứa thưởng lớn.",
+      "location": "open_world_penthouse_office",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "framing": "wide",
+      "focus": "sep",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps", "paper"],
+      "actors": [
+        { "id": "nam", "x": 0.24, "z": 0.56, "pose": "run", "expression": "worried", "facing": "right" },
+        { "id": "sep", "x": 0.72, "z": 0.50, "pose": "holdUp", "expression": "smug", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "bonus_env", "type": "envelope_3d", "x": 0.56, "z": 0.36 }
+      ],
+      "beats": [
+        { "at": "hứa", "actor": "sep", "pose": "talk", "expression": "grin" }
+      ],
+      "events": [
+        { "actor": "nam", "action": "walk", "targetX": 0.40, "targetZ": 0.56, "at": "chạy", "contactAt": "phòng", "endAt": "lớn", "sfx": "footsteps" }
+      ]
+    },
+    {
+      "say": "Sếp Mai tự tin trao hợp đồng cho đối tác: Năm nay công ty ta tăng thưởng gấp đôi!",
+      "location": "open_world_penthouse_office",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "sep",
+      "camera": "arcLeft",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "quote": "sep",
+      "voiceOverride": "Quỳnh Anh",
+      "fx": [],
+      "sfx": ["paper"],
+      "actors": [
+        { "id": "nam", "x": 0.30, "z": 0.54, "pose": "crossed", "expression": "suspicious", "facing": "right", "talking": false },
+        { "id": "sep", "x": 0.70, "z": 0.54, "pose": "handOver", "expression": "smug", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "contract_env", "type": "envelope_3d", "x": 0.50, "z": 0.54 }
+      ],
+      "beats": [
+        { "at": "tăng", "actor": "nam", "pose": "point", "expression": "determined" }
+      ],
+      "events": [
+        { "actor": "sep", "action": "handOver", "target": "contract_env", "triggerTarget": "actor:nam", "at": "trao", "contactAt": "hợp", "endAt": "đôi", "sfx": "paper" }
+      ]
+    },
+    {
+      "say": "Nam bật nút ghi âm trên bàn rồi hỏi thẳng: Sếp có thật sự tăng lương không?",
+      "location": "open_world_penthouse_office",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "transition": "cut",
+      "quote": "nam",
+      "fx": ["exclaim"],
+      "sfx": ["whoosh"],
+      "actors": [
+        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "pressButton", "expression": "determined", "facing": "right", "talking": true },
+        { "id": "sep", "x": 0.72, "z": 0.52, "pose": "freeze", "expression": "surprised", "facing": "left", "talking": false }
+      ],
+      "props": [
+        { "id": "rec_btn", "type": "mystery_button_3d", "x": 0.50, "z": 0.50, "scale": 0.68 }
+      ],
+      "beats": [
+        { "at": "hỏi", "actor": "nam", "pose": "accuse", "expression": "smug" },
+        { "at": "lương", "actor": "sep", "pose": "shrug", "expression": "cool" }
+      ],
+      "events": [
+        { "actor": "nam", "action": "pressButton", "target": "rec_btn", "at": "bật", "contactAt": "nút", "endAt": "bàn" }
+      ]
+    },
+    {
+      "say": "Cả căn phòng im phăng phắc chờ còi hú, nhưng trên đầu Sếp Mai không hề có đèn đỏ!",
+      "location": "open_world_penthouse_office",
+      "light": "diorama_warm",
+      "grade": "golden_anime",
+      "framing": "close",
+      "focus": "sep",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "telephoto",
+      "transition": "cut",
+      "silenceDrop": true,
+      "fx": ["sparkle"],
+      "sfx": ["gasp"],
+      "actors": [
+        { "id": "sep", "x": 0.50, "z": 0.52, "pose": "chinSmug", "expression": "smirk", "facing": "front", "talking": false }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "nhưng", "actor": "sep", "pose": "pointUp", "expression": "grin", "sfx": "gasp" }
+      ]
+    },
+    {
+      "say": "Hóa ra Sếp nói thật trăm phần trăm — còn Nam lại vừa nhắn cho mẹ là mình sắp tới trong năm phút!",
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["sweat", "comicBam"],
+      "sfx": ["gasp", "whoosh"],
+      "actors": [
+        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phoneLook", "expression": "sweatSmile", "facing": "right", "talking": true }
+      ],
+      "props": [
+        { "id": "loop_desk", "type": "coffee_table", "x": 0.72, "z": 0.54 }
+      ],
+      "beats": [
+        { "at": "Nam", "actor": "nam", "pose": "slapForehead", "expression": "shocked", "sfx": "gasp" },
+        { "at": "phút", "actor": "nam", "pose": "shockJump", "expression": "sweatSmile" }
+      ]
+    }
+  ]
+}

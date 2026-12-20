@@ -374,7 +374,7 @@ const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const DEFAULT_CAST_COLORS = ["#3b82f6", "#e2e8f0", "#111827", "#ef4444"];
 
 const STORY_ALLOWED_KEYS = new Set([
-  "title", "format", "voice", "rate", "music", "noTransitionSfx", "loopBack", "cleanMode", "characterStyle", "cast", "shots",
+  "title", "format", "voice", "rate", "music", "noTransitionSfx", "loopBack", "cleanMode", "burnCaptions", "seriesTag", "characterStyle", "cast", "shots",
 ]);
 const CHAR_ALLOWED_KEYS = new Set([
   "name", "color", "outfit", "hair", "hairColor", "hat", "hatColor", "skin",
@@ -385,6 +385,7 @@ const SHOT_ALLOWED_KEYS = new Set([
   "actors", "props", "framing", "focus", "setups", "camera",
   "camAngle", "lens", "camFov", "camRoll", "camSpeed", "camStart", "camDuration", "camEase", "camOffset", "camShake",
   "transitionFrames", "fx", "beats", "sfx", "transition", "quote", "worldFx", "worldRule", "events", "gravityMode", "narrativeMode",
+  "silenceDrop", "voiceOverride", "whisper",
 ]);
 const ACTOR_ALLOWED_KEYS = new Set([
   "id", "x", "z", "pose", "expression", "facing", "holding", "holdingLabel",
@@ -1687,10 +1688,10 @@ function extractJsonObject(raw: string): string {
 }
 
 async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
-  // Prefer fast, high-reliability Gemini 3.8 Flash first (avoids repeated 90s timeouts on hydrogen)
+  // Prioritize fast, high-uptime Gemini Flash tiers with 45s per-model timeout so CI avoids 503/timeout fallback loops
   const tiers: string[][] = [
-    ["gemini-3.8-flash", "gemini-4-hydrogen"],
-    ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
+    ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"],
+    ["gemini-2.5-flash", "gemini-2.0-flash"],
   ];
   let lastErr = "unknown";
 
@@ -1709,7 +1710,7 @@ async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
               temperature: 0.9,
             },
           }),
-          signal: AbortSignal.timeout(70_000),
+          signal: AbortSignal.timeout(45_000),
         });
         if (!resp.ok) {
           const body = (await resp.text()).replaceAll(apiKey, "[REDACTED]").slice(0, 260);
@@ -1854,30 +1855,33 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
   const recentList = usedTitles.slice(-18).map((t) => `- ${t}`).join("\n") || "(chưa có)";
 
   const topicDirective = customTopic?.trim()
-    ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 50–58 giây cực cuốn, rõ đầu-cuối, dễ hiểu ngay lập tức!\n`
+    ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình 32–44 giây cực cuốn, rõ đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 3D Beanmen v23 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D chân thật như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (50–58 giây, 12–14 cảnh, tổng 225–265 từ, nhịp nhanh gọn cuốn hút, BẮT BUỘC từ 50 giây trở lên).
+  return `Bạn là đạo diễn hoạt hình 3D Beanmen v24 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — xem TẮT TIẾNG vẫn hiểu và cuốn!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 3D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**30–44 giây — độ dài vàng Shorts vượt 100% tỷ lệ xem hết!**, **10–13 cảnh tốc độ cao**, mỗi cảnh chỉ **2.4–3.8 giây**, tổng **130–168 từ tiếng Việt** — KHÔNG kéo dài lê thê 60 giây!).
 ${topicDirective}
 ${genreBrief[genre]}
 
-CÔNG THỨC KÉO VIEW & SUBSCRIBER TRIỆU VIEW (BẮT BUỘC ÁP DỤNG):
-- HOOK 0–2 GIÂY (Cảnh S00): NÉM NGƯỜI XEM THẲNG VÀO SỰ CỐ / NGHỊCH LÝ CỰC ĐỈNH ngay câu đầu tiên (<= 16 từ, hành động dữ dội/bất thường ngay khung hình đầu!). TUYỆT ĐỐI CẤM mở bài chậm kiểu "Xin chào...", "Ngày xưa...", "Hôm nay...", "Giữa một buổi sáng yên bình..." hay mở đầu mơ hồ "Tưởng tượng...".
-- LEO THANG LIÊN TỤC (Cảnh S01–S10): Mỗi 3–4 giây PHẢI có 1 bước ngoặt mới, 1 hành động vật lý rõ rệt hoặc 1 pha phản đòn/hậu quả bất ngờ tăng dần độ kịch tính — KHÔNG câu giờ, KHÔNG kể lan man!
-- CÚ LẬT CHỐT HẠ (Cảnh S11–S13): Cú twist thông minh/hài hước/sốc ở 5 giây cuối khiến người xem muốn XEM LẠI hoặc lao vào bình luận tranh luận ngay! CẤM kết bài giảng đạo ("Bài học rút ra là..."), CẤM đọc lời "Hãy đăng ký kênh nhé" làm tụt retention 3 giây cuối!
-- TIÊU ĐỀ KÉO CLICK (CTR): 38–78 ký tự, kết thúc bằng "#shorts", chứa con số/quy luật/nghịch lý cụ thể gây tò mò tột độ (VD: "Chủ Quán Ra Luật Cấm Ngồi Quá 5 Phút Và Pha Lật Kèo Đỉnh Cao #shorts").
-- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): Viết 1 câu hỏi ngắn (1–2 câu tiếng Việt có emoji, 45–190 ký tự) bám sát ĐÚNG tình tiết/twist của tập này dạng chọn phe A/B hoặc thách xem lại chi tiết giây đầu để kéo hàng trăm bình luận!
+CÔNG THỨC KÉO 100K+ VIEW & TĂNG SUB NHANH (DỰA TRÊN SỐ LIỆU THỰC TẾ CỦA KÊNH):
+- HOOK 0–2 GIÂY (Cảnh S00 — MỞ THẲNG VÀO CAO TRÀO / NGHỊCH LÝ): Mở đầu ngay khoảnh khắc rợn người hoặc vô lý tột độ (<= 14 từ, hành động mạnh ngay khung đầu, sau đó mới kể ngược hoặc leo thang!). TUYỆT ĐỐI CẤM mở bài kiểu "Tưởng tượng...", "Xin chào...", "Ngày xưa...", "Hôm nay...", "Giữa một buổi sáng yên bình..."!
+- NHỊP THỊ GIÁC 2–4 GIÂY & MICRO-CLIFFHANGER (Cảnh S01–S08): Cứ 2–3.5 giây đổi góc máy, cỡ cảnh hoặc bước ngoặt mới. Ở giữa video (Cảnh S04–S05) đặt 1 câu chững nghi ngờ ("Nhưng khoan — có một chi tiết sai sai...") để giữ chân người xem qua mốc 50%.
+- KHOẢNG IM LẶNG TRƯỚC TWIST & CÚ LẬT CHỐT HẠ (Cảnh cuối): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (âm nhạc & nền sẽ tự cắt im lặng 0.62 giây trước cú chốt!). Cú twist ngắn gọn, bất ngờ đến mức người xem phải XEM LẠI giây đầu.
+- NỐI VÒNG LẶP MƯỢT (LOOP-BACK): Cảnh cuối khớp bối cảnh/cảm xúc để nối mượt về Cảnh S00. TUYỆT ĐỐI CẤM đọc lời kêu gọi ("Comment phe A/B nhé!", "Đăng ký kênh nhé!", "Bài học rút ra là...") ở cuối video!
+- DỌA BẰNG KHÔNG KHÍ (KHÔNG MÁU ME): Với kinh dị đêm khuya, dùng bóng tối, đèn nhấp nháy, tiếng gõ cửa, ánh mắt liếc ngang & \`"whisper": true\` — KHÔNG máu me lộ liễu.
+- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt tự nhiên, gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag vào tiêu đề phụ!). Trường "title" chính lấy phương án mạnh nhất <= 60 ký tự.
+- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi ngắn (45–180 ký tự có emoji) thách người xem soi chi tiết giây 0:01 hoặc chọn phe A/B để kéo bình luận.
 
 LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. CHỐNG LẶP CHỦ ĐỀ TUYỆT ĐỐI:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
-   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, hay các tiêu đề sau:
+   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, quy luật lạ ngoài phố) — KHÔNG làm lặp lại phòng thí nghiệm hay tàu ngầm xa lạ!
+   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, hay các tiêu đề sau:
 ${recentList}
-2. ĐA DẠNG BỐI CẢNH & ÁNH SÁNG ĐẸP SẮC NÉT:
-   - BẮT BUỘC dùng ít nhất **4 đến 6 bối cảnh 3D (location) khác nhau** xuyên suốt 12–14 cảnh (KHÔNG bao giờ quay cả bộ phim trong 1 căn phòng duy nhất!).
+2. ĐA DẠNG BỐI CẢNH & ÁNH SÁNG ĐIỆN ẢNH SẮC NÉT:
+   - BẮT BUỘC dùng ít nhất **3 đến 5 bối cảnh 3D (location) khác nhau** xuyên suốt 10–13 cảnh (KHÔNG quay cả phim trong 1 góc duy nhất!).
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
-   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
+   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (đổi sắc độ ánh sáng theo nhịp truyện, không đơn điệu!).
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
    - CẤM dùng hiệu ứng làm bẩn/mờ/tối ảnh như scanlines, darken, spotlight, glitch, metallicGlint!
    - TUYỆT ĐỐI KHÔNG dùng fx godrays trong nhà (cafe/phòng khách/lớp học/văn phòng/bệnh viện), dưới đáy biển hoặc ban đêm!
@@ -1888,8 +1892,8 @@ ${recentList}
       "mai":{"name":"Mai","color":"#e11d48","outfit":"vest","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#f59e0b","lashes":true,"glasses":"round"},
       "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
-   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close") và góc máy "camAngle" ("eye", "low", "high", "ots").
-   - Bật "talking": true trên nhân vật đang nói/giải thích/phản ứng bằng lời để chạy hoạt hình nhép miệng 5-viseme + cử chỉ tay tự nhiên!
+   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close" — cảnh cận "close" tự bật xóa phông bokeh cực đẹp!) và góc máy "camAngle" ("eye", "low", "high", "ots", "dutch").
+   - Bật "talking": true trên nhân vật đang nói để chạy nhép miệng 5-viseme + cử chỉ tay tự nhiên. Nếu nhân vật phụ nói câu thoại ngắn (có "quote"), có thể đặt \`"voiceOverride": "Thiện Minh"\` (nam) hoặc \`"Quỳnh Anh"\` (nữ) để tạo hội thoại đa giọng 48kHz cực sống!
    - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ (CẤM ĐỌC MỘT ĐẰNG LÀM MỘT NẺO, CẤM VƠ TAY MÚA CHÂN VÔ NGHĨA):
      * Lời kể nói bơi/lặn/đáy biển -> BẮT BUỘC location "open_world_underwater_ocean", pose "swim"/"treadWater" + moveTo lướt + fx ["bubbles"].
      * Lời kể nói chạy/lao đi/đuổi theo -> BẮT BUỘC pose "run"/"sprintRace" + moveTo di chuyển thật (>= 0.20) hoặc event "walk".
@@ -1897,16 +1901,16 @@ ${recentList}
      * Lời kể nói cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng event thật (pickUp, openDoor, pressButton, handOver) hoặc pose "crouchPick".
      * CẤM spam các pose vẫy tay vô cớ (wave, armsUp, barricade, reachGlass) khi lời kể KHÔNG hề vẫy tay, chặn cửa hay chạm kính!
      * Biểu cảm PHẢI khớp cảm xúc câu nói (đang cười vui KHÔNG để expression cry/scared; đang kinh hoàng KHÔNG để happy/grin).
-   - Ít nhất 8–10 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose thực tế: talk, point, think, accuse, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm, swim, fall — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
-   - Bắt buộc có ít nhất 4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
-   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn" (KHÔNG pan ngược chiều bước đi!). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-   - Chỉ dùng "closeDoor"/"openDoor" khi chính nhân vật đưa tay đẩy/mở cửa thật sự.
-4. CẤU TRÚC JSON BEANMEN CHUẨN 100%:
-   - Các trường gốc được phép: title, ownerComment, format, cleanMode, noTransitionSfx, voice, rate, music, cast, shots.
-   - "title": tiêu đề tiếng Việt cực cuốn, gây tò mò (38–82 ký tự, kết thúc bằng "#shorts").
-   - "ownerComment": bình luận chủ kênh bám sát nội dung tập này để kéo tranh luận & xem lại (45–190 ký tự).
-   - "format": "9:16", "cleanMode": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+5%", "music": "${recommendedMusic}".
-   - "shots": 12 đến 14 cảnh (tổng 225–265 từ tiếng Việt để video đạt 50–58 giây với nhịp nhanh +5%, TUYỆT ĐỐI từ 50 giây trở lên). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule.
+   - Ít nhất 7–9 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (dùng nhiều pose thực tế: talk, point, think, accuse, run, sprintRace, cheer, clap, jawDrop, slapForehead, shrug, countMoney, inspect, read, phoneLook, drink, cook, write, shockJump, dodge, sneak, shiver, backAway, handOver, receiveItem, crouchPick, pressButton, openDoor, holdEyeLevel, throwArm, swim, fall — KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
+   - Bắt buộc có ít nhất 3–4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
+   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn". TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
+4. CẤU TRÚC JSON BEANMEN v24 CHUẨN 100%:
+   - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
+   - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
+   - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
+   - "ownerComment": bình luận chủ kênh bám sát nội dung tập này để kéo tranh luận & xem lại (45–180 ký tự).
+   - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+6%", "music": "${recommendedMusic}".
+   - "shots": **10 đến 13 cảnh** (tổng **130–168 từ tiếng Việt**, mỗi cảnh 1 câu gọn sắc 10–16 từ để video đạt độ dài vàng **30–44 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, voiceOverride, whisper.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -1926,9 +1930,9 @@ ${recentList}
    - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. KHÔNG đặt cốc cà phê (ceramic_mug_3d) hay lọ bánh (biscuit_jar_3d) bừa bãi giữa lòng đường phố ngoài trời khi không có bàn! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
    - Đặt actors[].x trong 0.28..0.72 (giữ cả 2 nhân vật trọn vẹn trong khung dọc 9:16, không bị cắt mép!) và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.24 theo x.
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "mười giây" — KHÔNG viết chữ số "1904", "200000", "10" trong "say") để khớp 100% mốc từ TTS!
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "một nghìn chín trăm linh bốn", "hai trăm nghìn", "ba giờ sáng" — KHÔNG viết chữ số "1904", "200000", "3" trong "say") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh S00 (mở đầu) vào thẳng tình huống sốc/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi). Mỗi cảnh 1–2 câu "say" rõ ràng 16–22 từ, khớp 1:1 với hình ảnh đang diễn ra để người xem hiểu ngay mạch truyện dù tắt tiếng.
+   - Cảnh S00 (mở đầu) vào thẳng tình huống sốc/bất ngờ trong 2 giây đầu (KHÔNG chào hỏi, KHÔNG "Tưởng tượng..."). Mỗi cảnh 1 câu gọn sắc 10–16 từ khớp 1:1 với hình ảnh đang diễn ra.
 
 VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
@@ -1951,7 +1955,10 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     return repl ? (repl as Shot["sfx"][number]) : null;
   };
 
-  const cleanShots: Shot[] = raw.shots.map((s) => {
+  const WHISPER_RE = /(thì thầm|im lặng|nín thở|rợn gáy|lặng thinh|lạnh sống lưng|tiếng gõ cửa|bóng đen)/i;
+  let whisperCount = 0;
+
+  const cleanShots: Shot[] = raw.shots.map((s, idx) => {
     const copy = { ...s } as Record<string, unknown>;
     delete copy.chapter;
     delete copy.callout;
@@ -1980,6 +1987,12 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       copy.camera = "pushIn";
     }
 
+    // Subtle hushed horror delivery on atmospheric suspense lines (never shot 0 so hook lands loud & punchy)
+    if (isMoody && idx > 0 && idx < raw.shots.length - 1 && s.whisper === undefined && whisperCount < 2 && WHISPER_RE.test(s.say)) {
+      copy.whisper = true;
+      whisperCount += 1;
+    }
+
     // Sanitize blacklisted SFX/FX on moody/late-night shorts
     const sfxList = [...new Set(s.sfx.map(cleanSfx).filter((x): x is Shot["sfx"][number] => Boolean(x)))];
     copy.sfx = /gõ cửa/i.test(s.say) && sfxList.includes("thud") && !sfxList.includes("knock")
@@ -2001,6 +2014,12 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     return copy as Shot;
   });
 
+  // Auto-mark dramatic 0.62s silence drop right before the final twist when none was specified
+  if (cleanShots.length >= 6 && !cleanShots.some((s) => s.silenceDrop === true)) {
+    const twistIdx = cleanShots.length - 1;
+    cleanShots[twistIdx] = { ...cleanShots[twistIdx], silenceDrop: true };
+  }
+
   // Never keep a generic "Crush" name in non-romance horror/scifi/whatif casts
   const cleanCast = Object.fromEntries(
     Object.entries(raw.cast).map(([id, char]) => [
@@ -2011,10 +2030,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     ]),
   );
 
-  const baseTitle = raw.title.trim();
-  const title = /#shorts/i.test(baseTitle)
-    ? baseTitle.slice(0, 98)
-    : `${baseTitle.slice(0, 90)} #shorts`;
+  const coreTitle = raw.title.replace(/\s*#shorts\s*$/i, "").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+  const title = `${coreTitle} #shorts`;
 
   const music = isMoody && raw.music === "upbeat" ? "tense" : raw.music;
 
@@ -2025,15 +2042,100 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     cast: cleanCast,
     format: "9:16",
     cleanMode: true,
+    burnCaptions: true,
+    loopBack: true,
     noTransitionSfx: true,
     characterStyle: "bean2d",
     voice: "Ngọc Huyền",
-    rate: raw.rate && raw.rate !== "+8%" && raw.rate !== "+0%" ? raw.rate : "+5%",
+    rate: raw.rate && raw.rate !== "+8%" && raw.rate !== "+0%" ? raw.rate : "+6%",
     shots: cleanShots,
   };
   delete storyObj.thumbnail;
 
   return StorySchema.parse(storyObj);
+}
+
+function clampTitle60(s: string): string {
+  const clean = s
+    .replace(/#shorts\b/gi, "")
+    .replace(/#\S+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (clean.length <= 60) return clean;
+  const cut = clean.slice(0, 59);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 36 ? cut.slice(0, lastSpace) : cut).replace(/[,:;–—-]+$/, "").trim();
+}
+
+export function extractTitleVariants(raw: unknown, story: Story, genre: Genre): [string, string, string] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  const pushValid = (cand: unknown) => {
+    if (typeof cand !== "string") return;
+    const t = clampTitle60(cand);
+    if (t.length < 10 || CRUSH_BLOCK_RE.test(t) || /https?:\/\//i.test(t)) return;
+    const key = t.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(t);
+  };
+
+  pushValid(story.title);
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const tv = (raw as Record<string, unknown>).titleVariants;
+    if (Array.isArray(tv)) {
+      for (const item of tv) pushValid(item);
+    }
+  }
+
+  const base = clampTitle60(story.title);
+  const shortBase = base.length > 40 ? base.slice(0, 39).replace(/\s+\S*$/, "").trim() : base;
+  const fallbackPool: Record<Genre, string[]> = {
+    horror: [
+      `Đừng quay lại nếu gặp: ${shortBase}`,
+      `Chuyện đêm khuya: ${shortBase}`,
+      `Cái kết rợn người của ${shortBase.toLowerCase()}`,
+    ],
+    rule_bent: [
+      `Nếu luật đời đổi ngược: ${shortBase}`,
+      `Chuyện gì xảy ra khi ${shortBase.toLowerCase()}?`,
+      `Cú lật kèo không ngờ: ${shortBase}`,
+    ],
+    whatif: [
+      `Sẽ ra sao nếu ${shortBase.toLowerCase()}?`,
+      `Điều điên rồ khi ${shortBase.toLowerCase()}`,
+      `Cú twist cuối cùng: ${shortBase}`,
+    ],
+    scifi: [
+      `Tương lai đáng sợ: ${shortBase}`,
+      `Sẽ ra sao nếu ${shortBase.toLowerCase()}?`,
+      `Bí mật phía sau ${shortBase.toLowerCase()}`,
+    ],
+    history_weird: [
+      `Chuyện có thật khó tin: ${shortBase}`,
+      `Sự thật lịch sử: ${shortBase}`,
+      `Không ai ngờ nổi vụ ${shortBase.toLowerCase()}`,
+    ],
+    clever_trick: [
+      `Pha lách luật thiên tài: ${shortBase}`,
+      `Cách lật kèo cực gắt: ${shortBase}`,
+      `Ông chủ câm nín vì ${shortBase.toLowerCase()}`,
+    ],
+    science_mystery: [
+      `Bí ẩn khoa học: ${shortBase}`,
+      `Sự thật đằng sau ${shortBase.toLowerCase()}`,
+      `Vì sao ${shortBase.toLowerCase()} lại xảy ra?`,
+    ],
+  };
+
+  for (const fb of fallbackPool[genre]) {
+    if (out.length >= 3) break;
+    pushValid(fb);
+  }
+  while (out.length < 3) {
+    out.push(clampTitle60(`${shortBase} (Bản ${out.length + 1})`));
+  }
+  return [out[0], out[1], out[2]];
 }
 
 export function extractOwnerComment(raw: unknown, genre: Genre): string {
@@ -2084,8 +2186,8 @@ export function listFallbackCandidates(genre: Genre, history: PublishedHistory):
   return [...preferred, ...others];
 }
 
-/** Keeps complete natural Vietnamese sentences (never cuts mid-phrase!) up to ~36 words per shot. */
-function keepCompleteSentences(text: string, maxWords = 36): string {
+/** Keeps complete natural Vietnamese sentences (never cuts mid-phrase!) up to ~32 words per shot. */
+function keepCompleteSentences(text: string, maxWords = 32): string {
   const clean = text.replace(/\s+/g, " ").trim();
   const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sentences.length <= 1) return clean;
@@ -2100,56 +2202,201 @@ function keepCompleteSentences(text: string, maxWords = 36): string {
   return kept.join(" ");
 }
 
+function stripWarmupOpener(text: string): string {
+  const stripped = text.replace(/^(Hãy\s+)?(Thử\s+)?(Tưởng tượng|Giả sử)(\s+xem|\s+nếu)?\s*[,:-]?\s*/iu, "").trim();
+  if (stripped.length < 12) return text;
+  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
+}
+
+function stripTrailingSpokenCta(text: string): string {
+  const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (sentences.length <= 1) return text;
+  const CTA_RE = /(Comment|Bình luận|Phe A|Phe B|Bạn sẽ chọn|Bạn chọn|Bạn có dám|Đăng ký kênh|Nhấn đăng ký|Theo bạn thì)/iu;
+  let end = sentences.length;
+  while (end > 1 && CTA_RE.test(sentences[end - 1])) {
+    end -= 1;
+  }
+  return sentences.slice(0, end).join(" ");
+}
+
+function splitFastSentences(text: string): string[] {
+  const clean = text.replace(/\s+/g, " ").trim();
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const totalWords = clean.split(/\s+/).length;
+  if (sentences.length >= 2 && totalWords > 15) {
+    // Balance word counts into 2 punchy 2.4-3.8s sub-shots
+    let bestSplit = 1;
+    let bestDiff = Infinity;
+    for (let i = 1; i < sentences.length; i++) {
+      const w1 = sentences.slice(0, i).join(" ").split(/\s+/).length;
+      const w2 = sentences.slice(i).join(" ").split(/\s+/).length;
+      if (w1 < 4 || w2 < 4) continue;
+      const diff = Math.abs(w1 - w2);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestSplit = i;
+      }
+    }
+    const part1 = keepCompleteSentences(sentences.slice(0, bestSplit).join(" ").trim(), 22);
+    const part2 = keepCompleteSentences(sentences.slice(bestSplit).join(" ").trim(), 22);
+    if (part1 && part2) return [part1, part2];
+  }
+  // If a single long sentence (>= 22 words) has a clean natural dash/comma pause, split into 2 fast visual beats
+  if (totalWords >= 22) {
+    const clauses = clean.split(/\s*(?:—|–|;)\s*|,\s+/).filter(Boolean);
+    if (clauses.length >= 2) {
+      let best = 1;
+      let bestDiff = Infinity;
+      for (let i = 1; i < clauses.length; i++) {
+        const w1 = clauses.slice(0, i).join(", ").split(/\s+/).length;
+        const w2 = clauses.slice(i).join(", ").split(/\s+/).length;
+        if (w1 < 6 || w2 < 6) continue;
+        const diff = Math.abs(w1 - w2);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = i;
+        }
+      }
+      const p1 = clauses.slice(0, best).join(", ").trim();
+      const p2Raw = clauses.slice(best).join(", ").trim();
+      if (p1.split(/\s+/).length >= 6 && p2Raw.split(/\s+/).length >= 6) {
+        const p2 = p2Raw.charAt(0).toUpperCase() + p2Raw.slice(1);
+        return [/[.!?]$/.test(p1) ? p1 : `${p1}.`, p2];
+      }
+    }
+  }
+  return [keepCompleteSentences(clean, 28)];
+}
+
+const NEXT_FRAMING_MAP: Record<string, Shot["framing"]> = {
+  vast: "medium",
+  wide: "medium",
+  full: "close",
+  medium: "close",
+  close: "full",
+  extreme: "medium",
+};
+
+const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
+  pushIn: "arcRight",
+  pullOut: "pushIn",
+  tracking: "arcLeft",
+  arcRight: "pushIn",
+  arcLeft: "pullOut",
+  panLeft: "pushIn",
+  panRight: "pushIn",
+};
+
 export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   const base = episodeToStory(ep);
   const lib = getLibrary();
-  const shots = base.shots.map((s) => {
-    const say = keepCompleteSentences(s.say, 36);
-    const tokens = tokenize(say);
-    const normed = tokens.map(normWord);
-    const fixedActors = s.actors.map((a) => {
-      const next = {
-        ...a,
-        pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
-        expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
+  const expandedShots: Shot[] = [];
+
+  base.shots.forEach((s, shotIdx) => {
+    let rawSay = s.say.replace(/\s+/g, " ").trim();
+    if (shotIdx === 0) rawSay = stripWarmupOpener(rawSay);
+    if (shotIdx === base.shots.length - 1) rawSay = stripTrailingSpokenCta(rawSay);
+
+    const parts = splitFastSentences(rawSay);
+    parts.forEach((partSay, partIdx) => {
+      const tokens = tokenize(partSay);
+      const normed = tokens.map(normWord);
+      const hasToken = (cue: string) => {
+        const target = tokenize(cue).map(normWord);
+        return target.length > 0 && normed.some((_, idx) => target.every((w, j) => normed[idx + j] === w));
       };
-      // Remove decorative 5cm shuffle jitter so characters plant feet cleanly unless narration drives real locomotion
-      if (typeof next.moveTo === "number" && Math.abs(next.moveTo - next.x) < 0.10) {
-        delete next.moveTo;
+
+      const fixedActors = s.actors.map((a) => {
+        const next = {
+          ...a,
+          pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
+          expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
+        };
+        if (partIdx === 1 && typeof next.moveTo === "number") {
+          next.x = next.moveTo;
+          delete next.moveTo;
+        }
+        // Remove decorative 5cm shuffle jitter so characters plant feet cleanly unless narration drives real locomotion
+        if (typeof next.moveTo === "number" && Math.abs(next.moveTo - next.x) < 0.10) {
+          delete next.moveTo;
+        }
+        return next;
+      });
+
+      const fixedBeats = (s.beats ?? [])
+        .map((b) => {
+          const cleanBeat = {
+            ...b,
+            ...(b.pose === "blushShy" ? { pose: "cheer" as const } : {}),
+            ...(b.expression === "love" || b.expression === "blush" ? { expression: "starstruck" as const } : {}),
+          };
+          if (typeof cleanBeat.at !== "string") {
+            return partIdx === 0 ? cleanBeat : null;
+          }
+          if (hasToken(cleanBeat.at)) return cleanBeat;
+          if (parts.length === 1) {
+            const fallbackToken = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.5))];
+            return { ...cleanBeat, at: fallbackToken ?? 1.2 };
+          }
+          return null;
+        })
+        .filter((b): b is NonNullable<typeof b> => Boolean(b));
+
+      // Keep second sub-shot alive with a subtle mid-line reaction beat if all beats landed on part 0
+      if (partIdx === 1 && fixedBeats.length === 0 && fixedActors.length > 0 && tokens.length >= 3) {
+        const midWord = tokens[Math.floor(tokens.length * 0.5)];
+        const lead = fixedActors[0];
+        if (midWord) {
+          fixedBeats.push({
+            at: midWord,
+            actor: lead.id,
+            expression: lead.expression === "neutral" ? "surprised" : lead.expression ?? "surprised",
+          });
+        }
       }
-      return next;
-    });
-    const fixedBeats = (s.beats ?? []).map((b) => {
-      const cleanBeat = {
-        ...b,
-        ...(b.pose === "blushShy" ? { pose: "cheer" as const } : {}),
-        ...(b.expression === "love" || b.expression === "blush" ? { expression: "starstruck" as const } : {}),
+
+      const fixedEvents = (s.events ?? []).filter((ev) => {
+        const cues = [ev.at, ev.contactAt, ev.endAt].filter((c): c is string => typeof c === "string");
+        if (cues.length === 0) return partIdx === 0;
+        return cues.every(hasToken);
+      });
+
+      const framing: Shot["framing"] =
+        partIdx === 0
+          ? s.framing === "vast"
+            ? "wide"
+            : s.framing
+          : NEXT_FRAMING_MAP[s.framing] ?? "medium";
+      const camera: Shot["camera"] =
+        partIdx === 0 ? s.camera : NEXT_CAMERA_MAP[s.camera] ?? "pushIn";
+
+      const shotObj: Record<string, unknown> = {
+        ...s,
+        say: partSay,
+        actors: fixedActors,
+        beats: fixedBeats,
+        events: fixedEvents,
+        framing,
+        camera,
+        transition: "cut",
       };
-      if (typeof cleanBeat.at !== "string") return cleanBeat;
-      const target = tokenize(cleanBeat.at).map(normWord);
-      const found =
-        target.length > 0 &&
-        normed.some((_, idx) => target.every((w, j) => normed[idx + j] === w));
-      if (found) return cleanBeat;
-      const fallbackToken = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.5))];
-      return { ...cleanBeat, at: fallbackToken ?? 1.2 };
+      if (partIdx === 1) {
+        // Avoid double-triggering the exact same intro SFX twice across a split sentence
+        shotObj.sfx = s.sfx.slice(0, 1);
+      }
+      alignShotActionToNarration(shotObj, lib);
+      expandedShots.push(shotObj as Shot);
     });
-    const shotObj: Record<string, unknown> = {
-      ...s,
-      say,
-      actors: fixedActors,
-      beats: fixedBeats,
-      framing: s.framing === "vast" ? ("wide" as const) : s.framing,
-    };
-    alignShotActionToNarration(shotObj, lib);
-    return shotObj as Shot;
   });
+
   return sanitizeStoryForCleanShort({
     ...base,
     title: ep.title,
     voice: "Ngọc Huyền",
-    rate: "+5%",
-    shots,
+    rate: "+6%",
+    burnCaptions: true,
+    loopBack: true,
+    shots: expandedShots,
   });
 }
 
@@ -2177,7 +2424,13 @@ async function generateVerifiedStory(
   history: PublishedHistory,
   outStoryPath: string,
   customTopic?: string,
-): Promise<{ story: Story; source: "gemini-free" | "groq-free" | "script-bank-100"; episodeId?: string; ownerComment: string }> {
+): Promise<{
+  story: Story;
+  source: "gemini-free" | "groq-free" | "script-bank-100";
+  episodeId?: string;
+  ownerComment: string;
+  titleVariants: [string, string, string];
+}> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
   const usedTitles = history.entries.map((e) => e.title);
@@ -2212,6 +2465,7 @@ async function generateVerifiedStory(
             story: cleaned,
             source: provider.name,
             ownerComment: customOwnerComment,
+            titleVariants: extractTitleVariants(rawObj, cleaned, genre),
           };
         }
         lastError = audit.report.slice(0, 1800);
@@ -2225,7 +2479,7 @@ async function generateVerifiedStory(
   }
 
   if (providers.length === 0) {
-    console.log("ℹ️ Chưa cấu hình GEMINI_API_KEY / GROQ_API_KEY -> dùng chế độ 0-API từ kho script-bank-100 (lọc sạch crush, giữ nguyên câu trọn vẹn).");
+    console.log("ℹ️ Chưa cấu hình GEMINI_API_KEY / GROQ_API_KEY -> dùng chế độ 0-API từ kho script-bank-100 (lọc sạch crush, tách nhịp nhanh 10-12 cảnh).");
   }
 
   const candidates = listFallbackCandidates(genre, history);
@@ -2236,12 +2490,13 @@ async function generateVerifiedStory(
     if (audit.ok) {
       fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
       fs.writeFileSync(outStoryPath, JSON.stringify(story, null, 2) + "\n", "utf8");
-      console.log(`✅ Đã xuất kịch bản sạch 0 lỗi từ kho [${ep.id}]: ${story.title}`);
+      console.log(`✅ Đã xuất kịch bản sạch 0 lỗi từ kho [${ep.id}]: ${story.title} (${story.shots.length} cảnh)`);
       return {
         story,
         source: "script-bank-100",
         episodeId: ep.id,
         ownerComment: ep.pinnedComment || defaultOwnerCommentForGenre(genre),
+        titleVariants: extractTitleVariants(null, story, genre),
       };
     }
     failures.push(`${ep.id}: ${audit.report.split("\n")[0]}`);
@@ -2265,7 +2520,7 @@ function buildAutoThumbnail(mp4Path: string, title: string, outThumbPath: string
           "-i",
           mp4Path,
           "-vf",
-          "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,eq=contrast=1.08:saturation=1.12",
+          "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720:(iw-1280)/2:min(ih-720\\,ih*0.16),eq=contrast=1.08:saturation=1.12",
           "-frames:v",
           "1",
           "-q:v",
@@ -2610,7 +2865,7 @@ async function main() {
   console.log(`   Lý do chọn: ${slot.reason}`);
   console.log(`   Chế độ:     ${dryRun ? "DRY-RUN (chỉ tạo & kiểm định kịch bản)" : skipUpload ? "RENDER-ONLY" : "FULL AUTO (tạo -> render -> kiểm chất lượng -> hẹn lịch YouTube)"}\n`);
 
-  const { story, source, episodeId, ownerComment } = await generateVerifiedStory(genre, history, tempStoryPath, customTopic || undefined);
+  const { story, source, episodeId, ownerComment, titleVariants } = await generateVerifiedStory(genre, history, tempStoryPath, customTopic || undefined);
   const slug = slugOf(story.title);
   const finalStoryPath = path.join(storyDir, `auto-${runStamp}-${slug.slice(0, 32)}.json`);
   if (finalStoryPath !== tempStoryPath) {
@@ -2618,6 +2873,8 @@ async function main() {
   }
   const relStoryPath = path.relative(REPO_ROOT, finalStoryPath);
   console.log(`📝 Kịch bản đã lưu: ${relStoryPath}`);
+  console.log(`🏷️ 3 phương án tiêu đề A/B (<=60 ký tự):`);
+  titleVariants.forEach((t, i) => console.log(`   [${String.fromCharCode(65 + i)}] ${t} (${t.length} ký tự)`));
 
   if (dryRun) {
     console.log(`\n✅ DRY-RUN THÀNH CÔNG! Kịch bản hợp lệ, 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight, lịch hẹn: ${slot.labelVN}`);
@@ -2671,6 +2928,40 @@ async function main() {
   }
 
   const thumbPath = buildAutoThumbnail(mp4Path, story.title, path.join(outDir, `${slug}-thumb-1280x720.jpg`));
+
+  // Generate 0.5s frame contact sheet & 1-10 QA scorecard (non-blocking visual report artifact)
+  try {
+    execFileSync("npx", ["tsx", "scripts/qa/self-check.ts", mp4Path], { cwd: REPO_ROOT, stdio: "inherit" });
+  } catch (e) {
+    console.warn(`⚠️ self-check.ts cảnh báo (không chặn upload vì quality-gate đã PASS): ${String(e)}`);
+  }
+
+  // Always emit complete metadata.json bundle (3 A/B titles, description, tags, ownerComment, asset paths)
+  const localPlaylists = readJsonSafe<{ horror?: string; whatif?: string; shorts?: string }>(PLAYLISTS_PATH) ?? {};
+  const previewMeta = buildUploadMetadata(story, genre, ownerComment, localPlaylists);
+  writeJsonAtomic(path.join(outDir, "metadata.json"), {
+    slug,
+    genre,
+    seriesTag: story.seriesTag ?? (genre === "horror" ? "Đêm Khuya" : "Sẽ Ra Sao Nếu?"),
+    title: story.title,
+    titleVariants,
+    description: previewMeta.description,
+    tags: previewMeta.tags,
+    ownerComment,
+    voice: story.voice,
+    burnCaptions: story.burnCaptions ?? true,
+    loopBack: story.loopBack ?? true,
+    scheduledAtVN: slot.labelVN,
+    scheduledAtUTC: slot.utcIso,
+    files: {
+      story: relStoryPath,
+      mp4: path.relative(REPO_ROOT, mp4Path),
+      srt: fs.existsSync(srtPath) ? path.relative(REPO_ROOT, srtPath) : undefined,
+      thumbnail: thumbPath ? path.relative(REPO_ROOT, thumbPath) : undefined,
+      qaSheet: path.relative(REPO_ROOT, path.join(outDir, `${slug}-qa-sheet.png`)),
+    },
+    abTestRule: "Giữ bản tiêu đề A trong 24h đầu; nếu Viewed vs Swiped Away < 65% hoặc CTR < 4.5%, đổi sang bản B rồi C.",
+  });
 
   let videoId: string | undefined;
   let actualPublishAt: string | undefined;

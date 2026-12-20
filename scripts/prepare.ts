@@ -73,10 +73,17 @@ export const prepare = (storyPath: string, opts: { tts: boolean; log: (s: string
     const voiceDir = path.join(root, "public/voice");
     fs.mkdirSync(voiceDir, { recursive: true });
     const textFile = path.join(outDir, "script.txt");
+    const metaFile = path.join(outDir, "tts-meta.json");
     fs.writeFileSync(textFile, story.shots.map((s) => s.say.trim()).join("\n"));
+    const ttsMeta = story.shots.map((s) => ({
+      ...(s.voiceOverride ? { voice: s.voiceOverride } : {}),
+      ...(s.whisper ? { whisper: true } : {}),
+      ...(s.silenceDrop ? { prePauseSec: 0.62 } : {}),
+    }));
+    fs.writeFileSync(metaFile, JSON.stringify(ttsMeta, null, 2));
     const mp3 = path.join(voiceDir, `${slug}.mp3`), wj = path.join(outDir, "words.json"), keyFile = path.join(outDir, "narration.key");
     // the same words in the same voice don't need the network again, and keep their exact timing
-    const key = JSON.stringify([fs.readFileSync(textFile, "utf8"), story.voice, story.rate]);
+    const key = JSON.stringify([fs.readFileSync(textFile, "utf8"), story.voice, story.rate, ttsMeta]);
     const reusable = fs.existsSync(keyFile) && fs.readFileSync(keyFile, "utf8") === key && fs.existsSync(wj) && fs.existsSync(mp3) && fs.statSync(mp3).size > 0;
     if (reusable) log("narration: unchanged, reusing it");
     else {

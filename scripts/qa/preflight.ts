@@ -17,9 +17,9 @@ import { signFacts } from "./signs";
 const FLAT_SIZE: Record<string, number> = { vast: 0.26, wide: 0.26, full: 0.38, medium: 0.52, close: 0.75, extreme: 0.99 };
 const VAST_SIZE = 0.1, VAST_SECONDS = 0.8;
 
-const GREETING = /^(hi|hey|hello|welcome|what'?s up|good (morning|evening)|in this (video|short)|today (we|i|we're|i'm)|my name is|this is the story|let me tell you|did you know|have you ever|guys)\b/i;
-const CHANNEL = /\b(subscribe|like and|follow (me|us|for)|comment below|smash th|hit the bell|link in|part (two|2)|stay tuned|thanks for watching)\b/i;
-const TURN = /\b(but|except|until|instead|however|turns out|only|then|yet|unless|wrong|problem|actually|so)\b/i;
+const GREETING = /^(hi|hey|hello|welcome|what'?s up|good (morning|evening)|in this (video|short)|today (we|i|we're|i'm)|my name is|this is the story|let me tell you|did you know|have you ever|guys|xin chào|chào các bạn|hôm nay (chúng ta|mình)|ngày xưa|tưởng tượng|hãy tưởng tượng)\b/iu;
+const CHANNEL = /\b(subscribe|like and|follow (me|us|for)|comment below|smash th|hit the bell|link in|part (two|2)|stay tuned|thanks for watching|đăng ký kênh|nhấn đăng ký|bình luận bên dưới|comment phe|like và share)\b/iu;
+const TURN = /\b(but|except|until|instead|however|turns out|only|then|yet|unless|wrong|problem|actually|so|nhưng|bất ngờ|hóa ra|đột nhiên|tuy nhiên|khoan|ngờ đâu|sự thật|thực ra|bỗng|nhưng rồi|thế nhưng)\b/iu;
 const CALM_POSES = new Set(["stand", "talk"]), CALM_FACES = new Set(["neutral", "happy", "smile"]);
 
 export type ShotRow = {

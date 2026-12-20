@@ -443,16 +443,16 @@ export const Scene3D: React.FC<{
     ? { x: thoughtTarget.screen.x, y: thoughtTarget.screen.y - (345 - (thoughtTarget.state.seated ? (thoughtTarget.state.seatedDrop ?? 52) : 0)) * scaleOf(thoughtTarget) }
     : head;
 
-  // ------------------------------------------------ v9 Cinema Optics (Optical DoF Rack Focus + GPU Motion Blur)
+  // ------------------------------------------------ v24 Cinema Optics (Auto Close-Up Optical DoF + Rack Focus + Motion Blur)
   const cinemaOpts = (() => {
-    const dofMode = shot.dof ?? "off";
+    const dofMode = shot.dof ?? (shot.framing === "close" || shot.framing === "extreme" ? "subtle" : "off");
     const beatRack = [...shot.beatsResolved].reverse().find((b) => b.rackFocus && frame >= b.frame);
     const mbAmt = shot.motionBlur ?? 0;
     if (dofMode === "off" && !beatRack && mbAmt <= 0) return undefined;
 
     // 1) Optical Depth-of-Field & Rack Focus plane
     const heroDepth = lead ? lead.screen.depth : 6.0;
-    let dofStrength = dofMode === "subtle" ? 0.0045 : dofMode === "off" ? 0 : 0.0095;
+    let dofStrength = dofMode === "subtle" ? 0.0042 : dofMode === "off" ? 0 : 0.0090;
     let focusDepth = heroDepth;
     if (dofMode === "rackIn") {
       const q = easeOut(clamp(frame / 20));

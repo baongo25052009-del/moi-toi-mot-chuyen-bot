@@ -774,28 +774,53 @@ export const Character: React.FC<CharacterProps> = (p) => {
       </g>
       <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 
-      <Face
-        expression={p.expression}
-        blink={blink}
-        talk={talk}
-        look={look}
-        t={t}
-        irisColor={irisHex}
-        override={
+      {(() => {
+        // v24 Living micro-motion: natural eye saccade glancing (nervous darts when scared/sneaking, conversational glance when talking)
+        const isAlert =
+          p.expression === "scared" ||
+          p.expression === "terrified" ||
+          p.expression === "suspicious" ||
+          p.pose === "sneak" ||
+          p.pose === "shiver" ||
+          p.pose === "inspect";
+        const saccPhase = Math.floor((t * (isAlert ? 1.35 : 0.65)) + seed * 11);
+        const saccRaw = Math.sin(saccPhase * 12.9898 + seed * 78.233) * 43758.5453;
+        const saccNorm = (saccRaw - Math.floor(saccRaw)) * 2 - 1;
+        const autoGazeX = isAlert ? saccNorm * 0.65 : p.talking ? saccNorm * 0.25 : saccNorm * 0.30;
+        const autoGazeY = p.pose === "think" ? 0.45 : p.pose === "examineFloor" || p.pose === "crouchPick" ? -0.55 : 0;
+        const baseOverride =
           p.faceOverride ??
           (p.expression === "furious"
             ? { angerVein: true }
             : (p.expression === "worried" || p.expression === "scared" || p.expression === "terrified") && p.exprAge !== undefined && p.exprAge < 24
               ? { sweat: true }
-              : undefined)
-        }
-      />
+              : {});
+        const mergedOverride = {
+          ...baseOverride,
+          ...(baseOverride.gazeX === undefined ? { gazeX: autoGazeX } : {}),
+          ...(baseOverride.gazeY === undefined && autoGazeY !== 0 ? { gazeY: autoGazeY } : {}),
+        };
+        return (
+          <Face
+            expression={p.expression}
+            blink={blink}
+            talk={talk}
+            look={look}
+            t={t}
+            irisColor={irisHex}
+            override={mergedOverride}
+          />
+        );
+      })()}
       {ch.mustache && (
         <path d={`M ${look * 14 - 22} 25 q 10 -10 22 -2 q 12 -8 22 2 q -10 10 -22 0 q -12 10 -22 0 Z`} fill={mix(ch.hairColor, INK, 0.3)} stroke={INK} strokeWidth={3} />
       )}
       {ch.beard && <path d="M -48 24 Q -42 74 0 78 Q 42 74 48 24 Q 30 50 0 50 Q -30 50 -48 24 Z" fill={ch.hairColor} stroke={INK} strokeWidth={4.5} />}
       {ch.glasses !== "none" && <Glasses kind={ch.glasses} look={look} tilt={p.glassesTilt} />}
-      <HairShape hair={ch.hair} color={ch.hairColor} look={look} flatten={p.hairFlatten} />
+      {/* Secondary hair follow-through sway lagging slightly behind stride & nods */}
+      <g transform={`rotate(${((walking ? Math.sin(phase - 0.55) * 3.4 : Math.sin(t * 2.2 + seed * 7) * 1.1) + (p.talking ? Math.sin(t * 9.5 - 0.5 + seed * 4) * 1.4 : 0)).toFixed(2)} 0 -22)`}>
+        <HairShape hair={ch.hair} color={ch.hairColor} look={look} flatten={p.hairFlatten} />
+      </g>
       <HatShape hat={ch.hat} color={ch.hatColor} look={look} />
     </g>
   );

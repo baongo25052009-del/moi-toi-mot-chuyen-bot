@@ -4,7 +4,7 @@
 // whatever font the render machine happens to have.)
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 
-const { fontFamily } = loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
+const { fontFamily } = loadFont("normal", { weights: ["800", "900"], subsets: ["latin", "vietnamese"] });
 
 /** CSS font-family for all text drawn in the picture. */
 export const FONT = `${fontFamily}, 'Arial Black', Arial, sans-serif`;

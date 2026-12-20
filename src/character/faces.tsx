@@ -146,9 +146,10 @@ const Teeth: React.FC<{ x: number; y: number; w: number; h: number; rows?: numbe
   );
 };
 
-const OpenMouth: React.FC<{ x: number; y: number; w: number; h: number; tongue?: boolean; shape?: "d" | "o" | "shout" }> = ({ x, y, w, h, tongue = true, shape = "d" }) => {
+const OpenMouth: React.FC<{ x: number; y: number; w: number; h: number; tongue?: boolean; shape?: "d" | "o" | "shout" | "scream" }> = ({ x, y, w, h, tongue = true, shape = "d" }) => {
   let d: string;
   if (shape === "o") d = `M ${x} ${y - h / 2} C ${x + w / 2} ${y - h / 2} ${x + w / 2} ${y + h / 2} ${x} ${y + h / 2} C ${x - w / 2} ${y + h / 2} ${x - w / 2} ${y - h / 2} ${x} ${y - h / 2} Z`;
+  else if (shape === "scream") d = `M ${x - w / 2} ${y + h / 2} Q ${x - w * 0.44} ${y - h / 2} ${x} ${y - h / 2} Q ${x + w * 0.44} ${y - h / 2} ${x + w / 2} ${y + h / 2} Q ${x} ${y + h * 0.18} ${x - w / 2} ${y + h / 2} Z`;
   else if (shape === "shout") d = `M ${x - w / 2} ${y - h / 2} L ${x + w / 2} ${y - h / 2} Q ${x + w / 2.6} ${y + h / 2} ${x} ${y + h / 2} Q ${x - w / 2.6} ${y + h / 2} ${x - w / 2} ${y - h / 2} Z`;
   else d = `M ${x - w / 2} ${y - h / 2} Q ${x} ${y - h / 2 + 3} ${x + w / 2} ${y - h / 2} Q ${x + w / 2} ${y + h / 2} ${x} ${y + h / 2} Q ${x - w / 2} ${y + h / 2} ${x - w / 2} ${y - h / 2} Z`;
   const id = `m${React.useId().replace(/[^a-zA-Z0-9_]/g, "")}`;
@@ -160,8 +161,9 @@ const OpenMouth: React.FC<{ x: number; y: number; w: number; h: number; tongue?:
         </clipPath>
       </defs>
       <path d={d} fill="#5e1f22" />
-      {tongue && <ellipse cx={x} cy={y + h * 0.42} rx={w * 0.32} ry={h * 0.3} fill="#eb6c66" clipPath={`url(#${id})`} />}
-      {shape !== "o" && h > 10 && <rect x={x - w / 2} y={y - h / 2} width={w} height={Math.min(7, h * 0.25)} fill="#fff" clipPath={`url(#${id})`} />}
+      {tongue && shape !== "scream" && <ellipse cx={x} cy={y + h * 0.42} rx={w * 0.32} ry={h * 0.3} fill="#eb6c66" clipPath={`url(#${id})`} />}
+      {shape === "scream" && h > 10 && <path d={`M ${x - w * 0.34} ${y - h * 0.25} Q ${x} ${y - h * 0.48} ${x + w * 0.34} ${y - h * 0.25} L ${x + w * 0.30} ${y - h * 0.08} Q ${x} ${y - h * 0.26} ${x - w * 0.30} ${y - h * 0.08} Z`} fill="#fff" clipPath={`url(#${id})`} />}
+      {shape !== "o" && shape !== "scream" && h > 10 && <rect x={x - w / 2} y={y - h / 2} width={w} height={Math.min(7, h * 0.25)} fill="#fff" clipPath={`url(#${id})`} />}
       <path d={d} fill="none" stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
     </g>
   );
@@ -509,7 +511,7 @@ export const Face: React.FC<FaceProps> = ({ expression, blink, talk, look, t, ir
           <Brow x={Rr} y={-30} angle={22} len={20} />
         </>
       );
-      mouth = <OpenMouth x={ox} y={my + 6} w={22} h={12 + talk * 8} tongue={false} shape="shout" />;
+      mouth = <OpenMouth x={ox} y={my + 6} w={24} h={15 + talk * 6} tongue={false} shape="scream" />;
       extra = <Sweat />;
       break;
     case "suspicious":
@@ -759,7 +761,7 @@ export const Face: React.FC<FaceProps> = ({ expression, blink, talk, look, t, ir
           <Brow x={Rr} y={-35} angle={26} len={22} />
         </>
       );
-      mouth = <OpenMouth x={ox + jit * 0.4} y={my + 6} w={30} h={24 + Math.abs(Math.sin(t * 22)) * 5} shape="shout" />;
+      mouth = <OpenMouth x={ox + jit * 0.4} y={my + 6} w={30} h={24 + Math.abs(Math.sin(t * 22)) * 5} shape="scream" />;
       extra = (
         <g>
           <path d="M -52 -46 Q 0 -32 52 -46" stroke="#30486c" strokeWidth={8} opacity={0.28} fill="none" strokeLinecap="round" />

@@ -180,6 +180,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           pip install --quiet -r requirements.txt
+          python3 -c "import tokenizers, vieneu; assert hasattr(tokenizers.Tokenizer, 'encode'), 'tokenizers must be <1.0'; print('VieNeu-TTS + tokenizers OK:', tokenizers.__version__)"
 
       - name: Cache procedural sound library
         uses: actions/cache@v4
@@ -195,7 +196,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: vieneu-tts-v3-turbo-v1
+          key: vieneu-tts-v3-turbo-v2
 
       - name: Run 0-VND Autonomous YouTube Shorts Agent
         env:
@@ -232,7 +233,7 @@ jobs:
           fi
           npm run agent:zero -- "${ARGS[@]}"
 
-      - name: Upload rendered MP4, Thumbnail & SRT as downloadable Artifact (7 days)
+      - name: Upload rendered MP4, Thumbnail, Metadata, QA Sheet & SRT as downloadable Artifact (7 days)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -241,6 +242,9 @@ jobs:
             out/*/*-candidate.mp4
             out/*/*-thumb-1280x720.jpg
             out/*/*.srt
+            out/*/metadata.json
+            out/*/*-qa-sheet.png
+            out/*/*-qa-report.json
           retention-days: 7
           if-no-files-found: ignore
 

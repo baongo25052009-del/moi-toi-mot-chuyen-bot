@@ -272,6 +272,10 @@ export const ShotSchema = z.object({
     angleDeg: z.number().min(-75).max(75).optional().describe("direction angle in degrees for gravity_tilt (e.g. 32 tilts right)"),
     originX: z.number().min(0).max(1).optional().describe("stage-x origin of the signature brass Rule-Seam ripple"),
   }).strict().optional(),
+  // v24 audio/pacing controls: dramatic pre-twist silence drop, per-shot character voice override, and hushed horror whisper mode
+  silenceDrop: z.boolean().optional().describe("v24: drops music & ambience cleanly for ~0.62s right before this twist shot lands"),
+  voiceOverride: z.string().optional().describe("v24: optional VieNeu 48kHz character voice override for dialogue shots (e.g. 'Thiện Minh', 'Quỳnh Anh')"),
+  whisper: z.boolean().optional().describe("v24: intimate hushed suspense voice processing for late-night horror beats"),
 }).strict();
 
 export const ThumbnailSchema = z.object({
@@ -308,9 +312,13 @@ export const StorySchema = z.object({
   noTransitionSfx: z.boolean().optional().default(false),
   // v9: seamless end-to-start loop continuity flag (smoothly glides final frames back toward shot 0 mood & checked by story-doctor)
   loopBack: z.boolean().optional().default(false),
-  // v14: Ricks Clips-style clean visual mode — zero burned-in subtitles and zero floating HUD/chapter/callout boxes
+  // v14: Ricks Clips-style clean visual mode — suppresses noisy floating HUD/chapter/callout boxes
   cleanMode: z.boolean().optional().default(false),
-  // Character rendering style: volumetric 3D handcrafted figurines with 2D expressive faces (default) or legacy 2D billboards
+  // v24: burned-in Vietnamese word-by-word karaoke subtitles placed strictly inside Shorts safe zone
+  burnCaptions: z.boolean().optional().default(false),
+  // v24: optional recurring series label for metadata & packaging (e.g. "Đêm Khuya #01", "Sẽ Ra Sao Nếu #04")
+  seriesTag: z.string().optional(),
+  // Character rendering style: always keep crisp 2D illustrated characters ("bean2d") inside rich 3D worlds
   characterStyle: z.enum(["figurine3d", "bean2d"]).optional().default("bean2d"),
   // v11: optional built-in 1280x720 YouTube viral thumbnail blueprint (rendered via `npm run thumb`)
   thumbnail: ThumbnailSchema.optional(),

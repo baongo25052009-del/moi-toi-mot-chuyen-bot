@@ -20,7 +20,7 @@ import { bundleProject, chromiumOptions as renderOptions, browserExecutable, ren
 import { mixFor, polishVoice } from "../mix";
 import { masterAudio } from "../master-audio";
 import { preflight } from "../qa/preflight";
-import { ff } from "../qa/ff";
+import { ff, ffmpegPath } from "../qa/ff";
 import { DEFAULT_CONFIG, type Lane } from "./types";
 import {
   acquireRenderLock,
@@ -44,7 +44,19 @@ function isValidChunk(filePath: string, expectedFrames: number): boolean {
     const got = Number(out);
     return Number.isFinite(got) && got === expectedFrames;
   } catch {
-    return false;
+    // Fallback when ffprobe is not installed separately (uses bundled imageio-ffmpeg binary)
+    try {
+      const bin = ffmpegPath();
+      const stderr = execFileSync(bin, ["-v", "info", "-i", filePath, "-map", "0:v:0", "-c", "copy", "-f", "null", "-"], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      const m = [...stderr.matchAll(/frame=\s*(\d+)/g)].pop();
+      const got = m ? Number(m[1]) : NaN;
+      return Number.isFinite(got) && got === expectedFrames;
+    } catch {
+      return false;
+    }
   }
 }
 

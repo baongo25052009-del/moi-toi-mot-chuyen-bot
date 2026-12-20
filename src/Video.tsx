@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import type { Mix, ResolvedShot, Timeline } from "./schema";
 import { Scene, PostFX } from "./scene/Scene";
+import { KaraokeCaptions } from "./scene/KaraokeCaptions";
 import { Scene3D } from "./location3d/Scene3D";
 import { H, W, clamp, easeOut } from "./theme";
 
@@ -130,10 +131,33 @@ export const DEFAULT_MIX: Mix = { voice: 1, music: 0.26, musicGap: 0.58, ambienc
 const FADE = 8; // frames an ambience takes to hand over to the next
 
 /**
- * Music level for every frame. Under the voice it sits low; in a pause of 0.2 s or more it swells and fills the hole,
- * and it is already back down when the next word starts. That is what keeps the track from ever going quiet.
+ * Builds a 0..1 attenuation envelope that drops music & ambience cleanly to near-silence (0.04)
+ * for ~0.60s right before any shot marked `silenceDrop: true` so the twist hits with maximum shock!
  */
-const musicCurve = (tl: Timeline, mix: Mix, fps: number): Float32Array => {
+const silenceDropCurve = (tl: Timeline, fps: number): Float32Array => {
+  const n = tl.durationInFrames;
+  const out = new Float32Array(n).fill(1);
+  const dropFrames = Math.round(0.60 * fps);
+  const rampOut = 4;
+  const rampIn = 3;
+  for (const s of tl.shots) {
+    if (!s.silenceDrop || s.index === 0) continue;
+    const hitF = s.words[0] ? Math.round(s.words[0].start * fps) : s.from;
+    const startF = Math.max(0, hitF - dropFrames);
+    for (let f = startF; f < Math.min(n, hitF); f++) {
+      const aOut = f - startF < rampOut ? 1 - (1 - 0.04) * ((f - startF) / rampOut) : 0.04;
+      const aIn = hitF - f <= rampIn ? 0.04 + (1 - 0.04) * (1 - (hitF - f) / rampIn) : 0.04;
+      out[f] = Math.min(out[f], Math.max(aOut, aIn));
+    }
+  }
+  return out;
+};
+
+/**
+ * Music level for every frame. Under the voice it sits low; in a pause of 0.2 s or more it swells and fills the hole,
+ * and it is already back down when the next word starts. Drops cleanly before any `silenceDrop` twist beat.
+ */
+const musicCurve = (tl: Timeline, mix: Mix, fps: number, dropEnv: Float32Array): Float32Array => {
   const n = tl.durationInFrames, talk = new Uint8Array(n);
   for (const w of tl.words) for (let f = Math.max(0, Math.floor((w.start - 0.03) * fps)); f <= Math.min(n - 1, Math.ceil((w.end + 0.03) * fps)); f++) talk[f] = 1;
   for (let f = 0, gap = 0; f <= n; f++) { // pauses too short to hear are not pauses
@@ -147,7 +171,7 @@ const musicCurve = (tl: Timeline, mix: Mix, fps: number): Float32Array => {
     const speaking = talk[f] || talk[Math.min(n - 1, f + ahead)];
     const target = speaking ? mix.music : mix.musicGap;
     level += (target - level) * (target < level ? 0.55 : 0.4);
-    out[f] = level * Math.min(1, f / 12, (n - f) / 28);
+    out[f] = level * dropEnv[f] * Math.min(1, f / 12, (n - f) / 28);
   }
   return out;
 };
@@ -157,7 +181,9 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
   const { fps } = useVideoConfig();
   const { shots, qa } = tl;
   const mix = tl.mix ?? DEFAULT_MIX;
-  const music = useMemo(() => musicCurve(tl, mix, fps), [tl.words, tl.durationInFrames, mix, fps]);
+  const dropEnv = useMemo(() => silenceDropCurve(tl, fps), [tl.shots, tl.durationInFrames, fps]);
+  const music = useMemo(() => musicCurve(tl, mix, fps, dropEnv), [tl.words, tl.durationInFrames, mix, fps, dropEnv]);
+  const showCaptions = tl.story.burnCaptions === true && qa !== "matte" && qa !== "lights" && qa !== "sound";
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {qa !== "sound" && shots.map((s, i) => {
@@ -173,14 +199,14 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
         );
       })}
       {qa !== "matte" && qa !== "lights" && qa !== "sound" && <PostFX frame={frame} />}
-      {/* No caption layer: nothing is ever burned into the picture. Captions are published as a separate SRT file (channel rule). */}
+      {showCaptions && <KaraokeCaptions timeline={tl} frame={frame} fps={fps} />}
       {tl.voiceSrc && <Audio src={staticFile(tl.voiceSrc)} volume={mix.voice * HEADROOM} />}
       {tl.musicSrc && <Audio src={staticFile(tl.musicSrc)} loop volume={(f) => (music[clamp(f, 0, music.length - 1)] ?? 0) * HEADROOM} />}
       {(tl.ambience ?? []).map((a, i) => {
         const from = Math.max(0, a.from - FADE), to = Math.min(tl.durationInFrames, a.to + FADE), len = to - from;
         return (
           <Sequence key={`amb${i}`} from={from} durationInFrames={Math.max(1, len)} layout="none">
-            <Audio src={staticFile(`ambience/${a.name}.wav`)} loop volume={(f) => mix.ambience * HEADROOM * clamp(Math.min(f / (FADE * 2), (len - f) / (FADE * 2)))} />
+            <Audio src={staticFile(`ambience/${a.name}.wav`)} loop volume={(f) => mix.ambience * HEADROOM * (dropEnv[clamp(from + f, 0, dropEnv.length - 1)] ?? 1) * clamp(Math.min(f / (FADE * 2), (len - f) / (FADE * 2)))} />
           </Sequence>
         );
       })}
