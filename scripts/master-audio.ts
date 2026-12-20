@@ -40,7 +40,7 @@ export type MasterOptions = {
 };
 
 const SR = 48000;
-const GLUE = "acompressor=threshold=-22dB:ratio=1.8:attack=14:release=180:knee=6:makeup=0.5";
+const GLUE = "acompressor=threshold=-22dB:ratio=1.8:attack=14:release=180:knee=6:makeup=1";
 const RIDE = { strength: 0.65, maxCut: 5, maxBoost: 4, smooth: 1.4, passes: 4, ignoreBelow: 10 } as const;
 const db = (v: number) => 10 ** (v / 20);
 const pcmArgs = ["-f", "f32le", "-ar", String(SR), "-ac", "2"];

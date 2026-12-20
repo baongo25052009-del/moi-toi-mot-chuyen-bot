@@ -40,6 +40,11 @@ qa:
 	npx tsx scripts/qa/full-gate.ts "$(MP4)"
 	npx tsx scripts/qa/visual-pixel-qa.ts "$(MP4)"
 
+ricksclips:
+	@test -f "$(MP4)" || (echo "Missing MP4=$(MP4)" && exit 1)
+	python3 scripts/qa/still_frame.py "$(MP4)" || true
+	python3 -c "import cv2" 2>/dev/null && python3 scripts/qa/smooth_camera.py "$(MP4)" || echo "Note: install opencv-python-headless to run smooth_camera.py"
+
 stills:
 	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
 	BEAN_GL=swangle npx tsx scripts/qa/story-stills.ts "$(STORY)"

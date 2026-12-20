@@ -35,3 +35,6 @@ verify-stills-*/
 qa-reports/**/*.png
 qa-reports/**/*.jpg
 qa-reports/**/*.wav
+
+# Cloned external skill repo (integrated checks live under scripts/qa/)
+skills/ricksclips-style-shorts/

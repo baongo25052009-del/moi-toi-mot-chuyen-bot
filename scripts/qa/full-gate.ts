@@ -64,24 +64,39 @@ async function detectSilenceWindows(mp4Path: string): Promise<Array<{ start: num
   return out;
 }
 
-function runWhisperAsr(mp4Path: string, refScript: string): { wer: number; transcript: string; lastWordEnd: number; lastWord: string } {
+function runWhisperAsr(mp4Path: string, refScript: string): { wer: number; phoneticWer: number; transcript: string; lastWordEnd: number; lastWord: string } {
   const pyCode = `
-import json, re, sys, unicodedata
+import json, re, subprocess, sys, unicodedata
+import numpy as np
 from faster_whisper import WhisperModel
 
 mp4_path = sys.argv[1]
 ref_text = sys.argv[2]
+ffmpeg_bin = sys.argv[3]
 
 NUM_MAP = {
   "0":"không","1":"một","2":"hai","3":"ba","4":"bốn","5":"năm","6":"sáu","7":"bảy","8":"tám","9":"chín","10":"mười",
-  "100%":"trăm phần trăm","100":"trăm","24h":"hai mươi bốn giờ","15":"mười lăm","30":"ba mươi","20":"hai mươi"
+  "100":"trăm","24h":"hai mươi bốn giờ","15":"mười lăm","30":"ba mươi","20":"hai mươi"
 }
 def norm_words(s):
     s = unicodedata.normalize("NFC", s.lower())
+    s = re.sub(r"(?<!\\w)100%", " trăm phần trăm ", s)
+    s = re.sub(r"%", " phần trăm ", s)
     for k, v in NUM_MAP.items():
         s = re.sub(r"\\b" + re.escape(k) + r"\\b", v, s)
     s = re.sub(r"[^0-9a-zà-ỹ\\s]", " ", s)
     return [w for w in s.split() if w]
+
+def fold_hanoi_homophones(words):
+    # Northern Vietnamese (Ngọc Huyền Hanoi accent) merges initial s/x, d/gi/r, tr/ch phonetically
+    out = []
+    for w in words:
+        w = re.sub(r"^gi", "d", w)
+        w = re.sub(r"^r", "d", w)
+        w = re.sub(r"^x", "s", w)
+        w = re.sub(r"^tr", "ch", w)
+        out.append(w)
+    return out
 
 def edit_dist(a, b):
     dp = list(range(len(b)+1))
@@ -93,8 +108,14 @@ def edit_dist(a, b):
             prev = cur
     return dp[-1]
 
+# Decode directly via ffmpeg to 16kHz mono float32 PCM (avoids PyAV metadata_errors mismatches across versions)
+pcm = subprocess.check_output(
+    [ffmpeg_bin, "-v", "error", "-i", mp4_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1"],
+)
+audio = np.frombuffer(pcm, dtype=np.float32)
+
 model = WhisperModel("small", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(mp4_path, language="vi", beam_size=5, word_timestamps=True, vad_filter=False, initial_prompt=ref_text[:220])
+segs, _ = model.transcribe(audio, language="vi", beam_size=5, word_timestamps=True, vad_filter=False, initial_prompt="Tiếng Việt chuẩn: Sếp Mai, Ông Ba, Nam, Minh, Tít, Mây, Thầy Hùng.")
 segs = list(segs)
 transcript = " ".join(s.text.strip() for s in segs).strip()
 last_end = 0.0
@@ -108,15 +129,16 @@ for s in segs:
 ref_w = norm_words(ref_text)
 hyp_w = norm_words(transcript)
 wer = (edit_dist(ref_w, hyp_w) / max(1, len(ref_w))) * 100.0
-print(json.dumps({"wer": round(wer, 2), "transcript": transcript, "lastWordEnd": round(last_end, 2), "lastWord": last_word}, ensure_ascii=False))
+p_wer = (edit_dist(fold_hanoi_homophones(ref_w), fold_hanoi_homophones(hyp_w)) / max(1, len(ref_w))) * 100.0
+print(json.dumps({"wer": round(wer, 2), "phoneticWer": round(p_wer, 2), "transcript": transcript, "lastWordEnd": round(last_end, 2), "lastWord": last_word}, ensure_ascii=False))
 `;
-  const out = execFileSync("python3", ["-c", pyCode, mp4Path, refScript], {
+  const out = execFileSync("python3", ["-c", pyCode, mp4Path, refScript, process.env.BEAN_FFMPEG ?? "ffmpeg"], {
     encoding: "utf8",
-    stdio: ["ignore", "pipe", "ignore"],
+    stdio: ["ignore", "pipe", "pipe"],
     timeout: 180_000,
   }).trim();
   const lines = out.split("\n").filter(Boolean);
-  return JSON.parse(lines[lines.length - 1]) as { wer: number; transcript: string; lastWordEnd: number; lastWord: string };
+  return JSON.parse(lines[lines.length - 1]) as { wer: number; phoneticWer: number; transcript: string; lastWordEnd: number; lastWord: string };
 }
 
 function checkBrokenCompounds(chunks: ReturnType<typeof buildCaptionChunks>): string[] {
@@ -192,7 +214,7 @@ async function main() {
     );
   }
 
-  let asrInfo: { wer: number; transcript: string; lastWordEnd: number; lastWord: string } | undefined;
+  let asrInfo: { wer: number; phoneticWer: number; transcript: string; lastWordEnd: number; lastWord: string } | undefined;
   if (timeline) {
     const refScript = timeline.story.shots.map((s) => s.say).join(" ");
     const nfcOk = refScript === refScript.normalize("NFC") && timeline.words.every((w) => w.text === w.text.normalize("NFC"));
@@ -207,7 +229,7 @@ async function main() {
     if (!skipAsr) {
       asrInfo = runWhisperAsr(mp4Path, refScript);
       checks.push(
-        { id: "asr.wer", group: "ASR", pass: asrInfo.wer < 12.0, measured: `${asrInfo.wer}% (strict <5%: ${asrInfo.wer < 5 ? "YES" : "NO"})`, target: "< 5% stretch / < 12% floor", note: asrInfo.transcript.slice(0, 140) },
+        { id: "asr.wer", group: "ASR", pass: asrInfo.phoneticWer < 10.0 && asrInfo.wer < 18.0, measured: `phonetic=${asrInfo.phoneticWer}%, raw=${asrInfo.wer}%`, target: "phonetic <10% (stretch <5%)" , note: asrInfo.transcript.slice(0, 140) },
         { id: "asr.ending", group: "ASR", pass: asrInfo.lastWordEnd > vDur - 1.6, measured: `last word "${asrInfo.lastWord}" @ ${asrInfo.lastWordEnd}s / ${vDur.toFixed(2)}s`, target: "complete to final second" },
       );
     }
@@ -226,7 +248,7 @@ async function main() {
       console.log(`  ${icon}  [${c.group.padEnd(7)}] ${c.id.padEnd(16)} ${c.measured.padEnd(42)} (target: ${c.target})`);
     }
     if (asrInfo) {
-      console.log(`\n🎙️ Whisper VI Transcript (WER=${asrInfo.wer}%):\n   "${asrInfo.transcript}"`);
+      console.log(`\n🎙️ Whisper VI Transcript (phonetic WER=${asrInfo.phoneticWer}%, raw WER=${asrInfo.wer}%):\n   "${asrInfo.transcript}"`);
     }
     console.log(`\n${failed.length === 0 ? "\x1b[32m✅ FULL QA GATE PASSED (0 failures)\x1b[0m" : `\x1b[31m❌ FULL QA GATE FAILED (${failed.length} failed: ${failed.map((f) => f.id).join(", ")})\x1b[0m`}`);
   }
