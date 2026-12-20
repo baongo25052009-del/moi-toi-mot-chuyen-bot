@@ -1,0 +1,31 @@
+{
+  "series": "comedy",
+  "seriesTagPrefix": "Thế Giới Lệch Một Luật",
+  "format": "9:16",
+  "characterStyle": "bean2d",
+  "voice": "Ngọc Huyền",
+  "secondaryVoices": ["Thiện Minh", "Quỳnh Anh"],
+  "rate": "+3%",
+  "music": "upbeat",
+  "defaultLight": "diorama_warm",
+  "defaultGrade": "golden_anime",
+  "burnCaptions": true,
+  "loopBack": true,
+  "silenceDropBeforeTwist": true,
+  "silenceDropSec": 0.65,
+  "audioMix": {
+    "musicUnderVoiceDb": -14.0,
+    "musicGapDb": -5.5,
+    "ambienceUnderVoiceDb": -20.0,
+    "sfxScale": 0.70,
+    "targetLufs": -14.0,
+    "targetPeakDbtp": -1.8,
+    "minLraLu": 4.2
+  },
+  "captionStyle": {
+    "activeColor": "#ffe600",
+    "shockColor": "#ff9f1c",
+    "maxCharsPerChunk": 24,
+    "maxLines": 2
+  }
+}

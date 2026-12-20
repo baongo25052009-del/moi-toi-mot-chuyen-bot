@@ -1,0 +1,777 @@
+{
+  "audit_round": "round0",
+  "videos": {
+    "v24-whatif": {
+      "mp4_path": "out/_v24_baseline/v24-whatif.mp4",
+      "story_path": "stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json",
+      "srt_path": "out/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts.srt",
+      "ffprobe": {
+        "format": {
+          "filename": "out/_v24_baseline/v24-whatif.mp4",
+          "duration_s": 37.533333,
+          "size_bytes": 49932743,
+          "bit_rate": 10642858
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "nb_frames": 1126,
+          "duration_s": 37.533333,
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": 48000,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration_s": 37.533333,
+          "bit_rate": 261141
+        }
+      },
+      "ebur128": {
+        "integrated_lufs": -14.0,
+        "threshold_lufs": -24.0,
+        "lra_lu": 1.4,
+        "lra_low_lufs": -14.7,
+        "lra_high_lufs": -13.3,
+        "true_peak_dbtp": -2.3
+      },
+      "silencedetect": {
+        "lt_minus45dB_ge_0_4s": [],
+        "lt_minus40dB_ge_0_3s": [],
+        "lt_minus30dB_ge_0_3s": [],
+        "pre_twist_window_28_0_28_7s_min_rms_db": -28.72,
+        "pre_twist_window_28_0_28_7s_min_peak_db": -17.67
+      },
+      "astats": {
+        "peak_level_db": -2.267624,
+        "rms_level_db": -16.679542,
+        "rms_peak_db": -11.948288,
+        "rms_trough_db": -28.846967,
+        "min_level": -0.770227,
+        "max_level": 0.746585,
+        "flat_factor": 0.0,
+        "clipped_samples_int16": 0,
+        "nans": 0,
+        "infs": 0,
+        "denormals": 0
+      },
+      "asr_mp4_small": {
+        "model": "small",
+        "language": "vi",
+        "compute_type": "int8",
+        "transcript": "Nam vừa nói sắp tới trong 5 phút, coi báo nói dối lập tức vũ vang cả quán. Đưa 7 giờ sáng nay, cả thành phố bỗng không ai nói dối lối 1 câu. Mại trợ nắng chàng chàng, ông báo hỗn lực thể bán nỗi vốn không lưới lãi. Như báo đỏ dựng ngổ ra khiến ông 3 giật mình đánh rời tập tiền xuống đất. Nhưng hoài, lời nói dối nguy hiểm nhất hôm nay lại không nằm ở ngoài chợ. Nam chạy vội vào văn phòng, đúng lúc xếp mai đang dơ phòng bị hứa thưởng lớn. Xếp mai tự tin trao hợp đồng cho đối tác, năm nay công ty ta tăng thưởng gấp đôi. Nam một mút khi âm trên bàn rồi hỏi thẳng, xếp có thật sự tăng lương không? Cả căn phòng im phong pháp chưa coi hú, nhưng trên đầu xếp mai không hề có đánh đỏ. Hòa ra xếp nói thật 100%, còn ngam lại vừa nhắn cho mẹ là mình sắp tới trong 5 phút.",
+        "last_word": {
+          "word": "phút.",
+          "start": 36.72,
+          "end": 36.96,
+          "prob": 0.994
+        },
+        "wer_raw_percent": 25.42,
+        "wer_digit_norm_percent": 20.9,
+        "raw_ops_summary": {
+          "ref_words": 177,
+          "hyp_words": 175,
+          "substitutions": 43,
+          "deletions": 2,
+          "insertions": 0,
+          "edit_distance": 45,
+          "wer_percent": 25.42
+        },
+        "digit_norm_diffs": [
+          [
+            "S",
+            "còi",
+            "coi"
+          ],
+          [
+            "S",
+            "hú",
+            "vũ"
+          ],
+          [
+            "S",
+            "từ",
+            "đưa"
+          ],
+          [
+            "S",
+            "nổi",
+            "lối"
+          ],
+          [
+            "S",
+            "ngoài",
+            "mại"
+          ],
+          [
+            "S",
+            "chợ",
+            "trợ"
+          ],
+          [
+            "S",
+            "chang",
+            "chàng"
+          ],
+          [
+            "S",
+            "chang",
+            "chàng"
+          ],
+          [
+            "S",
+            "ba",
+            "báo"
+          ],
+          [
+            "S",
+            "vỗ",
+            "hỗn"
+          ],
+          [
+            "S",
+            "ngực",
+            "lực"
+          ],
+          [
+            "S",
+            "thề",
+            "thể"
+          ],
+          [
+            "S",
+            "lỗ",
+            "nỗi"
+          ],
+          [
+            "S",
+            "lấy",
+            "lưới"
+          ],
+          [
+            "S",
+            "tiếng",
+            "như"
+          ],
+          [
+            "S",
+            "rực",
+            "dựng"
+          ],
+          [
+            "S",
+            "nổ",
+            "ngổ"
+          ],
+          [
+            "S",
+            "rơi",
+            "rời"
+          ],
+          [
+            "S",
+            "khoan",
+            "hoài"
+          ],
+          [
+            "S",
+            "sếp",
+            "xếp"
+          ],
+          [
+            "S",
+            "giơ",
+            "dơ"
+          ],
+          [
+            "S",
+            "phong",
+            "phòng"
+          ],
+          [
+            "S",
+            "bì",
+            "bị"
+          ],
+          [
+            "S",
+            "sếp",
+            "xếp"
+          ],
+          [
+            "S",
+            "bật",
+            "một"
+          ],
+          [
+            "S",
+            "nút",
+            "mút"
+          ],
+          [
+            "S",
+            "ghi",
+            "khi"
+          ],
+          [
+            "S",
+            "sếp",
+            "xếp"
+          ],
+          [
+            "S",
+            "phăng",
+            "phong"
+          ],
+          [
+            "S",
+            "phắc",
+            "pháp"
+          ],
+          [
+            "S",
+            "chờ",
+            "chưa"
+          ],
+          [
+            "S",
+            "còi",
+            "coi"
+          ],
+          [
+            "S",
+            "sếp",
+            "xếp"
+          ],
+          [
+            "S",
+            "đèn",
+            "đánh"
+          ],
+          [
+            "S",
+            "hóa",
+            "hòa"
+          ],
+          [
+            "S",
+            "sếp",
+            "xếp"
+          ],
+          [
+            "S",
+            "nam",
+            "ngam"
+          ]
+        ]
+      },
+      "asr_mp4_base": {
+        "model": "base",
+        "transcript": "Năm vừa nói sắp tới trong năm phút, coi bao nơi giối lập tức hút vàng cả quán, đưa bởi giờ sáng nay, ra nên phút mỗi không ai nói giối lối một câu. Mà chọn bán chẳng chẳng, ông bà cũng được thêm bán nữ vốn không lấy lãi. Nhưng báo đỏ dựng ngổ ra khiến ông bà giật mình đánh giơi tập tiền xuống đất, nhưng thôi, lời nói giối mùi hiểm nhất không nay lại không nằm ở ngoài trợ, nằm chạy vội vào văn phòng đúng lúc sét mai đang dơ phòng bị hứa thưởng lớn. Xếp mai tự tin chao hợp đồng cho đối tác, năm nay, công tì ta tăng thưởng gấp đôi, nằm được nút ký ông trên bàn dưới hỏi thẳng, sếp có thật sự tăng lương không, cả căn thỏng iên phòng phóc chờ cối hút, nhưng trên đầu xếp mai không hề cố đèn đỏ, nói ra sếp nói thức trăm phần chăm, còn nằm lại vừa nhắn cho mẹ là mình sắp tới trong năm phút.",
+        "last_word": {
+          "word": "phút.",
+          "start": 36.68,
+          "end": 36.92,
+          "prob": 0.971
+        },
+        "wer_raw_percent": 33.9,
+        "wer_digit_norm_percent": 33.9
+      },
+      "diagnostic_raw_tts_small": {
+        "wav_path": "public/voice/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts.wav",
+        "duration_s": 36.934,
+        "wer_digit_norm_percent": 12.99,
+        "transcript": "Nam vừa nói sắp tới trong 5 phút, coi báo nói dối lập tức hú vang cả quán, tư bảy giờ sáng nay, cả thành phố bỗng không ai nói dối nổi một câu. Ngoài trợ nắng trang trang, ông bà vỗ ngực thể bán lỗ vốn không lấy lãi. Tiếng báo đỏ dực nổ ra khiến ông bà dật mình đánh rơi tập tiền xuống đất, nhưng khoan, lời nói dối nguy hiểm nhất hôm nay lại không nằm ở ngoài trợ. Nam chạy vội vào văn phòng, đúng lúc xếp mai đang dơ phòng bị hứa thưởng lớn. Xếp mai tự tin trao hợp đồng cho đối tác, năm nay công ty ta tăng thưởng gấp đôi. Nam bật nút ghi âm trên bàn rồi hỏi thẳng, xếp có thật sự tăng lương không? Cả căn phòng im phong pháp trở coi hú, nhưng trên đầu xếp mai không hề có đèn đỏ, hóa ra xếp nói thật trăm phần trăm. Còn Nam lại vừa nhắn cho mẹ là mình sắp tới trong 5 phút.",
+        "last_word": {
+          "word": "phút.",
+          "start": 36.7,
+          "end": 36.9,
+          "prob": 0.995
+        }
+      },
+      "unicode_and_srt": {
+        "story_nfc": true,
+        "srt_nfc": true,
+        "srt_cue_count": 30,
+        "srt_first_cue": {
+          "index": 1,
+          "start": 0.033,
+          "end": 1.683,
+          "text": "Nam vừa nói sắp tới trong năm phút,"
+        },
+        "srt_last_cue": {
+          "index": 30,
+          "start": 35.472,
+          "end": 36.907,
+          "text": "là mình sắp tới trong năm phút!"
+        },
+        "srt_vs_script_wer_percent": 0.0,
+        "tail_after_last_srt_s": 0.626
+      },
+      "gates": {
+        "video_resolution_fps_codec": "PASS",
+        "video_pix_fmt_yuv420p": "FAIL",
+        "video_color_bt709_tv": "FAIL",
+        "audio_aac_48khz": "PASS",
+        "audio_lufs_minus14_pm1": "PASS",
+        "audio_true_peak_le_minus1": "PASS",
+        "audio_lra_ge_4": "FAIL",
+        "audio_pre_twist_silence_lt45db_ge04s": "FAIL",
+        "audio_zero_clipping": "PASS",
+        "audio_no_midword_cutoff": "PASS",
+        "asr_wer_lt_5pct": "FAIL",
+        "unicode_nfc_and_srt_parity": "PASS"
+      },
+      "audio_score_1_to_10": 4.5
+    },
+    "v24-horror": {
+      "mp4_path": "out/_v24_baseline/v24-horror.mp4",
+      "story_path": "stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json",
+      "srt_path": "out/ng-quay-l-i-khi-c-ti-ng-g-k-nh-xe-m-shorts/ng-quay-l-i-khi-c-ti-ng-g-k-nh-xe-m-shorts.srt",
+      "ffprobe": {
+        "format": {
+          "filename": "out/_v24_baseline/v24-horror.mp4",
+          "duration_s": 36.033333,
+          "size_bytes": 30985538,
+          "bit_rate": 6879305
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "nb_frames": 1081,
+          "duration_s": 36.033333,
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": 48000,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration_s": 36.033333,
+          "bit_rate": 260103
+        }
+      },
+      "ebur128": {
+        "integrated_lufs": -14.0,
+        "threshold_lufs": -24.1,
+        "lra_lu": 0.9,
+        "lra_low_lufs": -14.5,
+        "lra_high_lufs": -13.6,
+        "true_peak_dbtp": -2.4
+      },
+      "silencedetect": {
+        "lt_minus45dB_ge_0_4s": [],
+        "lt_minus40dB_ge_0_3s": [],
+        "lt_minus30dB_ge_0_3s": [
+          {
+            "start": 30.2825,
+            "end": 30.638,
+            "duration_s": 0.355542
+          }
+        ],
+        "pre_twist_window_30_0_30_7s_min_rms_db": -46.72,
+        "pre_twist_window_30_3_30_6_max_peak_db": -38.31
+      },
+      "astats": {
+        "peak_level_db": -2.404183,
+        "rms_level_db": -16.595688,
+        "rms_peak_db": -12.917596,
+        "rms_trough_db": -46.130471,
+        "min_level": -0.758212,
+        "max_level": 0.74105,
+        "flat_factor": 0.0,
+        "clipped_samples_int16": 0,
+        "nans": 0,
+        "infs": 0,
+        "denormals": 0
+      },
+      "asr_mp4_small": {
+        "model": "small",
+        "language": "vi",
+        "compute_type": "int8",
+        "transcript": "Ba tiếng gó kính và sát khế nguyên trên chiến tàu cuối chống không 10 phút trước Nên chạy nối hạ qua quan hệ phóng để kịp tàu đêm Dù đến đèn phố lực lời, nhưng có cảm giác ai đó lạo lệ bám theo Bữa mức lên toa tàu, mình thấy ông khách áo tối đang cuối phía tờ giấy Như khoan nhìn vào ô cửa kính tối đen, ghế phía sau hoàn toàn chống không Tiên đập đoạn sạng, mình đánh dơi công vì rồi bộ cuối xuống nhặt trên sàn Ông khách bất ngờ nguyên sát nói khẽ, được quay lại như kính cửa đêm nay Tàu thừa dừng gàng cuối, nguyên lau tù kéo hạnh cửa chế thoát ra ngoài Mình dù giảy nổ tù tối chân tay, hóa ra người lạ trên tàu chỉ muốn cảnh báo Tờ giấy đi, có thứ gì đó đã bị theo cậu từ con hèn cũ Và ngay sau lưng, tiếng bước chân dừng lạnh",
+        "last_word": {
+          "word": "lạnh",
+          "start": 35.26,
+          "end": 35.44,
+          "prob": 0.72
+        },
+        "wer_raw_percent": 34.73,
+        "wer_digit_norm_percent": 34.13,
+        "raw_ops_summary": {
+          "ref_words": 167,
+          "hyp_words": 166,
+          "substitutions": 57,
+          "deletions": 1,
+          "insertions": 0,
+          "edit_distance": 58,
+          "wer_percent": 34.73
+        },
+        "digit_norm_diffs": [
+          [
+            "S",
+            "gõ",
+            "gó"
+          ],
+          [
+            "S",
+            "vang",
+            "và"
+          ],
+          [
+            "S",
+            "gáy",
+            "khế"
+          ],
+          [
+            "S",
+            "minh",
+            "nguyên"
+          ],
+          [
+            "S",
+            "chuyến",
+            "chiến"
+          ],
+          [
+            "S",
+            "trống",
+            "chống"
+          ],
+          [
+            "S",
+            "minh",
+            "nên"
+          ],
+          [
+            "S",
+            "hối",
+            "nối"
+          ],
+          [
+            "S",
+            "hả",
+            "hạ"
+          ],
+          [
+            "S",
+            "con",
+            "quan"
+          ],
+          [
+            "S",
+            "hẻm",
+            "hệ"
+          ],
+          [
+            "S",
+            "vắng",
+            "phóng"
+          ],
+          [
+            "S",
+            "dưới",
+            "dù"
+          ],
+          [
+            "S",
+            "ánh",
+            "đến"
+          ],
+          [
+            "S",
+            "lập",
+            "lực"
+          ],
+          [
+            "S",
+            "lòe",
+            "lời"
+          ],
+          [
+            "S",
+            "minh",
+            "nhưng"
+          ],
+          [
+            "S",
+            "lặng",
+            "lạo"
+          ],
+          [
+            "S",
+            "lẽ",
+            "lệ"
+          ],
+          [
+            "S",
+            "vừa",
+            "bữa"
+          ],
+          [
+            "S",
+            "bước",
+            "mức"
+          ],
+          [
+            "S",
+            "minh",
+            "mình"
+          ],
+          [
+            "S",
+            "cúi",
+            "cuối"
+          ],
+          [
+            "S",
+            "viết",
+            "phía"
+          ],
+          [
+            "S",
+            "nhưng",
+            "như"
+          ],
+          [
+            "S",
+            "trống",
+            "chống"
+          ],
+          [
+            "S",
+            "tim",
+            "tiên"
+          ],
+          [
+            "S",
+            "loạn",
+            "đoạn"
+          ],
+          [
+            "S",
+            "xạ",
+            "sạng"
+          ],
+          [
+            "S",
+            "minh",
+            "mình"
+          ],
+          [
+            "S",
+            "rơi",
+            "dơi"
+          ],
+          [
+            "S",
+            "phong",
+            "công"
+          ],
+          [
+            "S",
+            "bì",
+            "vì"
+          ],
+          [
+            "S",
+            "vội",
+            "bộ"
+          ],
+          [
+            "S",
+            "cúi",
+            "cuối"
+          ],
+          [
+            "S",
+            "nghiêng",
+            "nguyên"
+          ],
+          [
+            "S",
+            "đừng",
+            "được"
+          ],
+          [
+            "S",
+            "nhìn",
+            "như"
+          ],
+          [
+            "S",
+            "vừa",
+            "thừa"
+          ],
+          [
+            "S",
+            "ga",
+            "gàng"
+          ],
+          [
+            "S",
+            "minh",
+            "nguyên"
+          ],
+          [
+            "S",
+            "lao",
+            "lau"
+          ],
+          [
+            "S",
+            "tới",
+            "tù"
+          ],
+          [
+            "S",
+            "mạnh",
+            "hạnh"
+          ],
+          [
+            "D",
+            "toa",
+            ""
+          ],
+          [
+            "S",
+            "chạy",
+            "chế"
+          ],
+          [
+            "S",
+            "minh",
+            "mình"
+          ],
+          [
+            "S",
+            "run",
+            "dù"
+          ],
+          [
+            "S",
+            "rẩy",
+            "giảy"
+          ],
+          [
+            "S",
+            "mở",
+            "nổ"
+          ],
+          [
+            "S",
+            "tờ",
+            "tù"
+          ],
+          [
+            "S",
+            "giấy",
+            "tối"
+          ],
+          [
+            "S",
+            "trong",
+            "chân"
+          ],
+          [
+            "S",
+            "ghi",
+            "đi"
+          ],
+          [
+            "S",
+            "đi",
+            "bị"
+          ],
+          [
+            "S",
+            "hẻm",
+            "hèn"
+          ],
+          [
+            "S",
+            "lại",
+            "lạnh"
+          ]
+        ]
+      },
+      "asr_mp4_base": {
+        "model": "base",
+        "transcript": "Mà tiếng có kính vào sắp để minh trên chuyến tổ của Chung Không, người phút chứ? Nên chạy mới hạ qua con hình phẳng địa kịch tổ lên, dự ánh đền phút lực lời, nhưng có cảm giác ai đó lặng lại bằng theo, dửa mức lên to tầu, nhưng kì ông khách ảo tối đang cuối phía tờ giấy, như quan, nhìn vào ô cửa kính tối đen, về phía sau hoàn toàn Chung Không, tiên đập loạn sạch, mình đánh giới công nghìn giữa bộ cuối xung nhặt trên sản. Ông khách quận ngờ viên sản nói khẻ, được quay lại những tiếng cửa đêm nay. Tầu thử dính khách thử, nguy lo cửa kéo hệ thử tòa chế khách sàng hoài, mình xuống dậy một thử dưới chân tay, hoa sang người lạ trên tổ chỉ muốn cảnh báo. Từ dây ghê, có thử gì đó đã như theo cộng từ con hình quốc, và ngày sau lưng, tiếng bước chân dừng lại.",
+        "last_word": {
+          "word": "lại.",
+          "start": 35.28,
+          "end": 35.4,
+          "prob": 0.68
+        },
+        "wer_raw_percent": 55.09,
+        "wer_digit_norm_percent": 55.09
+      },
+      "diagnostic_raw_tts_small": {
+        "wav_path": "public/voice/ng-quay-l-i-khi-c-ti-ng-g-k-nh-xe-m-shorts.wav",
+        "duration_s": 35.449,
+        "wer_digit_norm_percent": 13.77,
+        "transcript": "Ba tiếng gõ kính vang sát gấy minh trên chuyến tàu cuối chống không. Người phút trước, minh chạy hối hà qua con hẻm vắng để kịp tàu đêm, giữ ánh đèn phố lập lòi. Mình có cảm giác ai đó lặng lẽ bám theo. Vừa bước lên toa tàu, mình thấy ông khách áo tối đang cuối viết tờ giấy. Nhưng khoan, nhìn vào ô cửa kính tối đen, gấy phía sau hoàn toàn chống không. Tiêm đập loạn sạng, mình đánh rơi phong bì rồi vội cuối xuống nhặt trên sàn. Ông khách bất ngờ nghiên sát nói khẽ, đừng quay lại nhìn kính cửa đêm nay. Tàu vừa dừng gà cuối, mình lau tối kéo mạnh cửa toa chạy thoát ra ngoài. Mình dung giấy mở tờ giấy trong tay, hóa ra người lạ trên tàu chỉ muốn cảnh báo. Tờ giấy ghi, có thứ gì đó đã đi theo cậu từ con hẻm cũ và ngay sau lưng, tiếng bước chân dừng lại.",
+        "last_word": {
+          "word": "lại.",
+          "start": 35.24,
+          "end": 35.42,
+          "prob": 0.813
+        }
+      },
+      "unicode_and_srt": {
+        "story_nfc": true,
+        "srt_nfc": true,
+        "srt_cue_count": 28,
+        "srt_first_cue": {
+          "index": 1,
+          "start": 0.033,
+          "end": 1.315,
+          "text": "Ba tiếng gõ kính vang sát gáy Minh"
+        },
+        "srt_last_cue": {
+          "index": 28,
+          "start": 34.217,
+          "end": 35.411,
+          "text": "tiếng bước chân dừng lại!"
+        },
+        "srt_vs_script_wer_percent": 0.0,
+        "tail_after_last_srt_s": 0.622
+      },
+      "gates": {
+        "video_resolution_fps_codec": "PASS",
+        "video_pix_fmt_yuv420p": "FAIL",
+        "video_color_bt709_tv": "FAIL",
+        "audio_aac_48khz": "PASS",
+        "audio_lufs_minus14_pm1": "PASS",
+        "audio_true_peak_le_minus1": "PASS",
+        "audio_lra_ge_4": "FAIL",
+        "audio_pre_twist_silence_lt45db_ge04s": "FAIL",
+        "audio_zero_clipping": "PASS",
+        "audio_no_midword_cutoff": "PASS",
+        "asr_wer_lt_5pct": "FAIL",
+        "unicode_nfc_and_srt_parity": "PASS"
+      },
+      "audio_score_1_to_10": 4.0
+    }
+  }
+}

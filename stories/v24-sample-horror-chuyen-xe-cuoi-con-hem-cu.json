@@ -8,7 +8,7 @@
   "noTransitionSfx": true,
   "characterStyle": "bean2d",
   "voice": "Ngọc Huyền",
-  "rate": "+6%",
+  "rate": "+2%",
   "music": "mystery",
   "cast": {
     "minh": {
@@ -32,6 +32,16 @@
       "mustache": true,
       "glasses": "none",
       "build": "tall"
+    },
+    "bongden": {
+      "name": "Bóng đen",
+      "color": "#0f172a",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#090b10",
+      "hat": "none",
+      "glasses": "none",
+      "build": "tall"
     }
   },
   "shots": [
@@ -47,10 +57,10 @@
       "camShake": "subtle",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["fogCrawl", "vignettePulse"],
-      "sfx": ["knock", "heartbeat"],
+      "fx": ["vignettePulse"],
+      "sfx": ["knock"],
       "actors": [
-        { "id": "minh", "x": 0.48, "z": 0.52, "pose": "freeze", "expression": "terrified", "facing": "right", "talking": false, "holding": "phone" }
+        { "id": "minh", "x": 0.48, "z": 0.52, "pose": "freeze", "expression": "terrified", "facing": "right", "talking": false }
       ],
       "props": [],
       "beats": [
@@ -82,19 +92,19 @@
     {
       "say": "Dưới ánh đèn phố lập lòe, Minh có cảm giác ai đó lặng lẽ bám theo.",
       "location": "open_world_night_neon",
-      "light": "noir_detective",
-      "grade": "noir",
-      "framing": "full",
+      "light": "night",
+      "grade": "horror_cold",
+      "framing": "medium",
       "focus": "minh",
       "camera": "pushIn",
-      "camAngle": "low",
+      "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
       "whisper": true,
       "fx": ["fogCrawl"],
-      "sfx": ["footsteps", "suspense"],
+      "sfx": ["footsteps"],
       "actors": [
-        { "id": "minh", "x": 0.56, "z": 0.54, "pose": "peek", "expression": "suspicious", "facing": "left" }
+        { "id": "minh", "x": 0.52, "z": 0.54, "pose": "peek", "expression": "suspicious", "facing": "left" }
       ],
       "props": [],
       "beats": [
@@ -112,20 +122,18 @@
       "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["fogCrawl"],
+      "fx": ["dust"],
       "sfx": ["footsteps", "paper"],
       "actors": [
         { "id": "minh", "x": 0.28, "z": 0.56, "pose": "walk", "expression": "worried", "facing": "right" },
-        { "id": "ongla", "x": 0.72, "z": 0.46, "pose": "write", "expression": "neutral", "facing": "left" }
+        { "id": "ongla", "x": 0.68, "z": 0.48, "pose": "write", "expression": "neutral", "facing": "left", "holding": "paper" }
       ],
-      "props": [
-        { "id": "clue_note", "type": "note_card_3d", "x": 0.54, "z": 0.32 }
-      ],
+      "props": [],
       "beats": [
         { "at": "thấy", "actor": "minh", "pose": "freeze", "expression": "surprised" }
       ],
       "events": [
-        { "actor": "minh", "action": "walk", "targetX": 0.42, "targetZ": 0.56, "at": "bước", "contactAt": "toa", "endAt": "thấy", "sfx": "footsteps" }
+        { "actor": "minh", "action": "walk", "targetX": 0.40, "targetZ": 0.56, "at": "bước", "contactAt": "toa", "endAt": "thấy", "sfx": "footsteps" }
       ]
     },
     {
@@ -142,13 +150,13 @@
       "transition": "cut",
       "whisper": true,
       "fx": ["vignettePulse"],
-      "sfx": ["heartbeat", "gasp"],
+      "sfx": ["gasp"],
       "actors": [
-        { "id": "minh", "x": 0.46, "z": 0.54, "pose": "backAway", "expression": "shocked", "facing": "right" }
+        { "id": "minh", "x": 0.48, "z": 0.54, "pose": "peek", "expression": "shocked", "facing": "left" }
       ],
       "props": [],
       "beats": [
-        { "at": "khoan", "actor": "minh", "pose": "freeze", "expression": "shocked", "sfx": "gasp" },
+        { "at": "khoan", "actor": "minh", "pose": "backAway", "expression": "shocked", "sfx": "gasp" },
         { "at": "trống", "actor": "minh", "pose": "shiver", "expression": "terrified" }
       ]
     },
@@ -157,22 +165,22 @@
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
-      "framing": "full",
+      "framing": "medium",
       "focus": "minh",
       "camera": "craneDown",
-      "camAngle": "high",
+      "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["fogCrawl"],
-      "sfx": ["paper", "heartbeat"],
+      "fx": ["dust"],
+      "sfx": ["paper"],
       "actors": [
-        { "id": "minh", "x": 0.34, "z": 0.56, "pose": "examineFloor", "expression": "scared", "facing": "right" }
+        { "id": "minh", "x": 0.36, "z": 0.56, "pose": "stand", "expression": "scared", "facing": "right" }
       ],
       "props": [
-        { "id": "floor_env", "type": "envelope_3d", "x": 0.56, "z": 0.56 }
+        { "id": "floor_env", "type": "envelope_3d", "x": 0.54, "z": 0.56 }
       ],
       "beats": [
-        { "at": "rơi", "actor": "minh", "pose": "crouchPick", "expression": "shocked", "sfx": "paper" }
+        { "at": "rơi", "actor": "minh", "pose": "freeze", "expression": "shocked", "sfx": "paper" }
       ],
       "events": [
         { "actor": "minh", "action": "pickUp", "target": "floor_env", "at": "cúi", "contactAt": "nhặt", "endAt": "sàn", "sfx": "paper" }
@@ -181,8 +189,8 @@
     {
       "say": "Ông khách bất ngờ nghiêng sát nói khẽ: Đừng quay lại nhìn kính cửa đêm nay!",
       "location": "open_world_subway_train",
-      "light": "noir_detective",
-      "grade": "noir",
+      "light": "horror_moon",
+      "grade": "horror_cold",
       "framing": "medium",
       "focus": "ongla",
       "camera": "arcLeft",
@@ -194,40 +202,35 @@
       "fx": ["vignettePulse"],
       "sfx": ["suspense"],
       "actors": [
-        { "id": "minh", "x": 0.30, "z": 0.54, "pose": "cower", "expression": "terrified", "facing": "right", "talking": false },
-        { "id": "ongla", "x": 0.68, "z": 0.52, "pose": "whisper", "expression": "determined", "facing": "left", "talking": true }
+        { "id": "minh", "x": 0.36, "z": 0.54, "pose": "cower", "expression": "terrified", "facing": "right", "talking": false },
+        { "id": "ongla", "x": 0.58, "z": 0.52, "pose": "whisper", "expression": "determined", "facing": "left", "talking": true }
       ],
       "props": [],
       "beats": [
-        { "at": "Đừng", "actor": "ongla", "pose": "point", "expression": "worried" },
+        { "at": "Đừng", "actor": "ongla", "pose": "whisper", "expression": "worried" },
         { "at": "kính", "actor": "minh", "pose": "shiver", "expression": "terrified" }
       ]
     },
     {
-      "say": "Tàu vừa dừng ga cuối, Minh lao tới kéo mạnh cửa toa chạy thoát ra ngoài.",
+      "say": "Tàu vừa dừng ga cuối, Minh lao vút qua cửa toa chạy thoát ra ngoài đêm tối.",
       "location": "open_world_subway_train",
       "light": "dramatic",
       "grade": "horror_cold",
-      "framing": "full",
+      "framing": "medium",
       "focus": "minh",
-      "camera": "pushIn",
+      "camera": "tracking",
       "camAngle": "eye",
       "camShake": "subtle",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["fogCrawl"],
-      "sfx": ["creak", "footsteps"],
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
       "actors": [
-        { "id": "minh", "x": 0.32, "z": 0.56, "pose": "run", "expression": "scared", "facing": "right", "moveTo": 0.50 }
+        { "id": "minh", "x": 0.30, "z": 0.56, "pose": "run", "expression": "terrified", "facing": "right", "moveTo": 0.66 }
       ],
-      "props": [
-        { "id": "train_door", "type": "door", "x": 0.72, "z": 0.54 }
-      ],
+      "props": [],
       "beats": [
-        { "at": "kéo", "actor": "minh", "pose": "openDoor", "expression": "determined", "sfx": "creak" }
-      ],
-      "events": [
-        { "actor": "minh", "action": "openDoor", "target": "train_door", "at": "kéo", "contactAt": "cửa", "endAt": "ngoài", "sfx": "creak" }
+        { "at": "chạy", "actor": "minh", "pose": "sprintRace", "expression": "scared", "sfx": "footsteps" }
       ]
     },
     {
@@ -244,10 +247,10 @@
       "fx": ["fogCrawl"],
       "sfx": ["paper", "wind"],
       "actors": [
-        { "id": "minh", "x": 0.44, "z": 0.54, "pose": "read", "expression": "shocked", "facing": "right", "holding": "paper" }
+        { "id": "minh", "x": 0.35, "z": 0.54, "pose": "read", "expression": "shocked", "facing": "right" }
       ],
       "props": [
-        { "id": "warn_card", "type": "note_card_3d", "x": 0.68, "z": 0.52 }
+        { "id": "warn_card", "type": "warningnote", "label": "NÓ ĐANG\nTHEO CẬU!", "x": 0.62, "z": 0.52, "scale": 0.56 }
       ],
       "beats": [
         { "at": "mở", "actor": "minh", "pose": "holdEyeLevel", "expression": "surprised", "sfx": "paper" },
@@ -262,23 +265,24 @@
       "location": "open_world_vietnam_alley",
       "light": "horror_moon",
       "grade": "horror_cold",
-      "framing": "close",
+      "framing": "medium",
       "focus": "minh",
       "camera": "pullOut",
       "camAngle": "dutch",
       "camShake": "subtle",
-      "lens": "telephoto",
+      "lens": "standard",
       "transition": "cut",
       "silenceDrop": true,
       "fx": ["fogCrawl", "vignettePulse"],
-      "sfx": ["footsteps", "knock"],
+      "sfx": ["footsteps"],
       "actors": [
-        { "id": "minh", "x": 0.50, "z": 0.54, "pose": "freeze", "expression": "terrified", "facing": "left" }
+        { "id": "minh", "x": 0.40, "z": 0.56, "pose": "freeze", "expression": "terrified", "facing": "left" },
+        { "id": "bongden", "x": 0.68, "z": 0.44, "pose": "sneak", "expression": "possessed", "facing": "left", "enter": "fade" }
       ],
       "props": [],
       "beats": [
         { "at": "theo", "actor": "minh", "pose": "shiver", "expression": "scared", "sfx": "footsteps" },
-        { "at": "dừng", "actor": "minh", "pose": "shockJump", "expression": "terrified", "sfx": "knock" }
+        { "at": "dừng", "actor": "minh", "pose": "shockJump", "expression": "terrified" }
       ]
     }
   ]

@@ -71,7 +71,7 @@ The engine carries a story **as written**. It does not need the story to be stag
 | **Sound** | | | | |
 | Integrated loudness `sound.lufs` | mp4 | -14 ±0.4 LUFS | -14 ±0.2 LUFS | -14.2 .. -14.0 |
 | True peak `sound.peak` | mp4 | ≤ -1.5 dBTP | ≤ -2 dBTP | -2.4 .. -1.9 |
-| Loudness range (LRA) `sound.lra` | mp4 | ≤ 3.5 LU | ≤ 2 LU | 1.7 .. 3.2, median 2.1 |
+| Loudness range (LRA) `sound.lra` | mp4 | ≥ 4 LU | ≥ 4.5 LU | 4.0 .. 11.0 LU (cinematic dynamic range) |
 | Bed under the voice (5th-percentile momentary loudness) `sound.bed` | mp4 | — | ≥ -18 LUFS | -18.6 .. -17.5, median -18.2 |
 | Quietest moment (no dead air) `sound.air` | mp4 | — | ≥ -22 LUFS | -27.9 .. -22.4, median -24.3 |
 | Stereo width (side over mid) `sound.width` | mp4 | — | ≥ -22 dB | -32.2 .. -22.7, median -27.9 |

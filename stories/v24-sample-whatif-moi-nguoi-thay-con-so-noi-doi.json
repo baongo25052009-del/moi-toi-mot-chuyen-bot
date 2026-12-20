@@ -8,7 +8,7 @@
   "noTransitionSfx": true,
   "characterStyle": "bean2d",
   "voice": "Ngọc Huyền",
-  "rate": "+6%",
+  "rate": "+2%",
   "music": "curious",
   "cast": {
     "nam": {
@@ -51,21 +51,21 @@
       "location": "open_world_cafe",
       "light": "diorama_warm",
       "grade": "warm",
-      "framing": "medium",
+      "framing": "close",
       "focus": "nam",
       "camera": "pushIn",
       "camAngle": "eye",
       "camShake": "impact",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["exclaim", "sweat"],
+      "fx": ["redSiren", "sweat"],
       "sfx": ["gasp", "whoosh"],
       "actors": [
-        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phone", "expression": "shocked", "facing": "right", "talking": true }
+        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phone", "expression": "shocked", "facing": "right", "talking": true, "holding": "phone" }
       ],
       "props": [
-        { "id": "cafe_desk", "type": "coffee_table", "x": 0.72, "z": 0.54 },
-        { "id": "cafe_mug", "type": "ceramic_mug_3d", "x": 0.72, "z": 0.34 }
+        { "id": "cafe_desk", "type": "coffee_table", "x": 0.74, "z": 0.52 },
+        { "id": "cafe_mug", "type": "ceramic_mug_3d", "x": 0.74, "z": 0.34 }
       ],
       "beats": [
         { "at": "nói", "actor": "nam", "pose": "shockJump", "expression": "shocked", "sfx": "gasp" },
@@ -106,11 +106,11 @@
       "transition": "cut",
       "quote": "ongba",
       "voiceOverride": "Thiện Minh",
-      "fx": ["dust"],
+      "fx": ["redSiren", "dust"],
       "sfx": ["crowd"],
       "actors": [
-        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "inspect", "expression": "suspicious", "facing": "right", "talking": false },
-        { "id": "ongba", "x": 0.72, "z": 0.54, "pose": "hero", "expression": "smug", "facing": "left", "talking": true }
+        { "id": "nam", "x": 0.32, "z": 0.54, "pose": "inspect", "expression": "suspicious", "facing": "right", "talking": false },
+        { "id": "ongba", "x": 0.66, "z": 0.54, "pose": "hero", "expression": "smug", "facing": "left", "talking": true }
       ],
       "props": [
         { "id": "market_box", "type": "crate", "x": 0.48, "z": 0.34 }
@@ -124,23 +124,23 @@
       "location": "open_world_comedy_market",
       "light": "day",
       "grade": "warm",
-      "framing": "medium",
+      "framing": "full",
       "focus": "ongba",
       "camera": "pushIn",
-      "camAngle": "low",
+      "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["sweat", "exclaim"],
+      "fx": ["redSiren", "sweat"],
       "sfx": ["gasp", "paper"],
       "actors": [
-        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "laughBelly", "expression": "laugh", "facing": "right" },
-        { "id": "ongba", "x": 0.70, "z": 0.54, "pose": "crouchPick", "expression": "sweatSmile", "facing": "left" }
+        { "id": "nam", "x": 0.39, "z": 0.54, "pose": "laughBelly", "expression": "laugh", "facing": "right" },
+        { "id": "ongba", "x": 0.64, "z": 0.54, "pose": "stand", "expression": "sweatSmile", "facing": "left" }
       ],
       "props": [
-        { "id": "market_money", "type": "envelope_3d", "x": 0.50, "z": 0.56 }
+        { "id": "market_money", "type": "envelope_3d", "x": 0.48, "z": 0.56 }
       ],
       "beats": [
-        { "at": "giật", "actor": "ongba", "pose": "slapForehead", "expression": "shocked" }
+        { "at": "giật", "actor": "ongba", "pose": "shockJump", "expression": "shocked" }
       ],
       "events": [
         { "actor": "ongba", "action": "pickUp", "target": "market_money", "at": "đánh", "contactAt": "tiền", "endAt": "đất", "sfx": "paper" }
@@ -181,17 +181,15 @@
       "fx": ["dust"],
       "sfx": ["footsteps", "paper"],
       "actors": [
-        { "id": "nam", "x": 0.24, "z": 0.56, "pose": "run", "expression": "worried", "facing": "right" },
-        { "id": "sep", "x": 0.72, "z": 0.50, "pose": "holdUp", "expression": "smug", "facing": "left", "talking": true }
+        { "id": "nam", "x": 0.28, "z": 0.56, "pose": "run", "expression": "worried", "facing": "right" },
+        { "id": "sep", "x": 0.68, "z": 0.50, "pose": "holdUp", "expression": "smug", "facing": "left", "talking": true, "holding": "letter" }
       ],
-      "props": [
-        { "id": "bonus_env", "type": "envelope_3d", "x": 0.56, "z": 0.36 }
-      ],
+      "props": [],
       "beats": [
         { "at": "hứa", "actor": "sep", "pose": "talk", "expression": "grin" }
       ],
       "events": [
-        { "actor": "nam", "action": "walk", "targetX": 0.40, "targetZ": 0.56, "at": "chạy", "contactAt": "phòng", "endAt": "lớn", "sfx": "footsteps" }
+        { "actor": "nam", "action": "walk", "targetX": 0.42, "targetZ": 0.56, "at": "chạy", "contactAt": "phòng", "endAt": "lớn", "sfx": "footsteps" }
       ]
     },
     {
@@ -210,8 +208,8 @@
       "fx": [],
       "sfx": ["paper"],
       "actors": [
-        { "id": "nam", "x": 0.30, "z": 0.54, "pose": "crossed", "expression": "suspicious", "facing": "right", "talking": false },
-        { "id": "sep", "x": 0.70, "z": 0.54, "pose": "handOver", "expression": "smug", "facing": "left", "talking": true }
+        { "id": "nam", "x": 0.32, "z": 0.54, "pose": "crossed", "expression": "suspicious", "facing": "right", "talking": false },
+        { "id": "sep", "x": 0.68, "z": 0.54, "pose": "handOver", "expression": "smug", "facing": "left", "talking": true }
       ],
       "props": [
         { "id": "contract_env", "type": "envelope_3d", "x": 0.50, "z": 0.54 }
@@ -238,11 +236,11 @@
       "fx": ["exclaim"],
       "sfx": ["whoosh"],
       "actors": [
-        { "id": "nam", "x": 0.28, "z": 0.54, "pose": "pressButton", "expression": "determined", "facing": "right", "talking": true },
-        { "id": "sep", "x": 0.72, "z": 0.52, "pose": "freeze", "expression": "surprised", "facing": "left", "talking": false }
+        { "id": "nam", "x": 0.32, "z": 0.54, "pose": "pressButton", "expression": "determined", "facing": "right", "talking": true },
+        { "id": "sep", "x": 0.68, "z": 0.52, "pose": "freeze", "expression": "surprised", "facing": "left", "talking": false }
       ],
       "props": [
-        { "id": "rec_btn", "type": "mystery_button_3d", "x": 0.50, "z": 0.50, "scale": 0.68 }
+        { "id": "rec_btn", "type": "mystery_button_3d", "x": 0.48, "z": 0.50, "scale": 0.68 }
       ],
       "beats": [
         { "at": "hỏi", "actor": "nam", "pose": "accuse", "expression": "smug" },
@@ -279,19 +277,19 @@
       "location": "open_world_cafe",
       "light": "diorama_warm",
       "grade": "warm",
-      "framing": "medium",
+      "framing": "close",
       "focus": "nam",
       "camera": "pullOut",
       "camAngle": "eye",
       "lens": "standard",
       "transition": "cut",
-      "fx": ["sweat", "comicBam"],
-      "sfx": ["gasp", "whoosh"],
+      "fx": ["redSiren", "sweat", "comicBam"],
+      "sfx": ["gasp"],
       "actors": [
-        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phoneLook", "expression": "sweatSmile", "facing": "right", "talking": true }
+        { "id": "nam", "x": 0.48, "z": 0.54, "pose": "phoneLook", "expression": "sweatSmile", "facing": "right", "talking": true, "holding": "phone" }
       ],
       "props": [
-        { "id": "loop_desk", "type": "coffee_table", "x": 0.72, "z": 0.54 }
+        { "id": "loop_desk", "type": "coffee_table", "x": 0.74, "z": 0.52 }
       ],
       "beats": [
         { "at": "Nam", "actor": "nam", "pose": "slapForehead", "expression": "shocked", "sfx": "gasp" },

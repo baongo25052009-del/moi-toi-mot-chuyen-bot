@@ -1,0 +1,271 @@
+{
+  "title": "Sẽ Ra Sao Nếu Nói Một Câu Bị Trừ Mười Nghìn? #shorts",
+  "seriesTag": "Sẽ Ra Sao Nếu #02",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "characterStyle": "bean2d",
+  "voice": "Ngọc Huyền",
+  "rate": "+2%",
+  "music": "curious",
+  "cast": {
+    "tit": {
+      "name": "Tít",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "glasses": "none",
+      "build": "normal"
+    },
+    "may": {
+      "name": "Mây",
+      "color": "#059669",
+      "outfit": "sweater",
+      "hair": "ponytail",
+      "hairColor": "#3b1d0e",
+      "hat": "none",
+      "glasses": "round",
+      "lashes": true,
+      "build": "normal"
+    },
+    "thay": {
+      "name": "Thầy Hùng",
+      "color": "#92400e",
+      "outfit": "suit",
+      "hair": "parted",
+      "hairColor": "#334155",
+      "hat": "none",
+      "mustache": true,
+      "glasses": "square",
+      "build": "tall"
+    }
+  },
+  "shots": [
+    {
+      "say": "Tít vừa buột miệng chào một câu, đồng hồ trên bảng lập tức trừ mất mười nghìn!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "close",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "camShake": "impact",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["redSiren", "sweat"],
+      "sfx": ["gasp", "whoosh"],
+      "actors": [
+        { "id": "tit", "x": 0.48, "z": 0.54, "pose": "jawDrop", "expression": "shocked", "facing": "right", "talking": true }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "lập", "actor": "tit", "pose": "shockJump", "expression": "shocked", "sfx": "gasp" },
+        { "at": "nghìn", "actor": "tit", "pose": "slapForehead", "expression": "sweatSmile" }
+      ]
+    },
+    {
+      "say": "Sáng nay trường học áp dụng luật mới: ai nói một câu mất ngay mười nghìn đồng!",
+      "location": "open_world_park",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "tit",
+      "camera": "craneDown",
+      "camAngle": "high",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["crowd"],
+      "actors": [
+        { "id": "tit", "x": 0.34, "z": 0.56, "pose": "walk", "expression": "worried", "facing": "right", "moveTo": 0.62 }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "luật", "actor": "tit", "pose": "pointUp", "expression": "surprised" }
+      ]
+    },
+    {
+      "say": "Ngoài hành lang, Mây bình tĩnh giơ tờ giấy cảnh báo khiến Tít vội im bặt.",
+      "location": "open_world_school_corridor",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "may",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["paper"],
+      "actors": [
+        { "id": "tit", "x": 0.32, "z": 0.54, "pose": "freeze", "expression": "surprised", "facing": "right" },
+        { "id": "may", "x": 0.66, "z": 0.54, "pose": "holdEyeLevel", "expression": "cool", "facing": "left" }
+      ],
+      "props": [
+        { "id": "rule_note", "type": "warningnote", "label": "IM LẶNG\nKẺO MẤT TIỀN!", "x": 0.52, "z": 0.52, "scale": 0.72 }
+      ],
+      "beats": [
+        { "at": "giấy", "actor": "tit", "pose": "shiver", "expression": "sweatSmile" }
+      ],
+      "events": [
+        { "actor": "may", "action": "liftToEye", "target": "rule_note", "at": "giơ", "contactAt": "giấy", "endAt": "bặt", "sfx": "paper" }
+      ]
+    },
+    {
+      "say": "Tít lỡ đánh rơi chiếc chìa khóa xuống sàn rồi vội cúi xuống nhặt trong im lặng.",
+      "location": "open_world_school_corridor",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["sweat"],
+      "sfx": ["footsteps"],
+      "actors": [
+        { "id": "tit", "x": 0.36, "z": 0.56, "pose": "stand", "expression": "worried", "facing": "right" }
+      ],
+      "props": [
+        { "id": "dropped_key", "type": "key_3d", "x": 0.54, "z": 0.56 }
+      ],
+      "beats": [
+        { "at": "rơi", "actor": "tit", "pose": "freeze", "expression": "surprised" }
+      ],
+      "events": [
+        { "actor": "tit", "action": "pickUp", "target": "dropped_key", "at": "cúi", "contactAt": "nhặt", "endAt": "lặng" }
+      ]
+    },
+    {
+      "say": "Nhưng khoan — đúng lúc sắp hết giờ học, Thầy Hùng bất ngờ gọi thẳng tên Tít!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "telephoto",
+      "transition": "cut",
+      "fx": ["question"],
+      "sfx": ["whoosh"],
+      "actors": [
+        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "freeze", "expression": "shocked", "facing": "right" },
+        { "id": "thay", "x": 0.68, "z": 0.50, "pose": "point", "expression": "smirk", "facing": "left", "talking": true }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "Thầy", "actor": "tit", "pose": "shiver", "expression": "worried" },
+        { "at": "tên", "actor": "tit", "pose": "shockJump", "expression": "shocked" }
+      ]
+    },
+    {
+      "say": "Thầy Hùng mỉm cười trao tờ đề kiểm tra: Em có muốn nhận giải nhất hôm nay không?",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "thay",
+      "camera": "arcLeft",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "quote": "thay",
+      "voiceOverride": "Thiện Minh",
+      "fx": [],
+      "sfx": ["paper"],
+      "actors": [
+        { "id": "tit", "x": 0.34, "z": 0.54, "pose": "stand", "expression": "suspicious", "facing": "right", "talking": false },
+        { "id": "thay", "x": 0.66, "z": 0.54, "pose": "handOver", "expression": "grin", "facing": "left", "talking": true }
+      ],
+      "props": [
+        { "id": "exam_env", "type": "envelope_3d", "x": 0.50, "z": 0.54 }
+      ],
+      "beats": [
+        { "at": "giải", "actor": "tit", "pose": "think", "expression": "determined" }
+      ],
+      "events": [
+        { "actor": "thay", "action": "handOver", "target": "exam_env", "triggerTarget": "actor:tit", "at": "trao", "contactAt": "đề", "endAt": "không", "sfx": "paper" }
+      ]
+    },
+    {
+      "say": "Tít không nói nửa lời, chỉ lặng lẽ ấn nút chuông trên bàn thay câu trả lời!",
+      "location": "open_world_classroom",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["exclaim"],
+      "sfx": ["whoosh"],
+      "actors": [
+        { "id": "tit", "x": 0.32, "z": 0.54, "pose": "pressButton", "expression": "genius", "facing": "right" },
+        { "id": "thay", "x": 0.68, "z": 0.52, "pose": "freeze", "expression": "surprised", "facing": "left" }
+      ],
+      "props": [
+        { "id": "bell_btn", "type": "mystery_button_3d", "x": 0.48, "z": 0.50, "scale": 0.68 }
+      ],
+      "beats": [
+        { "at": "lặng", "actor": "thay", "pose": "jawDrop", "expression": "surprised" },
+        { "at": "trả", "actor": "tit", "pose": "pointBrain", "expression": "smug" }
+      ],
+      "events": [
+        { "actor": "tit", "action": "pressButton", "target": "bell_btn", "at": "ấn", "contactAt": "nút", "endAt": "bàn" }
+      ]
+    },
+    {
+      "say": "Cả lớp im phăng phắc chờ còi hú, nhưng chiếc đèn đỏ trên đầu Tít hoàn toàn tắt ngấm!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "golden_anime",
+      "framing": "close",
+      "focus": "tit",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "telephoto",
+      "transition": "cut",
+      "silenceDrop": true,
+      "fx": ["sparkle"],
+      "sfx": ["gasp"],
+      "actors": [
+        { "id": "tit", "x": 0.50, "z": 0.52, "pose": "hero", "expression": "grin", "facing": "front" }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "nhưng", "actor": "tit", "pose": "cheer", "expression": "happy", "sfx": "gasp" },
+        { "at": "tắt", "actor": "tit", "pose": "pointUp", "expression": "grin" }
+      ]
+    },
+    {
+      "say": "Tít vừa thắng giải lớn liền vui quá hét lên cảm ơn — thế là lại bị trừ mười nghìn!",
+      "location": "open_world_classroom",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "framing": "close",
+      "focus": "tit",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["redSiren", "sweat", "comicBam"],
+      "sfx": ["gasp"],
+      "actors": [
+        { "id": "tit", "x": 0.48, "z": 0.54, "pose": "cheer", "expression": "happy", "facing": "right", "talking": true }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "cảm", "actor": "tit", "pose": "slapForehead", "expression": "shocked", "sfx": "gasp" },
+        { "at": "nghìn", "actor": "tit", "pose": "shockJump", "expression": "sweatSmile" }
+      ]
+    }
+  ]
+}

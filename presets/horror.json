@@ -1,0 +1,31 @@
+{
+  "series": "horror",
+  "seriesTagPrefix": "Đêm Khuya",
+  "format": "9:16",
+  "characterStyle": "bean2d",
+  "voice": "Ngọc Huyền",
+  "secondaryVoices": ["Thiện Minh", "Quỳnh Anh"],
+  "rate": "+2%",
+  "music": "mystery",
+  "defaultLight": "horror_moon",
+  "defaultGrade": "horror_cold",
+  "burnCaptions": true,
+  "loopBack": true,
+  "silenceDropBeforeTwist": true,
+  "silenceDropSec": 0.68,
+  "audioMix": {
+    "musicUnderVoiceDb": -14.5,
+    "musicGapDb": -6.5,
+    "ambienceUnderVoiceDb": -20.0,
+    "sfxScale": 0.65,
+    "targetLufs": -14.0,
+    "targetPeakDbtp": -1.8,
+    "minLraLu": 4.2
+  },
+  "captionStyle": {
+    "activeColor": "#ffe600",
+    "shockColor": "#ff4d5e",
+    "maxCharsPerChunk": 24,
+    "maxLines": 2
+  }
+}

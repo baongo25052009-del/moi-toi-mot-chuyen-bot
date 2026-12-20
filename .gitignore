@@ -2,7 +2,8 @@
 state/youtube-oauth.json*
 state/client_secret*
 state/*.bak
-state/render.lock
+state/*.lock
+state/logs/
 state/quota.json*
 state/direct-upload-*.json
 *.bak
@@ -29,3 +30,8 @@ verify-stills-*/
 1047/
 *.tmp
 *.log
+
+# Large binary QA inspection crops (keep markdown reports tracked)
+qa-reports/**/*.png
+qa-reports/**/*.jpg
+qa-reports/**/*.wav
