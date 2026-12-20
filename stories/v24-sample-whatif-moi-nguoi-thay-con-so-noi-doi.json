@@ -86,7 +86,8 @@
       ],
       "props": [],
       "beats": [
-        { "at": "luật", "actor": "nam", "pose": "think", "expression": "surprised" }
+        { "at": "luật", "actor": "nam", "pose": "think", "expression": "surprised" },
+        { "at": "đèn", "actor": "nam", "pose": "pointUp", "expression": "shocked" }
       ]
     },
     {
@@ -360,6 +361,7 @@
       ],
       "props": [],
       "beats": [
+        { "at": "phần", "actor": "nam", "pose": "pointUp", "expression": "happy" },
         { "at": "nhắn", "actor": "nam", "pose": "jawDrop", "expression": "shocked" },
         { "at": "phút", "actor": "nam", "pose": "slapForehead", "expression": "sweatSmile" }
       ]
