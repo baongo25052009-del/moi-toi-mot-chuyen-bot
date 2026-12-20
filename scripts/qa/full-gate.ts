@@ -81,6 +81,8 @@ NUM_MAP = {
 def norm_words(s):
     s = unicodedata.normalize("NFC", s.lower())
     s = re.sub(r"(?<!\\w)100%", " trăm phần trăm ", s)
+    s = re.sub(r"(?<!\\w)10[.,]000(?!\\w)", " mười nghìn ", s)
+    s = re.sub(r"(?<!\\w)100[.,]000(?!\\w)", " một trăm nghìn ", s)
     s = re.sub(r"%", " phần trăm ", s)
     for k, v in NUM_MAP.items():
         s = re.sub(r"\\b" + re.escape(k) + r"\\b", v, s)

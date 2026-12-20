@@ -51,3 +51,10 @@ Ghi lại từ vòng kiểm định độc lập **QA-Hình + QA-Âm** và chu k
     - Dự phòng 5 tầng 0 đồng: `Gemini Free → Groq Free → OpenRouter :free → Ollama local → script-bank-100`.
     - Kiểm định chất lượng tự động fail-closed ngay trong agent: `quality-gate.ts` + `full-gate.ts` (Codec + Loudness + Silence + NFC/Compound Captions + Offline Whisper VI ASR) + `visual-pixel-qa.ts` (CPU bắt khung tối đen, sương mù bệt, đứng hình, mất chữ cuối + optional Gemini Free Vision).
     - Chống GitHub tắt cron sau 60 ngày bằng `.github/workflows/forever-keepalive.yml`; tiết kiệm ~300+ phút CI/tháng bằng bước lọc không cài `npm ci` khi không có bình luận chờ trong `post-publish-engagement.yml`; hỗ trợ chạy không giới hạn phút trên máy cá nhân / Oracle Free VM qua `scripts/autopilot/install-local-forever.sh`.
+12. **Cấm auto-`establish` trên cảnh cao trào `silenceDrop` (`src/timeline.ts`):**
+    - Nếu bộ lập kế hoạch tự gắn `establish: true` vào cảnh twist có `silenceDrop`, máy quay sẽ lùi lên nóc nhà làm hỏng cao trào giây cuối. Đã bổ sung điểm phạt `+800` cho mọi cảnh `silenceDrop` (khóa bởi unit test).
+13. **Tăng tốc render 2.5× không giảm độ nét (`540p → 1080p` Lanczos+unsharp):**
+    - Render bằng `BEAN_CONCURRENCY=1 --scale=540p --upscale=1080p --chunk-frames=120` đạt `1.28–1.55s/frame` cục bộ và `~35 phút/Short` trên GitHub Actions (thay vì `2h35p`), giữ `0 soft frames`, đủ chạy ~55 tập Full HD/tháng trong 2.000 phút miễn phí repo Private.
+14. **Chống nhàm chán lặp lại code & cảnh cũ bằng Tác Nhân R&D Tự Tiến Hóa (`evolution-agent.ts`):**
+    - Mọi thế giới 3D mới (`locations/auto_*.json`) phải vượt qua `LocationSchema.safeParse()` + `loadLibrary()` không lỗi trước khi giữ lại; mọi FX 2.5D TypeScript mới (`src/extensions/custom-fx.tsx`) bắt buộc vượt qua `npm run typecheck && npm test` (tối đa 3 vòng tự sửa, sai tự động rollback 100%). Video tải về từ kênh triệu view chỉ để trích xuất thông số nhịp cắt/màu CIELAB/LRA rồi **xóa ngay lập tức**, tuyệt đối không dùng tài sản bản quyền.
+

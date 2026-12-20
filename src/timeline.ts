@@ -188,7 +188,7 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
     const room = (SETUP.vastMin + SETUP.min) * FPS, firstWide = new Map<string, number>();
     for (const s of shots) if (s.index > 0 && hasBeans(s) && s.framing === "wide" && s.duration >= room && !firstWide.has(s.location!)) firstWide.set(s.location!, s.index);
     const rank = (s: ResolvedShot) =>
-      (roomy(s.location!) ? 0 : 1000) + (s.insert && s.insert.type !== "none" ? 400 : 0) + (s.index === 0 ? 200 : 0)
+      (roomy(s.location!) ? 0 : 1000) + (s.silenceDrop ? 800 : 0) + (s.insert && s.insert.type !== "none" ? 400 : 0) + (s.index === 0 ? 200 : 0)
       + ((s.events?.length ?? 0) > 0 ? 500 : 0)
       + (s.framing === "wide" ? 0 : s.framing === "full" ? 40 : 80) + (firstWide.get(s.location!) === s.index ? 0 : 20) - Math.min(19, s.duration / FPS)
       + (s.props.some((q) => q.label) ? 30 : 0); // a shot with a sign of the story in it is not the first choice: in a vast picture the sign is too small to read
