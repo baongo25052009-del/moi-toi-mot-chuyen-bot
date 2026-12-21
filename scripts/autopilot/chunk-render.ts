@@ -131,7 +131,7 @@ async function main() {
     const serveUrl = await bundleProject();
     const inputProps = timeline as unknown as Record<string, unknown>;
     const chromiumOptions = renderOptions(p.uses3d);
-    const composition = await selectComposition({ serveUrl, id: "Story", inputProps, chromiumOptions, browserExecutable });
+    const composition = await selectComposition({ serveUrl, id: "Story", inputProps, chromiumOptions, browserExecutable, timeoutInMilliseconds: 180_000 });
 
     const chunkFiles: string[] = [];
     let renderedThisRun = 0;
@@ -179,7 +179,7 @@ async function main() {
             browserExecutable,
             scale,
             crf: 18,
-            timeoutInMilliseconds: 150000,
+            timeoutInMilliseconds: 180000,
             concurrency: attemptConc,
             onProgress: ({ renderedFrames }) => {
               if (renderedFrames >= nextLogFrame || (renderedFrames === expected && nextLogFrame <= expected)) {

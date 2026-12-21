@@ -2,10 +2,8 @@ name: Daily 0-VND YouTube 3D Shorts Autopilot
 
 on:
   schedule:
-    # 24/24 off-peak schedule every 3 hours (00:19, 03:19, 06:19, 09:19, 12:19, 15:19, 18:19, 21:19 UTC
-    # = 07:19, 10:19, 13:19, 16:19, 19:19, 22:19, 01:19, 04:19 Vietnam time GMT+7).
-    # Non-zero minute (:19) avoids GitHub Actions top-of-the-hour cron drops and re-registers under current owner.
-    - cron: "19 0,3,6,9,12,15,18,21 * * *"
+    # 4 balanced daily slots (01:19, 07:19, 10:19, 16:19 UTC = 08:19, 14:19, 17:19, 23:19 VN) — saves 120 idle CI min/mo!
+    - cron: "19 1,7,10,16 * * *"
   workflow_dispatch:
     inputs:
       genre:

@@ -330,6 +330,17 @@ async function main() {
     process.exit(75);
   }
 
+  if (job.publishAt) {
+    const parsedTs = Date.parse(job.publishAt);
+    const minFutureMs = Date.now() + 20 * 60 * 1000;
+    if (Number.isFinite(parsedTs) && parsedTs < minFutureMs) {
+      const bumped = new Date(Date.now() + 25 * 60 * 1000);
+      bumped.setSeconds(0, 0);
+      console.warn(`⏰ publishAt (${job.publishAt}) fell within 20m of now after render -> bumping safely to ${bumped.toISOString()}`);
+      job.publishAt = bumped.toISOString();
+    }
+  }
+
   let receipt: DirectUploadReceipt;
   if (existing?.videoId) {
     console.log(`♻️ Resuming existing upload receipt for ${job.slug}: videoId=${existing.videoId}`);

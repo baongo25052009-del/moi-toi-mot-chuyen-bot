@@ -151,3 +151,28 @@ test("v28 #4: Character, HairShape, HatShape & Face render studio-grade v28 SVG 
   );
   assert.ok(!faceSvg.includes("NaN"), "Face SVG must contain zero NaN values");
 });
+
+test("v28 #5: All 3D locations, object references, and evolution-agent fallback seeds pass LocationSchema cleanly", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { LocationSchema } = await import("../src/location3d/schema");
+  const root = path.resolve(import.meta.dirname, "..");
+  const objs = JSON.parse(fs.readFileSync(path.join(root, "locations/_objects.json"), "utf8")) as Record<string, unknown>;
+  const validObjs = new Set(Object.keys(objs));
+  const locFiles = fs.readdirSync(path.join(root, "locations")).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+  assert.ok(locFiles.length >= 30, "expected >= 30 3D locations");
+  for (const f of locFiles) {
+    const raw = JSON.parse(fs.readFileSync(path.join(root, "locations", f), "utf8"));
+    const res = LocationSchema.safeParse(raw);
+    assert.equal(res.success, true, `LocationSchema failed for ${f}: ${res.success ? "" : res.error.message}`);
+    const checkParts = (parts: Array<{ use?: string }>) => {
+      for (const p of parts ?? []) {
+        if (p.use) assert.ok(validObjs.has(p.use), `Missing object "${p.use}" in ${f}`);
+      }
+    };
+    checkParts(raw.parts ?? []);
+  }
+  const evoSrc = fs.readFileSync(path.join(root, "scripts/autopilot/evolution-agent.ts"), "utf8");
+  assert.ok(!evoSrc.includes('pattern: "tile"'), 'evolution-agent fallback seed must use valid "tiles", never invalid "tile"');
+});
+

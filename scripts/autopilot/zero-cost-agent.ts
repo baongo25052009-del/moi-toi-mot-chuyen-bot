@@ -2168,7 +2168,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     ]),
   );
 
-  const coreTitle = raw.title.normalize("NFC").replace(/\s*#shorts\s*$/i, "").replace(/\s+/g, " ").trim().slice(0, 60).trim();
+  const coreTitle = clampTitle60(raw.title.normalize("NFC"));
   const title = `${coreTitle} #shorts`;
 
   const music = isMoody && raw.music === "upbeat" ? "tense" : raw.music;
@@ -3218,6 +3218,17 @@ async function main() {
     ]);
     console.warn(`   Lỗi cần tự sửa: ${[...failedIds].join(", ") || "quality-gate"}`);
 
+    // Always invalidate stale chunk progress & candidate MP4 so Round 2 genuinely rebuilds cleanly!
+    for (const stale of [
+      path.join(outDir, "render-progress.json"),
+      path.join(outDir, "chunk-state.json"),
+      path.join(outDir, "master.m4a"),
+      mp4Path,
+    ]) {
+      fs.rmSync(stale, { force: true });
+    }
+    fs.rmSync(path.join(outDir, "chunks"), { recursive: true, force: true });
+
     if (failedIds.has("asr.wer") || failedIds.has("asr.ending") || failedIds.has("audio.silence") || failedIds.has("audio.lra")) {
       for (const f of [
         path.join(REPO_ROOT, "public/voice", `${slug}.mp3`),
@@ -3230,10 +3241,8 @@ async function main() {
       ]) {
         fs.rmSync(f, { force: true });
       }
-      fs.rmSync(path.join(outDir, "chunks"), { recursive: true, force: true });
-      fs.rmSync(path.join(outDir, "chunk-state.json"), { force: true });
     }
-    if (failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed) {
+    if (failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
       story = StorySchema.parse({
         ...story,
         shots: story.shots.map((sh) => ({
@@ -3244,8 +3253,6 @@ async function main() {
         })),
       });
       story = autoHealStoryBoard(story, finalStoryPath, genre, true);
-      fs.rmSync(path.join(outDir, "chunks"), { recursive: true, force: true });
-      fs.rmSync(path.join(outDir, "chunk-state.json"), { force: true });
     }
   }
 

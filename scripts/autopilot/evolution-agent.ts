@@ -77,7 +77,7 @@ const BUILTIN_NEW_WORLD_SEEDS = [
     json: {
       name: "auto_rooftop_sunset_hanoi",
       sky: ["#4c3f7a", "#d97a6c", "#ffd18a"],
-      ground: { color: "#8c8278", pattern: "tile", tile: 1.4 },
+      ground: { color: "#8c8278", pattern: "tiles", tile: 1.4 },
       sun: { dir: [-4.0, 3.2, -9.0], strength: 2.6, color: "#ffcf8a", range: 20 },
       ambient: 1.1,
       fill: 0.55,
