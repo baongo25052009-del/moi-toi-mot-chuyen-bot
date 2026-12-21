@@ -15,7 +15,7 @@ import { measureAudio } from "./qa/metrics";
 import { root, type Prepared } from "./prepare";
 
 export const VOICE_LUFS = -18;
-export const UNDER_VOICE = { music: 14.5, musicGap: 8.0, ambience: 24.0 } as const;
+export const UNDER_VOICE = { music: 15.0, musicGap: 8.5, ambience: 28.0 } as const;
 const CHAIN_VERSION = "3";
 const CHAIN = [
   "highpass=f=80",                                  // clean low-end rumble

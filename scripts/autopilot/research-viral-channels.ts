@@ -23,6 +23,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ffmpegPath } from "../qa/ff";
+import { callGeminiGenerateContent } from "./gemini-free";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CHANNELS_PATH = path.join(REPO_ROOT, "presets", "reference-channels.json");
@@ -88,25 +89,18 @@ export async function callFreeLlmWaterfall(systemPrompt: string, userPrompt: str
   const ollamaUrl = process.env.OLLAMA_URL?.trim();
 
   if (geminiKey) {
-    for (const model of ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]) {
-      try {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.75 },
-          }),
-          signal: AbortSignal.timeout(60_000),
-        });
-        if (!resp.ok) continue;
-        const j = (await resp.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
-        const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-        if (txt.trim()) return { provider: `gemini-free:${model}`, text: txt };
-      } catch {
-        // try next free model
-      }
+    try {
+      const res = await callGeminiGenerateContent({
+        apiKey: geminiKey,
+        systemInstruction: systemPrompt,
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        responseMimeType: "application/json",
+        temperature: 0.75,
+        timeoutMs: 60_000,
+      });
+      return { provider: `gemini-free:${res.model}`, text: res.text };
+    } catch {
+      // fall through to next free provider
     }
   }
 

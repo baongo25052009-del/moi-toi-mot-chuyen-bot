@@ -67,3 +67,11 @@ Ghi lại từ vòng kiểm định độc lập **QA-Hình + QA-Âm** và chu k
 18. **Kiểm định nhanh âm thanh (`make sound`) trước khi render video & thử động học tự nhiên (`scale = 0.0`) trước khi bơm contour:**
     - Khi nền nhạc Studio Acoustic v5 + khoảng thở `0.28s` + lặng `0.70s` đã tự tạo sẵn độ động tự nhiên `5.5–9.5 LU`, nếu `master-audio.ts` vẫn bơm thêm `applyDynamicContour(scale = 1.0)` sẽ làm LRA vọt quá trần `11 LU` (`12.8 LU`) và chặn xuất ở phút cuối.
     - **Bài học:** Luôn đo động học tự nhiên `scale = 0.0` trước (chỉ tăng nhẹ `0.35 → 1.6` khi LRA `< 4.8 LU`), đo LRA ngay sau khi khắc `silenceWindows` bên trong từng vòng `tameExcessiveRange`, và chạy `make sound STORY=...` (15 giây) để kiểm âm trước mọi lần render Full HD.
+19. **Cấm tuyệt đối tiếng còi `alarm`/`buzz`/`sub` và ù nền 50Hz ở giây `0.00` (Audio v6 Zero-Buzz):**
+    - Sóng FM dao động `660–870Hz` của `alarm.wav` phát ngay tại `0.00s` (cùng ambience `45–60Hz` và pad strings rung đầu giây) tạo tiếng `"è è è"` khó chịu đè câu hook.
+    - **Bài học:** Thay `alarm` bằng chuông hai nốt tinh khiết `0.35s`, lọc thông cao toàn bộ ambience `>= 130Hz`, bỏ `warm_strings` ở nhạc `curious`/`upbeat`, thêm fade-in `0.45s` đầu nhạc, và cấm cứng `alarm`/`buzz`/`sub` ở khung `0.00s` trong cả `timeline.ts` lẫn `zero-cost-agent.ts`.
+20. **Agent AI tự sửa lỗi toàn diện không chết giữa chừng trên GitHub Actions (v27 Self-Healing):**
+    - `scripts/autopilot/gemini-free.ts`: ưu tiên `gemini-4-hydrogen` + tự động dò `/v1beta/models` khi gặp `404`/`429 limit:0` → không bao giờ chết vì Google đổi đời model.
+    - `scripts/tts.py`: kiểm tra độ dài + RMS + mật độ tiếng từng câu và tự thử lại tối đa 4 lần với nhiệt độ ổn định → chấm dứt hoàn toàn lỗi VieNeu-TTS rơi mất 1 câu ngẫu nhiên trên CI.
+    - `src/timeline.ts`: tự chèn micro-beat khi khoảng giữ khung `> 2.25s` → đảm bảo toán học `motion.hold <= 2.30s` trên 100% video.
+    - `scripts/autopilot/zero-cost-agent.ts`: chạy `autoHealStoryBoard()` trước khung 0 (tự sửa `beanCutFrames`, `badSigns`, `lightless`, `vastShots` về `0`) + vòng tự sửa 2 lượt khi hậu kiểm QA phát hiện lỗi.

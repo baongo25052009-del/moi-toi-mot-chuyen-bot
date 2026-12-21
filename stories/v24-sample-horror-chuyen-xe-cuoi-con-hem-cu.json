@@ -57,7 +57,7 @@
       "lens": "standard",
       "transition": "cut",
       "fx": ["vignettePulse"],
-      "sfx": ["knock"],
+      "sfx": [],
       "actors": [
         { "id": "minh", "x": 0.50, "z": 0.54, "pose": "freeze", "expression": "shocked", "facing": "right", "talking": false }
       ],

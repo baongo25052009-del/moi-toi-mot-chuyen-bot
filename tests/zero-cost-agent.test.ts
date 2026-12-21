@@ -164,4 +164,38 @@ test("v26 self-evolving 2.5D R&D agent & audio hygiene: presets valid, >=45s tar
   assert.equal(bannedHorrorSfx.length, 0, `Horror timeline must never spam cartoon/rustle SFX: ${JSON.stringify(bannedHorrorSfx)}`);
 });
 
+test("v27 zero-buzz opening, max-hold <=2.30s guard & Gemini 4 Hydrogen auto-discovery", async () => {
+  const root = path.resolve(import.meta.dirname, "..");
+  const { PRIORITY_GEMINI_MODELS } = await import("../scripts/autopilot/gemini-free");
+  const { sanitizeStoryForCleanShort } = await import("../scripts/autopilot/zero-cost-agent");
+  const { buildTimeline } = await import("../src/timeline");
+
+  assert.equal(PRIORITY_GEMINI_MODELS[0], "gemini-4-hydrogen");
+
+  for (const rel of [
+    "stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json",
+    "stories/v24-sample-horror-chuyen-xe-cuoi-con-hem-cu.json",
+    "stories/v25-regression-lop-hoc-phat-tien-neu-noi-chuyen.json",
+  ]) {
+    const raw = JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
+    const st = StorySchema.parse(raw);
+    const tl = buildTimeline(st, null, null, null);
+    const openingBuzz = tl.sfx.filter((c) => c.frame <= 6 && ["alarm", "buzz", "sub", "rumble", "engine"].includes(c.name));
+    assert.equal(openingBuzz.length, 0, `${rel} must have ZERO opening buzz/siren/sub at 0.00s: ${JSON.stringify(openingBuzz)}`);
+    for (const s of tl.shots) {
+      const marks = [...new Set([0, ...s.setups, ...s.beatsResolved.map((b) => b.frame), s.duration])].sort((a, b) => a - b);
+      let maxGap = 0;
+      for (let k = 1; k < marks.length; k++) maxGap = Math.max(maxGap, marks[k] - marks[k - 1]);
+      assert.ok(maxGap <= 72, `${rel} shot ${s.index} exceeded max visual hold (${(maxGap / 30).toFixed(2)}s > 2.40s)`);
+    }
+  }
+
+  // Sanitizer must strip buzzing alarm/buzz/sub from shot 0 of any AI-generated story
+  const rawW = JSON.parse(fs.readFileSync(path.join(root, "stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json"), "utf8"));
+  rawW.shots[0].sfx = ["alarm", "buzz", "sub"];
+  const cleanW = sanitizeStoryForCleanShort(StorySchema.parse(rawW));
+  assert.deepEqual(cleanW.shots[0].sfx, []);
+});
+
+
 

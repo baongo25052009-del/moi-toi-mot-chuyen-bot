@@ -162,8 +162,8 @@ def synthesize_vieneu(text: str, voice_name: str, rate: str, out_mp3: str, shot_
     shot_spans = []  # (clean_display_line, speech_start_sec, speech_end_sec)
     cursor_sec = 0.0
 
-    # Smooth, expressive VieNeu-TTS v3 Turbo sampling (eliminates erratic pitch jumps & slurred syllables)
-    infer_kwargs = dict(temperature=0.65, top_k=20, top_p=0.90, repetition_penalty=1.18)
+    # Smooth, expressive VieNeu-TTS v3 Turbo sampling + shot-level speech guard (auto-retries dropped/truncated shots!)
+    retry_temps = (0.58, 0.45, 0.35, 0.25)
 
     for idx, line in enumerate(lines):
         meta = shot_meta[idx] if idx < len(shot_meta) else {}
@@ -181,33 +181,60 @@ def synthesize_vieneu(text: str, voice_name: str, rate: str, out_mp3: str, shot_
         shot_voice = shot_voice or voice_name
         is_whisper = bool(meta.get("whisper", False))
 
-        # Use custom Ngọc Huyền 2.0 reference clip if configured and this shot uses the lead narrator
-        if clone_ref and shot_voice == "Ngọc Huyền":
-            wav = np.asarray(tts.infer(line, ref_audio=clone_ref, denoise=True, **infer_kwargs), dtype=np.float32).reshape(-1)
-        else:
-            wav = np.asarray(tts.infer(line, voice=shot_voice, **infer_kwargs), dtype=np.float32).reshape(-1)
+        display_line = EMOTION_TAG_RE.sub("", line).strip()
+        n_words = max(1, len(display_line.split()))
+        # Expected natural Vietnamese speech window (~0.23s/word): catches early-EOS dropped shots & hallucination loops
+        min_expected = max(0.65, n_words * 0.135)
+        max_expected = max(3.2, n_words * 0.48)
+        target_dur = n_words * 0.23
 
-        if wav.size == 0:
-            continue
+        def _trim_shot(arr):
+            if arr.size == 0:
+                return arr, 0.0, 0.0
+            abs_a = np.abs(arr)
+            pk = float(np.max(abs_a))
+            if pk <= 1e-4:
+                return arr, 0.0, arr.size / sr
+            thr = max(pk * 0.015, 0.0025)
+            nz_a = np.where(abs_a > thr)[0]
+            if nz_a.size == 0:
+                return arr, 0.0, arr.size / sr
+            pad_a = int(sr * 0.035)
+            lo_a = max(0, int(nz_a[0]) - pad_a)
+            hi_a = min(arr.size, int(nz_a[-1]) + pad_a)
+            cut = arr[lo_a:hi_a]
+            inz = np.where(np.abs(cut) > thr)[0]
+            s0 = (int(inz[0]) / sr) if inz.size else 0.0
+            s1 = (int(inz[-1]) / sr) if inz.size else (cut.size / sr)
+            return cut, s0, s1
 
-        # Trim excess leading/trailing silence (keep 35ms natural breath margin) so shots open crisply!
-        abs_w = np.abs(wav)
-        peak = float(np.max(abs_w)) if wav.size else 0.0
-        if peak > 1e-4:
-            thresh = max(peak * 0.015, 0.0025)
-            nz = np.where(abs_w > thresh)[0]
-            if nz.size > 0:
-                pad = int(sr * 0.035)
-                lo = max(0, int(nz[0]) - pad)
-                hi = min(wav.size, int(nz[-1]) + pad)
-                wav = wav[lo:hi]
-                inner_nz = np.where(np.abs(wav) > thresh)[0]
-                in_start = (int(inner_nz[0]) / sr) if inner_nz.size else 0.0
-                in_end = (int(inner_nz[-1]) / sr) if inner_nz.size else (wav.size / sr)
+        best = None  # (penalty, wav, in_start, in_end, dur)
+        for attempt, temp in enumerate(retry_temps):
+            infer_kwargs = dict(temperature=temp, top_k=20, top_p=0.90, repetition_penalty=1.18)
+            if clone_ref and shot_voice == "Ngọc Huyền":
+                cand = np.asarray(tts.infer(line, ref_audio=clone_ref, denoise=True, **infer_kwargs), dtype=np.float32).reshape(-1)
             else:
-                in_start, in_end = 0.0, wav.size / sr
-        else:
-            in_start, in_end = 0.0, wav.size / sr
+                cand = np.asarray(tts.infer(line, voice=shot_voice, **infer_kwargs), dtype=np.float32).reshape(-1)
+            if cand.size == 0:
+                continue
+            cut, s0, s1 = _trim_shot(cand)
+            dur = max(0.0, s1 - s0)
+            rms = float(np.sqrt(np.mean(cut ** 2))) if cut.size else 0.0
+            # Verify speech is present across the full span (not 70% dead silence with a click at the end)
+            active_ratio = float(np.mean(np.abs(cut) > max(float(np.max(np.abs(cut))) * 0.04, 0.004))) if cut.size else 0.0
+            ok = (min_expected <= dur <= max_expected) and (rms >= 0.008) and (active_ratio >= 0.28)
+            pen = abs(dur - target_dur) + (0.0 if ok else 50.0) + (0.0 if rms >= 0.008 else 25.0)
+            if best is None or pen < best[0]:
+                best = (pen, cut, s0, s1, dur)
+            if ok:
+                if attempt > 0:
+                    print(f"tts: shot #{idx} healed on retry {attempt} (dur={dur:.2f}s for {n_words} words, rms={rms:.3f})")
+                break
+            print(f"tts: shot #{idx} retry {attempt + 1}/{len(retry_temps)} (dur={dur:.2f}s vs expected {min_expected:.2f}..{max_expected:.2f}s, rms={rms:.3f}, active={active_ratio:.2f})")
+
+        if best is None:
+            continue
+        _, wav, in_start, in_end, _ = best
 
         if is_whisper:
             wav = _apply_whisper_intimacy(wav, sr)

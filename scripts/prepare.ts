@@ -14,7 +14,7 @@ import { loadLibrary } from "./location-lib";
 export const root = path.resolve(import.meta.dirname, "..");
 export const python = process.platform === "win32" ? "python" : "python3";
 /** Must equal VERSION in scripts/gen_audio_assets.py. A different stamp on disk means the sound library is rebuilt. */
-export const AUDIO_VERSION = "5";
+export const AUDIO_VERSION = "6";
 
 export type Prepared = {
   story: Story; slug: string; outDir: string; timeline: Timeline; uses3d: boolean;

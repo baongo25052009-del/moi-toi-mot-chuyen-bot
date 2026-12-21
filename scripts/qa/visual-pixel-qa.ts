@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { ffmpegPath } from "./ff";
+import { callGeminiGenerateContent } from "../autopilot/gemini-free";
 
 export type VisualCheck = {
   id: string;
@@ -141,44 +142,38 @@ async function runFreeGeminiVisionReview(sheetPath: string, title: string): Prom
     `Return ONLY valid JSON: {"scores":{"hook":0-10,"picture":0-10,"motion":0-10,"framing":0-10,"ending":0-10,"overall":0-10},"s1Defects":["..."],"summary":"1 concise sentence in Vietnamese"}.`,
   ].join("\n");
 
-  for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
-    try {
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: "image/png", data: imgB64 } },
-              ],
-            },
+  try {
+    const res = await callGeminiGenerateContent({
+      apiKey,
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { text: prompt },
+            { inline_data: { mime_type: "image/png", data: imgB64 } },
           ],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
-        }),
-        signal: AbortSignal.timeout(45_000),
-      });
-      if (!resp.ok) continue;
-      const data = (await resp.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
-      const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-      const first = text.indexOf("{");
-      const last = text.lastIndexOf("}");
-      if (first >= 0 && last > first) {
-        const parsed = JSON.parse(text.slice(first, last + 1)) as Omit<VisionReview, "provider">;
-        if (parsed?.scores && typeof parsed.scores.overall === "number") {
-          return {
-            provider: `gemini-free:${model}`,
-            scores: parsed.scores,
-            s1Defects: Array.isArray(parsed.s1Defects) ? parsed.s1Defects : [],
-            summary: String(parsed.summary ?? ""),
-          };
-        }
+        },
+      ],
+      responseMimeType: "application/json",
+      temperature: 0.2,
+      timeoutMs: 45_000,
+    });
+    const text = res.text;
+    const first = text.indexOf("{");
+    const last = text.lastIndexOf("}");
+    if (first >= 0 && last > first) {
+      const parsed = JSON.parse(text.slice(first, last + 1)) as Omit<VisionReview, "provider">;
+      if (parsed?.scores && typeof parsed.scores.overall === "number") {
+        return {
+          provider: `gemini-free:${res.model}`,
+          scores: parsed.scores,
+          s1Defects: Array.isArray(parsed.s1Defects) ? parsed.s1Defects : [],
+          summary: String(parsed.summary ?? ""),
+        };
       }
-    } catch {
-      // Optional free-tier enhancement; never blocks CPU pixel QA
     }
+  } catch {
+    // Optional free-tier enhancement; never blocks CPU pixel QA
   }
   return undefined;
 }

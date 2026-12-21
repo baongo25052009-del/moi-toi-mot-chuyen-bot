@@ -1,10 +1,10 @@
 """Synthesizes the engine's studio-grade royalty-free sound library: public/sfx/*.wav, public/music/*.wav, public/ambience/*.wav.
 
-v5 Studio Acoustic Overhaul (0-VND, 100% deterministic, zero third-party licensing):
+v6 Ultra-Clean Studio Acoustic Library (0-VND, 100% deterministic, ZERO buzzing/humming/sirens):
 - Real stereo hall reverb (parallel comb + allpass diffusion)
-- Warm acoustic physical-model instruments: Felt Piano, Bowed Warm Strings/Cello, Rosewood Marimba, Upright Bass
-- Smooth FFT-shaped Pink & Brown noise (ZERO harsh white-noise static hiss, ZERO 8-bit sawtooth/square chiptune buzz!)
-- Script-faithful organic Foley SFX (clean pulsing lie-detector `alarm`, hollow glass/wood `knock`, smooth breath `gasp`, warm `heartbeat`, wooden `door`/`creak`)
+- Clean percussive Felt Piano, Rosewood Marimba, Upright Bass & pure non-beating harmonic pads
+- High-passed (>=125Hz) airy room/world beds (ZERO 50Hz electrical hum, ZERO white-noise static hiss!)
+- Crisp studio notification `alarm` (clean double bell ping, ZERO oscillating "è-è-è" siren!), clean muted `buzz`, organic Foley SFX
 
 Drop your own files with the same names into public/sfx, public/music or public/ambience to override any of them.
 usage: python3 scripts/gen_audio_assets.py
@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX_DIR = os.path.join(ROOT, "public", "sfx")
 MUS_DIR = os.path.join(ROOT, "public", "music")
 AMB_DIR = os.path.join(ROOT, "public", "ambience")
-VERSION = "5"  # must match AUDIO_VERSION in scripts/prepare.ts
+VERSION = "6"  # must match AUDIO_VERSION in scripts/prepare.ts
 rng = np.random.default_rng(42)
 
 
@@ -323,17 +323,15 @@ def build_sfx():
     S["boing"] = np.sin(2 * np.pi * np.cumsum(175 + 85 * np.sin(2 * np.pi * 10 * t) * np.exp(-t * 5)) / SR) * env(len(t), 0.004, 0.38, 3.5) * 0.7
     S["scratch"] = bp(pink(0.32), 450, 2100) * env(int(SR * 0.32), 0.01, 0.28, 3.0)
     S["type"] = mix(*[at(S["click"] * 0.7, i * 0.095 + rng.uniform(0, 0.025)) for i in range(8)])
-    # Clean, unmistakable pulsing two-tone red-siren alarm (smooth rounded sine + subtle 2nd harmonic, zero harsh square wave!)
-    t_al = t_(1.15)
-    f_al = 660.0 + 210.0 * (0.5 + 0.5 * np.sin(2 * np.pi * 3.2 * t_al - np.pi / 2))
-    ph_al = 2 * np.pi * np.cumsum(f_al) / SR
-    siren_body = (np.sin(ph_al) * 0.78 + np.sin(2 * ph_al) * 0.16) * (0.65 + 0.35 * np.sin(2 * np.pi * 3.2 * t_al))
-    S["alarm"] = studio_reverb_mono(lp_fast(siren_body, 2600) * fade(np.ones_like(t_al), 0.02, 0.12), wet=0.22, decay=0.35)
-    # Soft warm buzzer (rounded triangle+lowpass, zero ear-grating saw)
-    t_bz = t_(0.45)
-    S["buzz"] = lp_fast(np.sin(2 * np.pi * 145 * t_bz) * 0.7 + np.sin(2 * np.pi * 290 * t_bz) * 0.25 + np.sin(2 * np.pi * 435 * t_bz) * 0.12, 750) * env(len(t_bz), 0.012, 0.42, 2.2)
-    S["beep"] = np.sin(2 * np.pi * 880 * t_(0.13)) * env(int(SR * 0.13), 0.006, 0.11, 2.5) * 0.6
-    S["bell"] = studio_reverb_mono(warm_bell(784, 1.8, 0.55), wet=0.32, decay=0.55)
+    # Clean, short crystalline two-note alert chime (ZERO oscillating "è-è-è" siren buzz!)
+    pip1 = warm_bell(1046.5, 0.22, 0.28) * 0.72
+    pip2 = warm_bell(783.99, 0.28, 0.30) * 0.65
+    S["alarm"] = studio_reverb_mono(mix(pip1, at(pip2, 0.13)), wet=0.22, decay=0.30)
+    # Clean muted double wood-tap "nope" (ZERO continuous buzzing hum!)
+    tap_lo = lp_fast(sweep(240, 120, 0.09) * env(int(SR * 0.09), 0.003, 0.055, 4.5), 620)
+    S["buzz"] = mix(tap_lo * 0.85, at(tap_lo * 0.72, 0.11))
+    S["beep"] = warm_bell(987.77, 0.16, 0.24) * 0.60
+    S["bell"] = studio_reverb_mono(warm_bell(784, 1.4, 0.45), wet=0.28, decay=0.45)
     # Natural breathy gasp (warm formant-filtered pink air, zero harsh white static!)
     t_g = t_(0.32)
     gasp_air = bp(pink(0.32), 420, 1450) * np.sin(np.pi * t_g / 0.32) ** 1.6
@@ -404,7 +402,7 @@ def build_sfx():
     S["whip"] = soft_whoosh(0.28, True) * 0.95
     S["rustle"] = bp(pink(0.24), 700, 2400) * env(int(SR * 0.24), 0.025, 0.19, 3.2) * 0.55
     S["blip"] = sweep(780, 1080, 0.055) * env(int(SR * 0.055), 0.004, 0.045, 3.5) * 0.42
-    S["sub"] = lp_fast(sweep(82, 32, 0.95) * env(int(SR * 0.95), 0.010, 0.62, 3.2), 180)
+    S["sub"] = lp_fast(sweep(95, 42, 0.38) * env(int(SR * 0.38), 0.006, 0.22, 4.2), 180)
     S["shimmer"] = studio_reverb_mono(mix(*[at(warm_bell(f, 1.0, 0.28) * 0.32, i * 0.10) for i, f in enumerate([1175, 1568, 1976, 2349])]), wet=0.42, decay=0.65)
     S["birds"] = studio_reverb_mono(mix(*[at(bird_chirp(rng.uniform(2200, 3400)) * 0.45, d) for d in (0.0, 0.55, 1.15)]), wet=0.25, decay=0.4)
     click1 = mix(bp(pink(0.03), 1400, 3800) * env(int(SR * 0.03), 0.0008, 0.010, 5.0), sweep(1400, 520, 0.022) * env(int(SR * 0.022), 0.0008, 0.009, 4.5) * 0.45)
@@ -418,22 +416,23 @@ def build_sfx():
 
     os.makedirs(SFX_DIR, exist_ok=True)
     for name, x in S.items():
-        save(os.path.join(SFX_DIR, f"{name}.wav"), fade(norm(x, 0.82)))
+        save(os.path.join(SFX_DIR, f"{name}.wav"), fade(norm(x, 0.78)))
     return list(S)
 
 
-# ------------------------------------------------------------------ VELVETY STUDIO AMBIENCE (ZERO STATIC HISS!)
+# ------------------------------------------------------------------ ULTRA-CLEAN AIRY AMBIENCE (ZERO 50Hz HUM, ZERO HISS!)
 AMB_LEN = 12.0
 AMB_XF = 1.6
 
 
-def warm_air(lo, hi, depth=0.38, rate=0.09):
+def warm_air(lo, hi, depth=0.30, rate=0.09):
     d = AMB_LEN + AMB_XF
     t = t_(d)
     chans = []
     for ph in (0.0, 1.7):
         m = 0.5 + 0.5 * np.sin(2 * np.pi * rate * t + ph) * np.sin(2 * np.pi * rate * 0.41 * t + ph * 1.5)
-        chans.append(hp(lp_sweep(brown(d), lo + (hi - lo) * m), 48) * (1 - depth + depth * m))
+        # Strict 130Hz high-pass eliminates all 45-80Hz electrical-hum rumble on mobile speakers!
+        chans.append(hp(lp_sweep(pink(d), lo + (hi - lo) * m), 130) * (1 - depth + depth * m))
     return stereo(*chans)
 
 
@@ -445,15 +444,14 @@ def scatter(bed, make, count, gain, lo=0.35):
 def soft_cricket():
     d = rng.uniform(0.32, 0.55)
     t = t_(d)
-    # Gentle smooth amplitude-modulated sine trill (NO harsh square gating!)
     f = rng.uniform(3200, 3800)
     trill = 0.5 + 0.5 * np.sin(2 * np.pi * 24 * t)
     return np.sin(2 * np.pi * f * t) * (trill ** 2.0) * (np.sin(np.pi * t / d) ** 1.6)
 
 
 def soft_far_boom():
-    d = rng.uniform(1.1, 1.6)
-    return lp_fast(sweep(64, 28, d) * env(int(SR * d), 0.03, d * 0.65, 3.0) + lp_fast(brown(d), 220) * env(int(SR * d), 0.04, d * 0.55, 3.0) * 0.55, 220)
+    d = rng.uniform(0.9, 1.3)
+    return lp_fast(sweep(82, 42, d) * env(int(SR * d), 0.03, d * 0.55, 3.2), 200)
 
 
 def soft_drip():
@@ -461,48 +459,47 @@ def soft_drip():
 
 
 def build_ambience():
-    """Subtle, warm, non-fatiguing stereo room/world tones strictly carved below vocal clarity frequencies."""
+    """Ultra-subtle airy stereo room/world tones strictly high-passed >=130Hz (zero 50Hz mains hum!)."""
     n = int(SR * (AMB_LEN + AMB_XF))
     d = AMB_LEN + AMB_XF
     t = t_(d)
     A = {}
 
-    A["field"] = warm_air(140, 420, 0.42)
-    scatter(A["field"], lambda: bird_chirp(rng.uniform(2100, 3200)), 4, 0.055)
+    A["field"] = warm_air(220, 560, 0.32)
+    scatter(A["field"], lambda: bird_chirp(rng.uniform(2100, 3200)), 4, 0.05)
 
-    A["forest"] = warm_air(160, 480, 0.40, 0.11)
-    scatter(A["forest"], lambda: bird_chirp(rng.uniform(2000, 3400)), 6, 0.06)
+    A["forest"] = warm_air(240, 620, 0.30, 0.11)
+    scatter(A["forest"], lambda: bird_chirp(rng.uniform(2000, 3400)), 6, 0.055)
 
-    A["desert"] = warm_air(120, 360, 0.55, 0.07)
+    A["desert"] = warm_air(210, 520, 0.40, 0.07)
 
-    # Clean warm city/cafe tone — ZERO white-noise static bursts!
-    A["town"] = stereo(hp(lp_fast(brown(d), 280), 55), hp(lp_fast(brown(d), 280), 55)) * 0.9 + warm_air(150, 380, 0.25) * 0.45
+    # Ultra-clean subtle city/cafe air — ZERO 50Hz hum!
+    A["town"] = warm_air(220, 540, 0.22, 0.08)
 
-    # Ultra-clean indoor room warmth (NO 5kHz hiss!)
-    A["room"] = stereo(hp(lp_fast(brown(d), 190), 45), hp(lp_fast(brown(d), 190), 45))
+    # Ultra-clean indoor room air — ZERO 50Hz hum!
+    A["room"] = warm_air(210, 480, 0.16, 0.06)
 
-    A["hall"] = stereo(hp(lp_fast(brown(d), 230), 45), hp(lp_fast(brown(d), 230), 45)) + warm_air(160, 380, 0.25, 0.07) * 0.3
+    A["hall"] = warm_air(220, 520, 0.20, 0.07)
 
-    # Atmospheric late-night air with soft distant crickets (ZERO harsh square beeps!)
-    A["night"] = warm_air(95, 260, 0.30, 0.055) * 0.85
-    scatter(A["night"], soft_cricket, 10, 0.018)
+    # Quiet late-night breeze with faint distant crickets (ZERO low hum!)
+    A["night"] = warm_air(200, 460, 0.24, 0.055)
+    scatter(A["night"], soft_cricket, 8, 0.015)
 
-    A["battlefield"] = warm_air(120, 380, 0.45, 0.08)
-    scatter(A["battlefield"], soft_far_boom, 3, 0.55)
+    A["battlefield"] = warm_air(220, 560, 0.35, 0.08)
+    scatter(A["battlefield"], soft_far_boom, 3, 0.35)
 
     swell = (0.5 + 0.5 * np.sin(2 * np.pi * t / 6.0 - 1.2)) ** 2
     A["sea"] = stereo(
-        hp(lp_sweep(pink(d), 220 + 680 * swell), 55) * (0.28 + swell * 0.72),
-        hp(lp_sweep(pink(d), 220 + 680 * np.roll(swell, int(SR * 0.9))), 55) * (0.28 + np.roll(swell, int(SR * 0.9)) * 0.72),
+        hp(lp_sweep(pink(d), 260 + 680 * swell), 130) * (0.28 + swell * 0.72),
+        hp(lp_sweep(pink(d), 260 + 680 * np.roll(swell, int(SR * 0.9))), 130) * (0.28 + np.roll(swell, int(SR * 0.9)) * 0.72),
     )
 
-    # Warm gentle rain patter (soft pink wash, zero harsh treble hiss!)
-    A["rain"] = stereo(bp(pink(d), 320, 1750), bp(pink(d), 320, 1750)) * 0.45 + warm_air(140, 320, 0.25) * 0.35
+    A["rain"] = stereo(bp(pink(d), 380, 1750), bp(pink(d), 380, 1750)) * 0.45 + warm_air(220, 480, 0.20) * 0.30
     scatter(A["rain"], soft_drip, 42, 0.08, 0.0)
 
     os.makedirs(AMB_DIR, exist_ok=True)
     for name, x in A.items():
-        save(os.path.join(AMB_DIR, f"{name}.wav"), level(loopable(x[:n], AMB_XF), 0.036, 0.75), stereo=True)
+        save(os.path.join(AMB_DIR, f"{name}.wav"), level(loopable(x[:n], AMB_XF), 0.020, 0.65), stereo=True)
     return list(A)
 
 
@@ -537,8 +534,7 @@ def felt_piano(f, d, vel=0.72):
         + 0.15 * vel * np.sin(2 * np.pi * f * 3.0 * t + 0.30) * np.exp(-t * 3.8)
         + 0.05 * vel * np.sin(2 * np.pi * f * 4.0 * t) * np.exp(-t * 5.8)
     )
-    # Soft wooden felt hammer transient
-    thump = lp_fast(brown(min(d, 0.028)), 340) * env(int(SR * min(d, 0.028)), 0.001, 0.012, 5.0) * 0.12
+    thump = lp_fast(brown(min(d, 0.028)), 340) * env(int(SR * min(d, 0.028)), 0.001, 0.012, 5.0) * 0.10
     y[: len(thump)] += thump
     y = lp_fast(y * att, 1300 + vel * 1400)
     return fade(y * vel, 0.004, min(0.08, d * 0.25))
@@ -556,35 +552,32 @@ def warm_marimba(f, d, vel=0.68):
     return fade(lp_fast(y * att, 2400) * vel, 0.002, min(0.04, d * 0.2))
 
 
-def warm_strings(freqs, d, gain=0.45):
-    """Lush bowed cello/strings ensemble pad with natural slow vibrato (ZERO buzzy saw waves!)."""
+def warm_strings(freqs, d, gain=0.26):
+    """Pure, non-beating studio air pad (zero detuned vibrato hum!)."""
     t = t_(d)
     l_ch = np.zeros(len(t))
     r_ch = np.zeros(len(t))
-    vib = 0.0032 * np.sin(2 * np.pi * 4.7 * t)
-    for idx, f in enumerate(freqs):
-        for det, pan_w in ((-0.09, 0.72), (0.0, 0.50), (0.09, 0.28)):
-            fi = f * (2 ** (det / 12.0))
-            ph = 2 * np.pi * np.cumsum(fi * (1.0 + vib)) / SR + rng.uniform(0, 2 * np.pi)
-            # Soft bowed tone: fundamental + gentle 2nd & 3rd harmonics
-            voice = np.sin(ph) * 0.72 + np.sin(2 * ph) * 0.20 + np.sin(3 * ph) * 0.06
-            l_ch += voice * pan_w
-            r_ch += voice * (1.0 - pan_w)
-    scale = gain / max(1, len(freqs) * 2.2)
-    swell = np.minimum(1.0, t / 0.75) ** 1.3 * np.minimum(1.0, np.maximum(0.0, d - t) / 0.85) ** 1.3
-    return lp_fast(l_ch * scale * swell, 1450), lp_fast(r_ch * scale * swell, 1450)
+    for idx, f in enumerate(freqs[:3]):
+        pan_w = 0.65 if idx % 2 == 0 else 0.35
+        ph = 2 * np.pi * f * t
+        voice = np.sin(ph) * 0.85 + np.sin(2 * ph) * 0.12
+        l_ch += voice * pan_w
+        r_ch += voice * (1.0 - pan_w)
+    scale = gain / max(1, len(freqs[:3]) * 1.4)
+    swell = np.minimum(1.0, t / 0.90) ** 1.5 * np.minimum(1.0, np.maximum(0.0, d - t) / 0.95) ** 1.5
+    return lp_fast(l_ch * scale * swell, 1100), lp_fast(r_ch * scale * swell, 1100)
 
 
-def warm_bass(f, d, gain=0.42):
+def warm_bass(f, d, gain=0.40):
     """Round acoustic upright bass pluck."""
     t = t_(d)
     att = np.clip(t / 0.012, 0, 1)
-    y = (np.sin(2 * np.pi * f * t) * 0.82 + np.sin(4 * np.pi * f * t) * 0.18) * np.exp(-t * 1.45) * att
+    y = (np.sin(2 * np.pi * f * t) * 0.82 + np.sin(4 * np.pi * f * t) * 0.18) * np.exp(-t * 1.75) * att
     return fade(lp_fast(y, 320) * gain, 0.004, min(0.05, d * 0.2))
 
 
 def soft_kick():
-    return lp_fast(sweep(92, 38, 0.24) * env(int(SR * 0.24), 0.003, 0.12, 4.2), 210) * 0.55
+    return lp_fast(sweep(92, 42, 0.20) * env(int(SR * 0.20), 0.003, 0.10, 4.5), 210) * 0.48
 
 
 def soft_woodblock():
@@ -666,39 +659,39 @@ def build_music():
             start = int(SR * b * bar)
             chords = chord_freqs(root, q, 3)
 
-            # 1. Lush warm strings pad (stereo)
-            str_gain = 0.48 if style in ("noir_horror", "ballad") else 0.30
-            sl, sr_ch = warm_strings(chords, bar + 0.55, gain=str_gain)
-            buf_l[start:start + len(sl)] += sl
-            buf_r[start:start + len(sr_ch)] += sr_ch
+            # 1. Pure soft air pad ONLY for slow cinematic moods (NEVER muddy strings hum on upbeat/curious!)
+            if style in ("noir_horror", "ballad", "thriller"):
+                str_gain = 0.24 if style == "noir_horror" else 0.18
+                sl, sr_ch = warm_strings(chords, bar + 0.45, gain=str_gain)
+                buf_l[start:start + len(sl)] += sl
+                buf_r[start:start + len(sr_ch)] += sr_ch
 
-            # 2. Warm upright acoustic bass
-            bass_sig = warm_bass(hz(root, 2), bar * 0.92, gain=0.46 if style != "noir_horror" else 0.54)
+            # 2. Warm upright acoustic bass pluck
+            bass_sig = warm_bass(hz(root, 2), bar * 0.85, gain=0.42 if style != "noir_horror" else 0.46)
             add_stereo(buf_l, buf_r, bass_sig, start, 0.0)
             if style in ("marimba_piano", "bright_groove", "thriller"):
-                fifth = warm_bass(hz(root, 2) * 1.498, beat * 1.4, gain=0.26)
+                fifth = warm_bass(hz(root, 2) * 1.498, beat * 1.2, gain=0.24)
                 add_stereo(buf_l, buf_r, fifth, start + int(SR * 2.5 * beat), -0.05)
 
             # 3. Expressive rolled felt piano chords
             for ci, f in enumerate(chords):
                 roll = ci * 0.032
-                vel = 0.42 if style == "noir_horror" else 0.52
+                vel = 0.44 if style == "noir_horror" else 0.56
                 pn = felt_piano(f, bar * 0.88, vel=vel)
                 add_stereo(buf_l, buf_r, pn, start + int(SR * roll), -0.25 + ci * 0.16)
 
-            # 4. Story-phrased melody motif (varies gently on B-section bars 8..15 so it never sounds robotic!)
+            # 4. Story-phrased melody motif (clean marimba / felt piano)
             if b % 2 == 0 or style in ("marimba_piano", "bright_groove"):
                 for step_eighth, note_name, octv in melody:
-                    # Drop alternating notes in A/B bars for organic phrasing
                     if b >= 8 and (int(step_eighth) + b) % 4 == 1:
                         continue
                     f_m = hz(note_name, octv if b < 8 else (octv if style == "noir_horror" else min(5, octv)))
                     i0 = start + int(SR * step_eighth * (beat / 2.0))
                     if style in ("marimba_piano", "bright_groove"):
-                        m_sig = warm_marimba(f_m, beat * 1.35, vel=0.38)
+                        m_sig = warm_marimba(f_m, beat * 1.35, vel=0.42)
                         add_stereo(buf_l, buf_r, m_sig, i0, 0.28 if (int(step_eighth) % 2 == 0) else -0.22)
                     else:
-                        m_sig = felt_piano(f_m, beat * 2.2, vel=0.44 if style != "noir_horror" else 0.36)
+                        m_sig = felt_piano(f_m, beat * 2.2, vel=0.46 if style != "noir_horror" else 0.38)
                         add_stereo(buf_l, buf_r, m_sig, i0, 0.20)
 
             # 5. Soft studio pulse percussion (ZERO harsh hi-hats!)
@@ -707,12 +700,12 @@ def build_music():
                     i0 = start + int(SR * s * beat)
                     add_stereo(buf_l, buf_r, soft_woodblock(), i0, 0.15 if s % 2 else -0.15)
                     if s in (0, 2):
-                        add_stereo(buf_l, buf_r, soft_kick() * 0.65, i0, 0.0)
+                        add_stereo(buf_l, buf_r, soft_kick() * 0.55, i0, 0.0)
             elif style in ("marimba_piano", "bright_groove"):
                 for s in range(4):
                     i0 = start + int(SR * s * beat)
                     if s in (0, 2) or (style == "bright_groove" and s == 3):
-                        add_stereo(buf_l, buf_r, soft_kick() * (0.45 if style == "marimba_piano" else 0.65), i0, 0.0)
+                        add_stereo(buf_l, buf_r, soft_kick() * (0.42 if style == "marimba_piano" else 0.58), i0, 0.0)
                     add_stereo(buf_l, buf_r, soft_brush(), i0 + int(SR * 0.5 * beat), 0.22 if s % 2 else -0.22)
 
         # Seamless wrap-around tail so loop has zero gap or click
@@ -721,14 +714,17 @@ def build_music():
         buf_l[: len(tail_l)] += tail_l
         buf_r[: len(tail_r)] += tail_r
 
-        # Warm stereo hall reverb + gentle vocal-pocket EQ carve (keep 1.8–4.5kHz silky so Vietnamese speech shines!)
-        wet = 0.44 if style in ("noir_horror", "ballad") else 0.28
-        st = studio_reverb_stereo(buf_l, buf_r, wet=wet, decay=0.68 if style == "noir_horror" else 0.52, damping=3000.0)
-        # Keep music lush & warm without piercing upper-mid harshness
-        st[:, 0] = lp_fast(hp(st[:, 0], 36), 5200)
-        st[:, 1] = lp_fast(hp(st[:, 1], 36), 5200)
+        # Warm stereo hall reverb + clean 75Hz high-pass (zero muddy rumble) + gentle 0.45s opening fade-in
+        wet = 0.42 if style in ("noir_horror", "ballad") else 0.25
+        st = studio_reverb_stereo(buf_l, buf_r, wet=wet, decay=0.65 if style == "noir_horror" else 0.48, damping=3000.0)
+        st[:, 0] = lp_fast(hp(st[:, 0], 75), 5200)
+        st[:, 1] = lp_fast(hp(st[:, 1], 75), 5200)
+        fi = min(int(SR * 0.45), len(st) // 4)
+        if fi > 0:
+            ramp = np.linspace(0.0, 1.0, fi)[:, None]
+            st[:fi] *= ramp
         save(os.path.join(MUS_DIR, f"{mood}.wav"), level(st, 0.11, 0.88), stereo=True)
-        print("music v5", mood, f"{total:.1f}s")
+        print("music v6", mood, f"{total:.1f}s")
 
 
 if __name__ == "__main__":

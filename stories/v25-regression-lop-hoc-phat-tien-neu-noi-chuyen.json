@@ -58,13 +58,13 @@
       "lens": "standard",
       "transition": "cut",
       "fx": ["redSiren", "sweat"],
-      "sfx": ["alarm"],
+      "sfx": [],
       "actors": [
         { "id": "tit", "x": 0.48, "z": 0.54, "pose": "jawDrop", "expression": "shocked", "facing": "right", "talking": true }
       ],
       "props": [],
       "beats": [
-        { "at": "lập", "actor": "tit", "pose": "shockJump", "expression": "shocked" },
+        { "at": "lập", "actor": "tit", "pose": "shockJump", "expression": "shocked", "sfx": "alarm" },
         { "at": "nghìn", "actor": "tit", "pose": "slapForehead", "expression": "sweatSmile" }
       ]
     },

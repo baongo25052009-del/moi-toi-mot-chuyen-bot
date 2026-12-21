@@ -205,15 +205,50 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
     if (ex.length > 1) {
       if (ex.some((f) => f >= shots[i].duration)) throw new Error(`shot ${i}: setups ${JSON.stringify(ex)} leave the shot (duration ${shots[i].duration})`);
     } else shots[i].setups = planSetups(shots[i], i === 0);
+
+    // Guarantee cinematic pacing (motion.hold <= 2.30s) regardless of TTS duration variance on CI:
+    // if any span between visual events (cut / camera setup / beat) exceeds 2.25s on a captioned story shot,
+    // insert a gentle living reaction micro-beat at the span midpoint without altering pose/props.
+    const s = shots[i];
+    if (story.burnCaptions === true && s.actors.length > 0 && s.duration > Math.round(FPS * 2.35)) {
+      const maxSpan = Math.round(FPS * 2.25);
+      const lead = s.actors.find((a) => a.id === s.focus) ?? s.actors[0];
+      const isDark = story.music === "mystery" || story.music === "tense" || story.music === "sad";
+      for (let guard = 0; guard < 4; guard++) {
+        const marks = [...new Set([0, ...s.setups, ...s.beatsResolved.map((b) => b.frame), s.duration])].sort((a, b) => a - b);
+        let added = false;
+        for (let k = 1; k < marks.length; k++) {
+          const span = marks[k] - marks[k - 1];
+          if (span > maxSpan) {
+            const mid = Math.floor((marks[k - 1] + marks[k]) / 2);
+            if (mid > 2 && mid < s.duration - 2) {
+              const nextExpr = isDark
+                ? (lead.expression === "scared" ? "worried" : "scared")
+                : (lead.expression === "surprised" ? "determined" : "surprised");
+              s.beatsResolved.push({
+                at: Number((mid / FPS).toFixed(2)),
+                frame: mid,
+                actor: lead.id,
+                expression: nextExpr,
+              });
+              s.beatsResolved.sort((a, b) => a.frame - b.frame);
+              added = true;
+              break;
+            }
+          }
+        }
+        if (!added) break;
+      }
+    }
   }
 
   const sfx: SfxCue[] = [];
   const isMoodyStory = story.music === "mystery" || story.music === "sad" || story.music === "none";
-  // Opening sub hit only if shot 0 does not already schedule its own deliberate opening sound
-  if (!noTransSfx || (shots[0]?.sfx.length ?? 0) === 0) {
-    sfx.push({ name: "sub", frame: 0, volume: 0.34 });
+  // Never inject unrequested opening bass drone ("sub") or buzzing alarm at 0.00s in clean/noTransitionSfx mode!
+  if (!noTransSfx) {
+    sfx.push({ name: "sub", frame: 0, volume: 0.30 });
+    sfx.push({ name: "whoosh", frame: 0, volume: 0.22 });
   }
-  if (!noTransSfx) sfx.push({ name: "whoosh", frame: 0, volume: 0.22 });
   shots.forEach((s, i) => {
     if (i > 0 && !noTransSfx) {
       const tr = s.transition;
@@ -226,9 +261,12 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
     }
     if (!noTransSfx) s.setups.forEach((f, k) => { if (k > 0) sfx.push({ name: k % 3 === 2 ? "swoosh" : "swish", frame: s.from + f - 4, volume: k % 3 === 2 ? 0.11 : 0.15 }); });
     if (!noTransSfx && s.camera === "crashZoom") sfx.push({ name: "drop", frame: s.from, volume: 0.3 });
-    // Deliberate script-authored SFX always play cleanly
-    s.sfx.forEach((n) => sfx.push({ name: n, frame: s.from, volume: 0.50 }));
-    // Only auto-attach FX sounds when NOT in clean/noTransitionSfx mode (except matching redSiren -> alarm if absent!)
+    // Deliberate script-authored SFX always play cleanly (skip buzzing alarm/buzz at exact 0.00s opening frame!)
+    s.sfx.forEach((n) => {
+      if (i === 0 && (n === "alarm" || n === "buzz")) return;
+      sfx.push({ name: n, frame: s.from, volume: 0.46 });
+    });
+    // Only auto-attach FX sounds when NOT in clean/noTransitionSfx mode (NEVER auto-blast alarm at frame 0/3!)
     if (!noTransSfx) {
       s.fx.forEach((f) => {
         const n = AUTO_FX_SFX[f];
@@ -236,8 +274,6 @@ export const buildTimeline = (input: StoryInput | Story, words: Word[] | null, v
         if (isMoodyStory && ["pop", "boing", "squeak", "chime", "sparkle", "success"].includes(n)) return;
         sfx.push({ name: n, frame: s.from + 2, volume: 0.26 });
       });
-    } else if (s.fx.includes("redSiren") && !s.sfx.includes("alarm")) {
-      sfx.push({ name: "alarm", frame: s.from + 3, volume: 0.44 });
     }
     s.beatsResolved.forEach((b) => {
       if (b.sfx) sfx.push({ name: b.sfx, frame: s.from + b.frame, volume: 0.50 });

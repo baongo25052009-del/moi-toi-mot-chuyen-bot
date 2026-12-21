@@ -65,7 +65,7 @@ jobs:
             public/music
             public/ambience
             public/.audio-version
-          key: beanmen-audio-v5-${{ hashFiles('scripts/gen_audio_assets.py') }}
+          key: beanmen-audio-v6-${{ hashFiles('scripts/gen_audio_assets.py') }}
 
       - name: Cache HuggingFace (VieNeu-TTS + faster-whisper)
         uses: actions/cache@v4
@@ -94,8 +94,10 @@ jobs:
           echo "MP4=$MP4"
           npx tsx scripts/quality-gate.ts "$MP4" || true
           npx tsx scripts/qa/self-check.ts "$MP4" || true
-          npx tsx scripts/qa/full-gate.ts "$MP4"
-          npx tsx scripts/qa/visual-pixel-qa.ts "$MP4"
+          QA_EXIT=0
+          npx tsx scripts/qa/full-gate.ts "$MP4" || QA_EXIT=$?
+          npx tsx scripts/qa/visual-pixel-qa.ts "$MP4" || QA_EXIT=$?
+          exit $QA_EXIT
 
       - name: Upload Rendered MP4, SRT, Contact Sheet & Full QA Reports
         if: always()
