@@ -2130,6 +2130,25 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       }
       return nb;
     });
+    // Auto-separate overlapping actors so AI-generated scenes never trip [v16:ACTOR_OVERLAP]
+    if (s.actors.length >= 2) {
+      const actors = s.actors.map((a) => ({ ...a }));
+      const order = actors.map((_, i) => i).sort((a, b) => actors[a].x - actors[b].x);
+      for (let p = 1; p < order.length; p++) {
+        const prev = actors[order[p - 1]];
+        const curA = actors[order[p]];
+        const dz = Math.abs((curA.z ?? 0.54) - (prev.z ?? 0.54));
+        if (dz < 0.08 && curA.x - prev.x < 0.24) {
+          const mid = Math.max(0.36, Math.min(0.64, (prev.x + curA.x) / 2));
+          prev.x = Number(Math.max(0.24, mid - 0.14).toFixed(2));
+          curA.x = Number(Math.min(0.76, mid + 0.14).toFixed(2));
+        }
+        if (typeof prev.moveTo === "number" && typeof curA.moveTo === "number" && Math.abs(curA.moveTo - prev.moveTo) < 0.24 && dz < 0.08) {
+          delete curA.moveTo;
+        }
+      }
+      copy.actors = actors;
+    }
     return copy as Shot;
   });
 
