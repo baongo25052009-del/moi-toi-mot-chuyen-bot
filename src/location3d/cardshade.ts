@@ -51,40 +51,39 @@ void main() {
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   float inkMask = smoothstep(0.02, 0.09, lum);
 
-  // Studio vertical sculptural gradient + subtle ankle/floor AO so shoes sit physically on the 3D floor
-  float footAo = smoothstep(0.0, 0.16, vUv.y);
-  float vGrad = mix(1.0 - uBodyGrad, 1.0 + uGrad * 0.55, smoothstep(0.04, 0.74, vUv.y)) * mix(0.76, 1.0, footAo);
-  // Directional side wrap matching the 3D sun/moon direction
+  // Studio vertical sculptural gradient + natural ankle/floor contact AO so shoes sit physically on the 3D floor
+  float footAo = smoothstep(0.0, 0.14, vUv.y);
+  float vGrad = mix(1.0 - uBodyGrad * 0.92, 1.0 + uGrad * 0.60, smoothstep(0.05, 0.78, vUv.y)) * mix(0.80, 1.0, footAo);
+  // Smooth directional hemisphere wrap matching the 3D sun/moon direction
   float sideBias = clamp(uSunDirV.x, -1.0, 1.0);
   float litSign = sideBias >= 0.0 ? 1.0 : -1.0;
-  float sideT = smoothstep(0.14, 0.86, mix(vUv.x, 1.0 - vUv.x, step(0.0, sideBias)));
-  vec3 sideCol = mix(uSideTint, vec3(1.0), sideT);
+  float sideT = smoothstep(0.12, 0.88, mix(vUv.x, 1.0 - vUv.x, step(0.0, sideBias)));
+  vec3 sideCol = mix(uSideTint, vec3(1.02, 1.01, 0.99), sideT);
 
-  // Rich illumination wrap from up to 8 real scene PointLights (lamps, neon, campfires, fireplaces)
+  // Rich illumination wrap from up to 8 real scene PointLights (streetlamps, neon, chandeliers, café pendants, fire)
   vec3 lampBoost = vec3(0.0);
   for (int i = 0; i < 8; i++) {
     if (i >= uLampCount) break;
     float d = distance(vWorldPos, uLampPos[i]);
     float rad = max(uLampDist[i], 0.01);
-    float att = pow(clamp(1.0 - d / rad, 0.0, 1.0), 1.4);
-    lampBoost += uLampCol[i] * att * 0.44;
+    float att = pow(clamp(1.0 - d / rad, 0.0, 1.0), 1.35);
+    lampBoost += uLampCol[i] * att * 0.48;
   }
 
-  vec3 litFactor = uCharTint * sideCol * vGrad * mix(uCharShade, 1.0, 0.52) + lampBoost;
-  // Cap main fill cleanly below bloom threshold so faces stay ultra-sharp
-  litFactor = min(litFactor, vec3(1.02));
-  // Softly harmonize ink lines with the 3D scene's shadow color so characters feel embedded rather than pasted
-  vec3 inkIntegrated = mix(col, uSideTint * 0.12 + vec3(0.03, 0.025, 0.045), 0.34);
+  vec3 litFactor = uCharTint * sideCol * vGrad * mix(uCharShade, 1.0, 0.56) + lampBoost;
+  // Cap main fill cleanly below bloom threshold so facial features stay ultra-sharp
+  litFactor = min(litFactor, vec3(1.03));
+  // Softly harmonize ink lines with scene shadow tone so characters feel genuinely inside the 3D space
+  vec3 inkIntegrated = mix(col, uSideTint * 0.14 + vec3(0.035, 0.028, 0.052), 0.38);
   vec3 shaded = mix(inkIntegrated, col * litFactor, inkMask);
 
-  // True silhouette-edge directional rim light — strictly masked to painted interior fills
-  // (never bleeds over plum-black ink outlines or semi-transparent edge pixels -> zero halo!)
-  float aToward = texture2D(map, clamp(vUv + vec2(litSign * 0.0068, 0.0045), 0.0, 1.0)).a;
-  float aUp = texture2D(map, clamp(vUv + vec2(0.0, 0.0068), 0.0, 1.0)).a;
-  float solidFill = inkMask * smoothstep(0.76, 0.96, tex.a);
-  float edgeRim = clamp((1.0 - smoothstep(0.28, 0.78, aToward)) * 0.80 + (1.0 - smoothstep(0.28, 0.78, aUp)) * 0.38, 0.0, 1.0) * solidFill;
-  float topGlow = smoothstep(0.50, 0.92, vUv.y) * solidFill;
-  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.54 * smoothstep(0.14, 0.45, vUv.y) + 0.08 * topGlow);
+  // Delicate directional silhouette rim light strictly masked inside painted interior fills (zero outer halo!)
+  float aToward = texture2D(map, clamp(vUv + vec2(litSign * 0.0052, 0.0038), 0.0, 1.0)).a;
+  float aUp = texture2D(map, clamp(vUv + vec2(0.0, 0.0052), 0.0, 1.0)).a;
+  float solidFill = inkMask * smoothstep(0.78, 0.96, tex.a);
+  float edgeRim = clamp((1.0 - smoothstep(0.30, 0.80, aToward)) * 0.78 + (1.0 - smoothstep(0.30, 0.80, aUp)) * 0.36, 0.0, 1.0) * solidFill;
+  float topGlow = smoothstep(0.55, 0.94, vUv.y) * solidFill;
+  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.50 * smoothstep(0.14, 0.45, vUv.y) + 0.07 * topGlow);
 
   gl_FragColor = vec4(shaded, tex.a * uOpacity);
 

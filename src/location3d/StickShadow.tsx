@@ -96,12 +96,12 @@ const contactTexture = (): THREE.CanvasTexture => {
   if (!contactMap) {
     const c = document.createElement("canvas"); c.width = c.height = 128;
     const g = c.getContext("2d")!;
-    // Dual-zone AO: crisp dark shoe-sole core + wide soft floor ambient penumbra
+    // Realistic soft dual-zone contact shadow: crisp shoe-sole core + wide gentle ambient floor penumbra
     const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grd.addColorStop(0, "rgba(255,255,255,1)");
-    grd.addColorStop(0.28, "rgba(255,255,255,0.92)");
-    grd.addColorStop(0.56, "rgba(255,255,255,0.46)");
-    grd.addColorStop(0.82, "rgba(255,255,255,0.14)");
+    grd.addColorStop(0, "rgba(255,255,255,0.92)");
+    grd.addColorStop(0.24, "rgba(255,255,255,0.72)");
+    grd.addColorStop(0.50, "rgba(255,255,255,0.34)");
+    grd.addColorStop(0.78, "rgba(255,255,255,0.10)");
     grd.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
     contactMap = new THREE.CanvasTexture(c);
@@ -110,10 +110,10 @@ const contactTexture = (): THREE.CanvasTexture => {
 };
 const contactPlane = new THREE.PlaneGeometry(1, 1);
 const contactMaterial = new THREE.MeshBasicMaterial({
-  color: "#090712",
+  color: "#12101e",
   map: null,
   transparent: true,
-  opacity: 0.86,
+  opacity: 0.66,
   depthWrite: false,
   polygonOffset: true,
   polygonOffsetFactor: -2,
@@ -123,7 +123,7 @@ const contactMaterial = new THREE.MeshBasicMaterial({
 export const ContactShadow: React.FC<{ foot: V3; scale: number }> = ({ foot, scale }) => {
   const u = scale / METRE;
   if (!contactMaterial.map) contactMaterial.map = contactTexture();
-  const rx = 86 * u, rz = 46 * u;
+  const rx = 92 * u, rz = 50 * u;
   return (
     <mesh
       geometry={contactPlane}

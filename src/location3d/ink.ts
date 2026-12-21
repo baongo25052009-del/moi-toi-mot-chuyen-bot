@@ -51,14 +51,16 @@ export type InkOptions = {
   farOpacity?: number; // opacity multiplier reached at distFar
   fadeNear?: number; // m: start of the far fade-out
   fadeFar?: number; // m: lines gone
+  aoStrength?: number; // v28 Screen-Space Ambient Occlusion (SSAO) crevice grounding strength (0..1)
 };
 
 const DEF: Required<InkOptions> = {
-  // v24 Rick's Clips calibrated world ink (measured EW ~3.05px near -> 1.65px far, crisp #0b0a0c silhouettes, clean selective creases)
-  color: "#0b0a0c", strength: 0.90,
-  widthNear: 3.05, widthFar: 1.65, distNear: 5, distFar: 85, creaseScale: 0.56,
-  depthLo: 0.015, depthHi: 0.045, angleLo: 50, angleHi: 70, concaveGain: 0.42,
-  farOpacity: 0.72, fadeNear: 85, fadeFar: 280,
+  // v28 Photorealistic 2.5D balance: subtle architectural edge accent + rich SSAO crevice shadowing (no heavy cartoon black boxes!)
+  color: "#15131f", strength: 0.38,
+  widthNear: 1.45, widthFar: 0.72, distNear: 5, distFar: 85, creaseScale: 0.48,
+  depthLo: 0.016, depthHi: 0.048, angleLo: 52, angleHi: 72, concaveGain: 0.30,
+  farOpacity: 0.58, fadeNear: 80, fadeFar: 260,
+  aoStrength: 0.68,
 };
 
 const FS_VERT = /* glsl */ `
@@ -129,6 +131,11 @@ varying vec2 vUv;
 // pixel steps along x, y and both diagonals, and their length in px
 const vec2 STEP[4] = vec2[4](vec2(1.0, 0.0), vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, -1.0));
 const float SLEN[4] = float[4](1.0, 1.0, 1.41421, 1.41421);
+// 8-tap dual-ring Poisson disk for noise-free view-space SSAO (4 tight contact + 4 architectural corner)
+const vec2 AO_DIR[8] = vec2[8](
+  vec2( 0.42,  0.08), vec2(-0.08,  0.42), vec2(-0.42, -0.08), vec2( 0.08, -0.42),
+  vec2( 0.72,  0.69), vec2(-0.69,  0.72), vec2(-0.72, -0.69), vec2( 0.69, -0.72)
+);
 #define RMAX 9   // covers 5.1 px x pxScale 1.333 = 6.8 px at 1440x2560 (+0.5 AA ramp)
 
 // textureLod: explicit LOD inside loops (nearest-filtered targets, no derivatives needed)
@@ -147,11 +154,11 @@ float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
 
 void main() {
   vec4 nc = textureLod(tNormal, vUv, 0.0);
-  if (nc.a < 0.5) { gl_FragColor = vec4(0.0); return; }          // sky / empty: ink lives on the near object only
+  if (nc.a < 0.5) { gl_FragColor = vec4(0.0); return; }          // sky / empty: ink & SSAO live on world only
   float dc = textureLod(tDepth, vUv, 0.0).x;
   float zc = -perspectiveDepthToViewZ(dc, cNear, cFar);
 
-  // characters, cards etc. (not in the world buffer) in front of this pixel: no world ink over them
+  // characters, cards etc. (not in the world buffer) in front of this pixel: no world ink or SSAO over them
   if (useMain > 0.5) {
     float dm = textureLod(tMainDepth, vUv, 0.0).x;
     dm = min(dm, textureLod(tMainDepth, vUv + vec2(texel.x, 0.0), 0.0).x);
@@ -166,7 +173,7 @@ void main() {
   float w = mix(wNear, wFar, t) * pxScale;           // silhouette line width (output px) at this distance, near side only
   float hc = 0.5 * w * creaseScale;                  // crease line half width (px), drawn on both faces
   float invDenom = 1.0 / max(cFar / (cFar - cNear) - dc, 1e-6);
-  vec3 n0 = nc.xyz * 2.0 - 1.0;
+  vec3 n0 = normalize(nc.xyz * 2.0 - 1.0);
   vec3 P0 = viewPos(vUv, zc);
   float eD = 0.0, eN = 0.0;
   for (int a = 0; a < 4; a++) {
@@ -190,10 +197,37 @@ void main() {
     }
   }
 
+  // v28 Fast 8-tap view-space hemisphere SSAO (grounds wall-floor corners, furniture undersides, window recesses & curbs!)
+  float ao = 0.0;
+  if (zc < 58.0) {
+    float aoRadiusM = 0.62;
+    vec2 maxRadUv = texel * (22.0 * pxScale);
+    vec2 radUv = min(vec2(aoRadiusM * p00 / max(zc, 0.5), aoRadiusM * p11 / max(zc, 0.5)) * 0.5, maxRadUv);
+    // Gentle 2x2 interleaved rotation so tent filter completely eliminates any pattern
+    vec2 px = floor(gl_FragCoord.xy);
+    float ang = mod(px.x + px.y * 2.0, 4.0) * 0.392699;
+    float ca = cos(ang), sa = sin(ang);
+    mat2 rot = mat2(ca, -sa, sa, ca);
+    float occ = 0.0;
+    for (int i = 0; i < 8; i++) {
+      vec2 su = clamp(vUv + (rot * AO_DIR[i]) * radUv, vec2(0.002), vec2(0.998));
+      float ds = textureLod(tDepth, su, 0.0).x;
+      float zs = -perspectiveDepthToViewZ(ds, cNear, cFar);
+      vec3 diff = viewPos(su, zs) - P0;
+      float dLen = length(diff);
+      float nd = dot(n0, diff / max(dLen, 1e-4));
+      // Depth range check prevents foreground objects from casting dark SSAO halos onto distant walls
+      float rangeCheck = smoothstep(0.0, 1.0, aoRadiusM / max(dLen, 1e-4));
+      float distAtten = 1.0 / (1.0 + dLen * dLen * 1.15);
+      occ += max(0.0, nd - 0.16) * rangeCheck * distAtten;
+    }
+    ao = clamp((occ / 8.0) * 2.15, 0.0, 1.0) * (1.0 - smoothstep(24.0, 58.0, zc));
+  }
+
   float ink = max(eD, eN) * strength * mix(1.0, farOpacity, t) * (1.0 - smoothstep(fadeNear, fadeFar, zc));
   float f0 = max(fogRange.x, fogStart);
   float fogK = fogRange.y > f0 ? clamp((zc - f0) / (fogRange.y - f0), 0.0, 1.0) : 0.0;
-  gl_FragColor = vec4(ink, fogK, 0.0, 1.0);
+  gl_FragColor = vec4(ink, fogK, ao, 1.0);
 }`;
 
 const COMP_FRAG = /* glsl */ `
@@ -203,25 +237,35 @@ uniform sampler2D tNormal;
 uniform vec2 texel;
 uniform vec3 inkColor;
 uniform vec3 fogColor;
-uniform float fogInk;   // how far fully fogged ink moves toward the fog colour (0.3)
+uniform float fogInk;      // how far fully fogged ink moves toward the fog colour
+uniform float aoStrength;  // v28 SSAO crevice grounding intensity
 uniform int debug;
 varying vec2 vUv;
-float m(float x, float y) { return texture2D(tMask, vUv + vec2(x, y) * texel).r; }
+vec3 ms(float x, float y) { return texture2D(tMask, vUv + vec2(x, y) * texel).rgb; }
 void main() {
-  float a = (4.0 * m(0.0, 0.0)
-    + 2.0 * (m(1.0, 0.0) + m(-1.0, 0.0) + m(0.0, 1.0) + m(0.0, -1.0))
-    + m(1.0, 1.0) + m(-1.0, 1.0) + m(1.0, -1.0) + m(-1.0, -1.0)) / 16.0;   // 1-2-1 tent = anti-aliasing
+  vec3 m00 = ms(0.0, 0.0);
+  vec3 m10 = ms(1.0, 0.0), m_10 = ms(-1.0, 0.0), m01 = ms(0.0, 1.0), m0_1 = ms(0.0, -1.0);
+  vec3 m11 = ms(1.0, 1.0), m_11 = ms(-1.0, 1.0), m1_1 = ms(1.0, -1.0), m_1_1 = ms(-1.0, -1.0);
+  // 1-2-1 tent filter on both anti-aliased edge ink (R) and silky noise-free SSAO (B)
+  vec3 filt = (4.0 * m00 + 2.0 * (m10 + m_10 + m01 + m0_1) + m11 + m_11 + m1_1 + m_1_1) / 16.0;
+  float a = filt.r;
+  float ao = filt.b;
   vec4 c = texture2D(inputBuffer, vUv);
   if (debug == 1) { gl_FragColor = vec4(vec3(1.0 - a), 1.0); return; }               // mask only
   if (debug == 2) { gl_FragColor = vec4(texture2D(tNormal, vUv).xyz, 1.0); return; } // world normals
-  if (a <= 0.001) { gl_FragColor = c; return; }
-  // blend in display (gamma) space like Canvas2D does for the character drawings: coverage -> darkness is linear
-  // on screen, so the measured line widths equal the coverage widths (a linear-light blend reads ~30 % thinner)
-  float fk = texture2D(tMask, vUv).g;                       // fog amount of the line (max over the AA footprint)
-  fk = max(fk, max(texture2D(tMask, vUv + vec2(texel.x, 0.0)).g, texture2D(tMask, vUv - vec2(texel.x, 0.0)).g));
-  fk = max(fk, max(texture2D(tMask, vUv + vec2(0.0, texel.y)).g, texture2D(tMask, vUv - vec2(0.0, texel.y)).g));
+  if (debug == 3) { gl_FragColor = vec4(vec3(1.0 - ao), 1.0); return; }              // SSAO buffer
+
+  // Apply tinted photographic SSAO crevice darkening before subtle outline composite
+  vec3 col = c.rgb;
+  if (ao > 0.002 && aoStrength > 0.001) {
+    vec3 aoTint = mix(vec3(0.44, 0.43, 0.52), fogColor * 0.55 + vec3(0.18), 0.22);
+    col *= mix(vec3(1.0), aoTint, clamp(ao * aoStrength, 0.0, 0.72));
+  }
+  if (a <= 0.001) { gl_FragColor = vec4(col, c.a); return; }
+
+  float fk = max(m00.g, max(max(m10.g, m_10.g), max(m01.g, m0_1.g)));
   vec3 inkC = mix(inkColor, fogColor, fk * fogInk);
-  vec3 g = pow(max(c.rgb, 0.0), vec3(1.0 / 2.2));
+  vec3 g = pow(max(col, 0.0), vec3(1.0 / 2.2));
   gl_FragColor = vec4(pow(mix(g, pow(inkC, vec3(1.0 / 2.2)), a), vec3(2.2)), c.a);
 }`;
 
@@ -302,7 +346,7 @@ export class InkPass extends Pass {
     this.compMat = fs(COMP_FRAG, {
       inputBuffer: { value: null }, tMask: { value: this.maskRT.texture }, tNormal: { value: this.rt.texture },
       texel: { value: texel }, inkColor: { value: new THREE.Color(o.color) }, debug: { value: 0 },
-      fogColor: { value: new THREE.Color() }, fogInk: { value: 0.62 },
+      fogColor: { value: new THREE.Color() }, fogInk: { value: 0.74 }, aoStrength: { value: o.aoStrength },
     });
     this.copyMat = fs(COPY_FRAG, { tSrc: { value: this.tmpRT.texture } });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.maskMat);
@@ -310,7 +354,7 @@ export class InkPass extends Pass {
     this.fsScene.add(this.quad);
   }
 
-  /** live tuning, e.g. ink.set({ widthNear: 4.2, concaveGain: 0.5 }) */
+  /** live tuning, e.g. ink.set({ widthNear: 1.5, aoStrength: 0.7 }) */
   set(options: InkOptions) {
     const u = this.maskMat.uniforms;
     const map: [keyof InkOptions, string][] = [["widthNear", "wNear"], ["widthFar", "wFar"], ["distNear", "dNear"], ["distFar", "dFar"],
@@ -320,6 +364,7 @@ export class InkPass extends Pass {
     if (options.angleLo !== undefined) u.cosLo.value = Math.cos((options.angleLo * Math.PI) / 180);
     if (options.angleHi !== undefined) u.cosHi.value = Math.cos((options.angleHi * Math.PI) / 180);
     if (options.color !== undefined) (this.compMat.uniforms.inkColor.value as THREE.Color).set(options.color);
+    if (options.aoStrength !== undefined) this.compMat.uniforms.aoStrength.value = options.aoStrength;
   }
 
   /** Manual wiring (three's EffectComposer never calls this): pass the composer's main depth texture so world

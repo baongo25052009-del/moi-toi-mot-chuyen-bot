@@ -31,13 +31,13 @@ flowchart LR
 - `src/timeline.ts`: Đồng bộ chính xác mốc từ TTS (`words.json`) với shots, beats, causal events (`src/events/resolver.ts`), setups camera và cơ chế khóa `silenceDrop` không bị gán `establish`.
 - `src/location3d/`:
   - `stage.ts`: Bộ lập kế hoạch góc máy 6-DoF (`planShot`, `shotView`), auto-framing, giữ nhân vật thoại trong khung, tránh tường/cột.
-  - `Scene3D.tsx`: Hợp nhất thế giới 3D (`Location3D.tsx`), nhân vật 2D-trên-3D (`BillboardProbe.tsx` + `cardshade.ts`), bóng tiếp xúc (`StickShadow.tsx`), vật lý thế giới (`RulePhysics.tsx`), hậu kỳ (`PostChain.tsx`, `ink.ts`).
-- `src/character/`: `Character.tsx` (rig 2D, viseme, micro-motion), `poses.ts`, `faces.tsx`, `headwear.tsx`, `limb.ts`.
+  - `Scene3D.tsx`: Hợp nhất thế giới 3D PBR-Filmic v28 (`Location3D.tsx` với `inferAutoPattern()`, 20 vật liệu + bump relief, lọc dị hướng `4x` SwiftShader; `shade.ts` `twoTone28` có vũng nước phản chiếu/Fresnel kim loại/xuyên sáng tán lá), nhân vật 2D-trên-3D độ nét cao (`BillboardProbe.tsx` `PX_CHAR=2.15/2.40` + `cardshade.ts`), bóng tiếp xúc 2 vùng (`StickShadow.tsx`), vật lý thế giới (`RulePhysics.tsx`), hậu kỳ điện ảnh (`PostChain.tsx` filmic S-curve + grain 35mm, `ink.ts` tích hợp **SSAO 8-tap** & micro-ink kiến trúc).
+- `src/character/`: `Character.tsx` (rig 2D chuẩn studio v28, 16 bộ trang phục có khối/nếp vải, giày sneaker/giày tây mũi bóng + `trimAnkle()` không lòi đế, viseme, micro-motion), `poses.ts`, `faces.tsx` (mống mắt nhiều tầng, 2 điểm sáng, má hồng chuyển sắc), `headwear.tsx` (tóc xoăn uốn khối + mũ 3D có bóng trán), `limb.ts`.
 - `src/events/kinematics.ts`: Hệ thống tương tác nhân-quả 3D (`pickUp`, `handOver`, `openDoor`, `pressButton`, `liftToEye`, `walk`) + luật **prop socket không che mặt/miệng**.
 - `src/scene/KaraokeCaptions.tsx`: Phụ đề karaoke tiếng Việt từng từ chuẩn NFC, không cắt đôi cụm từ ghép (tới 3 âm tiết liền kề), giữ nguyên câu cuối tới hết video.
 - `scripts/`:
-  - `tts.py`: Động cơ giọng đọc 48kHz **VieNeu-TTS Ngọc Huyền** tinh khiết `+0%` (bỏ `atempo`, giữ giọng dẫn chuyện xuyên suốt, nhịp thở tự nhiên `0.28s`, fail-closed).
-  - `gen_audio_assets.py` (v5): Thư viện **Studio Acoustic v5** (Felt Piano, Warm Bowed Strings/Cello, Rosewood Marimba, Upright Bass + Stereo Hall Reverb, pink/brown ambience, 1:1 script-matched SFX).
+  - `tts.py`: Động cơ giọng đọc 48kHz **VieNeu-TTS Ngọc Huyền** tinh khiết `+0%` (bỏ `atempo`, giữ giọng dẫn chuyện xuyên suốt, nhịp thở tự nhiên `0.28s`, tự thu lại câu rớt tối đa 4 lần, fail-closed).
+  - `gen_audio_assets.py` (v6 Zero-Buzz): Thư viện **Studio Acoustic v6** (Felt Piano, Bowed Strings/Cello, Rosewood Marimba, Upright Bass + Stereo Hall Reverb, ambience lọc cao `>= 130Hz`, chuông hai nốt tinh khiết thay `alarm` FM, 0 tiếng `"è è è"` đầu video).
   - `mix.ts` & `master-audio.ts`: Phối nhạc/SFX/thoại giữ độ rõ lời (`WER < 5%`) & động học điện ảnh tự nhiên (`scale = 0.0` trước, `LRA 4.0–11.0 LU`, khoảng lặng thật `< -45 dB`).
   - `autopilot/chunk-render.ts`: Render phân đoạn có checkpoint `.mkv` + resume tự động + upscale 540p→1080p Lanczos sắc nét & mã hóa H.264 `yuv420p` BT.709 `tv`.
   - `autopilot/research-viral-channels.ts` & `autopilot/evolution-agent.ts`: Tác nhân R&D 0đ tự tải & phân tích ngược video 2.5D triệu view (Ricks Clips, Fern, Nutshell, What If), tự tạo thế giới 3D mới và tự lập trình FX 2.5D mới kèm test & auto-rollback.

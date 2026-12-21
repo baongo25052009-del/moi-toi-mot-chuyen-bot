@@ -75,34 +75,58 @@ const TWO_TONE = /* glsl */ `
 {
   vec3 sunV = directionalLights[ 0 ].direction;
   vec3 upV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
-  float ndl = max( dot( geometryNormal, sunV ), 0.0 );
-  // Indoors, soften directional harshness slightly so ceilings/walls stay richly lit without harsh shadow stripes
-  float sunTerm = mix( sunVis, 0.38 + 0.62 * sunVis, uIndoor * 0.55 ) * smoothstep( 0.0, uTerm, ndl );
+  float rawNdl = dot( geometryNormal, sunV );
+  float ndl = max( rawNdl, 0.0 );
+  // Smooth physical-filmic shading curve (no harsh cardboard 2-tone step) while preserving crisp cast shadows
+  float softTerm = smoothstep( 0.0, max( uTerm * 1.45, 0.28 ), ndl );
+  float physDiff = mix( softTerm, pow( ndl, 0.78 ), 0.42 );
+  float sunTerm = mix( sunVis, 0.40 + 0.60 * sunVis, uIndoor * 0.52 ) * physDiff;
   float upDot = dot( geometryNormal, upV );
-  float skyK = mix( uSideK, 1.0, 0.5 + 0.5 * upDot );
-  vec3 lit = uLitCol * mix( 1.0, ndl, uLambert );
+  float hemiT = clamp( upDot * 0.5 + 0.5, 0.0, 1.0 );
+  float skyK = mix( uSideK, 1.04, hemiT );
+  vec3 lit = uLitCol * mix( 0.94, 0.76 + 0.36 * ndl, uLambert );
   float facing = max( dot( geometryNormal, geometryViewDir ), 0.0 );
   float lumAlb = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
   vec3 alb = max( mix( vec3( lumAlb ), diffuseColor.rgb, uSat ), 0.0 );
 
-  // Effective surface gloss: static material sheen + night/rain wetness on upward-facing roads/stones
-  float wetUp = smoothstep( 0.45, 0.92, upDot ) * uWet * WET_K;
-  float effSpec = ( SPEC_K + wetUp * 0.58 ) * uSpecBoost;
-  float effPow = mix( SPEC_POW, max( SPEC_POW, 38.0 ), wetUp );
+  // World-space spatially varying organic rain/night puddle mask on upward-facing outdoor surfaces
+  float wetUp = smoothstep( 0.50, 0.92, upDot ) * uWet * WET_K;
+  float puddle = 0.0;
+  if ( wetUp > 0.02 ) {
+    vec2 wp2 = vTwoToneWp.xz;
+    float p1 = sin( wp2.x * 0.62 + cos( wp2.y * 0.54 ) * 1.7 ) * cos( wp2.y * 0.58 - sin( wp2.x * 0.46 ) * 1.5 );
+    float p2 = sin( wp2.x * 1.48 - wp2.y * 1.24 ) * 0.34;
+    puddle = smoothstep( 0.14, 0.56, ( p1 * 0.5 + 0.5 ) + p2 * 0.28 ) * wetUp;
+    // Physically accurate wet darkening of porous stone/asphalt inside puddles
+    alb *= ( 1.0 - puddle * 0.34 );
+  }
 
-  // Stylized sun/moon Blinn-Phong specular glint (soft quantized cel-glint + smooth sheen)
+  // Physically inspired Schlick Fresnel + material roughness/gloss + puddle mirror clearcoat
+  float f0 = mix( 0.04, 0.58, METAL_K );
+  float schlick = f0 + ( 1.0 - f0 ) * pow( 1.0 - facing, 3.8 );
+  float effSpec = ( SPEC_K + puddle * 0.95 + wetUp * 0.18 ) * uSpecBoost;
+  float effPow = mix( SPEC_POW, 84.0, clamp( puddle * 1.2, 0.0, 1.0 ) );
+  // Metallic surfaces tint specular highlights toward their own albedo; dielectrics stay clean light-colored
+  vec3 specTint = mix( vec3( 1.0 ), clamp( alb * 1.35 + vec3( 0.18 ), vec3( 0.35 ), vec3( 1.25 ) ), METAL_K );
+
+  // Smooth Blinn-Phong / GGX-inspired sun specular highlight
   vec3 sunHalf = normalize( sunV + geometryViewDir );
-  float sunSpecRaw = pow( max( dot( geometryNormal, sunHalf ), 0.0 ), effPow );
-  float sunSpecCel = smoothstep( 0.25, 0.68, sunSpecRaw ) * 0.55 + sunSpecRaw * 0.45;
-  vec3 specLight = uRimCol * effSpec * sunSpecCel * ( 0.22 + 0.78 * sunTerm ) * 0.52;
+  float ndh = max( dot( geometryNormal, sunHalf ), 0.0 );
+  float sunSpec = pow( ndh, effPow ) * ( 0.68 + 0.32 * smoothstep( 0.25, 0.72, pow( ndh, effPow * 0.55 ) ) );
+  vec3 specLight = uRimCol * specTint * effSpec * sunSpec * ( 0.18 + 0.82 * sunTerm ) * ( 0.45 + 0.55 * schlick );
 
-  // Stylized warm/local point lights (streetlamps, neon signs, campfires, fireplaces, ceiling lamps)
+  // Sky dome & horizon Fresnel reflection on wet puddles, glass, polished marble, wood & brushed metal
+  vec3 envSkyCol = mix( uAtmoCol * 1.42, uLitCol * 0.72, 0.42 ) * mix( 0.88, 1.42, hemiT );
+  float envMask = clamp( puddle * 1.12 + METAL_K * 0.48 + max( SPEC_K - 0.32, 0.0 ) * 0.55, 0.0, 1.0 );
+  vec3 envRefl = envSkyCol * specTint * ( schlick * 0.82 + puddle * 0.22 ) * envMask * ( 0.40 + 0.60 * smoothstep( -0.1, 0.8, upDot ) );
+
+  // Real local point lights (streetlamps, neon signs, chandeliers, pendant lamps, firelight)
   vec3 ptLight = vec3( 0.0 );
   #if NUM_POINT_LIGHTS > 0
   {
     IncidentLight pl;
     float pRaw;
-    float pStep;
+    float pDiff;
     float pWrap;
     vec3 pHalf;
     float pSpec;
@@ -111,47 +135,52 @@ const TWO_TONE = /* glsl */ `
       getPointLightInfo( pointLights[ i ], geometryPosition, pl );
       if ( pl.visible ) {
         pRaw = dot( geometryNormal, pl.direction );
-        pStep = smoothstep( -0.10, 0.42, pRaw );
-        pWrap = clamp( pRaw * 0.5 + 0.5, 0.0, 1.0 );
-        ptLight += pl.color * ( 0.72 * pStep + 0.28 * pWrap );
-        // Local specular reflections on wet streets, wood floors, metal, water & marble!
+        pDiff = smoothstep( -0.18, 0.62, pRaw );
+        pWrap = clamp( pRaw * 0.45 + 0.55, 0.0, 1.0 );
+        ptLight += pl.color * ( 0.70 * pDiff + 0.30 * pWrap );
         pHalf = normalize( pl.direction + geometryViewDir );
-        pSpec = pow( max( dot( geometryNormal, pHalf ), 0.0 ), max( 16.0, effPow * 0.75 ) );
-        specLight += pl.color * pSpec * effSpec * ( 0.48 + wetUp * 0.85 );
+        pSpec = pow( max( dot( geometryNormal, pHalf ), 0.0 ), max( 18.0, effPow * 0.82 ) );
+        specLight += pl.color * specTint * pSpec * effSpec * ( 0.52 + puddle * 1.85 + wetUp * 0.40 );
       }
     }
     #pragma unroll_loop_end
-    // Soft Reinhard compression keeps warm/neon light pools vibrant without scorching ceilings into bloom
-    ptLight = ptLight / ( vec3( 1.0 ) + ptLight * 0.92 );
+    ptLight = ptLight / ( vec3( 1.0 ) + ptLight * 0.88 );
   }
   #endif
 
-  // Cap specular gracefully below blinding washout while keeping gleaming wet reflections vivid
-  specLight = specLight / ( vec3( 1.0 ) + specLight * 1.15 );
+  // Graceful specular highlight roll-off (gleaming wet reflections without blowing into harsh white blobs)
+  specLight = specLight / ( vec3( 1.0 ) + specLight * 1.08 );
 
-  // Handcrafted miniature tactile grain: tiny matte-clay micro-variation so surfaces feel crafted, not flat plastic
-  vec3 gp = floor( geometryPosition * 95.0 + geometryNormal * 7.0 );
+  // Fine world-locked micro-tooth variation (stable across camera moves — zero screen swimming!)
+  vec3 gp = floor( vTwoToneWp * 42.0 + geometryNormal * 3.0 );
   float craftTooth = fract( sin( dot( gp, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ) - 0.5;
-  alb *= ( 1.0 + craftTooth * 0.032 );
+  alb *= ( 1.0 + craftTooth * 0.024 );
 
-  // v12 Ultra-Cinema 3-band stylized terminator + warm subsurface glow along light/shadow border!
-  float termBand = smoothstep( 0.0, 0.5, sunTerm ) * ( 1.0 - smoothstep( 0.5, 1.0, sunTerm ) );
-  vec3 sssWarmth = mix( vec3( 1.0, 0.62, 0.38 ), uRimCol, 0.42 ) * termBand * 0.17 * ( 1.0 - uIndoor * 0.40 );
+  // Soft warm terminator scatter + realistic translucent leaf backlighting for foliage!
+  float termBand = smoothstep( 0.0, 0.52, sunTerm ) * ( 1.0 - smoothstep( 0.52, 1.0, sunTerm ) );
+  vec3 sssWarmth = mix( vec3( 1.0, 0.66, 0.42 ), uRimCol, 0.45 ) * termBand * 0.13 * ( 1.0 - uIndoor * 0.42 );
+  vec3 leafTrans = vec3( 0.0 );
+  if ( FOLIAGE_K > 0.05 ) {
+    float backLit = pow( clamp( dot( -sunV, geometryViewDir ) * 0.5 + 0.5, 0.0, 1.0 ), 2.2 );
+    float canopyTop = smoothstep( -0.25, 0.85, upDot );
+    leafTrans = alb * mix( uLitCol, vec3( 1.25, 1.32, 0.55 ), 0.35 ) * FOLIAGE_K * ( 0.20 * backLit + 0.16 * canopyTop ) * ( 0.35 + 0.65 * sunVis );
+  }
 
-  // Sculpted Fresnel rim light on 3D edges so silhouettes separate crisply from backgrounds
-  float fresnel = pow( 1.0 - facing, 2.55 );
-  float rimMask = ( 0.44 + 0.56 * smoothstep( -0.35, 0.75, dot( geometryNormal, sunV ) ) ) * ( 0.38 + 0.62 * sunVis );
-  vec3 rim = uRimCol * ( uRimStr * 1.18 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.74, 0.98, abs( upDot ) ) * 0.62 );
-  // Subtle cool sky-sheen along top beveled edges for Pixar/Shinkai sculptural polish
-  vec3 skySheen = mix( uShadeCol, uLitCol, 0.55 ) * pow( 1.0 - facing, 3.2 ) * smoothstep( 0.18, 0.85, upDot ) * 0.19;
+  // Subtle sculptural Fresnel rim light separating 3D edges naturally
+  float fresnel = pow( 1.0 - facing, 2.85 );
+  float rimMask = ( 0.40 + 0.60 * smoothstep( -0.35, 0.75, rawNdl ) ) * ( 0.35 + 0.65 * sunVis );
+  vec3 rim = uRimCol * ( uRimStr * 0.92 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.72, 0.98, abs( upDot ) ) * 0.65 );
+  vec3 skySheen = mix( uShadeCol, uLitCol, 0.55 ) * pow( 1.0 - facing, 3.4 ) * smoothstep( 0.20, 0.88, upDot ) * 0.15;
 
-  // Warm ground bounce into shadow undersides
-  vec3 bounceFill = uBounce * ( 0.42 + 0.58 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.68 );
+  // Hemisphere ground bounce into underside shadow crevices
+  vec3 bounceFill = uBounce * ( 0.48 + 0.52 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.62 );
+  // Soft cool-to-warm sky hemisphere fill so shadow sides have dimensional depth instead of flat mud
+  vec3 hemiShade = uShadeCol * mix( 0.84, 1.12, hemiT );
 
-  vec3 baseLight = mix( uShadeCol, lit, sunTerm ) * skyK + bounceFill + ptLight + sssWarmth;
-  vec3 shaded = alb * baseLight + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + specLight;
+  vec3 baseLight = mix( hemiShade, lit, sunTerm ) * skyK + bounceFill + ptLight + sssWarmth;
+  vec3 shaded = alb * baseLight + leafTrans + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + specLight + envRefl;
 
-  // Volumetric Atmospheric Aerial Perspective + Mie forward-scattering sun haze (instant 3-layer cinema depth!)
+  // Volumetric Atmospheric Aerial Perspective + Mie forward-scattering sun haze (3-layer cinema depth!)
   float viewDist = length( geometryPosition );
   float atmoScale = mix( 1.0, 0.16, uIndoor );
   float atmoT = smoothstep( uAtmoNear, uAtmoFar, viewDist ) * uAtmoStr * atmoScale;
@@ -168,6 +197,7 @@ const TWO_TONE = /* glsl */ `
 `;
 
 const DECL = `#include <common>
+varying vec3 vTwoToneWp;
 uniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift;
 uniform float uLambert; uniform float uSideK; uniform float uTerm;
 uniform vec3 uBounce; uniform float uSat;
@@ -180,10 +210,12 @@ export type TwoToneOpts = {
   specK?: number;   // material specular sheen intensity (0.08 matte .. 0.85 water/chrome)
   specPow?: number; // specular sharpness exponent (14..64)
   wetK?: number;    // wetness sensitivity on upward-facing surfaces (0..1)
+  metalK?: number;  // metallic Fresnel tinting (0 dielectric .. 0.85 brushed steel/brass)
+  foliage?: number; // translucent backlit foliage subsurface scattering (0..1)
 };
 
-/** Lambert/Phong -> Masterpiece v8 stylized PBR-cel shader with specular sheen, wet reflections,
- * warm/neon point lights, Fresnel rim, and volumetric aerial perspective haze. */
+/** Lambert/Phong -> v28 Photorealistic Stylized PBR-Filmic shader with world-space wet puddles,
+ * metallic clearcoat reflections, backlit foliage translucency, warm/neon point lights, and aerial haze. */
 export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(
   m: T,
   liftK = 1,
@@ -192,11 +224,30 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
   const specK = opts.specK ?? 0.14;
   const specPow = opts.specPow ?? 24;
   const wetK = opts.wetK ?? 0.35;
+  const metalK = opts.metalK ?? 0.0;
+  const foliage = opts.foliage ?? 0.0;
   const prevCompile = m.onBeforeCompile;
   const prevKey = m.customProgramCacheKey;
   m.onBeforeCompile = (sh: any, renderer: any) => {
     (prevCompile as any)?.call(m, sh, renderer);
     Object.assign(sh.uniforms, TONE);
+    const wpAssign = `vec4 ttWp = vec4( transformed, 1.0 );
+        #ifdef USE_INSTANCING
+          ttWp = instanceMatrix * ttWp;
+        #endif
+        vTwoToneWp = ( modelMatrix * ttWp ).xyz;`;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vTwoToneWp;");
+    if (sh.vertexShader.includes("gl_Position = projectionMatrix * mvPosition;")) {
+      sh.vertexShader = sh.vertexShader.replace(
+        "gl_Position = projectionMatrix * mvPosition;",
+        `${wpAssign}\n        gl_Position = projectionMatrix * mvPosition;`,
+      );
+    } else {
+      sh.vertexShader = sh.vertexShader.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>\n        ${wpAssign}`,
+      );
+    }
     sh.fragmentShader = sh.fragmentShader
       .replace(
         "#include <common>",
@@ -204,7 +255,9 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
           `\n#define LIFT_K ${liftK.toFixed(3)}` +
           `\n#define SPEC_K ${specK.toFixed(3)}` +
           `\n#define SPEC_POW ${specPow.toFixed(1)}` +
-          `\n#define WET_K ${wetK.toFixed(3)}`,
+          `\n#define WET_K ${wetK.toFixed(3)}` +
+          `\n#define METAL_K ${metalK.toFixed(3)}` +
+          `\n#define FOLIAGE_K ${foliage.toFixed(3)}`,
       )
       .replace(
         "#include <lights_fragment_begin>",
@@ -220,7 +273,7 @@ export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMat
       );
   };
   m.customProgramCacheKey = () =>
-    `twoTone10_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}|` +
+    `twoTone28_${liftK.toFixed(2)}_${specK.toFixed(2)}_${specPow.toFixed(0)}_${wetK.toFixed(2)}_${metalK.toFixed(2)}_${foliage.toFixed(2)}|` +
     (prevKey ? prevKey.call(m) : m.type);
   return m;
 }

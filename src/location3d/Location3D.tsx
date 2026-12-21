@@ -52,7 +52,7 @@ export function isSoftwareWebGL(gl: THREE.WebGLRenderer): boolean {
   if (soft) lastDetectedSoftGl = true;
   return soft;
 }
-const texAniso = (want: number): number => (lastDetectedSoftGl ? Math.min(2, want) : want);
+const texAniso = (want: number): number => (lastDetectedSoftGl ? Math.min(4, want) : want);
 
 const CACHE = new Map<string, unknown>();
 const once = <T,>(key: string, make: () => T): T => {
@@ -60,19 +60,19 @@ const once = <T,>(key: string, make: () => T): T => {
   return CACHE.get(key) as T;
 };
 
-// ---------------------------------------------------------------- painterly surface textures (stylized, crisp, never flat 1-color)
+// ---------------------------------------------------------------- photorealistic painterly surface textures (rich albedo + paired bump relief)
 const patternTexture = (pattern: string, tile: number) =>
-  once(`pat6:${pattern}:${tile}`, () => {
+  once(`pat28:${pattern}:${tile}`, () => {
     const S = 512, c = document.createElement("canvas");
     c.width = c.height = S;
     const g = c.getContext("2d")!;
     const r = RNG(pattern.split("").reduce((a, ch) => a * 31 + ch.charCodeAt(0), 17));
-    g.fillStyle = "#f6f5f2";
+    g.fillStyle = "#f4f3ef";
     g.fillRect(0, 0, S, S);
-    const inkLine = "rgba(38,24,36,0.52)";
-    const hiLine = "rgba(255,255,255,0.22)";
+    const inkLine = "rgba(32,20,28,0.50)";
+    const hiLine = "rgba(255,252,244,0.24)";
     const shadeRect = (x: number, y: number, w: number, h: number, amt: number) => {
-      g.fillStyle = r() > 0.5 ? `rgba(255,255,255,${(r() * amt).toFixed(3)})` : `rgba(34,22,32,${(r() * amt).toFixed(3)})`;
+      g.fillStyle = r() > 0.5 ? `rgba(255,252,246,${(r() * amt).toFixed(3)})` : `rgba(30,20,28,${(r() * amt).toFixed(3)})`;
       g.fillRect(x, y, w, h);
     };
     const tiled = (draw: (ox: number, oy: number) => void) => {
@@ -86,37 +86,64 @@ const patternTexture = (pattern: string, tile: number) =>
         const off = r() * S;
         for (let k = 0; k < 2; k++) {
           const x = (off + (k * S) / 2) % S;
-          const v = (r() - 0.5) * 0.22;
-          const fill = v > 0 ? `rgba(255,250,240,${v.toFixed(3)})` : `rgba(42,26,18,${(-v).toFixed(3)})`;
+          const v = (r() - 0.5) * 0.28;
+          const fill = v > 0 ? `rgba(255,246,232,${v.toFixed(3)})` : `rgba(46,24,12,${(-v).toFixed(3)})`;
           g.fillStyle = fill;
           g.fillRect(x, y0, S / 2, h);
           g.fillRect(x - S, y0, S / 2, h);
-          // Wood grain fibers along plank
-          for (let s = 0; s < 9; s++) {
-            const gy = y0 + 6 + r() * (h - 12);
-            g.strokeStyle = r() > 0.35 ? "rgba(48,28,16,0.14)" : "rgba(255,255,255,0.12)";
-            g.lineWidth = 1.5 + r() * 2;
+          // Layered fine hardwood fibers along each board
+          for (let s = 0; s < 14; s++) {
+            const gy = y0 + 5 + r() * (h - 10);
+            g.strokeStyle = r() > 0.34 ? "rgba(44,24,12,0.16)" : "rgba(255,248,236,0.14)";
+            g.lineWidth = 1.0 + r() * 1.8;
             g.beginPath();
             g.moveTo(x - S, gy);
             g.bezierCurveTo(x - S + S * 0.3, gy + (r() - 0.5) * 6, x - S + S * 0.7, gy + (r() - 0.5) * 6, x + S, gy);
             g.stroke();
           }
-          // Occasional wood knot
-          if (r() > 0.55) {
-            const kx = (x + 40 + r() * (S / 2 - 80)) % S, ky = y0 + h * (0.3 + r() * 0.4);
-            g.strokeStyle = "rgba(42,24,14,0.22)";
-            g.lineWidth = 2;
-            g.beginPath(); g.ellipse(kx, ky, 14 + r() * 10, 4 + r() * 3, 0, 0, Math.PI * 2); g.stroke();
+          if (r() > 0.5) {
+            const kx = (x + 40 + r() * (S / 2 - 80)) % S, ky = y0 + h * (0.28 + r() * 0.44);
+            g.strokeStyle = "rgba(40,22,12,0.26)";
+            g.lineWidth = 1.8;
+            g.beginPath(); g.ellipse(kx, ky, 15 + r() * 12, 4 + r() * 3, 0, 0, Math.PI * 2); g.stroke();
+            g.beginPath(); g.ellipse(kx, ky, 7 + r() * 4, 2 + r() * 1.5, 0, 0, Math.PI * 2); g.stroke();
           }
-          // Vertical plank butt joint
+          // Vertical plank butt joint + subtle nail dots
           g.fillStyle = inkLine;
-          g.fillRect(x, y0, 4, h);
+          g.fillRect(x, y0, 3.5, h);
+          g.fillStyle = "rgba(28,18,14,0.42)";
+          g.beginPath(); g.arc((x + 12) % S, y0 + h * 0.25, 2.2, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc((x + 12) % S, y0 + h * 0.75, 2.2, 0, Math.PI * 2); g.fill();
         }
-        // Horizontal seam + subtle top bevel highlight
         g.fillStyle = inkLine;
-        g.fillRect(0, y0, S, 4);
+        g.fillRect(0, y0, S, 3.5);
         g.fillStyle = hiLine;
-        g.fillRect(0, y0 + 4, S, 3);
+        g.fillRect(0, y0 + 3.5, S, 2.5);
+      }
+    } else if (pattern === "wood_fine") {
+      // Satin furniture & trim wood grain (smooth cathedral rings + warm micro-fibers, zero plank seams)
+      const grad = g.createLinearGradient(0, 0, S, S);
+      grad.addColorStop(0, "#faf6f0");
+      grad.addColorStop(0.5, "#f0e9df");
+      grad.addColorStop(1, "#e7dfd3");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, S, S);
+      for (let s = 0; s < 56; s++) {
+        const y0 = (s / 56) * S + (r() - 0.5) * 6;
+        const amp = 4 + r() * 10;
+        g.strokeStyle = r() > 0.42 ? "rgba(62,36,18,0.12)" : "rgba(255,250,242,0.14)";
+        g.lineWidth = 1.1 + r() * 2.2;
+        tiled((ox, oy) => {
+          g.beginPath();
+          g.moveTo(ox, y0 + oy);
+          g.bezierCurveTo(ox + S * 0.33, y0 + oy + amp, ox + S * 0.66, y0 + oy - amp, ox + S, y0 + oy);
+          g.stroke();
+        });
+      }
+      // Subtle wood pores
+      for (let i = 0; i < 420; i++) {
+        g.fillStyle = "rgba(52,30,16,0.10)";
+        g.fillRect(r() * S, r() * S, 6 + r() * 14, 1.2);
       }
     } else if (pattern === "bricks") {
       const rows = 8, h = S / rows, w = S / 4;
@@ -124,77 +151,98 @@ const patternTexture = (pattern: string, tile: number) =>
         const y0 = j * h;
         for (let i = -1; i < 5; i++) {
           const x = i * w + (j % 2 ? w / 2 : 0);
-          shadeRect(x, y0, w, h, 0.24);
-          // Brick top highlight & bottom lip shadow for 3D depth
-          g.fillStyle = "rgba(255,255,255,0.14)";
+          // Natural warm-to-weathered clay hue variation per brick
+          const tint = r();
+          if (tint < 0.33) g.fillStyle = `rgba(255,232,208,${(0.10 + r() * 0.14).toFixed(3)})`;
+          else if (tint < 0.66) g.fillStyle = `rgba(54,28,24,${(0.08 + r() * 0.18).toFixed(3)})`;
+          else g.fillStyle = `rgba(110,64,34,${(0.06 + r() * 0.14).toFixed(3)})`;
+          g.fillRect(x, y0, w, h);
+          // Crisp 3D top catch-light & underside shadow lip
+          g.fillStyle = "rgba(255,248,238,0.18)";
           g.fillRect(x + 6, y0 + 7, w - 10, 4);
-          g.fillStyle = "rgba(32,20,26,0.16)";
+          g.fillStyle = "rgba(26,16,20,0.22)";
           g.fillRect(x + 6, y0 + h - 6, w - 10, 5);
-          // Subtle speckled masonry wear
-          for (let d = 0; d < 5; d++) {
-            g.fillStyle = "rgba(40,26,22,0.10)";
-            g.fillRect(x + 8 + r() * (w - 16), y0 + 8 + r() * (h - 16), 4 + r() * 6, 3 + r() * 4);
+          // Weathered porous clay pitting & soot speckles
+          for (let d = 0; d < 10; d++) {
+            g.fillStyle = r() > 0.35 ? "rgba(38,24,20,0.13)" : "rgba(255,245,234,0.10)";
+            g.fillRect(x + 8 + r() * (w - 16), y0 + 8 + r() * (h - 16), 2.5 + r() * 5, 2 + r() * 3.5);
           }
-          // Vertical mortar
-          g.fillStyle = "rgba(34,24,30,0.48)";
-          g.fillRect(x, y0, 6, h);
+          // Recessed sandy-gray mortar line
+          g.fillStyle = "rgba(218,210,198,0.52)";
+          g.fillRect(x + 1, y0, 4, h);
+          g.fillStyle = "rgba(30,22,26,0.44)";
+          g.fillRect(x, y0, 2, h);
         }
-        // Horizontal mortar
-        g.fillStyle = "rgba(34,24,30,0.52)";
-        g.fillRect(0, y0, S, 7);
+        g.fillStyle = "rgba(216,208,196,0.50)";
+        g.fillRect(0, y0 + 2, S, 4);
+        g.fillStyle = "rgba(30,22,26,0.48)";
+        g.fillRect(0, y0, S, 2.5);
       }
     } else if (pattern === "tiles") {
       const n = 2, sz = S / n;
       for (let i = 0; i < n; i++) {
         for (let j = 0; j < n; j++) {
           const x = i * sz, y = j * sz;
-          shadeRect(x, y, sz, sz, 0.11);
-          // Fine mineral grain speckles inside each slab (no big polka-dot circles!)
-          for (let k = 0; k < 55; k++) {
-            const q = 1.5 + r() * 3.5;
-            g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(32,24,34,0.07)";
-            g.fillRect(x + 8 + r() * (sz - 16), y + 8 + r() * (sz - 16), q, q);
+          shadeRect(x, y, sz, sz, 0.14);
+          // Soft mottled stone mineral depth
+          for (let m = 0; m < 6; m++) {
+            const mx = x + 20 + r() * (sz - 40), my = y + 20 + r() * (sz - 40), mr = 24 + r() * 44;
+            const gr = g.createRadialGradient(mx, my, 0, mx, my, mr);
+            gr.addColorStop(0, r() > 0.5 ? "rgba(255,252,246,0.06)" : "rgba(32,26,38,0.06)");
+            gr.addColorStop(1, "rgba(0,0,0,0)");
+            g.fillStyle = gr;
+            g.fillRect(x, y, sz, sz);
           }
-          // Crisp bevel top/left highlight
-          g.fillStyle = "rgba(255,255,255,0.16)";
-          g.fillRect(x + 4, y + 4, sz - 8, 4);
-          g.fillRect(x + 4, y + 4, 4, sz - 8);
+          for (let k = 0; k < 85; k++) {
+            const q = 1.4 + r() * 3.0;
+            g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.08)" : "rgba(30,24,34,0.09)";
+            g.fillRect(x + 6 + r() * (sz - 12), y + 6 + r() * (sz - 12), q, q);
+          }
+          g.fillStyle = "rgba(255,255,255,0.20)";
+          g.fillRect(x + 4, y + 4, sz - 8, 3.5);
+          g.fillRect(x + 4, y + 4, 3.5, sz - 8);
+          g.fillStyle = "rgba(28,22,34,0.14)";
+          g.fillRect(x + 4, y + sz - 7, sz - 8, 3);
         }
       }
-      g.fillStyle = "rgba(36,24,34,0.44)";
-      g.fillRect(0, 0, S, 5);
-      g.fillRect(0, S / 2, S, 5);
-      g.fillRect(0, 0, 5, S);
-      g.fillRect(S / 2, 0, 5, S);
+      g.fillStyle = "rgba(32,24,34,0.46)";
+      g.fillRect(0, 0, S, 4.5); g.fillRect(0, S / 2, S, 4.5); g.fillRect(0, 0, 4.5, S); g.fillRect(S / 2, 0, 4.5, S);
     } else if (pattern === "checker") {
-      // Tasteful low-contrast stone courtyard slabs (NEVER a loud yellow/black chessboard!)
       for (let i = 0; i < 2; i++) {
         for (let j = 0; j < 2; j++) {
           const x = (i * S) / 2, y = (j * S) / 2;
           if ((i + j) % 2 === 0) {
-            g.fillStyle = "rgba(36,26,38,0.11)";
+            g.fillStyle = "rgba(36,26,38,0.12)";
             g.fillRect(x, y, S / 2, S / 2);
           } else {
-            shadeRect(x, y, S / 2, S / 2, 0.06);
+            shadeRect(x, y, S / 2, S / 2, 0.08);
           }
-          g.fillStyle = "rgba(255,255,255,0.12)";
+          for (let k = 0; k < 40; k++) {
+            g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(30,22,32,0.07)";
+            g.fillRect(x + 6 + r() * (S / 2 - 12), y + 6 + r() * (S / 2 - 12), 2.5, 2.5);
+          }
+          g.fillStyle = "rgba(255,255,255,0.15)";
           g.fillRect(x + 4, y + 4, S / 2 - 8, 3);
         }
       }
-      g.fillStyle = "rgba(36,26,38,0.36)";
+      g.fillStyle = "rgba(36,26,38,0.38)";
       g.fillRect(0, 0, S, 4); g.fillRect(0, S / 2, S, 4); g.fillRect(0, 0, 4, S); g.fillRect(S / 2, 0, 4, S);
     } else if (pattern === "siding") {
       const rows = 6, h = S / rows;
       for (let j = 0; j < rows; j++) {
         const y = j * h;
         const grad = g.createLinearGradient(0, y, 0, y + h);
-        grad.addColorStop(0, "rgba(255,255,255,0.10)");
-        grad.addColorStop(0.75, "rgba(0,0,0,0.02)");
-        grad.addColorStop(1, "rgba(34,22,30,0.22)");
+        grad.addColorStop(0, "rgba(255,252,246,0.14)");
+        grad.addColorStop(0.72, "rgba(0,0,0,0.02)");
+        grad.addColorStop(1, "rgba(34,22,30,0.26)");
         g.fillStyle = grad;
         g.fillRect(0, y, S, h);
-        g.fillStyle = "rgba(34,22,30,0.42)";
-        g.fillRect(0, y, S, 6);
+        for (let s = 0; s < 6; s++) {
+          g.fillStyle = "rgba(40,28,22,0.07)";
+          g.fillRect(0, y + 6 + r() * (h - 12), S, 1.4);
+        }
+        g.fillStyle = "rgba(32,20,28,0.44)";
+        g.fillRect(0, y, S, 5);
       }
     } else if (pattern === "shingles") {
       const rows = 6, h = S / rows, w = S / 6;
@@ -202,94 +250,255 @@ const patternTexture = (pattern: string, tile: number) =>
         const y = j * h;
         for (let i = -1; i < 7; i++) {
           const x = i * w + (j % 2 ? w / 2 : 0);
-          shadeRect(x, y, w, h, 0.22);
-          g.fillStyle = "rgba(255,255,255,0.14)";
+          shadeRect(x, y, w, h, 0.26);
+          g.fillStyle = "rgba(255,250,242,0.16)";
           g.fillRect(x + 4, y + 5, w - 8, 4);
-          g.fillStyle = "rgba(32,20,26,0.22)";
+          g.fillStyle = "rgba(28,18,24,0.26)";
           g.fillRect(x + 4, y + h - 8, w - 8, 7);
           g.fillStyle = inkLine;
-          g.fillRect(x, y, 4, h);
+          g.fillRect(x, y, 3.5, h);
         }
         g.fillStyle = inkLine;
-        g.fillRect(0, y, S, 6);
+        g.fillRect(0, y, S, 5.5);
       }
-    } else if (pattern === "stucco") {
-      // Smooth matte plastered wall with ultra-soft tonal wash & fine mineral grain (zero bubble spots!)
-      for (let i = 0; i < 36; i++) {
-        const x = r() * S, y = r() * S, rad = 48 + r() * 72;
-        const lightWash = r() > 0.5;
+    } else if (pattern === "stucco" || pattern === "plaster_wall") {
+      // Realistic weathered architectural plaster/stucco with soft ambient clouds, rainwater streaks & mineral grain
+      for (let i = 0; i < 42; i++) {
+        const x = r() * S, y = r() * S, rad = 44 + r() * 78;
+        const lightWash = r() > 0.48;
         tiled((ox, oy) => {
           const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
-          gr.addColorStop(0, lightWash ? "rgba(255,250,242,0.032)" : "rgba(36,26,38,0.035)");
+          gr.addColorStop(0, lightWash ? "rgba(255,250,240,0.048)" : "rgba(38,28,40,0.052)");
           gr.addColorStop(1, "rgba(0,0,0,0)");
           g.fillStyle = gr;
           g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
         });
       }
-      for (let i = 0; i < 900; i++) {
-        const x = r() * S, y = r() * S, q = 1.2 + r() * 2.4;
-        g.fillStyle = r() > 0.5 ? "rgba(255,252,246,0.07)" : "rgba(34,24,36,0.08)";
+      // Subtle vertical weathering / rain drip patina
+      for (let i = 0; i < 18; i++) {
+        const x = r() * S, w = 8 + r() * 24, len = 90 + r() * 220, y = r() * S;
+        tiled((ox, oy) => {
+          const gr = g.createLinearGradient(x + ox, y + oy, x + ox, y + oy + len);
+          gr.addColorStop(0, "rgba(36,30,38,0.055)");
+          gr.addColorStop(1, "rgba(36,30,38,0)");
+          g.fillStyle = gr;
+          g.fillRect(x + ox, y + oy, w, len);
+        });
+      }
+      for (let i = 0; i < 1300; i++) {
+        const x = r() * S, y = r() * S, q = 1.2 + r() * 2.5;
+        g.fillStyle = r() > 0.48 ? "rgba(255,252,246,0.085)" : "rgba(32,24,36,0.095)";
         g.fillRect(x, y, q, q);
       }
     } else if (pattern === "asphalt") {
-      // Clean urban tarmac: soft wide tire-wear bands + fine aggregate grit + delicate cracks (zero circular spots!)
-      for (let i = 0; i < 24; i++) {
-        const x = r() * S, y = r() * S, rad = 55 + r() * 85;
-        const dark = r() > 0.45;
+      // Multi-scale photorealistic urban tarmac (macro wear patches + medium aggregate pebbles + hairline tar cracks)
+      g.fillStyle = "#ecebf0";
+      g.fillRect(0, 0, S, S);
+      // Macro weathered road patina & damp patches (reads clearly even at 4-10m grazing angle!)
+      for (let i = 0; i < 36; i++) {
+        const x = r() * S, y = r() * S, rad = 46 + r() * 88;
+        const dark = r() > 0.42;
         tiled((ox, oy) => {
           const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
-          gr.addColorStop(0, dark ? "rgba(14,12,20,0.045)" : "rgba(255,255,255,0.025)");
+          gr.addColorStop(0, dark ? "rgba(18,16,28,0.20)" : "rgba(255,254,248,0.14)");
           gr.addColorStop(1, "rgba(0,0,0,0)");
           g.fillStyle = gr;
           g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
         });
       }
-      for (let i = 0; i < 1400; i++) {
-        const x = r() * S, y = r() * S, q = 1.2 + r() * 2.2;
-        g.fillStyle = r() > 0.48 ? "rgba(255,255,255,0.09)" : "rgba(10,8,16,0.13)";
+      // Subtle weathered concrete/tarmac expansion seam
+      g.fillStyle = "rgba(18,16,26,0.22)";
+      g.fillRect(0, Math.floor(S * 0.5), S, 3);
+      g.fillStyle = "rgba(255,255,255,0.10)";
+      g.fillRect(0, Math.floor(S * 0.5) + 3, S, 2);
+      // Medium stone aggregate chips (prevents mipmaps averaging asphalt back to flat plastic grey)
+      for (let i = 0; i < 620; i++) {
+        const x = r() * S, y = r() * S, w = 4 + r() * 8, h = 3 + r() * 6;
+        const t = r();
+        g.fillStyle = t > 0.55 ? "rgba(255,252,246,0.22)" : t > 0.20 ? "rgba(20,18,30,0.26)" : "rgba(128,124,140,0.20)";
+        g.fillRect(x, y, w, h);
+      }
+      // Dense fine quartz/basalt grit
+      for (let i = 0; i < 2800; i++) {
+        const x = r() * S, y = r() * S, q = 1.6 + r() * 2.8;
+        const t = r();
+        g.fillStyle = t > 0.54 ? "rgba(255,253,246,0.24)" : t > 0.22 ? "rgba(14,12,22,0.30)" : "rgba(140,136,150,0.20)";
         g.fillRect(x, y, q, q);
       }
-      for (let i = 0; i < 4; i++) {
+      // Authentic branching tar cracks with sunlit edge highlight
+      for (let i = 0; i < 7; i++) {
         let x = r() * S, y = r() * S;
         const pts: [number, number][] = [[x, y]];
-        for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 85; y += (r() - 0.5) * 85; pts.push([x, y]); }
+        for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 86; y += (r() - 0.5) * 86; pts.push([x, y]); }
         tiled((ox, oy) => {
-          g.strokeStyle = "rgba(14,10,20,0.22)"; g.lineWidth = 1.8;
+          g.strokeStyle = "rgba(14,12,22,0.44)"; g.lineWidth = 2.4;
           g.beginPath(); pts.forEach(([px, py], k) => (k ? g.lineTo(px + ox, py + oy) : g.moveTo(px + ox, py + oy))); g.stroke();
+          g.strokeStyle = "rgba(255,255,255,0.14)"; g.lineWidth = 1.2;
+          g.beginPath(); pts.forEach(([px, py], k) => (k ? g.lineTo(px + ox + 1.8, py + oy + 1.8) : g.moveTo(px + ox + 1.8, py + oy + 1.8))); g.stroke();
         });
       }
     } else if (pattern === "fabric") {
-      // Woven upholstery / cloth texture
-      const step = 16;
+      // Rich woven linen / upholstery warp & weft texture
+      const step = 12;
       for (let y = 0; y < S; y += step) {
-        g.fillStyle = (y / step) % 2 === 0 ? "rgba(255,255,255,0.08)" : "rgba(30,22,34,0.08)";
+        g.fillStyle = (y / step) % 2 === 0 ? "rgba(255,252,246,0.10)" : "rgba(28,20,34,0.10)";
         g.fillRect(0, y, S, step / 2);
       }
       for (let x = 0; x < S; x += step) {
-        g.fillStyle = (x / step) % 2 === 0 ? "rgba(255,255,255,0.06)" : "rgba(30,22,34,0.08)";
+        g.fillStyle = (x / step) % 2 === 0 ? "rgba(255,252,246,0.08)" : "rgba(28,20,34,0.10)";
         g.fillRect(x, 0, step / 2, S);
       }
+      for (let i = 0; i < 500; i++) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(24,18,28,0.06)";
+        g.fillRect(r() * S, r() * S, 2, 2);
+      }
     } else if (pattern === "metal") {
-      // Brushed panels / corrugated sheet metal seams + rivets
+      // Brushed architectural steel / corrugated panels with crisp seams, brushed micro-lines & rivets
       const cols = 4, w = S / cols;
       for (let i = 0; i < cols; i++) {
         const x = i * w;
         const grad = g.createLinearGradient(x, 0, x + w, 0);
-        grad.addColorStop(0, "rgba(255,255,255,0.14)");
-        grad.addColorStop(0.5, "rgba(0,0,0,0)");
-        grad.addColorStop(1, "rgba(24,20,32,0.18)");
+        grad.addColorStop(0, "rgba(255,255,255,0.18)");
+        grad.addColorStop(0.45, "rgba(240,244,252,0.04)");
+        grad.addColorStop(0.85, "rgba(24,22,34,0.14)");
+        grad.addColorStop(1, "rgba(20,18,28,0.24)");
         g.fillStyle = grad;
         g.fillRect(x, 0, w, S);
-        g.fillStyle = "rgba(28,20,34,0.42)";
-        g.fillRect(x, 0, 4, S);
-        // Subtle rivets
+        g.fillStyle = "rgba(24,20,32,0.44)";
+        g.fillRect(x, 0, 3.5, S);
+        g.fillStyle = "rgba(255,255,255,0.22)";
+        g.fillRect(x + 3.5, 0, 2, S);
         for (let y = 32; y < S; y += 96) {
-          g.fillStyle = "rgba(28,20,34,0.34)";
-          g.beginPath(); g.arc(x + 14, y, 3.5, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(24,20,32,0.36)";
+          g.beginPath(); g.arc(x + 14, y, 3.2, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(255,255,255,0.25)";
+          g.beginPath(); g.arc(x + 13, y - 1, 1.4, 0, Math.PI * 2); g.fill();
         }
       }
+      for (let i = 0; i < 160; i++) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.07)" : "rgba(20,22,34,0.07)";
+        g.fillRect(r() * S, r() * S, 2, 22 + r() * 55);
+      }
+    } else if (pattern === "brushed_metal") {
+      // Smooth brushed steel/painted vehicle finish (no heavy corrugated seams!)
+      const grad = g.createLinearGradient(0, 0, S, S);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.5, "#eceef2");
+      grad.addColorStop(1, "#e2e5ec");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 360; i++) {
+        g.fillStyle = r() > 0.48 ? "rgba(255,255,255,0.09)" : "rgba(22,26,38,0.08)";
+        g.fillRect(r() * S, r() * S, 24 + r() * 70, 1.3);
+      }
+      g.strokeStyle = "rgba(28,32,44,0.16)";
+      g.lineWidth = 2;
+      g.strokeRect(1, 1, S - 2, S - 2);
+    } else if (pattern === "foliage") {
+      // Airy high-key Studio Ghibli / Shinkai layered leaf & blossom clusters (stays luminous on sakura pink & lush on green!)
+      g.fillStyle = "#e6e9e4";
+      g.fillRect(0, 0, S, S);
+      // Soft mid-tone canopy depth pockets (never muddy charcoal spots!)
+      for (let i = 0; i < 85; i++) {
+        const x = r() * S, y = r() * S, rx = 11 + r() * 16, ry = 6 + r() * 10, ang = r() * Math.PI;
+        tiled((ox, oy) => {
+          g.save();
+          g.translate(x + ox, y + oy);
+          g.rotate(ang);
+          g.fillStyle = "rgba(116,120,122,0.17)";
+          g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+          g.restore();
+        });
+      }
+      // Mid-layer dense botanical leaf & petal clusters
+      for (let i = 0; i < 280; i++) {
+        const x = r() * S, y = r() * S, rx = 7 + r() * 11, ry = 4 + r() * 6, ang = r() * Math.PI;
+        const bright = r();
+        tiled((ox, oy) => {
+          g.save();
+          g.translate(x + ox, y + oy);
+          g.rotate(ang);
+          g.fillStyle = bright > 0.56 ? "rgba(255,254,248,0.34)" : bright > 0.24 ? "rgba(224,228,224,0.22)" : "rgba(128,132,134,0.14)";
+          g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+          g.restore();
+        });
+      }
+      // Crisp sunlit outer leaf/blossom-tip flecks
+      for (let i = 0; i < 160; i++) {
+        const x = r() * S, y = r() * S, rx = 4.5 + r() * 6, ry = 2.6 + r() * 3.8, ang = r() * Math.PI;
+        tiled((ox, oy) => {
+          g.save();
+          g.translate(x + ox, y + oy);
+          g.rotate(ang);
+          g.fillStyle = "rgba(255,255,246,0.44)";
+          g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+          g.restore();
+        });
+      }
+    } else if (pattern === "window_glow") {
+      // Photorealistic glowing interior room window (warm ceiling-to-sill gradient + subtle blinds/curtains + crisp mullions + glass sheen!)
+      const gr = g.createLinearGradient(0, 0, 0, S);
+      gr.addColorStop(0, "#fff8e4");
+      gr.addColorStop(0.28, "#f8e2b2");
+      gr.addColorStop(0.72, "#d8ac74");
+      gr.addColorStop(1, "#9c724c");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, S, S);
+      // Soft interior ceiling-lamp hotspot glow
+      const spot = g.createRadialGradient(S * 0.5, S * 0.24, 14, S * 0.5, S * 0.28, S * 0.48);
+      spot.addColorStop(0, "rgba(255,254,242,0.68)");
+      spot.addColorStop(0.55, "rgba(255,234,180,0.18)");
+      spot.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = spot;
+      g.fillRect(0, 0, S, S);
+      // Soft draped interior curtains along left & right edges
+      const curL = g.createLinearGradient(0, 0, S * 0.24, 0);
+      curL.addColorStop(0, "rgba(62,40,36,0.44)");
+      curL.addColorStop(0.65, "rgba(74,48,40,0.18)");
+      curL.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = curL;
+      g.fillRect(0, 0, S * 0.24, S);
+      const curR = g.createLinearGradient(S, 0, S * 0.76, 0);
+      curR.addColorStop(0, "rgba(62,40,36,0.44)");
+      curR.addColorStop(0.65, "rgba(74,48,40,0.18)");
+      curR.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = curR;
+      g.fillRect(S * 0.76, 0, S * 0.24, S);
+      // Faint Venetian blind / shelf horizontal shadow bands
+      for (let y = 26; y < S * 0.36; y += 22) {
+        g.fillStyle = "rgba(72,48,34,0.12)";
+        g.fillRect(0, y, S, 5);
+      }
+      // Subtle diagonal architectural glass reflection
+      g.save();
+      g.fillStyle = "rgba(255,255,255,0.22)";
+      g.beginPath(); g.moveTo(S * 0.14, 0); g.lineTo(S * 0.30, 0); g.lineTo(0, S * 0.42); g.lineTo(0, S * 0.22); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(S * 0.56, 0); g.lineTo(S * 0.64, 0); g.lineTo(S * 0.12, S); g.lineTo(S * 0.04, S); g.closePath(); g.fill();
+      g.restore();
+      // Crisp dark architectural window mullions & recessed perimeter frame
+      g.fillStyle = "rgba(32,26,32,0.82)";
+      g.fillRect(S * 0.5 - 6, 0, 12, S);
+      g.fillRect(0, S * 0.52 - 5, S, 10);
+      g.strokeStyle = "rgba(26,20,26,0.88)";
+      g.lineWidth = 18;
+      g.strokeRect(9, 9, S - 18, S - 18);
+    } else if (pattern === "window_dark") {
+      // Realistic reflective dark glass / night window (diagonal sky reflections + subtle interior silhouette + mullion rim)
+      const gr = g.createLinearGradient(0, 0, S, S);
+      gr.addColorStop(0, "#d4e0f0");
+      gr.addColorStop(0.55, "#8a9ab4");
+      gr.addColorStop(1, "#5c6a82");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, S, S);
+      // Diagonal glass specular sky bands
+      g.fillStyle = "rgba(255,255,255,0.26)";
+      g.beginPath(); g.moveTo(S * 0.10, 0); g.lineTo(S * 0.28, 0); g.lineTo(0, S * 0.46); g.lineTo(0, S * 0.20); g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.14)";
+      g.beginPath(); g.moveTo(S * 0.48, 0); g.lineTo(S * 0.58, 0); g.lineTo(S * 0.06, S); g.lineTo(-S * 0.04, S); g.closePath(); g.fill();
+      g.strokeStyle = "rgba(18,22,32,0.55)";
+      g.lineWidth = 16;
+      g.strokeRect(8, 8, S - 16, S - 16);
     } else if (pattern === "water") {
-      // Stylized rippling water base with soft caustic foam bands (animated live in alive()!)
       for (let i = 0; i < 42; i++) {
         const y = r() * S, x = r() * S, w = 48 + r() * 110, h = 6 + r() * 12;
         const hi = r() > 0.45;
@@ -303,9 +512,8 @@ const patternTexture = (pattern: string, tile: number) =>
         });
       }
     } else if (pattern === "cobble") {
-      // Hand-painted European / old-town cobblestone paving
       const rows = 8, h = S / rows, cols = 6, w = S / cols;
-      g.fillStyle = "rgba(32,24,34,0.44)";
+      g.fillStyle = "rgba(32,24,34,0.48)";
       g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h;
@@ -314,78 +522,74 @@ const patternTexture = (pattern: string, tile: number) =>
           const x0 = i * w + off;
           const pad = 4;
           const rw = w - pad * 2, rh = h - pad * 2;
-          const v = (r() - 0.5) * 0.24;
-          g.fillStyle = v > 0 ? `rgba(255,252,245,${(0.76 + v * 0.5).toFixed(2)})` : `rgba(218,214,224,${(0.86 + v * 0.4).toFixed(2)})`;
-          g.beginPath();
-          g.roundRect(x0 + pad, y0 + pad, rw, rh, 12);
-          g.fill();
-          g.fillStyle = "rgba(255,255,255,0.20)";
+          const v = (r() - 0.5) * 0.28;
+          g.fillStyle = v > 0 ? `rgba(255,252,245,${(0.78 + v * 0.5).toFixed(2)})` : `rgba(212,208,220,${(0.86 + v * 0.4).toFixed(2)})`;
+          g.beginPath(); g.roundRect(x0 + pad, y0 + pad, rw, rh, 11); g.fill();
+          g.fillStyle = "rgba(255,255,255,0.24)";
           g.beginPath(); g.roundRect(x0 + pad + 4, y0 + pad + 3, rw - 8, 6, 4); g.fill();
-          g.fillStyle = "rgba(28,20,34,0.16)";
+          g.fillStyle = "rgba(24,18,30,0.20)";
           g.beginPath(); g.roundRect(x0 + pad + 4, y0 + pad + rh - 8, rw - 8, 5, 3); g.fill();
         }
       }
     } else if (pattern === "marble") {
-      // Veined architectural marble slabs with crisp bevels
       const n = 2, sz = S / n;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const x = i * sz, y = j * sz;
-        shadeRect(x, y, sz, sz, 0.08);
-        g.fillStyle = "rgba(255,255,255,0.18)";
+        shadeRect(x, y, sz, sz, 0.09);
+        g.fillStyle = "rgba(255,255,255,0.20)";
         g.fillRect(x + 3, y + 3, sz - 6, 3);
       }
-      for (let v = 0; v < 10; v++) {
+      for (let v = 0; v < 14; v++) {
         let x = r() * S, y = r() * S;
         const pts: [number, number][] = [[x, y]];
-        for (let k = 0; k < 6; k++) { x += 55 + r() * 45; y += (r() - 0.5) * 75; pts.push([x, y]); }
+        for (let k = 0; k < 6; k++) { x += 50 + r() * 45; y += (r() - 0.5) * 75; pts.push([x, y]); }
         tiled((ox, oy) => {
-          g.strokeStyle = "rgba(80,74,94,0.15)"; g.lineWidth = 2 + r() * 2.5;
+          g.strokeStyle = "rgba(76,70,92,0.17)"; g.lineWidth = 1.6 + r() * 2.4;
           g.beginPath(); pts.forEach(([px, py], k) => (k ? g.lineTo(px + ox, py + oy) : g.moveTo(px + ox, py + oy))); g.stroke();
         });
       }
-      g.fillStyle = "rgba(46,38,52,0.32)";
+      g.fillStyle = "rgba(42,36,50,0.34)";
       g.fillRect(0, 0, S, 4); g.fillRect(0, S / 2, S, 4); g.fillRect(0, 0, 4, S); g.fillRect(S / 2, 0, 4, S);
     } else if (pattern === "grass") {
-      // Rich painterly lawn with layered grass tufts & soft sunlit tonal patches
-      for (let i = 0; i < 28; i++) {
-        const x = r() * S, y = r() * S, rad = 46 + r() * 72;
-        const sunny = r() > 0.48;
+      // Rich sunlit meadow turf with clover patches, deep shadow pockets & crisp multi-tone blades (no blurry green smear!)
+      for (let i = 0; i < 38; i++) {
+        const x = r() * S, y = r() * S, rad = 36 + r() * 68;
+        const sunny = r() > 0.45;
         tiled((ox, oy) => {
           const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
-          gr.addColorStop(0, sunny ? "rgba(235,255,170,0.09)" : "rgba(18,52,24,0.09)");
+          gr.addColorStop(0, sunny ? "rgba(242,255,176,0.15)" : "rgba(14,48,22,0.16)");
           gr.addColorStop(1, "rgba(0,0,0,0)");
           g.fillStyle = gr;
           g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
         });
       }
-      for (let i = 0; i < 420; i++) {
-        const x = r() * S, y = r() * S, len = 8 + r() * 14, lean = (r() - 0.5) * 6;
-        g.strokeStyle = r() > 0.45 ? "rgba(220,255,160,0.16)" : "rgba(16,48,22,0.20)";
-        g.lineWidth = 2;
+      for (let i = 0; i < 820; i++) {
+        const x = r() * S, y = r() * S, len = 9 + r() * 16, lean = (r() - 0.5) * 8;
+        const tone = r();
+        g.strokeStyle = tone > 0.62 ? "rgba(235,255,168,0.26)" : tone > 0.25 ? "rgba(22,64,28,0.28)" : "rgba(12,38,18,0.34)";
+        g.lineWidth = 1.8 + r() * 1.2;
         g.beginPath(); g.moveTo(x, y); g.lineTo(x + lean, y - len); g.stroke();
       }
     } else if (pattern === "concrete") {
-      // Modern poured concrete slabs with subtle expansion joints & formwork tie holes
       const n = 2, sz = S / n;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const x = i * sz, y = j * sz;
-        shadeRect(x, y, sz, sz, 0.08);
+        shadeRect(x, y, sz, sz, 0.10);
         for (const [tx, ty] of [[32, 32], [sz - 32, 32], [32, sz - 32], [sz - 32, sz - 32]]) {
-          g.fillStyle = "rgba(32,28,38,0.24)";
-          g.beginPath(); g.arc(x + tx, y + ty, 4, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(30,26,36,0.26)";
+          g.beginPath(); g.arc(x + tx, y + ty, 3.8, 0, Math.PI * 2); g.fill();
         }
       }
-      for (let i = 0; i < 700; i++) {
-        const x = r() * S, y = r() * S, q = 1.4 + r() * 2;
-        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(24,22,30,0.08)";
+      for (let i = 0; i < 950; i++) {
+        const x = r() * S, y = r() * S, q = 1.4 + r() * 2.2;
+        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.08)" : "rgba(24,22,30,0.10)";
         g.fillRect(x, y, q, q);
       }
-      g.fillStyle = "rgba(34,28,38,0.34)";
+      g.fillStyle = "rgba(32,26,38,0.38)";
       g.fillRect(0, 0, S, 4); g.fillRect(0, S / 2, S, 4); g.fillRect(0, 0, 4, S); g.fillRect(S / 2, 0, 4, S);
     } else {
-      // stripes
       for (let i = 0; i < 4; i++) {
-        g.fillStyle = "rgba(40,26,18,.15)";
+        g.fillStyle = "rgba(40,26,18,.16)";
         g.fillRect((i * S) / 4, 0, S / 8, S);
       }
     }
@@ -397,9 +601,9 @@ const patternTexture = (pattern: string, tile: number) =>
     return t;
   });
 
-// Paired procedural bump/height map so wood planks, bricks, cobble, metal, asphalt & tiles catch real light relief
+// Paired procedural bump/height map so wood, bricks, cobble, foliage, plaster, metal & asphalt catch crisp real light relief
 const patternBumpTexture = (pattern: string, tile: number) =>
-  once(`bump8:${pattern}:${tile}`, () => {
+  once(`bump28:${pattern}:${tile}`, () => {
     const S = 256, c = document.createElement("canvas");
     c.width = c.height = S;
     const g = c.getContext("2d")!;
@@ -410,49 +614,67 @@ const patternBumpTexture = (pattern: string, tile: number) =>
       const rows = 6, h = S / rows;
       for (let j = 0; j < rows; j++) {
         const y0 = j * h;
-        g.fillStyle = `rgb(${180 + Math.floor(r() * 45)},${180 + Math.floor(r() * 45)},${180 + Math.floor(r() * 45)})`;
+        const v = 180 + Math.floor(r() * 48);
+        g.fillStyle = `rgb(${v},${v},${v})`;
         g.fillRect(0, y0 + 2, S, h - 3);
-        for (let s = 0; s < 8; s++) {
-          g.strokeStyle = r() > 0.5 ? "rgba(255,255,255,0.22)" : "rgba(40,40,40,0.25)";
+        for (let s = 0; s < 10; s++) {
+          g.strokeStyle = r() > 0.5 ? "rgba(255,255,255,0.24)" : "rgba(38,38,38,0.28)";
           g.lineWidth = 1.2;
           const gy = y0 + 4 + r() * (h - 8);
           g.beginPath(); g.moveTo(0, gy); g.lineTo(S, gy + (r() - 0.5) * 4); g.stroke();
         }
-        g.fillStyle = "#222"; g.fillRect(0, y0, S, 3);
+        g.fillStyle = "#1e1e1e"; g.fillRect(0, y0, S, 3);
         const seam = Math.floor(r() * S);
         g.fillRect(seam, y0, 3, h);
+      }
+    } else if (pattern === "wood_fine") {
+      for (let s = 0; s < 42; s++) {
+        const y0 = (s / 42) * S;
+        g.strokeStyle = r() > 0.5 ? "rgba(255,255,255,0.20)" : "rgba(45,45,45,0.22)";
+        g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(0, y0); g.bezierCurveTo(S * 0.33, y0 + 4, S * 0.66, y0 - 4, S, y0); g.stroke();
+      }
+    } else if (pattern === "foliage") {
+      g.fillStyle = "#3a3a3a"; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 180; i++) {
+        const x = r() * S, y = r() * S, rx = 7 + r() * 11, ry = 4 + r() * 7, ang = r() * Math.PI;
+        const v = 115 + Math.floor(r() * 135);
+        g.save(); g.translate(x, y); g.rotate(ang);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
+        g.restore();
       }
     } else if (pattern === "bricks" || pattern === "shingles") {
       const rows = pattern === "bricks" ? 8 : 6, cols = pattern === "bricks" ? 4 : 6;
       const h = S / rows, w = S / cols;
-      g.fillStyle = "#1c1c1c"; g.fillRect(0, 0, S, S);
+      g.fillStyle = "#181818"; g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
         for (let i = -1; i <= cols; i++) {
-          const v = 185 + Math.floor(r() * 55);
+          const v = 185 + Math.floor(r() * 58);
           g.fillStyle = `rgb(${v},${v},${v})`;
           g.fillRect(i * w + off + 3, y0 + 3, w - 5, h - 5);
         }
       }
     } else if (pattern === "cobble") {
       const rows = 8, cols = 6, h = S / rows, w = S / cols;
-      g.fillStyle = "#181818"; g.fillRect(0, 0, S, S);
+      g.fillStyle = "#161616"; g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
         for (let i = -1; i <= cols; i++) {
-          const v = 175 + Math.floor(r() * 65);
+          const v = 175 + Math.floor(r() * 68);
           g.fillStyle = `rgb(${v},${v},${v})`;
           g.beginPath(); g.roundRect(i * w + off + 3, y0 + 3, w - 6, h - 6, 7); g.fill();
         }
       }
     } else if (pattern === "tiles" || pattern === "marble" || pattern === "concrete" || pattern === "checker") {
       g.fillStyle = "#dedede"; g.fillRect(0, 0, S, S);
-      for (let i = 0; i < 450; i++) {
-        const v = 170 + Math.floor(r() * 70);
+      for (let i = 0; i < 520; i++) {
+        const v = 165 + Math.floor(r() * 75);
         g.fillStyle = `rgb(${v},${v},${v})`;
         g.fillRect(r() * S, r() * S, 2, 2);
       }
-      g.fillStyle = "#2c2c2c";
+      g.fillStyle = "#262626";
       g.fillRect(0, 0, S, 3); g.fillRect(0, S / 2, S, 3); g.fillRect(0, 0, 3, S); g.fillRect(S / 2, 0, 3, S);
     } else if (pattern === "metal" || pattern === "siding") {
       const n = 4, step = S / n;
@@ -460,23 +682,42 @@ const patternBumpTexture = (pattern: string, tile: number) =>
         const grd = pattern === "metal"
           ? g.createLinearGradient(i * step, 0, (i + 1) * step, 0)
           : g.createLinearGradient(0, i * step, 0, (i + 1) * step);
-        grd.addColorStop(0, "#f2f2f2"); grd.addColorStop(0.85, "#a0a0a0"); grd.addColorStop(1, "#262626");
+        grd.addColorStop(0, "#f2f2f2"); grd.addColorStop(0.85, "#a0a0a0"); grd.addColorStop(1, "#242424");
         g.fillStyle = grd;
         if (pattern === "metal") g.fillRect(i * step, 0, step, S);
         else g.fillRect(0, i * step, S, step);
       }
-    } else {
-      // asphalt / stucco / grass / fabric / water: crisp fine micro-relief grain
-      for (let i = 0; i < 1600; i++) {
-        const v = 120 + Math.floor(r() * 120);
+    } else if (pattern === "asphalt") {
+      g.fillStyle = "#989898"; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 420; i++) {
+        const v = 105 + Math.floor(r() * 135);
         g.fillStyle = `rgb(${v},${v},${v})`;
-        g.fillRect(r() * S, r() * S, 2.5, 2.5);
+        g.fillRect(r() * S, r() * S, 3 + r() * 5, 2 + r() * 4);
+      }
+      for (let i = 0; i < 1600; i++) {
+        const v = 70 + Math.floor(r() * 175);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(r() * S, r() * S, 1.5 + r() * 2, 1.5 + r() * 2);
+      }
+      g.fillStyle = "#222222";
+      g.fillRect(0, Math.floor(S * 0.5), S, 2.5);
+    } else if (pattern === "brushed_metal") {
+      for (let i = 0; i < 240; i++) {
+        const v = 150 + Math.floor(r() * 90);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(r() * S, r() * S, 18 + r() * 44, 1.2);
+      }
+    } else {
+      for (let i = 0; i < 1800; i++) {
+        const v = 110 + Math.floor(r() * 135);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(r() * S, r() * S, 2.4, 2.4);
       }
     }
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(1 / tile, 1 / tile);
-    t.anisotropy = texAniso(4);
+    t.anisotropy = lastDetectedSoftGl ? 1 : 4;
     return t;
   });
 
@@ -527,11 +768,16 @@ const leafGeometry = (len: number, width: number) => {
 const lump = (r: number, detail: number, amount: number) => {
   const base = new THREE.BufferGeometry().setAttribute("position", new THREE.IcosahedronGeometry(1, detail).getAttribute("position"));
   const g = mergeVertices(base, 1e-3), p = g.getAttribute("position"), v = new THREE.Vector3();
+  const uvs = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
+    const nx = v.x, ny = v.y, nz = v.z;
+    uvs[i * 2 + 0] = (Math.atan2(nz, nx) / (Math.PI * 2) + 0.5) * Math.max(1.2, r * 1.4);
+    uvs[i * 2 + 1] = (Math.asin(Math.max(-1, Math.min(1, ny))) / Math.PI + 0.5) * Math.max(1.2, r * 1.4);
     v.multiplyScalar(r * (1 - amount + amount * 2 * fbm(v.x * 1.6 + 3, v.y * 1.6 + v.z * 1.3, r * 7)));
     p.setXYZ(i, v.x, v.y, v.z);
   }
+  g.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
   g.computeVertexNormals();
   return g;
 };
@@ -732,21 +978,22 @@ const alive = <M extends THREE.Material>(m: M, sway = false, marks: Marks | null
 };
 
 // Soft radial light pool texture for ground bounce under streetlamps (NO hard paper triangles!)
-const POOL_TEXTURE = once("poolTexture8", () => {
-  const c = document.createElement("canvas"); c.width = c.height = 128;
-  const g = c.getContext("2d")!, grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, "rgba(255,248,224,0.92)");
-  grd.addColorStop(0.32, "rgba(255,222,162,0.44)");
-  grd.addColorStop(0.68, "rgba(255,196,120,0.12)");
-  grd.addColorStop(1, "rgba(255,180,100,0)");
-  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-});
+const poolTexture = () =>
+  once("poolTexture8", () => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d")!, grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grd.addColorStop(0, "rgba(255,248,224,0.92)");
+    grd.addColorStop(0.32, "rgba(255,222,162,0.44)");
+    grd.addColorStop(0.68, "rgba(255,196,120,0.12)");
+    grd.addColorStop(1, "rgba(255,180,100,0)");
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  });
 const POOL_PLANE = once("poolPlane", () => new THREE.PlaneGeometry(1, 1));
 const poolMaterial = (color: string, opacity = 0.24) =>
   once(`poolMat8:${color}:${opacity.toFixed(2)}`, () =>
     new THREE.MeshBasicMaterial({
-      map: POOL_TEXTURE,
+      map: poolTexture(),
       transparent: true,
       opacity,
       blending: THREE.AdditiveBlending,
@@ -756,42 +1003,134 @@ const poolMaterial = (color: string, opacity = 0.24) =>
     }),
   );
 
-// Per-material specular gloss, rain/night wetness sensitivity & bump relief profiles
-type MatProfile = { specK: number; specPow: number; wetK: number; bumpScale: number };
+// Per-material specular gloss, rain/night wetness sensitivity, metallic Fresnel, foliage translucency & bump relief
+type MatProfile = { specK: number; specPow: number; wetK: number; bumpScale: number; metalK?: number; foliage?: number };
 const SPEC_PROFILE: Record<string, MatProfile> = {
-  water:    { specK: 0.80, specPow: 46, wetK: 1.00, bumpScale: 0.035 },
-  marble:   { specK: 0.56, specPow: 42, wetK: 0.65, bumpScale: 0.016 },
-  metal:    { specK: 0.64, specPow: 38, wetK: 0.55, bumpScale: 0.026 },
-  planks:   { specK: 0.30, specPow: 28, wetK: 0.45, bumpScale: 0.030 },
-  asphalt:  { specK: 0.16, specPow: 24, wetK: 1.00, bumpScale: 0.026 },
-  cobble:   { specK: 0.28, specPow: 26, wetK: 0.88, bumpScale: 0.040 },
-  tiles:    { specK: 0.34, specPow: 32, wetK: 0.62, bumpScale: 0.022 },
-  checker:  { specK: 0.30, specPow: 30, wetK: 0.60, bumpScale: 0.020 },
-  bricks:   { specK: 0.12, specPow: 18, wetK: 0.25, bumpScale: 0.044 },
-  shingles: { specK: 0.18, specPow: 22, wetK: 0.42, bumpScale: 0.036 },
-  concrete: { specK: 0.14, specPow: 20, wetK: 0.58, bumpScale: 0.022 },
-  siding:   { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.028 },
-  stucco:   { specK: 0.09, specPow: 16, wetK: 0.15, bumpScale: 0.016 },
-  grass:    { specK: 0.08, specPow: 14, wetK: 0.18, bumpScale: 0.020 },
-  fabric:   { specK: 0.07, specPow: 12, wetK: 0.08, bumpScale: 0.016 },
-  stripes:  { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.015 },
+  water:         { specK: 0.84, specPow: 52, wetK: 1.00, bumpScale: 0.036, metalK: 0.12 },
+  marble:        { specK: 0.60, specPow: 46, wetK: 0.65, bumpScale: 0.018 },
+  metal:         { specK: 0.68, specPow: 40, wetK: 0.55, bumpScale: 0.030, metalK: 0.72 },
+  brushed_metal: { specK: 0.62, specPow: 44, wetK: 0.50, bumpScale: 0.018, metalK: 0.66 },
+  planks:        { specK: 0.34, specPow: 32, wetK: 0.45, bumpScale: 0.036 },
+  wood_fine:     { specK: 0.36, specPow: 34, wetK: 0.30, bumpScale: 0.022 },
+  asphalt:       { specK: 0.18, specPow: 26, wetK: 1.00, bumpScale: 0.034 },
+  cobble:        { specK: 0.30, specPow: 28, wetK: 0.90, bumpScale: 0.048 },
+  tiles:         { specK: 0.38, specPow: 36, wetK: 0.68, bumpScale: 0.026 },
+  checker:       { specK: 0.32, specPow: 32, wetK: 0.62, bumpScale: 0.024 },
+  bricks:        { specK: 0.13, specPow: 18, wetK: 0.25, bumpScale: 0.052 },
+  shingles:      { specK: 0.18, specPow: 22, wetK: 0.42, bumpScale: 0.042 },
+  concrete:      { specK: 0.15, specPow: 20, wetK: 0.62, bumpScale: 0.028 },
+  siding:        { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.032 },
+  stucco:        { specK: 0.09, specPow: 16, wetK: 0.18, bumpScale: 0.022 },
+  plaster_wall:  { specK: 0.10, specPow: 16, wetK: 0.18, bumpScale: 0.022 },
+  grass:         { specK: 0.08, specPow: 14, wetK: 0.18, bumpScale: 0.026, foliage: 0.35 },
+  foliage:       { specK: 0.12, specPow: 16, wetK: 0.15, bumpScale: 0.044, foliage: 0.78 },
+  fabric:        { specK: 0.07, specPow: 12, wetK: 0.08, bumpScale: 0.020 },
+  window_dark:   { specK: 0.78, specPow: 56, wetK: 0.45, bumpScale: 0.004, metalK: 0.24 },
+  window_glow:   { specK: 0.55, specPow: 42, wetK: 0.25, bumpScale: 0.0 },
+  stripes:       { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.018 },
 };
 const profileFor = (pattern?: string, isGlass?: boolean): MatProfile => {
-  if (isGlass) return { specK: 0.72, specPow: 48, wetK: 0.5, bumpScale: 0 };
+  if (isGlass) return { specK: 0.78, specPow: 56, wetK: 0.50, bumpScale: 0, metalK: 0.22 };
   if (pattern && SPEC_PROFILE[pattern]) return SPEC_PROFILE[pattern];
   return { specK: 0.16, specPow: 22, wetK: 0.35, bumpScale: 0 };
 };
 
+/** Automatically classify the ~90% of 3D object parts that omit `pattern` so foliage, wood furniture,
+ * lit windows, dark glass, architecture plaster, and metal surfaces all get tactile albedo + bump relief. */
+export function inferAutoPattern(p: Part, color: string): { pattern: string; tile: number } | null {
+  if (p.sign) return null;
+  if (p.pattern) return { pattern: p.pattern, tile: p.tile ?? 1 };
+  const c = new THREE.Color(color);
+  const maxC = Math.max(c.r, c.g, c.b);
+  const minC = Math.min(c.r, c.g, c.b);
+  const sat = maxC > 1e-4 ? (maxC - minC) / maxC : 0;
+  const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+
+  // Lit building/shophouse rectangular glow windows -> rich interior curtains + mullions + glass sheen!
+  if (p.glow) {
+    if (p.box) {
+      const [w, h, d] = p.box;
+      const thin = Math.min(w, h, d);
+      const wide = Math.max(w, h);
+      const mid = w + h + d - thin - wide;
+      if (thin <= 0.26 && wide >= 0.55 && mid >= 0.45) {
+        return { pattern: "window_glow", tile: Math.max(0.85, Math.min(2.1, wide / Math.max(1, Math.round(wide / 1.45)))) };
+      }
+    }
+    return null;
+  }
+
+  // Organic foliage canopies & leaves -> painterly leaf-cluster texture + organic leafy bump relief!
+  if (p.blob !== undefined || p.leaf !== undefined) {
+    return { pattern: "foliage", tile: 0.85 };
+  }
+  if (p.rock !== undefined) {
+    return { pattern: "concrete", tile: 1.1 };
+  }
+  if (p.cone !== undefined && c.g > c.r * 1.05 && c.g > c.b * 1.05) {
+    return { pattern: "foliage", tile: 0.8 };
+  }
+
+  // Transparent or thin very-dark rectangular window glass panes -> diagonal sky reflections!
+  if (p.opacity !== undefined) {
+    return { pattern: "window_dark", tile: 1.4 };
+  }
+  if (p.box) {
+    const [w, h, d] = p.box;
+    const minDim = Math.min(w, h, d);
+    const maxDim = Math.max(w, h, d);
+    const midDim = w + h + d - minDim - maxDim;
+    // Skip micro-details (< 0.16m) so buttons/rivets stay super clean
+    if (maxDim < 0.16) return null;
+    // Large flat thin dark panel (e.g. subway windows, glass storefronts, TV screens)
+    if (minDim <= 0.16 && maxDim >= 0.75 && midDim >= 0.55 && lum < 0.09 && c.b >= c.r * 0.92) {
+      return { pattern: "window_dark", tile: Math.max(1.0, Math.min(2.4, maxDim)) };
+    }
+    // Warm wood furniture / tables / chairs / shelves / pianos / counters
+    if (c.r > c.g * 1.08 && c.g > c.b * 1.08 && lum > 0.04 && lum < 0.52 && sat > 0.18) {
+      return { pattern: "wood_fine", tile: Math.max(0.7, Math.min(1.8, maxDim * 0.65)) };
+    }
+    // Dark cool metal / steel / vehicles / frames / subway hulls (accounts for Three.js linear-RGB saturation!)
+    if ((lum < 0.14 && sat < 0.60) || (c.b > c.r * 1.05 && sat < 0.38 && lum < 0.42)) {
+      return { pattern: "brushed_metal", tile: Math.max(0.8, Math.min(2.0, maxDim * 0.6)) };
+    }
+    // Structural walls / concrete / pillars / building facades / sidewalks
+    if (maxDim >= 0.65) {
+      return { pattern: "plaster_wall", tile: Math.max(1.1, Math.min(2.6, maxDim * 0.45)) };
+    }
+    return { pattern: "stucco", tile: 1.0 };
+  }
+  if (p.wall || p.roof) {
+    return { pattern: p.roof ? "shingles" : "plaster_wall", tile: 1.4 };
+  }
+  if (p.cyl || p.tube) {
+    if (c.r > c.g * 1.1 && c.g > c.b * 1.08 && lum < 0.45) {
+      return { pattern: "wood_fine", tile: 0.9 };
+    }
+    if (lum < 0.28 || sat < 0.24) {
+      return { pattern: "brushed_metal", tile: 0.9 };
+    }
+  }
+  return null;
+}
+
 const materialOf = (p: Part, color: string, doubleSided: boolean, land = false): THREE.Material => {
   // Smooth sculptural shading on organic foliage blobs; keep crisp facets on chiseled rocks & low-seg cones only
   const facets = p.flat ?? (p.rock !== undefined || (p.cone !== undefined && (p.seg ?? 24) < 14));
-  const map = p.sign ? signTexture(p.text ?? "", color, p.textColor ?? "#22160e", p.sign[0], p.sign[1]) : p.pattern ? patternTexture(p.pattern, p.tile ?? 1) : null;
-  const bumpMap = !p.sign && !p.glow && p.pattern ? patternBumpTexture(p.pattern, p.tile ?? 1) : null;
-  const isWater = p.pattern === "water";
+  const autoPat = inferAutoPattern(p, color);
+  const effPat = autoPat?.pattern;
+  const effTile = autoPat?.tile ?? p.tile ?? 1;
+  const map = p.sign
+    ? signTexture(p.text ?? "", color, p.textColor ?? "#22160e", p.sign[0], p.sign[1])
+    : effPat
+      ? patternTexture(effPat, effTile)
+      : null;
+  const bumpMap = !p.sign && !p.glow && effPat && effPat !== "window_glow" ? patternBumpTexture(effPat, effTile) : null;
+  const isWater = effPat === "water";
   const isGlass = p.opacity !== undefined;
-  const prof = profileFor(p.pattern, isGlass);
-  const marks = land && !map && !p.glow && !isGlass && p.box && p.box[1] <= 0.3 && p.box[0] >= 1.5 && p.box[2] >= 1.5 ? marksFor(color) : null;
-  return once(`mat8:${color}:${p.glow}:${facets}:${map?.uuid}:${bumpMap?.uuid}:${p.opacity}:${doubleSided}:${marks}:${!!p.sign}:${isWater}:${p.pattern ?? ""}`, () => {
+  const prof = profileFor(effPat, isGlass);
+  const marks = land && !p.pattern && !p.glow && !isGlass && p.box && p.box[1] <= 0.3 && p.box[0] >= 1.5 && p.box[2] >= 1.5 ? marksFor(color) : null;
+  return once(`mat28:${color}:${p.glow}:${facets}:${map?.uuid}:${bumpMap?.uuid}:${p.opacity}:${doubleSided}:${marks}:${!!p.sign}:${isWater}:${effPat ?? ""}`, () => {
     const common = {
       color: p.sign ? "#ffffff" : color,
       map,
@@ -801,13 +1140,12 @@ const materialOf = (p: Part, color: string, doubleSided: boolean, land = false):
       side: doubleSided ? THREE.DoubleSide : THREE.FrontSide,
     };
     if (p.glow) {
-      // Boost true emitters cleanly above bloom threshold so UnrealBloomPass wraps real lights in soft halos
+      // Lit windows use warm luminous interior texture (avoid blowing out mullions into flat white); true bulbs bloom softly
       const c = new THREE.Color(p.sign ? "#ffffff" : color);
-      if (!p.sign) c.multiplyScalar(1.36);
+      if (!p.sign) c.multiplyScalar(effPat === "window_glow" ? 1.16 : 1.36);
       return new THREE.MeshBasicMaterial({ ...common, color: c });
     }
     if (p.sign) {
-      // Crisp readable 3D sign boards (never darkened into mud by side lighting)
       return new THREE.MeshBasicMaterial({ ...common, color: new THREE.Color("#f4f2ee") });
     }
     const phong = new THREE.MeshPhongMaterial({
@@ -821,6 +1159,8 @@ const materialOf = (p: Part, color: string, doubleSided: boolean, land = false):
       specK: prof.specK,
       specPow: prof.specPow,
       wetK: prof.wetK,
+      metalK: prof.metalK ?? 0,
+      foliage: prof.foliage ?? 0,
     });
   });
 };
@@ -1689,10 +2029,12 @@ export const Location3D: React.FC<{
   const len = Math.hypot(...sun.dir), r = sun.range;
   const floor = typeof ground === "string" ? { color: ground, pattern: undefined, tile: 1 } : ground;
   const floorSize = 400;
-  const floorMap = floor?.pattern ? patternTexture(floor.pattern, floor.tile) : null;
-  const floorBump = floor?.pattern ? patternBumpTexture(floor.pattern, floor.tile) : null;
-  const floorIsWater = floor?.pattern === "water";
-  const floorProf = profileFor(floor?.pattern, false);
+  const floorEffPattern = floor?.pattern ?? (floor ? (marksFor(floor.color) === "grass" ? "grass" : indoor ? "tiles" : "asphalt") : undefined);
+  const floorEffTile = floor?.pattern ? floor.tile : floorEffPattern === "grass" ? 2.4 : 1.8;
+  const floorMap = floorEffPattern ? patternTexture(floorEffPattern, floorEffTile) : null;
+  const floorBump = floorEffPattern ? patternBumpTexture(floorEffPattern, floorEffTile) : null;
+  const floorIsWater = floorEffPattern === "water";
+  const floorProf = profileFor(floorEffPattern, false);
   const floorGeo = once(`floor:${floorSize}`, () => {
     const g = new THREE.PlaneGeometry(floorSize, floorSize);
     const uv = g.getAttribute("uv");
@@ -1700,7 +2042,7 @@ export const Location3D: React.FC<{
     return g;
   });
   const floorMaterial = once(
-    `floormat8:${floor?.color}:${floorMap?.uuid}:${floorBump?.uuid}:${indoor}:${floorIsWater}:${floor?.pattern ?? ""}`,
+    `floormat28:${floor?.color}:${floorMap?.uuid}:${floorBump?.uuid}:${indoor}:${floorIsWater}:${floorEffPattern ?? ""}`,
     () =>
       twoTone(
         alive(
@@ -1712,11 +2054,17 @@ export const Location3D: React.FC<{
             shininess: floorProf.specPow,
           }),
           false,
-          floorMap || indoor ? null : marksFor(floor?.color ?? "#888888"),
+          floor?.pattern || indoor ? null : marksFor(floor?.color ?? "#888888"),
           floorIsWater,
         ),
         1,
-        { specK: floorProf.specK, specPow: floorProf.specPow, wetK: floorProf.wetK },
+        {
+          specK: floorProf.specK,
+          specPow: floorProf.specPow,
+          wetK: floorProf.wetK,
+          metalK: floorProf.metalK ?? 0,
+          foliage: floorProf.foliage ?? 0,
+        },
       ),
   );
 

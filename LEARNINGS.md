@@ -75,3 +75,12 @@ Ghi lại từ vòng kiểm định độc lập **QA-Hình + QA-Âm** và chu k
     - `scripts/tts.py`: kiểm tra độ dài + RMS + mật độ tiếng từng câu và tự thử lại tối đa 4 lần với nhiệt độ ổn định → chấm dứt hoàn toàn lỗi VieNeu-TTS rơi mất 1 câu ngẫu nhiên trên CI.
     - `src/timeline.ts`: tự chèn micro-beat khi khoảng giữ khung `> 2.25s` → đảm bảo toán học `motion.hold <= 2.30s` trên 100% video.
     - `scripts/autopilot/zero-cost-agent.ts`: chạy `autoHealStoryBoard()` trước khung 0 (tự sửa `beanCutFrames`, `badSigns`, `lightless`, `vastShots` về `0`) + vòng tự sửa 2 lượt khi hậu kiểm QA phát hiện lỗi.
+21. **Nâng cấp đồ họa v28 — Thế giới 3D PBR-Filmic, SSAO, Tự động gán vật liệu & Nhân vật 2D chuẩn Studio (giữ nguyên tốc độ SwiftShader):**
+    - **90,3% chi tiết trong `locations/_objects.json` (`2.247 / 2.488`) không khai báo `pattern`** nên render ra đa giác phẳng 1 màu; thêm `inferAutoPattern()` trong `Location3D.tsx` (lưu ý `THREE.Color` lưu giá trị **linear RGB** nên ngưỡng `sat` cho thép tối phải đạt `< 0.60`, nếu để `0.32` thép xanh đen sẽ rơi nhầm sang tường vữa!).
+    - **Cân bằng độ sắc nét / tốc độ trên CPU SwiftShader:** `anisotropy = 2` làm mặt đường nhựa/đá cuội góc thấp bị mờ mipmap thành mảng xám phẳng; `anisotropy = 8` trên cả `map` + `bumpMap` gây chậm vượt `30s` khi render khung công viên dày cây. Mức vàng `map = 4x` + `bumpMap = 1x` trên SwiftShader giữ mặt đường/cỏ/gỗ sắc nét 100% mà không bao giờ timeout (kèm nâng `timeoutInMilliseconds: 120_000` cho `scripts/stills.ts`).
+    - **Tán cây hoa anh đào (`foliage`) & UV hữu cơ (`lump()`):** Trước đây `lump()` không có tọa độ UV và cọ `foliage` dùng đốm tối `rgba(18,36,24,0.34)` chồng lên màu hồng phấn thành đốm bò sữa. Bổ sung UV cầu cho `lump()` và nâng nền cọ lá lên high-key `#e6e9e4` giúp tán anh đào sáng dịu kiểu Ghibli và tán xanh giàu tầng lá.
+    - **Lỗi đồ họa 2D chỉ nhìn thấy khi soi ảnh thật (`Character.tsx`, `headwear.tsx`):**
+      - Ống quần `strokeWidth=27` + `strokeLinecap="round"` kéo tới `y=0` lòi bán nguyệt đen dưới đế giày → thêm `trimAnkle()` dừng ống quần `11.5px` trên đế + gấu quần ôm cổ giày.
+      - Nếp gấp khuỷu tay vẽ ở điểm điều khiển `elbow` của Bezier bậc 2 bị bay ra ngoài ống tay khi gập mạnh → tính đúng trung điểm cong `0.25*s + 0.5*elbow + 0.25*h` vuông góc với trục tay.
+      - `shade.ts` cần fallback `#include <project_vertex>` khi gắn `vTwoToneWp` cho các material không đi qua `alive()` để vũng nước đêm/mưa hoạt động đều trên mọi mặt đường.
+

@@ -32,16 +32,16 @@ type FaceProps = {
 
 const BW = 7.5; // brow base stroke width
 
-// Expressive tapered cartoon brow (thicker inner edge, crisp tapered outer tail)
-const Brow: React.FC<{ x: number; y: number; angle: number; len?: number; flip?: boolean }> = ({ x, y, angle, len = 27 }) => {
+// Expressive sculpted brow (tapered natural arch, sleeker illustration line weight)
+const Brow: React.FC<{ x: number; y: number; angle: number; len?: number; flip?: boolean }> = ({ x, y, angle, len = 26 }) => {
   const hw = len / 2;
   return (
     <g transform={`translate(${x} ${y}) rotate(${angle})`}>
       <path
-        d={`M ${-hw} 1.5 Q 0 -5.2 ${hw} 0.5 Q 0 1.4 ${-hw} 4.6 Z`}
+        d={`M ${-hw} 1.4 Q -2 -4.6 ${hw} 0.4 Q 1 0.8 ${-hw} 4.0 Z`}
         fill={INK}
         stroke={INK}
-        strokeWidth={2.2}
+        strokeWidth={1.6}
         strokeLinejoin="round"
         strokeLinecap="round"
       />
@@ -49,85 +49,148 @@ const Brow: React.FC<{ x: number; y: number; angle: number; len?: number; flip?:
   );
 };
 
-// Crisp modern anime-cartoon almond eye (white sclera + colored iris + pupil + specular glint + bold upper lash)
+// Studio anime/graphic-novel eye: shaded sclera under upper lid + luminous layered iris + limbal ring + lower crescent glow + dual specular catchlights + upper lid crease
 const Dot: React.FC<{ x: number; y: number; rx?: number; ry?: number; iris?: string; gx?: number; gy?: number }> = ({
-  x, y, rx = 12.2, ry = 13.5, iris = "#4e3424", gx = 0, gy = 0,
+  x, y, rx = 12.2, ry = 13.4, iris = "#4e3424", gx = 0, gy = 0,
 }) => {
-  const px = Math.max(-rx * 0.42, Math.min(rx * 0.42, gx * 6.5));
-  const py = Math.max(-ry * 0.38, Math.min(ry * 0.38, -gy * 6.0));
-  const cid = `ed${React.useId().replace(/[^a-zA-Z0-9_]/g, "")}`;
+  const px = Math.max(-rx * 0.42, Math.min(rx * 0.42, gx * 6.2));
+  const py = Math.max(-ry * 0.36, Math.min(ry * 0.36, -gy * 5.6));
+  const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
+  const cid = `ed${uid}`;
+  const sgid = `sg${uid}`;
+  const igid = `ig${uid}`;
   return (
     <g>
       <defs>
         <clipPath id={cid}>
           <ellipse cx={x} cy={y} rx={rx} ry={ry} />
         </clipPath>
+        <linearGradient id={sgid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#cfd7e6" />
+          <stop offset="0.34" stopColor="#f6f7fb" />
+          <stop offset="1" stopColor="#fffdf9" />
+        </linearGradient>
+        <linearGradient id={igid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1b1418" />
+          <stop offset="0.45" stopColor={iris} />
+          <stop offset="1" stopColor="#c49468" />
+        </linearGradient>
       </defs>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fffdf8" />
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={`url(#${sgid})`} />
       <g clipPath={`url(#${cid})`}>
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.62} ry={ry * 0.68} fill={iris} />
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.34} ry={ry * 0.38} fill={INK} />
-        <circle cx={x + px - rx * 0.22} cy={y + py - ry * 0.24} r={Math.max(2.6, rx * 0.25)} fill="#ffffff" />
-        <circle cx={x + px + rx * 0.22} cy={y + py + ry * 0.24} r={Math.max(1.3, rx * 0.11)} fill="#ffffff" opacity={0.85} />
+        {/* Outer dark limbal ring + luminous gradient iris */}
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.64} ry={ry * 0.70} fill={`url(#${igid})`} stroke="#1a1216" strokeWidth={1.6} />
+        {/* Warm lower-iris bounce crescent */}
+        <ellipse cx={x + px} cy={y + py + ry * 0.28} rx={rx * 0.38} ry={ry * 0.18} fill="#fff3d6" opacity={0.34} />
+        {/* Crisp pupil */}
+        <ellipse cx={x + px} cy={y + py - ry * 0.03} rx={rx * 0.32} ry={ry * 0.36} fill="#140f14" />
+        {/* Upper eyelid cast shadow across sclera & iris top */}
+        <rect x={x - rx - 2} y={y - ry - 2} width={(rx + 2) * 2} height={ry * 0.56} fill="#252038" opacity={0.18} />
+        {/* Primary & secondary crisp specular catchlights */}
+        <ellipse cx={x + px - rx * 0.24} cy={y + py - ry * 0.24} rx={Math.max(2.6, rx * 0.24)} ry={Math.max(2.2, ry * 0.20)} fill="#ffffff" />
+        <circle cx={x + px + rx * 0.24} cy={y + py + ry * 0.24} r={Math.max(1.3, rx * 0.11)} fill="#ffffff" opacity={0.88} />
       </g>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={3.4} />
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={2.4} opacity={0.86} />
+      {/* Sculpted tapered upper eyelash */}
       <path
-        d={`M ${x - rx - 1.5} ${y - ry * 0.2} Q ${x} ${y - ry - 4.2} ${x + rx + 1.5} ${y - ry * 0.15}`}
+        d={`M ${x - rx - 1.8} ${y - ry * 0.18} Q ${x} ${y - ry - 3.6} ${x + rx + 2.0} ${y - ry * 0.12}`}
         fill="none"
         stroke={INK}
-        strokeWidth={5.8}
+        strokeWidth={4.6}
         strokeLinecap="round"
+      />
+      {/* Delicate upper eyelid crease line */}
+      <path
+        d={`M ${x - rx * 0.72} ${y - ry - 4.4} Q ${x} ${y - ry - 7.8} ${x + rx * 0.72} ${y - ry - 4.2}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        opacity={0.38}
       />
     </g>
   );
 };
 
-// Eye with clean clipped upper/lower eyelid (zero white leaks above lid line!)
+// Eye with clean clipped upper/lower eyelid + upper-lid cast shadow + luminous iris
 const LidEye: React.FC<{ x: number; y: number; lid: number; botLid?: number; tilt?: number; iris?: string; gx?: number; gy?: number; rx?: number; ry?: number }> = ({
-  x, y, lid, botLid = 0, tilt = 0, iris = "#4e3424", gx = 0, gy = 0, rx = 12.5, ry = 13.5,
+  x, y, lid, botLid = 0, tilt = 0, iris = "#4e3424", gx = 0, gy = 0, rx = 12.5, ry = 13.4,
 }) => {
   const cutTop = y - ry + lid * ry * 2;
   const cutBot = y + ry - botLid * ry * 2;
-  const px = Math.max(-rx * 0.42, Math.min(rx * 0.42, gx * 6.5));
-  const py = Math.max(-ry * 0.36, Math.min(ry * 0.36, -gy * 5.5));
-  const cid = `lid${React.useId().replace(/[^a-zA-Z0-9_]/g, "")}`;
+  const px = Math.max(-rx * 0.42, Math.min(rx * 0.42, gx * 6.2));
+  const py = Math.max(-ry * 0.36, Math.min(ry * 0.36, -gy * 5.2));
+  const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
+  const cid = `lid${uid}`;
+  const igid = `lig${uid}`;
   return (
     <g transform={`rotate(${tilt} ${x} ${y})`}>
       <defs>
         <clipPath id={cid}>
           <rect x={x - rx - 4} y={cutTop} width={(rx + 4) * 2} height={Math.max(2, cutBot - cutTop)} />
         </clipPath>
+        <linearGradient id={igid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1c1418" />
+          <stop offset="0.48" stopColor={iris} />
+          <stop offset="1" stopColor="#c49468" />
+        </linearGradient>
       </defs>
       <g clipPath={`url(#${cid})`}>
-        <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fffdf8" stroke={INK} strokeWidth={3.4} />
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.56} ry={ry * 0.62} fill={iris} />
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.32} ry={ry * 0.36} fill={INK} />
-        {lid < 0.58 && <circle cx={x + px - 2.6} cy={y + py - 2.6} r={2.4} fill="#ffffff" />}
+        <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fbfaf8" stroke={INK} strokeWidth={2.5} />
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.58} ry={ry * 0.64} fill={`url(#${igid})`} stroke="#1a1216" strokeWidth={1.4} />
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.30} ry={ry * 0.34} fill="#140f14" />
+        <rect x={x - rx - 2} y={cutTop} width={(rx + 2) * 2} height={Math.max(3, ry * 0.36)} fill="#252038" opacity={0.22} />
+        {lid < 0.58 && <circle cx={x + px - 2.6} cy={y + py - 2.2} r={2.3} fill="#ffffff" />}
       </g>
-      <path d={`M ${x - rx - 2} ${cutTop} Q ${x} ${cutTop + 1.5} ${x + rx + 2} ${cutTop}`} stroke={INK} strokeWidth={5.2} strokeLinecap="round" fill="none" />
+      <path d={`M ${x - rx - 2} ${cutTop} Q ${x} ${cutTop + 1.4} ${x + rx + 2} ${cutTop}`} stroke={INK} strokeWidth={4.4} strokeLinecap="round" fill="none" />
+      <path d={`M ${x - rx * 0.65} ${cutTop - 4.2} Q ${x} ${cutTop - 6.6} ${x + rx * 0.65} ${cutTop - 4.0}`} stroke={INK} strokeWidth={1.5} strokeLinecap="round" fill="none" opacity={0.34} />
       {botLid > 0.02 && (
-        <path d={`M ${x - rx - 1} ${cutBot} Q ${x} ${cutBot - 1} ${x + rx + 1} ${cutBot}`} stroke={INK} strokeWidth={3.6} strokeLinecap="round" fill="none" />
+        <path d={`M ${x - rx - 1} ${cutBot} Q ${x} ${cutBot - 1} ${x + rx + 1} ${cutBot}`} stroke={INK} strokeWidth={2.8} strokeLinecap="round" fill="none" />
       )}
     </g>
   );
 };
 
+// Expressive wide-eyed shocked/scared eye with shaded sclera, subtle iris depth & catchlights (zero flat South Park circles!)
 const RoundEye: React.FC<{ x: number; y: number; r?: number; p?: number; px?: number; py?: number; iris?: string }> = ({
-  x, y, r = 15.5, p = 5.6, px = 0, py = 0, iris = "#4e3424",
-}) => (
-  <g>
-    <circle cx={x} cy={y} r={r} fill="#fffdf8" stroke={INK} strokeWidth={4.4} />
-    <circle cx={x + px} cy={y + py} r={p * 1.38} fill={iris} />
-    <circle cx={x + px} cy={y + py} r={p * 0.85} fill={INK} />
-    <circle cx={x + px - p * 0.42} cy={y + py - p * 0.42} r={Math.max(2.1, p * 0.38)} fill="#ffffff" />
-  </g>
-);
+  x, y, r = 14.5, p = 5.4, px = 0, py = 0, iris = "#4e3424",
+}) => {
+  const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
+  const cid = `re${uid}`;
+  const sgid = `rsg${uid}`;
+  return (
+    <g>
+      <defs>
+        <clipPath id={cid}>
+          <ellipse cx={x} cy={y} rx={r * 0.94} ry={r * 1.02} />
+        </clipPath>
+        <radialGradient id={sgid} cx="50%" cy="62%" r="62%">
+          <stop offset="0" stopColor="#fffef9" />
+          <stop offset="0.72" stopColor="#f1f3fa" />
+          <stop offset="1" stopColor="#cdd5e6" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={x} cy={y} rx={r * 0.94} ry={r * 1.02} fill={`url(#${sgid})`} />
+      <g clipPath={`url(#${cid})`}>
+        {/* Soft upper-lid crescent shadow */}
+        <path d={`M ${x - r} ${y - r * 1.1} L ${x + r} ${y - r * 1.1} L ${x + r} ${y - r * 0.48} Q ${x} ${y - r * 0.25} ${x - r} ${y - r * 0.48} Z`} fill="#24223a" opacity={0.16} />
+        <circle cx={x + px} cy={y + py} r={p * 1.44} fill={iris} stroke="#1a1216" strokeWidth={1.5} />
+        <circle cx={x + px} cy={y + py} r={p * 0.84} fill="#140f14" />
+        <circle cx={x + px - p * 0.44} cy={y + py - p * 0.44} r={Math.max(2.0, p * 0.40)} fill="#ffffff" />
+        <circle cx={x + px + p * 0.40} cy={y + py + p * 0.40} r={Math.max(1.0, p * 0.18)} fill="#ffffff" opacity={0.82} />
+      </g>
+      <ellipse cx={x} cy={y} rx={r * 0.94} ry={r * 1.02} fill="none" stroke={INK} strokeWidth={2.9} />
+      <path d={`M ${x - r * 0.96} ${y - r * 0.28} Q ${x} ${y - r * 1.18} ${x + r * 0.96} ${y - r * 0.28}`} fill="none" stroke={INK} strokeWidth={4.2} strokeLinecap="round" />
+      <path d={`M ${x - r * 0.62} ${y - r * 1.18} Q ${x} ${y - r * 1.44} ${x + r * 0.62} ${y - r * 1.16}`} fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" opacity={0.34} />
+    </g>
+  );
+};
 
 const ClosedArc: React.FC<{ x: number; y: number; up?: boolean; w?: number }> = ({ x, y, up = true, w = 13 }) => (
   <path
     d={up ? `M ${x - w} ${y + 3} Q ${x} ${y - 10} ${x + w} ${y + 3}` : `M ${x - w} ${y - 3} Q ${x} ${y + 9} ${x + w} ${y - 3}`}
     stroke={INK}
-    strokeWidth={5.2}
+    strokeWidth={4.4}
     fill="none"
     strokeLinecap="round"
   />
@@ -137,11 +200,11 @@ const Teeth: React.FC<{ x: number; y: number; w: number; h: number; rows?: numbe
   const cols = Math.max(3, Math.round(w / 9));
   return (
     <g>
-      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h * 0.42} fill="#fffdf8" stroke={INK} strokeWidth={4} />
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h * 0.44} fill="#fffdf8" stroke={INK} strokeWidth={3.2} />
       {Array.from({ length: cols - 1 }).map((_, i) => (
-        <line key={i} x1={x - w / 2 + ((i + 1) * w) / cols} y1={y - h / 2 + 2} x2={x - w / 2 + ((i + 1) * w) / cols} y2={y + h / 2 - 2} stroke={INK} strokeWidth={2.4} />
+        <line key={i} x1={x - w / 2 + ((i + 1) * w) / cols} y1={y - h / 2 + 2} x2={x - w / 2 + ((i + 1) * w) / cols} y2={y + h / 2 - 2} stroke={INK} strokeWidth={1.8} opacity={0.72} />
       ))}
-      {rows === 2 && <line x1={x - w / 2 + 3} y1={y} x2={x + w / 2 - 3} y2={y} stroke={INK} strokeWidth={2.4} />}
+      {rows === 2 && <line x1={x - w / 2 + 3} y1={y} x2={x + w / 2 - 3} y2={y} stroke={INK} strokeWidth={2.0} opacity={0.82} />}
     </g>
   );
 };
@@ -152,7 +215,8 @@ const OpenMouth: React.FC<{ x: number; y: number; w: number; h: number; tongue?:
   else if (shape === "scream") d = `M ${x - w / 2} ${y + h / 2} Q ${x - w * 0.44} ${y - h / 2} ${x} ${y - h / 2} Q ${x + w * 0.44} ${y - h / 2} ${x + w / 2} ${y + h / 2} Q ${x} ${y + h * 0.18} ${x - w / 2} ${y + h / 2} Z`;
   else if (shape === "shout") d = `M ${x - w / 2} ${y - h / 2} L ${x + w / 2} ${y - h / 2} Q ${x + w / 2.6} ${y + h / 2} ${x} ${y + h / 2} Q ${x - w / 2.6} ${y + h / 2} ${x - w / 2} ${y - h / 2} Z`;
   else d = `M ${x - w / 2} ${y - h / 2} Q ${x} ${y - h / 2 + 3} ${x + w / 2} ${y - h / 2} Q ${x + w / 2} ${y + h / 2} ${x} ${y + h / 2} Q ${x - w / 2} ${y + h / 2} ${x - w / 2} ${y - h / 2} Z`;
-  const id = `m${React.useId().replace(/[^a-zA-Z0-9_]/g, "")}`;
+  const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
+  const id = `m${uid}`;
   return (
     <g>
       <defs>
@@ -160,16 +224,16 @@ const OpenMouth: React.FC<{ x: number; y: number; w: number; h: number; tongue?:
           <path d={d} />
         </clipPath>
       </defs>
-      <path d={d} fill="#5e1f22" />
-      {tongue && shape !== "scream" && <ellipse cx={x} cy={y + h * 0.42} rx={w * 0.32} ry={h * 0.3} fill="#eb6c66" clipPath={`url(#${id})`} />}
-      {shape === "scream" && h > 10 && <path d={`M ${x - w * 0.34} ${y - h * 0.25} Q ${x} ${y - h * 0.48} ${x + w * 0.34} ${y - h * 0.25} L ${x + w * 0.30} ${y - h * 0.08} Q ${x} ${y - h * 0.26} ${x - w * 0.30} ${y - h * 0.08} Z`} fill="#fff" clipPath={`url(#${id})`} />}
-      {shape !== "o" && shape !== "scream" && h > 10 && <rect x={x - w / 2} y={y - h / 2} width={w} height={Math.min(7, h * 0.25)} fill="#fff" clipPath={`url(#${id})`} />}
-      <path d={d} fill="none" stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
+      <path d={d} fill="#4c181d" />
+      {tongue && shape !== "scream" && <ellipse cx={x} cy={y + h * 0.44} rx={w * 0.34} ry={h * 0.32} fill="#e66864" clipPath={`url(#${id})`} />}
+      {shape === "scream" && h > 10 && <path d={`M ${x - w * 0.34} ${y - h * 0.25} Q ${x} ${y - h * 0.48} ${x + w * 0.34} ${y - h * 0.25} L ${x + w * 0.30} ${y - h * 0.08} Q ${x} ${y - h * 0.26} ${x - w * 0.30} ${y - h * 0.08} Z`} fill="#fffdf8" clipPath={`url(#${id})`} />}
+      {shape !== "o" && shape !== "scream" && h > 10 && <rect x={x - w / 2} y={y - h / 2} width={w} height={Math.min(7, h * 0.25)} fill="#fffdf8" clipPath={`url(#${id})`} />}
+      <path d={d} fill="none" stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
     </g>
   );
 };
 
-const Line: React.FC<{ d: string; w?: number }> = ({ d, w = 5.2 }) => (
+const Line: React.FC<{ d: string; w?: number }> = ({ d, w = 4.2 }) => (
   <path d={d} stroke={INK} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
 );
 
@@ -183,34 +247,53 @@ export const Face: React.FC<FaceProps> = ({ expression, blink, talk, look, t, ir
   const L = ox - ex, Rr = ox + ex;
   const wob = Math.sin(t * 40) * 1.2;
   const effBlink = override?.blink ?? blink;
+  const blushId = `bl${React.useId().replace(/[^a-zA-Z0-9_]/g, "")}`;
 
-  // Stylized warm cheek blush + crisp angular cartoon nose bridge (eliminates blank-ball look!)
-  const blushOpacity = override?.strain || override?.innocent ? 0.38 : expression === "blush" || expression === "happy" ? 0.34 : 0.20;
+  // Soft feathered radial cheek blush + sculpted 3D-shaded nose bridge & underside shadow (natural studio look!)
+  const blushOpacity = override?.strain || override?.innocent ? 0.44 : expression === "blush" || expression === "happy" ? 0.38 : 0.24;
   const noseAndBlush = (
     <g>
-      <ellipse cx={L - 6} cy={ey + 19} rx={10} ry={5.2} fill="#ef7c66" opacity={blushOpacity} />
-      <ellipse cx={Rr + 6} cy={ey + 19} rx={10} ry={5.2} fill="#ef7c66" opacity={blushOpacity} />
+      <defs>
+        <radialGradient id={blushId} cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#f0725e" stopOpacity={blushOpacity} />
+          <stop offset="0.65" stopColor="#f0725e" stopOpacity={blushOpacity * 0.45} />
+          <stop offset="1" stopColor="#f0725e" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={L - 6} cy={ey + 19} rx={14} ry={7.5} fill={`url(#${blushId})`} />
+      <ellipse cx={Rr + 6} cy={ey + 19} rx={14} ry={7.5} fill={`url(#${blushId})`} />
+      {/* Subtle warm lower-lip shadow below mouth */}
+      <path d={`M ${ox - 5} ${my + 13} Q ${ox} ${my + 15.5} ${ox + 5} ${my + 13}`} fill="none" stroke="#a66258" strokeWidth={2.0} strokeLinecap="round" opacity={0.34} />
       {!hideNose && (
         look > 0 ? (
-          <path
-            d={`M ${ox + 3} ${ey + 4} L ${ox + 10} ${ey + 16} L ${ox + 2} ${ey + 19}`}
-            fill="none"
-            stroke={INK}
-            strokeWidth={3.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={0.78}
-          />
+          <g>
+            {/* Soft shaded side plane + crisp nose ridge */}
+            <path d={`M ${ox + 2} ${ey + 4} L ${ox + 9.5} ${ey + 16} L ${ox + 1.5} ${ey + 19} L ${ox - 1.5} ${ey + 15.5} Z`} fill="#c47864" opacity={0.28} />
+            <path d={`M ${ox + 3.2} ${ey + 5} L ${ox + 8.5} ${ey + 14.5}`} stroke="#fff5ea" strokeWidth={2.0} strokeLinecap="round" opacity={0.55} />
+            <path
+              d={`M ${ox + 2.5} ${ey + 5} L ${ox + 9.5} ${ey + 16} L ${ox + 2} ${ey + 18.8}`}
+              fill="none"
+              stroke={INK}
+              strokeWidth={2.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity={0.76}
+            />
+          </g>
         ) : (
-          <path
-            d={`M ${ox - 2} ${ey + 13} L ${ox + 2} ${ey + 18} L ${ox - 3} ${ey + 19}`}
-            fill="none"
-            stroke={INK}
-            strokeWidth={3.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={0.72}
-          />
+          <g>
+            <path d={`M ${ox - 3.5} ${ey + 14} L ${ox + 2.5} ${ey + 18.5} L ${ox - 4} ${ey + 20.5} Z`} fill="#c47864" opacity={0.28} />
+            <path d={`M ${ox - 0.5} ${ey + 5} L ${ox + 0.5} ${ey + 14}`} stroke="#fff5ea" strokeWidth={2.2} strokeLinecap="round" opacity={0.48} />
+            <path
+              d={`M ${ox - 1.5} ${ey + 13.5} L ${ox + 2} ${ey + 17.8} L ${ox - 2.5} ${ey + 18.8}`}
+              fill="none"
+              stroke={INK}
+              strokeWidth={2.3}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity={0.72}
+            />
+          </g>
         )
       )}
     </g>
@@ -987,7 +1070,10 @@ export const Face: React.FC<FaceProps> = ({ expression, blink, talk, look, t, ir
 };
 
 const Sweat: React.FC = () => (
-  <path d="M 52 -30 q -9 14 -2 19 q 9 4 9 -6 q -1 -6 -7 -13 Z" fill="#9fd8ff" stroke={INK} strokeWidth={3.5} />
+  <g>
+    <path d="M 41 -26 C 36 -18 36 -11 41 -10 C 46 -10 47 -17 41 -26 Z" fill="#9cd8ff" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" opacity={0.92} />
+    <ellipse cx={39.5} cy={-16} rx={1.6} ry={3.0} fill="#ffffff" opacity={0.85} />
+  </g>
 );
 
 const Heart: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (

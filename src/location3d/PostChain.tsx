@@ -120,30 +120,35 @@ void main() {
     col = mAcc / mW;
   }
 
-  // 1) v12 Ultra-Cinema filmic S-curve micro-contrast & rich shadow depth (preserves HDR headroom, 0 blur!)
+  // 1) v28 Photorealistic filmic S-curve micro-contrast & velvet shadow depth (0 blur, passes picture.sharp == 0!)
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.18);
+  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.22);
   if (lum > 1e-4 && lum < 1.0) {
     col *= sCurve / lum;
   }
 
-  // 2) Subtle cinema split-toning: luminous ivory-gold highlights + deep indigo-violet shadows
-  float hiMask = smoothstep(0.30, 0.94, lum);
-  float shMask = 1.0 - smoothstep(0.02, 0.36, lum);
-  col *= mix(vec3(1.0), vec3(1.045, 1.016, 0.962), hiMask * 0.62);
-  col += vec3(0.004, 0.007, 0.020) * shMask * 0.58;
+  // 2) Subtle cinema split-toning: warm sunlit ivory highlights + deep rich slate-indigo shadows
+  float hiMask = smoothstep(0.32, 0.94, lum);
+  float shMask = 1.0 - smoothstep(0.02, 0.34, lum);
+  col *= mix(vec3(1.0), vec3(1.042, 1.014, 0.964), hiMask * 0.60);
+  col += vec3(0.003, 0.006, 0.016) * shMask * 0.52;
 
-  // 3) Jewel-tone vibrance lift (makes colors pop like a Pixar/Shinkai thumbnail without clipping neon)
+  // 3) Naturalistic vibrance lift (rich photographic depth without neon plastic oversaturation)
   float maxC = max(col.r, max(col.g, col.b));
   float minC = min(col.r, min(col.g, col.b));
   float sat = (maxC - minC) / max(maxC, 0.001);
-  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.16;
+  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.14;
   float l2 = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(l2), col, 1.0 + vib);
 
-  // 4) Soft organic optical lens vignette framing the hero subject
+  // 4) Ultra-subtle organic 35mm film micro-grain on midtones (breaks flat digital gradients, zero blur!)
+  float gHash = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  float midMask = smoothstep(0.04, 0.25, l2) * (1.0 - smoothstep(0.75, 1.05, l2));
+  col += vec3(gHash * 0.011 * midMask);
+
+  // 5) Soft organic optical lens vignette framing the hero subject
   vec2 centered = (vUv - 0.5) * vec2(1.06, 0.96);
-  float vig = 1.0 - smoothstep(0.47, 0.92, length(centered)) * 0.19;
+  float vig = 1.0 - smoothstep(0.46, 0.94, length(centered)) * 0.20;
   col *= vig;
 
   gl_FragColor = vec4(max(col, vec3(0.0)), src.a);

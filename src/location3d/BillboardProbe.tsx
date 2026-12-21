@@ -21,8 +21,8 @@ export const VB_BOTTOM = 28;
 export const VB_W = 440;
 const M_PER_UNIT = 1.7 / 362;
 const VIEW_DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
-const PX_CHAR = VIEW_DPR < 0.8 ? 1.45 : 1.85; // ~2x supersampled over screen pixels without choking CPU SwiftShader
-const PX_SIGN = 1.9; // Static unlit signs are SVG-cached and only baked once per shot
+const PX_CHAR = VIEW_DPR < 0.8 ? 2.15 : 2.40; // v28 high-DPI supersampled character illustration textures (razor sharp on close-ups!)
+const PX_SIGN = 2.1; // Static unlit signs are SVG-cached and only baked once per shot
 const pxFor = (c: BakedCard) => (c.unlit ? PX_SIGN : PX_CHAR);
 
 export type BakedCard = {
