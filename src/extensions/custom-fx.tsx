@@ -45,4 +45,34 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
       </g>
     );
   },
+  // Auto-evolved 2.5D FX (2026-12-21)
+  neonGlitchFrame: ({ age, fps, W, H, sz }) => {
+    const t = age / fps;
+    const glitchOffset = Math.sin(t * 25) * 6;
+    const opacity = 0.75 + 0.25 * Math.sin(t * 12);
+    return (
+      <g opacity={opacity}>
+        <rect
+          x={40 + glitchOffset}
+          y={40}
+          width={W - 80}
+          height={H - 80}
+          fill="none"
+          stroke="#00f0ff"
+          strokeWidth={3 * sz}
+          strokeDasharray="120 40 80 20"
+        />
+        <rect
+          x={50}
+          y={50 - glitchOffset}
+          width={W - 100}
+          height={H - 100}
+          fill="none"
+          stroke="#ff0055"
+          strokeWidth={1.5 * sz}
+          strokeDasharray="60 80 140 30"
+        />
+      </g>
+    );
+  },
 };

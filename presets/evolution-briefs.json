@@ -1,48 +1,55 @@
 {
-  "updatedAt": "2026-12-20T17:12:27.678Z",
-  "source": "deterministic-craft",
+  "updatedAt": "2026-12-21T09:02:33.537Z",
+  "source": "gemini-free:gemini-3.5-flash-lite",
   "styleDirectives": [
-    "Giữ phong cách 2.5D chuẩn (nhân vật 2D biểu cảm sắc nét trong thế giới 3D có đèn thật, bóng tiếp xúc rõ, bóng đổ nghiêng tím lạnh/ấm tùy bối cảnh).",
-    "Mở cảnh 0 ngay giữa hành động bất thường (nhân vật chiếm 35–60% khung), không chào hỏi, không mở đầu tĩnh.",
-    "Áp dụng 12 nguyên lý hoạt hình: lấy đà trước khi bật (anticipation), chuỗi phản ứng nhân vật phụ trễ 0.2–0.3s, chuyển động máy quay 1 đỉnh mượt (smooth bell) thay vì rung lắc giả.",
-    "Cài manh mối thị giác trên khung hình TRƯỚC khi lời thoại giải thích; giữ khoảng lặng số thật 0.65–0.72s trước cú lật chốt hạ.",
-    "Luôn ưu tiên khai thác các bối cảnh 3D mới tự tiến hóa (locations/auto_*.json) để mỗi tập mang không gian mới lạ, không lặp bối cảnh cũ."
+    "Duy trì nhân vật 2D minh họa biểu cảm mạnh trên nền thế giới 3D vẽ tay có nguồn sáng thực và bóng đổ violet-indigo.",
+    "Khung hình 0 phải ném thẳng nhân vật vào giữa hành động cao trào (chiếm 30-60% khung hình), cấm dùng màn hình tĩnh hay rung máy giả.",
+    "Áp dụng nguyên lý Squash & Stretch cùng Pop-then-Settle (snap 1 frame, đàn hồi 6-10f) cho mọi chuyển động vật lý có trọng lượng.",
+    "Nhịp dựng thay đổi hình ảnh liên tục mỗi 1.5-2.5 giây, khớp hành động nhân vật chính xác với từ khóa nhấn mạnh ±2 frames.",
+    "Bảo đảm âm thanh sạch với giọng đọc Ngọc Huyền 48kHz không bóp méo, nhạc nền dưới lời -14.5dB và khoảng lặng trước twist chuẩn 0.65-0.72s."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Mọi Người Thấy Đồng Hồ Đếm Ngược May Mắn?",
-      "hook": "Đồng hồ trên đầu Nam nhảy đỏ còn đúng mười giây may mắn cuối cùng giữa giờ kiểm tra!",
-      "twist": "Nam dùng hết mười giây chỉ để nhường ghế cho cụ bà, ai ngờ đồng hồ reset lại thành vô cực.",
-      "suggestedSetting": "Sân ga tàu cũ hoặc lớp học chiều nắng"
+      "title": "Thành phố tự động nói thật mọi suy nghĩ trong 1 phút",
+      "hook": "Nhân vật chính vừa định cất lời khen đồng nghiệp thì chiếc loa phát thanh công cộng bất ngờ phun ra câu chê thầm kín nhất.",
+      "twist": "Hóa ra chiếc loa ấy được kết nối trực tiếp với chính bộ não của anh ta từ lúc thức dậy.",
+      "suggestedSetting": "Quảng trường đô thị 3D hiện đại với các tòa nhà kính phản chiếu ánh đèn neon tím."
     },
     {
       "genre": "rule_bent",
-      "title": "Thế Giới Mà Càng Nói To Đồ Vật Càng Biến Thành Khổng Lồ",
-      "hook": "Tít lỡ hắt xì một tiếng, chiếc bánh mì trên bàn phồng to bằng cả chiếc xe buýt!",
-      "twist": "Mây cố thì thầm nhưng Nút lại ngáy vang trời làm cả chiếc giường bay lên tận nóc nhà.",
-      "suggestedSetting": "Quán ăn sáng vỉa hè hoặc phòng khách chung cư"
-    },
-    {
-      "genre": "horror",
-      "title": "Đừng Nhấn Nút Tầng Không Có Số Trong Thang Máy Đêm",
-      "hook": "Bảng nút thang máy chung cư cũ bỗng sáng rực một phím trắng trơn không có số!",
-      "twist": "Khi cửa mở ra tầng quen thuộc, Minh nhận ra tấm gương hành lang phản chiếu chính mình đang đứng từ bên ngoài nhìn vào.",
-      "suggestedSetting": "Hành lang chung cư cũ ban đêm ánh đèn huỳnh quang lập lòe"
-    },
-    {
-      "genre": "history_weird",
-      "title": "Thành Phố Từng Cấm Cười Ngoài Đường Suốt Một Tuần Có Thật?",
-      "hook": "Năm xưa có thị trấn từng ra lệnh phạt tiền bất cứ ai nhếch mép cười ngoài quảng trường!",
-      "twist": "Cuối cùng chính vị quan ra luật bật cười đầu tiên khi nhìn thấy con vịt đội mũ thẩm phán đi ngang tòa.",
-      "suggestedSetting": "Quảng trường cổ nắng vàng hoặc phiên chợ xưa"
+      "title": "Cấm bước chân trái xuống đường sau khung giờ ngọ",
+      "hook": "Một cậu thanh niên vừa thò chân trái qua thềm cửa lập tức bị kéo giật ngược lên không trung bởi lực vô hình.",
+      "twist": "Quy tắc không phải do thần linh đặt ra, mà do những người đi đường phía dưới đang giành giật chiếc bóng của cậu.",
+      "suggestedSetting": "Con hẻm phố cổ Hội An giả tưởng lồng ghép ánh đèn lồng vàng ấm áp và bóng râm sâu thẳm."
     },
     {
       "genre": "clever_trick",
-      "title": "Quán Phở Rao Miễn Phí Nếu Ăn Hết Trong Ba Phút Và Cái Kết",
-      "hook": "Chủ quán cười khẩy khi khách đặt cược ăn sạch tô phở khổng lồ nóng hổi trong ba phút!",
-      "twist": "Khách không thổi mà xin thêm hai viên đá sạch bỏ vào bát rồi húp gọn trong hai phút rưỡi.",
-      "suggestedSetting": "Quán phở góc phố ấm áp"
+      "title": "Tiệm cà phê chỉ trả tiền bằng những bí mật chưa từng kể",
+      "hook": "Cô gái đẩy cửa bước vào, đặt lên bàn một chiếc cốc rỗng và thì thầm vào chiếc máy thu âm cũ kỹ.",
+      "twist": "Khi chiếc máy in hóa đơn ra một ly cà phê hoàn hảo, bí mật của cô vừa bị phát sóng loa phát thanh toàn quán.",
+      "suggestedSetting": "Quán cà phê hầm 3D phong cách vintage thập niên 90 với ánh đèn vàng hắt từ quầy pha chế."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bầu trời xuất hiện một vạch mã vạch khổng lồ mỗi sáng",
+      "hook": "Ngư dân đang ges lưới trên biển bỗng thấy cả bầu trời quét qua một tia laser đỏ rực từ vạch mã vạch khổng lồ.",
+      "twist": "Cả vùng biển không phải tự nhiên sinh ra, mà nằm trong một giỏ hàng chờ thanh toán của người khổng lồ.",
+      "suggestedSetting": "Làng chài ven biển 3D với mặt nước phản chiếu ánh hoàng kim rực rỡ và bóng tối tím thẫm."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Vương triều từng bắt buộc mọi người phải đi giật lùi",
+      "hook": "Đội quân triều đình tiến vào kinh thành trong tư thế bước ngược về sau với đôi mắt dán chặt vào gót giày.",
+      "twist": "Họ không phải đang chào đón nhà vua, mà đang chạy trốn khỏi những gì sắp xảy ra ở phía sau lưng.",
+      "suggestedSetting": "Đại điện hoàng cung 3D cổ kính với các cột trụ gỗ lớn và ánh nến lung linh huyền ảo."
+    },
+    {
+      "genre": "horror",
+      "title": "Cây bút chì tự động vẽ nốt giấc mơ dang dở của bạn",
+      "hook": "Họa sĩ trẻ giật mình tỉnh giấc khi thấy cây bút trên bàn đang tự động phác họa bức tranh kẻ lạ mặt đứng sát giường.",
+      "twist": "Kẻ lạ mặt trong tranh từ từ quay đầu lại và bước ra ngoài không gian giấy vẽ thực tế.",
+      "suggestedSetting": "Căn gác xép chật chội ngập tràn bản vẽ 3D với ánh đèn bàn đơn độc hắt bóng dài."
     }
   ],
   "evolvedLocations": [
@@ -51,9 +58,22 @@
       "theme": "Bến tàu đèn lồng đêm sương lạnh ánh trăng xanh ngọc và cột đèn ấm tương phản",
       "genre": "horror",
       "createdAt": "2026-12-20T17:12:29.311Z"
+    },
+    {
+      "name": "auto_underground_retro_cafe",
+      "theme": "Quán cà phê hầm 3D phong cách vintage thập niên 90 với ánh đèn vàng hắt từ quầy pha chế và bóng tối tím trầm ấm.",
+      "genre": "clever_trick",
+      "createdAt": "2026-12-21T09:02:38.584Z"
     }
   ],
-  "evolvedFeatures": [],
+  "evolvedFeatures": [
+    {
+      "name": "neonGlitchFrame",
+      "file": "src/extensions/custom-fx.tsx",
+      "summary": "Hiệu ứng viền khung hình cyberpunk neon glitch kết hợp đường plasma quét ngang động, hoàn toàn không che khuất khuôn mặt nhân vật.",
+      "createdAt": "2026-12-21T09:03:26.313Z"
+    }
+  ],
   "measuredBenchmarks": {
     "targetMotion1sP10": 5.27,
     "targetMotion1sMedian": 12.23,

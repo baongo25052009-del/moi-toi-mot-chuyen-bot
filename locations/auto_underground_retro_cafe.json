@@ -1,0 +1,267 @@
+{
+  "name": "auto_underground_retro_cafe",
+  "sky": [
+    "#4a3c68",
+    "#705a8c",
+    "#ffd166"
+  ],
+  "ground": {
+    "color": "#5c3d28",
+    "pattern": "planks",
+    "tile": 1.2
+  },
+  "sun": {
+    "dir": [
+      -2,
+      2.5,
+      -7
+    ],
+    "strength": 1.8,
+    "color": "#ffca7a",
+    "range": 14
+  },
+  "ambient": 1.1,
+  "fill": 0.6,
+  "shade": "#543c68",
+  "camera": {
+    "from": [
+      0,
+      1.5,
+      7
+    ],
+    "to": [
+      0,
+      1.4,
+      5.8
+    ],
+    "look": [
+      0,
+      1.2,
+      -3
+    ],
+    "fov": 50
+  },
+  "stage": [
+    0,
+    0,
+    1.6
+  ],
+  "ambience": "room",
+  "wind": 0,
+  "clouds": 0.1,
+  "parts": [
+    {
+      "box": [
+        8.6,
+        3.4,
+        0.26
+      ],
+      "at": [
+        0,
+        0,
+        -4
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#4a3528",
+      "glow": false,
+      "pattern": "bricks",
+      "tile": 1,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.26,
+        3.4,
+        12
+      ],
+      "at": [
+        -4.2,
+        0,
+        2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#5e4b3c",
+      "glow": false,
+      "pattern": "stucco",
+      "tile": 1.4,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.26,
+        3.4,
+        12
+      ],
+      "at": [
+        4.2,
+        0,
+        2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#5e4b3c",
+      "glow": false,
+      "pattern": "stucco",
+      "tile": 1.4,
+      "shadow": true
+    },
+    {
+      "box": [
+        8.8,
+        0.2,
+        12
+      ],
+      "at": [
+        0,
+        3.4,
+        2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#38281d",
+      "glow": false,
+      "pattern": "planks",
+      "tile": 1,
+      "shadow": true
+    },
+    {
+      "use": "ceiling_light",
+      "at": [
+        -2,
+        3.1,
+        -1
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#ffd166",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "ceiling_light",
+      "at": [
+        2,
+        3.1,
+        -1
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#ffd166",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "wall_sconce",
+      "at": [
+        -4.1,
+        1.8,
+        -2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#ffb703",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "wall_sconce",
+      "at": [
+        4.1,
+        1.8,
+        -2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#ffb703",
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "desk",
+      "at": [
+        2.6,
+        0,
+        -2.2
+      ],
+      "turn": -15,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "wood_chair",
+      "at": [
+        2.3,
+        0,
+        -1.4
+      ],
+      "turn": 165,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "bookshelf",
+      "at": [
+        -3.4,
+        0,
+        -3.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "clock",
+      "at": [
+        0,
+        2.5,
+        -3.85
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plant",
+      "at": [
+        -3.8,
+        0,
+        0.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "rug",
+      "at": [
+        0,
+        0.01,
+        1.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "picture",
+      "at": [
+        -1.5,
+        2,
+        -3.87
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    }
+  ],
+  "scatter": []
+}
