@@ -132,8 +132,9 @@
       "scheduledAtUTC": "2026-12-21T12:00:00Z",
       "scheduledAtVN": "2026-12-21T19:00:00+07:00",
       "pendingComment": "Theo bạn thì bóng đen ở giây thứ mười lăm đang muốn trốn đi đâu vậy? Bình luận ngay bên dưới nhé! 👇✨",
-      "commentPosted": false,
-      "createdAt": "2026-12-18T21:11:16.079Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-18T21:11:16.079Z",
+      "commentId": "UgzY-fM7BHy1SktmRtB4AaABAg"
     },
     {
       "id": "auto-2026-12-22-1797648538165",
