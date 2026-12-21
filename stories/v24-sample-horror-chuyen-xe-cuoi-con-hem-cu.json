@@ -45,7 +45,7 @@
   },
   "shots": [
     {
-      "say": "Ba tiếng gõ kính vang sát gáy Minh trên khoang tàu đêm hoàn toàn trống không!",
+      "say": "Ba tiếng gõ kính vang sát sau lưng Minh trên khoang tàu đêm hoàn toàn trống không!",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "say": "Dưới ánh đèn phố lập lòe, Minh thấy lạnh gáy như có ai đó đang lặng lẽ bám theo.",
+      "say": "Dưới ánh đèn phố nhấp nháy, Minh thấy rùng mình như có ai đó đang lặng lẽ bám theo.",
       "location": "open_world_night_neon",
       "light": "night",
       "grade": "cinematic",
@@ -107,12 +107,12 @@
       ],
       "props": [],
       "beats": [
-        { "at": "lạnh", "actor": "minh", "pose": "lookL", "expression": "scared" },
+        { "at": "rùng", "actor": "minh", "pose": "lookL", "expression": "scared" },
         { "at": "bám", "actor": "minh", "pose": "shiver", "expression": "worried" }
       ]
     },
     {
-      "say": "Vừa bước lên toa tàu cuối thở phào, Minh thấy ở góc toa có ông khách áo tối màu.",
+      "say": "Vừa bước lên toa tàu cuối yên tâm, Minh thấy ở góc toa có ông khách áo tối màu.",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "say": "Ông khách không ngẩng đầu mà chỉ cúi xuống viết vội vài dòng lên mẩu giấy trắng.",
+      "say": "Ông khách không nhìn lên mà chỉ cúi xuống viết vội vài dòng lên tờ giấy trắng.",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -156,7 +156,7 @@
       ]
     },
     {
-      "say": "Nhưng khoan — nhìn vào ô cửa kính tối đen, hàng ghế sau Minh hoàn toàn trống không!",
+      "say": "Nhưng khoan — nhìn vào ô cửa kính tối đen, hàng ghế phía sau Minh hoàn toàn trống không!",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "say": "Tim đập loạn xạ, Minh đánh rơi phong bì xuống sàn rồi vội cúi xuống nhặt trong run rẩy.",
+      "say": "Tim đập loạn xạ, Minh đánh rơi phong bì xuống sàn rồi vội cúi xuống nhặt trong hoảng sợ.",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -201,11 +201,11 @@
         { "at": "cúi", "actor": "minh", "pose": "crouchPick", "expression": "worried" }
       ],
       "events": [
-        { "actor": "minh", "action": "pickUp", "target": "drop_env", "at": "cúi", "contactAt": "nhặt", "endAt": "rẩy", "sfx": "paper" }
+        { "actor": "minh", "action": "pickUp", "target": "drop_env", "at": "cúi", "contactAt": "nhặt", "endAt": "sợ", "sfx": "paper" }
       ]
     },
     {
-      "say": "Bất ngờ ông khách dúi mẩu giấy vào tay Minh rồi nói khẽ: Đừng quay lại nhìn kính đêm nay!",
+      "say": "Bất ngờ ông khách đưa tờ giấy vào tay Minh rồi nói khẽ: Đừng quay lại nhìn kính đêm nay!",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -229,11 +229,11 @@
         { "at": "đêm", "actor": "minh", "pose": "freeze", "expression": "shocked" }
       ],
       "events": [
-        { "actor": "ongkhach", "action": "handOver", "target": "hand_note", "triggerTarget": "actor:minh", "at": "dúi", "contactAt": "giấy", "endAt": "Minh", "sfx": "paper" }
+        { "actor": "ongkhach", "action": "handOver", "target": "hand_note", "triggerTarget": "actor:minh", "at": "đưa", "contactAt": "giấy", "endAt": "Minh", "sfx": "paper" }
       ]
     },
     {
-      "say": "Minh nắm chặt mẩu giấy trong tay, chỉ cầu mong con tàu mau dừng lại ở ga kế tiếp.",
+      "say": "Minh nắm chặt tờ giấy trong tay, chỉ cầu mong con tàu mau dừng lại ở ga kế tiếp.",
       "location": "open_world_subway_train",
       "light": "horror_moon",
       "grade": "horror_cold",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "say": "Đứng dưới đèn đường, Minh run rẩy giơ mẩu giấy trắng lên đọc từng chữ một.",
+      "say": "Đứng dưới đèn đường, Minh run tay giơ tờ giấy trắng lên đọc từng chữ một.",
       "location": "open_world_vietnam_alley",
       "light": "night",
       "grade": "cinematic",
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "say": "Giấy viết: Có thứ gì đó theo cậu từ hẻm cũ — và ngay sau lưng, tiếng bước chân dừng lại!",
+      "say": "Tờ giấy viết: Có thứ gì đó theo cậu từ hẻm cũ — và ngay sau lưng, tiếng bước chân dừng lại!",
       "location": "open_world_vietnam_alley",
       "light": "horror_moon",
       "grade": "cinematic",

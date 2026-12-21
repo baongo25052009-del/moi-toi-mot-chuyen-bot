@@ -41,7 +41,7 @@ export type MasterOptions = {
 
 const SR = 48000;
 const GLUE = "acompressor=threshold=-22dB:ratio=1.8:attack=14:release=180:knee=6:makeup=1";
-const RIDE = { strength: 0.65, maxCut: 5, maxBoost: 4, smooth: 1.4, passes: 4, ignoreBelow: 10 } as const;
+const RIDE = { strength: 0.6, maxCut: 7.0, maxBoost: 6.5, smooth: 1.4, passes: 6, ignoreBelow: 16 } as const;
 const db = (v: number) => 10 ** (v / 20);
 const pcmArgs = ["-f", "f32le", "-ar", String(SR), "-ac", "2"];
 
@@ -163,13 +163,18 @@ const carveSilenceWindows = (input: Buffer, windows: SilenceWindow[]): Buffer =>
 };
 
 /** Only tames wildly excessive loudness swings (> lraMax) while keeping natural dynamic range (>= 4.0 LU). */
-const tameExcessiveRange = async (input: Buffer, log: (s: string) => void): Promise<{ pcm: Buffer; range: number; moved: number; passes: number }> => {
+const tameExcessiveRange = async (
+  input: Buffer,
+  silenceWindows: SilenceWindow[],
+  log: (s: string) => void,
+): Promise<{ pcm: Buffer; range: number; moved: number; passes: number }> => {
   const frames = input.length / 8;
   const step = SR / 10;
   const points = Math.ceil(frames / step) + 1;
   const gain = new Float64Array(points);
   const src = new Float32Array(input.buffer, input.byteOffset, frames * 2);
-  let pcm = input, range = Infinity, passes = 0;
+  let pcm = silenceWindows.length ? carveSilenceWindows(input, silenceWindows) : input;
+  let range = Infinity, passes = 0;
 
   const apply = (): Buffer => {
     const out = Buffer.allocUnsafe(input.length);
@@ -179,13 +184,13 @@ const tameExcessiveRange = async (input: Buffer, log: (s: string) => void): Prom
       const g = db(gain[k] + (gain[k + 1] - gain[k]) * f);
       dst[2 * i] = src[2 * i] * g; dst[2 * i + 1] = src[2 * i + 1] * g;
     }
-    return out;
+    return silenceWindows.length ? carveSilenceWindows(out, silenceWindows) : out;
   };
 
   for (let pass = 0; pass <= RIDE.passes; pass++) {
     const m = await shortTerm(pcm);
     range = m.range; passes = pass;
-    if (range <= TARGET.lraMax - 1.2 || pass === RIDE.passes) break;
+    if (range <= TARGET.lraMax - 2.0 || pass === RIDE.passes) break;
     const usable = m.s.filter((_, i) => m.t[i] >= 3);
     const ref = median(usable.filter((v) => v > -70));
     const want = new Float64Array(points);
@@ -193,6 +198,8 @@ const tameExcessiveRange = async (input: Buffer, log: (s: string) => void): Prom
       const i = Math.min(m.s.length - 1, Math.max(0, Math.round((sec + 1.5) * 10) - 1));
       return m.t[i] >= 3 ? m.s[i] : m.s.find((_, j) => m.t[j] >= 3) ?? ref;
     };
+    const prevPcm = pcm;
+    const prevGain = Float64Array.from(gain);
     for (let k = 0; k < points; k++) {
       const s = at(k / 10);
       want[k] = s < ref - RIDE.ignoreBelow ? 0 : -(s - ref) * RIDE.strength;
@@ -203,7 +210,19 @@ const tameExcessiveRange = async (input: Buffer, log: (s: string) => void): Prom
       for (let j = -half; j <= half; j++) { const q = k + j; if (q < 0 || q >= points) continue; const h = 0.5 + 0.5 * Math.cos((Math.PI * j) / (half + 1)); sum += want[q] * h; w += h; }
       gain[k] = Math.max(-RIDE.maxCut, Math.min(RIDE.maxBoost, gain[k] + sum / w));
     }
-    pcm = apply();
+    const nextPcm = apply();
+    const nextM = await shortTerm(nextPcm);
+    if (nextM.range < TARGET.lraMin + 0.4) {
+      // Back off halfway so we never squash dynamic range below 4.0 LU
+      for (let k = 0; k < points; k++) gain[k] = (prevGain[k] + gain[k]) * 0.5;
+      pcm = apply();
+      const midM = await shortTerm(pcm);
+      range = midM.range;
+      if (range < TARGET.lraMin + 0.2) { pcm = prevPcm; range = m.range; }
+      passes = pass + 1;
+      break;
+    }
+    pcm = nextPcm;
   }
   let moved = 0;
   for (const g of gain) moved = Math.max(moved, Math.abs(g));
@@ -227,7 +246,7 @@ export const masterAudio = async (
   if (glued.length < SR * 8) throw new Error(`${input}: no audio to master`);
   const durSec = glued.length / (SR * 8);
 
-  // 1. Shape cinematic 3-act loudness dynamics when duration >= 12s so LRA breathes naturally (>= 4.5 LU)
+  // 1. Check natural dynamic range first (scale 0.0), and only layer gentle 3-act contour if natural LRA < 4.8 LU.
   const fallbackDynamics: DynamicSegment[] =
     durSec >= 12
       ? [
@@ -241,18 +260,18 @@ export const masterAudio = async (
 
   let shaped = glued;
   if (durSec >= 12 && dynamics.length) {
-    for (const scale of [1.0, 1.3, 1.6]) {
+    for (const scale of [0.0, 0.35, 0.65, 1.0, 1.3, 1.6]) {
       const candidate = carveSilenceWindows(applyDynamicContour(glued, dynamics, scale), silenceWindows);
       const st = await shortTerm(candidate);
       shaped = candidate;
-      if (st.range >= 4.6) break;
+      if (st.range >= 4.8) break;
     }
   } else if (silenceWindows.length) {
     shaped = carveSilenceWindows(glued, silenceWindows);
   }
 
-  // 2. Tame only excessive LRA (> 9.8 LU) without squashing dynamics below 4.0 LU, then re-lock crisp silence windows
-  const ridden = await tameExcessiveRange(shaped, log);
+  // 2. Tame only excessive LRA (> 9.0 LU) without squashing dynamics below 4.0 LU, preserving crisp silence windows
+  const ridden = await tameExcessiveRange(shaped, silenceWindows, log);
   const finalPcm = silenceWindows.length ? carveSilenceWindows(ridden.pcm, silenceWindows) : ridden.pcm;
 
   // 3. Level to -14.0 LUFS with 4x oversampled true-peak limiter <= -2.0 dBTP

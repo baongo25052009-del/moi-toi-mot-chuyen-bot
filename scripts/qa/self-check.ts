@@ -135,7 +135,7 @@ function scoreVideo(facts: Facts, avSyncDriftSec: number, hasCaptions: boolean):
     notes.push(`Động: tỷ lệ khung đóng băng cao (${v.stillPct}%).`);
   }
 
-  // 3. Âm (Audio): -14 LUFS target, true peak <= -1.5 dBTP, LRA <= 3.5 LU, stereo width, zero A/V drift
+  // 3. Âm (Audio): -14 LUFS target, true peak <= -1.5 dBTP, cinematic LRA 4.0..12.0 LU, stereo width, zero A/V drift
   let am = 9.2;
   const lufsErr = Math.abs(a.integrated - -14);
   if (lufsErr > 0.4) {

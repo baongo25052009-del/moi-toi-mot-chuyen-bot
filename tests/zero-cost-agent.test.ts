@@ -80,7 +80,7 @@ test("v25 dynamic audio master: LRA >= 4.0 LU target & pre-twist silence window 
   assert.equal(hints.dynamics?.length, 3);
 });
 
-test("v25 showcase and regression stories validate against StorySchema cleanly", () => {
+test("v26 showcase and regression stories validate against StorySchema cleanly (>=45s, +0% pure Ngọc Huyền, consistent narrator)", () => {
   const root = path.resolve(import.meta.dirname, "..");
   for (const rel of [
     "stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json",
@@ -92,6 +92,11 @@ test("v25 showcase and regression stories validate against StorySchema cleanly",
     assert.ok(parsed.success, `${rel} failed StorySchema: ${parsed.success ? "" : JSON.stringify(parsed.error.issues)}`);
     assert.equal(parsed.data.characterStyle, "bean2d");
     assert.equal(parsed.data.burnCaptions, true);
+    assert.equal(parsed.data.rate ?? "+0%", "+0%", `${rel} must keep pure +0% VieNeu-TTS Ngọc Huyền speed`);
+    assert.ok(parsed.data.shots.length >= 12, `${rel} must have >=12 shots for a full >=45s story`);
+    const totalWords = parsed.data.shots.reduce((sum, s) => sum + s.say.trim().split(/\s+/).length, 0);
+    assert.ok(totalWords >= 200, `${rel} must have >=200 Vietnamese words for >=45s duration (got ${totalWords})`);
+    assert.ok(parsed.data.shots.every((s) => !s.voiceOverride), `${rel} must not flip narrator voice mid-story`);
     assert.ok(parsed.data.shots.some((s) => s.silenceDrop === true), `${rel} must include a silenceDrop pre-twist shot`);
   }
 });

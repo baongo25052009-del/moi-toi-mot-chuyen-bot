@@ -79,3 +79,22 @@ Cập nhật độc lập từ **QA-Hình** (`qa-reports/visual/round0-report.md
    - Phát hiện ở Vòng 1 Horror rằng bộ lập kế hoạch tự gắn `establish: true` cho cảnh twist khiến máy quay kéo ra tận nóc nhà → bổ sung phạt điểm `+800` cho mọi cảnh `silenceDrop` + unit test bảo vệ vĩnh viễn trong `tests/zero-cost-agent.test.ts`.
 5. **Khắc phục lỗi FFmpeg `acompressor makeup=0.5` và PyAV `metadata_errors` trên Linux:**
    - Sửa `makeup=1` trong `scripts/master-audio.ts` và decode 16kHz PCM trực tiếp bằng FFmpeg pipe vào `faster-whisper` trong `scripts/qa/full-gate.ts` để hệ thống chạy ổn định 100% trên mọi runner Ubuntu/CI.
+
+---
+
+## 6. Nâng Cấp Đợt v26 — Âm Thanh Studio Acoustic v5, Giọng Ngọc Huyền Thuần `+0%` & Kịch Bản Đầy Đủ `≥ 45s`
+
+| ID | Mức | Phạm vi | Vấn đề phản hồi & lỗi phát hiện | Giải pháp đã áp dụng & kiểm chứng | Trạng thái | Commit |
+|---|---|---|---|---|---|---|
+| `V26-01` | **S1** | Toàn bộ nhạc nền, ambience, SFX (`gen_audio_assets.py`) | Nhạc nền và SFX v4 dùng sóng răng cưa/vuông/nhiễu trắng nghe như game chiptune chói tai (`hi-hat 7kHz`, `gasp` nhiễu trắng, `crowd` 18 sóng răng cưa, `cricket` xung vuông). | Viết lại toàn bộ 83 file WAV sang **Studio Acoustic v5**: Felt Piano, Bowed Warm Strings/Cello (vibrato 4.7Hz), Rosewood Marimba, Upright Bass + Stereo Hall Reverb, pink/brown ambience êm dưới vùng thoại, còi `alarm` hai tông sạch, `knock`/`door`/`creak` hữu cơ. | `FIXED` | `5fccb42` |
+| `V26-02` | **S1** | Giọng đọc Ngọc Huyền (`tts.py`, `mix.ts`, `script-bank-100.ts`, `zero-cost-agent.ts`) | `atempo=1.02` gây méo tiếng kim loại, khoảng nghỉ `0.11s` quá dồn dập, `voiceOverride` làm đổi giọng dẫn chuyện giữa câu, và `script-bank-100.ts` còn sót cấu hình cũ `vi-VN-NamMinhNeural +18%`. | Khóa cứng **VieNeu-TTS 48kHz Ngọc Huyền `+0%`** (bỏ qua hoàn toàn `atempo`), khoảng thở tự nhiên `0.28s`, sampling mượt (`T=0.65, top_k=20, top_p=0.90`), khóa 1 giọng dẫn chuyện thống nhất, EQ studio ấm dịu (`+1.2dB @ 2.8kHz`, de-ess `-1.5dB @ 6.8kHz`), sửa `script-bank-100.ts`. | `FIXED` | `5fccb42` |
+| `V26-03` | **S1** | Khớp SFX kịch bản (`src/timeline.ts`, `stories/*.json`) | Tự động chèn 42–59 SFX ngẫu nhiên mỗi video (kể cả `pop`/`boing` hoạt hình trong tập kinh dị, `rustle` mọi pose, 30 tiếng bước chân thừa) gây rối tai, không ăn khớp nội dung. | Tắt auto-SFX thừa khi `noTransitionSfx: true`, cấm tuyệt đối SFX hoạt hình trong truyện đêm khuya/kinh dị, ánh xạ 1:1 từng hiệu ứng khớp đúng từ khóa/hành động (giảm còn 14–20 SFX sạch). | `FIXED` | `5fccb42` |
+| `V26-04` | **S1** | Thời lượng & mạch truyện (`stories/*.json`, `full-gate.ts`, `self-check.ts`, `presets/*.json`, `zero-cost-agent.ts`) | Video 34–38s quá gấp, nhảy cảnh khó hiểu, thiếu bối cảnh nhân-quả. | Nâng chuẩn bắt buộc **`≥ 45 giây` (`46–58s`, 12–15 cảnh, 195–245 từ, cấu trúc 4 hồi rõ ràng)** trên toàn bộ agent, preset, cổng QA (`story.duration >= 45.0s`), và viết mới cả 3 tập chuẩn dài **54.4–56.6s** + kiểm ảnh tĩnh toàn bộ 39 cảnh. | `FIXED` | `5fccb42`, `8ccbc3d`, `7205da4` |
+| `V26-05` | **S1** | Mastering LRA (`scripts/master-audio.ts`) & ASR chuẩn hóa (`scripts/qa/full-gate.ts`, `scripts/qa/sound-preview.ts`) | Bắt được sớm bằng `make sound` (15s): `applyDynamicContour(scale=1.0)` bơm chồng lên động học tự nhiên khiến LRA vọt `12.8 LU > 11.0 LU`; từ hiếm trong Horror (`mẩu giấy`, `run rẩy`) & số tiền `500.000` đẩy WER cao. | Thử động học tự nhiên `scale=0.0` trước trong `master-audio.ts` (0 ride pass, 0.0 dB bơm giả!), trau chuốt câu chữ tự nhiên tập Horror #01, bổ sung chuẩn hóa số tiền + `baseWer` trong `full-gate.ts` và lệnh `make sound`. | `FIXED` | *(commit hiện tại)* |
+
+### Kết Quả Kiểm Định Âm Thanh & Whisper VI ASR Trực Tiếp (v26 Mastered `48kHz AAC`)
+| Tập v26 (13 cảnh, 4 hồi) | Thời lượng | Số SFX | Loudness / Peak | LRA (Ride) | Lặng `< -45dB` | Whisper VI (`base` / `phonetic` / `raw` WER) | Kết thúc |
+|---|---:|---:|---|---|---|---:|---|
+| **What-If #01** (`moi-nguoi-thay-con-so-noi-doi`) | **56.60s** | 14 | `-14.10 LUFS` / `-2.20 dBTP` | **4.80 LU** (`0 pass`) | **0.70s** (`46.94–47.64s`) | **3.67%** / 8.98% / 9.80% | `phút.` @ 55.98s ✅ |
+| **Horror #01** (`chuyen-xe-cuoi-con-hem-cu`) | **54.97s** | 20 | `-14.10 LUFS` / `-2.30 dBTP` | **4.70 LU** (`0 pass`) | **0.72s** (`48.85–49.57s`) | **3.35%** / 12.97% / 14.23% | `lại.` @ 54.32s ✅ |
+| **Regression #02** (`lop-hoc-phat-tien-neu-noi-chuyen`) | **54.43s** | 17 | `-14.00 LUFS` / `-2.20 dBTP` | **4.60 LU** (`0 pass`) | **0.70s** (`44.61–45.32s`) | **7.39%** / 10.00% / 11.30% | `.000.` @ 53.74s ✅ |

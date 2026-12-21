@@ -1,4 +1,4 @@
-.PHONY: help lint typecheck test smoke video qa ricksclips stills research evolve clean-locks
+.PHONY: help lint typecheck test smoke video sound qa ricksclips stills research evolve clean-locks
 
 STORY ?= stories/v24-sample-whatif-moi-nguoi-thay-con-so-noi-doi.json
 MP4 ?= out/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts/s-ra-sao-n-u-ai-n-i-d-i-s-hi-n-n-tr-n-u-shorts-candidate.mp4
@@ -13,6 +13,7 @@ help:
 	@echo "  make test                              Run full unit test suite"
 	@echo "  make smoke                             Run 5-second smoke render + SSIM check"
 	@echo "  make video STORY=stories/<file>.json   Render Full HD 1080x1920 BT.709 video + SRT + metadata"
+	@echo "  make sound STORY=stories/<file>.json   Fast 15s Studio Acoustic v5 + Ngọc Huyền audio master & QA"
 	@echo "  make qa MP4=out/<slug>/<file>.mp4      Run full automated fail-closed QA gate (Codec + Loudness + Silence + Whisper ASR + OCR)"
 	@echo "  make stills STORY=stories/<file>.json  Render per-shot visual review sheet"
 	@echo "  make research [URL=<youtube-url>]      Download & reverse-engineer viral 2.5D Shorts (0 VND)"
@@ -35,6 +36,10 @@ smoke:
 video:
 	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
 	BEAN_GL=swangle BEAN_CONCURRENCY=$(CONCURRENCY) npx tsx scripts/autopilot/chunk-render.ts "$(STORY)" --lane=shorts --scale=$(SCALE) --upscale=$(UPSCALE) --chunk-frames=$(CHUNK_FRAMES)
+
+sound:
+	@test -f "$(STORY)" || (echo "Missing STORY=$(STORY)" && exit 1)
+	npx tsx scripts/qa/sound-preview.ts "$(STORY)"
 
 qa:
 	@test -f "$(MP4)" || (echo "Missing MP4=$(MP4)" && exit 1)

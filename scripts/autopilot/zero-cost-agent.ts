@@ -2555,7 +2555,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
     ...base,
     title: ep.title,
     voice: "Ngọc Huyền",
-    rate: "+2%",
+    rate: "+0%",
     burnCaptions: true,
     loopBack: true,
     shots: expandedShots,

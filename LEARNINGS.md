@@ -64,5 +64,6 @@ Ghi lại từ vòng kiểm định độc lập **QA-Hình + QA-Âm** và chu k
     - `tts.py` + `zero-cost-agent.ts` + `script-bank-100.ts`: dùng `rate = "+0%"` để bỏ qua bộ lọc `ffmpeg atempo` gây méo giọng kim loại; tăng nhịp thở tự nhiên giữa cảnh lên `0.28s`; chỉnh `temperature=0.65, top_k=20, top_p=0.90` giúp ngữ điệu mượt, ấm; bỏ `voiceOverride` trên câu dẫn chuyện ngôi thứ 3; `mix.ts` dùng EQ studio dịu (`+1.2dB @ 2.8kHz`, de-ess `-1.5dB @ 6.8kHz`).
 17. **Chuẩn thời lượng đầy đủ ≥ 45 giây (46–58s) & mạch truyện 4 hồi dễ hiểu:**
     - Video dưới 40s quá gấp khiến khán giả khó nắm bối cảnh/mạch truyện. Khóa cứng `story.duration >= 45.0s` trong `full-gate.ts`, `self-check.ts`, `presets/*.json`, và `zero-cost-agent.ts` (`12–15 cảnh`, `195–245 từ`, tối đa 3 địa điểm gắn kết, mọi đạo cụ xuất hiện đều có nhân-quả rõ ràng).
-
-
+18. **Kiểm định nhanh âm thanh (`make sound`) trước khi render video & thử động học tự nhiên (`scale = 0.0`) trước khi bơm contour:**
+    - Khi nền nhạc Studio Acoustic v5 + khoảng thở `0.28s` + lặng `0.70s` đã tự tạo sẵn độ động tự nhiên `5.5–9.5 LU`, nếu `master-audio.ts` vẫn bơm thêm `applyDynamicContour(scale = 1.0)` sẽ làm LRA vọt quá trần `11 LU` (`12.8 LU`) và chặn xuất ở phút cuối.
+    - **Bài học:** Luôn đo động học tự nhiên `scale = 0.0` trước (chỉ tăng nhẹ `0.35 → 1.6` khi LRA `< 4.8 LU`), đo LRA ngay sau khi khắc `silenceWindows` bên trong từng vòng `tameExcessiveRange`, và chạy `make sound STORY=...` (15 giây) để kiểm âm trước mọi lần render Full HD.

@@ -36,11 +36,12 @@ flowchart LR
 - `src/events/kinematics.ts`: Hệ thống tương tác nhân-quả 3D (`pickUp`, `handOver`, `openDoor`, `pressButton`, `liftToEye`, `walk`) + luật **prop socket không che mặt/miệng**.
 - `src/scene/KaraokeCaptions.tsx`: Phụ đề karaoke tiếng Việt từng từ chuẩn NFC, không cắt đôi cụm từ ghép (tới 3 âm tiết liền kề), giữ nguyên câu cuối tới hết video.
 - `scripts/`:
-  - `tts.py`: Động cơ giọng đọc 48kHz **VieNeu-TTS Ngọc Huyền** (+ hội thoại đa giọng + nhân bản Ngọc Huyền 2.0 + fail-closed).
-  - `mix.ts` & `master-audio.ts`: Phối nhạc/SFX/thoại giữ độ rõ lời (`WER < 5%`) & động học điện ảnh (`LRA ≥ 4 LU`, khoảng lặng `< -45 dB`).
+  - `tts.py`: Động cơ giọng đọc 48kHz **VieNeu-TTS Ngọc Huyền** tinh khiết `+0%` (bỏ `atempo`, giữ giọng dẫn chuyện xuyên suốt, nhịp thở tự nhiên `0.28s`, fail-closed).
+  - `gen_audio_assets.py` (v5): Thư viện **Studio Acoustic v5** (Felt Piano, Warm Bowed Strings/Cello, Rosewood Marimba, Upright Bass + Stereo Hall Reverb, pink/brown ambience, 1:1 script-matched SFX).
+  - `mix.ts` & `master-audio.ts`: Phối nhạc/SFX/thoại giữ độ rõ lời (`WER < 5%`) & động học điện ảnh tự nhiên (`scale = 0.0` trước, `LRA 4.0–11.0 LU`, khoảng lặng thật `< -45 dB`).
   - `autopilot/chunk-render.ts`: Render phân đoạn có checkpoint `.mkv` + resume tự động + upscale 540p→1080p Lanczos sắc nét & mã hóa H.264 `yuv420p` BT.709 `tv`.
   - `autopilot/research-viral-channels.ts` & `autopilot/evolution-agent.ts`: Tác nhân R&D 0đ tự tải & phân tích ngược video 2.5D triệu view (Ricks Clips, Fern, Nutshell, What If), tự tạo thế giới 3D mới và tự lập trình FX 2.5D mới kèm test & auto-rollback.
-  - `qa/full-gate.ts`, `qa/visual-pixel-qa.ts`, `qa/self-check.ts`, `qa/still_frame.py`, `qa/smooth_camera.py`, `qa/preflight.ts`, `qa/gates.ts`: Cổng kiểm tra tự động fail-closed (gồm cả chuẩn `ricksclips-style-shorts`).
+  - `qa/sound-preview.ts` (`make sound`), `qa/full-gate.ts`, `qa/visual-pixel-qa.ts`, `qa/self-check.ts`, `qa/still_frame.py`, `qa/smooth_camera.py`, `qa/preflight.ts`, `qa/gates.ts`: Cổng kiểm tra tự động fail-closed (gồm kiểm âm 15s + chuẩn `ricksclips-style-shorts` + thời lượng `≥ 45s`).
 
 ---
 
