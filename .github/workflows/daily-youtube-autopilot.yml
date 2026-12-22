@@ -2,8 +2,8 @@ name: Daily 0-VND YouTube 3D Shorts Autopilot
 
 on:
   schedule:
-    # 4 balanced daily slots (01:19, 07:19, 10:19, 16:19 UTC = 08:19, 14:19, 17:19, 23:19 VN) — saves 120 idle CI min/mo!
-    - cron: "19 1,7,10,16 * * *"
+    # 6 evenly spaced daily slots every 4h (>3h timeout): 01:19, 05:19, 09:19, 13:19, 17:19, 21:19 UTC (= 08:19, 12:19, 16:19, 20:19, 00:19, 04:19 VN) — reliable 2 videos/day + QA retry headroom on Public CI
+    - cron: "19 1,5,9,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       genre:

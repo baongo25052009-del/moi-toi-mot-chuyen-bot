@@ -197,5 +197,46 @@ test("v27 zero-buzz opening, max-hold <=2.30s guard & Gemini 4 Hydrogen auto-dis
   assert.deepEqual(cleanW.shots[0].sfx, []);
 });
 
+test("v28.2 daily 2-video golden-hour scheduler: 11:15 & 20:30 VN, horror prefers 20:30, max 2/day, guard buffer=14", async () => {
+  const { pickSmartPeakSlotVN } = await import("../scripts/autopilot/zero-cost-agent");
+  const { pathToFileURL } = await import("node:url");
+  const guardMod = (await import(pathToFileURL(path.resolve(import.meta.dirname, "../scripts/autopilot/studio-guard.mjs")).href)) as {
+    evaluateGuard: (opts: Record<string, unknown>) => { should_run: string; reason: string };
+  };
+  const { evaluateGuard } = guardMod;
 
+  const opts = { videosPerDay: 2, preferredSlots: ["11:15", "20:30"] };
+  // 2026-12-23T01:00:00Z = 08:00 VN on Wed Dec 23
+  const now = new Date("2026-12-23T01:00:00.000Z");
 
+  // Empty history: horror grabs 20:30 first; next non-horror grabs 11:15 same day; 3rd rolls to Dec 24!
+  const h: { entries: Array<{ id: string; slug: string; title: string; genre: "horror" | "whatif" | "rule_bent"; source: "gemini-free"; storyPath: string; videoId: string; scheduledAtVN: string; scheduledAtUTC: string; createdAt: string }> } = { entries: [] };
+  const s1 = pickSmartPeakSlotVN("horror", h, "auto", now, 2, opts);
+  assert.equal(s1.vnIso, "2026-12-23T20:30:00+07:00");
+  h.entries.push({ id: "1", slug: "1", title: "1", genre: "horror", source: "gemini-free", storyPath: "", videoId: "v1", scheduledAtVN: s1.vnIso, scheduledAtUTC: s1.utcIso, createdAt: now.toISOString() });
+
+  const s2 = pickSmartPeakSlotVN("whatif", h, "auto", now, 2, opts);
+  assert.equal(s2.vnIso, "2026-12-23T11:15:00+07:00");
+  h.entries.push({ id: "2", slug: "2", title: "2", genre: "whatif", source: "gemini-free", storyPath: "", videoId: "v2", scheduledAtVN: s2.vnIso, scheduledAtUTC: s2.utcIso, createdAt: now.toISOString() });
+
+  const s3 = pickSmartPeakSlotVN("rule_bent", h, "auto", now, 2, opts);
+  assert.equal(s3.vnIso, "2026-12-24T11:15:00+07:00");
+
+  // studio-guard continuous_24_7 with targetBufferVideos=14 keeps running at 2/14 upcoming
+  const gCont = evaluateGuard({
+    eventName: "schedule",
+    config: { enabled: true, productionMode: "continuous_24_7", targetBufferVideos: 14, videosPerDay: 2, queue: [] },
+    history: h,
+    now,
+  });
+  assert.equal(gCont.should_run, "true");
+
+  // studio-guard daily_quota with videosPerDay=2 stops once 2 created today & upcoming > 0
+  const gQuotaDone = evaluateGuard({
+    eventName: "schedule",
+    config: { enabled: true, productionMode: "daily_quota", targetBufferVideos: 14, videosPerDay: 2, queue: [] },
+    history: h,
+    now,
+  });
+  assert.equal(gQuotaDone.should_run, "false");
+});

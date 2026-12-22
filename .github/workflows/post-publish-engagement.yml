@@ -2,8 +2,8 @@ name: Post-Publish Auto-Comment Engagement Bot (0-VND)
 
 on:
   schedule:
-    # Check 3x/day right after Vietnam peak publish slots (11:29, 19:29, 21:29 GMT+7) — saves 270 CI min/month vs every 2h!
-    - cron: "29 4,12,14 * * *"
+    # Check after Vietnam 2/day golden publish slots: 11:29 (after 11:15), 12:29 (noon retry), 19:29 (transition/manual 19:00), 21:29 (after 20:30) GMT+7
+    - cron: "29 4,5,12,14 * * *"
   workflow_dispatch:
 
 permissions:

@@ -433,8 +433,9 @@ export function loadStudioConfig(): StudioConfig {
   const defaults: StudioConfig = {
     enabled: true,
     mode: "auto_24_7",
-    videosPerDay: 1,
-    publishSlotsVN: ["19:00", "20:30", "11:15"],
+    targetBufferVideos: 14,
+    videosPerDay: 2,
+    publishSlotsVN: ["11:15", "20:30"],
     preferredGenres: [...GENRE_ROTATION],
     renderProfile: "balanced_1080p",
     autoRetryOnFail: true,
@@ -559,8 +560,12 @@ export function pickSmartPeakSlotVN(
           reason: `Lịch tự động ${videosPerDay} video/ngày — khung ${rawSlot.trim()} VN`,
         });
       }
-      // Sort chronologically within the day so earliest free slot is filled first
-      candidates.sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute));
+      // Prefer late evening golden hour for horror (9,228-view peak) and earliest open slot otherwise
+      candidates.sort((a, b) =>
+        genre === "horror"
+          ? b.hour * 60 + b.minute - (a.hour * 60 + a.minute)
+          : a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
+      );
     } else if (genre === "horror") {
       candidates.push({
         hour: 20,

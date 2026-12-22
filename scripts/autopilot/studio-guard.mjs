@@ -55,8 +55,8 @@ export function evaluateGuard({
   const cfg = {
     enabled: true,
     productionMode: "continuous_24_7",
-    targetBufferVideos: 7,
-    videosPerDay: 1,
+    targetBufferVideos: 14,
+    videosPerDay: 2,
     renderProfile: "balanced_1080p",
     autoRetryOnFail: true,
     queue: [],
