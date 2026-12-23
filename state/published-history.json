@@ -163,8 +163,9 @@
       "scheduledAtUTC": "2026-12-23T13:30:00Z",
       "scheduledAtVN": "2026-12-23T20:30:00+07:00",
       "pendingComment": "Nếu cân nặng đảo ngược thật, bạn sẽ chọn ôm chiếc lông vũ hay cưỡi trên nóc két sắt? 🪶🧰",
-      "commentPosted": false,
-      "createdAt": "2026-12-20T07:25:12.719Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-20T07:25:12.719Z",
+      "commentId": "UgzsL6_S9b7nrfMICBV4AaABAg"
     }
   ]
 }
