@@ -1,0 +1,275 @@
+{
+  "name": "auto_classic_mirror_gallery",
+  "sky": [
+    "#4a3b6e",
+    "#7b5282",
+    "#ffd29d"
+  ],
+  "ground": {
+    "color": "#3f2832",
+    "pattern": "planks",
+    "tile": 1.2
+  },
+  "sun": {
+    "dir": [
+      -2,
+      3.2,
+      -7.5
+    ],
+    "strength": 2.4,
+    "color": "#ffdfa9",
+    "range": 15
+  },
+  "ambient": 1.15,
+  "fill": 0.45,
+  "shade": "#4d3859",
+  "camera": {
+    "from": [
+      0,
+      1.6,
+      6.8
+    ],
+    "to": [
+      0,
+      1.5,
+      5.5
+    ],
+    "look": [
+      0,
+      1.2,
+      -2
+    ],
+    "fov": 48
+  },
+  "stage": [
+    0,
+    0,
+    1.6
+  ],
+  "ambience": "room",
+  "wind": 0,
+  "clouds": 0.1,
+  "parts": [
+    {
+      "wall": [
+        9.2,
+        3.6,
+        0.26
+      ],
+      "at": [
+        0,
+        0,
+        -3.8
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#5c3d4c",
+      "glow": false,
+      "pattern": "bricks",
+      "tile": 1,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.24,
+        3.6,
+        13
+      ],
+      "at": [
+        -4.6,
+        0,
+        3
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#3d2e3d",
+      "glow": false,
+      "pattern": "stucco",
+      "tile": 1.5,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.24,
+        3.6,
+        13
+      ],
+      "at": [
+        4.6,
+        0,
+        3
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#3d2e3d",
+      "glow": false,
+      "pattern": "stucco",
+      "tile": 1.5,
+      "shadow": true
+    },
+    {
+      "box": [
+        9.4,
+        0.2,
+        14
+      ],
+      "at": [
+        0,
+        3.5,
+        3
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#2c1c28",
+      "glow": false,
+      "pattern": "planks",
+      "tile": 1,
+      "shadow": true
+    },
+    {
+      "use": "ceiling_light",
+      "at": [
+        0,
+        3.3,
+        -1
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "wall_sconce",
+      "at": [
+        -4.4,
+        1.8,
+        -1.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "wall_sconce",
+      "at": [
+        4.4,
+        1.8,
+        -1.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plinth",
+      "at": [
+        -3.2,
+        0,
+        -2.2
+      ],
+      "turn": 15,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plinth",
+      "at": [
+        3.2,
+        0,
+        -2.2
+      ],
+      "turn": -15,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "monalisa",
+      "at": [
+        -3.2,
+        1.8,
+        -3.64
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "monalisa",
+      "at": [
+        3.2,
+        1.8,
+        -3.64
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "museum_bench",
+      "at": [
+        0,
+        0,
+        -0.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plant",
+      "at": [
+        -4.2,
+        0,
+        -0.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plant",
+      "at": [
+        4.2,
+        0,
+        -0.2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        -1.8,
+        0,
+        0
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        1.8,
+        0,
+        0
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    }
+  ],
+  "scatter": []
+}

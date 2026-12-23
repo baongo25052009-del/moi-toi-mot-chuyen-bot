@@ -1,55 +1,55 @@
 {
-  "updatedAt": "2026-12-21T09:02:33.537Z",
-  "source": "gemini-free:gemini-3.5-flash-lite",
+  "updatedAt": "2026-12-23T10:36:12.549Z",
+  "source": "gemini-free:gemini-flash-lite-latest",
   "styleDirectives": [
-    "Duy trì nhân vật 2D minh họa biểu cảm mạnh trên nền thế giới 3D vẽ tay có nguồn sáng thực và bóng đổ violet-indigo.",
-    "Khung hình 0 phải ném thẳng nhân vật vào giữa hành động cao trào (chiếm 30-60% khung hình), cấm dùng màn hình tĩnh hay rung máy giả.",
-    "Áp dụng nguyên lý Squash & Stretch cùng Pop-then-Settle (snap 1 frame, đàn hồi 6-10f) cho mọi chuyển động vật lý có trọng lượng.",
-    "Nhịp dựng thay đổi hình ảnh liên tục mỗi 1.5-2.5 giây, khớp hành động nhân vật chính xác với từ khóa nhấn mạnh ±2 frames.",
-    "Bảo đảm âm thanh sạch với giọng đọc Ngọc Huyền 48kHz không bóp méo, nhạc nền dưới lời -14.5dB và khoảng lặng trước twist chuẩn 0.65-0.72s."
+    "Khởi đầu khung hình 0 (hookFrame0) với nhân vật 2D đang ở giữa hành động cao trào, chiếm 35% chiều cao khung hình dưới ánh đèn 3D ấm áp.",
+    "Áp dụng nguyên lý Squash & Stretch cùng biên độ chuyển động mạnh (timing 1.5-2.5s) để giữ nhịp độ thị giác luôn sôi động không nhàm chán.",
+    "Sử dụng bảng màu ColorLab với ánh sáng tím chàm (violet-indigo) cho vùng tối thay vì xám đục, kết hợp nguồn sáng điểm rõ ràng.",
+    "Đảm bảo nguyên lý Staging tối ưu: mỗi phân cảnh chỉ có 1 điểm nhấn duy nhất rõ hình khối ngay cả khi thu nhỏ kích thước màn hình điện thoại.",
+    "Lồng ghép âm thanh tiếng nói thuần khiết Ngọc Huyền 48kHz không méo tiếng, chêm tiếng động khớp 1:1 với hành động nhân vật."
   ],
   "freshViralIdeas": [
     {
-      "genre": "whatif",
-      "title": "Thành phố tự động nói thật mọi suy nghĩ trong 1 phút",
-      "hook": "Nhân vật chính vừa định cất lời khen đồng nghiệp thì chiếc loa phát thanh công cộng bất ngờ phun ra câu chê thầm kín nhất.",
-      "twist": "Hóa ra chiếc loa ấy được kết nối trực tiếp với chính bộ não của anh ta từ lúc thức dậy.",
-      "suggestedSetting": "Quảng trường đô thị 3D hiện đại với các tòa nhà kính phản chiếu ánh đèn neon tím."
-    },
-    {
       "genre": "rule_bent",
-      "title": "Cấm bước chân trái xuống đường sau khung giờ ngọ",
-      "hook": "Một cậu thanh niên vừa thò chân trái qua thềm cửa lập tức bị kéo giật ngược lên không trung bởi lực vô hình.",
-      "twist": "Quy tắc không phải do thần linh đặt ra, mà do những người đi đường phía dưới đang giành giật chiếc bóng của cậu.",
-      "suggestedSetting": "Con hẻm phố cổ Hội An giả tưởng lồng ghép ánh đèn lồng vàng ấm áp và bóng râm sâu thẳm."
+      "title": "Thành phố cấm phản chiếu bóng mình qua gương vỡ",
+      "hook": "Nhân vật hốt hoảng đập vỡ chiếc gương cầm tay khi cái bóng bên trong bước ra ngoài đời thực.",
+      "twist": "Hóa ra con người mới là cái bóng, còn bản thể thật sự đang bị nhốt trong gương từ lâu.",
+      "suggestedSetting": "Phòng trưng bày gương cổ điển lấp lánh ánh đèn vàng 3D và bóng đổ tím sâu."
     },
     {
-      "genre": "clever_trick",
-      "title": "Tiệm cà phê chỉ trả tiền bằng những bí mật chưa từng kể",
-      "hook": "Cô gái đẩy cửa bước vào, đặt lên bàn một chiếc cốc rỗng và thì thầm vào chiếc máy thu âm cũ kỹ.",
-      "twist": "Khi chiếc máy in hóa đơn ra một ly cà phê hoàn hảo, bí mật của cô vừa bị phát sóng loa phát thanh toàn quán.",
-      "suggestedSetting": "Quán cà phê hầm 3D phong cách vintage thập niên 90 với ánh đèn vàng hắt từ quầy pha chế."
+      "genre": "whatif",
+      "title": "Cửa hàng bán những khoảnh khắc chưa từng dám nói",
+      "hook": "Cô gái ném một viên ngọc âm thanh vào cối xay gió để phát ra lời tỏ tình bị giấu kín.",
+      "twist": "Viên ngọc phát ra câu từ của người bạn thân đứng ngay phía sau từ năm ngoái.",
+      "suggestedSetting": "Tiệm tạp hóa hoài cổ nằm lơ lửng giữa ngã tư thành phố giả tưởng về đêm."
     },
     {
       "genre": "science_mystery",
-      "title": "Bầu trời xuất hiện một vạch mã vạch khổng lồ mỗi sáng",
-      "hook": "Ngư dân đang ges lưới trên biển bỗng thấy cả bầu trời quét qua một tia laser đỏ rực từ vạch mã vạch khổng lồ.",
-      "twist": "Cả vùng biển không phải tự nhiên sinh ra, mà nằm trong một giỏ hàng chờ thanh toán của người khổng lồ.",
-      "suggestedSetting": "Làng chài ven biển 3D với mặt nước phản chiếu ánh hoàng kim rực rỡ và bóng tối tím thẫm."
-    },
-    {
-      "genre": "history_weird",
-      "title": "Vương triều từng bắt buộc mọi người phải đi giật lùi",
-      "hook": "Đội quân triều đình tiến vào kinh thành trong tư thế bước ngược về sau với đôi mắt dán chặt vào gót giày.",
-      "twist": "Họ không phải đang chào đón nhà vua, mà đang chạy trốn khỏi những gì sắp xảy ra ở phía sau lưng.",
-      "suggestedSetting": "Đại điện hoàng cung 3D cổ kính với các cột trụ gỗ lớn và ánh nến lung linh huyền ảo."
+      "title": "Mỗi bước chân để lại một bông hoa đếm ngược thời gian",
+      "hook": "Chàng trai chạy thục mạng trên vỉa hè khi những đóa hoa dưới chân lần lượt héo úa thành cát bụi.",
+      "twist": "Càng chạy nhanh cứu thời gian, hoa mọc càng dày và tuổi thọ cạn kiệt nhanh hơn.",
+      "suggestedSetting": "Con đường lát gạch men 3D trong một khu vườn sinh học không trọng lực."
     },
     {
       "genre": "horror",
-      "title": "Cây bút chì tự động vẽ nốt giấc mơ dang dở của bạn",
-      "hook": "Họa sĩ trẻ giật mình tỉnh giấc khi thấy cây bút trên bàn đang tự động phác họa bức tranh kẻ lạ mặt đứng sát giường.",
-      "twist": "Kẻ lạ mặt trong tranh từ từ quay đầu lại và bước ra ngoài không gian giấy vẽ thực tế.",
-      "suggestedSetting": "Căn gác xép chật chội ngập tràn bản vẽ 3D với ánh đèn bàn đơn độc hắt bóng dài."
+      "title": "Chiếc đồng hồ chỉ điểm ngược giấc ngủ của người lạ",
+      "hook": "Nhân vật xoay kim đồng hồ trên tay trái và nghe thấy tiếng thở dốc của ai đó sát bên tai.",
+      "twist": "Kim đồng hồ đang đếm ngược chính số giây còn thức của nhân vật trong ngày hôm nay.",
+      "suggestedSetting": "Căn gác xép u tối có ánh đèn bàn rọi hắt bóng dài đậm chất điện ảnh."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Luật cấm chạm tay vào bất kỳ vật màu đỏ nào sau hoàng hôn",
+      "hook": "Bàn tay nhân vật run rẩy dừng lại ngay sát tách trà đỏ rực đang bốc nghi ngút khói.",
+      "twist": "Vật màu đỏ duy nhất trong phòng chính là chiếc áo khoác anh ta đang mặc trên người.",
+      "suggestedSetting": "Phòng khách tối giản pha lẫn phong cách thiết kế nội thất 3D Bắc Âu."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Vương triều đổi lấy ký ức bằng những chiếc bánh quy vị hoài ",
+      "hook": "Nhà vua ăn một miếng bánh quy và quên ngay lập tức người đứng cạnh mình là ai.",
+      "twist": "Tất cả ký ức bị lãng quên đều được gom lại nướng thành chiếc bánh cho người kế vị ăn.",
+      "suggestedSetting": "Cung điện hoàng gia nguy nga với đèn chùm pha lê phản chiếu ánh sáng rực rỡ."
     }
   ],
   "evolvedLocations": [
@@ -64,6 +64,12 @@
       "theme": "Quán cà phê hầm 3D phong cách vintage thập niên 90 với ánh đèn vàng hắt từ quầy pha chế và bóng tối tím trầm ấm.",
       "genre": "clever_trick",
       "createdAt": "2026-12-21T09:02:38.584Z"
+    },
+    {
+      "name": "auto_classic_mirror_gallery",
+      "theme": "Phòng trưng bày gương cổ điển lấp lánh ánh đèn vàng 3D và bóng đổ tím sâu.",
+      "genre": "rule_bent",
+      "createdAt": "2026-12-23T10:36:19.119Z"
     }
   ],
   "evolvedFeatures": [
@@ -72,6 +78,12 @@
       "file": "src/extensions/custom-fx.tsx",
       "summary": "Hiệu ứng viền khung hình cyberpunk neon glitch kết hợp đường plasma quét ngang động, hoàn toàn không che khuất khuôn mặt nhân vật.",
       "createdAt": "2026-12-21T09:03:26.313Z"
+    },
+    {
+      "name": "violetAuraPulse",
+      "file": "src/extensions/custom-fx.tsx",
+      "summary": "Hiệu ứng vòng sáng năng lượng tím chàm 2.5D xoay quanh vị trí đầu nhân vật với nguyên lý squash and stretch, hoàn toàn không che mặt",
+      "createdAt": "2026-12-23T10:37:07.202Z"
     }
   ],
   "measuredBenchmarks": {

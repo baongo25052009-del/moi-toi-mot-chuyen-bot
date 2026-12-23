@@ -75,4 +75,35 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
       </g>
     );
   },
+  // Auto-evolved 2.5D FX (2026-12-23)
+  violetAuraPulse: ({ age, fps, head, sz, W }) => {
+    const t = age / fps;
+    const x = Math.max(100, Math.min(W - 100, head.x));
+    const y = Math.max(70, head.y - 140 * sz);
+    const stretch = 1.0 + 0.15 * Math.sin(t * 6);
+    const squash = 1.0 - 0.15 * Math.cos(t * 6);
+    const opacity = 0.8 + 0.2 * Math.sin(t * 8);
+    return (
+      <g opacity={opacity}>
+        <ellipse
+          cx={x}
+          cy={y}
+          rx={70 * sz * stretch}
+          ry={22 * sz * squash}
+          fill="none"
+          stroke="#8b5cf6"
+          strokeWidth={6 * sz}
+        />
+        <ellipse
+          cx={x}
+          cy={y}
+          rx={55 * sz * squash}
+          ry={16 * sz * stretch}
+          fill="none"
+          stroke="#c4b5fd"
+          strokeWidth={2.5 * sz}
+        />
+      </g>
+    );
+  },
 };
