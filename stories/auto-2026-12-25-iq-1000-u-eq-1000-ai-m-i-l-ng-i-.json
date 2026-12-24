@@ -1,0 +1,681 @@
+{
+  "title": "IQ 1000 Đấu EQ 1000: Ai Mới Là Người Thắng Trong Cuộc Sống? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#e2e8f0",
+      "outfit": "suit",
+      "hair": "spiky",
+      "hairColor": "#1f2937",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "square",
+      "build": "normal",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Trường học tổ chức giải đấu chấn động gồm ba vòng giữa hai thiên tài đối lập: bạn sở hữu IQ một nghìn tính toán như siêu máy tính.",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "lightning",
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "nghìn",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Đối đầu cô bạn áo vàng sở hữu EQ một nghìn đọc vị lòng người như thần!",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.62,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.56,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "lightning",
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "nghìn",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Vòng một giải mật mã thoát phòng trong năm phút: IQ một nghìn của bạn tính sạch xác suất và mở khóa chỉ trong bốn mươi giây.",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "lightning"
+      ],
+      "beats": [
+        {
+          "at": "tính",
+          "actor": "crush",
+          "pose": "point",
+          "expression": "cool",
+          "sfx": "pop"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Dẫn trước một không đầy thuyết phục!",
+      "bg": "void",
+      "location": "open_world_school_corridor",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.54,
+          "pose": "pointBrain",
+          "expression": "genius",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "lightning"
+      ],
+      "beats": [
+        {
+          "at": "không",
+          "actor": "ban",
+          "expression": "genius"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Vòng hai buộc phải thuyết phục mười người lạ giao chìa khóa vàng trong tay họ mà không dùng tiền!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "lightning",
+        "sparkle"
+      ],
+      "beats": [],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "IQ một nghìn phân tích logic gãy gọn nhưng chẳng ai tin, còn EQ một nghìn chỉ cười lắng nghe ba câu là cả mười người tự nguyện trao hết!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "lightning",
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "logic",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Vòng chung kết đặt hai người vào căn phòng khóa chặt chỉ còn đúng ba phút: mật mã cần cả phương trình bậc năm LẪN cảm xúc đồng cảm để mở hai ổ khóa đối diện nhau cùng một giây!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "cyberpunk",
+      "grade": "neon",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "crossed",
+          "expression": "scheming",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "phương",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Bạn nhận ra không ai thắng nổi một mình!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "lightning",
+        "shockwave"
+      ],
+      "beats": [],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn đọc đáp án phương trình còn cô ấy đọc nhịp tâm lý chiếc máy — hai bàn tay vặn khóa khớp đúng tích tắc cuối cùng!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.64,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.56,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "lightning",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "ấy",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cánh cửa bật mở trong pháo giấy rực rỡ: IQ giúp bạn giải bài toán khó, còn EQ giúp bạn không đi một mình!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "còn",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Bạn thuộc phe IQ 1000 (A) hay EQ 1000 (B)? Tranh luận bên dưới nhé!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.58,
+          "pose": "chinSmug",
+          "expression": "smug",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "crush",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "EQ",
+          "actor": "ban",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
