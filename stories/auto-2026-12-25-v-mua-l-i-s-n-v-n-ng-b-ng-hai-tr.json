@@ -1,0 +1,804 @@
+{
+  "title": "Vụ Mua Lại Sân Vận Động Bằng Hai Trăm Con Gà Trống #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "curious",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "seriesTag": "Chuyện Thật Kỳ Dị",
+  "characterStyle": "bean2d",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#2563eb",
+      "outfit": "vest",
+      "hair": "spiky",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "ongchu": {
+      "name": "Ông Ba",
+      "color": "#0f766e",
+      "outfit": "suit",
+      "hair": "old",
+      "hairColor": "#cbd5e1",
+      "hat": "bowler",
+      "hatColor": "#334155",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": true,
+      "beard": false,
+      "glasses": "none",
+      "build": "big",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa góc phố đông đúc, Nam mang theo một chiếc giỏ lớn chứa đầy gà trống.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "basket_prop",
+          "type": "crate",
+          "x": 0.65,
+          "z": 0.5,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "dust",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "mang",
+          "actor": "nam",
+          "pose": "carryPole",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "đông",
+          "contactAt": "đúc",
+          "endAt": "lớn"
+        }
+      ]
+    },
+    {
+      "say": "Mục tiêu của anh ta không phải đi chợ, mà là sân vận động thành phố.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.52,
+          "pose": "point",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "mục",
+          "actor": "nam",
+          "pose": "pointUp",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Hợp đồng ghi rõ sân vận động sẽ đổi lấy đúng hai trăm con gà trống.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "neutral",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "contract_paper",
+          "type": "invitation_card_3d",
+          "x": 0.62,
+          "z": 0.5,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "ghi",
+          "actor": "nam",
+          "pose": "holdUp",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pickUp",
+          "target": "contract_paper",
+          "hand": "right",
+          "at": "hợp",
+          "contactAt": "đồng",
+          "endAt": "động"
+        }
+      ]
+    },
+    {
+      "say": "Ban quản lý sân sững sờ khi nhìn thấy số lượng gia cầm quá lớn.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ongchu",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "crossed",
+          "expression": "shocked",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "basket_prop",
+          "type": "crate",
+          "x": 0.35,
+          "z": 0.5,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ongchu",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "sững",
+          "actor": "ongchu",
+          "pose": "slapForehead",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Tuy nhiên luật lệ thành phố thời điểm đó không cấm việc trao đổi này.",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ongchu",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "suspicious",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_desk",
+          "type": "table",
+          "x": 0.72,
+          "z": 0.45,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "ongchu",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "luật",
+          "actor": "ongchu",
+          "pose": "shrug",
+          "expression": "neutral"
+        }
+      ],
+      "sfx": [
+        "stamp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Nam bước đến bàn làm việc và đặt từng con gà lên góc phòng.",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.36,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongchu",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_desk",
+          "type": "table",
+          "x": 0.52,
+          "z": 0.3,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "bước",
+          "actor": "nam",
+          "pose": "placeUp",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "bước",
+          "contactAt": "đến",
+          "endAt": "việc"
+        }
+      ]
+    },
+    {
+      "say": "Tiếng gà gáy vang rền khắp sảnh chính khiến mọi người bật cười.",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.38,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "laugh",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongchu",
+          "x": 0.62,
+          "z": 0.5,
+          "pose": "facepalm",
+          "expression": "shocked",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ongchu",
+      "camera": "craneUp",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "vang",
+          "actor": "ongchu",
+          "pose": "shiver",
+          "expression": "sweatSmile"
+        }
+      ],
+      "sfx": [
+        "bark"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Nhưng khoan, điều điên rồ nhất là chính quyền không thể từ chối.",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "pointUp",
+          "expression": "smug",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "khoan",
+          "actor": "nam",
+          "pose": "crossed"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Bản hợp đồng ký kết chính thức được trao tận tay người quản lý.",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "handOver",
+          "expression": "grin",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongchu",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "receive",
+          "expression": "determined",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "contract_paper",
+          "type": "invitation_card_3d",
+          "x": 0.5,
+          "z": 0.5,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "ký",
+          "actor": "nam",
+          "pose": "handOver",
+          "expression": "smug"
+        },
+        {
+          "at": "trao",
+          "actor": "ongchu",
+          "pose": "receiveItem",
+          "expression": "sad"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "handOver",
+          "target": "contract_paper",
+          "triggerTarget": "actor:ongchu",
+          "hand": "right",
+          "at": "trao",
+          "contactAt": "tận",
+          "endAt": "lý",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Chỉ bằng hai trăm con gà, Nam đã sở hữu một sân vận động khổng lồ.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "golden",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.48,
+          "pose": "hero",
+          "expression": "laugh",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "nam",
+      "camera": "craneDown",
+      "camAngle": "eye",
+      "lens": "ultraWide",
+      "fx": [
+        "bokeh",
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "sở",
+          "actor": "nam",
+          "pose": "point",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut"
+    },
+    {
+      "say": "Và rồi, điều bất ngờ xảy ra ngay giây phút tiếp nhận bàn giao.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ongchu",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ongchu",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [
+        "embers"
+      ],
+      "beats": [
+        {
+          "at": "bất",
+          "actor": "ongchu",
+          "pose": "jawDrop",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [
+        "bell"
+      ],
+      "transition": "cut",
+      "silenceDrop": true
+    },
+    {
+      "say": "Toàn bộ số gà ấy đều là gà trống không hề có một con gà mái nào.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongchu",
+          "x": 0.7,
+          "z": 0.5,
+          "pose": "cower",
+          "expression": "dead",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "basket_prop",
+          "type": "crate",
+          "x": 0.3,
+          "z": 0.3,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "trống",
+          "actor": "nam",
+          "pose": "laughBelly",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "bark"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Chẳng ai hiểu anh ta dùng sân vận động này để làm gì nữa cả.",
+      "bg": "void",
+      "location": "stadium",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shrug",
+          "expression": "smirk",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "dust",
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "hiểu",
+          "actor": "nam",
+          "pose": "think",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut"
+    }
+  ]
+}
