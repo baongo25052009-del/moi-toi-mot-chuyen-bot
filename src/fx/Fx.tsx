@@ -168,7 +168,7 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       const pts = Array.from({ length: 9 }).map((_, i) => `${W * 0.6 + (R(i + 11) - 0.5) * 300},${i * 140 - 100}`);
       return svg(
         <g>
-          <rect width={W} height={H} fill="#e8f0ff" opacity={on ? 0.45 : 0} />
+          <rect width={W} height={H} fill="#e8f0ff" opacity={on ? 0.28 : 0} />
           {on && <polyline points={pts.join(" ")} fill="none" stroke="#fff" strokeWidth={14} strokeLinejoin="bevel" />}
         </g>,
       );

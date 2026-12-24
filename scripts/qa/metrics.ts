@@ -8,6 +8,30 @@ const DEAD = 1; // a second whose picture changes less than this many percent is
 const STILL = 0.15; // a frame that differs from the one before it by less than this is "frozen"
 const SOFT = 0.5; // a frame less than this sharp against the frames around it is "soft" (blurred)
 const FLASH = 12; // ...unless it is this much brighter than the pictures on both sides of it, or darker than both (of 255): a flash, a fade
+const FLASH_CLIFF = FLASH * 2.5; // single-frame step >= 30 luma confirms a hard flash overlay switching on/off on a bright↔dark cut
+
+/** True when frame `i` is a flash/fade rather than a blurred frame (also catches flashes landing right on a bright↔dark cut). */
+export function isFlashFrame(luma: number[], i: number, lb: number, la: number): boolean {
+  const v = luma[i];
+  if (v > Math.max(lb, la) + FLASH || v < Math.min(lb, la) - FLASH) return true;
+  // Flash on the start of a darker/brighter shot after a cut: luma diverges from `la` AND drops/jumps abruptly within 5 frames
+  const postEnd = Math.min(luma.length - 1, i + 5);
+  if (v > la + FLASH) {
+    for (let k = i; k < postEnd; k++) if (luma[k] - luma[k + 1] >= FLASH_CLIFF) return true;
+  }
+  if (v < la - FLASH) {
+    for (let k = i; k < postEnd; k++) if (luma[k + 1] - luma[k] >= FLASH_CLIFF) return true;
+  }
+  // Symmetric: flash on the tail of a shot right before a cut
+  const preStart = Math.max(0, i - 5);
+  if (v > lb + FLASH) {
+    for (let k = i; k > preStart; k--) if (luma[k] - luma[k - 1] >= FLASH_CLIFF) return true;
+  }
+  if (v < lb - FLASH) {
+    for (let k = i; k > preStart; k--) if (luma[k - 1] - luma[k] >= FLASH_CLIFF) return true;
+  }
+  return false;
+}
 
 export type VideoMetrics = {
   duration: number;
@@ -137,7 +161,7 @@ export const measureVideo = async (file: string): Promise<VideoMetrics> => {
     const ref = Math.min(median(before), median(after));
     if (ref <= 0.5) continue; // a picture with nothing in it (a fade from black) has no sharpness to lose
     const lb = median(luma.slice(b0, b1)), la = median(luma.slice(a0, a1));
-    if (luma[i] > Math.max(lb, la) + FLASH || luma[i] < Math.min(lb, la) - FLASH) continue; // a flash or a fade, not a blur
+    if (isFlashFrame(luma, i, lb, la)) continue; // a flash or a fade (including flash right on a bright↔dark cut), not a blur
     const ratio = sharp[i] / ref;
     dip = Math.min(dip, ratio);
     if (ratio < SOFT) soft.push(i);

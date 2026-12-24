@@ -240,3 +240,27 @@ test("v28.2 daily 2-video golden-hour scheduler: 11:15 & 20:30 VN, horror prefer
   });
   assert.equal(gQuotaDone.should_run, "false");
 });
+
+test("v28.3 QA flash-on-cut false-positive guard & fallback episode rotation", async () => {
+  const { isFlashFrame } = await import("../scripts/qa/metrics");
+  const { listFallbackCandidates } = await import("../scripts/autopilot/zero-cost-agent");
+
+  // Real CI run #51535797577 lightning flash landing on bright (173.4) -> dark (105.2) cut:
+  const lumaFlash = [173.4, 176.1, 165.2, 166.8, 166.7, 102.6, 103.8, 104.7];
+  assert.equal(isFlashFrame(lumaFlash, 2, 173.4, 105.2), true, "lightning flash on cut must be classified as flash, not blur");
+  assert.equal(isFlashFrame(lumaFlash, 3, 173.4, 105.2), true);
+
+  // Genuine mid-scene blurred frame (steady luma) must still be caught!
+  const lumaSteady = [105, 105, 104, 105, 105, 106, 105, 105];
+  assert.equal(isFlashFrame(lumaSteady, 3, 105, 105), false, "real steady-luma blur must NOT be skipped");
+
+  // Smooth cross-fade (gradual steps of 14 luma) must still be caught if blurred!
+  const lumaCrossfade = [173, 160, 146, 132, 118, 105, 105, 105];
+  assert.equal(isFlashFrame(lumaCrossfade, 2, 173, 105), false, "smooth cross-fade must NOT be treated as a flash");
+
+  // Fallback rotation avoids sticking on the same episode across consecutive CI runs
+  const r0 = listFallbackCandidates("history_weird", { entries: [] }, 0);
+  const r1 = listFallbackCandidates("history_weird", { entries: [] }, 1);
+  assert.notEqual(r0[0].id, r1[0].id, "different GITHUB_RUN_NUMBER seeds must rotate fallback candidate");
+});
+

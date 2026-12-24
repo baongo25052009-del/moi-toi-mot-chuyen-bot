@@ -2300,7 +2300,7 @@ export function extractOwnerComment(raw: unknown, genre: Genre): string {
   return defaultOwnerCommentForGenre(genre);
 }
 
-export function listFallbackCandidates(genre: Genre, history: PublishedHistory): ScriptEpisode[] {
+export function listFallbackCandidates(genre: Genre, history: PublishedHistory, rotateSeed = 0): ScriptEpisode[] {
   const usedIds = new Set(history.entries.map((e) => e.episodeId).filter(Boolean));
   const nonCrush = ALL_100_EPISODES.filter((ep) => {
     if (ep.cat === 2 || ep.cat === 3 || usedIds.has(ep.id)) return false;
@@ -2325,8 +2325,13 @@ export function listFallbackCandidates(genre: Genre, history: PublishedHistory):
     if (genre === "clever_trick" || genre === "history_weird" || genre === "rule_bent") return ep.cat === 6 || ep.cat === 10 || ep.cat === 4;
     return ep.cat === 4 || ep.cat === 6 || ep.cat === 10 || ep.cat === 1;
   };
-  const preferred = nonCrush.filter(matchesGenre);
-  const others = nonCrush.filter((ep) => !matchesGenre(ep));
+  const rotate = (list: ScriptEpisode[]) => {
+    if (list.length <= 1 || !rotateSeed) return list;
+    const k = ((Math.trunc(rotateSeed) % list.length) + list.length) % list.length;
+    return [...list.slice(k), ...list.slice(0, k)];
+  };
+  const preferred = rotate(nonCrush.filter(matchesGenre));
+  const others = rotate(nonCrush.filter((ep) => !matchesGenre(ep)));
   return [...preferred, ...others];
 }
 
@@ -2630,7 +2635,8 @@ async function generateVerifiedStory(
     console.log("ℹ️ Chưa cấu hình GEMINI_API_KEY / GROQ_API_KEY -> dùng chế độ 0-API từ kho script-bank-100 (lọc sạch crush, tách nhịp nhanh 10-12 cảnh).");
   }
 
-  const candidates = listFallbackCandidates(genre, history);
+  const rotateSeed = Number(process.env.GITHUB_RUN_NUMBER) || 0;
+  const candidates = listFallbackCandidates(genre, history, rotateSeed);
   const failures: string[] = [];
   for (const ep of candidates) {
     const story = buildFallbackShortFromBank(ep);

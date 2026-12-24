@@ -76,11 +76,14 @@ ffmpeg_bin = sys.argv[3]
 
 NUM_MAP = {
   "0":"không","1":"một","2":"hai","3":"ba","4":"bốn","5":"năm","6":"sáu","7":"bảy","8":"tám","9":"chín","10":"mười",
-  "100":"trăm","24h":"hai mươi bốn giờ","15":"mười lăm","30":"ba mươi","20":"hai mươi"
+  "100":"trăm","24h":"hai mươi bốn giờ","15":"mười lăm","20":"hai mươi","30":"ba mươi",
+  "40":"bốn mươi","50":"năm mươi","60":"sáu mươi","70":"bảy mươi","80":"tám mươi","90":"chín mươi",
+  "1000":"một nghìn"
 }
 def norm_words(s):
     s = unicodedata.normalize("NFC", s.lower())
     s = re.sub(r"(?<!\\w)100%", " trăm phần trăm ", s)
+    s = re.sub(r"(?<!\\w)1[.,]000(?!\\w)", " một nghìn ", s)
     s = re.sub(r"(?<!\\w)10[.,]000(?!\\w)", " mười nghìn ", s)
     s = re.sub(r"(?<!\\w)20[.,]000(?!\\w)", " hai mươi nghìn ", s)
     s = re.sub(r"(?<!\\w)50[.,]000(?!\\w)", " năm mươi nghìn ", s)
