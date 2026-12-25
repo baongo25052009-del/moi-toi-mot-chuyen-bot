@@ -706,34 +706,48 @@ export const Character: React.FC<CharacterProps> = (p) => {
 
   // ---------------- face timing & colors ----------------
   const blinkPeriod = 96 + Math.floor(seed * 50);
-  const blink = walking <= 1.2 && (frame + Math.floor(seed * 200)) % blinkPeriod < 4;
+  // v30 Blink-masked expression swap: snappy 2-frame lid shut right on expression change so swaps feel hand-animated
+  const autoExprBlink = p.exprAge !== undefined && p.exprAge >= 0 && p.exprAge < 2;
+  const blink = autoExprBlink || (walking <= 1.2 && (frame + Math.floor(seed * 200)) % blinkPeriod < 4);
   const talk = p.talking
     ? clamp(0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 6.5 + seed * 5) * Math.sin(t * 2 * Math.PI * 1.7 + 1) + 0.25 * Math.sin(t * 31))
     : 0;
-  const pop = p.exprAge !== undefined && p.exprAge < 8 ? 1 + 0.07 * Math.sin((p.exprAge / 8) * Math.PI) : 1;
+  const pop = p.exprAge !== undefined && p.exprAge < 8 ? 1 + 0.08 * Math.sin((p.exprAge / 8) * Math.PI) : 1;
 
   const light = p.light ?? { side: -0.6, color: "#fff4dc", strength: 0.5 };
   const lightSide = light.side * mirror;
   const litDir = lightSide < 0 ? -1 : 1;
   const hi = shade(base, 0.22), lo = shade(base, -0.26);
-  // v29 Ricks Clips luminous warm ivory-peach skin (bright & readable at phone size, never flat chalk or muddy tan!)
+  // v29/v30 Luminous warm ivory-peach skin (bright & readable at phone size, never flat chalk or muddy tan!)
   const skin = ch.skin === "#ffffff" ? "#fff0e0" : ch.skin;
-  const headShadow = mix(skin, "#c97468", 0.30);
+  const headShadow = mix(skin, "#c97468", 0.28);
   const red = p.expression === "furious" ? 0.48 : p.expression === "angry" ? 0.14 : 0;
-  const irisHex = ch.outfit === "jacket" || ch.color.startsWith("#1") || ch.color.startsWith("#2") ? "#275464" : "#6c3e20";
-  const isFormalOutfit = ch.outfit === "suit" || ch.outfit === "uniform" || ch.outfit === "labcoat" || ch.outfit === "vest";
+  const irisHex = ch.outfit === "jacket" || ch.outfit === "zipJacket" || ch.color.startsWith("#1") || ch.color.startsWith("#2") ? "#275464" : "#6c3e20";
+  const isFormalOutfit =
+    ch.outfit === "suit" || ch.outfit === "uniform" || ch.outfit === "labcoat" ||
+    ch.outfit === "vest" || ch.outfit === "trenchCoat" || ch.outfit === "cardigan" ||
+    ch.outfit === "aoDai" || ch.outfit === "royalRobe";
   const pantsCol =
     ch.outfit === "suit"
       ? shade(base, -0.34)
-      : ch.outfit === "uniform"
-        ? "#1e273c"
-        : ch.outfit === "hoodie" || ch.outfit === "tshirt" || ch.outfit === "jacket"
-          ? "#2a3548"
-          : "#2b3240";
-  const shoeCol = isFormalOutfit ? "#2b201c" : ch.outfit === "hoodie" ? shade(base, -0.14) : "#382a26";
+      : ch.outfit === "royalRobe"
+        ? "#3a1b24"
+        : ch.outfit === "aoDai"
+          ? "#f7f3ea"
+          : ch.outfit === "uniform"
+            ? "#1e273c"
+            : ch.outfit === "hoodie" || ch.outfit === "tshirt" || ch.outfit === "jacket" || ch.outfit === "stripedTee" || ch.outfit === "zipJacket"
+              ? "#242c3e"
+              : "#2b3240";
+  const shoeCol = isFormalOutfit ? "#2b201c" : ch.outfit === "hoodie" || ch.outfit === "zipJacket" ? shade(base, -0.14) : "#382a26";
 
-  const SW = 3.8; // v28 sleek studio illustration outline (crisp, never chunky 6px cartoon blob!)
-  const flare = ch.outfit === "dress" || ch.outfit === "robe" ? 0.16 : 0;
+  const SW = 4.1; // v30 crisp inked cartoon-cinema contour (reads cleanly on mobile Shorts)
+  const flare =
+    ch.outfit === "dress" || ch.outfit === "robe" || ch.outfit === "aoDai" || ch.outfit === "royalRobe"
+      ? 0.17
+      : ch.outfit === "trenchCoat"
+        ? 0.12
+        : 0;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
   // ---------------- Shaded Clothed Sleeves + Tailored Cuffs + Expressive Hands ----------------
@@ -917,18 +931,18 @@ export const Character: React.FC<CharacterProps> = (p) => {
         {/* v29 Ricks Clips fixed glossy highlight ("THE SHINE") so every face gleams cleanly at phone size */}
         <ellipse cx={-litDir * 28} cy={-38} rx={12.5} ry={5.4} transform={`rotate(${-litDir * 26} ${-litDir * 28} -38)`} fill="#ffffff" opacity={0.78} />
         <ellipse cx={-litDir * 39} cy={-26} rx={3.6} ry={2.4} transform={`rotate(${-litDir * 26} ${-litDir * 39} -26)`} fill="#ffffff" opacity={0.68} />
-        {/* Warm sculpted cheek & jawline shadow plane */}
+        {/* v30 Cool violet-lavender cheek & jawline shadow plane for tactile 3D dome pop */}
         <path
           d={
             litDir < 0
               ? "M 22 -74 C 46 -26 42 28 6 74 L 68 74 L 68 -74 Z"
               : "M -22 -74 C -46 -26 -42 28 -6 74 L -68 74 L -68 -74 Z"
           }
-          fill={mix(headShadow, "#7a4a5e", 0.24)}
-          opacity={0.28}
+          fill={mix(headShadow, "#6c64a8", 0.38)}
+          opacity={0.24}
         />
-        {/* Subtle under-chin shadow rim */}
-        <path d="M -26 50 Q 0 68 26 50 L 32 70 L -32 70 Z" fill={headShadow} opacity={0.26} />
+        {/* Subtle under-chin cool shadow rim */}
+        <path d="M -28 49 Q 0 68 28 49 L 34 70 L -34 70 Z" fill={mix(headShadow, "#645ea0", 0.34)} opacity={0.24} />
       </g>
       <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 
@@ -940,10 +954,19 @@ export const Character: React.FC<CharacterProps> = (p) => {
           p.pose === "sneak" ||
           p.pose === "shiver" ||
           p.pose === "inspect";
+        const isShockLead =
+          p.exprAge !== undefined && p.exprAge < 4 &&
+          (p.expression === "surprised" || p.expression === "shocked" || p.expression === "scared" || p.expression === "terrified" || p.expression === "angry");
         const saccPhase = Math.floor((t * (isAlert ? 1.35 : 0.65)) + seed * 11);
         const saccRaw = Math.sin(saccPhase * 12.9898 + seed * 78.233) * 43758.5453;
         const saccNorm = (saccRaw - Math.floor(saccRaw)) * 2 - 1;
-        const autoGazeX = isAlert ? saccNorm * 0.65 : p.talking ? saccNorm * 0.25 : saccNorm * 0.30;
+        const autoGazeX = isShockLead
+          ? (look >= 0 ? 0.72 : -0.72)
+          : isAlert
+            ? saccNorm * 0.65
+            : p.talking
+              ? saccNorm * 0.25
+              : saccNorm * 0.30;
         const autoGazeY = p.pose === "think" ? 0.45 : p.pose === "examineFloor" || p.pose === "crouchPick" ? -0.55 : 0;
         const baseOverride =
           p.faceOverride ??
@@ -1383,6 +1406,120 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
           </text>
         </g>
       );
+    case "stripedTee": {
+      const stripeCol = ch.accentColor ?? "#f8f6f0";
+      return (
+        <g>
+          {/* Crisp bold horizontal Breton stripes for instant mobile-screen readability */}
+          {Array.from({ length: 7 }).map((_, i) => (
+            <rect key={i} x={-w} y={yT + 14 + i * (h / 7.2)} width={w * 2} height={h / 14.5} fill={stripeCol} opacity={0.95} />
+          ))}
+          {/* Clean folded polo collar & stitched placket */}
+          <path d={`M -24 ${yT - 2} L -14 ${yT + 20} L 0 ${yT + 10} Z`} fill="#e9ecf2" {...S} strokeWidth={2.2} />
+          <path d={`M 24 ${yT - 2} L 14 ${yT + 20} L 0 ${yT + 10} Z`} fill="#dde2ec" {...S} strokeWidth={2.2} />
+          <rect x={-5} y={yT + 10} width={10} height={24} rx={2} fill="#e9ecf2" {...S} strokeWidth={1.8} />
+          <circle cx={0} cy={yT + 24} r={2.4} fill={INK} />
+          {/* Dark denim-style hem band */}
+          <rect x={-w} y={yB - 14} width={w * 2} height={18} fill={shade(c, -0.45)} stroke={INK} strokeWidth={2.2} />
+        </g>
+      );
+    }
+    case "trenchCoat": {
+      const scarfCol = ch.accentColor ?? "#e8ae36";
+      return (
+        <g>
+          {/* Center tailored seam & double-breasted polished brass buttons */}
+          <line x1={0} y1={yT + 18} x2={0} y2={yB + 10} stroke={INK} strokeWidth={2.6} />
+          {[0.36, 0.52, 0.68].map((f) => (
+            <g key={f}>
+              <circle cx={-12} cy={yT + h * f} r={4.0} fill="#f2d694" stroke={INK} strokeWidth={2.0} />
+              <circle cx={12} cy={yT + h * f} r={4.0} fill="#f2d694" stroke={INK} strokeWidth={2.0} />
+            </g>
+          ))}
+          {/* Two clean horizontal welt pockets */}
+          <rect x={-w * 0.42} y={yT + h * 0.56} width={w * 0.24} height={6} rx={2} fill={cLo} stroke={INK} strokeWidth={2.0} />
+          <rect x={w * 0.18} y={yT + h * 0.56} width={w * 0.24} height={6} rx={2} fill={cLo} stroke={INK} strokeWidth={2.0} />
+          {/* Signature warm cozy scarf draped neatly down one side */}
+          <path d={`M -34 ${yT - 2} Q 0 ${yT + 22} 34 ${yT - 2} L 28 ${yT + 16} Q 0 ${yT + 30} -28 ${yT + 16} Z`} fill={scarfCol} {...S} />
+          <path d={`M -20 ${yT + 16} L -26 ${yT + 66} L -10 ${yT + 64} L -6 ${yT + 18} Z`} fill={shade(scarfCol, -0.08)} {...S} strokeWidth={2.4} />
+          <line x1={-22} y1={yT + 56} x2={-12} y2={yT + 56} stroke={shade(scarfCol, -0.32)} strokeWidth={2.2} />
+        </g>
+      );
+    }
+    case "cardigan": {
+      const bowCol = ch.bowtie ?? ch.accentColor ?? "#b8322c";
+      return (
+        <g>
+          {/* Vertical woven rib texture */}
+          {[-0.36, -0.24, -0.12, 0.12, 0.24, 0.36].map((f) => (
+            <line key={f} x1={w * f} y1={yT + 4} x2={w * f} y2={yB - 10} stroke={cLo} strokeWidth={2.0} opacity={0.42} />
+          ))}
+          {/* Crisp white dress shirt V-insert under cardigan */}
+          <path d={`M -20 ${yT - 4} L 0 ${yT + h * 0.44} L 20 ${yT - 4} Z`} fill="#fbfaf5" {...S} />
+          <Bowtie x={0} y={yT + 12} color={bowCol} small />
+          <line x1={0} y1={yT + h * 0.44} x2={0} y2={yB + 8} stroke={INK} strokeWidth={2.6} />
+          {[0.52, 0.65, 0.78].map((f) => (
+            <circle key={f} cx={5} cy={yT + h * f} r={3.8} fill="#5c3a22" stroke={INK} strokeWidth={1.8} />
+          ))}
+          <rect x={-w} y={yB - 14} width={w * 2} height={18} fill={shade(c, -0.40)} stroke={INK} strokeWidth={2.2} />
+        </g>
+      );
+    }
+    case "zipJacket": {
+      const accent = ch.accentColor ?? "#f2782e";
+      return (
+        <g>
+          {/* Inner cream tee peeking at V-neck */}
+          <path d={`M -16 ${yT - 2} L 0 ${yT + 30} L 16 ${yT - 2} Z`} fill="#f5f3ee" {...S} strokeWidth={2.2} />
+          {/* Full metallic center zipper + bright zip pull */}
+          <line x1={0} y1={yT + 28} x2={0} y2={yB - 8} stroke="#2a2430" strokeWidth={4.2} />
+          <line x1={0} y1={yT + 28} x2={0} y2={yB - 8} stroke="#dce2ec" strokeWidth={2.0} strokeDasharray="3 3" />
+          <rect x={-4} y={yT + 26} width={8} height={12} rx={2.5} fill={accent} stroke={INK} strokeWidth={1.8} />
+          {/* Sporty chest stripe badge & diagonal hand pockets */}
+          <path d={`M ${w * 0.14} ${yT + h * 0.30} L ${w * 0.34} ${yT + h * 0.30} L ${w * 0.34} ${yT + h * 0.40}`} fill="none" stroke={accent} strokeWidth={4.0} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`M -${w * 0.36} ${yT + h * 0.54} L -${w * 0.20} ${yT + h * 0.78} M ${w * 0.36} ${yT + h * 0.54} L ${w * 0.20} ${yT + h * 0.78}`} stroke={INK} strokeWidth={3.0} strokeLinecap="round" />
+          <rect x={-w} y={yB - 15} width={w * 2} height={18} fill={cLo} stroke={INK} strokeWidth={2.4} />
+        </g>
+      );
+    }
+    case "aoDai": {
+      const trim = ch.accentColor ?? "#f6d155";
+      return (
+        <g>
+          {/* High standing Vietnamese Mandarin collar (cổ đứng áo dài) */}
+          <path d={`M -20 ${yT - 6} Q 0 ${yT + 6} 20 ${yT - 6} L 22 ${yT + 12} Q 0 ${yT + 22} -22 ${yT + 12} Z`} fill={cHi} {...S} />
+          <path d={`M -16 ${yT + 4} Q 0 ${yT + 12} 16 ${yT + 4}`} fill="none" stroke={trim} strokeWidth={2.2} />
+          {/* Diagonal side-button brocade seam (tà cài khuy chéo) */}
+          <path d={`M 18 ${yT + 12} Q 34 ${yT + 26} 36 ${yT + h * 0.52}`} fill="none" stroke={trim} strokeWidth={3.4} strokeLinecap="round" />
+          {[0.20, 0.32, 0.44].map((f) => (
+            <circle key={f} cx={33} cy={yT + h * f} r={2.8} fill={trim} stroke={INK} strokeWidth={1.4} />
+          ))}
+          {/* Delicate golden lotus motif on chest & graceful split panel hem */}
+          <path d={`M -10 ${yT + h * 0.36} Q 0 ${yT + h * 0.24} 10 ${yT + h * 0.36} Q 0 ${yT + h * 0.44} -10 ${yT + h * 0.36} Z`} fill={trim} stroke={INK} strokeWidth={1.6} opacity={0.9} />
+          <path d={`M -16 ${yT + h * 0.38} Q -6 ${yT + h * 0.34} 0 ${yT + h * 0.40} Q 6 ${yT + h * 0.34} 16 ${yT + h * 0.38}`} fill="none" stroke={trim} strokeWidth={2.4} strokeLinecap="round" />
+          <line x1={-w} y1={yB - 8} x2={w} y2={yB - 8} stroke={trim} strokeWidth={3.6} />
+        </g>
+      );
+    }
+    case "royalRobe": {
+      const gold = ch.accentColor ?? "#f6c940";
+      return (
+        <g>
+          {/* Imperial crossed-lapel robe (hoàng bào vạt chéo) with wide golden brocade border */}
+          <path d={`M -26 ${yT - 4} L 28 ${yT + h * 0.62} L 14 ${yT + h * 0.66} L -36 ${yT + 8} Z`} fill={gold} {...S} />
+          <path d={`M 26 ${yT - 4} L -4 ${yT + h * 0.32} L 8 ${yT + h * 0.38} L 34 ${yT + 6} Z`} fill={shade(gold, -0.14)} {...S} />
+          {/* Golden dragon-cloud chest medallion */}
+          <circle cx={0} cy={yT + h * 0.40} r={14} fill={gold} stroke={INK} strokeWidth={2.4} />
+          <circle cx={0} cy={yT + h * 0.40} r={7.5} fill={c} stroke={INK} strokeWidth={1.8} />
+          {/* Ornate jade-buckled imperial waist belt */}
+          <rect x={-w} y={yT + h * 0.56} width={w * 2} height={15} fill="#5e1b18" stroke={INK} strokeWidth={2.6} />
+          <rect x={-14} y={yT + h * 0.54} width={28} height={19} rx={4} fill={gold} stroke={INK} strokeWidth={2.4} />
+          <rect x={-7} y={yT + h * 0.57} width={14} height={13} rx={2.5} fill="#2bb58a" stroke={INK} strokeWidth={1.8} />
+          {/* Gold embroidered bottom wave trim */}
+          <rect x={-w} y={yB - 14} width={w * 2} height={14} fill={gold} stroke={INK} strokeWidth={2.2} />
+        </g>
+      );
+    }
   }
   return null;
 };
@@ -1422,8 +1559,24 @@ const Badge: React.FC<{ yT: number; w: number }> = ({ yT, w }) => (
   </g>
 );
 
-const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses"; look: number; tilt?: number }> = ({ kind, look, tilt = 0 }) => {
+const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses" | "sportShades"; look: number; tilt?: number }> = ({ kind, look, tilt = 0 }) => {
   const ox = look * 13;
+  if (kind === "sportShades") {
+    return (
+      <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined}>
+        {/* Sleek wrap-around glossy sport visor shades */}
+        <path
+          d={`M ${ox - 47} -10 Q ${ox} -16 ${ox + 47} -10 L ${ox + 43} 10 Q ${ox + 22} 22 ${ox + 5} 10 Q ${ox} 6 ${ox - 5} 10 Q ${ox - 22} 22 ${ox - 43} 10 Z`}
+          fill="#182034"
+          stroke={INK}
+          strokeWidth={3.4}
+          strokeLinejoin="round"
+        />
+        <path d={`M ${ox - 38} -5 Q ${ox} -10 ${ox + 38} -5`} stroke="#7ec8ff" strokeWidth={3.6} fill="none" strokeLinecap="round" opacity={0.62} />
+        <path d={`M ${ox - 28} -6 L ${ox - 12} 10 M ${ox + 12} -6 L ${ox + 28} 10`} stroke="#ffffff" strokeWidth={3.2} strokeLinecap="round" opacity={0.55} />
+      </g>
+    );
+  }
   if (kind === "sunglasses")
     return (
       <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined}>

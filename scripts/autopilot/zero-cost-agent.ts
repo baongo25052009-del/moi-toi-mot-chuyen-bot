@@ -1083,6 +1083,108 @@ export function alignShotActionToNarration(s: Record<string, unknown>, lib: Load
   }
 }
 
+const IN_WORLD_VI_PHRASES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bTOP\s+SECRET\b/gi, "TUYỆT MẬT"],
+  [/\bDO\s+NOT\s+ENTER\b/gi, "CẤM VÀO"],
+  [/\bNO\s+ENTRY\b/gi, "CẤM VÀO"],
+  [/\bKEEP\s+OUT\b/gi, "CẤM VÀO"],
+  [/\bDO\s+NOT\s+TOUCH\b/gi, "CẤM CHẠM"],
+  [/\bDON['’]?T\s+TOUCH\b/gi, "CẤM CHẠM"],
+  [/\bDO\s+NOT\s+PRESS\b/gi, "ĐỪNG BẤM"],
+  [/\bDON['’]?T\s+PRESS\b/gi, "ĐỪNG BẤM"],
+  [/\bEMERGENCY\s+EXIT\b/gi, "LỐI THOÁT HIỂM"],
+  [/\bACCESS\s+DENIED\b/gi, "TỪ CHỐI TRUY CẬP"],
+  [/\bACCESS\s+GRANTED\b/gi, "CHO PHÉP TRUY CẬP"],
+  [/\bBREAKING\s+NEWS\b/gi, "TIN NÓNG"],
+  [/\bMINI\s+MART\b/gi, "TẠP HÓA"],
+  [/\bCARD\s+ROOM\b/gi, "PHÒNG BÀI"],
+  [/\bGAME\s+OVER\b/gi, "THUA CUỘC"],
+  [/\bVIP\s+ONLY\b/gi, "CHỈ DÀNH CHO VIP"],
+  [/\bSTAFF\s+ONLY\b/gi, "CHỈ NHÂN VIÊN"],
+  [/\bSOLD\s+OUT\b/gi, "HẾT HÀNG"],
+  [/\bNO\s+PARKING\b/gi, "CẤM ĐỖ XE"],
+  [/\bFOR\s+SALE\b/gi, "CẦN BÁN"],
+  [/\bFREE\s+WIFI\b/gi, "WIFI MIỄN PHÍ"],
+  [/\bRED\s+BUTTON\b/gi, "NÚT ĐỎ"],
+  [/\bPRESS\s+ME\b/gi, "BẤM VÀO ĐÂY"],
+  [/\bWARNING\b/gi, "CẢNH BÁO"],
+  [/\bDANGER\b/gi, "NGUY HIỂM"],
+  [/\bCAUTION\b/gi, "CHÚ Ý"],
+  [/\bFINISH\b/gi, "VỀ ĐÍCH"],
+  [/\bSTART\b/gi, "XUẤT PHÁT"],
+  [/\bSTOP\b/gi, "DỪNG"],
+  [/\bEXIT\b/gi, "LỐI RA"],
+  [/\bOPEN\b/gi, "MỞ CỬA"],
+  [/\bCLOSED\b/gi, "ĐÓNG CỬA"],
+  [/\bPOLICE\b/gi, "CẢNH SÁT"],
+  [/\bSHERIFF\b/gi, "CẢNH SÁT"],
+  [/\bHOSPITAL\b/gi, "BỆNH VIỆN"],
+  [/\bSCHOOL\b/gi, "TRƯỜNG HỌC"],
+  [/\bBANK\b/gi, "NGÂN HÀNG"],
+  [/\bHOTEL\b/gi, "KHÁCH SẠN"],
+  [/(?<![\p{L}\p{N}])CAF[EÉ](?![\p{L}\p{N}])/giu, "CÀ PHÊ"],
+  [/\bCOFFEE\b/gi, "CÀ PHÊ"],
+  [/\bMENU\b/gi, "THỰC ĐƠN"],
+  [/\bTICKET\b/gi, "VÉ MỜI"],
+  [/\bMARKET\b/gi, "CHỢ"],
+  [/\bSTORE\b/gi, "CỬA HÀNG"],
+  [/\bSHOP\b/gi, "CỬA HÀNG"],
+  [/\bOFFICE\b/gi, "VĂN PHÒNG"],
+  [/\bSALOON\b/gi, "QUÁN RƯỢU"],
+  [/\bBARBER\b/gi, "CẮT TÓC"],
+  [/\bSUBWAY\b/gi, "TÀU ĐIỆN"],
+  [/\bSTATION\b/gi, "NHÀ GA"],
+  [/\bAIRPORT\b/gi, "SÂN BAY"],
+  [/\bSECURITY\b/gi, "BẢO VỆ"],
+  [/\bSECRET\b/gi, "BÍ MẬT"],
+  [/\bPRIVATE\b/gi, "RIÊNG TƯ"],
+  [/\bUNLOCKED\b/gi, "ĐÃ MỞ KHÓA"],
+  [/\bLOCKED\b/gi, "ĐÃ KHÓA"],
+  [/\bERROR\b/gi, "LỖI"],
+  [/\bALERT\b/gi, "BÁO ĐỘNG"],
+  [/\bALARM\b/gi, "BÁO ĐỘNG"],
+  [/\bSCORE\b/gi, "ĐIỂM"],
+  [/\bWINNER\b/gi, "CHIẾN THẮNG"],
+  [/\bLOADING\b/gi, "ĐANG TẢI"],
+  [/\bBILLIONAIRE\b/gi, "TỶ PHÚ"],
+  [/\bCONTRACT\b/gi, "HỢP ĐỒNG"],
+  [/\bINVOICE\b/gi, "HÓA ĐƠN"],
+  [/\bRECEIPT\b/gi, "HÓA ĐƠN"],
+  [/\bPASSWORD\b/gi, "MẬT KHẨU"],
+  [/\bMAP\b/gi, "BẢN ĐỒ"],
+  [/\bNEWS\b/gi, "TIN TỨC"],
+  [/\bLIVE\b/gi, "TRỰC TIẾP"],
+  [/\bREC\b/g, "GHI HÌNH"],
+  [/\bFLOOR\b/gi, "TẦNG"],
+  [/\bROOM\b/gi, "PHÒNG"],
+  [/\bLAB\b/gi, "PHÒNG THÍ NGHIỆM"],
+  [/\bATM\b/gi, "RÚT TIỀN"],
+  [/\bBPM\b/gi, "NHỊP"],
+  [/\bMON\b/g, "THỨ 2"],
+  [/\bTUE\b/g, "THỨ 3"],
+  [/\bWED\b/g, "THỨ 4"],
+  [/\bTHU\b/g, "THỨ 5"],
+  [/\bFRI\b/g, "THỨ 6"],
+  [/\bSAT\b/g, "THỨ 7"],
+  [/\bSUN\b/g, "CN"],
+  [/^\s*\$\$\$\s*$/g, "TIỀN"],
+  [/^\s*\$\s*$/g, "đ"],
+];
+
+/**
+ * v30 100% Vietnamese In-World Text Enforcer:
+ * Translates common English signage/prop/UI labels to crisp Unicode-NFC Vietnamese so no English
+ * sign or badge ever leaks into rendered 3D worlds, handheld props, or inserts.
+ */
+export function localizeInWorldTextToVietnamese(text: string): string {
+  let out = text.normalize("NFC").trim();
+  if (!out) return out;
+  for (const [re, vi] of IN_WORLD_VI_PHRASES) {
+    out = out.replace(re, vi);
+  }
+  return out.replace(/\s+/g, " ").trim().normalize("NFC");
+}
+
 /**
  * Normalizes harmless LLM formatting quirks (e.g. cast-as-array, "pullBack"->"pullOut",
  * "footstep"->"footsteps", "idle"->"stand", unknown extra fields) BEFORE strict StorySchema validation.
@@ -1113,7 +1215,7 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
   const validOutfits = new Set<string>(OUTFITS);
   const validHats = new Set<string>(HATS);
   const validBuilds = new Set<string>(BUILDS);
-  const validGlasses = new Set<string>(["none", "round", "square", "sunglasses"]);
+  const validGlasses = new Set<string>(["none", "round", "square", "sunglasses", "sportShades"]);
 
   castEntries.forEach(([id, charObj], idx) => {
     const cleanChar = pickKeys(charObj, CHAR_ALLOWED_KEYS);
@@ -1129,7 +1231,15 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       cleanChar.hair = mapAlias(
         cleanChar.hair,
         validHair,
-        { slick: "parted", slicked: "parted", combed: "parted", bald: "none", buzz: "short", wavy: "curly", braids: "ponytail", pigtails: "ponytail", afro: "curly", bobcut: "bob", shaggy: "messy", receding: "old" },
+        {
+          slick: "sideSwept", slicked: "sideSwept", combed: "parted", sideswept: "sideSwept", side_swept: "sideSwept",
+          bald: "baldSide", baldside: "baldSide", bald_side: "baldSide", receding: "baldSide",
+          buzz: "short", wavy: "curly", braids: "ponytail", pigtails: "ponytail",
+          afro: "curlyPuff", curlypuff: "curlyPuff", curly_puff: "curlyPuff", puff: "curlyPuff",
+          bobcut: "sleekBob", sleekbob: "sleekBob", sleek_bob: "sleekBob",
+          shaggy: "wolfCut", wolfcut: "wolfCut", wolf_cut: "wolfCut", mullet: "wolfCut",
+          topknot: "ancientTopknot", ancient: "ancientTopknot", ancienttopknot: "ancientTopknot", ancient_topknot: "ancientTopknot",
+        },
         "short",
       );
     }
@@ -1137,7 +1247,17 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       cleanChar.outfit = mapAlias(
         cleanChar.outfit,
         validOutfits,
-        { coat: "jacket", trench: "jacket", trenchcoat: "jacket", blazer: "suit", tuxedo: "suit", sweater: "hoodie", pullover: "hoodie", polo: "shirt", blouse: "shirt", robe: "dress", gown: "dress", armor: "uniform", casual: "tshirt", sporty: "tracksuit", athletic: "tracksuit", vestcoat: "vest", lab: "labcoat" },
+        {
+          coat: "trenchCoat", trench: "trenchCoat", trenchcoat: "trenchCoat", trench_coat: "trenchCoat", overcoat: "trenchCoat",
+          blazer: "suit", tuxedo: "suit",
+          sweater: "cardigan", knit: "cardigan", pullover: "hoodie",
+          striped: "stripedTee", stripedtee: "stripedTee", striped_tee: "stripedTee",
+          zip: "zipJacket", zipjacket: "zipJacket", zip_jacket: "zipJacket", windbreaker: "zipJacket",
+          aodai: "aoDai", ao_dai: "aoDai", traditional: "aoDai",
+          royal: "royalRobe", royalrobe: "royalRobe", royal_robe: "royalRobe", emperor: "royalRobe", king: "royalRobe",
+          polo: "shirt", blouse: "shirt", gown: "dress", armor: "uniform",
+          casual: "tshirt", sporty: "tracksuit", athletic: "tracksuit", vestcoat: "vest", lab: "labcoat",
+        },
         "shirt",
       );
     }
@@ -1161,7 +1281,12 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       cleanChar.glasses = mapAlias(
         cleanChar.glasses,
         validGlasses,
-        { oval: "round", wire: "round", reading: "round", rectangular: "square", rectangle: "square", shades: "sunglasses", dark: "sunglasses", aviators: "sunglasses", specs: "round", true: "round", false: "none" },
+        {
+          oval: "round", wire: "round", reading: "round", rectangular: "square", rectangle: "square",
+          shades: "sunglasses", dark: "sunglasses", aviators: "sunglasses",
+          sport: "sportShades", visor: "sportShades", sportshades: "sportShades", sport_shades: "sportShades", cycling: "sportShades",
+          specs: "round", true: "round", false: "none",
+        },
         "none",
       );
     }
@@ -1311,6 +1436,9 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
               if (h) a.holding = h;
               else delete a.holding;
             }
+            if (typeof a.holdingLabel === "string") {
+              a.holdingLabel = localizeInWorldTextToVietnamese(a.holdingLabel);
+            }
             if (typeof a.x === "number") a.x = Math.max(-0.5, Math.min(1.5, a.x));
             if (typeof a.z === "number") a.z = Math.max(0, Math.min(1, a.z));
             return a;
@@ -1334,6 +1462,9 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
               if (alias && (VALID_PROPS_2D.has(alias) || lib.objects[alias])) {
                 p.type = alias;
               }
+            }
+            if (typeof p.label === "string") {
+              p.label = localizeInWorldTextToVietnamese(p.label);
             }
             if (p.type === "key_3d" && (typeof p.scale !== "number" || p.scale > 0.8)) {
               p.scale = 0.72; // natural hand-sized key instead of giant 50cm cartoon key
@@ -2023,7 +2154,7 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình **46–58 giây (TỐI THIỂU 45 GIÂY)** cực cuốn, mạch truyện rõ ràng dễ hiểu đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v29 (phong cách Ricks Clips × Zack D. Films — nhân vật vẽ tay 2D sắc nét trong thế giới 3D có đèn ấm & bóng tím chàm, nhịp kể gây nghiện giữ chân người xem 100%!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v30 (phong cách hoạt hình 2D sắc nét viền mực đậm trong thế giới 3D có đèn ấm & bóng tím chàm, chớp mắt chuyển cảm xúc tự nhiên, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
 Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **190–235 từ tiếng Việt**).
 ${topicDirective}
 ${genreBrief[genre]}
@@ -2059,8 +2190,9 @@ CÔNG THỨC TRIỆU VIEW YOUTUBE SHORTS 2026 (GIỮ CHÂN 0–3 GIÂY & VÒNG L
 - BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi tranh luận ngắn (45–180 ký tự có emoji) bám sát cú twist để kéo bình luận.
 
 LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
-1. CHỐNG LẶP CHỦ ĐỀ TUYỆT ĐỐI:
+1. CHỐNG LẶP CHỦ ĐỀ & 100% TIẾNG VIỆT TRONG VIDEO:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
+   - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, vé mời, bảng điểm PHẢI viết bằng tiếng Việt tự nhiên (VD: "ĐỪNG BẤM", "LỐI RA", "HÓA ĐƠN", "TUYỆT MẬT", "CÀ PHÊ"). TUYỆT ĐỐI CẤM để chữ tiếng Anh như STOP, EXIT, OPEN, MENU, CAFE, TOP SECRET, DANGER, TICKET!
    - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, lớp học, phòng xử án, ngân hàng, quy luật lạ ngoài phố)!
    - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, mua sân vận động bằng gà trống, trà sữa thời cổ đại, hay các tiêu đề sau:
 ${recentList}
@@ -2071,12 +2203,16 @@ ${recentList}
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
    - CẤM dùng hiệu ứng sticker/làm bẩn khung hình như scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave, money!
    - TUYỆT ĐỐI KHÔNG dùng fx godrays trong nhà (cafe/phòng khách/lớp học/văn phòng/bệnh viện), dưới đáy biển hoặc ban đêm!
-3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & DIỄN XUẤT KHỚP 1:1 (KIỂU RICKS CLIPS):
+3. TẠO HÌNH NHÂN VẬT ĐA DẠNG (KHO TÓC & TRANG PHỤC v30) & DIỄN XUẤT KHỚP 1:1:
    - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — trang phục & màu áo PHẢI khớp chính xác mô tả trong lời kể!
+   - Khuyến khích dùng kho tạo hình v30 phong phú:
+     * Kiểu tóc (hair): ${JSON.stringify(HAIR)} (mới v30: "curlyPuff", "sleekBob", "sideSwept", "baldSide", "wolfCut", "ancientTopknot")
+     * Trang phục (outfit): ${JSON.stringify(OUTFITS)} (mới v30: "stripedTee", "trenchCoat", "cardigan", "zipJacket", "aoDai", "royalRobe")
+     * Kính mắt (glasses): ["none", "round", "square", "sunglasses", "sportShades"]
      Ví dụ tạo hình đẹp:
-     {"nam":{"name":"Nam","color":"#2563eb","outfit":"hoodie","hair":"spiky","hairColor":"#1e293b","hat":"none","glasses":"none","build":"normal"},
-      "mai":{"name":"Mai","color":"#f59e0b","outfit":"jacket","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#dc2626","lashes":true,"glasses":"round"},
-      "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
+     {"nam":{"name":"Nam","color":"#2563eb","outfit":"zipJacket","hair":"wolfCut","hairColor":"#1e293b","hat":"none","glasses":"none","build":"normal"},
+      "mai":{"name":"Mai","color":"#f59e0b","outfit":"trenchCoat","hair":"sleekBob","hairColor":"#3b1d0e","hat":"none","lashes":true,"glasses":"round"},
+      "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"cardigan","hair":"baldSide","hairColor":"#cbd5e1","hat":"none","mustache":true,"build":"big"}}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
    - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (BẮT BUỘC kết hợp ít nhất 3 cỡ: "close", "medium", "full", "wide" — mở đầu S00 bằng "medium"/"close", cú twist cuối bằng "close"!) và góc máy "camAngle" ("eye", "low", "high", "ots" — hạn chế tối đa "dutch"!).
    - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"), còn lúc giọng kể ngôi thứ 3 đọc thì đặt "talking": false để nhân vật diễn biểu cảm tự nhiên kiểu Ricks Clips! KHÔNG đặt \`voiceOverride\`!
@@ -2086,7 +2222,7 @@ ${recentList}
      * CẤM spam pose vẫy tay vô cớ (wave, armsUp, barricade) khi lời kể KHÔNG vẫy tay hay chặn cửa!
    - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression" khớp từ khóa trong "say", và ít nhất 3–4 sự kiện nhân-quả thật trong "events".
    - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.18 theo trục x hoặc z). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v29 CHUẨN 100%:
+4. CẤU TRÚC JSON BEANMEN v30 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
    - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
@@ -2224,9 +2360,29 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       }
       return nb;
     });
-    // Auto-separate overlapping actors (>= 0.28 horizontal gap so shoulders/arms NEVER glue together!)
-    if (s.actors.length >= 2) {
-      const actors = s.actors.map((a) => ({ ...a }));
+    // v30 100% Vietnamese in-world text enforcement on props, handheld labels & inserts
+    if (Array.isArray(s.props) && s.props.length > 0) {
+      copy.props = s.props.map((pr) =>
+        typeof pr.label === "string" ? { ...pr, label: localizeInWorldTextToVietnamese(pr.label) } : pr,
+      );
+    }
+    if (s.insert && typeof s.insert === "object") {
+      const ins = { ...s.insert };
+      if (typeof ins.title === "string") ins.title = localizeInWorldTextToVietnamese(ins.title);
+      if (typeof ins.prefix === "string") ins.prefix = localizeInWorldTextToVietnamese(ins.prefix);
+      if (typeof ins.suffix === "string") ins.suffix = localizeInWorldTextToVietnamese(ins.suffix);
+      if (Array.isArray(ins.lines)) {
+        ins.lines = ins.lines.map((line) => localizeInWorldTextToVietnamese(line));
+      }
+      copy.insert = ins;
+    }
+
+    // Auto-separate overlapping actors (>= 0.28 horizontal gap so shoulders/arms NEVER glue together!) & localize holdingLabel
+    const actors = s.actors.map((a) => ({
+      ...a,
+      ...(typeof a.holdingLabel === "string" ? { holdingLabel: localizeInWorldTextToVietnamese(a.holdingLabel) } : {}),
+    }));
+    if (actors.length >= 2) {
       const order = actors.map((_, i) => i).sort((a, b) => actors[a].x - actors[b].x);
       for (let p = 1; p < order.length; p++) {
         const prev = actors[order[p - 1]];
@@ -2241,8 +2397,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
           delete curA.moveTo;
         }
       }
-      copy.actors = actors;
     }
+    copy.actors = actors;
     return copy as Shot;
   });
 
@@ -2323,6 +2479,7 @@ export function extractTitleVariants(raw: unknown, story: Story, genre: Genre): 
 
   const base = clampTitle60(story.title);
   const shortBase = base.length > 40 ? base.slice(0, 39).replace(/\s+\S*$/, "").trim() : base;
+  const strippedWhatIf = shortBase.replace(/^sẽ ra sao nếu\s+/iu, "").trim() || shortBase;
   const fallbackPool: Record<Genre, string[]> = {
     horror: [
       `Đừng quay lại nếu gặp: ${shortBase}`,
@@ -2331,18 +2488,18 @@ export function extractTitleVariants(raw: unknown, story: Story, genre: Genre): 
     ],
     rule_bent: [
       `Nếu luật đời đổi ngược: ${shortBase}`,
-      `Chuyện gì xảy ra khi ${shortBase.toLowerCase()}?`,
+      `Chuyện gì xảy ra khi ${strippedWhatIf.toLowerCase()}?`,
       `Cú lật kèo không ngờ: ${shortBase}`,
     ],
     whatif: [
-      `Sẽ ra sao nếu ${shortBase.toLowerCase()}?`,
-      `Điều điên rồ khi ${shortBase.toLowerCase()}`,
-      `Cú twist cuối cùng: ${shortBase}`,
+      `Sẽ ra sao nếu ${strippedWhatIf.toLowerCase()}?`,
+      `Điều điên rồ khi ${strippedWhatIf.toLowerCase()}`,
+      `Cú twist cuối cùng: ${strippedWhatIf}`,
     ],
     scifi: [
-      `Tương lai đáng sợ: ${shortBase}`,
-      `Sẽ ra sao nếu ${shortBase.toLowerCase()}?`,
-      `Bí mật phía sau ${shortBase.toLowerCase()}`,
+      `Tương lai đáng sợ: ${strippedWhatIf}`,
+      `Sẽ ra sao nếu ${strippedWhatIf.toLowerCase()}?`,
+      `Bí mật phía sau ${strippedWhatIf.toLowerCase()}`,
     ],
     history_weird: [
       `Chuyện có thật khó tin: ${shortBase}`,
@@ -2517,7 +2674,7 @@ const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
   panRight: "pushIn",
 };
 
-/** Infers distinct story-matched secondary cast appearance from script text (so "cô bạn áo vàng" or "Hoàng Thượng" actually matches!). */
+/** Infers distinct v30 story-matched cast appearance from script text (showcasing new hairstyles, outfits & sportShades!). */
 function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Story["cast"] {
   const fullText = [
     ep.title,
@@ -2532,6 +2689,19 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
   for (const [id, c] of Object.entries(baseCast)) {
     out[id] = { ...c };
   }
+
+  // Rotate lead ("ban") across crisp v30 hairstyles & outfits by episode number so videos never repeat the exact same blue hoodie!
+  if (out.ban) {
+    const epNum = parseInt(ep.id.replace(/\D+/g, ""), 10) || 0;
+    const heroStyles: Array<Partial<Story["cast"][string]>> = [
+      { outfit: "zipJacket", hair: "wolfCut", hairColor: "#1b1d28", color: "#2563eb" },
+      { outfit: "stripedTee", hair: "curlyPuff", hairColor: "#261c16", color: "#0284c7" },
+      { outfit: "cardigan", hair: "sideSwept", hairColor: "#2c1e16", color: "#0f766e" },
+      { outfit: "hoodie", hair: "spiky", hairColor: "#1e293b", color: "#ea580c" },
+    ];
+    out.ban = { ...out.ban, ...heroStyles[epNum % heroStyles.length] };
+  }
+
   const secKey = Object.keys(out).find((k) => k !== "ban");
   if (!secKey) return out;
 
@@ -2540,8 +2710,8 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
       ...out[secKey],
       name: "Lan",
       color: "#f59e0b",
-      outfit: "jacket",
-      hair: "ponytail",
+      outfit: "trenchCoat",
+      hair: "sleekBob",
       hairColor: "#2b1c14",
       hat: "none",
       glasses: "none",
@@ -2553,8 +2723,8 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
       ...out[secKey],
       name: "Hoàng Thượng",
       color: "#d97706",
-      outfit: "robe",
-      hair: "old",
+      outfit: "royalRobe",
+      hair: "ancientTopknot",
       hairColor: "#1f2937",
       hat: "crown",
       hatColor: "#facc15",
@@ -2562,13 +2732,26 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
       glasses: "none",
       build: "big",
     };
-  } else if (/(cô gái|cô bạn|nữ sinh|sếp nữ|chị chủ)/i.test(fullText)) {
+  } else if (/(áo dài|cô giáo|nữ sinh|truyền thống|ngày tết)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Ngọc",
+      color: "#e11d48",
+      outfit: "aoDai",
+      hair: "sleekBob",
+      hairColor: "#1e1b24",
+      hat: "none",
+      glasses: "none",
+      lashes: true,
+      build: "skinny",
+    };
+  } else if (/(cô gái|cô bạn|sếp nữ|chị chủ)/i.test(fullText)) {
     out[secKey] = {
       ...out[secKey],
       name: "Mai",
       color: "#e11d48",
-      outfit: "vest",
-      hair: "long",
+      outfit: "trenchCoat",
+      hair: "sleekBob",
       hairColor: "#3b1d0e",
       hat: "beret",
       hatColor: "#f59e0b",
@@ -2576,30 +2759,43 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
       glasses: "round",
       build: "skinny",
     };
-  } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan|thám tử|luật sư)/i.test(fullText)) {
+  } else if (/(thám tử|điều tra|luật sư)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Thám Tử Ba",
+      color: "#b48a5a",
+      outfit: "trenchCoat",
+      hair: "sideSwept",
+      hairColor: "#334155",
+      hat: "bowler",
+      hatColor: "#334155",
+      mustache: true,
+      glasses: "square",
+      build: "normal",
+    };
+  } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan)/i.test(fullText)) {
     out[secKey] = {
       ...out[secKey],
       name: "Ông Ba",
       color: "#0f766e",
-      outfit: "suit",
-      hair: "old",
+      outfit: "cardigan",
+      hair: "baldSide",
       hairColor: "#cbd5e1",
-      hat: "bowler",
-      hatColor: "#334155",
+      hat: "none",
       mustache: true,
       glasses: "round",
       build: "big",
     };
-  } else if (/(đối thủ|kẻ thù|tên|kẻ nói dối|thiên tài)/i.test(fullText)) {
+  } else if (/(đối thủ|kẻ thù|tên|kẻ nói dối|thiên tài|tay đua|vận động viên)/i.test(fullText)) {
     out[secKey] = {
       ...out[secKey],
       name: "Khang",
       color: "#dc2626",
-      outfit: "jacket",
-      hair: "spiky",
+      outfit: "zipJacket",
+      hair: "wolfCut",
       hairColor: "#1e293b",
       hat: "none",
-      glasses: "square",
+      glasses: "sportShades",
       build: "tall",
     };
   }
@@ -3380,7 +3576,8 @@ async function main() {
     profileArgRaw === "ultra_1080p" || profileArgRaw === "balanced_1080p"
       ? profileArgRaw
       : studioCfg.renderProfile;
-  const renderScale = process.env.BEAN_RENDER_SCALE ?? (effectiveProfile === "ultra_1080p" ? "1080p" : "540p");
+  // v30: Public CI has unlimited free minutes -> upgrade balanced_1080p internal render from 540p to crisp 720p (1.78x pixels!)
+  const renderScale = process.env.BEAN_RENDER_SCALE ?? (effectiveProfile === "ultra_1080p" ? "1080p" : "720p");
   const outDir = path.join(REPO_ROOT, "out", slug);
   const mp4Path = path.join(outDir, `${slug}-candidate.mp4`);
   const srtPath = path.join(outDir, `${slug}.srt`);

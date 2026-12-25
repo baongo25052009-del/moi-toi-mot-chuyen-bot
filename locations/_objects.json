@@ -3866,7 +3866,7 @@
      0.025
     ],
     "color": "main",
-    "text": "STOP"
+    "text": "DỪNG"
    }
   ]
  },
@@ -18376,7 +18376,7 @@
      2.48
     ],
     "color": "#2a624a",
-    "text": "CAFÉ",
+    "text": "CÀ PHÊ",
     "textColor": "#ffe8a8"
    },
    {
@@ -18559,7 +18559,7 @@
      2.55
     ],
     "color": "#ffffff",
-    "text": "MINI MART 24H",
+    "text": "TẠP HÓA 24H",
     "textColor": "#1b4488"
    }
   ]
@@ -21396,7 +21396,7 @@
      0.5
     ],
     "color": "#1a3c6e",
-    "text": "ATM 24H",
+    "text": "RÚT TIỀN 24H",
     "textColor": "#ffe47a"
    }
   ]
@@ -29454,7 +29454,7 @@
      0.15
     ],
     "color": "#0d2624",
-    "text": "♥ 78 BPM|OK",
+    "text": "♥ 78 NHỊP|TỐT",
     "textColor": "#3cffb8"
    }
   ]

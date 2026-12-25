@@ -18,7 +18,7 @@ const T: React.FC<{ x: number; y: number; size: number; children: React.ReactNod
   );
 };
 
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+const fmt = (n: number) => Math.round(n).toLocaleString("vi-VN");
 
 // An insert is a card floating in the upper part of the safe zone (see insertLayout.ts). The world behind it is never
 // dimmed, blurred or hidden, so the place, the light and the characters stay on screen (see QUALITY_GATES.md).
@@ -72,7 +72,7 @@ export const InsertGraphic: React.FC<{ insert: Insert; frame: number; fps: numbe
           <rect x={-80} y={-560} width={160} height={36} rx={18} fill="#1d1f26" />
           <rect x={-270} y={-510} width={540} height={110} fill="#ffffff" />
           <circle cx={-200} cy={-455} r={34} fill={accent} stroke={INK} strokeWidth={4} />
-          <T x={-150} y={-455} size={40} anchor="start" maxW={380}>{insert.title ?? "Messages"}</T>
+          <T x={-150} y={-455} size={40} anchor="start" maxW={380}>{insert.title ?? "Tin nhắn"}</T>
           {lines.map((l, i) => {
             const r = reveal(i, 14);
             const mine = i % 2 === 1;
@@ -167,7 +167,7 @@ export const InsertGraphic: React.FC<{ insert: Insert; frame: number; fps: numbe
       const sl = easeOut(clamp(frame / 12));
       const c2 = insert.color ?? "#2a6fd6";
       const vs = (s: string) => (s.length > 9 ? 66 : s.length > 7 ? 76 : 90);
-      // two banners that slide in from the sides and meet at a VS badge; the world stays visible above and below
+      // two banners that slide in from the sides and meet at a ĐẤU badge; the world stays visible above and below
       const gap = (1 - sl) * 700;
       return card(
         <g>
@@ -182,7 +182,7 @@ export const InsertGraphic: React.FC<{ insert: Insert; frame: number; fps: numbe
           </g>
           <g transform={`scale(${easeOutBack(clamp((frame - 8) / 10))})`}>
             <circle r={92} fill="#ffd23a" stroke={INK} strokeWidth={10} />
-            <T x={0} y={4} size={92} stroke={undefined}>VS</T>
+            <T x={0} y={4} size={74} stroke={undefined}>ĐẤU</T>
           </g>
         </g>,
         [1010, 500],

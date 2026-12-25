@@ -213,7 +213,11 @@ export const EXPRESSIONS = [
   "frozenCold", // trembling blue-tinted cheeks & chattering teeth (cable car / winter!)
 ] as const;
 
-export const HAIR = ["none", "short", "parted", "spiky", "curly", "bob", "long", "ponytail", "bun", "mohawk", "messy", "old"] as const;
+export const HAIR = [
+  "none", "short", "parted", "spiky", "curly", "bob", "long", "ponytail", "bun", "mohawk", "messy", "old",
+  // v30 Expressive Character Hair Pack (+6 -> 18 total)
+  "curlyPuff", "sleekBob", "sideSwept", "baldSide", "wolfCut", "ancientTopknot",
+] as const;
 
 export const HATS = [
   "none", "cap", "police", "chef", "bowler", "cowboy", "hardhat", "tophat", "beanie",
@@ -223,6 +227,8 @@ export const HATS = [
 export const OUTFITS = [
   "shirt", "suit", "overalls", "apron", "uniform", "dress", "labcoat", "prisoner",
   "tshirt", "hoodie", "jacket", "vest", "sweater", "spacesuit", "robe", "jersey",
+  // v30 Tailored Character Outfit Pack (+6 -> 22 total)
+  "stripedTee", "trenchCoat", "cardigan", "zipJacket", "aoDai", "royalRobe",
 ] as const;
 
 export const BUILDS = ["normal", "big", "skinny", "kid", "tall"] as const;

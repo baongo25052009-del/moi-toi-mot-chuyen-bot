@@ -355,7 +355,7 @@ export const buildEnv = (bg: BgId, ctx: Ctx): Env => {
                 <g key={i}>
                   <rect x={x} y={1150 - h} width={300} height={h} fill={c} stroke={INK} strokeWidth={5} />
                   <rect x={x - 10} y={1150 - h - 60} width={320} height={70} fill={shade(c, -0.15)} stroke={INK} strokeWidth={5} />
-                  <text x={x + 150} y={1150 - h - 22} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={40} fill="#f4ecd0">{["SALOON", "BANK", "HOTEL", "SHERIFF", "STORE", "BARBER"][i]}</text>
+                  <text x={x + 150} y={1150 - h - 22} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={36} fill="#f4ecd0">{["QUÁN RƯỢU", "NGÂN HÀNG", "KHÁCH SẠN", "CẢNH SÁT", "TẠP HÓA", "CẮT TÓC"][i]}</text>
                   <rect x={x + 110} y={1150 - 200} width={80} height={200} fill="#5a3a22" stroke={INK} strokeWidth={4} />
                   <rect x={x} y={1150 - 260} width={300} height={16} fill="#6a3f22" stroke={INK} strokeWidth={3} />
                 </g>

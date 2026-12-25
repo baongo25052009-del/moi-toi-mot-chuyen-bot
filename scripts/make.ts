@@ -169,7 +169,7 @@ const rawOut = path.join(outDir, "raw.mkv"); // H.264 with uncompressed sound: t
 let last = -1;
 await withRetry(() => renderMedia({
   composition, serveUrl, codec: "h264-mkv", audioCodec: "pcm-16", outputLocation: rawOut, inputProps, chromiumOptions, browserExecutable,
-  scale: preview ? 0.5 : 1, crf: preview ? 28 : 18, concurrency: renderConcurrency(p.uses3d),
+  scale: preview ? 0.5 : 1, crf: preview ? 26 : 12, concurrency: renderConcurrency(p.uses3d),
   onProgress: ({ progress }) => {
     const q = Math.floor(progress * 20);
     if (q !== last) { last = q; process.stdout.write(`\r  rendering ${"█".repeat(q)}${"░".repeat(20 - q)} ${Math.round(progress * 100)}%`); }
@@ -177,16 +177,25 @@ await withRetry(() => renderMedia({
 }));
 process.stdout.write("\n");
 
-// ---------------------------------------------------------------- 8. audio master: -14 LUFS, <= -2 dBTP, dynamic LRA >= 4 LU & broadcast BT.709 yuv420p
+// ---------------------------------------------------------------- 8. audio master: -14 LUFS, <= -2 dBTP, dynamic LRA >= 4 LU & YouTube Shorts crisp BT.709 yuv420p
 log("mastering the sound…");
 const m4a = path.join(outDir, "master.m4a");
 await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
 const final = path.join(outDir, `${slug}${preview ? "-preview" : "-candidate"}.mp4`);
+const vf = preview
+  ? "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p"
+  : "unsharp=3:3:0.24:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p";
 await ff([
   "-y", "-v", "error", "-i", rawOut, "-i", m4a,
   "-map", "0:v:0", "-map", "1:a:0",
-  "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p",
-  "-c:v", "libx264", "-preset", "fast", "-crf", preview ? "24" : "19",
+  "-vf", vf,
+  "-c:v", "libx264",
+  "-preset", preview ? "fast" : "medium",
+  "-crf", preview ? "24" : "15",
+  "-profile:v", "high", "-level", "4.2",
+  "-tune", "animation",
+  "-x264-params", "ref=4:bframes=2:keyint=15:min-keyint=15:scenecut=0:deblock=0,0",
+  "-maxrate", "16M", "-bufsize", "32M",
   "-pix_fmt", "yuv420p",
   "-color_range", "tv",
   "-colorspace", "bt709",

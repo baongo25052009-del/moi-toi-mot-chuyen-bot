@@ -45,7 +45,7 @@ const Bill: React.FC<{ x?: number; y?: number; r?: number }> = ({ x = 0, y = 0, 
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
     <rect x={-34} y={-17} width={68} height={34} rx={3} {...s("#8fd17a", 3.5)} />
     <circle cx={0} cy={0} r={9} fill="#5fa84a" />
-    <text x={0} y={1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT} fontWeight={900} fontSize={13} fill="#e8f7df">$</text>
+    <text x={0} y={1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT} fontWeight={900} fontSize={13} fill="#e8f7df">đ</text>
   </g>
 );
 
@@ -53,7 +53,7 @@ const CoinG: React.FC<{ x?: number; y?: number; r?: number }> = ({ x = 0, y = 0,
   <g>
     <circle cx={x} cy={y} r={r} {...s("#f2c230", 4)} />
     <circle cx={x} cy={y} r={r * 0.68} fill="none" stroke="#c9961a" strokeWidth={3} />
-    <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT} fontWeight={900} fontSize={r * 0.95} fill="#b8860b">$</text>
+    <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT} fontWeight={900} fontSize={r * 0.95} fill="#b8860b">đ</text>
   </g>
 );
 
@@ -323,7 +323,7 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
           <path d="M -30 -150 Q -100 -110 -80 -30 Q -70 0 0 0 Q 70 0 80 -30 Q 100 -110 30 -150 Z" {...s(k)} />
           <path d="M -36 -150 L -50 -176 L 50 -176 L 36 -150 Z" {...s(k)} />
           <path d="M -34 -150 L 34 -150" {...ln(8, shade(k, -0.4))} />
-          {type === "moneybag" ? <Label x={0} y={-70} text="$" size={70} color="#5a8a3a" /> : <Label x={0} y={-70} text={o.label} size={26} w={110} />}
+          {type === "moneybag" ? <Label x={0} y={-70} text={o.label ?? "đ"} size={70} color="#5a8a3a" /> : <Label x={0} y={-70} text={o.label} size={26} w={110} />}
         </g>
       );
     }
@@ -423,7 +423,7 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
           <rect x={-60} y={-90} width={120} height={180} rx={8} {...s(k, 4)} />
           <rect x={-48} y={-30} width={96} height={56} rx={4} fill={shade(k, 0.35)} stroke={INK} strokeWidth={3} />
           {[0, 1, 2].map((i) => <CoinG key={i} x={-30 + i * 30} y={-2} r={11} />)}
-          <Label x={0} y={-62} text={o.label ?? (type === "ticket" ? "TICKET" : "")} size={22} w={100} color={type === "ticket" ? INK : "#f2c230"} />
+          <Label x={0} y={-62} text={o.label ?? (type === "ticket" ? "VÉ MỜI" : "")} size={22} w={100} color={type === "ticket" ? INK : "#f2c230"} />
           <path d="M -44 50 L 44 50 M -44 66 L 20 66" {...ln(4, shade(k, -0.4))} />
         </g>
       );
@@ -499,8 +499,8 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         <g transform="translate(0 -100)">
           <rect x={-80} y={-100} width={160} height={200} rx={10} {...s("#ffffff")} />
           <rect x={-80} y={-100} width={160} height={56} rx={10} {...s(c ?? "#d8342c")} />
-          <Label x={0} y={-72} text={(o.label ?? "MON 7").split(" ")[0]} size={32} color="#fff" w={140} />
-          <Label x={0} y={30} text={(o.label ?? "MON 7").split(" ").slice(1).join(" ") || "1"} size={84} w={140} />
+          <Label x={0} y={-72} text={(o.label ?? "THỨ2 07").split(" ")[0].replace(/^THỨ(\d)$/i, "THỨ $1")} size={30} color="#fff" w={140} />
+          <Label x={0} y={30} text={(o.label ?? "THỨ2 07").split(" ").slice(1).join(" ") || "1"} size={84} w={140} />
         </g>
       );
     case "button":

@@ -207,6 +207,7 @@ QUY TẮC BẮT BUỘC:
 1. "location.name" bắt đầu bằng "auto_", chỉ gồm chữ thường a-z, số, dấu gạch dưới (<= 32 ký tự).
 2. Bắt buộc có ít nhất 2 nguồn sáng thật ("streetlamp", "ceiling_light", "wall_sconce", "lamp", hoặc "lantern") và 8-18 parts.
 3. Không đặt vật cản ngay trên sân khấu stage [0, 0, 1.5] (giữ vùng x in [-1.8, 1.8], z in [0.5, 2.5] thoáng cho nhân vật diễn!).
+4. Mọi biển hiệu/chữ viết ("sign") trong bối cảnh 3D PHẢI 100% Tiếng Việt có dấu chuẩn NFC (CẤM chữ tiếng Anh như STOP, OPEN, CAFE, MENU, EXIT!).
 ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`;
 
     const llm = await callFreeLlmWaterfall(systemPrompt, userPrompt);
@@ -227,8 +228,18 @@ ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`
         continue;
       }
 
+      // v30: enforce 100% Vietnamese in-world signage on auto-evolved 3D worlds
+      const { localizeInWorldTextToVietnamese } = await import("./zero-cost-agent");
+      const localizedParts = (parsed.data.parts ?? []).map((pt) => {
+        if (pt && typeof pt === "object" && "sign" in pt && typeof pt.sign === "string") {
+          return { ...pt, sign: localizeInWorldTextToVietnamese(pt.sign) };
+        }
+        return pt;
+      });
+      const finalLocData = { ...parsed.data, parts: localizedParts };
+
       const filePath = path.join(LOCATIONS_DIR, `${finalName}.json`);
-      fs.writeFileSync(filePath, JSON.stringify(parsed.data, null, 2) + "\n", "utf8");
+      fs.writeFileSync(filePath, JSON.stringify(finalLocData, null, 2) + "\n", "utf8");
       const recheck = loadLibrary();
       const locErrs = recheck.errors.filter((e) => e.startsWith(`${finalName}.json`));
       if (locErrs.length > 0) {

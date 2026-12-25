@@ -27,7 +27,7 @@ export const CharacterSchema = z.object({
   badge: z.boolean().default(false),
   mustache: z.boolean().default(false),
   beard: z.boolean().default(false),
-  glasses: z.enum(["none", "round", "square", "sunglasses"]).default("none"),
+  glasses: z.enum(["none", "round", "square", "sunglasses", "sportShades"]).default("none"),
   build: z.enum(BUILDS).default("normal"),
   lashes: z.boolean().default(false),
   species: z.enum(["human", "creature"]).optional().describe("3D rig archetype: handcrafted miniature human figurine or quirky small creature"),

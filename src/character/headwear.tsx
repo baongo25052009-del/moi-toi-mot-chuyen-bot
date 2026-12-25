@@ -31,18 +31,26 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
         </g>
       );
     }
-    if (hair === "bob") {
+    if (hair === "bob" || hair === "sleekBob") {
       return (
         <g>
-          <path d={`M -58 -14 C -74 20 -68 58 -48 76 L -24 68 L 24 68 L 50 76 C 70 58 72 20 56 -14 Z`} {...sBack} />
-          <path d="M -42 18 Q -46 46 -38 68 M 42 18 Q 46 46 38 68" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.6} />
+          <path d={`M -58 -14 C -76 22 -70 60 -50 78 L -24 70 L 24 70 L 50 78 C 70 60 76 22 58 -14 Z`} {...sBack} />
+          <path d="M -44 18 Q -48 48 -38 70 M 44 18 Q 48 48 38 70" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.6} />
         </g>
       );
     }
-    if (hair === "messy" || hair === "spiky" || hair === "curly") {
+    if (hair === "wolfCut") {
+      return (
+        <g>
+          <path d={`M -58 -12 C -68 10 -66 34 -56 58 L -38 44 L -22 60 L 0 46 L 22 60 L 38 44 L 56 58 C 66 34 68 10 58 -12 Z`} {...sBack} />
+          <path d="M -44 18 L -50 50 M 0 24 L 0 44 M 44 18 L 50 50" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.62} />
+        </g>
+      );
+    }
+    if (hair === "messy" || hair === "spiky" || hair === "curly" || hair === "curlyPuff" || hair === "sideSwept") {
       return (
         <path
-          d={`M -54 -14 C -62 6 -58 28 -44 40 C -34 46 -18 46 0 44 C 22 44 42 40 50 28 C 58 14 58 -4 52 -16 Z`}
+          d={`M -56 -14 C -64 6 -60 28 -44 42 C -34 48 -18 48 0 46 C 22 46 42 42 50 28 C 60 14 60 -4 54 -16 Z`}
           {...sBack}
         />
       );
@@ -56,12 +64,24 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
         </g>
       );
     }
-    if (hair === "bun") {
+    if (hair === "bun" || hair === "ancientTopknot") {
       return (
         <g>
-          <circle cx={0} cy={-78} r={24} {...sBack} fill={color} />
-          <path d="M -12 -86 Q 0 -96 14 -84" stroke={hi} strokeWidth={3.8} fill="none" strokeLinecap="round" opacity={0.68} />
+          {hair === "ancientTopknot" && (
+            <g>
+              {/* Ornate wooden/jade hairpin passing cleanly behind the topknot */}
+              <line x1={-48} y1={-84} x2={48} y2={-74} stroke="#d49b38" strokeWidth={5.2} strokeLinecap="round" />
+              <line x1={-48} y1={-84} x2={48} y2={-74} stroke={INK} strokeWidth={1.6} strokeLinecap="round" opacity={0.45} />
+              <circle cx={-50} cy={-84.5} r={6.5} fill="#2bb58a" stroke={INK} strokeWidth={2.4} />
+              <circle cx={50} cy={-73.8} r={4.2} fill="#f4cb58" stroke={INK} strokeWidth={2.0} />
+            </g>
+          )}
+          <circle cx={0} cy={-80} r={hair === "ancientTopknot" ? 26 : 24} {...sBack} fill={color} />
+          <path d="M -13 -89 Q 0 -99 15 -86" stroke={hi} strokeWidth={3.8} fill="none" strokeLinecap="round" opacity={0.68} />
           <path d="M -18 -72 Q 0 -64 18 -72" stroke={deep} strokeWidth={2.2} fill="none" opacity={0.55} />
+          {hair === "ancientTopknot" && (
+            <rect x={-18} y={-62} width={36} height={9} rx={4} fill="#e6b83e" stroke={INK} strokeWidth={2.4} />
+          )}
         </g>
       );
     }
@@ -278,6 +298,101 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d={`M -57 4 C -63 -14 -56 -34 -46 -40 C -40 -24 -48 -10 -49 6 Z`} fill="#e4e6ee" stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
           <path d={`M 57 4 C 63 -14 56 -34 46 -40 C 40 -24 48 -10 49 6 Z`} fill="#e4e6ee" stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
           <path d="M -54 -20 Q -52 -10 -51 0 M 54 -20 Q 52 -10 51 0" stroke="#9ea4b4" strokeWidth={1.8} fill="none" strokeLinecap="round" />
+        </g>
+      );
+    case "curlyPuff":
+      return (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          <g transform={`translate(0 -64) scale(1 ${flatScaleY}) translate(0 64)`}>
+            <path
+              d="M -60 -10 C -72 -26 -70 -54 -52 -66 C -52 -86 -28 -96 -8 -88 C 6 -102 32 -96 42 -78 C 64 -80 74 -56 66 -34 C 72 -22 66 -8 56 -8 C 46 -22 36 -22 28 -32 C 16 -20 4 -22 -4 -32 C -16 -20 -30 -24 -40 -32 C -48 -20 -54 -14 -60 -10 Z"
+              {...s}
+            />
+            <path
+              d="M -42 -58 C -34 -72 -18 -70 -14 -56 M -4 -66 C 8 -80 26 -76 30 -60 M 26 -54 C 40 -64 52 -56 54 -40 M -46 -38 C -36 -48 -22 -46 -18 -34 M -6 -40 C 6 -50 22 -48 26 -34"
+              stroke={deep}
+              strokeWidth={2.8}
+              fill="none"
+              strokeLinecap="round"
+              opacity={0.74}
+            />
+            <path d="M -32 -76 Q -8 -86 16 -76 M 24 -70 Q 44 -68 52 -52" stroke={sheen} strokeWidth={4.2} fill="none" strokeLinecap="round" opacity={0.52} />
+          </g>
+        </g>
+      );
+    case "sleekBob":
+      return (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Clean architectural cheek-framing bob with tiny gold earrings */}
+          <path d="M -62 -24 C -68 8 -66 44 -56 64 L -40 58 C -46 34 -48 4 -44 -26 Z" {...s} />
+          <path d="M 62 -24 C 68 8 66 44 56 64 L 40 58 C 46 34 48 4 44 -26 Z" {...s} />
+          <path
+            d="M -62 -20 C -66 -62 -30 -84 0 -84 C 30 -84 66 -62 62 -20 C 44 -32 18 -36 0 -36 C -18 -36 -44 -32 -62 -20 Z"
+            {...s}
+          />
+          <path d="M -30 -59 Q 0 -72 30 -58" stroke={sheen} strokeWidth={5.6} fill="none" strokeLinecap="round" opacity={0.55} />
+          <path d="M -22 -48 Q 0 -55 22 -48" stroke={sheen} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.34} />
+          <circle cx={-52} cy={42} r={4.6} fill="#f4be36" stroke={INK} strokeWidth={2.2} />
+          <circle cx={52} cy={42} r={4.6} fill="#f4be36" stroke={INK} strokeWidth={2.2} />
+        </g>
+      );
+    case "sideSwept":
+      return (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          <path d="M -56 -22 C -60 -8 -56 4 -48 -2 L -46 -22 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
+          <path d="M 56 -22 C 60 -8 56 4 48 -2 L 46 -22 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
+          <g transform={`translate(0 -64) scale(1 ${flatScaleY}) translate(0 64)`}>
+            <path
+              d={`M -57 -14 C -64 -52 -36 -82 6 -86 C 34 -88 58 -76 66 -64 C 54 -54 58 -36 56 -14 C 42 -32 14 -40 -14 -36 C -34 -34 -48 -26 -57 -14 Z`}
+              {...s}
+            />
+            <path d="M -26 -64 Q 10 -78 48 -64" stroke={sheen} strokeWidth={5.4} fill="none" strokeLinecap="round" opacity={0.62} />
+            <path d="M -28 -48 Q 8 -58 46 -46 M -10 -38 Q 18 -46 42 -34" stroke={deep} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.58} />
+          </g>
+        </g>
+      );
+    case "baldSide":
+      return (
+        <g>
+          {/* Classic cartoon bald dome specular gleam + puffy tufted side hair */}
+          <ellipse cx={-20} cy={-46} rx={15} ry={6.5} transform="rotate(-20 -20 -46)" fill="#ffffff" opacity={0.72} />
+          <path d="M -56 -24 C -68 -20 -68 2 -54 10 C -48 4 -48 -10 -48 -20 Z" fill={color === "#8a4b24" ? "#e4e6ee" : color} stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
+          <path d="M 56 -24 C 68 -20 68 2 54 10 C 48 4 48 -10 48 -20 Z" fill={color === "#8a4b24" ? "#e4e6ee" : color} stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
+          <path d="M -60 -12 Q -56 -6 -53 0 M 60 -12 Q 56 -6 53 0" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
+        </g>
+      );
+    case "wolfCut":
+      return (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          <g transform={`translate(0 -62) scale(1 ${flatScaleY}) translate(0 62)`}>
+            {/* Trendy layered wolf-cut with dynamic top texture & wispy forehead strands */}
+            <path
+              d="M -58 -6 C -66 -40 -50 -68 -28 -80 L -16 -92 L -4 -82 L 14 -94 L 24 -80 C 48 -72 66 -44 58 -6 C 48 -24 38 -36 28 -22 C 18 -38 6 -40 -4 -22 C -16 -38 -32 -36 -42 -20 C -48 -14 -53 -10 -58 -6 Z"
+              {...s}
+            />
+            <path d="M -26 -66 Q 2 -78 30 -64" stroke={sheen} strokeWidth={4.8} fill="none" strokeLinecap="round" opacity={0.56} />
+            <path d="M -26 -46 L -16 -24 M 2 -48 L 4 -24 M 26 -46 L 20 -24" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.60} />
+          </g>
+        </g>
+      );
+    case "ancientTopknot":
+      return (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Swept-back classic historical hairline with delicate side strands */}
+          <path d="M -56 -12 C -62 -56 -26 -76 0 -76 C 26 -76 62 -56 56 -12 C 44 -34 20 -44 0 -44 C -20 -44 -44 -34 -56 -12 Z" {...s} />
+          <path d="M -55 -14 C -58 10 -54 28 -48 36 M 55 -14 C 58 10 54 28 48 36" stroke={color} strokeWidth={6.5} fill="none" strokeLinecap="round" />
+          <path d="M -55 -14 C -58 10 -54 28 -48 36 M 55 -14 C 58 10 54 28 48 36" stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+          <path d="M -26 -58 Q 0 -68 26 -58" stroke={sheen} strokeWidth={4.4} fill="none" strokeLinecap="round" opacity={0.55} />
         </g>
       );
   }

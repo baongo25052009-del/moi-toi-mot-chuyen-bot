@@ -178,7 +178,7 @@ async function main() {
             chromiumOptions,
             browserExecutable,
             scale,
-            crf: 18,
+            crf: 12,
             timeoutInMilliseconds: 180000,
             concurrency: attemptConc,
             onProgress: ({ renderedFrames }) => {
@@ -227,7 +227,7 @@ async function main() {
     await ff(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatList, "-c", "copy", rawOut]);
     touchRenderHeartbeat(cfg);
 
-    // 3. Master audio (-14 LUFS, <= -2.0 dBTP, LRA >= 4.0 LU, true pre-twist silence) & mux broadcast BT.709 yuv420p MP4
+    // 3. Master audio (-14 LUFS, <= -2.0 dBTP, LRA >= 4.0 LU, true pre-twist silence) & mux YouTube Shorts crisp BT.709 yuv420p MP4
     const m4a = path.join(outDir, "master.m4a");
     await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
     const candidate = path.join(outDir, `${slug}-candidate.mp4`);
@@ -244,14 +244,20 @@ async function main() {
             : "1080:1920"
           : null;
     const vf = targetDims
-      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.35:3:3:0.0,format=yuv420p`
-      : `scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
-    log(`Encoding broadcast BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
+      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.32:3:3:0.0,format=yuv420p`
+      : `unsharp=3:3:0.24:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
+    log(`Encoding YouTube Shorts crisp BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
     await ff([
       "-y", "-v", "error", "-i", rawOut, "-i", m4a,
       "-map", "0:v:0", "-map", "1:a:0",
       "-vf", vf,
-      "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+      "-c:v", "libx264",
+      "-preset", "medium",
+      "-crf", "15",
+      "-profile:v", "high", "-level", "4.2",
+      "-tune", "animation",
+      "-x264-params", "ref=4:bframes=2:keyint=15:min-keyint=15:scenecut=0:deblock=0,0",
+      "-maxrate", "16M", "-bufsize", "32M",
       "-pix_fmt", "yuv420p",
       "-color_range", "tv",
       "-colorspace", "bt709",
