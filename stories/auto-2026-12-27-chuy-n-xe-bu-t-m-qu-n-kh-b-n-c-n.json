@@ -1,0 +1,1109 @@
+{
+  "title": "Chuyến Xe Buýt Đêm Quên Khứ — Bạn Có Nhớ Vé Đi Đâu? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "seriesTag": "Mỗi Tối Một Chuyện",
+  "characterStyle": "bean2d",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#1e3a8a",
+      "outfit": "trenchCoat",
+      "hair": "wolfCut",
+      "hairColor": "#0f172a",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "luan": {
+      "name": "Luân",
+      "color": "#047857",
+      "outfit": "cardigan",
+      "hair": "baldSide",
+      "hairColor": "#334155",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "round",
+      "build": "big",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Chàng trai cầm vé màu xanh bước lên chuyến xe buýt trống trải giữa màn đêm tĩnh lặng.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "ticket_prop",
+          "type": "invitation_card_3d",
+          "x": 0.57,
+          "z": 0.5,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "vé",
+          "actor": "nam",
+          "pose": "holdUp",
+          "expression": "suspicious"
+        }
+      ],
+      "sfx": [
+        "door",
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "bước",
+          "contactAt": "lên",
+          "endAt": "trống"
+        }
+      ]
+    },
+    {
+      "say": "Nam ngồi xuống chiếc ghế nhựa cũ kỹ rồi đặt tấm vé lên bàn gỗ phía trước.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "sit",
+          "expression": "neutral",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_prop",
+          "type": "table",
+          "x": 0.72,
+          "z": 0.4,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "ticket_prop",
+          "type": "invitation_card_3d",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "ngồi",
+          "actor": "nam",
+          "pose": "sit",
+          "expression": "neutral"
+        },
+        {
+          "at": "đặt",
+          "actor": "nam",
+          "pose": "placeCard",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "drop",
+          "target": "ticket_prop",
+          "triggerTarget": "prop:table_prop",
+          "hand": "right",
+          "at": "đặt",
+          "contactAt": "lên",
+          "endAt": "bàn"
+        }
+      ]
+    },
+    {
+      "say": "Người soát vé bước đến từ phía sau với chiếc đồng hồ cổ trên tay.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "luan",
+          "x": 0.7,
+          "z": 0.52,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.48,
+          "z": 0.52,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "luan",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "vé",
+          "actor": "luan",
+          "pose": "walk",
+          "expression": "neutral"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "luan",
+          "action": "walk",
+          "direction": "left",
+          "hand": "right",
+          "at": "bước",
+          "contactAt": "đến",
+          "endAt": "sau"
+        }
+      ]
+    },
+    {
+      "say": "Luân gõ nhẹ ngón tay lên mặt bàn gỗ rồi chỉ vào dòng chữ lạ trên vé.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "luan",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_prop",
+          "type": "table",
+          "x": 0.43,
+          "z": 0.4,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "ticket_prop",
+          "type": "invitation_card_3d",
+          "x": 0.43,
+          "z": 0.42,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "luan",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "gõ",
+          "actor": "luan",
+          "pose": "point",
+          "expression": "suspicious"
+        }
+      ],
+      "sfx": [
+        "knock"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "luan",
+          "action": "pressButton",
+          "target": "table_prop",
+          "hand": "right",
+          "at": "gõ",
+          "contactAt": "nhẹ",
+          "endAt": "bàn"
+        }
+      ]
+    },
+    {
+      "say": "Nam cúi đầu đọc kỹ dòng chữ Tiếng Việt viết tay bằng mực đỏ trên chiếc vé.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.38,
+          "z": 0.52,
+          "pose": "read",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "ticket_prop",
+          "type": "invitation_card_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đọc",
+          "actor": "nam",
+          "pose": "read",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "liftToEye",
+          "target": "ticket_prop",
+          "hand": "right",
+          "at": "đọc",
+          "contactAt": "kỹ",
+          "endAt": "vé"
+        }
+      ]
+    },
+    {
+      "say": "Dòng chữ ghi rõ ràng rằng chuyến xe này không bao giờ có điểm dừng cuối cùng.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.4,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "luan",
+          "x": 0.7,
+          "z": 0.52,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.55,
+          "z": 0.32,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "rõ",
+          "actor": "nam",
+          "pose": "shrug",
+          "expression": "shocked"
+        },
+        {
+          "at": "dừng",
+          "actor": "luan",
+          "pose": "nod",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nam vội vàng đứng bật dậy khỏi chiếc ghế rồi quay sang nhìn cửa xe đóng kín.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.52,
+          "pose": "stand",
+          "expression": "scared",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "bus_door",
+          "type": "door",
+          "x": 0.75,
+          "z": 0.52,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đứng",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "terrified"
+        },
+        {
+          "at": "quay",
+          "actor": "nam",
+          "pose": "lookR",
+          "expression": "scared"
+        }
+      ],
+      "sfx": [
+        "door"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "openDoor",
+          "target": "bus_door",
+          "hand": "right",
+          "at": "đứng",
+          "contactAt": "dậy",
+          "endAt": "khỏi"
+        }
+      ]
+    },
+    {
+      "say": "Luân mỉm cười điềm tĩnh đặt một chiếc đồng hồ quả quýt lên mặt bàn nhỏ.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "luan",
+          "x": 0.6,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "table_prop",
+          "type": "table",
+          "x": 0.38,
+          "z": 0.4,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.38,
+          "z": 0.42,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "luan",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "mỉm",
+          "actor": "luan",
+          "pose": "talk",
+          "expression": "smug"
+        },
+        {
+          "at": "đặt",
+          "actor": "luan",
+          "pose": "placeCard",
+          "expression": "neutral"
+        }
+      ],
+      "sfx": [
+        "clock"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "luan",
+          "action": "drop",
+          "target": "clock_prop",
+          "triggerTarget": "prop:table_prop",
+          "hand": "right",
+          "at": "đặt",
+          "contactAt": "lên",
+          "endAt": "bàn"
+        }
+      ]
+    },
+    {
+      "say": "Chiếc kim đồng hồ đột ngột quay ngược lại với tốc độ cực kỳ chóng mặt.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "luan",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "point",
+          "expression": "scheming",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "luan",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "quay",
+          "actor": "luan",
+          "pose": "point",
+          "expression": "scheming"
+        }
+      ],
+      "sfx": [
+        "alarm"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "luan",
+          "action": "pressButton",
+          "target": "clock_prop",
+          "hand": "right",
+          "at": "quay",
+          "contactAt": "ngược",
+          "endAt": "lại"
+        }
+      ]
+    },
+    {
+      "say": "Nam hoảng hốt lùi lại phía sau khi không gian xung quanh bắt đầu biến đổi.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.38,
+          "z": 0.52,
+          "pose": "backAway",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "chair_prop",
+          "type": "chair",
+          "x": 0.5,
+          "z": 0.52,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "hoảng",
+          "actor": "nam",
+          "pose": "backAway",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [
+        "rumble"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "left",
+          "hand": "right",
+          "at": "lùi",
+          "contactAt": "lại",
+          "endAt": "sau"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng đúng lúc chiếc xe dừng hẳn, một quyển sách cũ bất ngờ rơi xuống sàn.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "crouchPick",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "book_prop",
+          "type": "book",
+          "x": 0.5,
+          "z": 0.45,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "dừng",
+          "actor": "nam",
+          "pose": "crouchPick",
+          "expression": "surprised"
+        },
+        {
+          "at": "rơi",
+          "actor": "nam",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pickUp",
+          "target": "book_prop",
+          "hand": "right",
+          "at": "rơi",
+          "contactAt": "xuống",
+          "endAt": "sàn"
+        }
+      ]
+    },
+    {
+      "say": "Nam lật mở trang bìa và phát hiện đây chính là cuốn nhật ký của chính mình.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "read",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "book_prop",
+          "type": "book",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "lật",
+          "actor": "nam",
+          "pose": "read",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "liftToEye",
+          "target": "book_prop",
+          "hand": "right",
+          "at": "lật",
+          "contactAt": "mở",
+          "endAt": "bìa"
+        }
+      ]
+    },
+    {
+      "say": "Trên trang cuối viết một dòng chữ nguệch ngoạc: bạn đã quên mất cách thức trở về.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "read",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "book_prop",
+          "type": "book",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "cuối",
+          "actor": "nam",
+          "pose": "read",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "liftToEye",
+          "target": "book_prop",
+          "hand": "right",
+          "at": "viết",
+          "contactAt": "dòng",
+          "endAt": "chữ"
+        }
+      ]
+    },
+    {
+      "say": "Và khi Nam ngước lên nhìn qua khung kính xe buýt, tài xế chính là hình bóng của cậu.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "shockJump",
+          "expression": "mindBlown",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "glass_mirror",
+          "type": "door",
+          "x": 0.5,
+          "z": 0.35,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "ngước",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pressButton",
+          "target": "glass_mirror",
+          "hand": "right",
+          "at": "ngước",
+          "contactAt": "lên",
+          "endAt": "nhìn"
+        }
+      ]
+    },
+    {
+      "say": "Hóa ra chuyến xe này đã chạy suốt một vòng tròn vô tận suốt mười năm qua.",
+      "bg": "void",
+      "location": "open_world_night_neon",
+      "time": "day",
+      "light": "dawn",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.72,
+          "z": 0.42,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "vòng",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "bell"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pressButton",
+          "target": "clock_prop",
+          "hand": "right",
+          "at": "chạy",
+          "contactAt": "suốt",
+          "endAt": "vòng"
+        }
+      ],
+      "silenceDrop": true
+    }
+  ]
+}
