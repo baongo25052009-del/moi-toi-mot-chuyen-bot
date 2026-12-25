@@ -1,0 +1,1123 @@
+{
+  "title": "Mật Khẩu Máy Rút Tiền Đột Ngột Nhả Gấp Đôi Tiền! #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "seriesTag": "Mỗi Tối Một Chuyện",
+  "characterStyle": "bean2d",
+  "cast": {
+    "nam": {
+      "name": "Nam",
+      "color": "#2563eb",
+      "outfit": "hoodie",
+      "hair": "spiky",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "ongba": {
+      "name": "Ông Ba",
+      "color": "#0f766e",
+      "outfit": "suit",
+      "hair": "old",
+      "hairColor": "#cbd5e1",
+      "hat": "bowler",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": true,
+      "beard": false,
+      "glasses": "none",
+      "build": "big",
+      "lashes": false
+    }
+  },
+  "shots": [
+    {
+      "say": "Chàng trai nhập sai mã sáu số, máy rút tiền lập tức nhả thêm một triệu đồng.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "pressButton",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "atm_box",
+          "type": "safe_vault_3d",
+          "x": 0.67,
+          "z": 0.42,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "money_extra",
+          "type": "money_pile_3d",
+          "x": 0.67,
+          "z": 0.58,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "sai",
+          "actor": "nam",
+          "pose": "shockJump",
+          "expression": "surprised"
+        },
+        {
+          "at": "nhả",
+          "actor": "nam",
+          "pose": "dropMoney",
+          "expression": "smug",
+          "sfx": "cash"
+        }
+      ],
+      "sfx": [
+        "cash"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pressButton",
+          "target": "atm_box",
+          "hand": "right",
+          "at": "nhập",
+          "contactAt": "sai",
+          "endAt": "số"
+        }
+      ]
+    },
+    {
+      "say": "Nam vội vã nhét xấp tiền thừa vào túi áo trước khi người xếp hàng phát hiện.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "crouchPick",
+          "expression": "scheming",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cash_bundle",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.55,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "vội",
+          "actor": "nam",
+          "expression": "grin"
+        },
+        {
+          "at": "thừa",
+          "actor": "nam",
+          "pose": "holdUp",
+          "expression": "smug",
+          "sfx": "paper"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pickUp",
+          "target": "cash_bundle",
+          "hand": "right",
+          "at": "nhét",
+          "contactAt": "xấp",
+          "endAt": "thừa"
+        }
+      ]
+    },
+    {
+      "say": "Ông Ba đứng phía sau tỏ vẻ nghi ngờ nhìn chằm chằm vào màn hình máy.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "crossed",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nam",
+          "x": 0.32,
+          "z": 0.52,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "monitor_main",
+          "type": "monitor_wall_3d",
+          "x": 0.5,
+          "z": 0.32,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ongba",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "nghi",
+          "actor": "ongba",
+          "pose": "inspect",
+          "expression": "suspicious"
+        },
+        {
+          "at": "màn",
+          "actor": "ongba",
+          "pose": "point",
+          "expression": "angry"
+        },
+        {
+          "at": "chằm",
+          "actor": "nam",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cả hai bước vào quán cà phê tối cổ để kiểm tra lại số dư trong tài khoản.",
+      "bg": "void",
+      "location": "auto_underground_retro_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongba",
+          "x": 0.68,
+          "z": 0.5,
+          "pose": "walk",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cafe_table",
+          "type": "coffee_table",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "dollyZoom",
+      "camAngle": "eye",
+      "lens": "wide",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "bước",
+          "actor": "nam",
+          "pose": "walk",
+          "expression": "neutral"
+        },
+        {
+          "at": "kiểm",
+          "actor": "ongba",
+          "pose": "sit",
+          "expression": "suspicious",
+          "sfx": "door"
+        }
+      ],
+      "sfx": [
+        "door",
+        "footsteps"
+      ],
+      "transition": "matchCut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "bước",
+          "contactAt": "vào",
+          "endAt": "quán"
+        }
+      ]
+    },
+    {
+      "say": "Nam đặt chiếc điện thoại lên bàn rồi mở ứng dụng ngân hàng lên xem.",
+      "bg": "void",
+      "location": "auto_underground_retro_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.48,
+          "z": 0.5,
+          "pose": "sit",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "phone_device",
+          "type": "phone",
+          "x": 0.48,
+          "z": 0.52,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "coffee_cup",
+          "type": "ceramic_mug_3d",
+          "x": 0.7,
+          "z": 0.52,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đặt",
+          "actor": "nam",
+          "pose": "placeUp",
+          "expression": "surprised"
+        },
+        {
+          "at": "mở",
+          "actor": "nam",
+          "pose": "phone",
+          "expression": "shocked",
+          "sfx": "click"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "pickUp",
+          "target": "phone_device",
+          "hand": "right",
+          "at": "đặt",
+          "contactAt": "chiếc",
+          "endAt": "điện"
+        }
+      ]
+    },
+    {
+      "say": "Số dư trong tài khoản hiển thị con số màu xanh tăng lên cực kỳ vô lý.",
+      "bg": "void",
+      "location": "auto_underground_retro_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "phoneLook",
+          "expression": "mindBlown",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "phone_screen",
+          "type": "phone",
+          "x": 0.72,
+          "z": 0.5,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "hiển",
+          "actor": "nam",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        },
+        {
+          "at": "tăng",
+          "actor": "nam",
+          "pose": "holdEyeLevel",
+          "expression": "smug",
+          "sfx": "cash"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Ông Ba ngồi bên cạnh liền rút điện thoại của mình ra để kiểm tra đối chiếu.",
+      "bg": "void",
+      "location": "auto_underground_retro_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "sit",
+          "expression": "worried",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nam",
+          "x": 0.32,
+          "z": 0.5,
+          "pose": "sit",
+          "expression": "smug",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "phone_ongba",
+          "type": "phone",
+          "x": 0.65,
+          "z": 0.52,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ongba",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "liền",
+          "actor": "ongba",
+          "pose": "phone",
+          "expression": "worried"
+        },
+        {
+          "at": "kiểm",
+          "actor": "ongba",
+          "pose": "read",
+          "expression": "shocked",
+          "sfx": "click"
+        },
+        {
+          "at": "để",
+          "actor": "nam",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "ongba",
+          "action": "pickUp",
+          "target": "phone_ongba",
+          "hand": "right",
+          "at": "rút",
+          "contactAt": "điện",
+          "endAt": "thoại"
+        }
+      ]
+    },
+    {
+      "say": "Khuôn mặt ông bỗng tái mét khi nhận ra tài khoản của mình trống hoác.",
+      "bg": "void",
+      "location": "auto_underground_retro_cafe",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "slapForehead",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "phone_ongba_2",
+          "type": "phone",
+          "x": 0.72,
+          "z": 0.52,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ongba",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "tái",
+          "actor": "ongba",
+          "pose": "shockJump",
+          "expression": "terrified"
+        },
+        {
+          "at": "trống",
+          "actor": "ongba",
+          "pose": "cower",
+          "expression": "shocked",
+          "sfx": "gasp"
+        }
+      ],
+      "sfx": [
+        "heartbeat"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Họ rời quán chạy thẳng tới hành lang trưng bày gương cổ ở giữa trung tâm.",
+      "bg": "void",
+      "location": "auto_classic_mirror_gallery",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.3,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "ongba",
+          "x": 0.65,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "angry",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "mirror_wall",
+          "type": "door",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "nam",
+          "pose": "run",
+          "expression": "worried"
+        },
+        {
+          "at": "tới",
+          "actor": "ongba",
+          "pose": "run",
+          "expression": "angry",
+          "sfx": "footsteps"
+        }
+      ],
+      "sfx": [
+        "footsteps",
+        "door"
+      ],
+      "transition": "whipRight",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "walk",
+          "direction": "right",
+          "hand": "right",
+          "at": "rời",
+          "contactAt": "quán",
+          "endAt": "chạy"
+        }
+      ]
+    },
+    {
+      "say": "Tấm gương phản chiếu số tiền trong tài khoản đổi thành thời gian sống.",
+      "bg": "void",
+      "location": "auto_classic_mirror_gallery",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "inspect",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "mirror_grand",
+          "type": "glass_pedestal_3d",
+          "x": 0.67,
+          "z": 0.4,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "phản",
+          "actor": "nam",
+          "pose": "pointBrain",
+          "expression": "mindBlown"
+        },
+        {
+          "at": "đổi",
+          "actor": "nam",
+          "pose": "holdUp",
+          "expression": "surprised",
+          "sfx": "tick"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Mỗi một triệu đồng rút thừa chính là mua bớt năm ngày tuổi thọ.",
+      "bg": "void",
+      "location": "auto_classic_mirror_gallery",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ongba",
+          "x": 0.6,
+          "z": 0.5,
+          "pose": "pointDown",
+          "expression": "terrified",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "nam",
+          "x": 0.28,
+          "z": 0.5,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "clock_prop",
+          "type": "clock",
+          "x": 0.5,
+          "z": 0.3,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ongba",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "mỗi",
+          "actor": "ongba",
+          "pose": "accuse",
+          "expression": "angry"
+        },
+        {
+          "at": "mua",
+          "actor": "ongba",
+          "pose": "shakeHead",
+          "expression": "terrified",
+          "sfx": "clock"
+        },
+        {
+          "at": "năm",
+          "actor": "nam",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "clock"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nam quay sang nhìn đống tiền trong tay với vẻ mặt hoàn toàn chết lặng.",
+      "bg": "void",
+      "location": "auto_classic_mirror_gallery",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "hold",
+          "expression": "shocked",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "money_hand",
+          "type": "money_pile_3d",
+          "x": 0.72,
+          "z": 0.55,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "quay",
+          "actor": "nam",
+          "pose": "lookR",
+          "expression": "scared"
+        },
+        {
+          "at": "chết",
+          "actor": "nam",
+          "pose": "collapse",
+          "expression": "dead",
+          "sfx": "thud"
+        }
+      ],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng khi anh nhét xấp tiền lại vào khe máy ATM đêm qua...",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "handOver",
+          "expression": "determined",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "atm_slot",
+          "type": "safe_vault_3d",
+          "x": 0.72,
+          "z": 0.4,
+          "scale": 0.8,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "money_return",
+          "type": "money_pile_3d",
+          "x": 0.72,
+          "z": 0.52,
+          "scale": 0.75,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "nam",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "nhét",
+          "actor": "nam",
+          "pose": "dropMoney",
+          "expression": "determined"
+        },
+        {
+          "at": "ATM",
+          "actor": "nam",
+          "pose": "pressButton",
+          "expression": "smug",
+          "sfx": "paper"
+        }
+      ],
+      "sfx": [
+        "paper"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "nam",
+          "action": "drop",
+          "target": "money_return",
+          "hand": "right",
+          "at": "nhét",
+          "contactAt": "xấp",
+          "endAt": "máy"
+        }
+      ]
+    },
+    {
+      "say": "Thời gian sống lập tức được cộng dồn gấp đôi vào tài khoản người tiếp theo.",
+      "bg": "void",
+      "location": "open_world_city",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "nam",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "cheer",
+          "expression": "smug",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "monitor_glow",
+          "type": "monitor_wall_3d",
+          "x": 0.72,
+          "z": 0.4,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "nam",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "fx": [
+        "luckyHalo"
+      ],
+      "beats": [
+        {
+          "at": "cộng",
+          "actor": "nam",
+          "pose": "point",
+          "expression": "grin"
+        },
+        {
+          "at": "theo",
+          "actor": "nam",
+          "pose": "stand",
+          "expression": "smug",
+          "sfx": "cash"
+        }
+      ],
+      "sfx": [
+        "cash"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}

@@ -194,8 +194,9 @@
       "scheduledAtUTC": "2026-12-25T13:30:00Z",
       "scheduledAtVN": "2026-12-25T20:30:00+07:00",
       "pendingComment": "Nếu chỉ được chọn 1 trong 2 cho cả cuộc đời: IQ 1000 (A) hay EQ 1000 (B)? Chia 2 phe tranh luận mạnh nào! 👇",
-      "commentPosted": false,
-      "createdAt": "2026-12-24T17:34:44.499Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-24T17:34:44.499Z",
+      "commentId": "UgxVh34QwZxOjUTkHEB4AaABAg"
     },
     {
       "id": "auto-2026-12-26-1798190555477",
@@ -226,6 +227,20 @@
       "pendingComment": "Nếu 3 giờ sáng điện thoại người thân đã khuất gọi tới, bạn sẽ tắt nguồn bỏ chạy (A) hay bắt máy nghe (B)? 👇",
       "commentPosted": false,
       "createdAt": "2026-12-25T12:08:37.222Z"
+    },
+    {
+      "id": "auto-2026-12-27-1798219335755",
+      "slug": "m-t-kh-u-m-y-r-t-ti-n-t-ng-t-nh-g-p-i-ti-n-shorts",
+      "title": "Mật Khẩu Máy Rút Tiền Đột Ngột Nhả Gấp Đôi Tiền! #shorts",
+      "genre": "whatif",
+      "source": "gemini-free",
+      "storyPath": "stories/auto-2026-12-27-m-t-kh-u-m-y-r-t-ti-n-t-ng-t-nh-.json",
+      "videoId": "Ib51YQ0Xu1U",
+      "scheduledAtUTC": "2026-12-27T04:15:00Z",
+      "scheduledAtVN": "2026-12-27T11:15:00+07:00",
+      "pendingComment": "Bạn sẽ làm gì nếu cây ATM nhà bên cạnh nhả gấp đôi số tiền bạn vừa rút? 💸🤔",
+      "commentPosted": false,
+      "createdAt": "2026-12-25T17:22:15.755Z"
     }
   ]
 }
