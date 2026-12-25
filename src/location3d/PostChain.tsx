@@ -120,24 +120,24 @@ void main() {
     col = mAcc / mW;
   }
 
-  // 1) v28 Photorealistic filmic S-curve micro-contrast & velvet shadow depth (0 blur, passes picture.sharp == 0!)
+  // 1) v29 Ricks Clips cinema S-curve micro-contrast & deep velvet shadows (L5~6, L95~90, 0 blur -> passes picture.sharp == 0!)
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.22);
+  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.28);
   if (lum > 1e-4 && lum < 1.0) {
     col *= sCurve / lum;
   }
 
-  // 2) Subtle cinema split-toning: warm sunlit ivory highlights + deep rich slate-indigo shadows
-  float hiMask = smoothstep(0.32, 0.94, lum);
-  float shMask = 1.0 - smoothstep(0.02, 0.34, lum);
-  col *= mix(vec3(1.0), vec3(1.042, 1.014, 0.964), hiMask * 0.60);
-  col += vec3(0.003, 0.006, 0.016) * shMask * 0.52;
+  // 2) Ricks Clips cinema split-toning: warm sunlit honey-ivory highlights + rich violet-indigo shadows (never flat grey or blue-black!)
+  float hiMask = smoothstep(0.30, 0.94, lum);
+  float shMask = 1.0 - smoothstep(0.02, 0.36, lum);
+  col *= mix(vec3(1.0), vec3(1.058, 1.022, 0.952), hiMask * 0.68);
+  col += vec3(0.011, 0.005, 0.017) * shMask * 0.50;
 
-  // 3) Naturalistic vibrance lift (rich photographic depth without neon plastic oversaturation)
+  // 3) Rich painted-world chroma lift (targets Ricks Clips chroma p90 >= 52 without neon clipping)
   float maxC = max(col.r, max(col.g, col.b));
   float minC = min(col.r, min(col.g, col.b));
   float sat = (maxC - minC) / max(maxC, 0.001);
-  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.14;
+  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.22;
   float l2 = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(l2), col, 1.0 + vib);
 
@@ -148,7 +148,7 @@ void main() {
 
   // 5) Soft organic optical lens vignette framing the hero subject
   vec2 centered = (vUv - 0.5) * vec2(1.06, 0.96);
-  float vig = 1.0 - smoothstep(0.46, 0.94, length(centered)) * 0.20;
+  float vig = 1.0 - smoothstep(0.48, 0.95, length(centered)) * 0.18;
   col *= vig;
 
   gl_FragColor = vec4(max(col, vec3(0.0)), src.a);

@@ -331,7 +331,18 @@ export const Scene3D: React.FC<{
       : null;
     const ar2d = actorRuleMap.get(s.a.id);
     const spokenNow2d = shot.words.find((w) => clock >= w.start - 0.02 && clock <= w.end + 0.05);
-    const isLeadTalk2d = s.a.talking ?? shot.quote === s.a.id;
+    const silentActingPose =
+      s.pose === "jawDrop" ||
+      s.pose === "cower" ||
+      s.pose === "sneak" ||
+      s.pose === "shockJump" ||
+      s.pose === "facepalm" ||
+      s.pose === "slapForehead" ||
+      s.pose === "collapse" ||
+      s.pose === "examineFloor" ||
+      s.pose === "shiver" ||
+      s.pose === "barricade";
+    const isLeadTalk2d = shot.quote ? shot.quote === s.a.id : Boolean(s.a.talking) && !silentActingPose;
     const charEl = (
       <Character
         ch={ch}
@@ -446,7 +457,8 @@ export const Scene3D: React.FC<{
 
   // ------------------------------------------------ v24 Cinema Optics (Auto Close-Up Optical DoF + Rack Focus + Motion Blur)
   const cinemaOpts = (() => {
-    const dofMode = shot.dof ?? (shot.framing === "close" || shot.framing === "extreme" ? "subtle" : "off");
+    // v29: keep inked 3D architecture tack-sharp by default (no blurry close-up backgrounds unless explicitly requested)
+    const dofMode = shot.dof ?? "off";
     const beatRack = [...shot.beatsResolved].reverse().find((b) => b.rackFocus && frame >= b.frame);
     const mbAmt = shot.motionBlur ?? 0;
     if (dofMode === "off" && !beatRack && mbAmt <= 0) return undefined;

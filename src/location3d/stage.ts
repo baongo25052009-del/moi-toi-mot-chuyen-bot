@@ -7,7 +7,7 @@
 // so the picture is one continuous move instead of a row of cuts.
 import * as THREE from "three";
 import { PROPS } from "../catalog";
-import { H, INSERT_SHARE, SAFE, SIGN_LIFT, W, clamp, ease, easeOut, hashStr, lerp, rand, canvasSize, safeZoneFor, type VideoFormat } from "../theme";
+import { H, INSERT_SHARE, SAFE, SIGN_LIFT, W, clamp, ease, easeOut, hashStr, lerp, minJerk, rand, canvasSize, safeZoneFor, type VideoFormat } from "../theme";
 export { INSERT_SHARE };
 import type { Character, ResolvedShot } from "../schema";
 import { resolveActors, type ActorState } from "../scene/actorState";
@@ -819,8 +819,8 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const dist = framing === "vast" ? Math.min(HEIGHT / (size * 2 * tan), shellInside) : HEIGHT / (size * 2 * tan); // G24: a vast picture indoors stops inside the room (shellInside); outdoors shellInside is Infinity
     const capD = framing === "vast" ? shellInside : Infinity; // G24: no aim, drift or fallback of a vast set-up may go past the shell
     const dramatic = shot.camera === "crashZoom" || shot.camAngle === "dutch" || shot.fx.some((f) => DRAMA.has(f)) || shot.beatsResolved.some((b) => b.frame >= from - 4 && b.frame < to && ((b.fx && DRAMA.has(b.fx)) || (b.expression && TENSE.has(b.expression))));
-    // a preferred height for this set-up, different from one set-up to the next: eye level, low hero angle, or looking down
-    const heights = scenery.indoor ? (tight ? [-2, 3, 8] : [4, 9, 15]) : framing === "vast" ? [8, 11, 14] : tight ? [-6, -1, 4, 9] : [4, 10, 17, 25];
+    // v29 chest/eye-level camera heights so 3D walls, windows, sky & street depth frame the subject instead of empty floor tiles
+    const heights = scenery.indoor ? (tight ? [-3, 0, 3] : [0, 2, 5]) : framing === "vast" ? [5, 8, 11] : tight ? [-5, -1, 2, 5] : [1, 4, 7, 10];
     const autoEl = heights[Math.floor(rand(seed * 53 + k * 3.1) * heights.length) % heights.length];
     const camAngle = shot.camAngle && shot.camAngle !== "auto" ? shot.camAngle : undefined;
     const wantEl = camAngle === "worm" ? -10
@@ -1138,15 +1138,15 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const tilt = shot.camRoll !== undefined
       ? shot.camRoll
       : camAngle === "dutch"
-        ? (dir > 0 ? 10 : -10)
-        : dramatic ? (rand(seed * 31 + k) > 0.5 ? 1 : -1) * (4 + 3 * rand(seed * 17 + k)) : 0;
+        ? (dir > 0 ? 5.5 : -5.5)
+        : 0;
     const directedAz = shot.camera === "orbit" || shot.camera === "arcLeft" || shot.camera === "arcRight" || shot.camera.startsWith("pan");
     const ends = (scale: number): [Comp, Comp] => {
       const kSpd = spd * scale;
       const dAz = (driftAz * (directedAz ? 1 : dir) * secs * slow * kSpd) / 2;
       const dEl = (driftEl * secs * slow * kSpd) / 2;
       const dDist = ((framing === "vast" && shot.camera !== "dollyZoom" && shot.camera !== "flyThrough" ? -0.07 : driftDist) * secs * kSpd) / 2;
-      const rollDrift = shot.camera === "locked" ? 0 : shot.camera === "flyThrough" ? 2.6 * dir : 0.9 * dir * Math.min(1, spd);
+      const rollDrift = shot.camera === "locked" ? 0 : shot.camera === "flyThrough" ? 1.8 * dir : 0;
       const end = (s: number): Comp => ({
         at: centre.at, dist: centre.dist * Math.exp(s * dDist), az: clamp(centre.az + s * dAz, Math.min(centre.az, -azMax - 8), Math.max(centre.az, azMax + 8)),
         el: clamp(centre.el + s * dEl, elMin, Math.max(centre.el, elMax + 6)), roll: tilt + s * rollDrift, lift: centre.lift,
@@ -1484,13 +1484,18 @@ export const applyCamEase = (u: number, kind?: ResolvedShot["camEase"]): number 
   }
 };
 
+const IMPACT_SFX = new Set(["impact", "boom", "crash", "thunder", "gasp"]);
+const IMPACT_POSES = new Set(["shockJump", "jawDrop", "punch", "kick"]);
+
 /** Where a set-up's own drift puts the camera at a frame. Frames outside the set-up continue the same drift. */
 const track = (s: Setup, frame: number, shot?: ResolvedShot): Comp => {
   const startF = shot?.camStart ? s.from + Math.round(shot.camStart * 30) : s.from;
   const spanF = shot?.camDuration ? Math.max(1, Math.round(shot.camDuration * 30)) : Math.max(1, s.to - startF);
   const raw = (frame - startF) / spanF;
   const hasCustomCurve = !!(shot?.camEase || shot?.camStart || shot?.camDuration);
-  const t = hasCustomCurve ? applyCamEase(clamp(raw, 0, 1), shot?.camEase ?? "easeInOut") : clamp(raw, -0.5, 1.5);
+  // v29 Ricks Clips smooth bell camera: blends 60% minJerk bell + 40% steady crawl so every move glides smoothly & never freezes dead!
+  const bell = raw >= 0 && raw <= 1 ? 0.60 * minJerk(raw) + 0.40 * raw : clamp(raw, -0.5, 1.5);
+  const t = hasCustomCurve ? applyCamEase(clamp(raw, 0, 1), shot?.camEase ?? "easeInOut") : bell;
   return mixComp(s.a, s.b, t);
 };
 
@@ -1505,11 +1510,18 @@ const within = (plan: Plan, frame: number, shot?: ResolvedShot): Comp => {
   return own;
 };
 
-/** The zooms & rolls a story asks for on top of the planned camera: crash zoom, beat zoom, and v9 beat Dutch roll. */
+/** The zooms & rolls a story asks for on top of the planned camera: crash zoom, beat zoom, v29 1-frame impact accent, and beat Dutch roll. */
 const dress = (shot: ResolvedShot, c: Comp, frame: number): Comp => {
   if (shot.camera === "crashZoom" && frame < 9) c = { ...c, dist: c.dist * (1 + 1.3 * (1 - easeOut(clamp(frame / 9)))) };
   for (const b of shot.beatsResolved) {
     if (b.zoom && frame >= b.frame) c = { ...c, dist: c.dist / (1 + (b.zoom - 1) * easeOut(clamp((frame - b.frame) / 6))) };
+    else if (
+      frame === b.frame &&
+      ((b.sfx && IMPACT_SFX.has(b.sfx)) || (b.pose && IMPACT_POSES.has(b.pose)))
+    ) {
+      // Ricks Clips STYLE_NUMBERS: single-frame +2.4% zoom accent strictly on real shock/impact beats (zero camera shake!)
+      c = { ...c, dist: c.dist / 1.024 };
+    }
     if (b.roll !== undefined && frame >= b.frame) {
       const q = easeOut(clamp((frame - b.frame) / 8));
       c = { ...c, roll: lerp(c.roll, b.roll, q) };

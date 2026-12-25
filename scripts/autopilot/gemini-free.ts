@@ -5,11 +5,12 @@
 
 export const PRIORITY_GEMINI_MODELS = [
   "gemini-4-hydrogen",
+  "gemini-2.5-flash",
   "gemini-flash-latest",
+  "gemini-3.8-flash",
+  "gemini-2.5-pro",
   "gemini-flash-lite-latest",
   "gemini-3.5-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-2.5-flash",
 ] as const;
 
 const UNUSABLE_MODEL_RE = /(embedding|imagen|veo|tts|aqa|lyria|robotics|computer-use|deep-research|audio|live|bison|gecko|learnlm)/i;
@@ -22,12 +23,13 @@ let discoveredCache: string[] | null = null;
 function rankDiscoveredModel(name: string): number {
   const n = name.toLowerCase();
   if (n.includes("hydrogen")) return 10;
-  if (n.includes("flash-lite-latest")) return 15;
-  if (n.includes("flash-latest")) return 18;
-  if (n.includes("flash-lite")) return 20;
-  if (n.includes("flash")) return 30;
-  if (n.includes("neon")) return 40;
-  if (n.includes("pro")) return 50;
+  if (n.includes("2.5-flash") && !n.includes("lite")) return 12;
+  if (n.includes("flash-latest") && !n.includes("lite")) return 15;
+  if (n.includes("pro")) return 18;
+  if (n.includes("flash") && !n.includes("lite")) return 22;
+  if (n.includes("neon")) return 30;
+  if (n.includes("flash-lite-latest")) return 38;
+  if (n.includes("flash-lite")) return 44;
   if (n.includes("carbon")) return 60;
   if (n.includes("gemma")) return 80;
   return 70;

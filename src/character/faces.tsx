@@ -49,72 +49,46 @@ const Brow: React.FC<{ x: number; y: number; angle: number; len?: number; flip?:
   );
 };
 
-// Studio anime/graphic-novel eye: shaded sclera under upper lid + luminous layered iris + limbal ring + lower crescent glow + dual specular catchlights + upper lid crease
+// v29 Crisp studio 2.5D cartoon eye: pure bright sclera, bold high-contrast ink pupil/iris, clean catchlight (reads sharply on mobile Shorts)
 const Dot: React.FC<{ x: number; y: number; rx?: number; ry?: number; iris?: string; gx?: number; gy?: number }> = ({
-  x, y, rx = 12.2, ry = 13.4, iris = "#4e3424", gx = 0, gy = 0,
+  x, y, rx = 12.2, ry = 13.4, iris = "#1c1522", gx = 0, gy = 0,
 }) => {
   const px = Math.max(-rx * 0.42, Math.min(rx * 0.42, gx * 6.2));
   const py = Math.max(-ry * 0.36, Math.min(ry * 0.36, -gy * 5.6));
   const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
   const cid = `ed${uid}`;
-  const sgid = `sg${uid}`;
-  const igid = `ig${uid}`;
+  const eyeFill = iris === "#4e3424" ? "#1c1522" : iris;
   return (
     <g>
       <defs>
         <clipPath id={cid}>
           <ellipse cx={x} cy={y} rx={rx} ry={ry} />
         </clipPath>
-        <linearGradient id={sgid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#cfd7e6" />
-          <stop offset="0.34" stopColor="#f6f7fb" />
-          <stop offset="1" stopColor="#fffdf9" />
-        </linearGradient>
-        <linearGradient id={igid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1b1418" />
-          <stop offset="0.45" stopColor={iris} />
-          <stop offset="1" stopColor="#c49468" />
-        </linearGradient>
       </defs>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={`url(#${sgid})`} />
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#ffffff" />
       <g clipPath={`url(#${cid})`}>
-        {/* Outer dark limbal ring + luminous gradient iris */}
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.64} ry={ry * 0.70} fill={`url(#${igid})`} stroke="#1a1216" strokeWidth={1.6} />
-        {/* Warm lower-iris bounce crescent */}
-        <ellipse cx={x + px} cy={y + py + ry * 0.28} rx={rx * 0.38} ry={ry * 0.18} fill="#fff3d6" opacity={0.34} />
-        {/* Crisp pupil */}
-        <ellipse cx={x + px} cy={y + py - ry * 0.03} rx={rx * 0.32} ry={ry * 0.36} fill="#140f14" />
-        {/* Upper eyelid cast shadow across sclera & iris top */}
-        <rect x={x - rx - 2} y={y - ry - 2} width={(rx + 2) * 2} height={ry * 0.56} fill="#252038" opacity={0.18} />
-        {/* Primary & secondary crisp specular catchlights */}
-        <ellipse cx={x + px - rx * 0.24} cy={y + py - ry * 0.24} rx={Math.max(2.6, rx * 0.24)} ry={Math.max(2.2, ry * 0.20)} fill="#ffffff" />
-        <circle cx={x + px + rx * 0.24} cy={y + py + ry * 0.24} r={Math.max(1.3, rx * 0.11)} fill="#ffffff" opacity={0.88} />
+        {/* Crisp high-contrast cartoon pupil/iris */}
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.56} ry={ry * 0.62} fill={eyeFill} />
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.36} ry={ry * 0.40} fill="#0e0a12" />
+        {/* Crisp specular catchlight */}
+        <circle cx={x + px - rx * 0.20} cy={y + py - ry * 0.22} r={Math.max(2.6, rx * 0.22)} fill="#ffffff" />
       </g>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={2.4} opacity={0.86} />
-      {/* Sculpted tapered upper eyelash */}
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={3.0} />
+      {/* Bold upper lash line */}
       <path
-        d={`M ${x - rx - 1.8} ${y - ry * 0.18} Q ${x} ${y - ry - 3.6} ${x + rx + 2.0} ${y - ry * 0.12}`}
+        d={`M ${x - rx - 1.4} ${y - ry * 0.16} Q ${x} ${y - ry - 3.2} ${x + rx + 1.6} ${y - ry * 0.12}`}
         fill="none"
         stroke={INK}
         strokeWidth={4.6}
         strokeLinecap="round"
       />
-      {/* Delicate upper eyelid crease line */}
-      <path
-        d={`M ${x - rx * 0.72} ${y - ry - 4.4} Q ${x} ${y - ry - 7.8} ${x + rx * 0.72} ${y - ry - 4.2}`}
-        fill="none"
-        stroke={INK}
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        opacity={0.38}
-      />
     </g>
   );
 };
 
-// Eye with clean clipped upper/lower eyelid + upper-lid cast shadow + luminous iris
+// Eye with clean clipped upper/lower eyelid + crisp high-contrast ink pupil
 const LidEye: React.FC<{ x: number; y: number; lid: number; botLid?: number; tilt?: number; iris?: string; gx?: number; gy?: number; rx?: number; ry?: number }> = ({
-  x, y, lid, botLid = 0, tilt = 0, iris = "#4e3424", gx = 0, gy = 0, rx = 12.5, ry = 13.4,
+  x, y, lid, botLid = 0, tilt = 0, iris = "#1c1522", gx = 0, gy = 0, rx = 12.5, ry = 13.4,
 }) => {
   const cutTop = y - ry + lid * ry * 2;
   const cutBot = y + ry - botLid * ry * 2;
@@ -122,30 +96,23 @@ const LidEye: React.FC<{ x: number; y: number; lid: number; botLid?: number; til
   const py = Math.max(-ry * 0.36, Math.min(ry * 0.36, -gy * 5.2));
   const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
   const cid = `lid${uid}`;
-  const igid = `lig${uid}`;
+  const eyeFill = iris === "#4e3424" ? "#1c1522" : iris;
   return (
     <g transform={`rotate(${tilt} ${x} ${y})`}>
       <defs>
         <clipPath id={cid}>
           <rect x={x - rx - 4} y={cutTop} width={(rx + 4) * 2} height={Math.max(2, cutBot - cutTop)} />
         </clipPath>
-        <linearGradient id={igid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1c1418" />
-          <stop offset="0.48" stopColor={iris} />
-          <stop offset="1" stopColor="#c49468" />
-        </linearGradient>
       </defs>
       <g clipPath={`url(#${cid})`}>
-        <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fbfaf8" stroke={INK} strokeWidth={2.5} />
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.58} ry={ry * 0.64} fill={`url(#${igid})`} stroke="#1a1216" strokeWidth={1.4} />
-        <ellipse cx={x + px} cy={y + py} rx={rx * 0.30} ry={ry * 0.34} fill="#140f14" />
-        <rect x={x - rx - 2} y={cutTop} width={(rx + 2) * 2} height={Math.max(3, ry * 0.36)} fill="#252038" opacity={0.22} />
-        {lid < 0.58 && <circle cx={x + px - 2.6} cy={y + py - 2.2} r={2.3} fill="#ffffff" />}
+        <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#ffffff" stroke={INK} strokeWidth={2.8} />
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.52} ry={ry * 0.58} fill={eyeFill} />
+        <ellipse cx={x + px} cy={y + py} rx={rx * 0.34} ry={ry * 0.38} fill="#0e0a12" />
+        {lid < 0.58 && <circle cx={x + px - 2.4} cy={y + py - 2.2} r={2.4} fill="#ffffff" />}
       </g>
-      <path d={`M ${x - rx - 2} ${cutTop} Q ${x} ${cutTop + 1.4} ${x + rx + 2} ${cutTop}`} stroke={INK} strokeWidth={4.4} strokeLinecap="round" fill="none" />
-      <path d={`M ${x - rx * 0.65} ${cutTop - 4.2} Q ${x} ${cutTop - 6.6} ${x + rx * 0.65} ${cutTop - 4.0}`} stroke={INK} strokeWidth={1.5} strokeLinecap="round" fill="none" opacity={0.34} />
+      <path d={`M ${x - rx - 2} ${cutTop} Q ${x} ${cutTop + 1.4} ${x + rx + 2} ${cutTop}`} stroke={INK} strokeWidth={4.6} strokeLinecap="round" fill="none" />
       {botLid > 0.02 && (
-        <path d={`M ${x - rx - 1} ${cutBot} Q ${x} ${cutBot - 1} ${x + rx + 1} ${cutBot}`} stroke={INK} strokeWidth={2.8} strokeLinecap="round" fill="none" />
+        <path d={`M ${x - rx - 1} ${cutBot} Q ${x} ${cutBot - 1} ${x + rx + 1} ${cutBot}`} stroke={INK} strokeWidth={3.0} strokeLinecap="round" fill="none" />
       )}
     </g>
   );

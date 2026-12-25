@@ -1,5 +1,5 @@
 import React from "react";
-import { INK, clamp, easeOut, hashStr, lerp, mix, shade } from "../theme";
+import { INK, clamp, easeOut, hashStr, hitCurve, lerp, mix, shade } from "../theme";
 import { FONT } from "../font";
 import type { Character as CharDef } from "../schema";
 import { Face, type Expression, type FaceOverride } from "./faces";
@@ -91,25 +91,29 @@ const WEIGHTY_SQUASH_POSES = new Set([
   "collapse", "cower", "crouchPick", "examineFloor", "sit", "sitLow", "facepalm", "slapForehead", "dodge", "bow",
 ]);
 const INTENSE_POP_EXPRS = new Set(["shocked", "mindBlown", "terrified", "furious", "laugh", "starstruck"]);
+const TURTLE_RECOIL_POSES = new Set(["shockJump", "jawDrop", "cower", "dodge", "shiver"]);
+const TURTLE_RECOIL_EXPRS = new Set(["shocked", "terrified", "scared", "mindBlown"]);
 
 function proceduralSquashY(pose: Pose, poseT: number | undefined, expression: Expression, exprAge: number | undefined, walking: number, walkPhase: number): number {
   let sq = 1;
   const pt = poseT ?? 1;
-  if (pt >= 0 && pt < 1.35) {
-    const u = clamp(pt / 1.35);
-    const wave = Math.sin(u * Math.PI) * Math.exp(-u * 1.45);
-    if (UPWARD_POP_POSES.has(pose)) sq *= 1 + 0.085 * wave;
-    else if (WEIGHTY_SQUASH_POSES.has(pose)) sq *= 1 - 0.075 * wave;
-    else sq *= 1 + 0.028 * wave;
+  if (pt >= 0 && pt < 1.6) {
+    // v29 Disney anticipation dip (first 25%) -> crisp stretch/squash overshoot -> elastic settle
+    const u = clamp(pt / 1.6);
+    const antic = u < 0.22 ? -Math.sin((u / 0.22) * Math.PI) * 0.45 : 0;
+    const wave = Math.sin(u * Math.PI * 1.15) * Math.exp(-u * 1.35) + antic;
+    if (UPWARD_POP_POSES.has(pose)) sq *= 1 + 0.115 * wave;
+    else if (WEIGHTY_SQUASH_POSES.has(pose)) sq *= 1 - 0.095 * wave;
+    else sq *= 1 + 0.042 * wave;
   }
-  if (exprAge !== undefined && exprAge >= 0 && exprAge < 10 && INTENSE_POP_EXPRS.has(expression)) {
-    const eu = exprAge / 10;
-    sq *= 1 + 0.036 * Math.sin(eu * Math.PI);
+  if (exprAge !== undefined && exprAge >= 0 && exprAge < 11 && INTENSE_POP_EXPRS.has(expression)) {
+    const eu = exprAge / 11;
+    sq *= 1 + 0.052 * Math.sin(eu * Math.PI) * Math.exp(-eu * 0.8);
   }
   if (walking > 0.1) {
-    sq *= 1 + Math.sin(walkPhase * 2) * (walking > 1.2 ? 0.030 : 0.016);
+    sq *= 1 + Math.sin(walkPhase * 2) * (walking > 1.2 ? 0.036 : 0.020);
   }
-  return clamp(sq, 0.86, 1.15);
+  return clamp(sq, 0.84, 1.18);
 }
 
 /** Sculpted tailored human torso silhouette (natural sloped shoulders, chest taper, gentle waist & curved hem — NEVER a flat toaster box!) */
@@ -472,11 +476,14 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const mirror = p.facing === "left" ? -1 : 1;
   const look = p.facing === "front" ? 0 : 1;
 
-  // ---------------- pose blending (honors seated posture lock across upper-body beats!) ----------------
+  // ---------------- pose blending (v29 Ricks Clips anticipation -> fast snap -> spring settle!) ----------------
   const dropSeat = p.seatedDrop ?? 58;
   const target = poseDefFor(p.pose, !!p.seated, dropSeat);
   const from = p.prevPose ? poseDefFor(p.prevPose, p.prevSeated ?? !!p.seated, dropSeat) : target;
-  const pt = easeOut(clamp(p.poseT ?? 1));
+  const poseAgeFrames = (p.poseT ?? 1) * 7;
+  const pt = p.prevPose && p.pose !== p.prevPose && poseAgeFrames < 18
+    ? clamp(hitCurve(poseAgeFrames, { antic: 2.0, act: 2.2, settle: 7.0, dip: 0.10, over: 0.16 }), -0.14, 1.18)
+    : easeOut(clamp(p.poseT ?? 1));
   const pd: PoseDef = lerpPose(from, target, pt);
 
   // ---------------- body metrics & continuous living idle ----------------
@@ -485,6 +492,10 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const idleSway = Math.sin(t * 1.4 + seed * 9) * (isSleepy ? 2.2 : 1.0);
   const drowsyNod = isSleepy ? Math.sin(t * 1.55 + seed * 6) * 4.5 : 0;
   const talkNod = p.talking ? Math.sin(t * 9.5 + seed * 4) * 3.4 + Math.sin(t * 3.1 + seed) * 1.4 : 0;
+  const laughBounce =
+    p.expression === "laugh" || p.pose === "laughBelly"
+      ? Math.abs(Math.sin(t * 14 + seed * 3)) * 5.5
+      : 0;
   const walking = p.walking ?? (p.pose === "walk" ? 1 : p.pose === "run" ? 1.8 : p.pose === "sprintRace" ? 2.1 : 0);
   const phase = p.walkDist !== undefined && walking > 0.05
     ? (p.walkDist / 0.85) * Math.PI * 2 + seed * 10
@@ -520,14 +531,20 @@ export const Character: React.FC<CharacterProps> = (p) => {
                                 ? Math.abs(Math.sin(t * 11.5 + seed * 3)) * 8
                                 : 0;
   const talkLift = p.talking && !p.seated ? Math.max(0, Math.sin(t * 10.5 + seed * 4)) * 2.6 : 0;
-  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob + talkLift;
+  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob + talkLift + laughBounce;
 
   const leg = b.leg;
   const drop = p.bodyDropOverride ?? pd.drop;
   const yB = -leg + 8 + drop - bob; // body bottom
   const yT = yB - b.bh * (1 + breathe); // body top
   const headR = 64 * b.head;
-  const headY = yT - headR * 0.96; // Natural anatomical neck spacing between jaw and collar
+  // v29 Ricks Clips turtle head-drop recoil on shock/fear/cower beats (pulls head cleanly into shoulders then settles)
+  const recoilAge = Math.min(poseAgeFrames, p.exprAge ?? 999);
+  const turtleDrop =
+    (TURTLE_RECOIL_POSES.has(p.pose) || TURTLE_RECOIL_EXPRS.has(p.expression)) && recoilAge >= 0 && recoilAge < 22
+      ? 11 * Math.sin(clamp(recoilAge / 14) * Math.PI) * Math.exp(-recoilAge / 18)
+      : 0;
+  const headY = yT - headR * 0.96 + turtleDrop; // Natural anatomical neck spacing + comedic shock recoil
   const shoulderY = yT + 26;
   const sx = b.bw * 0.41;
   const hipY = yB - 10;
@@ -607,9 +624,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const lhip: Vec = rotHip([-b.bw * 0.22, hipY]);
   const rhip: Vec = rotHip([b.bw * 0.22, hipY]);
 
-  const thighLen = leg * 0.57;
-  const shinLen = leg * 0.57;
   const seated = drop > 30 && p.pose !== "meditate" && p.pose !== "rideBike" && p.pose !== "crawl" && p.pose !== "beg" && p.pose !== "collapse" && p.pose !== "buildFire" && p.pose !== "crouchPick" && p.pose !== "examineFloor";
+  const bentKneePose = seated || walking > 0.1 || drop > 8 ||
+    new Set<string>([
+      "crouchPick", "examineFloor", "meditate", "rideBike",
+      "cower", "sneak", "dodge", "collapse", "beg", "crawl",
+      "buildFire", "shockJump", "run", "walk", "kick", "kneel",
+    ]).has(p.pose);
+  const legSegRatio = bentKneePose ? 0.56 : 0.504;
+  const thighLen = leg * legSegRatio;
+  const shinLen = leg * legSegRatio;
 
   const trimAnkle = (knee: Vec, footPt: Vec): Vec => {
     const dx = footPt[0] - knee[0], dy = footPt[1] - knee[1];
@@ -692,9 +716,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const lightSide = light.side * mirror;
   const litDir = lightSide < 0 ? -1 : 1;
   const hi = shade(base, 0.22), lo = shade(base, -0.26);
-  // Warm natural skin tone (NEVER ghostly flat white!)
-  const skin = ch.skin === "#ffffff" ? "#fde0c2" : ch.skin;
-  const headShadow = mix(skin, "#c57266", 0.34);
+  // v29 Ricks Clips luminous warm ivory-peach skin (bright & readable at phone size, never flat chalk or muddy tan!)
+  const skin = ch.skin === "#ffffff" ? "#fff0e0" : ch.skin;
+  const headShadow = mix(skin, "#c97468", 0.30);
   const red = p.expression === "furious" ? 0.48 : p.expression === "angry" ? 0.14 : 0;
   const irisHex = ch.outfit === "jacket" || ch.color.startsWith("#1") || ch.color.startsWith("#2") ? "#275464" : "#6c3e20";
   const isFormalOutfit = ch.outfit === "suit" || ch.outfit === "uniform" || ch.outfit === "labcoat" || ch.outfit === "vest";
@@ -885,11 +909,14 @@ export const Character: React.FC<CharacterProps> = (p) => {
         </>
       )}
 
-      {/* Sculpted angular head with soft studio highlight & graphic-novel jawline shadow */}
+      {/* Sculpted angular head with soft studio highlight, Ricks Clips fixed glossy shine & graphic-novel jawline shadow */}
       <path d={headPathD} fill={`url(#hg${uid})`} />
       <g clipPath={`url(#${headClipId})`}>
         {/* Soft sunlit forehead/cheekbone bounce highlight */}
-        <ellipse cx={-litDir * 24} cy={-22} rx={24} ry={28} fill="#fff8ee" opacity={0.22} />
+        <ellipse cx={-litDir * 24} cy={-22} rx={25} ry={29} fill="#fffaf2" opacity={0.28} />
+        {/* v29 Ricks Clips fixed glossy highlight ("THE SHINE") so every face gleams cleanly at phone size */}
+        <ellipse cx={-litDir * 28} cy={-38} rx={12.5} ry={5.4} transform={`rotate(${-litDir * 26} ${-litDir * 28} -38)`} fill="#ffffff" opacity={0.78} />
+        <ellipse cx={-litDir * 39} cy={-26} rx={3.6} ry={2.4} transform={`rotate(${-litDir * 26} ${-litDir * 39} -26)`} fill="#ffffff" opacity={0.68} />
         {/* Warm sculpted cheek & jawline shadow plane */}
         <path
           d={
@@ -897,11 +924,11 @@ export const Character: React.FC<CharacterProps> = (p) => {
               ? "M 22 -74 C 46 -26 42 28 6 74 L 68 74 L 68 -74 Z"
               : "M -22 -74 C -46 -26 -42 28 -6 74 L -68 74 L -68 -74 Z"
           }
-          fill={mix(headShadow, "#7a4a5e", 0.22)}
-          opacity={0.30}
+          fill={mix(headShadow, "#7a4a5e", 0.24)}
+          opacity={0.28}
         />
         {/* Subtle under-chin shadow rim */}
-        <path d="M -26 50 Q 0 68 26 50 L 32 70 L -32 70 Z" fill={headShadow} opacity={0.28} />
+        <path d="M -26 50 Q 0 68 26 50 L 32 70 L -32 70 Z" fill={headShadow} opacity={0.26} />
       </g>
       <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 

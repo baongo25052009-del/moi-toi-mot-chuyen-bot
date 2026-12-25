@@ -92,18 +92,18 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     bias: -0.0004, normalBias: 0.02,
   },
   cyberpunk: {
-    // Arcane / Spider-Verse wet neon metropolis: electric cyan/magenta specular streets + vibrant neon edge rims!
-    az: 35, el: 22,
-    lit: [0.56, 0.88, 1.22], shade: [0.20, 0.13, 0.38], lift: [0.048, 0.020, 0.088], lambert: 0.40, sideK: 0.80, term: 0.20,
-    rimCol: [1.0, 0.30, 0.88], rimStr: 0.64,
-    atmoCol: [0.16, 0.09, 0.34], atmoSunCol: [0.30, 0.78, 1.0], atmoNear: 11, atmoFar: 78, atmoStr: 0.56,
-    wet: 0.88, specBoost: 1.65,
-    charTint: [0.96, 0.97, 1.0], charShade: 0.86, charGrad: 0.06, bodyGrad: 0.16, sideTint: [0.78, 0.86, 1.0],
-    charRimCol: [0.32, 0.95, 1.0], charRimStr: 0.52,
-    blob: [0.42, 0.40, 0.68], actorShadow: false,
-    top: "#07061e", hor: "#2d165c", skyCurve: [0.0, 0.5, 0.7], fog: "#160e38", fogNear: 18, fogFar: 86, sunDisc: "#c2e8ff",
-    sunCol: "#82e6ff", sunI: 2.3, sky: "#1a1444", ground: "#18142c", hemiI: 0.5,
-    bias: -0.0006, normalBias: 0.03,
+    // v29 Balanced cinema night-tech: crisp electric cyan key + warm amber rim + deep indigo shadows (ZERO radioactive purple/magenta wash!)
+    az: 35, el: 24,
+    lit: [0.84, 1.06, 1.24], shade: [0.18, 0.22, 0.36], lift: [0.026, 0.032, 0.062], lambert: 0.40, sideK: 0.82, term: 0.20,
+    rimCol: [1.0, 0.78, 0.36], rimStr: 0.56,
+    atmoCol: [0.12, 0.18, 0.32], atmoSunCol: [0.38, 0.84, 1.0], atmoNear: 13, atmoFar: 86, atmoStr: 0.46,
+    wet: 0.72, specBoost: 1.45,
+    charTint: [0.98, 0.98, 1.0], charShade: 0.88, charGrad: 0.06, bodyGrad: 0.15, sideTint: [0.82, 0.88, 0.98],
+    charRimCol: [0.45, 0.94, 1.0], charRimStr: 0.48,
+    blob: [0.38, 0.42, 0.58], actorShadow: true,
+    top: "#081228", hor: "#1b3658", skyCurve: [0.0, 0.5, 0.7], fog: "#122440", fogNear: 20, fogFar: 96, sunDisc: "#d2f0ff",
+    sunCol: "#9ae8ff", sunI: 2.5, sky: "#182c50", ground: "#182030", hemiI: 0.52,
+    bias: -0.0005, normalBias: 0.025,
   },
   overcast: {
     // Moody rain-drenched drama: soft silver-slate sky + glossy wet pavements + rich velvety colors

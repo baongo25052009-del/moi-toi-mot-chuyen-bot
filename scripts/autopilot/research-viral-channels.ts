@@ -323,8 +323,10 @@ export async function runViralResearch(opts?: { customUrl?: string; maxVideos?: 
               "--no-warnings",
               "--quiet",
               "--print-json",
+              "--js-runtimes", "node",
+              "--extractor-args", "youtube:player_client=android,ios,web",
               "--max-downloads", String(limit),
-              "--playlist-end", String(Math.max(3, limit * 2)),
+              "--playlist-end", String(Math.max(4, limit * 3)),
               "--match-filter", `duration <= ${cfg.maxDurationSec || 75}`,
               "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b",
               "--merge-output-format", "mp4",
@@ -358,32 +360,37 @@ export async function runViralResearch(opts?: { customUrl?: string; maxVideos?: 
 
   // Synthesize fresh style directives + non-repeating viral story ideas via Free LLM Waterfall
   const systemPrompt =
-    "Bạn là Giám đốc Nghiên cứu & Sáng tạo Hoạt hình 2.5D (nhân vật 2D biểu cảm trong thế giới 3D có đèn & bóng thật). " +
-    "Học phong cách, nhịp dựng, kỹ thuật hoạt hình bậc thầy — TUYỆT ĐỐI KHÔNG sao chép cốt truyện hay tài sản bản quyền. Chỉ trả về JSON hợp lệ.";
+    "Bạn là Giám đốc Nghiên cứu & Sáng tạo Hoạt hình 2.5D triệu view (phong cách Ricks Clips × Zack D. Films). " +
+    "Học nhịp dựng, hook 0-2.5s, cú lật gây nghiện, ánh sáng ấm & bóng tím chàm — TUYỆT ĐỐI KHÔNG sao chép cốt truyện bản quyền và TUYỆT ĐỐI KHÔNG bịa ý tưởng thơ mộng trừu tượng khó dựng hình. Chỉ trả về JSON hợp lệ.";
   const userPrompt = `Dựa trên:
-1) Kho chuẩn bậc thầy hoạt hình (12 Nguyên lý Disney + Ricks Clips 2.5D + ShotDirector):
+1) Kho chuẩn bậc thầy hoạt hình (12 Nguyên lý Disney + Ricks Clips 2.5D + ShotDirector + Zack D. Films 0-2.5s Hook):
 ${JSON.stringify(craft, null, 2)}
 
 2) Số liệu phân tích thực tế vừa đo từ các kênh hoạt hình triệu view (${samples.length} mẫu):
-${samples.length ? JSON.stringify(samples, null, 2) : "(Không tải được mẫu mới đợt này -> dùng bộ chuẩn Ricks Clips & sáng tạo biến thể tươi mới chưa từng làm!)"}
+${samples.length ? JSON.stringify(samples, null, 2) : "(Không tải được mẫu mới đợt này -> dùng bộ chuẩn Ricks Clips × Zack D. Films & sáng tạo biến thể tươi mới chưa từng làm!)"}
 
 3) Các ý tưởng đã dùng trước đó (CẤM TRÙNG LẶP):
 ${JSON.stringify(existingBriefs.freshViralIdeas.map((i) => i.title))}
 
+QUY TẮC BẮT BUỘC CHO Ý TƯỞNG TRIỆU VIEW:
+- Mỗi ý tưởng PHẢI xoay quanh đồ vật & hành động CỤ THỂ dựng được 1:1 trong thế giới 3D (chìa khóa, két sắt, phong bì tiền, điện thoại, ly cà phê, camera an ninh, bảng điểm, cửa khóa, vali, đồng hồ, nút đỏ...) — CẤM ý tưởng trừu tượng thơ mộng (như "cửa hàng bán ký ức", "bông hoa đếm ngược")!
+- Hook 0–2.5s PHẢI <= 14 từ, đánh thẳng vào biến cố hoặc con số gây sốc khiến người lướt phải dừng tay ngay!
+- Twist cuối PHẢI bất ngờ nhưng 100% logic, nối vòng lặp về cảnh mở đầu, KHÔNG spoken CTA!
+
 Hãy xuất JSON theo đúng định dạng:
 {
-  "styleDirectives": ["5 quy tắc đạo diễn 2.5D sắc gọn tiếng Việt để cải thiện hình, chuyển động, ánh sáng, hook"],
+  "styleDirectives": ["5 quy tắc đạo diễn 2.5D sắc gọn tiếng Việt để tăng retention 0-3s, diễn xuất anticipation-overshoot, ánh sáng ấm & bóng tím"],
   "freshViralIdeas": [
     {
       "genre": "whatif" | "rule_bent" | "horror" | "history_weird" | "clever_trick" | "science_mystery",
-      "title": "Tiêu đề tiếng Việt <= 56 ký tự gây tò mò cực mạnh",
-      "hook": "Câu mở 0-2 giây vào thẳng hành động bất thường",
-      "twist": "Cú lật thông minh ở 3 giây cuối nối vòng lặp về cảnh mở",
-      "suggestedSetting": "Bối cảnh 3D mới lạ chưa từng lặp lại (tiếng Việt)"
+      "title": "Tiêu đề tiếng Việt <= 56 ký tự gây tò mò cực mạnh (có con số hoặc nghịch lý)",
+      "hook": "Câu mở 0-2.5s <= 14 từ vào thẳng biến cố cụ thể",
+      "twist": "Cú lật thông minh cực hợp lý ở 3 giây cuối nối vòng lặp về cảnh mở",
+      "suggestedSetting": "Bối cảnh 3D gần gũi đời thực (quán cà phê, ngân hàng, thang máy, con hẻm, công sở, lớp học...)"
     }
   ]
 }
-Tạo đúng 6 ý tưởng hoàn toàn mới (đa dạng bối cảnh Việt Nam + thế giới 2.5D hiện đại/cổ điển/giả tưởng).`;
+Tạo đúng 6 ý tưởng hoàn toàn mới cực cuốn, dễ hiểu 100% khi tắt tiếng.`;
 
   const llm = await callFreeLlmWaterfall(systemPrompt, userPrompt);
   let nextDirectives = existingBriefs.styleDirectives;

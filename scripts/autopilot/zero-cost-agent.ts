@@ -212,7 +212,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "open_world_village", "open_world_harbor", "office", "street",
   ],
   history_weird: [
-    "stadium", "racetrack", "desert", "harbor", "deck", "street", "railway", "plains",
+    "open_world_school_track", "racetrack", "harbor", "deck", "street", "railway", "plains",
     "gallery", "palace132", "temple", "open_world_city", "open_world_village",
     "open_world_harbor", "open_world_courtroom", "open_world_comedy_market", "open_world_snow_mountain",
   ],
@@ -231,7 +231,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "open_world_city", "open_world_park", "open_world_tropical_beach", "open_world_rooftop_sunset",
     "open_world_cafe", "open_world_comedy_market", "open_world_school_track", "open_world_carnival_ferris",
     "open_world_snow_mountain", "open_world_desert_island", "open_world_penthouse_office",
-    "open_world_livingroom", "open_world_village", "open_world_cable_car_sky", "stadium",
+    "open_world_livingroom", "open_world_village", "open_world_cable_car_sky",
   ],
   scifi: [
     "open_world_spaceport", "open_world_city", "open_world_rooftop_sunset", "open_world_cable_car_sky",
@@ -331,11 +331,11 @@ const PROMPT_SAFE_TRANSITIONS = ["cut", "whipLeft", "whipRight", "whipUp", "wipe
 const PROMPT_SAFE_SFX = SFX.filter((s) => !NIGHT_MOODY_BLACKLIST_SFX.has(s));
 const UGLY_CLUTTER_FX = new Set([
   "scanlines", "metallicGlint", "spotlight", "darken", "redtint", "bluetint", "glitch",
-  "hearts", "magicCircle", "portalSwirl", "glowUp", "heartbeatEcg",
+  "hearts", "magicCircle", "portalSwirl", "glowUp", "heartbeatEcg", "comicBam", "shockwave",
 ]);
 const PROMPT_BRIGHT_FX = [
   "dust", "godrays", "leaves", "petals", "rain", "snow", "fireflies", "embers",
-  "bokeh", "speedlines", "shockwave", "debris", "smoke", "ripples", "bubbles", "lensflare", "redSiren",
+  "bokeh", "speedlines", "debris", "smoke", "ripples", "bubbles", "lensflare", "redSiren",
 ] as const;
 const PROMPT_HORROR_FX = [
   "fogCrawl", "vignettePulse", "bloodVignette", "rain", "lightning", "dust", "debris", "smoke", "spotlightScan",
@@ -1488,7 +1488,7 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
         }
       }
 
-      // Deterministic auto-repair #3: ensure quoted/focused speaker animates lip-sync
+      // Deterministic auto-repair #3: Ricks Clips mouth rule — only animate mouth when quoted or explicitly talking pose
       if (actorsArr.length > 0 && !actorsArr.some((a) => a.talking === true)) {
         const speakerId = typeof s.quote === "string" ? s.quote : typeof s.focus === "string" ? s.focus : undefined;
         const speaker = speakerId ? actorsArr.find((a) => a.id === speakerId) : undefined;
@@ -1497,8 +1497,89 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
         }
       }
 
+      // Deterministic auto-repair #4 (v29): replace misnamed desert "stadium" & inject any cast member named in say
+      if (s.location === "stadium") {
+        s.location = "open_world_school_track";
+      }
+      if (sayStr && actorsArr.length < 3) {
+        const presentIds = new Set(actorsArr.map((a) => String(a.id ?? "")));
+        for (const [cid, cdef] of Object.entries(castOut)) {
+          if (presentIds.has(cid)) continue;
+          const cname = String((cdef as Record<string, unknown>).name ?? "").trim();
+          if (cname.length < 2) continue;
+          const escaped = cname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          if (new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu").test(sayStr)) {
+            const occupiedXs = actorsArr.map((a) => (typeof a.x === "number" ? a.x : 0.5));
+            const newX = occupiedXs.some((ox) => Math.abs(ox - 0.68) < 0.22) ? 0.30 : 0.68;
+            actorsArr.push({
+              id: cid,
+              x: newX,
+              z: 0.52,
+              pose: "talk",
+              expression: isBrightGenre ? "surprised" : "worried",
+              facing: newX < 0.5 ? "right" : "left",
+              talking: false,
+            });
+            presentIds.add(cid);
+            if (actorsArr.length >= 3) break;
+          }
+        }
+        s.actors = actorsArr;
+      }
+
+      // Deterministic auto-repair #5 (v29): chain-reaction beat on 2nd character so bystanders never stand like statues!
+      if (actorsArr.length >= 2) {
+        const beatsArr = Array.isArray(s.beats) ? (s.beats as Array<Record<string, unknown>>) : [];
+        const leadId = String(actorsArr[0]?.id ?? "");
+        const sec = actorsArr[1];
+        const secId = String(sec?.id ?? "");
+        const hasSecBeat = beatsArr.some((b) => String(b.actor ?? leadId) === secId);
+        const toks = tokenize(sayStr);
+        if (!hasSecBeat && secId && toks.length >= 5) {
+          const reactWord = toks[Math.min(toks.length - 1, Math.floor(toks.length * 0.72))];
+          if (reactWord) {
+            const sayL = sayStr.toLowerCase();
+            const isTense = /(sốc|hoảng|sợ|bất ngờ|sững|chết lặng|lật|bí mật|vỡ|còi|đừng|nguy|chặn|khóa)/i.test(sayL);
+            const isFun = /(cười|thắng|vui|lời|mẹo|thông minh|vỗ tay|rực rỡ)/i.test(sayL);
+            beatsArr.push({
+              at: reactWord,
+              actor: secId,
+              pose: isTense ? "jawDrop" : isFun ? "cheer" : "think",
+              expression: isTense ? "shocked" : isFun ? "grin" : "surprised",
+            });
+            s.beats = beatsArr;
+          }
+        }
+      }
+
       return s;
     });
+
+  // Deterministic auto-repair #6 (v29): ensure >= 3 distinct framings & >= 3 coherent 3D locations on AI stories
+  const shotsOut = out.shots as Array<Record<string, unknown>>;
+  if (shotsOut.length >= 6) {
+    const usedLocs = new Set(shotsOut.map((sh) => String(sh.location ?? "")).filter(Boolean));
+    if (genre && usedLocs.size < 3) {
+      const pool = GENRE_LOCATIONS[genre].filter((l) => !usedLocs.has(l) && lib.locations.some((x) => x.name === l));
+      const targets = [Math.floor(shotsOut.length * 0.35), Math.floor(shotsOut.length * 0.72)];
+      for (const idx of targets) {
+        if (usedLocs.size >= 3 || pool.length === 0) break;
+        const pick = pool.shift()!;
+        const spanEnd = Math.min(shotsOut.length, idx + 2);
+        for (let k = idx; k < spanEnd; k++) {
+          shotsOut[k].location = pick;
+        }
+        usedLocs.add(pick);
+      }
+    }
+    const usedFramings = new Set(shotsOut.map((sh) => String(sh.framing ?? "full")));
+    if (usedFramings.size < 3) {
+      const rhythm: Array<Shot["framing"]> = ["medium", "full", "close", "medium", "full", "close"];
+      shotsOut.forEach((sh, i) => {
+        sh.framing = i === shotsOut.length - 1 ? "close" : rhythm[i % rhythm.length];
+      });
+    }
+  }
 
   return out;
 }
@@ -1942,19 +2023,28 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình **46–58 giây (TỐI THIỂU 45 GIÂY)** cực cuốn, mạch truyện rõ ràng dễ hiểu đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v26 (nhân vật vẽ tay 2D sắc nét đặt trong thế giới mở 3D điện ảnh như Ricks Clips — mạch truyện dễ hiểu 100%, âm thanh khớp 1:1 với kịch bản!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối rõ ràng, KHÔNG vội vàng khó hiểu!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.4 giây**, tổng **185–235 từ tiếng Việt**).
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v29 (phong cách Ricks Clips × Zack D. Films — nhân vật vẽ tay 2D sắc nét trong thế giới 3D có đèn ấm & bóng tím chàm, nhịp kể gây nghiện giữ chân người xem 100%!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **190–235 từ tiếng Việt**).
 ${topicDirective}
 ${genreBrief[genre]}
 ${evolutionSection}
 
-CÔNG THỨC KỂ CHUYỆN DỄ HIỂU & GIỮ CHÂN 45–58 GIÂY (BẮT BUỘC 4 HỒI MẠCH LẠC):
-- HỒI 1 — HOOK & LUẬT CHƠI RÕ RÀNG (Cảnh S00–S02, 0–12s): Mở đầu ngay khoảnh khắc bất thường gây tò mò (<= 16 từ), sau đó Cảnh S01–S02 giải thích THẬT RÕ RÀNG quy luật / bối cảnh để ai xem lần đầu cũng hiểu 100% chuyện gì đang xảy ra! CẤM mở bài kiểu "Tưởng tượng...", "Xin chào...", "Hôm nay...".
-- HỒI 2 — DIỄN BIẾN & BẰNG CHỨNG CỤ THỂ (Cảnh S03–S07, 12–30s): Nhân vật chính trực tiếp thử nghiệm hoặc trải qua hậu quả cụ thể từng bước có nguyên nhân – kết quả rõ ràng. KHÔNG nhảy bối cảnh loạn xạ; chỉ xoay quanh **2 đến 3 địa điểm gắn kết chặt** để khán giả dễ theo dõi!
-- HỒI 3 — BƯỚC NGOẶT & ĐẨY KỊCH TÍNH (Cảnh S08–S10, 30–43s): Tạo điểm ngoặt bất ngờ ("Nhưng khoan...") dẫn thẳng vào màn đối đầu / kiểm chứng quyết định. MỌI đạo cụ quan trọng (tờ giấy, điện thoại, chìa khóa, phong bì) PHẢI được giới thiệu rõ ở cảnh trước khi nhân vật dùng ở cảnh sau — TUYỆT ĐỐI KHÔNG để đồ vật xuất hiện từ hư không!
-- HỒI 4 — IM LẶNG TRƯỚC TWIST & CÚ LẬT TRỌN VẸN (Cảnh S11–S13, 43–56s): ĐẶT \`"silenceDrop": true\` ở cảnh hé lộ cú twist cuối (cắt im lặng thật 0.72 giây trước cú chốt!). Cú twist phải hợp lý, dễ hiểu ngay lập tức và nối tròn mạch với Cảnh S00. TUYỆT ĐỐI CẤM đọc lời kêu gọi ("Comment...", "Đăng ký kênh...") ở cuối video!
+CÔNG THỨC TRIỆU VIEW YOUTUBE SHORTS 2026 (GIỮ CHÂN 0–3 GIÂY & VÒNG LẶP XEM LẠI):
+- HỒI 1 — SCROLL-STOPPER HOOK 0–2.5 GIÂY (Cảnh S00: TỐI ĐA 14 TỪ, MỞ THẲNG VÀO BIẾN CỐ!):
+  * S00 PHẢI đánh thẳng vào nghịch lý / con số cụ thể / tình huống sốc ngay từ giây 0 (VD: "Anh giao hàng bấm nhầm nút đỏ — cả tòa nhà lập tức đóng băng trong đúng năm phút!").
+  * TUYỆT ĐỐI CẤM mở bài buồn ngủ kiểu sách giáo khoa ("Giữa góc phố đông đúc, Nam mang theo...", "Tưởng tượng...", "Xin chào...", "Hôm nay...").
+  * Cảnh S01–S02 giải thích cực rõ quy luật / mức cược cụ thể bằng hành động nhìn thấy ngay khi TẮT TIẾNG!
+- HỒI 2 — LEO THANG HÀNH ĐỘNG & ĐẠO CỤ CÓ THẬT (Cảnh S03–S07, 12–30s):
+  * QUY TẮC 1:1 THỊ GIÁC (BẮT BUỘC!): CHỈ chọn câu chuyện xoay quanh vật thể CÓ THẬT trong kho đạo cụ 3D của engine (${ALLOWED_PROPS.slice(0, 28).join(", ")}) — VD: chìa khóa, két sắt, cọc tiền, phong bì, điện thoại, ly cà phê, bảng điểm, nút bí mật, camera an ninh, vali, cửa sắt, đồng hồ, sách, cúp! TUYỆT ĐỐI KHÔNG bịa cốt truyện phụ thuộc động vật/vật thể không có model 3D (như 200 con gà, đàn voi, rồng...) khiến màn hình trống trơn không khớp lời kể!
+  * Dùng **3 bối cảnh 3D gắn kết chặt** (ở lại 3–5 cảnh mỗi nơi, KHÔNG nhảy cảnh rời rạc).
+- HỒI 3 — BƯỚC NGOẶT GÂY TÒ MÒ (Cảnh S08–S10, 30–43s):
+  * Tạo điểm ngoặt rõ ràng ("Nhưng đúng lúc đó...") khiến người xem phải ở lại biết đáp án. Mọi đạo cụ dùng ở cú lật PHẢI xuất hiện rõ từ hồi 1–2 (Chekhov's Gun!).
+- HỒI 4 — IM LẶNG 0.72s & CÚ LẬT ĐẮT GIÁ NỐI VÒNG LẶP (Cảnh S11–S14, 43–56s):
+  * ĐẶT \`"silenceDrop": true\` và \`"framing": "close"\` ở cảnh hé lộ cú twist cuối!
+  * Cú twist PHẢI có lời giải thích bất ngờ nhưng CỰC KỲ HỢP LÝ khiến khán giả phải ồ lên và muốn tua lại xem từ đầu!
+  * TUYỆT ĐỐI CẤM kết cụt/nhạt kiểu "Chẳng ai hiểu anh ta làm vậy để làm gì cả" HOẶC kết bằng lời kêu gọi ("Bạn chọn A hay B?", "Comment bên dưới nhé!", "Đăng ký kênh..."). Mọi câu hỏi tranh luận chỉ đặt trong \`ownerComment\`!
 - GIỌNG ĐỌC & ÂM THANH KHỚP 1:1 KỊCH BẢN (QUAN TRỌNG NHẤT):
-  * GIỮ 100% GIỌNG KỂ NHẤT QUÁN **"Ngọc Huyền" với \`"rate": "+0%"\`** (giọng 48kHz tự nhiên hoàn hảo, KHÔNG đổi \`voiceOverride\` nhảy giọng nam/nữ lung tung giữa câu dẫn chuyện!).
+  * GIỮ 100% GIỌNG KỂ NHẤT QUÁN **"Ngọc Huyền" với \`"rate": "+0%"\`** (giọng 48kHz tự nhiên hoàn hảo, KHÔNG đặt \`voiceOverride\`!).
   * CHỈ ĐẶT \`sfx\` KHI LỜI KỂ HOẶC HÌNH ẢNH CÓ ĐÚNG ÂM THANH ĐÓ (1–2 SFX đắt giá mỗi cảnh, CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!):
     - Còi báo / đèn đỏ hú -> \`"alarm"\`
     - Gõ kính / gõ cửa -> \`"knock"\`
@@ -1965,48 +2055,44 @@ CÔNG THỨC KỂ CHUYỆN DỄ HIỂU & GIỮ CHÂN 45–58 GIÂY (BẮT BUỘC
     - Mở tờ giấy / phong bì -> \`"paper"\`
     - Bấm nút / điện thoại -> \`"click"\`
     - Tiền thưởng / xu -> \`"cash"\` hoặc \`"coins"\`
-- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt tự nhiên, gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag vào tiêu đề phụ!). Trường "title" chính lấy phương án mạnh nhất <= 60 ký tự.
-- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi ngắn (45–180 ký tự có emoji) bám sát cú twist để kéo bình luận.
+- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag!).
+- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi tranh luận ngắn (45–180 ký tự có emoji) bám sát cú twist để kéo bình luận.
 
 LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. CHỐNG LẶP CHỦ ĐỀ TUYỆT ĐỐI:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
-   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, lớp học, quy luật lạ ngoài phố) — KHÔNG làm lặp lại phòng thí nghiệm hay tàu ngầm xa lạ!
-   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, hay các tiêu đề sau:
+   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, lớp học, phòng xử án, ngân hàng, quy luật lạ ngoài phố)!
+   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, mua sân vận động bằng gà trống, trà sữa thời cổ đại, hay các tiêu đề sau:
 ${recentList}
-2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG ĐIỆN ẢNH SẮC NÉT:
-   - Dùng **3 bối cảnh 3D (location) gắn kết chặt với mạch truyện** (mỗi không gian ở lại 3–5 cảnh để khán giả nắm rõ diễn biến, KHÔNG nhảy cảnh rời rạc mỗi 2 giây!).
+2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
+   - Dùng **3 bối cảnh 3D (location) gắn kết chặt với mạch truyện**.
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
-   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (đổi sắc độ ánh sáng theo nhịp truyện, không đơn điệu!).
+   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (CẤM dùng cyberpunk/neon tím chói trên cảnh ban ngày/hài!).
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
-   - CẤM dùng hiệu ứng làm bẩn/mờ/tối ảnh như scanlines, darken, spotlight, glitch, metallicGlint!
+   - CẤM dùng hiệu ứng sticker/làm bẩn khung hình như scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave, money!
    - TUYỆT ĐỐI KHÔNG dùng fx godrays trong nhà (cafe/phòng khách/lớp học/văn phòng/bệnh viện), dưới đáy biển hoặc ban đêm!
-3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & DIỄN XUẤT KHỚP 1:1 LỜI KỂ (KIỂU RICKS CLIPS):
-   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — KHÔNG bao giờ để 2 nhân vật trùng kiểu tóc nâu mặc định!
+3. TẠO HÌNH NHÂN VẬT ĐA DẠNG & DIỄN XUẤT KHỚP 1:1 (KIỂU RICKS CLIPS):
+   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — trang phục & màu áo PHẢI khớp chính xác mô tả trong lời kể!
      Ví dụ tạo hình đẹp:
      {"nam":{"name":"Nam","color":"#2563eb","outfit":"hoodie","hair":"spiky","hairColor":"#1e293b","hat":"none","glasses":"none","build":"normal"},
-      "mai":{"name":"Mai","color":"#e11d48","outfit":"vest","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#f59e0b","lashes":true,"glasses":"round"},
+      "mai":{"name":"Mai","color":"#f59e0b","outfit":"jacket","hair":"ponytail","hairColor":"#3b1d0e","hat":"beret","hatColor":"#dc2626","lashes":true,"glasses":"round"},
       "ongchu":{"name":"Ông Ba","color":"#0f766e","outfit":"suit","hair":"old","hairColor":"#cbd5e1","hat":"bowler","mustache":true,"build":"big"}}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
-   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (kết hợp ít nhất 3 cỡ: "wide", "full", "medium", "close") và góc máy "camAngle" ("eye", "low", "high", "ots", "dutch").
-   - Bật "talking": true trên nhân vật đang nói để chạy nhép miệng 5-viseme + cử chỉ tay tự nhiên. KHÔNG đặt \`voiceOverride\` trên câu kể chuyện ngôi thứ 3!
-   - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ (CẤM ĐỌC MỘT ĐẰNG LÀM MỘT NẺO, CẤM VƠ TAY MÚA CHÂN VÔ NGHĨA):
-     * Lời kể nói bơi/lặn/đáy biển -> BẮT BUỘC location "open_world_underwater_ocean", pose "swim"/"treadWater" + moveTo lướt + fx ["bubbles"].
-     * Lời kể nói chạy/lao đi/đuổi theo -> BẮT BUỘC pose "run"/"sprintRace" + moveTo di chuyển thật (>= 0.20) hoặc event "walk".
-     * Lời kể nói ngã/trượt/rơi -> BẮT BUỘC beat đổi sang pose "fall" đúng từ "ngã"/"trượt"/"rơi".
-     * Lời kể nói cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng event thật (pickUp, openDoor, pressButton, handOver) hoặc pose "crouchPick".
-     * CẤM spam các pose vẫy tay vô cớ (wave, armsUp, barricade, reachGlass) khi lời kể KHÔNG hề vẫy tay, chặn cửa hay chạm kính!
-     * Biểu cảm PHẢI khớp cảm xúc câu nói (đang cười vui KHÔNG để expression cry/scared; đang kinh hoàng KHÔNG để happy/grin).
-   - Ít nhất 8–11 cảnh phải có "beats" đổi "pose" VÀ "expression" ngay giữa câu khớp từ khóa trong "say" (KHÔNG để nhân vật đứng đơ pose "stand" suốt phim!).
-   - Bắt buộc có ít nhất 3–4 sự kiện nhân-quả thật trong "events" suốt phim (pickUp, pressButton, openDoor, closeDoor, handOver, pullCollar, walk, liftToEye, drop).
-   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.16 theo trục x hoặc z), và dùng "camera": "tracking" hoặc "pushIn". TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v26 CHUẨN 100%:
+   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (BẮT BUỘC kết hợp ít nhất 3 cỡ: "close", "medium", "full", "wide" — mở đầu S00 bằng "medium"/"close", cú twist cuối bằng "close"!) và góc máy "camAngle" ("eye", "low", "high", "ots" — hạn chế tối đa "dutch"!).
+   - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"), còn lúc giọng kể ngôi thứ 3 đọc thì đặt "talking": false để nhân vật diễn biểu cảm tự nhiên kiểu Ricks Clips! KHÔNG đặt \`voiceOverride\`!
+   - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ + PHẢN ỨNG DÂY CHUYỀN (CHAIN REACTION):
+     * Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats: 1 beat hành động cho nhân vật chính + 1 beat phản ứng ngay sau đó cho nhân vật thứ 2 (không ai đứng đơ như tượng!).
+     * Lời kể nói chạy/đi/cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng đúng event thật (walk, pickUp, openDoor, pressButton, handOver, liftToEye) hoặc pose khớp 100%.
+     * CẤM spam pose vẫy tay vô cớ (wave, armsUp, barricade) khi lời kể KHÔNG vẫy tay hay chặn cửa!
+   - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression" khớp từ khóa trong "say", và ít nhất 3–4 sự kiện nhân-quả thật trong "events".
+   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.18 theo trục x hoặc z). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
+4. CẤU TRÚC JSON BEANMEN v29 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
    - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
-   - "ownerComment": bình luận chủ kênh bám sát nội dung tập này để kéo tranh luận & xem lại (45–180 ký tự).
+   - "ownerComment": bình luận chủ kênh bám sát cú twist tập này (45–180 ký tự).
    - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
-   - "shots": **12 đến 15 cảnh** (tổng **185–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt độ dài đầy đủ **46–58 giây — tối thiểu 45 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper.
+   - "shots": **12 đến 15 cảnh** (tổng **190–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -2023,12 +2109,12 @@ ${recentList}
      lens: ${JSON.stringify(LENS_PRESETS)}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
-   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. KHÔNG đặt cốc cà phê (ceramic_mug_3d) hay lọ bánh (biscuit_jar_3d) bừa bãi giữa lòng đường phố ngoài trời khi không có bàn! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
-   - Đặt actors[].x trong 0.28..0.72 (giữ cả 2 nhân vật trọn vẹn trong khung dọc 9:16, không bị cắt mép!) và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.24 theo x.
-   - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó! ("hai người"/"cả hai" => >= 2 actors; "ba người" => >= 3 actors).
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "mười nghìn", "hai trăm nghìn", "ba giờ sáng" — KHÔNG viết chữ số "10000", "3" trong "say") để khớp 100% mốc từ TTS!
+   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
+   - Đặt actors[].x trong 0.28..0.72 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x để không bao giờ đứng dính sát vai nhau!
+   - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó!
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "mười nghìn", "hai trăm nghìn", "ba giờ sáng") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh cuối PHẢI kết trọn câu có pay-off rõ ràng (tuyệt đối không bỏ lửng giữa câu!). Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm (không dùng trong toa tàu/phòng kín).
+   - Cảnh cuối PHẢI kết trọn câu có twist/pay-off rõ ràng, KHÔNG spoken CTA, KHÔNG bỏ lửng! Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm.
 
 VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
@@ -2116,6 +2202,9 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     copy.sfx = sfxList.slice(0, 2);
     const isIndoor = INDOOR_LOC_RE.test(String(s.location ?? ""));
     const filteredFx = (isMoody ? s.fx.filter((f) => !NIGHT_MOODY_TRAP_FX.has(f)) : s.fx).filter((f) => {
+      if (UGLY_CLUTTER_FX.has(f)) return false;
+      if (f === "money" && !/(mưa tiền|tiền rơi|triệu|tỷ|thỏi vàng|tiền bay|trúng số)/i.test(sayLower)) return false;
+      if (f === "lightning" && !/(sét|sấm|chớp|bão|điện giật)/i.test(sayLower)) return false;
       if (f !== "fogCrawl") return true;
       if (isIndoor || fogCrawlCount >= 2) return false;
       fogCrawlCount += 1;
@@ -2130,12 +2219,12 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
         if (kept) nb.sfx = kept;
         else delete nb.sfx;
       }
-      if (nb.fx && isMoody && NIGHT_MOODY_TRAP_FX.has(nb.fx)) {
+      if (nb.fx && ((isMoody && NIGHT_MOODY_TRAP_FX.has(nb.fx)) || UGLY_CLUTTER_FX.has(nb.fx))) {
         delete nb.fx;
       }
       return nb;
     });
-    // Auto-separate overlapping actors so AI-generated scenes never trip [v16:ACTOR_OVERLAP]
+    // Auto-separate overlapping actors (>= 0.28 horizontal gap so shoulders/arms NEVER glue together!)
     if (s.actors.length >= 2) {
       const actors = s.actors.map((a) => ({ ...a }));
       const order = actors.map((_, i) => i).sort((a, b) => actors[a].x - actors[b].x);
@@ -2143,12 +2232,12 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
         const prev = actors[order[p - 1]];
         const curA = actors[order[p]];
         const dz = Math.abs((curA.z ?? 0.54) - (prev.z ?? 0.54));
-        if (dz < 0.08 && curA.x - prev.x < 0.24) {
-          const mid = Math.max(0.36, Math.min(0.64, (prev.x + curA.x) / 2));
-          prev.x = Number(Math.max(0.24, mid - 0.14).toFixed(2));
-          curA.x = Number(Math.min(0.76, mid + 0.14).toFixed(2));
+        if (dz < 0.08 && curA.x - prev.x < 0.28) {
+          const mid = Math.max(0.38, Math.min(0.62, (prev.x + curA.x) / 2));
+          prev.x = Number(Math.max(0.24, mid - 0.16).toFixed(2));
+          curA.x = Number(Math.min(0.76, mid + 0.16).toFixed(2));
         }
-        if (typeof prev.moveTo === "number" && typeof curA.moveTo === "number" && Math.abs(curA.moveTo - prev.moveTo) < 0.24 && dz < 0.08) {
+        if (typeof prev.moveTo === "number" && typeof curA.moveTo === "number" && Math.abs(curA.moveTo - prev.moveTo) < 0.26 && dz < 0.08) {
           delete curA.moveTo;
         }
       }
@@ -2357,10 +2446,11 @@ function stripWarmupOpener(text: string): string {
   return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
-function stripTrailingSpokenCta(text: string): string {
+export function stripTrailingSpokenCta(text: string): string {
   const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sentences.length <= 1) return text;
-  const CTA_RE = /(Comment|Bình luận|Phe A|Phe B|Bạn sẽ chọn|Bạn chọn|Bạn có dám|Đăng ký kênh|Nhấn đăng ký|Theo bạn thì)/iu;
+  const CTA_RE =
+    /(Comment|Bình luận|Tranh luận bên dưới|Phe A|Phe B|thuộc phe|chọn phe|Bạn sẽ chọn|Bạn chọn|Bạn sẽ mở|Bạn sẽ làm gì|Bạn có dám|Đăng ký kênh|Nhấn đăng ký|Theo bạn thì|để lại ý kiến|chia phe)/iu;
   let end = sentences.length;
   while (end > 1 && CTA_RE.test(sentences[end - 1])) {
     end -= 1;
@@ -2417,15 +2507,6 @@ function splitFastSentences(text: string): string[] {
   return [keepCompleteSentences(clean, 28)];
 }
 
-const NEXT_FRAMING_MAP: Record<string, Shot["framing"]> = {
-  vast: "medium",
-  wide: "medium",
-  full: "close",
-  medium: "close",
-  close: "full",
-  extreme: "medium",
-};
-
 const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
   pushIn: "arcRight",
   pullOut: "pushIn",
@@ -2436,10 +2517,117 @@ const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
   panRight: "pushIn",
 };
 
+/** Infers distinct story-matched secondary cast appearance from script text (so "cô bạn áo vàng" or "Hoàng Thượng" actually matches!). */
+function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Story["cast"] {
+  const fullText = [
+    ep.title,
+    ep.acts.hook,
+    ep.acts.rule,
+    ep.acts.crisis,
+    ep.acts.dilemmaSay,
+    ep.acts.climax,
+    ep.acts.twist,
+  ].join(" ");
+  const out: Story["cast"] = {};
+  for (const [id, c] of Object.entries(baseCast)) {
+    out[id] = { ...c };
+  }
+  const secKey = Object.keys(out).find((k) => k !== "ban");
+  if (!secKey) return out;
+
+  if (/(cô bạn áo vàng|cô gái áo vàng)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Lan",
+      color: "#f59e0b",
+      outfit: "jacket",
+      hair: "ponytail",
+      hairColor: "#2b1c14",
+      hat: "none",
+      glasses: "none",
+      lashes: true,
+      build: "skinny",
+    };
+  } else if (/(hoàng thượng|nhà vua|đức vua|hoàng đế)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Hoàng Thượng",
+      color: "#d97706",
+      outfit: "robe",
+      hair: "old",
+      hairColor: "#1f2937",
+      hat: "crown",
+      hatColor: "#facc15",
+      mustache: true,
+      glasses: "none",
+      build: "big",
+    };
+  } else if (/(cô gái|cô bạn|nữ sinh|sếp nữ|chị chủ)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Mai",
+      color: "#e11d48",
+      outfit: "vest",
+      hair: "long",
+      hairColor: "#3b1d0e",
+      hat: "beret",
+      hatColor: "#f59e0b",
+      lashes: true,
+      glasses: "round",
+      build: "skinny",
+    };
+  } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan|thám tử|luật sư)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Ông Ba",
+      color: "#0f766e",
+      outfit: "suit",
+      hair: "old",
+      hairColor: "#cbd5e1",
+      hat: "bowler",
+      hatColor: "#334155",
+      mustache: true,
+      glasses: "round",
+      build: "big",
+    };
+  } else if (/(đối thủ|kẻ thù|tên|kẻ nói dối|thiên tài)/i.test(fullText)) {
+    out[secKey] = {
+      ...out[secKey],
+      name: "Khang",
+      color: "#dc2626",
+      outfit: "jacket",
+      hair: "spiky",
+      hairColor: "#1e293b",
+      hat: "none",
+      glasses: "square",
+      build: "tall",
+    };
+  }
+  return out;
+}
+
+/** Suggests a concrete visible prop matching the Vietnamese narration so shots never stay empty! */
+function inferPropForShotText(say: string): { type: string; scale: number } | null {
+  const s = say.toLowerCase();
+  if (/(trà sữa|ly trà|tách trà|cà phê|nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9 };
+  if (/(chìa khóa|ổ khóa|mở khóa|vặn khóa)/i.test(s)) return { type: "key_3d", scale: 0.72 };
+  if (/(thỏi vàng|tiền|tỷ|triệu|giàu|tài khoản|đồng bạc)/i.test(s)) return { type: "money_pile_3d", scale: 0.85 };
+  if (/(két sắt|mật mã|khóa chặt|hầm)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
+  if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92 };
+  if (/(công thức|sách|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
+  if (/(điện thoại|máy tính|siêu máy|hệ thống|tin nhắn)/i.test(s)) return { type: "phone", scale: 0.85 };
+  if (/(cánh cửa|bật mở|đóng sầm)/i.test(s)) return { type: "door", scale: 0.92 };
+  if (/(phong bì|lá thư|vé|thiệp)/i.test(s)) return { type: "envelope_3d", scale: 0.85 };
+  return null;
+}
+
 export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   const base = episodeToStory(ep);
   const lib = getLibrary();
+  const isDarkCat = ep.cat === 5 || ep.cat === 7;
+  const matchedCast = inferStoryMatchedCast(ep, base.cast);
   const expandedShots: Shot[] = [];
+  const framingRhythm: Array<Shot["framing"]> = ["medium", "full", "close", "medium", "close", "full"];
 
   base.shots.forEach((s, shotIdx) => {
     let rawSay = s.say.replace(/\s+/g, " ").trim();
@@ -2448,6 +2636,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
 
     const parts = splitFastSentences(rawSay);
     parts.forEach((partSay, partIdx) => {
+      const globalIdx = expandedShots.length;
       const tokens = tokenize(partSay);
       const normed = tokens.map(normWord);
       const hasToken = (cue: string) => {
@@ -2455,18 +2644,20 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
         return target.length > 0 && normed.some((_, idx) => target.every((w, j) => normed[idx + j] === w));
       };
 
-      const fixedActors = s.actors.map((a) => {
+      const fixedActors = s.actors.map((a, aIdx) => {
         const next = {
           ...a,
+          x: s.actors.length >= 2 ? (aIdx === 0 ? 0.31 : 0.69) : 0.50,
           pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
           expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
+          // Ricks Clips mouth rule: don't flap mouths nonstop during 3rd-person narration unless quoted!
+          talking: s.quote === a.id,
         };
         if (partIdx === 1 && typeof next.moveTo === "number") {
           next.x = next.moveTo;
           delete next.moveTo;
         }
-        // Remove decorative 5cm shuffle jitter so characters plant feet cleanly unless narration drives real locomotion
-        if (typeof next.moveTo === "number" && Math.abs(next.moveTo - next.x) < 0.10) {
+        if (typeof next.moveTo === "number" && Math.abs(next.moveTo - next.x) < 0.12) {
           delete next.moveTo;
         }
         return next;
@@ -2484,23 +2675,45 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
           }
           if (hasToken(cleanBeat.at)) return cleanBeat;
           if (parts.length === 1) {
-            const fallbackToken = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.5))];
+            const fallbackToken = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.45))];
             return { ...cleanBeat, at: fallbackToken ?? 1.2 };
           }
           return null;
         })
         .filter((b): b is NonNullable<typeof b> => Boolean(b));
 
-      // Keep second sub-shot alive with a subtle mid-line reaction beat if all beats landed on part 0
-      if (partIdx === 1 && fixedBeats.length === 0 && fixedActors.length > 0 && tokens.length >= 3) {
-        const midWord = tokens[Math.floor(tokens.length * 0.5)];
+      // v29 Ricks Clips active acting: ensure lead beat + secondary chain-reaction beat so NOBODY stands like a statue!
+      if (fixedActors.length > 0 && tokens.length >= 4) {
         const lead = fixedActors[0];
-        if (midWord) {
-          fixedBeats.push({
-            at: midWord,
-            actor: lead.id,
-            expression: lead.expression === "neutral" ? "surprised" : lead.expression ?? "surprised",
-          });
+        const hasLeadBeat = fixedBeats.some((b) => (b.actor ?? lead.id) === lead.id);
+        const sayL = partSay.toLowerCase();
+        const isTense = /(sốc|hoảng|sợ|khóa|chặt|bẫy|muối|tức|điên|độc|ma|bóng|nguy|cấp)/i.test(sayL);
+        const isWin = /(thắng|vàng|mở|rực rỡ|siêu phẩm|thành công|tự nguyện|cười|sáng rực|phong)/i.test(sayL);
+        if (!hasLeadBeat) {
+          const w1 = tokens[Math.floor(tokens.length * 0.42)];
+          if (w1) {
+            fixedBeats.push({
+              at: w1,
+              actor: lead.id,
+              pose: isTense ? "shockJump" : isWin ? "cheer" : "pointUp",
+              expression: isTense ? "shocked" : isWin ? "grin" : "determined",
+            });
+          }
+        }
+        if (fixedActors.length >= 2) {
+          const sec = fixedActors[1];
+          const hasSecBeat = fixedBeats.some((b) => b.actor === sec.id);
+          if (!hasSecBeat) {
+            const w2 = tokens[Math.min(tokens.length - 1, Math.floor(tokens.length * 0.72))];
+            if (w2) {
+              fixedBeats.push({
+                at: w2,
+                actor: sec.id,
+                pose: isTense ? "jawDrop" : isWin ? "hero" : "think",
+                expression: isTense ? "shocked" : isWin ? "starstruck" : "surprised",
+              });
+            }
+          }
         }
       }
 
@@ -2510,22 +2723,55 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
         return cues.every(hasToken);
       });
 
+      // v29 Clean Ricks Clips framing rhythm: never zoom out into tiny dead-motion ants (`vast`/`wide` with 2 static actors)
       const framing: Shot["framing"] =
-        partIdx === 0
-          ? s.framing === "vast"
-            ? "wide"
-            : s.framing
-          : NEXT_FRAMING_MAP[s.framing] ?? "medium";
+        shotIdx === 0 && partIdx === 0
+          ? "medium"
+          : shotIdx === base.shots.length - 1 && partIdx === parts.length - 1
+            ? "close"
+            : framingRhythm[globalIdx % framingRhythm.length];
       const camera: Shot["camera"] =
-        partIdx === 0 ? s.camera : NEXT_CAMERA_MAP[s.camera] ?? "pushIn";
+        partIdx === 0 ? (s.camera === "static" || s.camera === "locked" ? "pushIn" : s.camera) : NEXT_CAMERA_MAP[s.camera] ?? "pushIn";
+
+      // v29 Replace garish cyberpunk/neon wash on non-dark stories with warm Ricks Clips cinema lighting!
+      const cleanLight: Shot["light"] = !isDarkCat && s.light === "cyberpunk"
+        ? (globalIdx % 2 === 0 ? "diorama_warm" : "golden")
+        : s.light;
+      const cleanGrade: Shot["grade"] = !isDarkCat && s.grade === "neon"
+        ? (globalIdx % 2 === 0 ? "golden_anime" : "cinematic")
+        : s.grade;
+
+      // v29 Auto-stage real story-matched prop if shot has no props yet
+      const shotProps = [...(s.props ?? [])];
+      if (shotProps.length === 0) {
+        const inferred = inferPropForShotText(partSay);
+        if (inferred && (VALID_PROPS_2D.has(inferred.type) || Boolean(lib.objects[inferred.type]))) {
+          shotProps.push({
+            id: `story_prop_${globalIdx}`,
+            type: inferred.type,
+            x: 0.50,
+            z: 0.42,
+            scale: inferred.scale,
+            rotate: 0,
+            glow: false,
+            enter: "none",
+            float: false,
+            count: 1,
+          });
+        }
+      }
 
       const shotObj: Record<string, unknown> = {
         ...s,
         say: partSay,
+        light: cleanLight,
+        grade: cleanGrade,
         actors: fixedActors,
+        props: shotProps,
         beats: fixedBeats,
         events: fixedEvents,
         framing,
+        focus: fixedActors[0]?.id,
         camera,
         transition: "cut",
       };
@@ -2540,6 +2786,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
 
   return sanitizeStoryForCleanShort({
     ...base,
+    cast: matchedCast,
     title: ep.title,
     voice: "Ngọc Huyền",
     rate: "+0%",

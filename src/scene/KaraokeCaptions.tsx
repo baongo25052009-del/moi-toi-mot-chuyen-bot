@@ -81,9 +81,9 @@ export function buildCaptionChunks(words: Word[]): CaptionChunk[] {
       cur.length > 0 &&
       (prevHardStop ||
         gap >= 0.34 ||
-        cur.length >= 5 ||
-        (cur.length >= 3 && prevSoftStop) ||
-        chars + wLen + 1 > 26);
+        cur.length >= 4 ||
+        (cur.length >= 2 && prevSoftStop) ||
+        chars + wLen + 1 > 21);
 
     if (wantsFlush) {
       // Never split a 2-syllable Vietnamese compound pair across chunks unless separated by hard stop or huge pause!
@@ -158,7 +158,7 @@ export const KaraokeCaptions: React.FC<{
     timeline.shots.some((s) => s.light === "horror_moon" || s.light === "noir_detective");
 
   const chunkAge = Math.max(0, t - active.start);
-  const popScale = 0.92 + 0.08 * easeOutBack(clamp(chunkAge / 0.10));
+  const popScale = 0.88 + 0.12 * easeOutBack(clamp(chunkAge / 0.11));
 
   return (
     <AbsoluteFill
@@ -168,9 +168,9 @@ export const KaraokeCaptions: React.FC<{
         justifyContent: "flex-end",
         alignItems: "center",
         // Strictly inside YouTube Shorts UI safe zone (clears bottom title/handle AND right action buttons!)
-        paddingBottom: isWide ? 62 : 455,
+        paddingBottom: isWide ? 64 : 445,
         paddingLeft: isWide ? 140 : 68,
-        paddingRight: isWide ? 140 : 156,
+        paddingRight: isWide ? 140 : 142,
       }}
     >
       <div
@@ -181,14 +181,14 @@ export const KaraokeCaptions: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "baseline",
-          columnGap: isWide ? 22 : 20,
-          rowGap: isWide ? 10 : 10,
-          maxWidth: isWide ? 1320 : 840,
+          columnGap: isWide ? 22 : 18,
+          rowGap: isWide ? 10 : 8,
+          maxWidth: isWide ? 1320 : 850,
           textAlign: "center",
-          lineHeight: 1.24,
-          padding: isWide ? "10px 24px" : "10px 22px",
-          borderRadius: 18,
-          backgroundColor: "rgba(9, 10, 18, 0.54)",
+          lineHeight: 1.18,
+          padding: "4px 12px",
+          // Pure floating viral Shorts typography — zero grey rectangle covering 3D scenery
+          background: "transparent",
         }}
       >
         {active.words.map((w, idx) => {
@@ -196,10 +196,11 @@ export const KaraokeCaptions: React.FC<{
           const isPast = t > w.end + 0.06;
           const cleanWord = w.text.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "");
           const isShock = SHOCK_KEYWORD_RE.test(cleanWord);
-          const activeColor = isShock ? (isHorrorMood ? "#ff4d5e" : "#ffdf2b") : "#ffe600";
+          const activeColor = isShock ? (isHorrorMood ? "#ff4757" : "#ffd60a") : "#ffe135";
           const color = isSpoken ? activeColor : isPast ? "#f8fafc" : "#ffffff";
           const wordAge = Math.max(0, t - w.start);
-          const wordScale = isSpoken ? 1 + 0.045 * Math.sin(clamp(wordAge / 0.14) * Math.PI * 0.5) : 1;
+          const wordScale = isSpoken ? 1 + 0.11 * Math.sin(clamp(wordAge / 0.13) * Math.PI * 0.5) : 1;
+          const wordLift = isSpoken ? -5 * Math.sin(clamp(wordAge / 0.13) * Math.PI * 0.5) : 0;
 
           return (
             <span
@@ -208,15 +209,15 @@ export const KaraokeCaptions: React.FC<{
                 display: "inline-block",
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isWide ? 54 : 56,
-                letterSpacing: -0.2,
+                fontSize: isWide ? 60 : 66,
+                letterSpacing: -0.4,
                 color,
-                transform: wordScale !== 1 ? `scale(${wordScale.toFixed(3)})` : undefined,
-                WebkitTextStroke: isWide ? "6.5px #0b0a0c" : "7px #0b0a0c",
+                transform: isSpoken ? `translateY(${wordLift.toFixed(1)}px) scale(${wordScale.toFixed(3)})` : undefined,
+                WebkitTextStroke: isWide ? "9px #160e1c" : "10px #160e1c",
                 paintOrder: "stroke fill",
                 textShadow: isSpoken
-                  ? `0 4px 0 #0b0a0c, 0 0 16px ${isShock && isHorrorMood ? "rgba(255,60,80,0.55)" : "rgba(255,230,0,0.40)"}`
-                  : "0 4px 0 #0b0a0c, 0 7px 14px rgba(0,0,0,0.68)",
+                  ? `0 6px 0 #140c1a, 0 10px 22px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.75)"}`
+                  : "0 5px 0 #140c1a, 0 9px 18px rgba(0,0,0,0.78)",
               }}
             >
               {w.text}

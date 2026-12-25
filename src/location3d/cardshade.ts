@@ -53,37 +53,44 @@ void main() {
 
   // Studio vertical sculptural gradient + natural ankle/floor contact AO so shoes sit physically on the 3D floor
   float footAo = smoothstep(0.0, 0.14, vUv.y);
-  float vGrad = mix(1.0 - uBodyGrad * 0.92, 1.0 + uGrad * 0.60, smoothstep(0.05, 0.78, vUv.y)) * mix(0.80, 1.0, footAo);
-  // Smooth directional hemisphere wrap matching the 3D sun/moon direction
+  float vGrad = mix(1.0 - uBodyGrad * 0.92, 1.0 + uGrad * 0.65, smoothstep(0.05, 0.78, vUv.y)) * mix(0.80, 1.0, footAo);
+  // v29 Ricks Clips bent-normal dome shading: bends flat card normal into a soft 3D dome so sun & lamps shade characters volumetrically
+  vec2 domeQ = (vUv - vec2(0.5, 0.56)) * vec2(1.85, 1.35);
+  vec3 domeN = normalize(vec3(domeQ.x * 0.62, domeQ.y * 0.34, 1.0));
+  vec3 keyDir = normalize(vec3(clamp(uSunDirV.x, -1.0, 1.0), clamp(uSunDirV.y * 0.45 + 0.35, -0.5, 0.9), 0.78));
+  float domeLit = clamp(dot(domeN, keyDir) * 0.5 + 0.5, 0.0, 1.0);
   float sideBias = clamp(uSunDirV.x, -1.0, 1.0);
   float litSign = sideBias >= 0.0 ? 1.0 : -1.0;
-  float sideT = smoothstep(0.12, 0.88, mix(vUv.x, 1.0 - vUv.x, step(0.0, sideBias)));
-  vec3 sideCol = mix(uSideTint, vec3(1.02, 1.01, 0.99), sideT);
+  float sideT = smoothstep(0.18, 0.86, domeLit);
+  vec3 sideCol = mix(uSideTint, vec3(1.03, 1.015, 0.99), sideT);
 
-  // Rich illumination wrap from up to 8 real scene PointLights (streetlamps, neon, chandeliers, café pendants, fire)
+  // Rich directional illumination wrap from up to 8 real scene PointLights (streetlamps, chandeliers, café pendants, fire)
   vec3 lampBoost = vec3(0.0);
   for (int i = 0; i < 8; i++) {
     if (i >= uLampCount) break;
-    float d = distance(vWorldPos, uLampPos[i]);
+    vec3 toLamp = uLampPos[i] - vWorldPos;
+    float d = length(toLamp);
     float rad = max(uLampDist[i], 0.01);
-    float att = pow(clamp(1.0 - d / rad, 0.0, 1.0), 1.35);
-    lampBoost += uLampCol[i] * att * 0.48;
+    float att = pow(clamp(1.0 - d / rad, 0.0, 1.0), 1.30);
+    vec3 lDir = toLamp / max(d, 0.001);
+    float wrapN = clamp(dot(domeN, vec3(lDir.x, lDir.y, max(0.35, abs(lDir.z)))) * 0.55 + 0.45, 0.25, 1.0);
+    lampBoost += uLampCol[i] * att * wrapN * 0.62;
   }
 
-  vec3 litFactor = uCharTint * sideCol * vGrad * mix(uCharShade, 1.0, 0.56) + lampBoost;
-  // Cap main fill cleanly below bloom threshold so facial features stay ultra-sharp
-  litFactor = min(litFactor, vec3(1.03));
-  // Softly harmonize ink lines with scene shadow tone so characters feel genuinely inside the 3D space
-  vec3 inkIntegrated = mix(col, uSideTint * 0.14 + vec3(0.035, 0.028, 0.052), 0.38);
+  vec3 litFactor = uCharTint * sideCol * vGrad * mix(uCharShade, 1.0, 0.60) + lampBoost;
+  // Cap main fill cleanly below bloom threshold so facial features stay ultra-sharp & luminous
+  litFactor = min(litFactor, vec3(1.06));
+  // Harmonize ink lines with warm plum/scene shadow tone so characters feel genuinely inside the 3D space
+  vec3 inkIntegrated = mix(col, uSideTint * 0.14 + vec3(0.042, 0.028, 0.056), 0.36);
   vec3 shaded = mix(inkIntegrated, col * litFactor, inkMask);
 
   // Delicate directional silhouette rim light strictly masked inside painted interior fills (zero outer halo!)
   float aToward = texture2D(map, clamp(vUv + vec2(litSign * 0.0052, 0.0038), 0.0, 1.0)).a;
   float aUp = texture2D(map, clamp(vUv + vec2(0.0, 0.0052), 0.0, 1.0)).a;
   float solidFill = inkMask * smoothstep(0.78, 0.96, tex.a);
-  float edgeRim = clamp((1.0 - smoothstep(0.30, 0.80, aToward)) * 0.78 + (1.0 - smoothstep(0.30, 0.80, aUp)) * 0.36, 0.0, 1.0) * solidFill;
+  float edgeRim = clamp((1.0 - smoothstep(0.30, 0.80, aToward)) * 0.80 + (1.0 - smoothstep(0.30, 0.80, aUp)) * 0.40, 0.0, 1.0) * solidFill;
   float topGlow = smoothstep(0.55, 0.94, vUv.y) * solidFill;
-  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.50 * smoothstep(0.14, 0.45, vUv.y) + 0.07 * topGlow);
+  shaded += uCharRimCol * uCharRimStr * (edgeRim * 0.56 * smoothstep(0.14, 0.45, vUv.y) + 0.08 * topGlow);
 
   gl_FragColor = vec4(shaded, tex.a * uOpacity);
 

@@ -14,6 +14,28 @@ export const easeOutBack = (t: number) => {
   t = clamp(t);
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
+/** Ricks Clips minimum-jerk 0..1 curve: single smooth bell velocity profile for camera moves. */
+export const minJerk = (t: number) => {
+  const x = clamp(t);
+  return x * x * x * (10 - 15 * x + 6 * x * x);
+};
+/** Ricks Clips acting hit curve (30fps): anticipation dip -> fast 2f snap -> overshoot -> damped spring settle. */
+export const hitCurve = (
+  ageFrames: number,
+  o: { antic?: number; act?: number; settle?: number; dip?: number; over?: number } = {},
+) => {
+  const antic = o.antic ?? 2.2;
+  const act = o.act ?? 2.2;
+  const settle = o.settle ?? 7.5;
+  const dip = o.dip ?? 0.12;
+  const over = o.over ?? 0.20;
+  if (ageFrames <= 0) return 0;
+  if (ageFrames < antic) return -dip * Math.sin((ageFrames / antic) * Math.PI * 0.5);
+  if (ageFrames < antic + act) return lerp(-dip, 1 + over, (ageFrames - antic) / act);
+  const s = ageFrames - antic - act;
+  if (s > settle * 2.4) return 1;
+  return 1 + over * Math.exp(-s / (settle * 0.38)) * Math.cos((s / settle) * Math.PI * 1.5);
+};
 
 // deterministic pseudo-random
 export const rand = (seed: number) => {

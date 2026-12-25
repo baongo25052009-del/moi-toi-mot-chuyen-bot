@@ -1,55 +1,55 @@
 {
-  "updatedAt": "2026-12-23T10:36:12.549Z",
-  "source": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-25T11:05:00.000Z",
+  "source": "v29-ricksclips-zackd-master-audit",
   "styleDirectives": [
-    "Khởi đầu khung hình 0 (hookFrame0) với nhân vật 2D đang ở giữa hành động cao trào, chiếm 35% chiều cao khung hình dưới ánh đèn 3D ấm áp.",
-    "Áp dụng nguyên lý Squash & Stretch cùng biên độ chuyển động mạnh (timing 1.5-2.5s) để giữ nhịp độ thị giác luôn sôi động không nhàm chán.",
-    "Sử dụng bảng màu ColorLab với ánh sáng tím chàm (violet-indigo) cho vùng tối thay vì xám đục, kết hợp nguồn sáng điểm rõ ràng.",
-    "Đảm bảo nguyên lý Staging tối ưu: mỗi phân cảnh chỉ có 1 điểm nhấn duy nhất rõ hình khối ngay cả khi thu nhỏ kích thước màn hình điện thoại.",
-    "Lồng ghép âm thanh tiếng nói thuần khiết Ngọc Huyền 48kHz không méo tiếng, chêm tiếng động khớp 1:1 với hành động nhân vật."
+    "Hook 0–2.5 giây <= 14 từ đánh thẳng vào nghịch lý hoặc con số gây sốc; mở ngay giữa hành động, cấm câu mào đầu sách giáo khoa.",
+    "Chỉ xây chuyện quanh đạo cụ 3D có thật (chìa khóa, két sắt, phong bì, điện thoại, ly cà phê, camera an ninh, vali, cửa sắt) để xem tắt tiếng vẫn hiểu 100%.",
+    "Diễn xuất Ricks Clips: Anticipation -> Snap -> Overshoot -> Settle, nhân vật thứ 2 phản ứng dây chuyền sau +0.25s, cấm mấp máy miệng vô cớ khi không có thoại.",
+    "Camera mượt dạng chuông minJerk, giữ chân trời cân bằng (cấm nghiêng bừa bãi), đổi cỡ cảnh linh hoạt close/medium/full và zoom nhấn 1 khung ở cú sốc.",
+    "Ánh sáng ấm đèn vàng + bóng đổ tím chàm, nhân vật có điểm sáng bóng specular cố định, cấm hiệu ứng tím neon chói hay sticker tiền bay bừa bãi và cấm spoken CTA cuối video."
   ],
   "freshViralIdeas": [
     {
-      "genre": "rule_bent",
-      "title": "Thành phố cấm phản chiếu bóng mình qua gương vỡ",
-      "hook": "Nhân vật hốt hoảng đập vỡ chiếc gương cầm tay khi cái bóng bên trong bước ra ngoài đời thực.",
-      "twist": "Hóa ra con người mới là cái bóng, còn bản thể thật sự đang bị nhốt trong gương từ lâu.",
-      "suggestedSetting": "Phòng trưng bày gương cổ điển lấp lánh ánh đèn vàng 3D và bóng đổ tím sâu."
+      "genre": "clever_trick",
+      "title": "Quán Cà Phê Cấm Ngồi Quá 15 Phút — Anh Khách Ăn Ngược 5 Triệu!",
+      "hook": "Chủ quán đặt đồng hồ đếm ngược mười lăm phút: ngồi quá một giây phạt ngay một triệu!",
+      "twist": "Anh khách gọi liên tục mỗi mười bốn phút một ly nước lọc miễn phí khiến chủ quán phải trả năm triệu xin anh về.",
+      "suggestedSetting": "Quán cà phê 3D đèn vàng ấm (open_world_cafe / auto_underground_retro_cafe) với đồng hồ treo tường và ly cà phê."
     },
     {
       "genre": "whatif",
-      "title": "Cửa hàng bán những khoảnh khắc chưa từng dám nói",
-      "hook": "Cô gái ném một viên ngọc âm thanh vào cối xay gió để phát ra lời tỏ tình bị giấu kín.",
-      "twist": "Viên ngọc phát ra câu từ của người bạn thân đứng ngay phía sau từ năm ngoái.",
-      "suggestedSetting": "Tiệm tạp hóa hoài cổ nằm lơ lửng giữa ngã tư thành phố giả tưởng về đêm."
+      "title": "Nếu Mỗi Lần Mở Cửa, Căn Phòng Đổi Chủ Nhân Một Lần?",
+      "hook": "Nam vừa vặn tay nắm cửa phòng trọ — bước ra lại thấy mình đứng giữa két sắt ngân hàng!",
+      "twist": "Chiếc chìa khóa phòng trọ thực chất mở đúng cánh cửa cuối cùng anh từng nghĩ tới trước khi chạm tay nắm.",
+      "suggestedSetting": "Phòng khách (open_world_livingroom) -> kho tiền ngân hàng (bankvault) -> hành lang đêm."
     },
     {
-      "genre": "science_mystery",
-      "title": "Mỗi bước chân để lại một bông hoa đếm ngược thời gian",
-      "hook": "Chàng trai chạy thục mạng trên vỉa hè khi những đóa hoa dưới chân lần lượt héo úa thành cát bụi.",
-      "twist": "Càng chạy nhanh cứu thời gian, hoa mọc càng dày và tuổi thọ cạn kiệt nhanh hơn.",
-      "suggestedSetting": "Con đường lát gạch men 3D trong một khu vườn sinh học không trọng lực."
+      "genre": "rule_bent",
+      "title": "Thành Phố Ai Nói Thật Sẽ Bị Trừ Mười Nghìn Ngay Lập Tức!",
+      "hook": "Vừa buột miệng khen cà phê ngon, chiếc điện thoại của Tít lập tức báo trừ mười nghìn đồng!",
+      "twist": "Sếp ra thông báo thưởng Tết bằng lời nói dối trôi chảy nhất năm — hóa ra chỉ ai im lặng mới giữ trọn tiền thưởng.",
+      "suggestedSetting": "Quán cà phê phố sáng (open_world_cafe) -> công sở (office) -> chợ phố (open_world_comedy_market)."
     },
     {
       "genre": "horror",
-      "title": "Chiếc đồng hồ chỉ điểm ngược giấc ngủ của người lạ",
-      "hook": "Nhân vật xoay kim đồng hồ trên tay trái và nghe thấy tiếng thở dốc của ai đó sát bên tai.",
-      "twist": "Kim đồng hồ đang đếm ngược chính số giây còn thức của nhân vật trong ngày hôm nay.",
-      "suggestedSetting": "Căn gác xép u tối có ánh đèn bàn rọi hắt bóng dài đậm chất điện ảnh."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Luật cấm chạm tay vào bất kỳ vật màu đỏ nào sau hoàng hôn",
-      "hook": "Bàn tay nhân vật run rẩy dừng lại ngay sát tách trà đỏ rực đang bốc nghi ngút khói.",
-      "twist": "Vật màu đỏ duy nhất trong phòng chính là chiếc áo khoác anh ta đang mặc trên người.",
-      "suggestedSetting": "Phòng khách tối giản pha lẫn phong cách thiết kế nội thất 3D Bắc Âu."
+      "title": "Camera Hành Lang Ghi Hình Bạn Đi Qua — Lúc Bạn Đang Ngủ Say!",
+      "hook": "Ba giờ sáng, điện thoại báo camera cửa trước vừa quay cảnh chính bạn đang bấm mật mã mở cửa!",
+      "twist": "Kéo lại góc quay từ đầu mới thấy người trong phòng ngủ không có bóng dưới đèn ngủ — người ngoài cửa mới là bản thật.",
+      "suggestedSetting": "Hành lang chung cư tối (open_world_vietnam_alley) -> căn phòng đêm (open_world_haunted_house) với camera an ninh và điện thoại."
     },
     {
       "genre": "history_weird",
-      "title": "Vương triều đổi lấy ký ức bằng những chiếc bánh quy vị hoài ",
-      "hook": "Nhà vua ăn một miếng bánh quy và quên ngay lập tức người đứng cạnh mình là ai.",
-      "twist": "Tất cả ký ức bị lãng quên đều được gom lại nướng thành chiếc bánh cho người kế vị ăn.",
-      "suggestedSetting": "Cung điện hoàng gia nguy nga với đèn chùm pha lê phản chiếu ánh sáng rực rỡ."
+      "title": "Người Đàn Ông Bán Tháp Eiffel Hai Lần Bằng Đúng Một Chiếc Vali!",
+      "hook": "Chỉ với một chiếc vali rỗng và năm phong bì giả, gã lừa đảo bán đứt cả biểu tượng nước Pháp!",
+      "twist": "Nạn nhân quá xấu hổ không dám báo cảnh sát — giúp hắn quay lại bán thêm lần thứ hai ngay tháng sau.",
+      "suggestedSetting": "Văn phòng cổ điển (open_world_penthouse_office) -> tòa án (open_world_courtroom) -> phố cổ (street)."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Vì Sao Chiếc Vali Khóa Kín Lại Nặng Gấp Đôi Sau Mười Phút?",
+      "hook": "Đặt chiếc vali rỗng lên bàn kiểm tra — mười phút sau hai người hợp sức vẫn không nhấc nổi!",
+      "twist": "Bên trong không có vàng mà là khối đá khô bay hơi tạo chênh lệch áp suất hút chặt đáy vali xuống mặt bàn kính.",
+      "suggestedSetting": "Phòng kiểm tra công sở (open_world_detective_office) -> phòng họp (office) -> đường phố (open_world_city)."
     }
   ],
   "evolvedLocations": [
