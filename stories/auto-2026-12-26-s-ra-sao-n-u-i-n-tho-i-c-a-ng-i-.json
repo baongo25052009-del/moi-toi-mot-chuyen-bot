@@ -1,0 +1,886 @@
+{
+  "title": "Sẽ Ra Sao Nếu Điện Thoại Của Người Đã Khuất Gọi Cho Bạn #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#dc2626",
+      "outfit": "jacket",
+      "hair": "spiky",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "square",
+      "build": "tall",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Đúng ba giờ sáng mưa gió gào thét, chiếc điện thoại đặt trên bàn bỗng sáng rực hiện tên người ông đã mất ba năm trước của bạn đang gọi đến.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.62,
+          "pose": "phone",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.56,
+          "pose": "shiver",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_0",
+          "type": "phone",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "người",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "click",
+          "zoom": 1.15
+        },
+        {
+          "at": "mất",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Dù chiếc sim đó đã bị hủy từ lâu!",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.62,
+          "pose": "phone",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "shiver",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "đó",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "hủy",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn lạnh sống lưng định ném điện thoại đi, nhưng màn hình nhấp nháy ba lần rồi tự chuyển sang tin nhắn thoại với tiếng rè lạnh buốt: 'Cháu ơi...",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_2",
+          "type": "phone",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "rồi",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "click"
+        },
+        {
+          "at": "nhấp",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": [],
+      "whisper": true
+    },
+    {
+      "say": "kiểm tra ngay bếp ga dưới nhà...'",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "ngay",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "dưới",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Tim bạn đập loạn nhịp khi bước xuống cầu thang tối om: mùi khí ga nồng nặc bốc lên từ gian bếp.",
+      "bg": "void",
+      "location": "open_world_haunted_house",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "shiver",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "fogCrawl",
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "lên",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        },
+        {
+          "at": "nồng",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Khóa van đã bị hở mà cả nhà vẫn đang ngủ say trên tầng hai!",
+      "bg": "void",
+      "location": "open_world_haunted_house",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "shiver",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "fogCrawl",
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "cả",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked"
+        },
+        {
+          "at": "ngủ",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Bạn nhanh tay khóa chặt van ga, mở tung toàn bộ cửa sổ cho gió thổi bay mùi khí độc cứu sống cả gia đình trong gang tấc!",
+      "bg": "void",
+      "location": "open_world_haunted_house",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "reachGlass",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_6",
+          "type": "safe_vault_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.82,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "cứu",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        },
+        {
+          "at": "cứu",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Đúng lúc đó điện thoại lại đổ chuông lần thứ hai!",
+      "bg": "void",
+      "location": "open_world_haunted_house",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_7",
+          "type": "phone",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "thoại",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "chuông",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Lần này bạn không còn sợ nữa mà rưng rưng áp máy lên tai.",
+      "bg": "void",
+      "location": "open_world_dark_forest",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [],
+      "beats": [
+        {
+          "at": "sợ",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked"
+        },
+        {
+          "at": "áp",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Đầu dây bên kia chỉ còn tiếng gió đêm dịu dàng hòa cùng giọng cười quen thuộc đầy ấm áp trước khi tắt hẳn.",
+      "bg": "void",
+      "location": "open_world_dark_forest",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [],
+      "beats": [
+        {
+          "at": "kia",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        },
+        {
+          "at": "đầy",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Sáng hôm sau kiểm tra lịch sử cuộc gọi hoàn toàn trống trơn.",
+      "bg": "void",
+      "location": "open_world_dark_forest",
+      "time": "day",
+      "light": "dawn",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "lịch",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "hoàn",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "suspense",
+        "click"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Chỉ có mùi gió sớm mát lành tràn khắp căn nhà!",
+      "bg": "void",
+      "location": "open_world_dark_forest",
+      "time": "day",
+      "light": "dawn",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.33,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "gió",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "suspense"
+        },
+        {
+          "at": "tràn",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
