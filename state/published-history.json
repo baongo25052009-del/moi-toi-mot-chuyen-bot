@@ -178,8 +178,9 @@
       "scheduledAtUTC": "2026-12-25T04:15:00Z",
       "scheduledAtVN": "2026-12-25T11:15:00+07:00",
       "pendingComment": "Đố bạn biết thương vụ kỳ lạ này diễn ra vào năm nào thế? 🐓🏟️",
-      "commentPosted": false,
-      "createdAt": "2026-12-24T13:51:41.408Z"
+      "commentPosted": true,
+      "createdAt": "2026-12-24T13:51:41.408Z",
+      "commentId": "UgxpToM67PovXgYyUBN4AaABAg"
     },
     {
       "id": "auto-2026-12-25-1798133684499",
@@ -195,6 +196,21 @@
       "pendingComment": "Nếu chỉ được chọn 1 trong 2 cho cả cuộc đời: IQ 1000 (A) hay EQ 1000 (B)? Chia 2 phe tranh luận mạnh nào! 👇",
       "commentPosted": false,
       "createdAt": "2026-12-24T17:34:44.499Z"
+    },
+    {
+      "id": "auto-2026-12-26-1798190555477",
+      "slug": "s-ra-sao-n-u-b-n-xuy-n-v-th-i-c-i-v-m-qu-n-tr-s-a-shorts",
+      "title": "Sẽ Ra Sao Nếu Bạn Xuyên Về Thời Cổ Đại Và Mở Quán Trà Sữa #shorts",
+      "genre": "science_mystery",
+      "source": "script-bank-100",
+      "episodeId": "E079",
+      "storyPath": "stories/auto-2026-12-26-s-ra-sao-n-u-b-n-xuy-n-v-th-i-c-.json",
+      "videoId": "dj5UPI455Zg",
+      "scheduledAtUTC": "2026-12-26T04:15:00Z",
+      "scheduledAtVN": "2026-12-26T11:15:00+07:00",
+      "pendingComment": "Xuyên về cổ đại khởi nghiệp từ 0 đồng, bạn sẽ bán Trà Sữa (A) hay Mì Tôm Hảo Hảo (B) để thành tỷ phú? 😂👇",
+      "commentPosted": false,
+      "createdAt": "2026-12-25T09:22:35.477Z"
     }
   ]
 }

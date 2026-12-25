@@ -1,0 +1,683 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Xuyên Về Thời Cổ Đại Và Mở Quán Trà Sữa #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#e2e8f0",
+      "outfit": "hoodie",
+      "hair": "ponytail",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Bạn lỡ bước qua cổng chùa cổ rồi xuyên không về một nghìn năm trước trong túi không có một đồng bạc.",
+      "bg": "void",
+      "location": "open_world_temple_bamboo",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.62,
+          "pose": "cook",
+          "expression": "smug",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "drink",
+          "expression": "starstruck",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "comicBam",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "có",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng bạn lại nhớ thuộc lòng công thức pha trà sữa trân châu đường đen!",
+      "bg": "void",
+      "location": "open_world_temple_bamboo",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.62,
+          "pose": "cook",
+          "expression": "smug",
+          "facing": "right",
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.56,
+          "pose": "drink",
+          "expression": "starstruck",
+          "facing": "left",
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "comicBam",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "thức",
+          "actor": "ban",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn dùng bột sắn nặn trân châu, nấu mật mía với lá trà thơm và sữa tươi mở ngay sạp gỗ đầu phố!",
+      "bg": "void",
+      "location": "open_world_temple_bamboo",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "comicBam"
+      ],
+      "beats": [
+        {
+          "at": "phố",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "pop"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Chỉ sau ba ngày, cả kinh thành từ hiệp khách đến thư sinh đều xếp hàng dài hai cây số đòi uống 'tiên dược hạt đen'!",
+      "bg": "void",
+      "location": "open_world_temple_bamboo",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "comicBam"
+      ],
+      "beats": [
+        {
+          "at": "đều",
+          "actor": "ban",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Hôm đó vị khách sang trọng bước vào gọi một ly ít đá bảy mươi phần trăm đường — hóa ra là Hoàng Thượng cải trang!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "comicBam",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "Thượng",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng tên chủ tiệm trà đối thủ ghen ăn tức ở đã lén bỏ muối vào nồi trân châu của bạn!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "comicBam",
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "ở",
+          "actor": "ban",
+          "expression": "worried"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Trong hai phút nghẹt thở, bạn đánh bông lớp kem sữa béo mặn lên trên ly trà đen thơm lừng biến lỗi thành siêu phẩm đầu tiên trong lịch sử: Trà Sữa Kem Cheese Muối Biển!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "thơm",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Hoàng Thượng uống một ngụm mà đôi mắt sáng rực phong ngay danh hiệu 'Đệ Nhất Trà Sư' thưởng hàng trăm thỏi vàng!",
+      "bg": "void",
+      "location": "open_world_village",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "comicBam",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "Nhất",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Tên đối thủ đứng ngoài tức đến xì khói tai!",
+      "bg": "void",
+      "location": "open_world_village",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "comicBam",
+        "shockwave"
+      ],
+      "beats": [
+        {
+          "at": "tức",
+          "actor": "ban",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Tư duy biến nguy thành cơ ở thời đại nào cũng thắng lớn!",
+      "bg": "void",
+      "location": "open_world_village",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.36,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "crush",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "lớn",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nếu xuyên về cổ đại, bạn sẽ mở quán món gì để làm giàu?",
+      "bg": "void",
+      "location": "open_world_village",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "crush",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "mở",
+          "actor": "ban",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
