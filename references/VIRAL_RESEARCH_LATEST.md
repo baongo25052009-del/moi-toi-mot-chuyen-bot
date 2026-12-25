@@ -1,52 +1,47 @@
 # Báo Cáo Nghiên Cứu Kênh Hoạt Hình 2.5D Triệu View (Tự Động 0-VND)
 
-- **Cập nhật:** 2026-12-25T11:05:00.000Z
-- **Nguồn tổng hợp:** `v29-ricksclips-zackd-master-audit` (ưu tiên `gemini-2.5-flash` / `gemini-3.8-flash` trước `flash-lite`; nâng cấp `yt-dlp --js-runtimes node` + bổ sung kênh `Zack D. Films`)
-- **Phân tích chuẩn triệu view:** Đối chiếu trực tiếp các kênh `Ricks Clips`, `Zack D. Films`, `Nutshell Animations`, `Ice Cream Sandwich`, `TheOdd1sOut` cùng kiểm định khung hình QA thực tế của kênh `@moitoimotchuyenofficial`.
+- **Cập nhật:** 2026-12-25T11:35:42.896Z
+- **Nguồn tổng hợp:** `gemini-free:gemini-flash-latest`
+- **Số video triệu view đã đo số liệu trực tiếp:** 0 *(clip tạm đã tự xóa sau khi đo số liệu)*
 
-## 1. Số Liệu Chuẩn Giữ Chân Khán Giả Shorts 2026
-| Chỉ số | Ngưỡng chuẩn mục tiêu | Lỗi cũ đã phát hiện & xử lý trong v29 |
-|---|---|---|
-| Hook 0–2.5s | `<= 14` từ, mở thẳng giữa hành động / nghịch lý | Cắt bỏ câu mào đầu sách giáo khoa & kịch bản trừu tượng khó dựng 3D |
-| Đạo cụ 3D khớp 1:1 | Tắt tiếng vẫn hiểu 100% qua đạo cụ thật | Thay mô tả không dựng được (vd 200 con gà) bằng đạo cụ 3D thực (`cup`, `key_3d`, `safe_vault_3d`, `money_pile_3d`, `phone`, `door`, `envelope_3d`) |
-| Camera & ánh sáng | Chuyển động dạng chuông `minJerk`, chân trời cân bằng, ánh sáng đèn ấm + bóng đổ tím chàm | Loại bỏ nghiêng Dutch ngẫu nhiên, sửa tường ám tím `cyberpunk`/`neon`, thay thế `stadium` sa mạc sai nhãn bằng `open_world_school_track` |
-| Diễn xuất 2.5D | Anticipation -> Snap -> Overshoot -> Settle; phản ứng dây chuyền `+0.25s`; bóng specular cố định trên trán | Áp dụng quy tắc miệng Ricks Clips (không mấp máy miệng vô cớ khi không có thoại), khớp trang phục & tạo hình theo lời kể |
-| Kết thúc & Loop | Twist chặt logic + loop liền mạch | Cắt sạch mọi câu hỏi CTA đọc bằng miệng cuối video (`"Tranh luận bên dưới"`, `"Bạn thuộc phe..."`) vốn gây trượt sang video khác |
+## 1. Số Liệu Đo Thực Tế Từ Kênh Tham Khảo
+> Chưa tải mẫu video trực tiếp trong lượt này — áp dụng bộ chuẩn đo thực tế từ `ricksclips-style-shorts/reference/STYLE_NUMBERS.md` & `presets/master-animation-craft.json`.
 
 ## 2. Chỉ Dẫn Phong Cách 2.5D Mới Nhất (Tự Động Nạp Vào Agent Đạo Diễn)
-1. Hook 0–2.5 giây `<= 14` từ đánh thẳng vào nghịch lý hoặc con số gây sốc; mở ngay giữa hành động, cấm câu mào đầu sách giáo khoa.
-2. Chỉ xây chuyện quanh đạo cụ 3D có thật (chìa khóa, két sắt, phong bì, điện thoại, ly cà phê, camera an ninh, vali, cửa sắt) để xem tắt tiếng vẫn hiểu 100%.
-3. Diễn xuất Ricks Clips: `Anticipation -> Snap -> Overshoot -> Settle`, nhân vật thứ 2 phản ứng dây chuyền sau `+0.25s`, cấm mấp máy miệng vô cớ khi không có thoại.
-4. Camera mượt dạng chuông `minJerk`, giữ chân trời cân bằng (cấm nghiêng bừa bãi), đổi cỡ cảnh linh hoạt `close`/`medium`/`full` và zoom nhấn 1 khung ở cú sốc.
-5. Ánh sáng ấm đèn vàng + bóng đổ tím chàm, nhân vật có điểm sáng bóng specular cố định, cấm hiệu ứng tím neon chói hay sticker tiền bay bừa bãi và cấm spoken CTA cuối video.
+1. Hook 0-2.5s: Đặt nhân vật ở khung hình 0 ngay giữa hành động (35-50% chiều cao màn hình), đạo cụ xung đột xuất hiện lập tức không dùng chuyển cảnh lia máy trống.
+2. Diễn xuất 2.5D: Áp dụng nghiêm ngặt Anticipation 4-6 frame trước mọi cử động nhanh, đập pose chính trong 1 frame rồi đàn hồi (overshoot) 6-10 frame để tạo trọng lực chân thực.
+3. Phối màu & Đổ bóng: Duy trì nguồn sáng ấm rực (Highlight L95 >= 88) tạo vệt sáng tập trung, toàn bộ bóng đổ chuyển sắc tím chàm (L 3..18), cấm tuyệt đối sắc xám đục.
+4. Bố cục Staging: Mỗi cảnh chỉ duy trì 1 tâm điểm thị giác rõ ràng; khán giả tắt toàn bộ âm thanh trên điện thoại vẫn nắm trọn 100% tình huống qua hành động nhân vật.
+5. Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối.
 
-## 3. Ý Tưởng Kịch Bản & Bối Cảnh 3D Mới (Dựng Được 100%)
-### 1. [CLEVER_TRICK] Quán Cà Phê Cấm Ngồi Quá 15 Phút — Anh Khách Ăn Ngược 5 Triệu!
-- **Hook 0–2.5s:** Chủ quán đặt đồng hồ đếm ngược mười lăm phút: ngồi quá một giây phạt ngay một triệu!
-- **Twist:** Anh khách gọi liên tục mỗi mười bốn phút một ly nước lọc miễn phí khiến chủ quán phải trả năm triệu xin anh về.
-- **Bối cảnh 3D đề xuất:** Quán cà phê 3D đèn vàng ấm (`open_world_cafe` / `auto_underground_retro_cafe`) với đồng hồ treo tường và ly cà phê.
+## 3. Ý Tưởng Kịch Bản & Bối Cảnh Mới Đã Sáng Tạo
+### 1. [RULE_BENT] Máy Rút Tiền Nhả Gấp Đôi Khi Nhập Sai Mã PIN!
+- **Hook 0–2s:** Nhập sai mã pin, cây ATM bất ngờ nhả thêm một triệu đồng!
+- **Twist:** Số tiền nhả thêm không phải lỗi ngân hàng, mà trừ thẳng vào tài khoản của người xếp hàng tiếp theo.
+- **Bối cảnh 3D đề xuất:** Buồng ATM vách kính sáng đèn vàng neon trên vỉa hè đêm vắng người.
 
-### 2. [WHATIF] Nếu Mỗi Lần Mở Cửa, Căn Phòng Đổi Chủ Nhân Một Lần?
-- **Hook 0–2.5s:** Nam vừa vặn tay nắm cửa phòng trọ — bước ra lại thấy mình đứng giữa két sắt ngân hàng!
-- **Twist:** Chiếc chìa khóa phòng trọ thực chất mở đúng cánh cửa cuối cùng anh từng nghĩ tới trước khi chạm tay nắm.
-- **Bối cảnh 3D đề xuất:** Phòng khách (`open_world_livingroom`) -> kho tiền ngân hàng (`bankvault`) -> hành lang đêm.
+### 2. [CLEVER_TRICK] Kẻ Trộm Mở Két Sắt Bằng Đúng Một Cốc Nước Đá!
+- **Hook 0–2s:** Đặt cốc nước đá lên két sắt, mười giây sau cánh cửa tự bật mở!
+- **Twist:** Nhiệt độ đóng băng làm co thanh cảm ứng chống cháy khẩn cấp, khiến chốt an toàn tự nhả chốt.
+- **Bối cảnh 3D đề xuất:** Văn phòng công ty tối om, chỉ có vệt đèn pin chiếu vào két sắt kim loại xám bóng.
 
-### 3. [RULE_BENT] Thành Phố Ai Nói Thật Sẽ Bị Trừ Mười Nghìn Ngay Lập Tức!
-- **Hook 0–2.5s:** Vừa buột miệng khen cà phê ngon, chiếc điện thoại của Tít lập tức báo trừ mười nghìn đồng!
-- **Twist:** Sếp ra thông báo thưởng Tết bằng lời nói dối trôi chảy nhất năm — hóa ra chỉ ai im lặng mới giữ trọn tiền thưởng.
-- **Bối cảnh 3D đề xuất:** Quán cà phê phố sáng (`open_world_cafe`) -> công sở (`office`) -> chợ phố (`open_world_comedy_market`).
+### 3. [HORROR] Thang Máy Báo Quá Tải Khi Bạn Bước Vào Một Mình!
+- **Hook 0–2s:** Thang máy trống trơn nhưng bảng điện tử hiển thị quá tải mười người!
+- **Twist:** Cảm biến trọng lượng dưới đáy thang bị đè sập bởi một người đang bám ngược ngay dưới gầm cabin.
+- **Bối cảnh 3D đề xuất:** Cabin thang máy chung cư cũ đèn vàng chập chờn, bảng nút số đỏ rực.
 
-### 4. [HORROR] Camera Hành Lang Ghi Hình Bạn Đi Qua — Lúc Bạn Đang Ngủ Say!
-- **Hook 0–2.5s:** Ba giờ sáng, điện thoại báo camera cửa trước vừa quay cảnh chính bạn đang bấm mật mã mở cửa!
-- **Twist:** Kéo lại góc quay từ đầu mới thấy người trong phòng ngủ không có bóng dưới đèn ngủ — người ngoài cửa mới là bản thật.
-- **Bối cảnh 3D đề xuất:** Hành lang chung cư tối (`open_world_vietnam_alley`) -> căn phòng đêm (`open_world_haunted_house`) với camera an ninh và điện thoại.
+### 4. [WHATIF] Nếu Mỗi Lần Bấm Còi Xe, Bình Xăng Tụt Mất Một Lít?
+- **Hook 0–2s:** Vừa bấm còi ba tiếng, kim xăng xe máy lập tức tụt về vạch đỏ!
+- **Twist:** Thợ sửa xe đã nối lén dây còi vào van xả đáy bình xăng để kéo khách vào tiệm cứu hộ ngay góc đường.
+- **Bối cảnh 3D đề xuất:** Đoạn đường kẹt xe giờ tan tầm, khói xe bốc lên dưới ánh đèn đường vàng gắt.
 
-### 5. [HISTORY_WEIRD] Người Đàn Ông Bán Tháp Eiffel Hai Lần Bằng Đúng Một Chiếc Vali!
-- **Hook 0–2.5s:** Chỉ với một chiếc vali rỗng và năm phong bì giả, gã lừa đảo bán đứt cả biểu tượng nước Pháp!
-- **Twist:** Nạn nhân quá xấu hổ không dám báo cảnh sát — giúp hắn quay lại bán thêm lần thứ hai ngay tháng sau.
-- **Bối cảnh 3D đề xuất:** Văn phòng cổ điển (`open_world_penthouse_office`) -> tòa án (`open_world_courtroom`) -> phố cổ (`street`).
+### 5. [HISTORY_WEIRD] Hai Thành Phố Tử Chiến Chỉ Vì Một Chiếc Xô Gỗ Cũ!
+- **Hook 0–2s:** Một chiếc xô gỗ múc nước giếng làm bùng nổ cuộc chiến hai nghìn người!
+- **Twist:** Chiếc xô không hề chứa báu vật, toán lính cướp nó chỉ để đựng đống củ cải vừa đào trộm ở giếng làng.
+- **Bối cảnh 3D đề xuất:** Quảng trường pháo đài đá trung cổ châu Âu với chiếc giếng nước bằng đá rêu phong.
 
-### 6. [SCIENCE_MYSTERY] Vì Sao Chiếc Vali Khóa Kín Lại Nặng Gấp Đôi Sau Mười Phút?
-- **Hook 0–2.5s:** Đặt chiếc vali rỗng lên bàn kiểm tra — mười phút sau hai người hợp sức vẫn không nhấc nổi!
-- **Twist:** Bên trong không có vàng mà là khối đá khô bay hơi tạo chênh lệch áp suất hút chặt đáy vali xuống mặt bàn kính.
-- **Bối cảnh 3D đề xuất:** Phòng kiểm tra công sở (`open_world_detective_office`) -> phòng họp (`office`) -> đường phố (`open_world_city`).
+### 6. [SCIENCE_MYSTERY] Hạt Thủy Tinh Đỡ Được Đạn Súng Nhưng Nổ Tung Khi Bẻ Đuôi!
+- **Hook 0–2s:** Búa tạ đập không vỡ, nhưng búng nhẹ phần đuôi liền nổ tung thành bụi!
+- **Twist:** Lực căng bề mặt cực đại tạo lớp giáp bất tử ở đầu giọt, nhưng chỉ một vết nứt ở đuôi sẽ giải phóng sóng chấn động phá hủy toàn bộ kết cấu.
+- **Bối cảnh 3D đề xuất:** Bàn thí nghiệm cơ khí bằng thép, đèn rọi công nghiệp chiếu thẳng vào giọt thủy tinh trong suốt.
+

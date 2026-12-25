@@ -1,55 +1,55 @@
 {
-  "updatedAt": "2026-12-25T11:05:00.000Z",
-  "source": "v29-ricksclips-zackd-master-audit",
+  "updatedAt": "2026-12-25T11:35:42.896Z",
+  "source": "gemini-free:gemini-flash-latest",
   "styleDirectives": [
-    "Hook 0–2.5 giây <= 14 từ đánh thẳng vào nghịch lý hoặc con số gây sốc; mở ngay giữa hành động, cấm câu mào đầu sách giáo khoa.",
-    "Chỉ xây chuyện quanh đạo cụ 3D có thật (chìa khóa, két sắt, phong bì, điện thoại, ly cà phê, camera an ninh, vali, cửa sắt) để xem tắt tiếng vẫn hiểu 100%.",
-    "Diễn xuất Ricks Clips: Anticipation -> Snap -> Overshoot -> Settle, nhân vật thứ 2 phản ứng dây chuyền sau +0.25s, cấm mấp máy miệng vô cớ khi không có thoại.",
-    "Camera mượt dạng chuông minJerk, giữ chân trời cân bằng (cấm nghiêng bừa bãi), đổi cỡ cảnh linh hoạt close/medium/full và zoom nhấn 1 khung ở cú sốc.",
-    "Ánh sáng ấm đèn vàng + bóng đổ tím chàm, nhân vật có điểm sáng bóng specular cố định, cấm hiệu ứng tím neon chói hay sticker tiền bay bừa bãi và cấm spoken CTA cuối video."
+    "Hook 0-2.5s: Đặt nhân vật ở khung hình 0 ngay giữa hành động (35-50% chiều cao màn hình), đạo cụ xung đột xuất hiện lập tức không dùng chuyển cảnh lia máy trống.",
+    "Diễn xuất 2.5D: Áp dụng nghiêm ngặt Anticipation 4-6 frame trước mọi cử động nhanh, đập pose chính trong 1 frame rồi đàn hồi (overshoot) 6-10 frame để tạo trọng lực chân thực.",
+    "Phối màu & Đổ bóng: Duy trì nguồn sáng ấm rực (Highlight L95 >= 88) tạo vệt sáng tập trung, toàn bộ bóng đổ chuyển sắc tím chàm (L 3..18), cấm tuyệt đối sắc xám đục.",
+    "Bố cục Staging: Mỗi cảnh chỉ duy trì 1 tâm điểm thị giác rõ ràng; khán giả tắt toàn bộ âm thanh trên điện thoại vẫn nắm trọn 100% tình huống qua hành động nhân vật.",
+    "Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối."
   ],
   "freshViralIdeas": [
     {
-      "genre": "clever_trick",
-      "title": "Quán Cà Phê Cấm Ngồi Quá 15 Phút — Anh Khách Ăn Ngược 5 Triệu!",
-      "hook": "Chủ quán đặt đồng hồ đếm ngược mười lăm phút: ngồi quá một giây phạt ngay một triệu!",
-      "twist": "Anh khách gọi liên tục mỗi mười bốn phút một ly nước lọc miễn phí khiến chủ quán phải trả năm triệu xin anh về.",
-      "suggestedSetting": "Quán cà phê 3D đèn vàng ấm (open_world_cafe / auto_underground_retro_cafe) với đồng hồ treo tường và ly cà phê."
-    },
-    {
-      "genre": "whatif",
-      "title": "Nếu Mỗi Lần Mở Cửa, Căn Phòng Đổi Chủ Nhân Một Lần?",
-      "hook": "Nam vừa vặn tay nắm cửa phòng trọ — bước ra lại thấy mình đứng giữa két sắt ngân hàng!",
-      "twist": "Chiếc chìa khóa phòng trọ thực chất mở đúng cánh cửa cuối cùng anh từng nghĩ tới trước khi chạm tay nắm.",
-      "suggestedSetting": "Phòng khách (open_world_livingroom) -> kho tiền ngân hàng (bankvault) -> hành lang đêm."
-    },
-    {
       "genre": "rule_bent",
-      "title": "Thành Phố Ai Nói Thật Sẽ Bị Trừ Mười Nghìn Ngay Lập Tức!",
-      "hook": "Vừa buột miệng khen cà phê ngon, chiếc điện thoại của Tít lập tức báo trừ mười nghìn đồng!",
-      "twist": "Sếp ra thông báo thưởng Tết bằng lời nói dối trôi chảy nhất năm — hóa ra chỉ ai im lặng mới giữ trọn tiền thưởng.",
-      "suggestedSetting": "Quán cà phê phố sáng (open_world_cafe) -> công sở (office) -> chợ phố (open_world_comedy_market)."
+      "title": "Máy Rút Tiền Nhả Gấp Đôi Khi Nhập Sai Mã PIN!",
+      "hook": "Nhập sai mã pin, cây ATM bất ngờ nhả thêm một triệu đồng!",
+      "twist": "Số tiền nhả thêm không phải lỗi ngân hàng, mà trừ thẳng vào tài khoản của người xếp hàng tiếp theo.",
+      "suggestedSetting": "Buồng ATM vách kính sáng đèn vàng neon trên vỉa hè đêm vắng người."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Kẻ Trộm Mở Két Sắt Bằng Đúng Một Cốc Nước Đá!",
+      "hook": "Đặt cốc nước đá lên két sắt, mười giây sau cánh cửa tự bật mở!",
+      "twist": "Nhiệt độ đóng băng làm co thanh cảm ứng chống cháy khẩn cấp, khiến chốt an toàn tự nhả chốt.",
+      "suggestedSetting": "Văn phòng công ty tối om, chỉ có vệt đèn pin chiếu vào két sắt kim loại xám bóng."
     },
     {
       "genre": "horror",
-      "title": "Camera Hành Lang Ghi Hình Bạn Đi Qua — Lúc Bạn Đang Ngủ Say!",
-      "hook": "Ba giờ sáng, điện thoại báo camera cửa trước vừa quay cảnh chính bạn đang bấm mật mã mở cửa!",
-      "twist": "Kéo lại góc quay từ đầu mới thấy người trong phòng ngủ không có bóng dưới đèn ngủ — người ngoài cửa mới là bản thật.",
-      "suggestedSetting": "Hành lang chung cư tối (open_world_vietnam_alley) -> căn phòng đêm (open_world_haunted_house) với camera an ninh và điện thoại."
+      "title": "Thang Máy Báo Quá Tải Khi Bạn Bước Vào Một Mình!",
+      "hook": "Thang máy trống trơn nhưng bảng điện tử hiển thị quá tải mười người!",
+      "twist": "Cảm biến trọng lượng dưới đáy thang bị đè sập bởi một người đang bám ngược ngay dưới gầm cabin.",
+      "suggestedSetting": "Cabin thang máy chung cư cũ đèn vàng chập chờn, bảng nút số đỏ rực."
+    },
+    {
+      "genre": "whatif",
+      "title": "Nếu Mỗi Lần Bấm Còi Xe, Bình Xăng Tụt Mất Một Lít?",
+      "hook": "Vừa bấm còi ba tiếng, kim xăng xe máy lập tức tụt về vạch đỏ!",
+      "twist": "Thợ sửa xe đã nối lén dây còi vào van xả đáy bình xăng để kéo khách vào tiệm cứu hộ ngay góc đường.",
+      "suggestedSetting": "Đoạn đường kẹt xe giờ tan tầm, khói xe bốc lên dưới ánh đèn đường vàng gắt."
     },
     {
       "genre": "history_weird",
-      "title": "Người Đàn Ông Bán Tháp Eiffel Hai Lần Bằng Đúng Một Chiếc Vali!",
-      "hook": "Chỉ với một chiếc vali rỗng và năm phong bì giả, gã lừa đảo bán đứt cả biểu tượng nước Pháp!",
-      "twist": "Nạn nhân quá xấu hổ không dám báo cảnh sát — giúp hắn quay lại bán thêm lần thứ hai ngay tháng sau.",
-      "suggestedSetting": "Văn phòng cổ điển (open_world_penthouse_office) -> tòa án (open_world_courtroom) -> phố cổ (street)."
+      "title": "Hai Thành Phố Tử Chiến Chỉ Vì Một Chiếc Xô Gỗ Cũ!",
+      "hook": "Một chiếc xô gỗ múc nước giếng làm bùng nổ cuộc chiến hai nghìn người!",
+      "twist": "Chiếc xô không hề chứa báu vật, toán lính cướp nó chỉ để đựng đống củ cải vừa đào trộm ở giếng làng.",
+      "suggestedSetting": "Quảng trường pháo đài đá trung cổ châu Âu với chiếc giếng nước bằng đá rêu phong."
     },
     {
       "genre": "science_mystery",
-      "title": "Vì Sao Chiếc Vali Khóa Kín Lại Nặng Gấp Đôi Sau Mười Phút?",
-      "hook": "Đặt chiếc vali rỗng lên bàn kiểm tra — mười phút sau hai người hợp sức vẫn không nhấc nổi!",
-      "twist": "Bên trong không có vàng mà là khối đá khô bay hơi tạo chênh lệch áp suất hút chặt đáy vali xuống mặt bàn kính.",
-      "suggestedSetting": "Phòng kiểm tra công sở (open_world_detective_office) -> phòng họp (office) -> đường phố (open_world_city)."
+      "title": "Hạt Thủy Tinh Đỡ Được Đạn Súng Nhưng Nổ Tung Khi Bẻ Đuôi!",
+      "hook": "Búa tạ đập không vỡ, nhưng búng nhẹ phần đuôi liền nổ tung thành bụi!",
+      "twist": "Lực căng bề mặt cực đại tạo lớp giáp bất tử ở đầu giọt, nhưng chỉ một vết nứt ở đuôi sẽ giải phóng sóng chấn động phá hủy toàn bộ kết cấu.",
+      "suggestedSetting": "Bàn thí nghiệm cơ khí bằng thép, đèn rọi công nghiệp chiếu thẳng vào giọt thủy tinh trong suốt."
     }
   ],
   "evolvedLocations": [
