@@ -587,6 +587,178 @@ const patternTexture = (pattern: string, tile: number) =>
       }
       g.fillStyle = "rgba(32,26,38,0.38)";
       g.fillRect(0, 0, S, 4); g.fillRect(0, S / 2, S, 4); g.fillRect(0, 0, 4, S); g.fillRect(S / 2, 0, 4, S);
+    } else if (pattern === "terracotta_roof") {
+      // Authentic curved Vietnamese / Hoi An yin-yang terracotta roof tiles (ngoi am duong) with sunlit ridges & moss flecks
+      const cols = 8, rows = 6, w = S / cols, h = S / rows;
+      g.fillStyle = "#d8c8bc";
+      g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h;
+        for (let i = 0; i < cols; i++) {
+          const x0 = i * w;
+          const gr = g.createLinearGradient(x0, y0, x0 + w, y0);
+          gr.addColorStop(0, "rgba(38,18,14,0.42)");
+          gr.addColorStop(0.22, "rgba(255,236,214,0.22)");
+          gr.addColorStop(0.52, "rgba(255,250,242,0.34)");
+          gr.addColorStop(0.84, "rgba(56,24,18,0.22)");
+          gr.addColorStop(1, "rgba(28,12,10,0.48)");
+          g.fillStyle = gr;
+          g.fillRect(x0, y0, w, h);
+          // Warm kiln clay variation per tile
+          const tint = (r() - 0.5) * 0.24;
+          g.fillStyle = tint > 0 ? `rgba(255,220,188,${tint.toFixed(3)})` : `rgba(48,22,16,${(-tint).toFixed(3)})`;
+          g.fillRect(x0 + 2, y0 + 2, w - 4, h - 6);
+          // Curved overlapping lip shadow at bottom of each terracotta barrel tile
+          g.fillStyle = "rgba(26,12,10,0.52)";
+          g.beginPath();
+          g.arc(x0 + w * 0.5, y0 + h - 4, w * 0.46, 0, Math.PI);
+          g.fill();
+          g.fillStyle = "rgba(255,244,228,0.28)";
+          g.fillRect(x0 + 4, y0 + 3, w - 8, 4);
+          // Subtle aged moss & kiln patina dots
+          if (r() > 0.62) {
+            g.fillStyle = "rgba(54,88,42,0.22)";
+            g.beginPath(); g.ellipse(x0 + w * (0.25 + r() * 0.5), y0 + h * (0.3 + r() * 0.45), 6 + r() * 8, 3 + r() * 4, r() * 2, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.fillStyle = "rgba(26,14,12,0.46)";
+        g.fillRect(0, y0 + h - 4, S, 4);
+      }
+    } else if (pattern === "lantern_silk") {
+      // Luminous ribbed Hoi An hand-woven silk lantern with delicate bamboo ribs & gold damask sheen
+      const gr = g.createLinearGradient(0, 0, 0, S);
+      gr.addColorStop(0, "rgba(62,22,14,0.34)");
+      gr.addColorStop(0.18, "rgba(255,242,210,0.18)");
+      gr.addColorStop(0.50, "rgba(255,254,236,0.38)");
+      gr.addColorStop(0.82, "rgba(255,238,200,0.18)");
+      gr.addColorStop(1, "rgba(62,22,14,0.38)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, S, S);
+      const ribs = 12, rw = S / ribs;
+      for (let i = 0; i < ribs; i++) {
+        const x = i * rw;
+        const rg = g.createLinearGradient(x, 0, x + rw, 0);
+        rg.addColorStop(0, "rgba(44,18,12,0.34)");
+        rg.addColorStop(0.45, "rgba(255,252,240,0.22)");
+        rg.addColorStop(1, "rgba(44,18,12,0.34)");
+        g.fillStyle = rg;
+        g.fillRect(x, 0, rw, S);
+        g.fillStyle = "rgba(52,24,14,0.44)";
+        g.fillRect(x, 0, 2.5, S);
+      }
+      // Subtle silk diamond brocade weave
+      g.strokeStyle = "rgba(255,234,158,0.22)";
+      g.lineWidth = 1.6;
+      for (let y = 32; y < S - 24; y += 64) {
+        for (let x = 24; x < S; x += 64) {
+          g.beginPath();
+          g.moveTo(x, y - 14); g.lineTo(x + 14, y); g.lineTo(x, y + 14); g.lineTo(x - 14, y); g.closePath();
+          g.stroke();
+        }
+      }
+    } else if (pattern === "stone_temple") {
+      // Sculpted moss-kissed ancient heritage limestone blocks with chiseled bevels & warm lichen patina
+      const rows = 6, cols = 4, h = S / rows, w = S / cols;
+      g.fillStyle = "#dedad0";
+      g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
+        for (let i = -1; i <= cols; i++) {
+          const x0 = i * w + off;
+          const v = (r() - 0.5) * 0.24;
+          g.fillStyle = v > 0 ? `rgba(255,250,238,${v.toFixed(3)})` : `rgba(42,38,48,${(-v).toFixed(3)})`;
+          g.fillRect(x0 + 3, y0 + 3, w - 6, h - 6);
+          // Chiseled sunlit top-left bevel & deep bottom-right undercut
+          g.fillStyle = "rgba(255,252,244,0.24)";
+          g.fillRect(x0 + 4, y0 + 4, w - 8, 5);
+          g.fillRect(x0 + 4, y0 + 4, 4, h - 8);
+          g.fillStyle = "rgba(26,22,32,0.28)";
+          g.fillRect(x0 + 4, y0 + h - 8, w - 8, 5);
+          // Subtle emerald moss crevices along mortar seams
+          if (r() > 0.55) {
+            g.fillStyle = "rgba(56,96,48,0.24)";
+            g.beginPath(); g.ellipse(x0 + 16 + r() * (w - 32), y0 + h - 5, 14 + r() * 18, 4 + r() * 5, 0, 0, Math.PI * 2); g.fill();
+          }
+          // Stone mineral grain speckles
+          for (let k = 0; k < 16; k++) {
+            g.fillStyle = r() > 0.5 ? "rgba(255,252,244,0.14)" : "rgba(32,28,36,0.16)";
+            g.fillRect(x0 + 8 + r() * (w - 16), y0 + 8 + r() * (h - 16), 2 + r() * 4, 2 + r() * 3);
+          }
+          g.fillStyle = "rgba(28,24,34,0.54)";
+          g.fillRect(x0, y0, 4, h);
+        }
+        g.fillStyle = "rgba(28,24,34,0.56)";
+        g.fillRect(0, y0, S, 4.5);
+      }
+    } else if (pattern === "bamboo_slats") {
+      // Natural golden-green Vietnamese segmented bamboo poles with node rings & silky sheen
+      const poles = 8, pw = S / poles;
+      for (let i = 0; i < poles; i++) {
+        const x0 = i * pw;
+        const gr = g.createLinearGradient(x0, 0, x0 + pw, 0);
+        gr.addColorStop(0, "rgba(30,36,16,0.38)");
+        gr.addColorStop(0.28, "rgba(255,252,226,0.26)");
+        gr.addColorStop(0.62, "rgba(220,224,180,0.08)");
+        gr.addColorStop(1, "rgba(26,32,14,0.44)");
+        g.fillStyle = gr;
+        g.fillRect(x0, 0, pw, S);
+        // Bamboo node joints staggered per pole
+        const nOff = (i % 2) * (S * 0.24) + r() * 28;
+        for (let ny = nOff % (S / 2); ny < S; ny += S / 2) {
+          g.fillStyle = "rgba(42,38,18,0.48)";
+          g.fillRect(x0 + 1, ny, pw - 2, 5);
+          g.fillStyle = "rgba(255,250,218,0.34)";
+          g.fillRect(x0 + 2, ny + 5, pw - 4, 3);
+        }
+        g.fillStyle = "rgba(24,26,12,0.52)";
+        g.fillRect(x0, 0, 2.5, S);
+      }
+    } else if (pattern === "neon_facade") {
+      // Sleek high-rise glass curtain wall with delicate horizontal spandrel ribbons, warm office lights & twilight reflections
+      const cols = 8, rows = 12, w = S / cols, h = S / rows;
+      const baseGr = g.createLinearGradient(0, 0, 0, S);
+      baseGr.addColorStop(0, "#2d3b58");
+      baseGr.addColorStop(0.5, "#232e48");
+      baseGr.addColorStop(1, "#192236");
+      g.fillStyle = baseGr;
+      g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h;
+        const floorLit = r() > 0.36;
+        for (let i = 0; i < cols; i++) {
+          const x0 = i * w;
+          const lit = floorLit ? r() > 0.35 : r() > 0.72;
+          const warm = r() > 0.28;
+          if (lit) {
+            const gr = g.createLinearGradient(x0, y0, x0, y0 + h);
+            gr.addColorStop(0, warm ? "#ffefc2" : "#d8f2ff");
+            gr.addColorStop(0.75, warm ? "#f2b866" : "#86c8e8");
+            gr.addColorStop(1, warm ? "#b87442" : "#44789c");
+            g.fillStyle = gr;
+            g.fillRect(x0 + 3, y0 + 5, w - 6, h - 10);
+          } else {
+            const gr = g.createLinearGradient(x0, y0, x0 + w, y0 + h);
+            gr.addColorStop(0, "#506488");
+            gr.addColorStop(0.55, "#364666");
+            gr.addColorStop(1, "#26324c");
+            g.fillStyle = gr;
+            g.fillRect(x0 + 3, y0 + 5, w - 6, h - 10);
+          }
+          // Subtle glass mullion highlight
+          g.fillStyle = "rgba(255,232,208,0.12)";
+          g.fillRect(x0 + 3, y0 + 5, 3, h - 10);
+        }
+        // Sleek horizontal aluminum spandrel floor band
+        g.fillStyle = "rgba(20,24,38,0.88)";
+        g.fillRect(0, y0, S, 5);
+        g.fillStyle = "rgba(255,214,176,0.14)";
+        g.fillRect(0, y0 + 5, S, 1.5);
+      }
+      // Broad diagonal twilight sky reflection across the glass facade
+      g.fillStyle = "rgba(255,210,170,0.12)";
+      g.beginPath(); g.moveTo(S * 0.08, 0); g.lineTo(S * 0.34, 0); g.lineTo(0, S * 0.56); g.lineTo(0, S * 0.24); g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,220,185,0.08)";
+      g.beginPath(); g.moveTo(S * 0.56, 0); g.lineTo(S * 0.72, 0); g.lineTo(S * 0.14, S); g.lineTo(0, S); g.closePath(); g.fill();
     } else {
       for (let i = 0; i < 4; i++) {
         g.fillStyle = "rgba(40,26,18,.16)";
@@ -706,6 +878,58 @@ const patternBumpTexture = (pattern: string, tile: number) =>
         const v = 150 + Math.floor(r() * 90);
         g.fillStyle = `rgb(${v},${v},${v})`;
         g.fillRect(r() * S, r() * S, 18 + r() * 44, 1.2);
+      }
+    } else if (pattern === "terracotta_roof") {
+      const cols = 8, rows = 6, w = S / cols, h = S / rows;
+      g.fillStyle = "#181818"; g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h;
+        for (let i = 0; i < cols; i++) {
+          const x0 = i * w;
+          const gr = g.createLinearGradient(x0, y0, x0 + w, y0);
+          gr.addColorStop(0, "#242424"); gr.addColorStop(0.5, "#f5f5f5"); gr.addColorStop(1, "#242424");
+          g.fillStyle = gr;
+          g.fillRect(x0 + 1, y0 + 2, w - 2, h - 4);
+        }
+        g.fillStyle = "#121212"; g.fillRect(0, y0 + h - 3, S, 3);
+      }
+    } else if (pattern === "stone_temple") {
+      const rows = 6, cols = 4, h = S / rows, w = S / cols;
+      g.fillStyle = "#161616"; g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
+        for (let i = -1; i <= cols; i++) {
+          const v = 182 + Math.floor(r() * 64);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(i * w + off + 3, y0 + 3, w - 6, h - 6);
+        }
+      }
+    } else if (pattern === "bamboo_slats") {
+      const poles = 8, pw = S / poles;
+      for (let i = 0; i < poles; i++) {
+        const x0 = i * pw;
+        const gr = g.createLinearGradient(x0, 0, x0 + pw, 0);
+        gr.addColorStop(0, "#282828"); gr.addColorStop(0.45, "#f0f0f0"); gr.addColorStop(1, "#222222");
+        g.fillStyle = gr;
+        g.fillRect(x0, 0, pw, S);
+      }
+    } else if (pattern === "lantern_silk") {
+      const ribs = 12, rw = S / ribs;
+      for (let i = 0; i < ribs; i++) {
+        const x0 = i * rw;
+        const gr = g.createLinearGradient(x0, 0, x0 + rw, 0);
+        gr.addColorStop(0, "#404040"); gr.addColorStop(0.5, "#f0f0f0"); gr.addColorStop(1, "#404040");
+        g.fillStyle = gr;
+        g.fillRect(x0, 0, rw, S);
+      }
+    } else if (pattern === "neon_facade") {
+      const cols = 4, rows = 6, w = S / cols, h = S / rows;
+      g.fillStyle = "#e6e6e6"; g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          g.fillStyle = "#909090";
+          g.fillRect(i * w + 4, j * h + 5, w - 8, h - 10);
+        }
       }
     } else {
       for (let i = 0; i < 1800; i++) {
@@ -1006,28 +1230,33 @@ const poolMaterial = (color: string, opacity = 0.24) =>
 // Per-material specular gloss, rain/night wetness sensitivity, metallic Fresnel, foliage translucency & bump relief
 type MatProfile = { specK: number; specPow: number; wetK: number; bumpScale: number; metalK?: number; foliage?: number };
 const SPEC_PROFILE: Record<string, MatProfile> = {
-  water:         { specK: 0.84, specPow: 52, wetK: 1.00, bumpScale: 0.036, metalK: 0.12 },
-  marble:        { specK: 0.60, specPow: 46, wetK: 0.65, bumpScale: 0.018 },
-  metal:         { specK: 0.68, specPow: 40, wetK: 0.55, bumpScale: 0.030, metalK: 0.72 },
-  brushed_metal: { specK: 0.62, specPow: 44, wetK: 0.50, bumpScale: 0.018, metalK: 0.66 },
-  planks:        { specK: 0.34, specPow: 32, wetK: 0.45, bumpScale: 0.036 },
-  wood_fine:     { specK: 0.36, specPow: 34, wetK: 0.30, bumpScale: 0.022 },
-  asphalt:       { specK: 0.18, specPow: 26, wetK: 1.00, bumpScale: 0.034 },
-  cobble:        { specK: 0.30, specPow: 28, wetK: 0.90, bumpScale: 0.048 },
-  tiles:         { specK: 0.38, specPow: 36, wetK: 0.68, bumpScale: 0.026 },
-  checker:       { specK: 0.32, specPow: 32, wetK: 0.62, bumpScale: 0.024 },
-  bricks:        { specK: 0.13, specPow: 18, wetK: 0.25, bumpScale: 0.052 },
-  shingles:      { specK: 0.18, specPow: 22, wetK: 0.42, bumpScale: 0.042 },
-  concrete:      { specK: 0.15, specPow: 20, wetK: 0.62, bumpScale: 0.028 },
-  siding:        { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.032 },
-  stucco:        { specK: 0.09, specPow: 16, wetK: 0.18, bumpScale: 0.022 },
-  plaster_wall:  { specK: 0.10, specPow: 16, wetK: 0.18, bumpScale: 0.022 },
-  grass:         { specK: 0.08, specPow: 14, wetK: 0.18, bumpScale: 0.026, foliage: 0.35 },
-  foliage:       { specK: 0.12, specPow: 16, wetK: 0.15, bumpScale: 0.044, foliage: 0.78 },
-  fabric:        { specK: 0.07, specPow: 12, wetK: 0.08, bumpScale: 0.020 },
-  window_dark:   { specK: 0.78, specPow: 56, wetK: 0.45, bumpScale: 0.004, metalK: 0.24 },
-  window_glow:   { specK: 0.55, specPow: 42, wetK: 0.25, bumpScale: 0.0 },
-  stripes:       { specK: 0.16, specPow: 22, wetK: 0.30, bumpScale: 0.018 },
+  water:           { specK: 0.90, specPow: 58, wetK: 1.00, bumpScale: 0.048, metalK: 0.14 },
+  marble:          { specK: 0.64, specPow: 48, wetK: 0.65, bumpScale: 0.026 },
+  metal:           { specK: 0.72, specPow: 42, wetK: 0.55, bumpScale: 0.042, metalK: 0.74 },
+  brushed_metal:   { specK: 0.66, specPow: 46, wetK: 0.50, bumpScale: 0.028, metalK: 0.68 },
+  planks:          { specK: 0.36, specPow: 34, wetK: 0.45, bumpScale: 0.056 },
+  wood_fine:       { specK: 0.38, specPow: 36, wetK: 0.30, bumpScale: 0.032 },
+  asphalt:         { specK: 0.20, specPow: 28, wetK: 1.00, bumpScale: 0.052 },
+  cobble:          { specK: 0.34, specPow: 30, wetK: 0.92, bumpScale: 0.078 },
+  tiles:           { specK: 0.40, specPow: 38, wetK: 0.68, bumpScale: 0.040 },
+  checker:         { specK: 0.34, specPow: 34, wetK: 0.62, bumpScale: 0.036 },
+  bricks:          { specK: 0.15, specPow: 20, wetK: 0.25, bumpScale: 0.082 },
+  shingles:        { specK: 0.22, specPow: 24, wetK: 0.45, bumpScale: 0.068 },
+  terracotta_roof: { specK: 0.34, specPow: 30, wetK: 0.55, bumpScale: 0.088 },
+  lantern_silk:    { specK: 0.26, specPow: 22, wetK: 0.10, bumpScale: 0.042 },
+  stone_temple:    { specK: 0.22, specPow: 24, wetK: 0.68, bumpScale: 0.084 },
+  bamboo_slats:    { specK: 0.32, specPow: 30, wetK: 0.38, bumpScale: 0.064 },
+  neon_facade:     { specK: 0.74, specPow: 52, wetK: 0.50, bumpScale: 0.032, metalK: 0.32 },
+  concrete:        { specK: 0.16, specPow: 20, wetK: 0.62, bumpScale: 0.044 },
+  siding:          { specK: 0.18, specPow: 24, wetK: 0.30, bumpScale: 0.048 },
+  stucco:          { specK: 0.10, specPow: 16, wetK: 0.18, bumpScale: 0.034 },
+  plaster_wall:    { specK: 0.11, specPow: 16, wetK: 0.18, bumpScale: 0.034 },
+  grass:           { specK: 0.09, specPow: 14, wetK: 0.18, bumpScale: 0.038, foliage: 0.38 },
+  foliage:         { specK: 0.14, specPow: 18, wetK: 0.15, bumpScale: 0.068, foliage: 0.82 },
+  fabric:          { specK: 0.08, specPow: 12, wetK: 0.08, bumpScale: 0.028 },
+  window_dark:     { specK: 0.82, specPow: 58, wetK: 0.45, bumpScale: 0.006, metalK: 0.28 },
+  window_glow:     { specK: 0.58, specPow: 44, wetK: 0.25, bumpScale: 0.0 },
+  stripes:         { specK: 0.18, specPow: 22, wetK: 0.30, bumpScale: 0.026 },
 };
 const profileFor = (pattern?: string, isGlass?: boolean): MatProfile => {
   if (isGlass) return { specK: 0.78, specPow: 56, wetK: 0.50, bumpScale: 0, metalK: 0.22 };
@@ -1140,9 +1369,12 @@ const materialOf = (p: Part, color: string, doubleSided: boolean, land = false):
       side: doubleSided ? THREE.DoubleSide : THREE.FrontSide,
     };
     if (p.glow) {
-      // Lit windows use warm luminous interior texture (avoid blowing out mullions into flat white); true bulbs bloom softly
+      // Lit windows, silk lanterns & skyscraper bays keep crisp interior texture detail while still triggering soft bloom
       const c = new THREE.Color(p.sign ? "#ffffff" : color);
-      if (!p.sign) c.multiplyScalar(effPat === "window_glow" ? 1.16 : 1.36);
+      if (!p.sign) {
+        const mul = effPat === "window_glow" || effPat === "neon_facade" ? 1.16 : effPat === "lantern_silk" ? 1.24 : 1.38;
+        c.multiplyScalar(mul);
+      }
       return new THREE.MeshBasicMaterial({ ...common, color: c });
     }
     if (p.sign) {
@@ -1897,7 +2129,7 @@ export const Location3D: React.FC<{
   const gl = useThree((s) => s.gl);
   const softGl = isSoftwareWebGL(gl);
   if (softGl && gl.shadowMap.type === THREE.PCFSoftShadowMap) gl.shadowMap.type = THREE.PCFShadowMap;
-  const shadowMapSize = softGl ? 1024 : SHADOW_MAP;
+  const shadowMapSize = softGl ? 2048 : SHADOW_MAP;
   if (view) aimCamera(camera, view);
   else {
     camera.position.set(...cam.from).lerp(new THREE.Vector3(...cam.to), t);
@@ -1919,7 +2151,7 @@ export const Location3D: React.FC<{
     return 0.14;
   })();
 
-  // Collect up to 8 real local point lights (streetlamps, neon signs, pendant lamps, AND campfires/fireplaces!)
+  // Collect up to 8 real local point lights (Hoi An lanterns, streetlamps, neon signs, villa pendants, firelight!)
   const localLamps = useMemo<LocalLamp[]>(() => {
     if (near) return [];
     const st = location.stage;
@@ -1936,27 +2168,30 @@ export const Location3D: React.FC<{
     const picked: LocalLamp[] = [];
     for (const e of raw) {
       if (picked.length >= 8) break;
-      if (picked.some((p) => Math.hypot(p.at[0] - e.at[0], p.at[1] - e.at[1], p.at[2] - e.at[2]) < 1.5)) continue;
+      if (picked.some((p) => Math.hypot(p.at[0] - e.at[0], p.at[1] - e.at[1], p.at[2] - e.at[2]) < 1.4)) continue;
       // Keep firelight lifted slightly above logs; pull ceiling/street lamps cleanly off walls/ceilings
       const y = e.fire ? Math.max(0.55, e.at[1] + 0.25) : Math.max(0.65, Math.min(e.at[1] - (indoor ? 0.34 : 0.16), 5.2));
+      // v33 Physically calibrated candela intensities (with decay=1.65) so lanterns & lamps richly illuminate walls, water & floors
       const baseInt = e.fire
-        ? (isNight || indoor ? 2.15 : 1.35)
+        ? (isNight || indoor ? 9.5 : 5.4)
         : isNight
-          ? (indoor ? 1.35 : 1.85)
-          : indoor
-            ? 0.85
-            : 0.55;
+          ? (indoor ? 5.2 : 7.8)
+          : isWarmMagic
+            ? (indoor ? 4.2 : 5.2)
+            : indoor
+              ? 3.2
+              : 2.0;
       picked.push({
         at: [e.at[0], y, e.at[2] + (indoor && !e.fire ? 0.26 : 0)],
         color: e.color,
         intensity: baseInt,
-        distance: e.fire ? 10.5 : indoor ? 8.8 : 14.5,
+        distance: e.fire ? 12.0 : indoor ? 9.6 : 16.0,
         isFire: e.fire,
         rawY: e.at[1],
       });
     }
     return picked;
-  }, [scenery, location.stage, indoor, isNight, near]);
+  }, [scenery, location.stage, indoor, isNight, isWarmMagic, near]);
 
   const dark = qa === "lights";
   const effectiveLamps = blackoutMul < 0.5 ? localLamps.filter((l) => l.isFire) : localLamps;
@@ -2180,8 +2415,9 @@ export const Location3D: React.FC<{
         color={isNight ? presetFog.sunCol : sun.color}
         castShadow={qa !== "noshadow"}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.03}
+        shadow-radius={2.0}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.025}
         shadow-camera-left={-r}
         shadow-camera-right={r}
         shadow-camera-top={r}
@@ -2200,7 +2436,7 @@ export const Location3D: React.FC<{
         color={isNight ? "#b8d0ff" : indoor ? "#e2eeff" : sun.color}
         castShadow={false}
       />
-      {/* Up to 8 real local PointLights (streetlamps, neon signs, pendants, flickering campfires & fireplaces) */}
+      {/* Up to 8 real local PointLights (Hoi An lanterns, streetlamps, neon signs, villa pendants, flickering firelight) */}
       {!dark &&
         !near &&
         localLamps.map((l, i) => {
@@ -2212,7 +2448,7 @@ export const Location3D: React.FC<{
               color={l.color}
               intensity={l.intensity * flick}
               distance={l.distance}
-              decay={2.0}
+              decay={1.65}
             />
           );
         })}

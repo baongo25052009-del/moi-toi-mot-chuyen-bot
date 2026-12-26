@@ -1,0 +1,384 @@
+{
+  "name": "open_world_halong_floating_village",
+  "sky": [
+    "#2c7ce2",
+    "#7ec0f8",
+    "#dcf2ff"
+  ],
+  "ground": {
+    "color": "#1498a8",
+    "pattern": "water",
+    "tile": 3.0
+  },
+  "haze": [
+    "#b8e4f6",
+    34,
+    185
+  ],
+  "sun": {
+    "dir": [
+      6.43,
+      2.68,
+      -7.66
+    ],
+    "strength": 3.8,
+    "color": "#fff5dc",
+    "range": 22
+  },
+  "ambient": 1.12,
+  "fill": 0.42,
+  "shade": "#5a88b8",
+  "camera": {
+    "from": [
+      0.2,
+      2.0,
+      7.8
+    ],
+    "to": [
+      -0.2,
+      1.96,
+      6.8
+    ],
+    "look": [
+      0,
+      1.9,
+      -5.5
+    ],
+    "fov": 50
+  },
+  "stage": [
+    0,
+    0.48,
+    2.0
+  ],
+  "ambience": "sea",
+  "wind": 0.78,
+  "clouds": 0.45,
+  "parts": [
+    {
+      "box": [
+        26,
+        0.22,
+        7.2
+      ],
+      "at": [
+        0,
+        0.26,
+        2.2
+      ],
+      "color": "#9e6e44",
+      "pattern": "planks",
+      "tile": 1.25
+    },
+    {
+      "cyl": [
+        0.16,
+        0.18,
+        1.1
+      ],
+      "at": [
+        -11.5,
+        -0.4,
+        -1.2
+      ],
+      "color": "#5e3a20",
+      "pattern": "wood_fine",
+      "repeat": {
+        "count": 9,
+        "step": [
+          2.85,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "cyl": [
+        0.16,
+        0.18,
+        1.1
+      ],
+      "at": [
+        -11.5,
+        -0.4,
+        5.4
+      ],
+      "color": "#5e3a20",
+      "pattern": "wood_fine",
+      "repeat": {
+        "count": 9,
+        "step": [
+          2.85,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "cyl": [
+        0.11,
+        0.12,
+        1.05
+      ],
+      "at": [
+        -9.0,
+        0.46,
+        -1.25
+      ],
+      "color": "#6e4426",
+      "repeat": {
+        "count": 7,
+        "step": [
+          3.0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "box": [
+        21.0,
+        0.07,
+        0.08
+      ],
+      "at": [
+        0,
+        1.32,
+        -1.25
+      ],
+      "color": "#c8a46e"
+    },
+    {
+      "box": [
+        4.6,
+        3.2,
+        3.8
+      ],
+      "at": [
+        -7.2,
+        0.48,
+        -1.8
+      ],
+      "color": "#d6b078",
+      "pattern": "bamboo_slats",
+      "tile": 1.0
+    },
+    {
+      "roof": [
+        5.2,
+        1.5,
+        4.5
+      ],
+      "at": [
+        -7.2,
+        3.65,
+        -1.8
+      ],
+      "color": "#b4462c",
+      "pattern": "terracotta_roof",
+      "tile": 1.0
+    },
+    {
+      "box": [
+        1.35,
+        1.25,
+        0.12
+      ],
+      "at": [
+        -7.2,
+        1.75,
+        0.14
+      ],
+      "color": "#ffe098",
+      "glow": true,
+      "pattern": "window_glow"
+    },
+    {
+      "box": [
+        3.0,
+        0.68,
+        0.14
+      ],
+      "round": 0.04,
+      "at": [
+        -7.2,
+        3.15,
+        0.16
+      ],
+      "color": "#4e2e1a"
+    },
+    {
+      "sign": [
+        2.8,
+        0.54
+      ],
+      "at": [
+        -7.2,
+        3.22,
+        0.25
+      ],
+      "color": "#166886",
+      "text": "VỊNH NGỌC BÍCH",
+      "textColor": "#fff8dc"
+    },
+    {
+      "cyl": [
+        0.08,
+        0.09,
+        3.2
+      ],
+      "at": [
+        4.4,
+        0.48,
+        -0.9
+      ],
+      "color": "#58341c"
+    },
+    {
+      "ball": 0.18,
+      "at": [
+        4.4,
+        3.55,
+        -0.9
+      ],
+      "color": "#ffda78",
+      "glow": true
+    },
+    {
+      "cyl": [
+        0.08,
+        0.09,
+        3.2
+      ],
+      "at": [
+        -3.8,
+        0.48,
+        -0.9
+      ],
+      "color": "#58341c"
+    },
+    {
+      "ball": 0.18,
+      "at": [
+        -3.8,
+        3.55,
+        -0.9
+      ],
+      "color": "#ffda78",
+      "glow": true
+    },
+    {
+      "use": "rope_coil",
+      "at": [
+        3.4,
+        0.48,
+        -0.6
+      ],
+      "scale": 1.1
+    },
+    {
+      "use": "crate",
+      "at": [
+        5.2,
+        0.48,
+        0.4
+      ],
+      "scale": 0.95,
+      "color": "#9c6a3e"
+    },
+    {
+      "use": "vietnam_fishing_boat_3d",
+      "at": [
+        2.8,
+        -0.04,
+        -4.8
+      ],
+      "turn": 16,
+      "anim": {
+        "kind": "bobY",
+        "amp": 0.06,
+        "freq": 1.4,
+        "loop": true,
+        "t0": 0,
+        "t1": 120
+      }
+    },
+    {
+      "use": "vietnam_fishing_boat_3d",
+      "at": [
+        -5.8,
+        -0.04,
+        -9.5
+      ],
+      "turn": -152,
+      "scale": 0.92,
+      "anim": {
+        "kind": "bobY",
+        "amp": 0.055,
+        "freq": 1.2,
+        "loop": true,
+        "t0": 0,
+        "t1": 120
+      }
+    },
+    {
+      "use": "karst_island_3d",
+      "at": [
+        -12,
+        0,
+        -26
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "karst_island_3d",
+      "at": [
+        10.5,
+        0,
+        -24
+      ],
+      "turn": 65,
+      "scale": 1.15
+    },
+    {
+      "use": "karst_island_3d",
+      "at": [
+        -1.5,
+        0,
+        -42
+      ],
+      "turn": 140,
+      "scale": 1.65
+    },
+    {
+      "use": "karst_island_3d",
+      "at": [
+        24,
+        0,
+        -48
+      ],
+      "turn": 30,
+      "scale": 1.8
+    },
+    {
+      "use": "karst_island_3d",
+      "at": [
+        -28,
+        0,
+        -52
+      ],
+      "turn": 210,
+      "scale": 1.95
+    },
+    {
+      "use": "palm_tree",
+      "at": [
+        6.8,
+        0.48,
+        0.6
+      ],
+      "scale": 0.92
+    }
+  ],
+  "scatter": []
+}

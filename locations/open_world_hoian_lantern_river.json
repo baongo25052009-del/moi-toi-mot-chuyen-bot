@@ -1,0 +1,432 @@
+{
+  "name": "open_world_hoian_lantern_river",
+  "sky": [
+    "#1c2754",
+    "#6b4a76",
+    "#f2a66e"
+  ],
+  "ground": {
+    "color": "#146672",
+    "pattern": "water",
+    "tile": 2.8
+  },
+  "haze": [
+    "#58486e",
+    26,
+    130
+  ],
+  "sun": {
+    "dir": [
+      -5.5,
+      3.8,
+      -9.5
+    ],
+    "strength": 3.4,
+    "color": "#ffc680",
+    "range": 18
+  },
+  "ambient": 1.08,
+  "fill": 0.46,
+  "shade": "#5a527a",
+  "camera": {
+    "from": [
+      0.2,
+      2.05,
+      8.0
+    ],
+    "to": [
+      -0.2,
+      2.02,
+      7.1
+    ],
+    "look": [
+      0,
+      1.85,
+      -3.8
+    ],
+    "fov": 48
+  },
+  "stage": [
+    0,
+    0.42,
+    2.1
+  ],
+  "ambience": "night",
+  "wind": 0.45,
+  "clouds": 0.42,
+  "parts": [
+    {
+      "box": [
+        44,
+        0.42,
+        7.8
+      ],
+      "at": [
+        0,
+        0,
+        2.6
+      ],
+      "color": "#c8b9a2",
+      "pattern": "cobble",
+      "tile": 1.35
+    },
+    {
+      "box": [
+        44,
+        0.52,
+        0.42
+      ],
+      "at": [
+        0,
+        0,
+        -1.45
+      ],
+      "color": "#8b8374",
+      "pattern": "stone_temple",
+      "tile": 1.2
+    },
+    {
+      "box": [
+        0.28,
+        0.82,
+        0.28
+      ],
+      "at": [
+        -16,
+        0.42,
+        -1.45
+      ],
+      "color": "#948c7c",
+      "pattern": "stone_temple",
+      "repeat": {
+        "count": 12,
+        "step": [
+          3.0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "box": [
+        42,
+        0.10,
+        0.14
+      ],
+      "at": [
+        0,
+        1.14,
+        -1.45
+      ],
+      "color": "#5e3620",
+      "pattern": "wood_fine"
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        0,
+        0.42,
+        -0.65
+      ],
+      "turn": 0
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        -7.4,
+        0.42,
+        -0.65
+      ],
+      "turn": 0
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        7.4,
+        0.42,
+        -0.65
+      ],
+      "turn": 0
+    },
+    {
+      "box": [
+        44,
+        0.46,
+        9.5
+      ],
+      "at": [
+        0,
+        0,
+        -16.5
+      ],
+      "color": "#a89d8a",
+      "pattern": "stone_temple",
+      "tile": 1.5
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        -8.6,
+        0.44,
+        -14.2
+      ],
+      "color": "#e4b242"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        -2.9,
+        0.44,
+        -14.2
+      ],
+      "color": "#e8c058"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        2.9,
+        0.44,
+        -14.2
+      ],
+      "color": "#dca43a"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        8.6,
+        0.44,
+        -14.2
+      ],
+      "color": "#e4b448"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        14.4,
+        0.44,
+        -14.2
+      ],
+      "color": "#d89c36"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        -14.4,
+        0.44,
+        -14.2
+      ],
+      "color": "#e2b24a"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        -7.2,
+        0.42,
+        8.6
+      ],
+      "turn": 180,
+      "color": "#e4b242"
+    },
+    {
+      "use": "hoian_shophouse",
+      "at": [
+        7.2,
+        0.42,
+        8.6
+      ],
+      "turn": 180,
+      "color": "#e6bc54"
+    },
+    {
+      "box": [
+        3.2,
+        0.84,
+        0.18
+      ],
+      "round": 0.04,
+      "at": [
+        0,
+        3.06,
+        -11.55
+      ],
+      "color": "#4c2816"
+    },
+    {
+      "sign": [
+        3.0,
+        0.68
+      ],
+      "at": [
+        0,
+        3.14,
+        -11.42
+      ],
+      "color": "#9c2420",
+      "text": "PHỐ CỔ HỘI AN",
+      "textColor": "#ffe698"
+    },
+    {
+      "use": "bridge_arch",
+      "at": [
+        -6.8,
+        0.1,
+        -7.2
+      ],
+      "turn": 90,
+      "scale": 1.15,
+      "color": "#82492a"
+    },
+    {
+      "use": "sampan_lantern_boat",
+      "at": [
+        -2.4,
+        -0.02,
+        -5.6
+      ],
+      "turn": 14,
+      "anim": {
+        "kind": "bobY",
+        "amp": 0.045,
+        "freq": 1.3,
+        "loop": true,
+        "t0": 0,
+        "t1": 120
+      }
+    },
+    {
+      "use": "sampan_lantern_boat",
+      "at": [
+        4.2,
+        -0.02,
+        -8.4
+      ],
+      "turn": -162,
+      "anim": {
+        "kind": "bobY",
+        "amp": 0.05,
+        "freq": 1.15,
+        "loop": true,
+        "t0": 0,
+        "t1": 120
+      }
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        -1.2,
+        0.02,
+        -3.2
+      ],
+      "scale": 1.15,
+      "color": "#ff6ea8"
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        0.9,
+        0.02,
+        -4.1
+      ],
+      "scale": 1.05,
+      "color": "#ff9e52"
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        2.8,
+        0.02,
+        -3.5
+      ],
+      "scale": 1.1,
+      "color": "#ff6ea8"
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        -3.8,
+        0.02,
+        -4.6
+      ],
+      "scale": 1.0,
+      "color": "#ffe066"
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        1.7,
+        0.02,
+        -6.8
+      ],
+      "scale": 1.2,
+      "color": "#ff78b4"
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        -0.5,
+        0.02,
+        -8.6
+      ],
+      "scale": 1.1,
+      "color": "#ffaa48"
+    },
+    {
+      "use": "tree",
+      "at": [
+        -4.8,
+        0.42,
+        0.2
+      ],
+      "scale": 0.92,
+      "color": "#2f7e44"
+    },
+    {
+      "use": "tree",
+      "at": [
+        5.2,
+        0.42,
+        0.1
+      ],
+      "scale": 0.96,
+      "color": "#388c4e"
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        -3.2,
+        0.42,
+        -0.95
+      ],
+      "scale": 0.95
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        3.2,
+        0.42,
+        -0.95
+      ],
+      "scale": 0.95
+    },
+    {
+      "use": "bench",
+      "at": [
+        -4.6,
+        0.42,
+        2.8
+      ],
+      "turn": 90,
+      "color": "#6b3e22"
+    },
+    {
+      "use": "cafe_table_set",
+      "at": [
+        4.6,
+        0.42,
+        2.6
+      ],
+      "scale": 0.95
+    }
+  ],
+  "scatter": []
+}

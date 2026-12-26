@@ -127,6 +127,7 @@ export type HistoryEntry = {
   source: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local" | "script-bank-100";
   episodeId?: string;
   storyPath: string;
+  locations?: string[];
   videoId?: string;
   scheduledAtUTC?: string;
   scheduledAtVN?: string;
@@ -152,24 +153,29 @@ export const GENRE_ROTATION: Genre[] = [
 ];
 
 export const ALLOWED_LOCATIONS = [
-  // Bright outdoor, historical, travel & everyday worlds
-  "open_world_vietnam_street",
-  "open_world_city",
-  "open_world_comedy_market",
-  "open_world_park",
-  "open_world_harbor",
+  // v33 Ultra-detailed signature Vietnamese & cinema worlds (highest visual craft!)
+  "open_world_hoian_lantern_river",
+  "open_world_dalat_pine_villa",
+  "open_world_saigon_rooftop_skyline",
+  "open_world_halong_floating_village",
+  // Scenic outdoor, historical, travel & everyday worlds
+  "open_world_temple_bamboo",
+  "open_world_carnival_ferris",
+  "open_world_cable_car_sky",
+  "open_world_snow_mountain",
   "open_world_tropical_beach",
   "open_world_desert_island",
-  "open_world_village",
-  "open_world_school_track",
-  "open_world_snow_mountain",
   "open_world_rooftop_sunset",
-  "open_world_cable_car_sky",
-  "open_world_temple_bamboo",
-  "open_world_camp_forest",
-  "open_world_carnival_ferris",
-  "open_world_prehistoric_wild",
   "open_world_underwater_ocean",
+  "open_world_prehistoric_wild",
+  "open_world_camp_forest",
+  "open_world_harbor",
+  "open_world_village",
+  "open_world_comedy_market",
+  "open_world_school_track",
+  "open_world_park",
+  "open_world_vietnam_street",
+  "open_world_city",
   "stadium",
   "racetrack",
   "desert",
@@ -179,17 +185,17 @@ export const ALLOWED_LOCATIONS = [
   "railway",
   "street",
   // Bright & varied indoor worlds
-  "open_world_vietnam_bakery_inside",
-  "open_world_cafe",
+  "open_world_penthouse_office",
   "open_world_courtroom",
   "open_world_classroom",
   "open_world_livingroom",
-  "open_world_penthouse_office",
   "open_world_school_corridor",
   "open_world_hospital",
   "open_world_workshop",
   "open_world_spaceport",
   "open_world_white_room_billion",
+  "open_world_vietnam_bakery_inside",
+  "open_world_cafe",
   "gallery",
   "office",
   "bankvault",
@@ -211,41 +217,43 @@ export const ALLOWED_LOCATIONS = [
 
 export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
   rule_bent: [
-    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_cafe", "open_world_livingroom", "open_world_comedy_market", "open_world_park",
-    "open_world_city", "open_world_workshop", "open_world_rooftop_sunset", "open_world_classroom",
-    "open_world_village", "open_world_harbor", "office", "street",
+    "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
+    "open_world_carnival_ferris", "open_world_cable_car_sky", "open_world_temple_bamboo", "open_world_livingroom",
+    "open_world_comedy_market", "open_world_workshop", "open_world_classroom", "open_world_village",
+    "open_world_harbor", "open_world_park", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   history_weird: [
-    "open_world_vietnam_street", "open_world_school_track", "racetrack", "harbor", "deck", "street", "railway", "plains",
-    "gallery", "palace132", "temple", "open_world_city", "open_world_village",
-    "open_world_harbor", "open_world_courtroom", "open_world_comedy_market", "open_world_snow_mountain",
+    "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
+    "open_world_school_track", "racetrack", "harbor", "deck", "railway", "plains",
+    "gallery", "palace132", "temple", "open_world_snow_mountain", "open_world_courtroom",
+    "open_world_comedy_market", "open_world_village", "open_world_vietnam_street",
   ],
   clever_trick: [
-    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_comedy_market", "open_world_cafe", "open_world_courtroom", "open_world_city",
-    "open_world_park", "open_world_penthouse_office", "open_world_livingroom", "open_world_classroom",
-    "office", "bankvault", "gameshow", "street", "gallery", "open_world_rooftop_sunset",
+    "open_world_hoian_lantern_river", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
+    "open_world_penthouse_office", "open_world_courtroom", "open_world_comedy_market", "bankvault",
+    "gameshow", "gallery", "open_world_carnival_ferris", "open_world_livingroom",
+    "open_world_classroom", "office", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   science_mystery: [
-    "open_world_underwater_ocean", "open_world_snow_mountain", "open_world_desert_island",
-    "open_world_tropical_beach", "open_world_prehistoric_wild", "open_world_cable_car_sky",
-    "open_world_harbor", "open_world_camp_forest", "open_world_spaceport", "cockpit",
-    "desert", "deck", "railway", "open_world_workshop", "open_world_city",
+    "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_underwater_ocean", "open_world_snow_mountain",
+    "open_world_desert_island", "open_world_tropical_beach", "open_world_prehistoric_wild", "open_world_cable_car_sky",
+    "open_world_camp_forest", "open_world_spaceport", "cockpit", "desert", "deck", "railway", "open_world_workshop",
   ],
   whatif: [
-    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_city", "open_world_park", "open_world_tropical_beach", "open_world_rooftop_sunset",
-    "open_world_cafe", "open_world_comedy_market", "open_world_school_track", "open_world_carnival_ferris",
-    "open_world_snow_mountain", "open_world_desert_island", "open_world_penthouse_office",
-    "open_world_livingroom", "open_world_village", "open_world_cable_car_sky",
+    "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
+    "open_world_cable_car_sky", "open_world_carnival_ferris", "open_world_tropical_beach", "open_world_snow_mountain",
+    "open_world_desert_island", "open_world_penthouse_office", "open_world_temple_bamboo", "open_world_school_track",
+    "open_world_comedy_market", "open_world_livingroom", "open_world_village", "open_world_city", "open_world_vietnam_street",
   ],
   scifi: [
-    "open_world_spaceport", "open_world_city", "open_world_rooftop_sunset", "open_world_cable_car_sky",
-    "open_world_penthouse_office", "open_world_white_room_billion", "open_world_underwater_ocean",
-    "open_world_workshop", "cockpit", "open_world_carnival_ferris", "open_world_night_neon",
+    "open_world_saigon_rooftop_skyline", "open_world_spaceport", "open_world_cable_car_sky", "open_world_penthouse_office",
+    "open_world_white_room_billion", "open_world_underwater_ocean", "open_world_carnival_ferris",
+    "open_world_workshop", "cockpit", "open_world_night_neon", "open_world_rooftop_sunset", "open_world_city",
   ],
   horror: [
-    "open_world_haunted_house", "open_world_dark_forest", "open_world_vietnam_alley",
-    "open_world_subway_train", "open_world_detective_office", "open_world_hospital",
-    "open_world_camp_forest", "open_world_temple_bamboo", "open_world_bunker_shelter", "open_world_night_neon",
+    "open_world_hoian_lantern_river", "open_world_dalat_pine_villa", "open_world_temple_bamboo", "open_world_haunted_house",
+    "open_world_dark_forest", "open_world_vietnam_alley", "open_world_subway_train",
+    "open_world_detective_office", "open_world_hospital", "open_world_camp_forest", "open_world_bunker_shelter", "open_world_night_neon",
   ],
 };
 
@@ -261,6 +269,8 @@ export const DARK_HORROR_LIGHTS = new Set(["horror_moon", "night", "noir_detecti
 
 export const ALLOWED_PROPS = [
   // Rich 3D furniture & interactive props
+  "magic_lantern_3d",
+  "lotus_candle_3d",
   "door",
   "blast_door_3d",
   "desk",
@@ -2051,7 +2061,7 @@ async function callOllamaLocal(baseUrl: string, prompt: string): Promise<string>
   return text;
 }
 
-export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string, customTopic?: string): string {
+export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevError?: string, customTopic?: string, recentLocations: string[] = []): string {
   const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
     rule_bent:
@@ -2084,7 +2094,14 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
   } catch {
     // ignore fs error
   }
-  const allowedLocs = [...new Set([...evolvedLocs, ...GENRE_LOCATIONS[genre]])];
+  const recentLocSet = new Set(recentLocations);
+  const pool = [...new Set([...evolvedLocs, ...GENRE_LOCATIONS[genre]])];
+  const freshLocs = pool.filter((loc) => !recentLocSet.has(loc));
+  const staleLocs = pool.filter((loc) => recentLocSet.has(loc));
+  const allowedLocs = freshLocs.length >= 4 ? [...freshLocs, ...staleLocs] : pool;
+  const avoidLocsLine = staleLocs.length
+    ? `\n   - CẤM LẶP BỐI CẢNH CŨ (ĐÃ DÙNG Ở CÁC TẬP GẦN ĐÂY): ${staleLocs.join(", ")} — HÃY CHỌN BỐI CẢNH MỚI TOANH Ở ĐẦU DANH SÁCH (như open_world_hoian_lantern_river, open_world_dalat_pine_villa, open_world_saigon_rooftop_skyline, open_world_halong_floating_village, open_world_carnival_ferris, open_world_cable_car_sky, open_world_temple_bamboo)!`
+    : `\n   - ƯU TIÊN CÁC BỐI CẢNH ĐIỆN ẢNH MỚI ĐẸP NHẤT v33: open_world_hoian_lantern_river (Phố cổ đèn lồng Hội An ven sông), open_world_dalat_pine_villa (Biệt thự rừng thông Đà Lạt), open_world_saigon_rooftop_skyline (Sân thượng tầng 88 hoàng hôn Sài Gòn), open_world_halong_floating_village (Làng chài Vịnh Ngọc Bích), tránh lặp lại mãi phố cũ/quán cà phê cũ!`;
   const evolvedFx = Object.keys(CUSTOM_FX_REGISTRY);
   const allowedFx = [...new Set([...(isHorror ? PROMPT_HORROR_FX : PROMPT_BRIGHT_FX), ...evolvedFx])];
 
@@ -2227,7 +2244,7 @@ LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 ${recentList}
 2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
    - Dùng **3 bối cảnh 3D (location) gắn kết chặt với mạch truyện**.
-   - "location" CHỈ chọn trong danh sách phù hợp thể loại này: ${allowedLocs.join(", ")}.
+   - "location" CHỈ chọn trong danh sách phù hợp thể loại này (ưu tiên các bối cảnh ĐẦU danh sách): ${allowedLocs.join(", ")}.${avoidLocsLine}
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (CẤM dùng cyberpunk/neon tím chói trên cảnh ban ngày/hài!).
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
    - CẤM dùng hiệu ứng sticker/làm bẩn khung hình như scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave, money!
@@ -3103,6 +3120,25 @@ async function generateVerifiedStory(
   const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
   const ollamaUrl = process.env.OLLAMA_URL?.trim();
   const usedTitles = history.entries.map((e) => e.title);
+  const recentLocations: string[] = [];
+  for (const entry of history.entries.slice(-4)) {
+    if (Array.isArray(entry.locations) && entry.locations.length) {
+      recentLocations.push(...entry.locations);
+    } else if (entry.storyPath) {
+      try {
+        const abs = path.isAbsolute(entry.storyPath) ? entry.storyPath : path.join(REPO_ROOT, entry.storyPath);
+        if (fs.existsSync(abs)) {
+          const parsedHist = JSON.parse(fs.readFileSync(abs, "utf8")) as { shots?: Array<{ location?: string }> };
+          for (const sh of parsedHist.shots ?? []) {
+            if (sh.location) recentLocations.push(sh.location);
+          }
+        }
+      } catch {
+        // ignore missing legacy story file
+      }
+    }
+  }
+  const uniqueRecentLocations = [...new Set(recentLocations)];
 
   const providers: Array<{ name: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local"; call: (p: string) => Promise<string> }> = [];
   if (geminiKey) providers.push({ name: "gemini-free", call: (p) => callGeminiFree(geminiKey, p) });
@@ -3116,7 +3152,7 @@ async function generateVerifiedStory(
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       console.log(`🤖 [${provider.name}] Đang sáng tác kịch bản ${genre}${customTopic ? ` (ý tưởng: ${customTopic.slice(0, 50)})` : ""} (lần ${attempt}/${maxAttempts})...`);
       try {
-        const prompt = buildDirectorPrompt(genre, usedTitles, lastError, customTopic);
+        const prompt = buildDirectorPrompt(genre, usedTitles, lastError, customTopic, uniqueRecentLocations);
         const rawText = await provider.call(prompt);
         const rawObj = JSON.parse(extractJsonObject(rawText));
         const customOwnerComment = extractOwnerComment(rawObj, genre);
@@ -3479,10 +3515,20 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
     const darkShots = new Set([...facts.lightless, ...facts.shadowless]);
     const needsVast = facts.vastShots < 1;
 
-    // v32: also detect any focal story prop cropped/off-screen via real stage.ts projection!
+    // v32/v33: detect cropped focal story props AND any shot holding static > 2.35s (prevents CI motion.hold failures!)
     const BG_ONLY = new Set(["tree", "pinetree", "palm", "building", "house", "cloud", "sun", "moon", "mountain", "cable_run_3d", "speaker_3d", "security_cam_3d", "pedestal_spotlight"]);
     const offscreenPropShots = new Set<number>();
+    const longHoldShots = new Set<number>();
+    const fps = p.timeline.fps || 30;
     p.timeline.shots.forEach((ts, ti) => {
+      const starts = ts.setups?.length ? [...ts.setups, ts.duration] : [0, ts.duration];
+      let maxGapSec = 0;
+      for (let k = 1; k < starts.length; k++) {
+        maxGapSec = Math.max(maxGapSec, (starts[k] - starts[k - 1]) / fps);
+      }
+      if (maxGapSec > 2.35) {
+        longHoldShots.add(ti);
+      }
       const loc = ts.location ? p.locations[ts.location] : undefined;
       if (!loc || !ts.props.length) return;
       const plan = planShot(ts, loc, p.objects, p.timeline.story.cast, p.timeline.story.format);
@@ -3494,7 +3540,7 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
       }
     });
 
-    if (sf.beanCutFrames === 0 && sf.badFrames === 0 && darkShots.size === 0 && !needsVast && offscreenPropShots.size === 0) {
+    if (sf.beanCutFrames === 0 && sf.badFrames === 0 && darkShots.size === 0 && !needsVast && offscreenPropShots.size === 0 && longHoldShots.size === 0) {
       if (pass > 0) {
         console.log(`🩺 Auto-Heal Board thành công sau ${pass} vòng (beanCutFrames=0, badSigns=0, offscreenProps=0, lightless=0, hold=${facts.longestHold}s)`);
       }
@@ -3502,7 +3548,7 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
     }
 
     console.warn(
-      `🩺 Auto-Heal Board vòng ${pass + 1}/5: beanCutFrames=${sf.beanCutFrames} (shots [${[...cutShots].join(",")}]), badSigns=${sf.badFrames}, offscreenProps=[${[...offscreenPropShots].join(",")}], dark=[${[...darkShots].join(",")}], vast=${facts.vastShots}`,
+      `🩺 Auto-Heal Board vòng ${pass + 1}/5: beanCutFrames=${sf.beanCutFrames} (shots [${[...cutShots].join(",")}]), badSigns=${sf.badFrames}, offscreenProps=[${[...offscreenPropShots].join(",")}], longHold=[${[...longHoldShots].join(",")}] (${facts.longestHold}s), dark=[${[...darkShots].join(",")}], vast=${facts.vastShots}`,
     );
 
     const nextShots = cur.shots.map((sh, i) => {
@@ -3539,6 +3585,26 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
           });
         }
       }
+      if (longHoldShots.has(i)) {
+        // v33: inject mid-shot acting beat(s) & ensure active camera so longestHold stays <= 2.30s
+        if (!s.camera || s.camera === "static" || s.camera === "locked") {
+          s.camera = i % 2 === 0 ? "pushIn" : "arcLeft";
+        }
+        const words = s.say.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter((w) => w.length >= 2);
+        const leadId = s.focus ?? s.actors[0]?.id;
+        if (leadId && words.length >= 4) {
+          const existing = new Set((s.beats ?? []).map((b) => String(b.at ?? "").toLowerCase()));
+          const targetIdxs = words.length >= 12 ? [Math.floor(words.length * 0.36), Math.floor(words.length * 0.68)] : [Math.floor(words.length * 0.5)];
+          s.beats = s.beats ? [...s.beats] : [];
+          for (const wi of targetIdxs) {
+            const tok = words[Math.min(words.length - 1, Math.max(1, wi))];
+            if (tok && !existing.has(tok.toLowerCase())) {
+              s.beats.push({ at: tok, actor: leadId, pose: wi % 2 === 0 ? "think" : "point", expression: "surprised" });
+              existing.add(tok.toLowerCase());
+            }
+          }
+        }
+      }
       if (badSignShots.has(i)) {
         s.framing = "wide";
         s.camAngle = "eye";
@@ -3549,10 +3615,10 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
         const curLocObj = s.location ? p.locations[s.location] : undefined;
         const wasIndoor = curLocObj ? sceneryOf(curLocObj, p.objects).indoor : false;
         s.location = genre === "horror"
-          ? "open_world_vietnam_alley"
+          ? "open_world_hoian_lantern_river"
           : wasIndoor
-            ? "open_world_cafe"
-            : "open_world_park";
+            ? "open_world_livingroom"
+            : "open_world_dalat_pine_villa";
         s.light = genre === "horror" ? "horror_moon" : "diorama_warm";
       }
       return s;
@@ -3911,6 +3977,7 @@ async function main() {
     source,
     episodeId,
     storyPath: relStoryPath,
+    locations: [...new Set(story.shots.map((s) => s.location).filter((l): l is string => Boolean(l)))],
     videoId,
     scheduledAtUTC: videoId ? (actualPublishAt ?? slot.utcIso) : undefined,
     scheduledAtVN: videoId ? slot.vnIso : undefined,

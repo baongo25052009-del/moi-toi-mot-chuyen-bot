@@ -166,27 +166,32 @@ const TWO_TONE = /* glsl */ `
     leafTrans = alb * mix( uLitCol, vec3( 1.25, 1.32, 0.55 ), 0.35 ) * FOLIAGE_K * ( 0.20 * backLit + 0.16 * canopyTop ) * ( 0.35 + 0.65 * sunVis );
   }
 
-  // Subtle sculptural Fresnel rim light separating 3D edges naturally
+  // Subtle sculptural Fresnel rim light + v33 Pixar/Blender edge-bevel catch-light on architectural corners!
   float fresnel = pow( 1.0 - facing, 2.85 );
   float rimMask = ( 0.40 + 0.60 * smoothstep( -0.35, 0.75, rawNdl ) ) * ( 0.35 + 0.65 * sunVis );
-  vec3 rim = uRimCol * ( uRimStr * 0.92 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.72, 0.98, abs( upDot ) ) * 0.65 );
-  vec3 skySheen = mix( uShadeCol, uLitCol, 0.55 ) * pow( 1.0 - facing, 3.4 ) * smoothstep( 0.20, 0.88, upDot ) * 0.15;
+  vec3 rim = uRimCol * ( uRimStr * 0.96 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.72, 0.98, abs( upDot ) ) * 0.62 );
+  vec3 skySheen = mix( uShadeCol, uLitCol, 0.58 ) * pow( 1.0 - facing, 3.2 ) * smoothstep( 0.18, 0.88, upDot ) * 0.18;
+  // Screen-space normal curvature catches sunlit specular along roof eaves, window trim, stone blocks & counters
+  float edgeCurv = clamp( length( fwidth( geometryNormal ) ) * 1.45, 0.0, 1.0 );
+  float edgeBevel = smoothstep( 0.14, 0.72, edgeCurv ) * ( 1.0 - FOLIAGE_K * 0.85 );
+  vec3 bevelGlow = mix( uLitCol * 0.65, uRimCol, 0.55 ) * edgeBevel * ( 0.075 + 0.115 * sunTerm + 0.06 * METAL_K ) * ( 0.45 + 0.55 * facing );
 
-  // Hemisphere ground bounce into underside shadow crevices
-  vec3 bounceFill = uBounce * ( 0.48 + 0.52 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.62 );
+  // Hemisphere ground bounce into underside shadow crevices + gentle vertical sunlit lift on tall facades
+  vec3 bounceFill = uBounce * ( 0.52 + 0.48 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.58 );
+  float heightLift = mix( 0.95, 1.06, smoothstep( 0.2, 7.5, max( vTwoToneWp.y, 0.0 ) ) ) * ( 1.0 - uIndoor * 0.55 ) + uIndoor * 0.55;
   // Soft cool-to-warm sky hemisphere fill so shadow sides have dimensional depth instead of flat mud
-  vec3 hemiShade = uShadeCol * mix( 0.84, 1.12, hemiT );
+  vec3 hemiShade = uShadeCol * mix( 0.82, 1.15, hemiT );
 
-  vec3 baseLight = mix( hemiShade, lit, sunTerm ) * skyK + bounceFill + ptLight + sssWarmth;
-  vec3 shaded = alb * baseLight + leafTrans + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + specLight + envRefl;
+  vec3 baseLight = ( mix( hemiShade, lit, sunTerm ) * skyK * heightLift ) + bounceFill + ptLight + sssWarmth;
+  vec3 shaded = alb * baseLight + leafTrans + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + bevelGlow + specLight + envRefl;
 
   // Volumetric Atmospheric Aerial Perspective + Mie forward-scattering sun haze (3-layer cinema depth!)
   float viewDist = length( geometryPosition );
-  float atmoScale = mix( 1.0, 0.16, uIndoor );
+  float atmoScale = mix( 1.0, 0.14, uIndoor );
   float atmoT = smoothstep( uAtmoNear, uAtmoFar, viewDist ) * uAtmoStr * atmoScale;
-  float sunScatter = pow( max( dot( -geometryViewDir, sunV ), 0.0 ), 4.5 );
-  vec3 hazeCol = mix( uAtmoCol, uAtmoSunCol, clamp( sunScatter * 0.82, 0.0, 1.0 ) );
-  shaded = mix( shaded, hazeCol, clamp( atmoT, 0.0, 0.82 ) );
+  float sunScatter = pow( max( dot( -geometryViewDir, sunV ), 0.0 ), 4.2 );
+  vec3 hazeCol = mix( uAtmoCol, uAtmoSunCol, clamp( sunScatter * 0.86, 0.0, 1.0 ) );
+  shaded = mix( shaded, hazeCol, clamp( atmoT, 0.0, 0.80 ) );
 
   reflectedLight.directDiffuse = shaded;
   reflectedLight.indirectDiffuse = vec3( 0.0 );

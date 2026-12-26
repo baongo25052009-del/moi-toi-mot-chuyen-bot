@@ -6,7 +6,7 @@ const n = z.number();
 const V2 = z.tuple([n, n]);
 const V3 = z.tuple([n, n, n]);
 const hex = z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "hex color like #f2b632");
-const PATTERNS = ["planks", "bricks", "tiles", "siding", "shingles", "stripes", "checker", "stucco", "asphalt", "fabric", "metal", "water", "cobble", "marble", "grass", "concrete", "foliage", "wood_fine", "plaster_wall", "brushed_metal", "window_glow", "window_dark"] as const;
+const PATTERNS = ["planks", "bricks", "tiles", "siding", "shingles", "stripes", "checker", "stucco", "asphalt", "fabric", "metal", "water", "cobble", "marble", "grass", "concrete", "foliage", "wood_fine", "plaster_wall", "brushed_metal", "window_glow", "window_dark", "terracotta_roof", "lantern_silk", "stone_temple", "bamboo_slats", "neon_facade"] as const;
 const SHAPES = ["box", "cyl", "cone", "ball", "rock", "blob", "roof", "wall", "profile", "tube", "leaf", "sign", "use", "gltf"] as const;
 
 export const PartSchema = z.object({

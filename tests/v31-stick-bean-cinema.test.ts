@@ -208,6 +208,6 @@ test("v31 #5: New open_world_vietnam_street.json passes LocationSchema, uses val
     }
   }
   assert.ok((ALLOWED_LOCATIONS as readonly string[]).includes("open_world_vietnam_street"));
-  assert.equal(GENRE_LOCATIONS.rule_bent[0], "open_world_vietnam_street");
-  assert.equal(GENRE_LOCATIONS.whatif[0], "open_world_vietnam_street");
+  assert.ok(GENRE_LOCATIONS.rule_bent.includes("open_world_vietnam_street"));
+  assert.ok(GENRE_LOCATIONS.whatif.includes("open_world_vietnam_street"));
 });

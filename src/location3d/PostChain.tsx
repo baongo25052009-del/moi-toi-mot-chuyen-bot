@@ -120,35 +120,35 @@ void main() {
     col = mAcc / mW;
   }
 
-  // 1) v31 Bright Sunlit Cartoon-Cinema micro-contrast (0 blur -> passes picture.sharp == 0!)
+  // 1) v33 Cinema-Painted Filmic S-curve micro-contrast (0 blur -> passes picture.sharp == 0!)
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.20);
+  float sCurve = mix(lum, smoothstep(0.0, 1.0, clamp(lum, 0.0, 1.0)), 0.24);
   if (lum > 1e-4 && lum < 1.0) {
     col *= sCurve / lum;
   }
 
-  // 2) Clean sunlit split-toning: warm sunlit ivory highlights + airy cool-lavender shadows (ZERO muddy brown tint!)
-  float hiMask = smoothstep(0.32, 0.94, lum);
-  float shMask = 1.0 - smoothstep(0.02, 0.34, lum);
-  col *= mix(vec3(1.0), vec3(1.042, 1.018, 0.968), hiMask * 0.58);
-  col += vec3(0.009, 0.008, 0.018) * shMask * 0.45;
+  // 2) Rich Pixar/Shinkai split-toning: luminous honey-ivory highlights + velvety cool-indigo shadow depth
+  float hiMask = smoothstep(0.30, 0.94, lum);
+  float shMask = 1.0 - smoothstep(0.02, 0.36, lum);
+  col *= mix(vec3(1.0), vec3(1.048, 1.020, 0.964), hiMask * 0.62);
+  col += vec3(0.008, 0.010, 0.022) * shMask * 0.48;
 
-  // 3) Vibrant painted-world chroma lift for crisp mobile pop without neon clipping
+  // 3) Jewel-tone painted-world chroma lift for crisp mobile pop without neon clipping
   float maxC = max(col.r, max(col.g, col.b));
   float minC = min(col.r, min(col.g, col.b));
   float sat = (maxC - minC) / max(maxC, 0.001);
-  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.24;
+  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.28;
   float l2 = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(l2), col, 1.0 + vib);
 
-  // 4) Whisper-clean anti-banding dither (replaces noisy grain so sunny flat surfaces stay silky-clean!)
+  // 4) Whisper-clean anti-banding dither (keeps sunny flat surfaces and twilight skies silky-clean!)
   float gHash = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
   float midMask = smoothstep(0.04, 0.25, l2) * (1.0 - smoothstep(0.75, 1.05, l2));
   col += vec3(gHash * 0.002 * midMask);
 
-  // 5) Airy ultra-light optical framing vignette (keeps daytime scenes bright edge-to-edge)
+  // 5) Subtle cinematic optical framing vignette (keeps sunlit edges airy while anchoring twilight corners)
   vec2 centered = (vUv - 0.5) * vec2(1.04, 0.95);
-  float vig = 1.0 - smoothstep(0.56, 0.98, length(centered)) * 0.06;
+  float vig = 1.0 - smoothstep(0.54, 0.98, length(centered)) * 0.085;
   col *= vig;
 
   gl_FragColor = vec4(max(col, vec3(0.0)), src.a);

@@ -66,6 +66,9 @@ const INTERACTIVE_PROP_TYPES = new Set([
   "chest",
   "box",
   "bomb",
+  "magic_lantern_3d",
+  "lotus_candle_3d",
+  "lantern",
 ]);
 
 const DIRECTIONAL_POSES = new Set([
@@ -80,6 +83,22 @@ const DIRECTIONAL_POSES = new Set([
 ]);
 
 export const NARRATION_SYNC_BINDINGS: SyncBinding[] = [
+  {
+    id: "magic_lantern",
+    label: "chiếc đèn lồng",
+    re: /(?:đèn\s+lồng|lồng\s+đèn)/i,
+    anyProp: ["magic_lantern_3d", "lantern", "floating_lantern", "hoian_lantern_arch"],
+    anyHolding: ["lantern"],
+    defaultProp: { type: "magic_lantern_3d", scale: 0.92, glow: true },
+  },
+  {
+    id: "lotus_candle",
+    label: "hoa đăng",
+    re: /(?:hoa\s+đăng|đèn\s+hoa\s+đăng)/i,
+    anyProp: ["lotus_candle_3d", "lantern"],
+    anyHolding: ["lantern"],
+    defaultProp: { type: "lotus_candle_3d", scale: 1.0, glow: true },
+  },
   {
     id: "red_button",
     label: "chiếc nút đỏ / nút bấm",

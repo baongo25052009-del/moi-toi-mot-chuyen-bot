@@ -1,0 +1,325 @@
+{
+  "title": "Chiếc Đèn Lồng Tắt Lửa Ở Phố Cổ",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "color": "#1e5ea8",
+      "accentColor": "#f59e0b",
+      "outfit": "zipJacket",
+      "hair": "twoBlock",
+      "hairColor": "#1c1e26",
+      "hat": "none",
+      "glasses": "round",
+      "build": "normal"
+    },
+    "mai": {
+      "name": "Mai",
+      "color": "#d97706",
+      "accentColor": "#fef3c7",
+      "outfit": "aoDai",
+      "hair": "braids",
+      "hairColor": "#241914",
+      "hat": "none",
+      "lashes": true,
+      "glasses": "none",
+      "build": "normal"
+    },
+    "cuHoa": {
+      "name": "Cụ Hòa",
+      "color": "#7c2d12",
+      "accentColor": "#eab308",
+      "outfit": "aoBaBa",
+      "hair": "baldSide",
+      "hairColor": "#e5e7eb",
+      "hat": "none",
+      "mustache": true,
+      "glasses": "none",
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "minh",
+      "say": "Giữa phố cổ đèn lồng rực rỡ ven sông, Minh bắt gặp một chiếc đèn lồng đồng kỳ lạ!",
+      "fx": ["fireflies"],
+      "props": [
+        { "id": "hero_lantern_0", "type": "magic_lantern_3d", "x": 0.62, "z": 0.50, "scale": 0.94, "glow": true }
+      ],
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "inspect", "expression": "surprised" }
+      ],
+      "beats": [
+        { "at": "lồng", "actor": "minh", "pose": "point", "expression": "surprised", "sfx": "chime" },
+        { "at": "lạ", "actor": "minh", "pose": "think", "expression": "suspicious" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "arcLeft",
+      "focus": "minh",
+      "say": "Tờ giấy treo cạnh đèn ghi rõ, tuyệt đối cấm thổi tắt ngọn lửa vàng này!",
+      "insert": {
+        "type": "document",
+        "title": "LỜI DẶN CỔ",
+        "color": "#facc15",
+        "lines": ["TUYỆT ĐỐI", "CẤM THỔI TẮT", "NGỌN LỬA ĐÈN LỒNG!"],
+        "highlight": 1
+      },
+      "props": [
+        { "id": "hero_lantern_1", "type": "magic_lantern_3d", "x": 0.62, "z": 0.50, "scale": 0.92, "glow": true }
+      ],
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "think", "expression": "suspicious" }
+      ],
+      "beats": [
+        { "at": "cấm", "actor": "minh", "pose": "chinSmug", "expression": "smug", "sfx": "paper" },
+        { "at": "lửa", "actor": "minh", "pose": "point", "expression": "smug" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "night",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panRight",
+      "focus": "mai",
+      "say": "Mai mặc áo dài vàng ôm đóa hoa đăng vội chạy lại ngăn cản, nhưng Minh vẫn cười khẩy.",
+      "fx": ["fireflies"],
+      "props": [
+        { "id": "lotus_2", "type": "lotus_candle_3d", "x": 0.48, "z": 0.50, "scale": 1.15, "glow": true }
+      ],
+      "actors": [
+        { "id": "mai", "x": 0.30, "z": 0.56, "facing": "right", "pose": "walk", "moveTo": 0.35, "expression": "worried" },
+        { "id": "minh", "x": 0.68, "z": 0.56, "facing": "left", "pose": "crossed", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "ngăn", "actor": "mai", "pose": "point", "expression": "angry", "sfx": "footsteps" },
+        { "at": "khẩy", "actor": "minh", "pose": "shrug", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "night",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "minh",
+      "say": "Minh hít sâu một hơi rồi thổi mạnh tắt ngấm chiếc đèn lồng ngay bên bờ sông!",
+      "fx": ["sparkle"],
+      "camShake": "subtle",
+      "props": [
+        { "id": "hero_lantern_3", "type": "magic_lantern_3d", "x": 0.60, "z": 0.50, "scale": 0.90, "glow": true }
+      ],
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "inspect", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "thổi", "actor": "minh", "pose": "reach", "expression": "determined", "sfx": "whoosh" },
+        { "at": "ngấm", "actor": "minh", "pose": "shockJump", "expression": "shocked", "sfx": "magic", "fx": "flash" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "vast",
+      "camAngle": "high",
+      "camera": "craneDown",
+      "lens": "wide",
+      "focus": "minh",
+      "say": "Vừa chớp mắt, cả phố cổ biến mất, hai người rơi xuống bến gỗ giữa vịnh biển xanh ngắt!",
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.56, "facing": "right", "pose": "shockJump", "expression": "shocked" },
+        { "id": "mai", "x": 0.66, "z": 0.56, "facing": "left", "pose": "jawDrop", "expression": "surprised" }
+      ],
+      "beats": [
+        { "at": "biến", "actor": "minh", "pose": "backAway", "expression": "shocked", "sfx": "water" },
+        { "at": "biển", "actor": "mai", "pose": "pointUp", "expression": "surprised" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "minh",
+      "say": "Trên bến thuyền giữa núi đá vôi, một chiếc rương gỗ cổ khóa kín hiện ra!",
+      "props": [
+        { "id": "bay_chest_5", "type": "treasure_chest_3d", "x": 0.58, "z": 0.50, "scale": 0.84, "glow": true }
+      ],
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "inspect", "expression": "surprised" }
+      ],
+      "beats": [
+        { "at": "rương", "actor": "minh", "pose": "point", "expression": "happy", "sfx": "chime" },
+        { "at": "kín", "actor": "minh", "pose": "think", "expression": "worried" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "arcRight",
+      "focus": "mai",
+      "say": "Mai chỉ tay vào chiếc đèn lồng đồng trên tay Minh, bảo hãy thắp sáng nó lần nữa xem sao!",
+      "props": [
+        { "id": "hero_lantern_6", "type": "magic_lantern_3d", "x": 0.50, "z": 0.50, "scale": 0.88, "glow": true }
+      ],
+      "actors": [
+        { "id": "mai", "x": 0.30, "z": 0.58, "facing": "right", "pose": "point", "expression": "determined" },
+        { "id": "minh", "x": 0.68, "z": 0.58, "facing": "left", "pose": "think", "expression": "surprised" }
+      ],
+      "beats": [
+        { "at": "đèn", "actor": "mai", "pose": "point", "expression": "determined", "sfx": "click" },
+        { "at": "sáng", "actor": "minh", "pose": "reach", "expression": "happy", "sfx": "magic", "fx": "sparkle" }
+      ]
+    },
+    {
+      "location": "open_world_dalat_pine_villa",
+      "light": "diorama_warm",
+      "framing": "wide",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "minh",
+      "say": "Ánh sáng lóe lên, cả hai lại đứng trước căn biệt thự mái ngói đỏ giữa đồi thông Đà Lạt!",
+      "fx": ["petals"],
+      "actors": [
+        { "id": "minh", "x": 0.36, "z": 0.56, "facing": "right", "pose": "jawDrop", "expression": "surprised" },
+        { "id": "mai", "x": 0.66, "z": 0.56, "facing": "left", "pose": "cheer", "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "lóe", "actor": "minh", "pose": "pointUp", "expression": "shocked", "sfx": "shimmer" },
+        { "at": "thông", "actor": "mai", "pose": "clap", "expression": "happy" }
+      ]
+    },
+    {
+      "location": "open_world_dalat_pine_villa",
+      "light": "diorama_warm",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panLeft",
+      "focus": "cuHoa",
+      "say": "Cụ Hòa đứng sẵn trước hiên nhà, mỉm cười trao ngay chiếc chìa khóa vàng sáng lấp lánh cho Mai!",
+      "props": [
+        { "id": "villa_gold_key", "type": "key_3d", "x": 0.50, "z": 0.56, "scale": 0.88, "glint": true }
+      ],
+      "actors": [
+        { "id": "cuHoa", "x": 0.34, "z": 0.56, "facing": "right", "pose": "handOver", "expression": "happy" },
+        { "id": "mai", "x": 0.66, "z": 0.56, "facing": "left", "pose": "receiveItem", "expression": "surprised" }
+      ],
+      "events": [
+        {
+          "id": "ev_handover_villa_key",
+          "actor": "cuHoa",
+          "action": "handOver",
+          "target": "villa_gold_key",
+          "triggerTarget": "actor:mai",
+          "at": "mỉm",
+          "contactAt": "trao",
+          "endAt": "Mai",
+          "sfx": "chime"
+        }
+      ],
+      "beats": [
+        { "at": "khóa", "actor": "mai", "pose": "cheer", "expression": "happy", "fx": "sparkle" }
+      ]
+    },
+    {
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "framing": "vast",
+      "camAngle": "high",
+      "camera": "craneDown",
+      "lens": "wide",
+      "focus": "minh",
+      "say": "Nhưng khoan đã, cánh cửa vườn vừa mở ra sân thượng tầng tám mươi tám ngắm trọn hoàng hôn Sài Gòn!",
+      "actors": [
+        { "id": "minh", "x": 0.34, "z": 0.56, "facing": "right", "pose": "shockJump", "expression": "shocked" },
+        { "id": "cuHoa", "x": 0.66, "z": 0.56, "facing": "left", "pose": "hero", "expression": "laugh" }
+      ],
+      "beats": [
+        { "at": "cửa", "actor": "minh", "pose": "pointUp", "expression": "shocked", "sfx": "door" },
+        { "at": "hôn", "actor": "cuHoa", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "framing": "close",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "cuHoa",
+      "silenceDrop": true,
+      "say": "Cụ Hòa bật cười lớn, chiếc đèn lồng chẳng có phép thuật gì cả, đây là rạp thực tế ảo ba miền!",
+      "props": [
+        { "id": "hero_lantern_10", "type": "magic_lantern_3d", "x": 0.64, "z": 0.50, "scale": 0.86, "glow": true }
+      ],
+      "actors": [
+        { "id": "cuHoa", "x": 0.36, "z": 0.58, "facing": "right", "pose": "laughBelly", "expression": "laugh" }
+      ],
+      "beats": [
+        { "at": "đèn", "actor": "cuHoa", "pose": "point", "expression": "smug", "sfx": "laugh" },
+        { "at": "ảo", "actor": "cuHoa", "pose": "pointUp", "expression": "laugh", "sfx": "ding" }
+      ]
+    },
+    {
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "arcLeft",
+      "focus": "mai",
+      "say": "Mai nhận ngay phần thưởng mười triệu vì làm đúng luật, còn Minh thì tròn mắt đứng hình mất năm giây!",
+      "fx": ["confetti"],
+      "props": [
+        { "id": "prize_cash", "type": "money_pile_3d", "x": 0.50, "z": 0.52, "scale": 0.88, "glow": true }
+      ],
+      "actors": [
+        { "id": "mai", "x": 0.30, "z": 0.58, "facing": "right", "pose": "cheer", "expression": "happy" },
+        { "id": "minh", "x": 0.70, "z": 0.58, "facing": "left", "pose": "facepalm", "expression": "shocked" }
+      ],
+      "beats": [
+        { "at": "thưởng", "actor": "mai", "pose": "hero", "expression": "happy", "sfx": "cash" },
+        { "at": "hình", "actor": "minh", "pose": "cower", "expression": "cry", "sfx": "fail" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "wide",
+      "camAngle": "eye",
+      "camera": "pullOut",
+      "focus": "minh",
+      "say": "Hóa ra muốn thắng trò chơi này chỉ cần nghe lời dặn ngay từ lúc thấy ánh đèn lồng đầu tiên!",
+      "fx": ["fireflies"],
+      "props": [
+        { "id": "hero_lantern_12", "type": "magic_lantern_3d", "x": 0.50, "z": 0.48, "scale": 0.90, "glow": true }
+      ],
+      "actors": [
+        { "id": "minh", "x": 0.30, "z": 0.58, "facing": "right", "pose": "shrug", "expression": "sweatSmile" },
+        { "id": "mai", "x": 0.70, "z": 0.58, "facing": "left", "pose": "laughBelly", "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "dặn", "actor": "minh", "pose": "facepalm", "expression": "sweatSmile" },
+        { "at": "tiên", "actor": "mai", "pose": "point", "expression": "laugh", "sfx": "chime" }
+      ]
+    }
+  ]
+}
