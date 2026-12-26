@@ -1,0 +1,854 @@
+{
+  "title": "Sẽ Ra Sao Nếu 10 Người Lạ Bị Nhốt Trong Biệt Thự 7 Ngày #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#0f766e",
+      "outfit": "cardigan",
+      "hair": "pompadour",
+      "hairColor": "#2c1e16",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#dc2626",
+      "outfit": "streetHoodie",
+      "hair": "pompadour",
+      "hairColor": "#1e293b",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "sportShades",
+      "build": "tall",
+      "lashes": true
+    }
+  },
+  "shots": [
+    {
+      "say": "Bạn và chín người lạ bước vào căn biệt thự sang trọng chơi ván 'Ma Sói Đời Thật' giải thưởng mười tỷ: trong nhóm có đúng hai Kẻ Phá Hoại bí mật cắt dần tiền thưởng mỗi đêm!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.62,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.56,
+          "pose": "chinSmug",
+          "expression": "scheming",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_0",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "spotlightScan",
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "giải",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "click",
+          "zoom": 1.15
+        },
+        {
+          "at": "Kẻ",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Năm ngày đầu căng như dây đàn: mỗi sáng lại có một nhiệm vụ bị phá ngầm.",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "spotlightScan"
+      ],
+      "beats": [
+        {
+          "at": "mỗi",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "nhiệm",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Mọi người nghi ngờ đổ lỗi cho nhau làm nhóm mất đi bảy người chỉ còn lại đúng ba người cuối cùng là bạn, cậu bạn áo vàng và một doanh nhân lịch lãm!",
+      "bg": "void",
+      "location": "open_world_penthouse_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [
+        "spotlightScan"
+      ],
+      "beats": [
+        {
+          "at": "lỗi",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "click"
+        },
+        {
+          "at": "chỉ",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin"
+        },
+        {
+          "at": "bảy",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "bạn",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Vị doanh nhân liên tục tung bằng chứng giả buộc tội cậu bạn áo vàng là Kẻ Phá Hoại!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "spotlightScan",
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "Phá",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        },
+        {
+          "at": "áo",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nếu bạn bỏ phiếu loại nhầm người tốt, Kẻ Phá Hoại sẽ ôm trọn mười tỷ!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_4",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [
+        "spotlightScan",
+        "vignettePulse"
+      ],
+      "beats": [
+        {
+          "at": "Phá",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "roll": 6
+        },
+        {
+          "at": "sẽ",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn nhớ lại tối qua đèn hành lang tắt lúc chín giờ mười.",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "đèn",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "lúc",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "qua",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "tắt",
+          "actor": "ban",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng vị doanh nhân lại lỡ miệng khẳng định ông ta nhìn thấy áo vàng đứng ở bếp lúc chín giờ mười trong bóng tối đen kịt không thể phân biệt màu áo!",
+      "bg": "void",
+      "location": "open_world_detective_office",
+      "time": "day",
+      "light": "noir_detective",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "ta",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        },
+        {
+          "at": "bóng",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        },
+        {
+          "at": "nhìn",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "surprised"
+        },
+        {
+          "at": "trong",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cả trường quay ồ lên vỗ tay: vị doanh nhân cứng họng lộ nguyên hình Kẻ Phá Hoại cuối cùng!",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "spotlightScan"
+      ],
+      "beats": [
+        {
+          "at": "Phá",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        },
+        {
+          "at": "hình",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Bạn và cậu bạn áo vàng chia đôi mười tỷ chiến thắng ngoạn mục!",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_8",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "spotlightScan"
+      ],
+      "beats": [
+        {
+          "at": "vàng",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin"
+        },
+        {
+          "at": "chiến",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Chơi trò tâm lý đừng nghe ai nói to nhất, hãy nghe ai nói lệch chi tiết nhất!",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "nghe",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "suspense"
+        },
+        {
+          "at": "ai",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "suspense",
+        "click"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn thích chơi Ma Sói không?",
+      "bg": "void",
+      "location": "open_world_courtroom",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.33,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "chơi",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked"
+        },
+        {
+          "at": "Sói",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
