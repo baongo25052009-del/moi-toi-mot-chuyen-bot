@@ -324,6 +324,26 @@
       "pendingComment": "Trong ván Ma Sói đời thật giải thưởng 10 tỷ, bạn thích làm Dân Thường phá án (A) hay làm Kẻ Phá Hoại lừa cả nhà (B)? 👇",
       "commentPosted": false,
       "createdAt": "2026-12-26T09:50:14.540Z"
+    },
+    {
+      "id": "auto-2026-12-30-1798302913765",
+      "slug": "ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-ai-s-ng-h-nh-shorts",
+      "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới: Ai Sống Hạnh #shorts",
+      "genre": "history_weird",
+      "source": "script-bank-100",
+      "episodeId": "E057",
+      "storyPath": "stories/auto-2026-12-30-ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-g.json",
+      "locations": [
+        "open_world_penthouse_office",
+        "open_world_prehistoric_wild",
+        "open_world_park"
+      ],
+      "videoId": "66c3c7VC9jo",
+      "scheduledAtUTC": "2026-12-30T04:15:00Z",
+      "scheduledAtVN": "2026-12-30T11:15:00+07:00",
+      "pendingComment": "Nếu thần thời gian cho chọn: Sống BẤT TỬ mãi mãi (A) hay Sống 80 năm nhưng GIÀU NHẤT THẾ GIỚI (B)? 👇",
+      "commentPosted": false,
+      "createdAt": "2026-12-26T16:35:13.765Z"
     }
   ]
 }
