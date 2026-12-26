@@ -284,6 +284,26 @@
       "pendingComment": "Thử thách 10.000đ/ngày trong 30 ngày nhận 15 tỷ — thực đơn ngày đầu tiên của bạn là gì? Comment vui! 👇",
       "commentPosted": false,
       "createdAt": "2026-12-26T01:06:03.144Z"
+    },
+    {
+      "id": "auto-2026-12-29-1798274944215",
+      "slug": "ng-i-nh-n-th-y-t-ng-lai-5-gi-y-u-ng-i-quay-ng-c-th-i-shorts",
+      "title": "Người Nhìn Thấy Tương Lai 5 Giây Đấu Người Quay Ngược Thời #shorts",
+      "genre": "whatif",
+      "source": "script-bank-100",
+      "episodeId": "E053",
+      "storyPath": "stories/auto-2026-12-29-ng-i-nh-n-th-y-t-ng-lai-5-gi-y-u.json",
+      "locations": [
+        "open_world_cyber_lab",
+        "open_world_rooftop_sunset",
+        "open_world_magic_portal"
+      ],
+      "videoId": "LFMsICsNsTc",
+      "scheduledAtUTC": "2026-12-29T04:15:00Z",
+      "scheduledAtVN": "2026-12-29T11:15:00+07:00",
+      "pendingComment": "Giữa 2 năng lực: Nhìn trước tương lai 5 giây (A) hay Tua ngược thời gian 5 giây (B) — năng lực nào bá đạo hơn? 👇",
+      "commentPosted": false,
+      "createdAt": "2026-12-26T08:49:04.215Z"
     }
   ]
 }
