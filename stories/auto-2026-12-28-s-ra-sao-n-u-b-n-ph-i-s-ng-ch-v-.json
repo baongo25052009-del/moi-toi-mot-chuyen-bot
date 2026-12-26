@@ -1,0 +1,911 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Phải Sống Chỉ Với 10.000đ Mỗi Ngày Suốt #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "curious",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#0284c7",
+      "outfit": "zipJacket",
+      "hair": "wolfCut",
+      "hairColor": "#1b1d28",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#cc9e28",
+      "outfit": "chefApron",
+      "hair": "baldSide",
+      "hairColor": "#e6e8f0",
+      "hat": "chef",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": true,
+      "beard": false,
+      "glasses": "none",
+      "build": "big",
+      "lashes": true,
+      "accentColor": "#faf8f4"
+    }
+  },
+  "shots": [
+    {
+      "say": "Thử thách tiết kiệm cực đại: mỗi sáng bạn chỉ được phát đúng một tờ mười nghìn đồng cho toàn bộ ăn uống và đi lại.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.62,
+          "pose": "checkPocket",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "10.000đ",
+          "talking": true,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.56,
+          "pose": "cook",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [],
+      "beats": [
+        {
+          "at": "bộ",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        },
+        {
+          "at": "cho",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Cấm mượn tiền, cấm ăn ké suốt ba mươi ngày để nhận mười lăm tỷ!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.62,
+          "pose": "checkPocket",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "10.000đ",
+          "talking": true,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "cook",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_1",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "suốt",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "để",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Ngày đầu bạn mua ổ bánh mì không và uống nước lọc miễn phí ở trường.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_2",
+          "type": "cup",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "orbit",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "mì",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "lọc",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Ngày năm bạn nhận ra mẹo vàng: gộp tiền ba ngày mua hẳn gạo và trứng ở chợ sáng tự nấu để ăn no gấp ba lần!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_3",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "nhận",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "pop"
+        },
+        {
+          "at": "mua",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Nhưng đến ngày hai mươi hai, bạn gặp cơn mưa lạnh bị cảm nhẹ mà trong túi chỉ còn đúng bảy nghìn đồng lẻ.",
+      "bg": "void",
+      "location": "open_world_vietnam_alley",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.43,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chỉ",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        },
+        {
+          "at": "chỉ",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Mua thuốc cảm sẽ không còn tiền ăn tối!",
+      "bg": "void",
+      "location": "open_world_vietnam_alley",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_5",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "sẽ",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "tiền",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhờ mẹo dân gian siêu rẻ chỉ tốn ba nghìn mua gừng chanh và bốn nghìn gạo nấu nồi cháo nóng hổi.",
+      "bg": "void",
+      "location": "open_world_vietnam_alley",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "nấu",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        },
+        {
+          "at": "nghìn",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Sáng hôm sau bạn khỏi cảm hoàn toàn tràn đầy năng lượng!",
+      "bg": "void",
+      "location": "open_world_vietnam_alley",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.66,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "cảm",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "tràn",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Ngày ba mươi kết thúc trong chiến thắng rực rỡ với mười lăm tỷ tiền thưởng.",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.45,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_8",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "chiến",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin"
+        },
+        {
+          "at": "mười",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "starstruck"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Và điều quý hơn cả là bạn đã biết cách trân trọng từng đồng tiền nhỏ nhất!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.35,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.67,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "story_prop_9",
+          "type": "money_pile_3d",
+          "x": 0.5,
+          "z": 0.42,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [],
+      "beats": [
+        {
+          "at": "và",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        },
+        {
+          "at": "từng",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Sống tối giản một tháng mới thấy mình từng lãng phí bao nhiêu!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.31,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.69,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 0.56,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "nhiêu",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "starstruck",
+          "fx": "sparkle",
+          "sfx": "chime"
+        },
+        {
+          "at": "lãng",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn có mẹo gì để sống khỏe với 10.000đ/ngày không?",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "golden",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.33,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.65,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "để",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "với",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
