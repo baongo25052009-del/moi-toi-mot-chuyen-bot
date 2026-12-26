@@ -6,7 +6,8 @@
 // in this report are the ones the video will have. Anything that needs pixels is left to scripts/qa/proxy.ts.
 import path from "node:path";
 import fs from "node:fs";
-import { BEAN_AREA, planShot, type Plan } from "../../src/location3d/stage";
+import { BEAN_AREA, planShot, shotView, type Plan } from "../../src/location3d/stage";
+import { auditNarrationVisualSync } from "../../src/events/narrationSync";
 import { INSERT_SHARE } from "../../src/theme";
 import type { ResolvedShot } from "../../src/schema";
 import { prepare, type Prepared } from "../prepare";
@@ -135,6 +136,24 @@ export const preflight = (p: Prepared): { facts: BoardFacts; rows: ShotRow[]; ch
 
   const envs = rows.map((r) => r.env), sounds = new Set(t.sfx.map((c) => c.name));
   const signs = signFacts(p);
+  const BG_PROPS = new Set(["tree", "pinetree", "palm", "building", "house", "cloud", "sun", "moon", "mountain", "cable_run_3d", "speaker_3d", "security_cam_3d", "pedestal_spotlight"]);
+  let offscreenProps = 0;
+  for (const s of t.shots) {
+    const loc = s.location ? p.locations[s.location] : undefined;
+    if (!loc || !s.props.length) continue;
+    const plan = planShot(s, loc, p.objects, t.story.cast, t.story.format);
+    if (!plan.probeProps) continue;
+    const midFrame = Math.floor(s.duration * 0.5);
+    const states = plan.probeProps(shotView(s, plan, midFrame), midFrame, 0);
+    s.props.forEach((q, pi) => {
+      if (BG_PROPS.has(q.type)) return;
+      if (states[pi] === "out" || states[pi] === "cut") {
+        offscreenProps++;
+        changes.push(`shot ${s.index}: prop "${q.type}"${q.label ? ` ("${q.label}")` : ""} is ${states[pi]} at frame ${midFrame}`);
+      }
+    });
+  }
+  const syncIssues = auditNarrationVisualSync(t.story, p.locations, p.objects).filter((x) => x.severity === "error").length;
   const facts: BoardFacts = {
     words: t.words.length, seconds: round(t.durationInFrames / fps), shots: t.shots.length, places: new Set(t.shots.map((s) => s.location ?? `2d:${s.bg}`)).size,
     hookProblems, hookFirstWord: round(firstWord, 2), hookSetups,
@@ -144,6 +163,7 @@ export const preflight = (p: Prepared): { facts: BoardFacts; rows: ShotRow[]; ch
     ambienceShots: t.ambience ? t.shots.filter((s) => t.ambience!.some((a) => a.from <= s.from && a.to >= s.from + s.duration)).length : 0,
     beatsPerShot: round(beatCount / t.shots.length, 2), storyProblems,
     signs: signs.signs, signBadFrames: signs.badFrames, signsNeverShown: signs.neverShown, signsLeftOut: signs.hiddenSetups, beanCutFrames: signs.beanCutFrames,
+    offscreenProps, syncIssues,
   };
   return { facts, rows, changes };
 };

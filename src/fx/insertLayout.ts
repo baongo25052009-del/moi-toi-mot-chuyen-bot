@@ -24,7 +24,7 @@ export const bigRows = (insert: Pick<Insert, "title" | "lines">): { text: string
 /** The size each kind of card is drawn at, in its own units, before it is scaled into the frame. */
 export const cardSize = (insert: Pick<Insert, "type" | "title" | "lines">): [number, number] => {
   switch (insert.type) {
-    case "document": return [760, 1040];
+    case "document": return [760, Math.min(1040, Math.max(540, 260 + Math.max(3, (insert.lines ?? []).length) * 110))];
     case "phone": return [600, 1200];
     case "chart": return [840, 960];
     case "map": return [880, 940];

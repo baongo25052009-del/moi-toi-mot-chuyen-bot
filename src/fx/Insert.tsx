@@ -43,27 +43,30 @@ export const InsertGraphic: React.FC<{ insert: Insert; frame: number; fps: numbe
     );
   };
   switch (insert.type) {
-    case "document":
+    case "document": {
+      const [, docH] = cardSize(insert);
+      const top = -docH / 2;
       return card(
         <g>
-          <rect x={-380} y={-520} width={760} height={1040} rx={18} fill="#fbfaf4" stroke={INK} strokeWidth={8} />
-          <rect x={-380} y={-520} width={760} height={150} rx={18} fill={accent} stroke={INK} strokeWidth={8} />
-          <T x={0} y={-445} size={64} maxW={680}>{insert.title}</T>
+          <rect x={-380} y={top} width={760} height={docH} rx={22} fill="#fffef7" stroke={INK} strokeWidth={8} />
+          <rect x={-380} y={top} width={760} height={150} rx={22} fill={accent} stroke={INK} strokeWidth={8} />
+          <T x={0} y={top + 75} size={64} maxW={680}>{insert.title}</T>
           {lines.map((l, i) => {
             const r = reveal(i);
-            const y = -300 + i * 110;
+            const y = top + 225 + i * 110;
             const hl = insert.highlight === i;
             return (
               <g key={i} opacity={r}>
-                {hl && <rect x={-330} y={y - 40} width={660 * easeOut(clamp((frame - 30) / 14))} height={80} fill="#ffe24a" opacity={0.85} />}
-                <T x={-320} y={y} size={50} anchor="start" weight={800} maxW={640}>{l}</T>
+                {hl && <rect x={-330} y={y - 42} width={660 * easeOut(clamp((frame - 30) / 14))} height={84} rx={10} fill="#ffe24a" opacity={0.92} />}
+                <T x={0} y={y} size={54} anchor="middle" weight={900} maxW={640}>{l}</T>
               </g>
             );
           })}
-          {lines.length === 0 && [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={-320} y={-300 + i * 100} width={i === 5 ? 300 : 640} height={26} rx={13} fill="#d6d2c4" />)}
+          {lines.length === 0 && [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={-320} y={top + 220 + i * 100} width={i === 5 ? 300 : 640} height={26} rx={13} fill="#d6d2c4" />)}
         </g>,
-        [760, 1040],
+        [760, docH],
       );
+    }
     case "phone":
       return card(
         <g>

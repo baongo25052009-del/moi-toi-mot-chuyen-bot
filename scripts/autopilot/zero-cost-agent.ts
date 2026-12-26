@@ -53,7 +53,9 @@ import { ACTION_DIRECTIONS, ACTION_VERBS } from "../../src/events/schema";
 import { SEATED_POSES, STANDING_BREAK_POSES } from "../../src/character/poses";
 import { buildTimeline, tokenize } from "../../src/timeline";
 import { sceneryOf } from "../../src/location3d/bounds";
+import { planShot, shotView } from "../../src/location3d/stage";
 import { auditTimelineEvents } from "../../src/events/validator";
+import { auditNarrationVisualSync, compileShotVisualSync } from "../../src/events/narrationSync";
 import { loadLibrary } from "../location-lib";
 import { ALL_100_EPISODES, episodeToStory, type ScriptEpisode } from "../script-bank-100";
 import { prepare, slugOf, type Prepared } from "../prepare";
@@ -177,6 +179,7 @@ export const ALLOWED_LOCATIONS = [
   "railway",
   "street",
   // Bright & varied indoor worlds
+  "open_world_vietnam_bakery_inside",
   "open_world_cafe",
   "open_world_courtroom",
   "open_world_classroom",
@@ -208,7 +211,7 @@ export const ALLOWED_LOCATIONS = [
 
 export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
   rule_bent: [
-    "open_world_vietnam_street", "open_world_cafe", "open_world_livingroom", "open_world_comedy_market", "open_world_park",
+    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_cafe", "open_world_livingroom", "open_world_comedy_market", "open_world_park",
     "open_world_city", "open_world_workshop", "open_world_rooftop_sunset", "open_world_classroom",
     "open_world_village", "open_world_harbor", "office", "street",
   ],
@@ -218,7 +221,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "open_world_harbor", "open_world_courtroom", "open_world_comedy_market", "open_world_snow_mountain",
   ],
   clever_trick: [
-    "open_world_vietnam_street", "open_world_comedy_market", "open_world_cafe", "open_world_courtroom", "open_world_city",
+    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_comedy_market", "open_world_cafe", "open_world_courtroom", "open_world_city",
     "open_world_park", "open_world_penthouse_office", "open_world_livingroom", "open_world_classroom",
     "office", "bankvault", "gameshow", "street", "gallery", "open_world_rooftop_sunset",
   ],
@@ -229,7 +232,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "desert", "deck", "railway", "open_world_workshop", "open_world_city",
   ],
   whatif: [
-    "open_world_vietnam_street", "open_world_city", "open_world_park", "open_world_tropical_beach", "open_world_rooftop_sunset",
+    "open_world_vietnam_street", "open_world_vietnam_bakery_inside", "open_world_city", "open_world_park", "open_world_tropical_beach", "open_world_rooftop_sunset",
     "open_world_cafe", "open_world_comedy_market", "open_world_school_track", "open_world_carnival_ferris",
     "open_world_snow_mountain", "open_world_desert_island", "open_world_penthouse_office",
     "open_world_livingroom", "open_world_village", "open_world_cable_car_sky",
@@ -389,7 +392,7 @@ const SHOT_ALLOWED_KEYS = new Set([
   "actors", "props", "framing", "focus", "setups", "camera",
   "camAngle", "lens", "camFov", "camRoll", "camSpeed", "camStart", "camDuration", "camEase", "camOffset", "camShake",
   "transitionFrames", "fx", "beats", "sfx", "transition", "quote", "worldFx", "worldRule", "events", "gravityMode", "narrativeMode",
-  "silenceDrop", "voiceOverride", "whisper",
+  "silenceDrop", "voiceOverride", "whisper", "insert",
 ]);
 const ACTOR_ALLOWED_KEYS = new Set([
   "id", "x", "z", "pose", "expression", "facing", "holding", "holdingLabel",
@@ -1082,6 +1085,13 @@ export function alignShotActionToNarration(s: Record<string, unknown>, lib: Load
       if (typeof a1.moveTo === "number") a1.moveTo = Number(Math.max(0.24, Math.min(0.76, a1.moveTo)).toFixed(2));
     }
   }
+
+  // 8. v32 ShotDirector 1:1 Narration-to-Visual Compiler (auto-binds narrated buttons, notes, money, keys, alarms, pressButton IK, document inserts, indoor/outdoor sets & 9:16 actor-prop proximity!)
+  compileShotVisualSync(s, {
+    valid2dProps: VALID_PROPS_2D,
+    objects: lib.objects,
+    locations: lib.locations,
+  });
 }
 
 const IN_WORLD_VI_PHRASES: ReadonlyArray<readonly [RegExp, string]> = [
@@ -1906,6 +1916,15 @@ export function validateStoryComplete(
   if (board.facts.hookProblems.length > 0) {
     for (const hp of board.facts.hookProblems) errors.push(`[preflight:hook] ${hp}`);
   }
+  if (opts.requireAiQuality) {
+    const syncErrs = auditNarrationVisualSync(story, locations, lib.objects).filter((x) => x.severity === "error");
+    for (const se of syncErrs) errors.push(`[v32:narration-sync:${se.code}] ${se.message}`);
+    if ((board.facts.offscreenProps ?? 0) > 0) {
+      errors.push(
+        `[v32:offscreen-props] Có ${board.facts.offscreenProps} đạo cụ bị cắt/ra ngoài khung hình dọc 9:16! Hãy đặt prop sát gần nhân vật (|prop.x - actor.x| <= 0.26) hoặc đổi framing sang medium/full.`,
+      );
+    }
+  }
 
   return errors.length === 0 ? { ok: true } : { ok: false, report: errors.slice(0, 15).join("\n") };
 }
@@ -2226,20 +2245,24 @@ ${recentList}
    - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
    - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (BẮT BUỘC kết hợp ít nhất 3 cỡ: "close", "medium", "full", "wide" — mở đầu S00 bằng "medium"/"close", cú twist cuối bằng "close"!) và góc máy "camAngle" ("eye", "low", "high", "ots" — hạn chế tối đa "dutch"!).
    - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"), còn lúc giọng kể ngôi thứ 3 đọc thì đặt "talking": false để nhân vật diễn biểu cảm tự nhiên kiểu Ricks Clips! KHÔNG đặt \`voiceOverride\`!
-   - KHỚP 1:1 HÀNH ĐỘNG VỚI LỜI KỂ + PHẢN ỨNG DÂY CHUYỀN (CHAIN REACTION):
-     * Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats: 1 beat hành động cho nhân vật chính + 1 beat phản ứng ngay sau đó cho nhân vật thứ 2 (không ai đứng đơ như tượng!).
-     * Lời kể nói chạy/đi/cúi nhặt/mở cửa/bấm nút/đưa đồ -> dùng đúng event thật (walk, pickUp, openDoor, pressButton, handOver, liftToEye) hoặc pose khớp 100%.
-     * CẤM spam pose vẫy tay vô cớ (wave, armsUp, barricade) khi lời kể KHÔNG vẫy tay hay chặn cửa!
+   - KHỚP 1:1 HÀNH ĐỘNG & ĐẠO CỤ VỚI LỜI KỂ (LUẬT TỐI THƯỢNG v32 — XEM TẮT TIẾNG VẪN HIỂU 100%):
+      * Lời kể nhắc BẤT KỲ đồ vật cụ thể nào (nút đỏ, tờ giấy, hóa đơn, tiền, chìa khóa, ly cà phê, điện thoại, cửa, kính râm) -> ĐỒ VẬT ĐÓ PHẢI XUẤT HIỆN RÕ RÀNG TRONG KHUNG HÌNH!
+      * Nút đỏ -> BẮT BUỘC dùng "mystery_button_3d" (bệ đứng cao ngang hông có nút đỏ phát sáng 3D) kèm event "pressButton" khi nhân vật nhấn nút (để tay chạm thật vào nút!). CẤM chỉ tay vào khoảng không!
+      * Lời kể đọc chữ trên tờ giấy / bảng cảnh báo / biên bản / hợp đồng ("ghi rõ...", "dòng chữ...") -> BẮT BUỘC dùng "insert": {"type":"document","title":"CẢNH BÁO!","color":"#facc15","lines":["TUYỆT ĐỐI","CẤM CHẠM TAY!"],"highlight":1} hoặc đạo cụ "paper" có "label" tiếng Việt to rõ!
+      * Trong khung dọc 9:16, đặt đạo cụ tương tác SÁT CẠNH nhân vật (|prop.x - actor.x| = 0.22..0.28, ví dụ actor x:0.38 và prop x:0.62) và nhân vật PHẢI quay mặt (facing) về phía đạo cụ để KHÔNG BAO GIỜ bị cắt đạo cụ ra khỏi mép màn hình!
+      * Bối cảnh (location) PHẢI khớp đúng trong nhà / ngoài trời theo lời kể (trong tiệm bánh/gian bếp -> "open_world_vietnam_bakery_inside" hoặc "open_world_cafe"; ngoài phố/trước cửa tiệm -> "open_world_vietnam_street" hoặc "open_world_city").
+      * Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats: 1 beat hành động cho nhân vật chính + 1 beat phản ứng ngay sau đó cho nhân vật thứ 2 (không ai đứng đơ như tượng!).
+      * CẤM spam pose vẫy tay vô cớ (wave, armsUp, barricade) khi lời kể KHÔNG vẫy tay hay chặn cửa!
    - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression" khớp từ khóa trong "say", và ít nhất 3–4 sự kiện nhân-quả thật trong "events".
    - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.18 theo trục x hoặc z). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v30 CHUẨN 100%:
+4. CẤU TRÚC JSON BEANMEN v32 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
    - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
    - "ownerComment": bình luận chủ kênh bám sát cú twist tập này (45–180 ký tự).
    - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
-   - "shots": **12 đến 15 cảnh** (tổng **190–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper.
-   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, insert, dof, motionBlur, sub.
+   - "shots": **12 đến 15 cảnh** (tổng **190–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper, insert.
+   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, dof, motionBlur, sub. Chỉ dùng "insert" (type "document" / "phone" / "counter") khi lời kể đọc chữ trên tờ giấy/tin nhắn/số liệu cụ thể!
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
      camera: ${JSON.stringify(PROMPT_DYNAMIC_CAMERAS)}
@@ -2255,7 +2278,7 @@ ${recentList}
      lens: ${JSON.stringify(LENS_PRESETS)}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
-   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Tách ngang giữa actor và prop >= 0.20 (hoặc khác z >= 0.16) để không xuyên vật thể. Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
+   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Đặt prop gần nhân vật trong khoảng 0.22..0.28 theo trục x (hoặc khác z >= 0.14) để vừa KHÔNG xuyên cơ thể vừa hiện trọn trong khung dọc 9:16! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
    - Đặt actors[].x trong 0.28..0.72 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x để không bao giờ đứng dính sát vai nhau!
    - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó!
    - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "mười nghìn", "hai trăm nghìn", "ba giờ sáng") để khớp 100% mốc từ TTS!
@@ -2284,7 +2307,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
   };
 
   const WHISPER_RE = /(thì thầm|im lặng|nín thở|rợn gáy|lặng thinh|lạnh sống lưng|tiếng gõ cửa|bóng đen)/i;
-  const INDOOR_LOC_RE = /(office|classroom|corridor|cafe|subway|train|room|bedroom|kitchen|lab|hospital|court|shop|store|library|hall|elevator|studio)/i;
+  const INDOOR_LOC_RE = /(office|classroom|corridor|cafe|bakery|subway|train|room|bedroom|kitchen|lab|hospital|court|shop|store|library|hall|elevator|studio)/i;
   let whisperCount = 0;
   let fogCrawlCount = 0;
   let gaspCount = 0;
@@ -3456,15 +3479,30 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
     const darkShots = new Set([...facts.lightless, ...facts.shadowless]);
     const needsVast = facts.vastShots < 1;
 
-    if (sf.beanCutFrames === 0 && sf.badFrames === 0 && darkShots.size === 0 && !needsVast) {
+    // v32: also detect any focal story prop cropped/off-screen via real stage.ts projection!
+    const BG_ONLY = new Set(["tree", "pinetree", "palm", "building", "house", "cloud", "sun", "moon", "mountain", "cable_run_3d", "speaker_3d", "security_cam_3d", "pedestal_spotlight"]);
+    const offscreenPropShots = new Set<number>();
+    p.timeline.shots.forEach((ts, ti) => {
+      const loc = ts.location ? p.locations[ts.location] : undefined;
+      if (!loc || !ts.props.length) return;
+      const plan = planShot(ts, loc, p.objects, p.timeline.story.cast, p.timeline.story.format);
+      if (!plan.probeProps) return;
+      const midF = Math.floor(ts.duration * 0.5);
+      const st = plan.probeProps(shotView(ts, plan, midF), midF, 0);
+      if (ts.props.some((q, pi) => !BG_ONLY.has(q.type) && (st[pi] === "out" || st[pi] === "cut"))) {
+        offscreenPropShots.add(ti);
+      }
+    });
+
+    if (sf.beanCutFrames === 0 && sf.badFrames === 0 && darkShots.size === 0 && !needsVast && offscreenPropShots.size === 0) {
       if (pass > 0) {
-        console.log(`🩺 Auto-Heal Board thành công sau ${pass} vòng (beanCutFrames=0, badSigns=0, lightless=0, hold=${facts.longestHold}s)`);
+        console.log(`🩺 Auto-Heal Board thành công sau ${pass} vòng (beanCutFrames=0, badSigns=0, offscreenProps=0, lightless=0, hold=${facts.longestHold}s)`);
       }
       return cur;
     }
 
     console.warn(
-      `🩺 Auto-Heal Board vòng ${pass + 1}/5: beanCutFrames=${sf.beanCutFrames} (shots [${[...cutShots].join(",")}]), badSigns=${sf.badFrames}, dark=[${[...darkShots].join(",")}], vast=${facts.vastShots}`,
+      `🩺 Auto-Heal Board vòng ${pass + 1}/5: beanCutFrames=${sf.beanCutFrames} (shots [${[...cutShots].join(",")}]), badSigns=${sf.badFrames}, offscreenProps=[${[...offscreenPropShots].join(",")}], dark=[${[...darkShots].join(",")}], vast=${facts.vastShots}`,
     );
 
     const nextShots = cur.shots.map((sh, i) => {
@@ -3487,6 +3525,20 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
           return updated;
         });
       }
+      if (offscreenPropShots.has(i)) {
+        // v32: pull focal story props cleanly beside the lead actor (never delete narrated props!) & widen framing slightly
+        s.framing = WIDEN_FRAMING[s.framing ?? "medium"] ?? "full";
+        s.camAngle = "eye";
+        const lead = s.actors[0];
+        if (lead && s.actors.length === 1) {
+          lead.x = Number(Math.max(0.34, Math.min(0.42, lead.x)).toFixed(2));
+          s.props = s.props.map((pr, pi) => {
+            if (BG_ONLY.has(pr.type)) return pr;
+            const targetX = Number(Math.min(0.68, lead.x + 0.22 + pi * 0.04).toFixed(2));
+            return { ...pr, x: targetX, z: Number(Math.max(0.46, Math.min(0.58, pr.z ?? 0.54)).toFixed(2)) };
+          });
+        }
+      }
       if (badSignShots.has(i)) {
         s.framing = "wide";
         s.camAngle = "eye";
@@ -3494,18 +3546,31 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
         s.props = s.props.filter((pr) => !pr.label || eventTargets.has(pr.id ?? ""));
       }
       if (darkShots.has(i)) {
-        s.location = genre === "horror" ? "open_world_vietnam_alley" : "open_world_park";
+        const curLocObj = s.location ? p.locations[s.location] : undefined;
+        const wasIndoor = curLocObj ? sceneryOf(curLocObj, p.objects).indoor : false;
+        s.location = genre === "horror"
+          ? "open_world_vietnam_alley"
+          : wasIndoor
+            ? "open_world_cafe"
+            : "open_world_park";
         s.light = genre === "horror" ? "horror_moon" : "diorama_warm";
       }
       return s;
     });
 
     if (needsVast && nextShots.length >= 2) {
-      const idx = nextShots.findIndex((s, i) => i > 0 && (s.events?.length ?? 0) === 0 && !s.silenceDrop);
-      const targetIdx = idx >= 0 ? idx : 1;
+      // v32: NEVER teleport an indoor narrated scene to an outdoor park for vast establishing — pick an existing outdoor shot!
+      const outdoorIdx = nextShots.findIndex((s, i) => {
+        if (i === 0 || (s.events?.length ?? 0) > 0 || s.silenceDrop) return false;
+        const locObj = s.location ? p.locations[s.location] : undefined;
+        return locObj ? !sceneryOf(locObj, p.objects).indoor : false;
+      });
+      const fallbackIdx = nextShots.findIndex((s, i) => i > 0 && (s.events?.length ?? 0) === 0 && !s.silenceDrop);
+      const targetIdx = outdoorIdx >= 0 ? outdoorIdx : (fallbackIdx >= 0 ? fallbackIdx : 1);
+      const keepOutdoor = outdoorIdx >= 0;
       nextShots[targetIdx] = {
         ...nextShots[targetIdx],
-        location: genre === "horror" ? "open_world_vietnam_alley" : "open_world_park",
+        ...(keepOutdoor ? {} : { location: genre === "horror" ? "open_world_vietnam_alley" : "open_world_park" }),
         framing: "vast",
         camera: "craneDown",
         camAngle: "high",

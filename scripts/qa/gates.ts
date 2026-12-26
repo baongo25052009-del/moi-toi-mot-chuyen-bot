@@ -28,6 +28,8 @@ export type BoardFacts = {
   signsNeverShown: number; // signs of the story that are not once whole and uncovered in their shot
   signsLeftOut: number; // set-ups that leave a sign of the story out of the picture, because no camera could show it whole there
   beanCutFrames: number; // held frames in which the edge of the frame runs through the head or the trunk of a bean
+  offscreenProps?: number; // v32: focal story props cropped or off-screen in their shot's primary setup
+  syncIssues?: number; // v32: 1:1 narration-to-visual semantic mismatches detected pre-render
 };
 
 /** What low-resolution test renders measured before the real render. Filled in by scripts/qa/proxy.ts. */

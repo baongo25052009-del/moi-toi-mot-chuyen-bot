@@ -90,16 +90,25 @@ export const Scene3D: React.FC<{
   // ------------------------------------------------ props: 3D object if available, otherwise 3D billboard (never dropped!)
   const SURFACE_HEIGHT_M: Record<string, number> = {
     table: 0.78,
+    dining_table: 0.78,
     desk: 0.78,
+    counter: 1.04,
+    bar_counter: 1.04,
+    pedestal: 1.05,
     coffee_table: 0.46,
     bench: 0.46,
     crate: 0.62,
+    shelf: 0.90,
   };
   const TABLETOP_PROP_TYPES = new Set([
     "ceramic_mug_3d", "biscuit_jar_3d", "book_stack_3d", "water_bottle_3d",
     "note_card_3d", "envelope_3d", "invitation_card_3d", "key_3d", "coin_gold_3d",
-    "cup", "mug", "coffee", "bowl", "plate", "food", "book", "laptop", "phone",
-    "lamp", "candle", "clock", "bottle", "glass", "jar", "radio", "camera",
+    "money_pile_3d", "briefcase_3d",
+    "button", "paper", "letter", "card", "ticket", "warningnote",
+    "money", "moneybag", "coin", "coins", "gem", "key", "trophy", "bomb", "gift", "box", "chest",
+    "cup", "mug", "coffee", "bowl", "phobowl", "plate", "food", "pizza",
+    "book", "laptop", "phone", "lamp", "candle", "clock", "stopwatch", "calendar",
+    "bottle", "glass", "jar", "radio", "camera", "liemachine",
   ]);
   const surfaces = shot.props
     .map((sp, spi) => ({
@@ -120,10 +129,10 @@ export const Scene3D: React.FC<{
     if (pKin && !pKin.visible) return;
     const object = object3dFor(p.type, objects, !p.label && !p.glow), stand = plan.props[pi] ?? p;
     const pr = ruleEval.propDelta(p, pi);
-    // Auto-rest tabletop props ON TOP of a nearby table/desk/coffee_table/bench when no explicit elevation y was provided
+    // Auto-rest tabletop props ON TOP of a nearby table/desk/counter/coffee_table/bench when no explicit elevation y was provided
     let autoTableLiftPx = 0;
     if ((p.y === undefined || p.y === 0) && TABLETOP_PROP_TYPES.has(p.type) && !pKin?.attachedTo) {
-      const host = surfaces.find((s) => Math.abs(s.x - stand.x) <= 0.28 * s.scale && Math.abs(s.z - stand.z) <= 0.16 * s.scale);
+      const host = surfaces.find((s) => Math.abs(s.x - stand.x) <= 0.36 * s.scale && Math.abs(s.z - stand.z) <= 0.22 * s.scale);
       if (host) autoTableLiftPx = host.h * host.scale * METRE;
     }
     for (let i = 0; i < p.count; i++) {

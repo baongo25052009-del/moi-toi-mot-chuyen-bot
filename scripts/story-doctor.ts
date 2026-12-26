@@ -16,6 +16,7 @@ import {
 import { SEATED_POSES, STANDING_BREAK_POSES } from "../src/character/poses";
 import { buildTimeline } from "../src/timeline";
 import { auditTimelineEvents } from "../src/events/validator";
+import { auditNarrationVisualSync } from "../src/events/narrationSync";
 import { loadLibrary } from "./location-lib";
 
 type SyncRule = {
@@ -238,6 +239,20 @@ export function runZeroDumbChecks(story: Story): DumbBugResult {
         errors.push(`❌ [v16:${issue.code}] ${issue.message}`);
       } else {
         warnings.push(`⚠️  [v16:${issue.code}${issue.needsReview ? " — CẦN KIỂM TRA" : ""}] ${issue.message}`);
+      }
+    }
+    // v32 ShotDirector 1:1 Narration-to-Visual Sync Audit
+    const syncIssues = auditNarrationVisualSync(story, locMap, lib?.objects ?? {});
+    for (const si of syncIssues) {
+      const hardSync =
+        si.code === "WRONG_ACTOR_FACING_PROP" ||
+        si.code === "MISSING_PRESS_EVENT" ||
+        si.code === "MISSING_WRITTEN_TEXT_VISUAL" ||
+        si.code === "MISSING_EYEWEAR_VISUAL";
+      if (si.severity === "error" && hardSync) {
+        errors.push(`❌ [v32:${si.code}] ${si.message}`);
+      } else {
+        warnings.push(`⚠️  [v32:${si.code}] ${si.message}`);
       }
     }
   } catch {

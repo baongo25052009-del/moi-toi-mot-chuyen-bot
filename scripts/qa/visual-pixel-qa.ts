@@ -128,18 +128,36 @@ finally:
   return JSON.parse(lines[lines.length - 1]) as VisualQaReport["metrics"];
 }
 
-async function runFreeGeminiVisionReview(sheetPath: string, title: string): Promise<VisionReview | undefined> {
+async function runFreeGeminiVisionReview(sheetPath: string, title: string, timelinePath?: string): Promise<VisionReview | undefined> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || !fs.existsSync(sheetPath)) return undefined;
   const imgB64 = fs.readFileSync(sheetPath).toString("base64");
+  let scriptSummary = "";
+  if (timelinePath && fs.existsSync(timelinePath)) {
+    try {
+      const tl = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as {
+        fps?: number;
+        shots?: Array<{ from: number; duration: number; say: string; location?: string }>;
+      };
+      const fps = tl.fps ?? 30;
+      const lines = (tl.shots ?? []).map(
+        (s, idx) => `  S${idx} (${(s.from / fps).toFixed(1)}-${((s.from + s.duration) / fps).toFixed(1)}s, set=${s.location ?? "2d"}): "${s.say}"`,
+      );
+      if (lines.length) scriptSummary = `\nShot-by-shot Vietnamese narration script:\n${lines.join("\n")}\n`;
+    } catch {
+      // ignore malformed timeline
+    }
+  }
   const prompt = [
     `You are an independent QA-Visual Director auditing a 9:16 2D-on-3D animated Vietnamese Short titled "${title}".`,
+    scriptSummary,
     `Inspect this 0.5s contact sheet carefully for S1 blockers:`,
+    `- NARRATION-TO-VISUAL MISMATCH (CRITICAL S1!): Does what is visible on screen ACTUALLY match what the Vietnamese narrator is saying? Flag as S1 if the narration describes a red button, warning note, money pile, key, police ticket, or indoor bakery/kitchen, yet the object is missing/cropped off-screen or the character points into empty air!`,
     `- Any prop overlapping a character's mouth/eyes`,
     `- Any character sliced by a wall, frame edge, or flat top hair cut`,
     `- Any pitch-black empty void frames or dense grey fog swallowing shoes`,
     `- Any broken/cut-off Vietnamese subtitles or missing subtitles in the final frame`,
-    `Note: Illustrated 2D characters standing inside lit 3D worlds is the intentional signature 2.5D style (Ricks Clips style) — NEVER flag the 2D-on-3D art style itself as a defect.`,
+    `Note: Illustrated 2D Stick-Bean characters standing inside lit 3D worlds is the intentional signature 2.5D style (Ricks Clips style) — NEVER flag the 2D-on-3D art style itself as a defect.`,
     `Return ONLY valid JSON: {"scores":{"hook":0-10,"picture":0-10,"motion":0-10,"framing":0-10,"ending":0-10,"overall":0-10},"s1Defects":["..."],"summary":"1 concise sentence in Vietnamese"}.`,
   ].join("\n");
 
@@ -219,7 +237,8 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
   let vision: VisionReview | undefined;
   if (opts?.withVision) {
     const sheetPath = path.join(outDir, `${slug}-qa-sheet.png`);
-    vision = await runFreeGeminiVisionReview(sheetPath, opts.title ?? slug);
+    const timelinePath = path.join(outDir, "timeline.json");
+    vision = await runFreeGeminiVisionReview(sheetPath, opts.title ?? slug, timelinePath);
     if (vision) {
       checks.push({
         id: "vision.free_ai_score",

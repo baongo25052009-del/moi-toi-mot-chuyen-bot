@@ -104,6 +104,8 @@ export type Plan = {
   probe: (view: View, frame: number, slack?: number) => SignState[];
   /** What becomes of every bean of the shot from a given camera at a given frame. */
   beans: (view: View, frame: number, slack?: number) => BeanState[];
+  /** What becomes of every active story prop of the shot from a given camera at a given frame. */
+  probeProps?: (view: View, frame: number, slack?: number) => PropVisState[];
   /** How much stricter than the check the planner was for this shot, in px (see SLACK). */
   slack: number;
   /** The number of the shot in its story. */
@@ -130,6 +132,8 @@ export const badSign = (s: SignState) => s === "cut" || s === "unsafe" || s === 
  * "free": it is walking in, walking out or tumbling, and the edge may cut it on its way.
  */
 export type BeanState = "in" | "out" | "cut" | "free";
+/** Visibility of a story prop inside the rendered camera frame. */
+export type PropVisState = "in" | "cut" | "out" | "hidden";
 /** Clear space a sign keeps around itself, in px of the 1080 x 1920 frame. */
 const SIGN_AIR = 12;
 /**
@@ -358,8 +362,15 @@ const targetOf = (shot: ResolvedShot, axes: Axes, framing: Framing, who: string 
     return { ground: [c[0], groundY, c[2]], aim: (c[1] - groundY) / HEIGHT, chest, lying: false, lift: 0, isPart: true };
   }
   if (id?.startsWith("prop:")) {
-    const p = shot.props[parseInt(id.slice(5), 10) || 0];
-    if (p) return make(p.x, p.z, 0.35);
+    const key = id.slice(5);
+    const idx = /^\d+$/.test(key) ? parseInt(key, 10) : shot.props.findIndex((q) => q.id === key || q.type === key);
+    const p = shot.props[idx >= 0 ? idx : 0];
+    if (p) {
+      const obj = objects ? object3dFor(p.type, objects, !p.label && !p.glow) : null;
+      const objH = obj && objects ? objectSize(objects, obj).top * p.scale : 0.72 * p.scale;
+      const aimProp = clamp(((p.y ?? 0) / METRE + Math.max(0.38, objH * 0.62)) / HEIGHT, 0.22, 0.92);
+      return make(p.x, p.z, aimProp);
+    }
   }
   const midX = (a: ResolvedShot["actors"][number]) => (actorXAt(shot, a, 0) + actorXAt(shot, a, Math.max(0, shot.duration - 1))) * 0.5;
   const midZ = (a: ResolvedShot["actors"][number]) => (actorZAt(shot, a, 0) + actorZAt(shot, a, Math.max(0, shot.duration - 1))) * 0.5;
@@ -373,6 +384,19 @@ const targetOf = (shot: ResolvedShot, axes: Axes, framing: Framing, who: string 
   if (shot.actors.length > 1 && group) {
     const xs = shot.actors.map(midX);
     x = lerp(x, (Math.min(...xs) + Math.max(...xs)) / 2, who ? 0.25 : 0.85); // keep the pair in frame, unless this set-up is one person's reaction
+  } else if (shot.actors.length === 1 && !who && !shot.aim && framing !== "extreme" && framing !== "vast" && shot.props.length > 0) {
+    // v32: frame 1-actor + nearby focal story prop (button, note, table, money, door) together instead of cropping the prop off the 9:16 edge!
+    const nearProps = shot.props.filter(
+      (p) =>
+        p.x >= 0.05 &&
+        p.x <= 0.95 &&
+        Math.abs(p.x - x) <= 0.48 &&
+        !["tree", "pinetree", "palm", "building", "house", "cloud", "sun", "moon", "mountain", "cable_run_3d", "speaker_3d", "security_cam_3d", "pedestal_spotlight"].includes(p.type),
+    );
+    if (nearProps.length > 0) {
+      const xs = [x, ...nearProps.map((p) => p.x)];
+      x = lerp(x, (Math.min(...xs) + Math.max(...xs)) / 2, 0.78);
+    }
   }
   if (framing === "wide" || framing === "vast") x = lerp(0.5, x, 0.35);
   return make(x, z, aim, lying);
@@ -651,6 +675,43 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       return "in";
     });
   };
+  const BG_ONLY_PROPS = new Set(["tree", "pinetree", "palm", "building", "house", "cloud", "sun", "moon", "mountain", "cable_run_3d", "speaker_3d", "security_cam_3d", "pedestal_spotlight"]);
+  const PROP_SURFACE_H: Record<string, number> = { table: 0.78, dining_table: 0.78, desk: 0.78, counter: 1.04, bar_counter: 1.04, pedestal: 1.05, coffee_table: 0.46, bench: 0.46, crate: 0.62, shelf: 0.90 };
+  const PROP_TABLETOP = new Set(["ceramic_mug_3d", "biscuit_jar_3d", "book_stack_3d", "water_bottle_3d", "note_card_3d", "envelope_3d", "invitation_card_3d", "key_3d", "coin_gold_3d", "money_pile_3d", "briefcase_3d", "button", "paper", "letter", "card", "ticket", "warningnote", "money", "moneybag", "coin", "coins", "gem", "key", "trophy", "bomb", "gift", "box", "chest", "cup", "mug", "coffee", "bowl", "phobowl", "plate", "food", "pizza", "book", "laptop", "phone", "lamp", "candle", "clock", "stopwatch", "calendar", "bottle", "glass", "jar", "radio", "camera", "liemachine"]);
+  const propSurfaces = shot.props.map((sp, spi) => ({ h: PROP_SURFACE_H[sp.type], x: place[spi].x, z: place[spi].z, scale: sp.scale ?? 1 })).filter((s) => s.h !== undefined);
+  const propBoundsWorld = (pi: number): { foot: V3; centre: V3; halfM: number; topM: number; isBgOnly: boolean } => {
+    const q = shot.props[pi], st = place[pi];
+    let liftM = (q.y ?? 0) / METRE;
+    if ((q.y === undefined || q.y === 0) && PROP_TABLETOP.has(q.type)) {
+      const host = propSurfaces.find((s) => Math.abs(s.x - st.x) <= 0.36 * s.scale && Math.abs(s.z - st.z) <= 0.22 * s.scale);
+      if (host) liftM = host.h * host.scale;
+    }
+    const obj = object3dFor(q.type, objects, !q.label && !q.glow);
+    const sz = obj ? objectSize(objects, obj) : null;
+    const halfM = sz ? Math.max(0.18, sz.half * q.scale) : Math.max(0.22, 0.34 * q.scale);
+    const heightM = sz ? Math.max(0.24, sz.top * q.scale) : Math.max(0.32, 0.56 * q.scale);
+    const foot = worldOf(axes, st.x, st.z, liftM);
+    const centre: V3 = [foot[0], foot[1] + heightM * 0.58, foot[2]];
+    return { foot, centre, halfM, topM: liftM + heightM, isBgOnly: BG_ONLY_PROPS.has(q.type) };
+  };
+  const probeProps = (view: View, frame: number, m = 0): PropVisState[] => {
+    const project = proj(view);
+    const tSec = frame / 30;
+    const hiddenSet = new Set([...hiddenIn[kOf(frame)]].map((i) => signs[i].prop));
+    return shot.props.map((q, pi) => {
+      if (hiddenSet.has(pi)) return "hidden";
+      if (typeof q.showAt === "number" && tSec < q.showAt) return "hidden";
+      if (typeof q.hideAt === "number" && tSec >= q.hideAt) return "hidden";
+      const b = propBoundsWorld(pi);
+      const p = project(b.centre);
+      if (p.depth < 0.25) return "out";
+      const rx = Math.min(180, Math.max(24, b.halfM * METRE * p.s * 0.65));
+      const ry = Math.min(200, Math.max(24, (b.topM - (b.foot[1] - axes.stage[1])) * 0.42 * METRE * p.s));
+      if (p.x + rx <= -m || p.x - rx >= FW + m || p.y + ry <= -m || p.y - ry >= FH + m) return "out";
+      if (p.x - rx < m || p.x + rx > FW - m || p.y - ry < m || p.y + ry > FH - m) return "cut";
+      return "in";
+    });
+  };
   const viewOf = (c: Comp): View => {
     const eye = eyeOf(c, axes), look = lookOf(c, tan);
     if (shot.camOffset === "leftThird" || shot.camOffset === "rightThird") {
@@ -864,7 +925,23 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       };
     };
     const beanPts = shot.actors.map((a) => ({ p: worldOf(axes, actorXAt(shot, a, mid), a.z), half: 0.5, top: HEIGHT * 1.2 }));
+    const focalProps = (!shot.aim && !who && framing !== "vast")
+      ? shot.props
+          .map((q, pi) => ({ q, pi, b: propBoundsWorld(pi) }))
+          .filter(({ q, b }) => {
+            if (b.isBgOnly || q.count < 1) return false;
+            if (q.x < 0.05 || q.x > 0.95) return false;
+            if (typeof q.showAt === "number" && q.showAt * 30 >= to) return false;
+            if (typeof q.hideAt === "number" && q.hideAt * 30 <= from) return false;
+            return true;
+          })
+      : [];
+    const focalPropPts = focalProps.map(({ b }) => ({ p: b.foot, half: Math.max(0.32, b.halfM), top: Math.max(0.8, b.topM) }));
     const rounds: Aim[][] = [[leadAt(1)], [], [], []];
+    if (focalPropPts.length > 0 && beanPts.length > 0) {
+      rounds[0].push(fit([...beanPts, ...focalPropPts], 1 - 2 * 64 / FW, 0.80));
+      rounds[1].push(fit([...beanPts, ...focalPropPts], 1 - 2 * 90 / FW, 0.76));
+    }
     if (shot.actors.length > 1) rounds[1].push(fit(beanPts, 1 - 2 * 60 / FW, 0.8)); // the whole group, each bean whole
     if (signs.length) {
       // cast and signs together inside the safe zone. Once with the signs the story itself put up, once with every sign near the cast.
@@ -944,7 +1021,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       }
       return ys.length < 2 ? 0 : Math.max(...ys) - Math.min(...ys);
     };
-    type Pick = { c: Comp; score: number; light: string | null; signs: SignState[]; cut: number; world: number };
+    type Pick = { c: Comp; score: number; light: string | null; signs: SignState[]; cut: number; world: number; propErr: number };
     let best = null as Pick | null;
     const dbgAim: { az: number; el: number; dist: number; score: number; aimErr: number; light: string | null; flaws: number }[] = [];
     // ---- aim viewpoint (E22 v4): when the story names a knock target, the camera's
@@ -1013,7 +1090,8 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       const refs = new Map<string, { t0: number; t1: number }>();
       for (const inst of partInstances(location, objects, win0)) {
         const a = inst.part.anim;
-        if (!a || a.t0 === undefined || a.t1 === undefined) continue;
+        // v32: skip looping ambient background motion (taxis/boats/clouds/pulses) so ambient scenery never hijacks the camera away from characters & story props!
+        if (!a || a.loop || a.t0 === undefined || a.t1 === undefined) continue;
         if (a.t1 < win0 || a.t0 > win1) continue; // animation outside this set-up
         if (!inst.part.box && !inst.part.sign) continue;
         if (!refs.has(inst.path)) refs.set(inst.path, { t0: a.t0, t1: a.t1 });
@@ -1040,12 +1118,27 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       }
       return err;
     };
+    // v32: focal story prop visibility error — never crop a narrated button, note, money pile, table, or door off the 9:16 edge!
+    const propViewErr = (c: Comp): number => {
+      if (!focalProps.length) return 0;
+      let err = 0;
+      const project = proj(viewOf(c));
+      const mx = wide ? 80 : 68, myTop = 88, myBot = wide ? 80 : 120;
+      for (const { b } of focalProps) {
+        const p = project(b.centre);
+        if (p.depth <= 0.25) { err += 520; continue; }
+        const rx = Math.min(120, Math.max(22, b.halfM * METRE * p.s * 0.55));
+        const outside = Math.max(0, (mx + rx) - p.x, p.x - (FW - mx - rx), myTop - p.y, p.y - (FH - myBot));
+        if (outside > 0) err += 360 + outside;
+      }
+      return err;
+    };
     const last = k === starts.length - 1;
     // A sign of the place is established once per shot: in the first set-up, or in the second when the shot opens the video (the very first picture belongs to the hook).
     const establish = k === (shot.index === 0 && starts.length > 1 ? 1 : 0);
     const clean = (x: Pick) => !x.signs.some(badSign) && x.cut === 0;
     /** Nothing wrong with it. */
-    const fine = (x: Pick) => clean(x) && x.signs.every((st, i) => st === "safe" || shown[i] || signs[i].prop === undefined) && (anyLit || !!x.light || !last) && (!mustLight || !!x.light);
+    const fine = (x: Pick) => clean(x) && x.propErr < 100 && x.signs.every((st, i) => st === "safe" || shown[i] || signs[i].prop === undefined) && (anyLit || !!x.light || !last) && (!mustLight || !!x.light);
     for (const strict of [true, false]) {
       for (const [ri, round] of rounds.entries()) {
         if (ri > 0 && best && fine(best)) break;
@@ -1060,11 +1153,13 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
           if (mustLight && !light) continue;
           const aimErrDbg = aimContacts.length ? aimViewErr(c) : 0;
           const animErrDbg = animSamples.length ? animViewErr(c) : 0;
+          const propErrDbg = focalProps.length ? propViewErr(c) : 0;
           // must-light re-plan: a lit picture in which the pole misses the glass is not a fix — it trades the light gate for a broken
           // contact. Only lit candidates that also land the pole count; if none exists, planOne returns null and the good-aim set-up
           // stays (the shot is dark, a planner-internal cost, not a broken contact). A passing candidate has err <= ~31 (tip <=6px,
           // lenF near 1); a failing contact contributes >=500 via the steep miss penalty, so 100 separates them.
           if (mustLight && aimContacts.length && aimErrDbg >= 100) continue;
+          if (mustLight && focalProps.length && propErrDbg >= 100) continue;
           let score = rand(seed * 977 + k * 7.3 + az * 1.31 + el * 3.7 + want * 0.37 + (aimed.lead ? 0 : 0.73)) * 0.9;
           if (light) score += anyLit ? 0.3 : last ? 30 : 6; // every shot shows a light source: by its last set-up at the latest. Once it has, the camera is free to look elsewhere
           score -= Math.abs(c.el - wantEl) / (camAngle ? 3.5 : 9);
@@ -1079,6 +1174,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
           score -= flaws(c) * 5 + headSpread(c) * 0.1 + aimed.off * 3.2 + (aimed.lead ? 0 : 0.5) + (ri === 3 ? 2 + (Math.abs(az) > azMax ? 1.5 : 0) + (el > elMax ? 1.5 : 0) : 0);
           if (aimContacts.length) score -= aimErrDbg * 0.15; // a viewpoint the pole cannot reach from is a bad viewpoint, however pretty: the weight must outweigh the +30 light bonus for a last set-up, or the planner keeps a lit picture in which the glass is off-frame (E22 v4: 0.06 was too weak — a 337-err gap only bought 20 points, so the light bonus won and the pole missed by 39px)
           if (animSamples.length) score -= animErrDbg * 0.15; // same for a moving part: a viewpoint that hides the curtain/signal while it animates is a broken shot, however pretty (E22 v4 #12: az -48 kept the actor centred and the guest window 550px off-frame)
+          if (focalProps.length) score -= propErrDbg * 0.14; // v32: keep active focal story props cleanly inside the 9:16 frame (outweighs +30 light bonus)
           if (process.env.BEAN_DEBUG_AIM && aimContacts.length && k === 0) dbgAim.push({ az: +c.az.toFixed(1), el: +c.el.toFixed(1), dist: +c.dist.toFixed(2), score: +score.toFixed(1), aimErr: +aimErrDbg.toFixed(0), light: light ?? null, flaws: flaws(c) });
           if (Math.abs(c.az) < 7 && camAngle !== "pov") score -= 0.5; // straight down the middle is the old, flat look
           if (shot.actors.length && scenery.reach([target.ground[0], target.ground[1] + 0.25, target.ground[2]], eyeOf(c, axes)) < 0.999) score -= 2.5; // something low stands between the lens and the feet
@@ -1096,7 +1192,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
             for (const g of [-4, -2, 0, 2, 4]) { const fl = mixComp(track(prevSetup, from + g), c, inOut((g + MOVE / 2) / MOVE)); if (probe(viewOf(dress(shot, fl, from + g)), from + g, SL).some(badSign)) { dirty = true; break; } }
             if (dirty) score -= 1.7;
           }
-          if (!best || score > best.score) best = { c, score, light, signs: f.signs, cut: f.cut, world: f.world };
+          if (!best || score > best.score) best = { c, score, light, signs: f.signs, cut: f.cut, world: f.world, propErr: propErrDbg };
         }
       }
       if (best) break;
@@ -1403,7 +1499,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   const plan: Plan = {
     setups, fov, axes, lit: anyLit, smallest: Math.min(...setups.map((s) => s.size)), vastFrames, opening,
     signTexts: signs.map((g) => g.text), signOwn: signs.map((g) => g.prop !== undefined),
-    props: place, hidden: (prop, frame) => hiddenProps[kOf(frame)].has(prop), probe, beans, ok, clearEye, slack: SL, shotIndex: shot.index,
+    props: place, hidden: (prop, frame) => hiddenProps[kOf(frame)].has(prop), probe, beans, probeProps, ok, clearEye, slack: SL, shotIndex: shot.index,
     w: FW, h: FH, format,
   };
   return {

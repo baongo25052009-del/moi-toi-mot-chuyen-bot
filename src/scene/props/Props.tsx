@@ -385,22 +385,22 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     case "paper":
-    case "letter":
+    case "letter": {
       // E27 v4: phase "ticks" / "pileup" draws a telegraph tape — discrete
-      // vertical rhythm ticks on a baseline instead of plain ruled lines
-      // (QC v3 S19: the sheet needs visible discrete ticks; S16: the ticks
-      // must bunch up where the signals pile up). Default (no phase) keeps
-      // the ruled lines every other story uses.
+      // vertical rhythm ticks on a baseline instead of plain ruled lines.
       const ticks = o.phase === "ticks"
         ? [22, 34, 20, 40, 26, 38, 20, 32, 26]
         : o.phase === "pileup"
           ? [10, 14, 12, 20, 26, 30, 34, 28, 32, 26, 20, 16, 12, 18, 14]
           : null;
+      const isUrgent = Boolean(o.label && /(nợ|cấm|phạt|cảnh báo|hóa đơn|thuế|đừng)/i.test(o.label));
+      const headerCol = c ?? (isUrgent ? "#dc2626" : "#2563eb");
+      const labelLines = (o.label ?? "").split("|").map((s) => s.trim()).filter(Boolean);
       return (
         <g transform="translate(0 -110)">
-          <rect x={-75} y={-100} width={150} height={200} rx={4} {...s("#fbfaf4", 4)} />
+          <rect x={-78} y={-104} width={156} height={208} rx={6} {...s("#fffdf5", 4.5)} />
           {type === "letter" ? (
-            <path d="M -75 -100 L 0 -30 L 75 -100" {...ln(4)} />
+            <path d="M -78 -104 L 0 -30 L 78 -104" {...ln(4)} />
           ) : ticks ? (
             <g>
               <line x1={-58} y1={40} x2={58} y2={40} {...ln(4, "#2a2a2a")} />
@@ -410,11 +410,33 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
               })}
             </g>
           ) : (
-            [0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={-55} y1={-30 + i * 22} x2={i === 5 ? 10 : 55} y2={-30 + i * 22} {...ln(5, "#b8b4a6")} />)
+            <g>
+              {o.label && <rect x={-78} y={-104} width={156} height={54} rx={6} fill={headerCol} stroke={INK} strokeWidth={4} />}
+              {labelLines.length <= 1 ? (
+                [0, 1, 2, 3].map((i) => (
+                  <line key={i} x1={-56} y1={-16 + i * 26} x2={i === 3 ? 16 : 56} y2={-16 + i * 26} {...ln(5.5, isUrgent && i === 0 ? "#dc2626" : "#b8b0a0")} />
+                ))
+              ) : (
+                [0, 1].map((i) => (
+                  <line key={i} x1={-52} y1={34 + i * 18} x2={i === 1 ? 18 : 52} y2={34 + i * 18} {...ln(4.5, "#cbc2b2")} />
+                ))
+              )}
+              {isUrgent && (
+                <rect x={-52} y={62} width={104} height={28} rx={5} fill="none" stroke="#dc2626" strokeWidth={4} transform="rotate(-5 0 76)" />
+              )}
+            </g>
           )}
-          <Label x={0} y={-66} text={o.label} size={22} w={130} color={c ?? INK} />
+          {labelLines.length <= 1 ? (
+            <Label x={0} y={o.label && type !== "letter" && !ticks ? -76 : -66} text={o.label} size={27} w={138} color={o.label && type !== "letter" && !ticks ? "#ffffff" : (c ?? INK)} />
+          ) : (
+            <g>
+              <Label x={0} y={-77} text={labelLines[0]} size={24} w={138} color="#ffffff" />
+              <Label x={0} y={-4} text={labelLines[1]} size={28} w={138} color={isUrgent ? "#dc2626" : INK} />
+            </g>
+          )}
         </g>
       );
+    }
     case "card":
     case "ticket": {
       const k = c ?? (type === "ticket" ? "#f2c230" : "#2a2a3a");
