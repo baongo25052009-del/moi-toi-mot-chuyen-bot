@@ -6,7 +6,13 @@ import type { Story } from "../schema";
 
 export type StoryCraftIssue = {
   severity: "error" | "warn";
-  code: "PROPER_NAME_SPAM" | "RECYCLED_CLICHE_TROPE" | "PREMISE_OVERLAP";
+  code:
+    | "PROPER_NAME_SPAM"
+    | "RECYCLED_CLICHE_TROPE"
+    | "PREMISE_OVERLAP"
+    | "RUN_IN_PLACE_BUG"
+    | "FLAT_CAMERA_ANGLES"
+    | "PREACHY_MORAL_ENDING";
   message: string;
 };
 
@@ -142,3 +148,92 @@ export function auditStoryCraft(
 
   return issues;
 }
+
+const STAGE_W_METRES = 4.2;
+const STAGE_D_METRES = 3.0;
+
+/**
+ * v35 Cinema & Locomotion Quality Gate:
+ *  1. Rejects "running in place" (pose: "run" / "sprintRace" with < 1.2m real ground displacement)
+ *  2. Enforces true Ricks-Clips-style multi-angle camera diversity (>= 4 distinct camAngle presets across >= 6 shots)
+ *  3. Rejects lazy kindergarten fairy-tale moral endings ("từ hôm đó... hết sạch...", "bài học rút ra...")
+ */
+export function auditCinemaAndMotion(story: Story): StoryCraftIssue[] {
+  const issues: StoryCraftIssue[] = [];
+
+  // 1. Zero running-in-place check
+  story.shots.forEach((shot, si) => {
+    for (const a of shot.actors) {
+      const hasRunBeat = shot.beats.some(
+        (b) => (b.actor ?? shot.actors[0]?.id) === a.id && (b.pose === "run" || b.pose === "sprintRace"),
+      );
+      if (a.pose !== "run" && a.pose !== "sprintRace" && !hasRunBeat) continue;
+
+      let travelM = 0;
+      if (a.moveTo !== undefined) {
+        travelM = Math.max(travelM, Math.abs(a.moveTo - a.x) * STAGE_W_METRES);
+      }
+      if (a.moves && a.moves.length >= 2) {
+        let px = a.x, pz = a.z, acc = 0;
+        for (const m of a.moves) {
+          const nx = m.x ?? px, nz = m.z ?? pz;
+          acc += Math.hypot((nx - px) * STAGE_W_METRES, (nz - pz) * STAGE_D_METRES);
+          px = nx; pz = nz;
+        }
+        travelM = Math.max(travelM, acc);
+      }
+      if (a.enter === "left" || a.enter === "right" || a.exit === "left" || a.exit === "right") {
+        travelM = Math.max(travelM, 3.2);
+      }
+      for (const ev of shot.events ?? []) {
+        if (ev.actor === a.id && (ev.action === "walk" || ev.action === "step")) {
+          const dx = ev.targetX !== undefined ? Math.abs(ev.targetX - a.x) : (ev.distance ?? 0);
+          const dz = ev.targetZ !== undefined ? Math.abs(ev.targetZ - a.z) : 0;
+          travelM = Math.max(travelM, Math.hypot(dx * STAGE_W_METRES, dz * STAGE_D_METRES));
+        }
+      }
+
+      if (travelM < 1.2) {
+        issues.push({
+          severity: "error",
+          code: "RUN_IN_PLACE_BUG",
+          message: `Shot ${si} (${a.id}): cảnh chạy (${a.pose}) nhưng nhân vật chỉ di chuyển ${travelM.toFixed(2)}m (< 1.2m) -> bị lỗi dặm chân tại chỗ! Hãy cho nhân vật chạy thật qua >= 8-16m (VD: x: -1.4, moveTo: 2.0) kết hợp camera: "tracking"!`,
+        });
+      }
+    }
+  });
+
+  // 2. Multi-angle cinematography diversity (Ricks Clips standard: never flat all-"eye" stage play!)
+  if (story.shots.length >= 6) {
+    const distinctAngles = new Set(
+      story.shots
+        .map((s) => s.camAngle)
+        .filter((ang): ang is NonNullable<typeof ang> => Boolean(ang && ang !== "auto")),
+    );
+    const dramaticAngles = [...distinctAngles].filter((a) => a !== "eye");
+    if (distinctAngles.size < 4 || dramaticAngles.length < 3) {
+      issues.push({
+        severity: "error",
+        code: "FLAT_CAMERA_ANGLES",
+        message: `Góc quay quá đơn điệu (chỉ có ${distinctAngles.size} góc: ${[...distinctAngles].join(", ") || "mặc định"}) — thiếu góc quay điện ảnh kiểu Ricks Clips! Phải dùng ít nhất 4 góc máy khác nhau (gồm >= 3 góc kịch tính trong: worm, low, high, bird, ots, dutch, pov)!`,
+      });
+    }
+  }
+
+  // 3. Reject dull fairy-tale moralizing endings
+  const lastShot = story.shots[story.shots.length - 1];
+  if (lastShot) {
+    const preachyRe =
+      /(?:từ\s+hôm\s+đó[\s\S]{0,40}(?:hết\s+sạch|không\s+còn|bỏ\s+nghề|tởn\s+tới\s+già)|bài\s+học\s+(?:rút\s+ra|đắt\s+giá|nhớ\s+đời)|hãy\s+nhớ\s+rằng|đó\s+là\s+bài\s+học)/i;
+    if (preachyRe.test(lastShot.say)) {
+      issues.push({
+        severity: "error",
+        code: "PREACHY_MORAL_ENDING",
+        message: `Cảnh cuối kết kiểu đạo lý sách giáo khoa ("${lastShot.say.slice(0, 80)}...") — nghe nhạt! Hãy kết bằng cú lật hài hước, câu thoại chốt sắc bén hoặc nghịch lý cười ra nước mắt kiểu Ricks Clips!`,
+      });
+    }
+  }
+
+  return issues;
+}
+

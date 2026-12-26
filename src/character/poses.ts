@@ -57,8 +57,8 @@ export const POSE_DEFS: Record<Pose, PoseDef> = {
   },
   walk: { l: hang, r: hang, ...legs, tilt: 3, drop: 0, headTilt: 0 },
   carryPole: { l: hang, r: { out: 54, dy: 92, bend: 20 }, ...legs, tilt: 5, drop: 0, headTilt: 0 },
-  // v8 fix: athletic bent running elbows (+26) instead of backward inverted elbows (-40)
-  run: { l: { out: 26, dy: 54, bend: 26 }, r: { out: 26, dy: 54, bend: 26 }, ...legs, tilt: 12, drop: 0, headTilt: 0 },
+  // v35 athletic sprint posture: strong 22-deg forward lean, lowered drive center, bent pumping elbows, eyes locked ahead
+  run: { l: { out: 20, dy: 42, bend: 34 }, r: { out: 30, dy: 36, bend: 36 }, ...legs, tilt: 22, drop: 10, headTilt: -8 },
   fall: {
     l: { out: 70, dy: -70, bend: 20 }, r: { out: 76, dy: -50, bend: 18 },
     ll: { out: 34, lift: 30, bend: 16 }, rl: { out: 28, lift: 10, bend: 14 }, tilt: -24, drop: 0, headTilt: -10,

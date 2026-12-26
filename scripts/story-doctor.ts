@@ -17,7 +17,7 @@ import { SEATED_POSES, STANDING_BREAK_POSES } from "../src/character/poses";
 import { buildTimeline } from "../src/timeline";
 import { auditTimelineEvents } from "../src/events/validator";
 import { auditNarrationVisualSync } from "../src/events/narrationSync";
-import { auditStoryCraft } from "../src/events/storyQuality";
+import { auditCinemaAndMotion, auditStoryCraft } from "../src/events/storyQuality";
 import { loadLibrary } from "./location-lib";
 
 type SyncRule = {
@@ -447,6 +447,12 @@ function auditStory(story: Story, filePath: string, zeroDumbOnly = false) {
   console.log(`\n✍️  4. CHỐNG SPAM TÊN RIÊNG & CHỐNG LẶP MÔ-TÍP CŨ v34 (${craftIssues.length} vấn đề):`);
   if (!craftIssues.length) console.log("   ✅ Kể chuyện tự nhiên bằng vai trò/biệt danh, cốt truyện mới mẻ không lặp mô-típ!");
   else craftIssues.forEach((c) => console.log(`  ⚠️  [v34:${c.code}] ${c.message}`));
+
+  const cinemaIssues = auditCinemaAndMotion(story);
+  warnings += cinemaIssues.length;
+  console.log(`\n🎥 5. KIỂM ĐỊNH GÓC QUAY RICKS CLIPS & CHẠY THẬT v35 (${cinemaIssues.length} vấn đề):`);
+  if (!cinemaIssues.length) console.log("   ✅ Đầy đủ góc quay điện ảnh (worm/low/high/bird/ots/dutch) & chạy thật không dặm chân tại chỗ!");
+  else cinemaIssues.forEach((c) => console.log(`  ⚠️  [v35:${c.code}] ${c.message}`));
 
   const score = Math.max(0, 100 - errors * 18 - warnings * 6);
   const rank = score >= 90 ? "S+ KIỆT TÁC VIRAL 🏆" : score >= 75 ? "A RẤT TỐT (chỉnh thêm chút là bùng nổ)" : score >= 55 ? "B TRUNG BÌNH (cần sửa các cảnh báo trên)" : "C CẦN SỬA GẤP TRƯỚC KHI RENDER";

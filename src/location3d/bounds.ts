@@ -138,14 +138,17 @@ export const sceneryOf = (location: LocationData, objects: Objects): Scenery => 
   const hit = CACHE.get(cacheKey);
   if (hit) return hit;
   const solids: Solid[] = [], emitters: Emitter[] = [], fields: Field[] = [], signs: Sign[] = [], posts: Scenery["posts"] = [];
-  const slabs: { inv: THREE.Matrix4; hx: number; hz: number }[] = [];
+  const slabs: { inv: THREE.Matrix4; hx: number; hz: number; topY: number }[] = [];
   const corner = new THREE.Vector3();
 
   const add = (p: Part, m: THREE.Matrix4, color: string) => {
     const sign = signOf(p, m);
     if (sign) signs.push(sign);
     // a wide, flat box lying on the ground is a surface to stand on: a road, a path, a running track, a rug
-    if (p.box && p.box[1] <= 0.35 && Math.max(p.box[0], p.box[2]) >= 1.5 && Math.min(p.box[0], p.box[2]) >= 0.8 && p.opacity === undefined && !p.glow) slabs.push({ inv: m.clone().invert(), hx: p.box[0] / 2, hz: p.box[2] / 2 });
+    if (p.box && p.box[1] <= 0.55 && Math.max(p.box[0], p.box[2]) >= 1.5 && Math.min(p.box[0], p.box[2]) >= 0.8 && p.opacity === undefined && !p.glow) {
+      const topPt = new THREE.Vector3(0, p.box[1], 0).applyMatrix4(m);
+      slabs.push({ inv: m.clone().invert(), hx: p.box[0] / 2, hz: p.box[2] / 2, topY: topPt.y });
+    }
     const e = extent(p);
     if (!e) return;
     const [min, max] = e, centre = min.clone().add(max).multiplyScalar(0.5).applyMatrix4(m);
@@ -213,21 +216,46 @@ export const sceneryOf = (location: LocationData, objects: Objects): Scenery => 
 
   const terrain = location.terrain;
   const ground = (x: number, z: number) => (terrain ? heightOnFacet(terrain, x, z) : 0);
+  const slabProbe = new THREE.Vector3();
   const floorFor = (x: number, z: number) => {
-    let h = ground(x, z) + 0.28;
+    let baseY = ground(x, z);
+    for (let i = 0; i < slabs.length; i++) {
+      const s = slabs[i];
+      slabProbe.set(x, 0, z).applyMatrix4(s.inv);
+      if (Math.abs(slabProbe.x) <= s.hx + 0.6 && Math.abs(slabProbe.z) <= s.hz + 0.6 && s.topY > baseY) {
+        baseY = s.topY;
+      }
+    }
+    let h = Math.max(baseY, location.stage[1]) + 0.36;
     for (const f of fields) if (x >= f.area[0] && x <= f.area[2] && z >= f.area[1] && z <= f.area[3] && Math.abs(x) >= f.keepOut) h = Math.max(h, ground(x, z) + f.height + 0.3);
     return h;
   };
 
+  // Sort emitters nearest-to-stage first so lightFrom() hits a visible foreground lamp in O(1) instead of scanning 100+ distant horizon lanterns
+  const st = location.stage;
+  emitters.sort((u, v) =>
+    Math.hypot(u.at[0] - st[0], u.at[2] - st[2]) - Math.hypot(v.at[0] - st[0], v.at[2] - st[2]),
+  );
+
   const a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), la = new THREE.Vector3(), lb = new THREE.Vector3(), tmp = new THREE.Vector3();
   const reach = (from: V3, to: V3): number => {
-    a.set(...from); b.set(...to); d.subVectors(b, a);
+    const fx = from[0], fy = from[1], fz = from[2];
+    const tx = to[0], ty = to[1], tz = to[2];
+    const minX = fx < tx ? fx : tx, maxX = fx > tx ? fx : tx;
+    const minY = fy < ty ? fy : ty, maxY = fy > ty ? fy : ty;
+    const minZ = fz < tz ? fz : tz, maxZ = fz > tz ? fz : tz;
+    a.set(fx, fy, fz); b.set(tx, ty, tz); d.subVectors(b, a);
     const len2 = d.lengthSq() || 1e-9;
     let best = 1;
-    for (const s of solids) {
+    for (let si = 0; si < solids.length; si++) {
+      const s = solids[si];
+      const r = s.radius;
+      const cx = s.centre.x, cy = s.centre.y, cz = s.centre.z;
+      // Fast pure-scalar AABB reject skips >95% of distant open-world solids in nanoseconds
+      if (cx + r < minX || cx - r > maxX || cz + r < minZ || cz - r > maxZ || cy + r < minY || cy - r > maxY) continue;
       // quick reject: how close does the segment pass to the solid's bounding ball?
       const t = Math.min(1, Math.max(0, tmp.subVectors(s.centre, a).dot(d) / len2));
-      if (tmp.copy(a).addScaledVector(d, t).distanceToSquared(s.centre) > s.radius * s.radius) continue;
+      if (tmp.copy(a).addScaledVector(d, t).distanceToSquared(s.centre) > r * r) continue;
       la.copy(a).applyMatrix4(s.inv); lb.copy(b).applyMatrix4(s.inv);
       let t0 = 0, t1 = 1, miss = false;
       for (const k of ["x", "y", "z"] as const) {
@@ -241,7 +269,7 @@ export const sceneryOf = (location: LocationData, objects: Objects): Scenery => 
       if (miss || t0 >= best) continue;
       if (s.holes) { // a wall with windows: the ray passes if it crosses the wall inside an opening
         const tm = (t0 + t1) / 2, x = la.x + (lb.x - la.x) * tm, y = la.y + (lb.y - la.y) * tm;
-        if (s.holes.some(([cx, y0, w, h]) => Math.abs(x - cx) < w / 2 && y > y0 && y < y0 + h)) continue;
+        if (s.holes.some(([cxH, y0, w, h]) => Math.abs(x - cxH) < w / 2 && y > y0 && y < y0 + h)) continue;
       }
       best = t0;
     }
@@ -262,7 +290,6 @@ export const sceneryOf = (location: LocationData, objects: Objects): Scenery => 
     if (terrain) for (let s = 6; s < 320; s += 6) if (ground(from[0] + sun[0] * s, from[2] + sun[2] * s) > from[1] + sun[1] * s) return false;
     return true;
   };
-  const st = location.stage;
   const scenery: Scenery = { name: location.name, emitters, sun, indoor: reach([st[0], st[1] + 1.5, st[2]], [st[0], st[1] + 40, st[2]]) < 1, ground, floorFor, reach, seesSun, signs, posts, surface };
   CACHE.set(cacheKey, scenery);
   return scenery;

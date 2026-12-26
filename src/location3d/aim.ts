@@ -76,17 +76,27 @@ export const rightHand = (o: HandOpts): { hand: V2; handRaw: V2; leftRaw: V2; he
   const from: PoseDef = o.prevPose ? poseDefFor(o.prevPose, o.prevSeated ?? !!o.seated, dropSeat) : target;
   const pt = easeOut(clamp((o.poseAge ?? 999) / 7));
   const pd = lerpPose(from, target, pt);
-  const walking = o.walking ?? (o.pose === "walk" ? 1 : o.pose === "run" ? 1.8 : o.pose === "sprintRace" ? 2.1 : 0);
+  const walking = o.walking ?? (o.pose === "walk" ? 1 : o.pose === "run" ? 1.85 : o.pose === "sprintRace" ? 2.1 : 0);
+  const isSprint = walking > 1.35 || (walking > 0.1 && (o.pose === "run" || o.pose === "sprintRace"));
+  const strideCycleM = isSprint ? 1.55 : 1.05;
   const phase = o.walkDist !== undefined && walking > 0.05
-    ? (o.walkDist / 0.85) * Math.PI * 2 + seed * 10
-    : o.t * Math.PI * 2 * (walking > 1.2 ? 2.6 : 1.7) + seed * 10;
-  const bob = walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0;
+    ? (o.walkDist / strideCycleM) * Math.PI * 2 + seed * 10
+    : o.t * Math.PI * 2 * (isSprint ? 2.4 : 1.65) + seed * 10;
+  // v35: true airborne flight bounce on sprint (lifts cleanly during suspension phase instead of tiny flat bob!)
+  const bob = walking
+    ? isSprint
+      ? Math.pow(Math.abs(Math.sin(phase)), 0.78) * 18
+      : Math.abs(Math.sin(phase)) * 6
+    : 0;
   const breathe = Math.sin(o.t * 2.4 + seed * 6) * 0.012;
   const yB = -b.leg + 8 + pd.drop - bob;
   const yT = yB - b.bh * (1 + breathe);
   const shoulderY = yT + 28;
   const sx = b.bw * 0.44;
-  const swingL = walking ? Math.sin(phase) * 24 * Math.min(walking, 1.4) : 0;
+  // v35: athletic opposite-phase pumping arms during sprints (+-48px fore-aft + upward forward punch!)
+  const swingL = walking ? Math.sin(phase) * (isSprint ? 48 : 26) * Math.min(walking, 1.4) : 0;
+  const sprintLiftL = isSprint ? -Math.max(0, Math.sin(phase)) * 22 : 0;
+  const sprintLiftR = isSprint && o.pose !== "carryPole" ? -Math.max(0, -Math.sin(phase)) * 22 : 0;
   // The carrying arm must not swing with the gait: a carried pole swings ±24
   // card units across the face every step (E22 v4: s04/s11 the pole crossed
   // the forehead). The free (left) arm keeps swinging; the right arm holds
@@ -176,14 +186,14 @@ export const rightHand = (o: HandOpts): { hand: V2; handRaw: V2; leftRaw: V2; he
   const fromR: V2 = arm(from.r, 0);
   let hand: V2 = [
     fromR[0] + (toR[0] - fromR[0]) * pt + wave + rub + swing * 70 + clapX + cookX + writeX + sweepX + countX + danceX + shiverX + flashX + inspectX + notesX + spellX + slashX + crawlX + shyX + hugX + barX + fireX + zeroGX + swimX + digX + chopX + treadX + btnX + talkGestX + brawlX + examX,
-    fromR[1] + (toR[1] - fromR[1]) * pt + gest - typeJig + swing * 120 + cheerY + eatY + cookY + writeY + cryJig + laughY + danceY + flashY + inspectY + unlockY + notesY + jawJig + begY + flexY + spellY + levY + slashY + summonY + steerY + dropY + signY + pocketY + zeroGY + swimY + climbY + digY + chopY + flyY + treadY + talkGestY - sprintPumpY + brawlY,
+    fromR[1] + (toR[1] - fromR[1]) * pt + gest - typeJig + swing * 120 + cheerY + eatY + cookY + writeY + cryJig + laughY + danceY + flashY + inspectY + unlockY + notesY + jawJig + begY + flexY + spellY + levY + slashY + summonY + steerY + dropY + signY + pocketY + zeroGY + swimY + climbY + digY + chopY + flyY + treadY + talkGestY - sprintPumpY + sprintLiftR + brawlY,
   ];
   const fromL = arm(from.l, 0, -1), toL = arm(target.l, swingL, -1);
   let leftRaw: V2 = [
     fromL[0] + (toL[0] - fromL[0]) * pt - clapX + sweepX * 0.65 - danceX - shiverX - spellX * 0.8 - crawlX - shyX - hugX + barX - fireX - zeroGX - swimX * 0.85 + digX * 0.6 + chopX * 0.7 - treadX - brawlX * 0.35,
-    fromL[1] + (toL[1] - fromL[1]) * pt + typeJig + cheerY - cryJig + laughY - danceY + jawJig + begY + flexY - spellY * 0.8 + levY - steerY - dropY + signY - pocketY - zeroGY - swimY * 0.85 - climbY + digY * 0.7 + chopY * 0.8 - flyY - treadY + talkLeftY + sprintPumpY - brawlY * 0.5,
+    fromL[1] + (toL[1] - fromL[1]) * pt + typeJig + cheerY - cryJig + laughY - danceY + jawJig + begY + flexY - spellY * 0.8 + levY - steerY - dropY + signY - pocketY - zeroGY - swimY * 0.85 - climbY + digY * 0.7 + chopY * 0.8 - flyY - treadY + talkLeftY + sprintPumpY + sprintLiftL - brawlY * 0.5,
   ];
-  const tilt = pd.tilt + (walking ? 2 : 0)
+  const tilt = pd.tilt + (isSprint ? 3.5 + Math.sin(phase * 2) * 2.5 : walking ? 2 : 0)
     + (o.pose === "dance" ? Math.sin(o.t * 7.5) * 6 : 0)
     + (o.pose === "shiver" || o.pose === "hugSelf" ? Math.sin(o.t * 36) * 2.2 : 0)
     + (o.pose === "peek" ? Math.sin(o.t * 2.2) * 4 : 0)

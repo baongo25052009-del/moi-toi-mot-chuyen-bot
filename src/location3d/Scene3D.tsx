@@ -289,7 +289,7 @@ export const Scene3D: React.FC<{
           talking={isLeadTalk && (shot.words.length === 0 || Boolean(spokenNow))}
           activeWord={spokenNow?.text}
           walking={s.walking}
-          walkDist={ad && ad.walkDistMetres > 0 ? ad.walkDistMetres : undefined}
+          walkDist={(s.walkDistMetres + (ad?.walkDistMetres ?? 0)) > 0 ? (s.walkDistMetres + (ad?.walkDistMetres ?? 0)) : undefined}
           rotateDeg={s.rotateDeg}
           squashY={ar?.squashY}
           flailWeight={ar?.flailWeight}
@@ -369,7 +369,7 @@ export const Scene3D: React.FC<{
         t={t}
         frame={frame}
         walking={s.walking}
-        walkDist={ad && ad.walkDistMetres > 0 ? ad.walkDistMetres : undefined}
+        walkDist={(s.walkDistMetres + (ad?.walkDistMetres ?? 0)) > 0 ? (s.walkDistMetres + (ad?.walkDistMetres ?? 0)) : undefined}
         held={held}
         strikeTimes={strikeTimes}
         heldAngle={heldAngle}

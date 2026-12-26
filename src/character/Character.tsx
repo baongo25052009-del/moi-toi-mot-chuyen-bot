@@ -372,10 +372,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
     p.expression === "laugh" || p.pose === "laughBelly"
       ? Math.abs(Math.sin(t * 14 + seed * 3)) * 5.5
       : 0;
-  const walking = p.walking ?? (p.pose === "walk" ? 1 : p.pose === "run" ? 1.8 : p.pose === "sprintRace" ? 2.1 : 0);
+  const walking = p.walking ?? (p.pose === "walk" ? 1 : p.pose === "run" ? 1.85 : p.pose === "sprintRace" ? 2.1 : 0);
+  const isSprint = walking > 1.35 || (walking > 0.1 && (p.pose === "run" || p.pose === "sprintRace"));
+  const strideCycleM = isSprint ? 1.55 : 1.05;
   const phase = p.walkDist !== undefined && walking > 0.05
-    ? (p.walkDist / 0.85) * Math.PI * 2 + seed * 10
-    : t * Math.PI * 2 * (walking > 1.2 ? 2.6 : 1.7) + seed * 10;
+    ? (p.walkDist / strideCycleM) * Math.PI * 2 + seed * 10
+    : t * Math.PI * 2 * (isSprint ? 2.4 : 1.65) + seed * 10;
   const actionBob =
     p.pose === "cheer"
       ? Math.abs(Math.sin(t * 9.5)) * 18
@@ -407,7 +409,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
                                 ? Math.abs(Math.sin(t * 11.5 + seed * 3)) * 8
                                 : 0;
   const talkLift = p.talking && !p.seated ? Math.max(0, Math.sin(t * 10.5 + seed * 4)) * 2.6 : 0;
-  const bob = p.bodyDropOverride !== undefined ? 0 : (walking ? Math.abs(Math.sin(phase)) * (walking > 1.2 ? 10 : 5) : 0) + actionBob + talkLift + laughBounce;
+  const gaitBob = walking
+    ? isSprint
+      ? Math.pow(Math.abs(Math.sin(phase)), 0.78) * 18
+      : Math.abs(Math.sin(phase)) * 6
+    : 0;
+  const bob = p.bodyDropOverride !== undefined ? 0 : gaitBob + actionBob + talkLift + laughBounce;
 
   const leg = b.leg;
   const drop = p.bodyDropOverride ?? pd.drop;
@@ -469,12 +476,27 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const rs: Vec = [sx, shoulderY];
 
   // ---------------- articulated 2-bone IK legs ----------------
-  const foot = (lg: LegT, side: number, ph: number): { pos: Vec; liftNorm: number; stepX: number } => {
-    const stride = walking ? (walking > 1.2 ? 42 : 28) : 0;
-    const liftMax = walking ? (walking > 1.2 ? 30 : 16) : 0;
-    const stepX = walking ? Math.sin(ph) * stride : 0;
-    const swingUp = walking ? Math.max(0, -Math.cos(ph)) : 0;
-    const liftY = swingUp * liftMax;
+  const foot = (lg: LegT, side: number, ph: number): { pos: Vec; liftNorm: number; stepX: number; shoePitch: number } => {
+    const stride = walking ? (isSprint ? 72 : 36) : 0;
+    const liftMax = walking ? (isSprint ? 52 : 20) : 0;
+    // v35 athletic asymmetric stride: forward reach + strong rear push-off extension!
+    const rawS = Math.sin(ph);
+    const stepX = walking ? (isSprint ? rawS * stride + (rawS < 0 ? rawS * 10 : 4) : rawS * stride) : 0;
+    // Contact/drive phase (cos >= 0): foot drives along ground; recovery phase (cos < 0): high athletic heel kick & knee drive!
+    const swingUp = walking ? Math.pow(Math.max(0, -Math.cos(ph)), isSprint ? 0.72 : 0.9) : 0;
+    const pushOffLift = walking && isSprint && rawS < -0.55 && Math.cos(ph) >= 0 ? (-rawS - 0.55) * 28 : 0;
+    const liftY = swingUp * liftMax + pushOffLift;
+    const shoePitch = walking
+      ? isSprint
+        ? rawS < -0.35 && Math.cos(ph) >= -0.2
+          ? 26 // crisp toe-off push
+          : swingUp > 0.25
+            ? -26 * swingUp // tucked recovery foot
+            : rawS > 0.45
+              ? -12 // heel-first strike
+              : 0
+        : -swingUp * 18
+      : 0;
     const kickY =
       p.pose === "swim" || p.pose === "treadWater"
         ? Math.sin(t * 9.0 + (side > 0 ? Math.PI : 0)) * 18
@@ -484,12 +506,13 @@ export const Character: React.FC<CharacterProps> = (p) => {
             ? Math.sin(t * 2.1 + (side > 0 ? 1.8 : 0)) * 12
             : 0;
     return {
-      pos: [side * (19 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
+      pos: [side * (isSprint ? 12 : 19 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
       liftNorm: swingUp,
       stepX,
+      shoePitch,
     };
   };
-  const tilt = p.bodyTiltOverride ?? (pd.tilt + (walking ? 2 : 0));
+  const tilt = p.bodyTiltOverride ?? (pd.tilt + (isSprint ? 3.5 + Math.sin(phase * 2) * 2.5 : walking ? 2 : 0));
   const tiltRad = (tilt * Math.PI) / 180;
   const rotHip = (pt: Vec): Vec => {
     const dx = pt[0], dy = pt[1] - yB;
@@ -505,9 +528,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
     new Set<string>([
       "crouchPick", "examineFloor", "meditate", "rideBike",
       "cower", "sneak", "dodge", "collapse", "beg", "crawl",
-      "buildFire", "shockJump", "run", "walk", "kick", "kneel",
+      "buildFire", "shockJump", "run", "sprintRace", "walk", "kick", "kneel",
     ]).has(p.pose);
-  const legSegRatio = bentKneePose ? 0.56 : 0.504;
+  const legSegRatio = bentKneePose ? (isSprint ? 0.59 : 0.56) : 0.504;
   const thighLen = leg * legSegRatio;
   const shinLen = leg * legSegRatio;
 
@@ -567,8 +590,8 @@ export const Character: React.FC<CharacterProps> = (p) => {
     if (walking > 0.1) {
       const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, 1);
       if (liftNorm > 0.05) {
-        knee[0] += liftNorm * (walking > 1.2 ? 12 : 6);
-        knee[1] -= liftNorm * (walking > 1.2 ? 10 : 4);
+        knee[0] += liftNorm * (isSprint ? 24 : 8);
+        knee[1] -= liftNorm * (isSprint ? 18 : 5);
       }
       return pack(knee, baseFoot);
     }
@@ -644,9 +667,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
     );
   };
 
-  // ---------------- v31 Long Slender Dark Stick Legs + Minimalist Flat Grounded Cartoon Feet ----------------
-  const shoeAngleL = p.customLegs?.shoeAngleL ?? (walking > 0.1 ? -lfObj.liftNorm * 22 : 0);
-  const shoeAngleR = p.customLegs?.shoeAngleR ?? (walking > 0.1 ? -rfObj.liftNorm * 22 : 0);
+  // ---------------- v31/v35 Long Slender Dark Stick Legs + Dynamic Athletic Grounded Feet ----------------
+  const shoeAngleL = p.customLegs?.shoeAngleL ?? lfObj.shoePitch;
+  const shoeAngleR = p.customLegs?.shoeAngleR ?? rfObj.shoePitch;
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
     const legCol = darker ? "#1b1722" : INK;
     const dir = look > 0 ? 1 : side;
@@ -872,12 +895,28 @@ export const Character: React.FC<CharacterProps> = (p) => {
         ? `translate(${fearTrembleX.toFixed(1)} 0)`
         : undefined;
 
+  const shadowAirScale = isSprint ? 1 - (gaitBob / 18) * 0.22 : 1;
+  const puffPhase = ((phase / Math.PI) % 1 + 1) % 1; // 0..1 per footstep
+  const showSprintDust = isSprint && walking > 1.35 && !lieRot && !actionRot && !seated;
+
   return (
     <g transform={outerTransform}>
       {!actionRot && (
-        <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.56} ry={lieRot ? 180 : 7.5} fill="rgba(22,14,34,0.16)" />
+        <ellipse
+          cx={lieRot ? -60 : 0}
+          cy={lieRot ? -170 : 0}
+          rx={lieRot ? 12 : b.bw * 0.56 * shadowAirScale}
+          ry={lieRot ? 180 : 7.5 * shadowAirScale}
+          fill="rgba(22,14,34,0.16)"
+        />
       )}
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
+        {showSprintDust && (
+          <g opacity={(1 - puffPhase) * 0.55}>
+            <circle cx={-56 - puffPhase * 34} cy={-10 - puffPhase * 12} r={8 + puffPhase * 10} fill="#f4efe4" />
+            <circle cx={-74 - puffPhase * 42} cy={-6 - puffPhase * 16} r={5 + puffPhase * 7} fill="#ece4d4" />
+          </g>
+        )}
         {drawLeg(lLeg, shoeAngleL, -1, true)}
         {drawLeg(rLeg, shoeAngleR, 1, false)}
         <g transform={`rotate(${tilt} 0 ${yB})`}>

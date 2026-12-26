@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-25T11:35:42.896Z",
   "source": "gemini-free:gemini-flash-latest",
   "styleDirectives": [
-    "Kể chuyện tự nhiên không đọc tên riêng lặp lại: Gọi nhân vật bằng vai trò/biệt danh/đại từ sinh động ('một tên trộm', 'lão thợ rèn', 'thanh niên này', 'ông khách khó tính', 'hắn', 'gã', 'lão'...) thay vì đọc tên riêng liên tục từng câu!",
-    "Chống mô-típ cũ & tăng chất hài thông minh: Cấm lặp kịch bản 'trao chìa khóa vàng', 'cấm bấm nút đỏ / cấm thổi đèn nhận 10 tỷ vì làm đúng luật' hay 'rạp thực tế ảo'; thay bằng đấu trí đời thường, phản đòn hài hước hoặc nhân quả bất ngờ cười ra nước mắt!",
-    "Hành động & vật thể thật 100%: Lời kể nói tắt/bật đèn thì đèn phải TẮT/BẬT thật (toggleLight); nói rương khóa kín thì rương phải đóng nắp có ổ khóa (initialState:'closed'); nói bật mở rương/két thì nắp/cửa phải xoay mở thật (openDoor)!",
-    "Hook 0-2.5s: Đặt nhân vật ở khung hình 0 ngay giữa hành động (35-50% chiều cao màn hình), đạo cụ xung đột xuất hiện lập tức không dùng chuyển cảnh lia máy trống.",
+    "Đầy đủ góc quay điện ảnh kiểu Ricks Clips (v35): Cấm quay 1 góc 'eye' phẳng suốt video! Bắt buộc dùng >= 5 góc máy khác nhau (worm -15° ngước lên khoe thế giới 200m, low -9° anh hùng, high +25° toàn cảnh, bird +41° nhìn từ trên xuống, ots 3/4 qua vai, dutch ±8.5° kịch tính) kèm lens ultraWide/wide/portrait!",
+    "Cảnh chạy thật không dặm chân tại chỗ (v35): Mọi cảnh chạy (pose run/sprintRace) phải cho nhân vật chạy thật 12–18 mét trên đại lộ/bến tàu/sân thượng rộng (x: -1.4 -> moveTo: 2.0) kết hợp camera:'tracking' để nhà cửa, đèn lồng, núi non lướt vùn vụt phía sau!",
+    "Kể chuyện cuốn hút, không đọc tên riêng lặp lại & cấm đạo lý sách giáo khoa: Gọi nhân vật bằng vai trò/biệt danh sinh động ('tên trộm', 'viên cảnh sát', 'ông trọng tài', 'hắn', 'gã'...); cấm mô-típ 'trao chìa khóa vàng / cấm bấm nút nhận 10 tỷ' và cấm kết 'từ hôm đó hết sạch...' — kết bằng cú lật cười bể bụng!",
+    "Hành động & vật thể thật 100%: Lời kể nói tắt/bật đèn thì đèn phải TẮT/BẬT thật (toggleLight); nói rương khóa kín thì rương phải đóng nắp (initialState:'closed'); nói bật mở rương/két thì nắp/cửa phải xoay mở thật (openDoor)!",
     "Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối."
   ],
   "freshViralIdeas": [

@@ -47,7 +47,7 @@ const moveAt = z.union([z.number().min(0), z.string().trim().min(1)]).describe(
 
 export const ActorSchema = z.object({
   id: z.string().describe("key in story.cast"),
-  x: z.number().min(-0.5).max(1.5).default(0.5).describe("0=left edge, 1=right edge"),
+  x: z.number().min(-3.5).max(4.5).default(0.5).describe("0=left edge, 1=right edge; extended range (-3.5..4.5) for long-distance open-world chases"),
   z: z.number().min(0).max(1).default(0.45).describe("0=far (back wall), 1=near camera"),
   pose: z.enum(POSES).default("stand"),
   expression: z.enum(EXPRESSIONS).default("neutral"),

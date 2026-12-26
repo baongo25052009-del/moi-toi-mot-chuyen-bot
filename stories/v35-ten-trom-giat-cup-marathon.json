@@ -1,0 +1,807 @@
+{
+  "title": "Tên Trộm Chạy Trốn Cảnh Sát... Lại Giật Luôn Cúp Marathon!",
+  "seriesTag": "Cười Lật Kèo 2.5D",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "thief": {
+      "name": "Tên trộm",
+      "color": "#dc2626",
+      "accentColor": "#facc15",
+      "outfit": "streetHoodie",
+      "hair": "wolfCut",
+      "hairColor": "#1f1916",
+      "hat": "none",
+      "glasses": "sportShades",
+      "build": "normal"
+    },
+    "officer": {
+      "name": "Viên cảnh sát",
+      "color": "#1d4ed8",
+      "accentColor": "#facc15",
+      "outfit": "policeVn",
+      "hair": "short",
+      "hairColor": "#18181b",
+      "hat": "cap",
+      "hatColor": "#1e3a8a",
+      "mustache": true,
+      "glasses": "none",
+      "build": "big"
+    },
+    "referee": {
+      "name": "Ông trọng tài",
+      "color": "#111827",
+      "accentColor": "#f8fafc",
+      "outfit": "stripedTee",
+      "hair": "baldSide",
+      "hairColor": "#d1d5db",
+      "hat": "none",
+      "glasses": "round",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Có một tên trộm bị đuổi khắp thành phố, cuối cùng lại được trao cúp vô địch!",
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "thief",
+      "camera": "craneUp",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["whoosh"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "hero",
+          "expression": "smug",
+          "facing": "right",
+          "holding": "trophy",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "accuse",
+          "expression": "furious",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "đuổi",
+          "actor": "officer",
+          "pose": "point",
+          "expression": "angry"
+        },
+        {
+          "at": "cúp",
+          "actor": "thief",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ngay tại sân thượng tầng tám mươi tám, hắn lẻn tới giật phắt chiếc vali tiền thưởng!",
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "full",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "sneak",
+          "expression": "scheming",
+          "facing": "right",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.78,
+          "z": 0.44,
+          "pose": "stand",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "prize_case",
+          "type": "briefcase_3d",
+          "x": 0.54,
+          "z": 0.52,
+          "scale": 0.92,
+          "initialState": "ground"
+        }
+      ],
+      "beats": [
+        {
+          "at": "giật",
+          "actor": "thief",
+          "pose": "hold",
+          "expression": "grin"
+        },
+        {
+          "at": "thưởng",
+          "actor": "officer",
+          "pose": "shockJump",
+          "expression": "shocked"
+        }
+      ],
+      "events": [
+        {
+          "actor": "thief",
+          "action": "pickUp",
+          "target": "prize_case",
+          "at": "lẻn",
+          "contactAt": "giật",
+          "endAt": "thưởng",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Còi báo động hú vang, tên siêu trộm lập tức ôm vali phóng như bay dọc sân thượng!",
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "grade": "teal_orange",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "dutch",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["alarm", "footsteps"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.1,
+          "z": 0.56,
+          "moveTo": 3.2,
+          "pose": "sprintRace",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "bag",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -0.38,
+          "z": 0.52,
+          "moveTo": 2.72,
+          "pose": "run",
+          "expression": "furious",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "bay",
+          "actor": "thief",
+          "pose": "sprintRace",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "thượng",
+          "actor": "officer",
+          "pose": "run",
+          "expression": "angry"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Vừa phóng xuống đại lộ phố cổ ven sông, hắn đụng ngay chốt chặn của cảnh sát!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "vast",
+      "focus": "thief",
+      "camera": "craneDown",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "transition": "cut",
+      "fx": ["fireflies"],
+      "sfx": ["footsteps"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.30,
+          "z": 0.56,
+          "pose": "backAway",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "bag",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.72,
+          "z": 0.54,
+          "pose": "accuse",
+          "expression": "determined",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "chốt",
+          "actor": "thief",
+          "pose": "jawDrop",
+          "expression": "scared"
+        },
+        {
+          "at": "sát",
+          "actor": "officer",
+          "pose": "point",
+          "expression": "angry"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Không chịu thua, tên láu cá vớ ngay tấm biển số chín mươi chín dán thẳng lên ngực!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["paper"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.36,
+          "z": 0.56,
+          "pose": "think",
+          "expression": "scheming",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "race_bib",
+          "type": "paper",
+          "label": "SỐ 099",
+          "x": 0.60,
+          "z": 0.52,
+          "scale": 0.48,
+          "initialState": "ground"
+        }
+      ],
+      "beats": [
+        {
+          "at": "dán",
+          "actor": "thief",
+          "pose": "chinSmug",
+          "expression": "smug"
+        }
+      ],
+      "events": [
+        {
+          "actor": "thief",
+          "action": "pickUp",
+          "target": "race_bib",
+          "at": "vớ",
+          "contactAt": "biển",
+          "endAt": "ngực",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "say": "Hắn trà trộn vào giải chạy marathon rồi cắm đầu bứt tốc như tên lửa dọc bờ sông!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["footsteps", "whoosh"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.8,
+          "z": 0.56,
+          "moveTo": 4.4,
+          "pose": "sprintRace",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "bag",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.32,
+          "z": 0.52,
+          "moveTo": 3.92,
+          "pose": "run",
+          "expression": "furious",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "lửa",
+          "actor": "thief",
+          "pose": "sprintRace",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "sông",
+          "actor": "officer",
+          "pose": "run",
+          "expression": "angry"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Thấy bóng áo cảnh sát lao sát phía sau, gã sợ mất mật phóng bạt mạng qua cả vịnh biển!",
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "bird",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.8,
+          "z": 0.56,
+          "moveTo": 4.2,
+          "pose": "sprintRace",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "bag",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.32,
+          "z": 0.52,
+          "moveTo": 3.72,
+          "pose": "run",
+          "expression": "angry",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "mật",
+          "actor": "thief",
+          "pose": "sprintRace",
+          "expression": "scared"
+        },
+        {
+          "at": "biển",
+          "actor": "officer",
+          "pose": "run",
+          "expression": "sleepy"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ông trọng tài đứng bấm giờ cứ trố mắt vì tưởng gặp thiên tài phá kỷ lục thế giới!",
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "referee",
+      "camera": "arcRight",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": [],
+      "sfx": ["ding"],
+      "actors": [
+        {
+          "id": "referee",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "stopwatch",
+          "talking": false
+        },
+        {
+          "id": "thief",
+          "x": 0.72,
+          "z": 0.48,
+          "pose": "sprintRace",
+          "expression": "determined",
+          "facing": "right",
+          "moveTo": 1.45,
+          "holding": "bag",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "mắt",
+          "actor": "referee",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        },
+        {
+          "at": "giới",
+          "actor": "referee",
+          "pose": "point",
+          "expression": "starstruck"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Leo tới dốc đồi thông cuối cùng, gã chạy muốn nổ phổi, bỏ xa cảnh sát cả đoạn dài!",
+      "location": "open_world_dalat_pine_villa",
+      "light": "day",
+      "grade": "cinematic",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["footsteps", "whoosh"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.5,
+          "z": 0.56,
+          "moveTo": 3.9,
+          "pose": "sprintRace",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "holding": "bag",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.02,
+          "z": 0.50,
+          "moveTo": 3.32,
+          "pose": "run",
+          "expression": "sleepy",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "phổi",
+          "actor": "thief",
+          "pose": "sprintRace",
+          "expression": "terrified"
+        },
+        {
+          "at": "dài",
+          "actor": "officer",
+          "pose": "run",
+          "expression": "cry"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Vừa đâm sầm qua vạch đích, hắn gục xuống đường thở dốc trong tiếng reo hò vang trời!",
+      "location": "open_world_dalat_pine_villa",
+      "light": "day",
+      "grade": "golden_anime",
+      "framing": "full",
+      "focus": "thief",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["confetti"],
+      "sfx": ["success", "crowd"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "collapse",
+          "expression": "sleepy",
+          "facing": "right",
+          "talking": false
+        },
+        {
+          "id": "referee",
+          "x": 0.70,
+          "z": 0.54,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "holding": "trophy",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "finish_board",
+          "type": "sign",
+          "label": "VỀ ĐÍCH",
+          "x": 0.52,
+          "z": 0.30,
+          "scale": 0.85
+        }
+      ],
+      "beats": [
+        {
+          "at": "gục",
+          "actor": "thief",
+          "pose": "collapse",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "trời",
+          "actor": "referee",
+          "pose": "clap",
+          "expression": "laugh"
+        }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ông trọng tài trao ngay chiếc cúp vàng kèm cọc tiền mặt lớn gấp đôi số tiền trong vali!",
+      "location": "open_world_dalat_pine_villa",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["ding"],
+      "actors": [
+        {
+          "id": "referee",
+          "x": 0.32,
+          "z": 0.56,
+          "pose": "handOver",
+          "expression": "happy",
+          "facing": "right",
+          "talking": false
+        },
+        {
+          "id": "thief",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "receiveItem",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "gold_trophy",
+          "type": "trophy",
+          "x": 0.50,
+          "z": 0.54,
+          "scale": 0.88,
+          "initialState": "held"
+        },
+        {
+          "id": "prize_cash",
+          "type": "money_pile_3d",
+          "x": 0.50,
+          "z": 0.42,
+          "scale": 0.90,
+          "initialState": "ground"
+        }
+      ],
+      "beats": [
+        {
+          "at": "gấp",
+          "actor": "thief",
+          "pose": "jawDrop",
+          "expression": "starstruck"
+        },
+        {
+          "at": "vali",
+          "actor": "referee",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "events": [
+        {
+          "actor": "referee",
+          "action": "handOver",
+          "target": "gold_trophy",
+          "triggerTarget": "actor:thief",
+          "at": "trao",
+          "contactAt": "cúp",
+          "endAt": "vali",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Viên cảnh sát vừa lết tới, tên trộm trả lại nguyên chiếc vali rồi cười tươi: tôi chỉ mượn cho có động lực chạy thôi!",
+      "location": "open_world_dalat_pine_villa",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "standard",
+      "silenceDrop": true,
+      "quote": "thief",
+      "transition": "cut",
+      "fx": [],
+      "sfx": ["whoosh"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.56,
+          "pose": "handOver",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true
+        },
+        {
+          "id": "officer",
+          "x": 0.68,
+          "z": 0.56,
+          "pose": "receiveItem",
+          "expression": "sleepy",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "returned_case",
+          "type": "briefcase_3d",
+          "x": 0.51,
+          "z": 0.54,
+          "scale": 0.90,
+          "initialState": "held"
+        }
+      ],
+      "beats": [
+        {
+          "at": "trả",
+          "actor": "officer",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        },
+        {
+          "at": "chạy",
+          "actor": "thief",
+          "pose": "laughBelly",
+          "expression": "laugh"
+        }
+      ],
+      "events": [
+        {
+          "actor": "thief",
+          "action": "handOver",
+          "target": "returned_case",
+          "triggerTarget": "actor:officer",
+          "at": "trả",
+          "contactAt": "vali",
+          "endAt": "thôi",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Tới giờ cả thành phố vẫn ngỡ ngàng vì kỷ lục marathon lại thuộc về kẻ tưởng mình đang chạy trốn!",
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "close",
+      "focus": "thief",
+      "camera": "pullOut",
+      "camAngle": "worm",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["confetti"],
+      "sfx": ["success"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.36,
+          "z": 0.56,
+          "pose": "hero",
+          "expression": "cool",
+          "facing": "right",
+          "holding": "trophy",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "facepalm",
+          "expression": "mindBlown",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        {
+          "at": "kỷ",
+          "actor": "thief",
+          "pose": "flex",
+          "expression": "smug"
+        },
+        {
+          "at": "trốn",
+          "actor": "officer",
+          "pose": "slapForehead",
+          "expression": "cry"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

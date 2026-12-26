@@ -56,7 +56,7 @@ import { sceneryOf } from "../../src/location3d/bounds";
 import { planShot, shotView } from "../../src/location3d/stage";
 import { auditTimelineEvents } from "../../src/events/validator";
 import { auditNarrationVisualSync, compileShotVisualSync } from "../../src/events/narrationSync";
-import { auditStoryCraft } from "../../src/events/storyQuality";
+import { auditCinemaAndMotion, auditStoryCraft } from "../../src/events/storyQuality";
 import { loadLibrary } from "../location-lib";
 import { ALL_100_EPISODES, episodeToStory, type ScriptEpisode } from "../script-bank-100";
 import { prepare, slugOf, type Prepared } from "../prepare";
@@ -1472,7 +1472,7 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
             if (typeof a.holdingLabel === "string") {
               a.holdingLabel = localizeInWorldTextToVietnamese(a.holdingLabel);
             }
-            if (typeof a.x === "number") a.x = Math.max(-0.5, Math.min(1.5, a.x));
+            if (typeof a.x === "number") a.x = Math.max(-3.5, Math.min(4.5, a.x));
             if (typeof a.z === "number") a.z = Math.max(0, Math.min(1, a.z));
             return a;
           });
@@ -1751,6 +1751,56 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
         sh.framing = i === shotsOut.length - 1 ? "close" : rhythm[i % rhythm.length];
       });
     }
+
+    // Deterministic auto-repair #7 (v35): zero running-in-place & Ricks Clips multi-angle cinema!
+    for (const sh of shotsOut) {
+      const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
+      const hasStaticEvents = Array.isArray(sh.events) && (sh.events as Array<Record<string, unknown>>).length > 0;
+      const locName = String(sh.location ?? "");
+      const isOpenOutdoor = locName.startsWith("open_world_") && !/(inside|lab|room|office|court|vault|corridor|elevator)/i.test(locName);
+      if (isOpenOutdoor && !hasStaticEvents) {
+        let upgradedSprint = false;
+        for (const a of shActors) {
+          const p = String(a.pose ?? "");
+          if (p !== "run" && p !== "sprintRace") continue;
+          const ax = typeof a.x === "number" ? a.x : 0.5;
+          const mt = typeof a.moveTo === "number" ? a.moveTo : undefined;
+          const hasMoves = Array.isArray(a.moves) && a.moves.length >= 2;
+          if (!hasMoves && (mt === undefined || Math.abs(mt - ax) < 0.55)) {
+            const goLeft = a.facing === "left" || (mt !== undefined && mt < ax);
+            a.x = goLeft ? 1.6 : -1.2;
+            a.moveTo = goLeft ? -1.4 : 1.8;
+            a.facing = goLeft ? "left" : "right";
+            upgradedSprint = true;
+          }
+        }
+        if (upgradedSprint) {
+          sh.camera = "tracking";
+          if (!sh.lens) sh.lens = "wide";
+        }
+      }
+    }
+
+    const usedAngles = new Set(
+      shotsOut
+        .map((sh) => String(sh.camAngle ?? ""))
+        .filter((ang) => ang && ang !== "auto"),
+    );
+    const dramaticUsed = [...usedAngles].filter((ang) => ang !== "eye");
+    if (usedAngles.size < 4 || dramaticUsed.length < 3) {
+      const cinemaPalette: Array<Shot["camAngle"]> = ["worm", "ots", "low", "high", "dutch", "bird", "eye", "low", "ots", "high", "dutch", "worm"];
+      shotsOut.forEach((sh, i) => {
+        const cur = String(sh.camAngle ?? "");
+        if (!cur || cur === "auto" || cur === "eye") {
+          const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
+          if (i === 0 && (sh.framing === "vast" || sh.framing === "wide")) sh.camAngle = "worm";
+          else if (sh.camera === "tracking") sh.camAngle = i % 2 === 0 ? "low" : "bird";
+          else if (shActors.length >= 2 && i % 3 === 1) sh.camAngle = "ots";
+          else if (i === shotsOut.length - 2) sh.camAngle = "dutch";
+          else sh.camAngle = cinemaPalette[i % cinemaPalette.length];
+        }
+      });
+    }
   }
 
   return out;
@@ -1786,7 +1836,7 @@ export function formatValidationError(err: unknown): string {
  */
 export function validateStoryComplete(
   story: Story,
-  opts: { requireAiQuality?: boolean; genre?: Genre; customTopic?: string } = {},
+  opts: { requireAiQuality?: boolean; strictCinema?: boolean; genre?: Genre; customTopic?: string } = {},
 ): { ok: true } | { ok: false; report: string } {
   const errors: string[] = [];
   const lib = getLibrary();
@@ -1942,6 +1992,10 @@ export function validateStoryComplete(
     for (const se of syncErrs) errors.push(`[v34:narration-sync:${se.code}] ${se.message}`);
     const craftErrs = auditStoryCraft(story, { allowTopicText: opts.customTopic }).filter((x) => x.severity === "error");
     for (const ce of craftErrs) errors.push(`[v34:story-craft:${ce.code}] ${ce.message}`);
+    if (opts.strictCinema) {
+      const cinemaErrs = auditCinemaAndMotion(story).filter((x) => x.severity === "error");
+      for (const ci of cinemaErrs) errors.push(`[v35:cinema:${ci.code}] ${ci.message}`);
+    }
     if ((board.facts.offscreenProps ?? 0) > 0) {
       errors.push(
         `[v32:offscreen-props] Có ${board.facts.offscreenProps} đạo cụ bị cắt/ra ngoài khung hình dọc 9:16! Hãy đặt prop sát gần nhân vật (|prop.x - actor.x| <= 0.26) hoặc đổi framing sang medium/full.`,
@@ -2213,38 +2267,45 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình **46–58 giây (TỐI THIỂU 45 GIÂY)** cực cuốn, mạch truyện rõ ràng dễ hiểu đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v34 (phong cách nhân vật 2D sắc nét trong thế giới 3D điện ảnh có ánh sáng đèn thật & bóng tím chàm, giọng kể hài hước duyên dáng kiểu Ricks Clips Việt Nam, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v35 (phong cách Ricks Clips: nhân vật 2D sắc nét trong thế giới 3D KHỔNG LỒ 200m đầy đủ góc quay điện ảnh worm/low/high/bird/ots/dutch & cảnh chạy tracking lướt qua thành phố thật, giọng kể hài hước cuốn hút không bao giờ nhàm chán, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
 Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **195–240 từ tiếng Việt**).
 ${topicDirective}
 ${genreBrief[genre]}
 ${evolutionSection}
 
-LUẬT KỂ CHUYỆN TRIỆU VIEW v34 (QUAN TRỌNG NHẤT — VI PHẠM SẼ BỊ LOẠI NGAY LẬP TỨC!):
+LUẬT KỂ CHUYỆN & ĐIỆN ẢNH TRIỆU VIEW v35 (QUAN TRỌNG NHẤT — VI PHẠM SẼ BỊ LOẠI NGAY LẬP TỨC!):
 1. TUYỆT ĐỐI KHÔNG ĐỌC TÊN RIÊNG LẶP ĐI LẶP LẠI (CẤM "Minh... Mai... Minh... Cụ Hòa..."):
    - Khán giả cực kỳ ngán kiểu kể chuyện máy móc cứ lặp đi lặp lại tên riêng từng câu!
    - HÃY đặt tên nhân vật trong \`cast\` bằng **VAI TRÒ / NGHỀ NGHIỆP / BIỆT DANH SINH ĐỘNG**:
-     VD: \`"thief": {"name": "Tên trộm", ...}\`, \`"blacksmith": {"name": "Lão thợ rèn", ...}\`, \`"shipper": {"name": "Anh shipper", ...}\`, \`"boss": {"name": "Ông chủ khó tính", ...}\`, \`"guard": {"name": "Tay bảo vệ", ...}\`!
-   - Trong lời kể \`"say"\`, gọi nhân vật tự nhiên, linh hoạt và giàu tính hài hước như người thật kể chuyện: **"một tên trộm khét tiếng"**, **"lão thợ rèn"**, **"thanh niên này"**, **"hắn"**, **"gã"**, **"lão"**, **"anh chàng"**, **"ông khách"**, **"cô thu ngân"**, **"tay bảo vệ"** — tuyệt đối không lặp tên riêng quá 1–2 lần cả video!
-2. HÀI HƯỚC, THÔNG MINH & TUYỆT ĐỐI CẤM MÔ-TÍP CŨ NHÀM CHÁN:
+     VD: \`"thief": {"name": "Tên trộm", ...}\`, \`"officer": {"name": "Viên cảnh sát", ...}\`, \`"referee": {"name": "Ông trọng tài", ...}\`, \`"blacksmith": {"name": "Lão thợ rèn", ...}\`, \`"shipper": {"name": "Anh shipper", ...}\`!
+   - Trong lời kể \`"say"\`, gọi nhân vật tự nhiên, linh hoạt và giàu tính hài hước như người thật kể chuyện: **"một tên trộm khét tiếng"**, **"viên cảnh sát"**, **"thanh niên này"**, **"hắn"**, **"gã"**, **"lão"**, **"ông trọng tài"**, **"tay bảo vệ"** — tuyệt đối không lặp tên riêng!
+2. KỊCH BẢN PHẢI CỰC CUỐN, LEO THANG KỊCH TÍNH/HÀI HƯỚC & CẤM ĐẠO LÝ SÁCH GIÁO KHOA:
    - **CẤM TUYỆT ĐỐI** các mô-típ đã lặp lại gây chán:
      * ❌ Cấm *"trao chìa khóa vàng / trao chìa khóa tiệm"*
      * ❌ Cấm *"tờ giấy ghi tuyệt đối cấm chạm/bấm nút đỏ/thổi đèn -> cuối cùng nhận thưởng 10 tỷ/10 triệu vì làm đúng luật"*
      * ❌ Cấm *"cụ già giả vờ thử lòng rồi tặng cả gia tài"*
      * ❌ Cấm *"hóa ra là rạp thực tế ảo / diễn viên đóng kịch / trò chơi khăm nhận tiền"*
-   - HÃY kể những câu chuyện **HÀI HƯỚC, LẬT KÈO THÔNG MINH, NHÂN QUẢ BẤT NGỜ** (tên trộm tự chui vào bẫy, lão thợ rèn dạy kẻ hống hách bài học nhớ đời, khách hàng lầy lội gặp đúng chủ quán cao tay, mẹo lách luật có thật cười ra nước mắt, thanh niên láu cá gậy ông đập lưng ông!).
-3. CÔNG THỨC GIỮ CHÂN 0–3 GIÂY & CÚ LẬT ĐẮT GIÁ:
-   - HỒI 1 — SCROLL-STOPPER HOOK (Cảnh S00: <= 16 từ, vào thẳng tình huống tréo ngoe / hành động hài ngay giây 0!). TUYỆT ĐỐI CẤM mở bài sách giáo khoa ("Tưởng tượng...", "Xin chào...", "Hôm nay...").
-   - HỒI 2 — LEO THANG HÀI HƯỚC & ĐẠO CỤ CÓ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 30).join(", ")}) — KHÔNG bịa thú vật/đồ vật không có model! Dùng **3–4 bối cảnh 3D gắn kết chặt**.
-   - HỒI 3 — CAO TRÀO BẤT NGỜ (Cảnh S08–S10): Mọi chi tiết tạo cú twist phải gài sẵn từ hồi 1–2 (Chekhov's Gun!).
-   - HỒI 4 — IM LẶNG 0.72s & CÚ LẬT CƯỜI BỂ BỤNG (Cảnh S11–S14): Đặt \`"silenceDrop": true\` và \`"framing": "close"\` ngay cú twist cuối! CẤM kết cụt và CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
-4. THAO TÁC VẬT THỂ THẬT 100% TRÊN MÀN HÌNH (HẾT LỖI "BẬT ĐÈN TẮT ĐÈN KHÔNG CÓ"!):
-   - Lời kể nói **tắt đèn / thổi tắt đèn** -> BẮT BUỘC đặt \`"initialState": "on"\` trên \`magic_lantern_3d\`/\`lamp\`/\`lantern\` + event \`"action": "toggleLight"\`, \`"triggerState": "off"\` để đèn TẮT TỐI THẬT + bốc khói ngay trên khung hình!
-   - Lời kể nói **bật đèn / thắp sáng đèn** -> BẮT BUỘC đặt \`"initialState": "off"\` + event \`"action": "toggleLight"\`, \`"triggerState": "on"\` để đèn BẬT SÁNG RỰC THẬT trên khung hình!
-   - Lời kể nói **rương khóa kín / đóng kín** -> BẮT BUỘC đặt \`"initialState": "closed"\` trên \`treasure_chest_3d\`/\`iron_chest_3d\` (để nắp đóng chặt có ổ khóa vàng!).
-   - Lời kể nói **bật mở rương / mở két sắt** -> BẮT BUỘC đặt \`"initialState": "closed"\` + event \`"action": "openDoor"\` để nắp/cửa XOAY MỞ THẬT trên khung hình!
-   - Lời kể nói **bấm nút** -> BẮT BUỘC dùng \`mystery_button_3d\` + event \`"action": "pressButton"\`!
-   - Lời kể đọc chữ trên **mảnh giấy / hóa đơn / bảng cảnh báo** -> BẮT BUỘC có \`insert: {"type":"document",...}\` hoặc đạo cụ \`paper\` có \`label\` tiếng Việt!
-5. GIỌNG ĐỌC & ÂM THANH KHỚP 1:1:
+     * ❌ Cấm kết kiểu đạo lý nhạt nhẽo (*"Từ hôm đó cả phố hết sạch trộm cắp..."*, *"Bài học rút ra là..."*)!
+   - HÃY viết cốt truyện **ĐỈNH CAO KIỂU RICKS CLIPS**: tình huống dở khóc dở cười leo thang không ngừng (truy đuổi điên rồ, phi vụ lách luật thiên tài, hiểu lầm dây chuyền cực hài, phản đòn cười chảy nước mắt) và kết bằng **CÚ TWIST / CÂU THOẠI CHỐT SẮC LẸM** khiến người xem muốn tua lại xem ngay!
+3. ĐẦY ĐỦ GÓC QUAY ĐIỆN ẢNH KIỂU RICKS CLIPS (CẤM QUAY MỘT GÓC PHẲNG "eye" SUỐT VIDEO!):
+   - BẮT BUỘC thay đổi \`camAngle\` linh hoạt **ít nhất 5 góc máy khác nhau** trong video:
+     * \`"worm"\` (-15° góc thấp sát đất ngước lên khoe tòa nhà/núi khổng lồ, đi kèm \`lens: "ultraWide"\`)
+     * \`"low"\` (-9° góc anh hùng/rượt đuổi cực ngầu)
+     * \`"high"\` (+25° góc cao trên cần cẩu khoe toàn cảnh phố/vịnh rộng lớn)
+     * \`"bird"\` (+41° góc từ trên trời nhìn xuống cảnh truy đuổi kịch tính)
+     * \`"ots"\` (góc xiên 3/4 qua vai đối mặt/đối thoại sâu 3D)
+     * \`"dutch"\` (góc nghiêng ±8.5° khi sốc, hỗn loạn hoặc cao trào)
+     * \`"eye"\` (góc ngang tầm mắt cận mặt phản ứng punchline)
+   - Kèm \`lens\` đa dạng (\`"ultraWide"\` cho cảnh \`vast\`/khoe thế giới rộng, \`"wide"\` cho cảnh rượt đuổi, \`"portrait"\`/\`"telephoto"\` cho cảnh cận mặt twist!).
+4. CẢNH CHẠY PHẢI CHẠY THẬT QUA THẾ GIỚI 3D (CẤM DẶM CHÂN TẠI CHỖ!):
+   - Khi nhân vật CHẠY (\`pose: "run"\` hoặc \`"sprintRace"\`): **TUYỆT ĐỐI KHÔNG** để \`moveTo\` đứng yên hay dịch 0.05m!
+   - BẮT BUỘC cho nhân vật chạy **12–18 mét thật** trên đại lộ/bến tàu/sân thượng rộng (VD: \`"x": -1.5, "moveTo": 2.1, "facing": "right"\`) kết hợp \`"camera": "tracking"\` + \`"lens": "wide"\` (hoặc \`"ultraWide"\`) để máy quay lia đuổi theo sát sườn nhân vật trong khi nhà cửa, đèn lồng, cây cối, núi non lướt vùn vụt phía sau!
+5. CÔNG THỨC GIỮ CHÂN 0–3 GIÂY & THAO TÁC VẬT THỂ THẬT 100%:
+   - HỒI 1 — SCROLL-STOPPER HOOK (Cảnh S00: <= 16 từ, \`framing: "vast"\` hoặc \`"wide"\` + \`camAngle: "worm"\` khoe ngay thế giới khổng lồ và tình huống sốc ngay giây 0!). CẤM mở bài sách giáo khoa ("Tưởng tượng...", "Xin chào...", "Hôm nay...").
+   - HỒI 2 — LEO THANG & ĐẠO CỤ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 30).join(", ")}) — Dùng **3–4 bối cảnh 3D rộng lớn gắn kết chặt**.
+   - HỒI 3–4 — CAO TRÀO, IM LẶNG 0.72s & CÚ LẬT CƯỜI BỂ BỤNG (Cảnh S08–S14): Đặt \`"silenceDrop": true\` ngay trước cú chốt! CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
+   - Tắt/bật đèn thật dùng \`"action": "toggleLight"\` (\`"triggerState": "off"|"on"\`); mở rương/két thật dùng \`"initialState": "closed"\` + \`"action": "openDoor"\`; bấm nút dùng \`"action": "pressButton"\`; đọc giấy tờ dùng \`insert: {"type":"document",...}\` tiếng Việt!
+6. GIỌNG ĐỌC & ÂM THANH KHỚP 1:1:
    - GIỮ 100% GIỌNG **"Ngọc Huyền" với \`"rate": "+0%"\`** (KHÔNG đặt \`voiceOverride\`!).
    - CHỈ đặt 1–2 \`sfx\` đúng hành động mỗi cảnh (CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!).
 - 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): 3 tiêu đề tiếng Việt gây tò mò/hài hước <= 60 ký tự (KHÔNG nhồi hashtag!).
@@ -2253,7 +2314,7 @@ LUẬT KỂ CHUYỆN TRIỆU VIEW v34 (QUAN TRỌNG NHẤT — VI PHẠM SẼ B�
 LUẬT KỸ THUẬT & CHẤT LƯỢNG BẮT BUỘC:
 1. CHỐNG LẶP CHỦ ĐỀ & 100% TIẾNG VIỆT TRONG VIDEO:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
-   - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, insert PHẢI viết tiếng Việt có dấu (VD: "GỬI TÊN TRỘM", "HÓA ĐƠN", "TUYỆT MẬT", "LỐI RA"). CẤM chữ tiếng Anh!
+   - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, insert PHẢI viết tiếng Việt có dấu (VD: "VỀ ĐÍCH", "SỐ 099", "HÓA ĐƠN", "TUYỆT MẬT"). CẤM chữ tiếng Anh!
    - CẤM lặp lại bất kỳ tiêu đề/chủ đề cũ nào sau đây:
 ${recentList}
 2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
@@ -2268,15 +2329,15 @@ ${recentList}
      * Trang phục (outfit): ${JSON.stringify(OUTFITS)} (nổi bật: "stripedTee", "cardigan", "aoDai", "aoBaBa", "streetHoodie", "chefApron", "policeVn", "zipJacket", "trenchCoat", "royalRobe")
      * Kính mắt (glasses): ["none", "round", "square", "sunglasses", "sportShades", "heartShades", "monocle"]
      Ví dụ tạo hình vai diễn sinh động:
-     {"thief":{"name":"Tên trộm","color":"#1e293b","accentColor":"#ef4444","outfit":"streetHoodie","hair":"wolfCut","hairColor":"#241b16","hat":"none","glasses":"sportShades","build":"normal"},
-      "blacksmith":{"name":"Lão thợ rèn","color":"#7c2d12","accentColor":"#eab308","outfit":"chefApron","hair":"baldSide","hairColor":"#d1d5db","hat":"none","mustache":true,"beard":true,"glasses":"none","build":"big"},
-      "guard":{"name":"Tay bảo vệ","color":"#1d4ed8","accentColor":"#facc15","outfit":"policeVn","hair":"short","hairColor":"#18181b","hat":"cap","glasses":"none","build":"normal"}}
+     {"thief":{"name":"Tên trộm","color":"#dc2626","accentColor":"#facc15","outfit":"streetHoodie","hair":"wolfCut","hairColor":"#241b16","hat":"none","glasses":"sportShades","build":"normal"},
+      "officer":{"name":"Viên cảnh sát","color":"#1d4ed8","accentColor":"#facc15","outfit":"policeVn","hair":"short","hairColor":"#18181b","hat":"cap","mustache":true,"glasses":"none","build":"big"},
+      "referee":{"name":"Ông trọng tài","color":"#111827","accentColor":"#f8fafc","outfit":"stripedTee","hair":"baldSide","hairColor":"#d1d5db","hat":"none","glasses":"round","build":"normal"}}
    - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!).
    - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"); lúc giọng kể đọc thì đặt "talking": false!
    - Trong khung dọc 9:16, đặt đạo cụ tương tác SÁT CẠNH nhân vật (|prop.x - actor.x| = 0.20..0.28) và nhân vật PHẢI quay mặt (facing) về phía đạo cụ!
    - Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats (1 hành động + 1 phản ứng) để không ai đứng đơ như tượng!
    - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression", và ít nhất 3–4 sự kiện thật trong "events" (không dùng event "walk" đứng yên tại chỗ!).
-4. CẤU TRÚC JSON BEANMEN v34 CHUẨN 100%:
+4. CẤU TRÚC JSON BEANMEN v35 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
    - "title": tiêu đề tiếng Việt hài hước/gây tò mò <= 60 ký tự.
    - "titleVariants": mảng 3 phương án tiêu đề <= 60 ký tự.
@@ -2300,10 +2361,10 @@ ${recentList}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
    - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Đặt prop gần nhân vật trong khoảng 0.20..0.28 theo trục x (hoặc khác z >= 0.14).
-   - Đặt actors[].x trong 0.28..0.72 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x!
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "tám mươi ký", "tầng tám mươi tám", "mười phút") để khớp 100% mốc từ TTS!
+   - Đặt actors[].x trong 0.28..0.72 cho cảnh đứng/đối thoại (hoặc -2.0..2.5 + moveTo cho cảnh chạy tracking đường dài!) và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x!
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "tám mươi tám", "mười cây số", "hai lần") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh cuối PHẢI kết trọn câu có cú lật hài hước/thông minh rõ ràng, KHÔNG spoken CTA! Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm.
+   - Cảnh cuối PHẢI kết trọn câu có cú lật hài hước/thông minh rõ ràng, KHÔNG spoken CTA và KHÔNG đạo lý sáo rỗng! Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm.
 
 VÍ DỤ 1 SHOT MẪU ĐẸP, HÀI HƯỚC & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
@@ -3166,7 +3227,7 @@ async function generateVerifiedStory(
           continue;
         }
         const cleaned = sanitizeStoryForCleanShort(parsed);
-        const audit = validateStoryComplete(cleaned, { requireAiQuality: true, genre, customTopic });
+        const audit = validateStoryComplete(cleaned, { requireAiQuality: true, strictCinema: true, genre, customTopic });
         if (audit.ok) {
           fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
           fs.writeFileSync(outStoryPath, JSON.stringify(cleaned, null, 2) + "\n", "utf8");

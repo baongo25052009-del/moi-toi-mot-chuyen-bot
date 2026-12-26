@@ -11,6 +11,7 @@ import { H, INSERT_SHARE, SAFE, SIGN_LIFT, W, clamp, ease, easeOut, hashStr, ler
 export { INSERT_SHARE };
 import type { Character, ResolvedShot } from "../schema";
 import { resolveActors, type ActorState } from "../scene/actorState";
+import { actorMoveAt } from "../scene/propMoves";
 import { circleInFrame, pointsInFrame } from "../scene/readability";
 import { headCircleFromState, createPoleAimSampler } from "./rigGeometry";
 import { partInstances, resolvePart, surfaceOf } from "./targets";
@@ -246,19 +247,67 @@ const actorEventPos = (shot: EventShotLike, a: ResolvedShot["actors"][number], f
   return { dx, dz };
 };
 
-/** Where an actor stands (story x) at a frame of its shot: includes walk-in, moveTo, walk-out, and v16 causal events. */
+/** Where an actor stands (story x) at a frame of its shot: includes moves[], walk-in, moveTo (with sprint cruise), walk-out, and v16 causal events. */
 export const actorXAt = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): number => {
-  // moveDelay (E22 v4): the walk to moveTo starts this many seconds into the shot, not at frame 0
-  const delayF = (a.moveDelay ?? 0) * 30;
-  let x = a.moveTo !== undefined ? lerp(a.x, a.moveTo, ease(clamp((frame - delayF) / Math.max(1, shot.duration - delayF)))) : a.x;
+  let x = a.x;
+  if (a.moves && a.moves.length > 0) {
+    const mv = actorMoveAt(a.moves, { x: a.x, y: 0, z: a.z, rotate: a.rotate ?? 0, facing: a.facing }, frame / 30);
+    x = mv.x;
+  } else if (a.moveTo !== undefined) {
+    // moveDelay (E22 v4): the walk to moveTo starts this many seconds into the shot, not at frame 0
+    const delayF = (a.moveDelay ?? 0) * 30;
+    const q = clamp((frame - delayF) / Math.max(1, shot.duration - delayF));
+    const isSprintMove = (a.pose === "run" || a.pose === "sprintRace") && Math.abs(a.moveTo - a.x) >= 0.45;
+    let progress: number;
+    if (isSprintMove) {
+      const ramp = 0.12;
+      if (q <= 0) progress = 0;
+      else if (q >= 1) progress = 1;
+      else if (q < ramp) { const u = q / ramp; progress = (0.5 * u * u * ramp) / (1 - ramp); }
+      else if (q > 1 - ramp) { const u = (1 - q) / ramp; progress = 1 - (0.5 * u * u * ramp) / (1 - ramp); }
+      else progress = (q - 0.5 * ramp) / (1 - ramp);
+    } else {
+      progress = ease(q);
+    }
+    x = lerp(a.x, a.moveTo, progress);
+  }
   if (a.enter === "left" || a.enter === "right") x = lerp(a.enter === "left" ? -0.35 : 1.35, x, easeOut(clamp(frame / 16)));
   if ((a.exit === "left" || a.exit === "right") && frame > shot.duration - 16) { const q = clamp((frame - (shot.duration - 16)) / 16); x = lerp(x, a.exit === "left" ? -0.4 : 1.4, q * q); }
   return x + actorEventPos(shot, a, frame).dx;
 };
 
-/** Where an actor stands (story z) at a frame of its shot: includes base z plus any causal event depth shift. */
-export const actorZAt = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): number =>
-  clamp(a.z + actorEventPos(shot, a, frame).dz, 0, 1);
+/** Where an actor stands (story z) at a frame of its shot: includes moves[], base z, plus any causal event depth shift. */
+export const actorZAt = (shot: EventShotLike, a: ResolvedShot["actors"][number], frame: number): number => {
+  let z = a.z;
+  if (a.moves && a.moves.length > 0) {
+    const mv = actorMoveAt(a.moves, { x: a.x, y: 0, z: a.z, rotate: a.rotate ?? 0, facing: a.facing }, frame / 30);
+    z = mv.z;
+  }
+  return clamp(z + actorEventPos(shot, a, frame).dz, 0, 1);
+};
+
+/**
+ * v35 True Cinematic Tracking Dolly: shared between planShot() and shotView().
+ * Follows the moving focus actor smoothly along stage right & depth (up to 88% of displacement)
+ * so runners can tear 10-20 metres across vast 3D worlds with full parallax while staying cleanly framed!
+ */
+export const trackingDeltaFor = (shot: ResolvedShot, frame: number): { dxM: number; dzM: number } => {
+  if (shot.camera !== "tracking") return { dxM: 0, dzM: 0 };
+  const focusActor = shot.actors.find((a) => a.id === shot.focus) ?? shot.actors[0];
+  if (!focusActor) return { dxM: 0, dzM: 0 };
+  const endF = Math.max(0, shot.duration - 1);
+  const x0 = actorXAt(shot, focusActor, 0), x1 = actorXAt(shot, focusActor, endF);
+  const z0 = actorZAt(shot, focusActor, 0), z1 = actorZAt(shot, focusActor, endF);
+  const spanX = Math.abs(x1 - x0), spanZ = Math.abs(z1 - z0);
+  if (spanX <= 0.02 && spanZ <= 0.02) return { dxM: 0, dzM: 0 };
+  const midX = (x0 + x1) * 0.5, midZ = (z0 + z1) * 0.5;
+  const curX = actorXAt(shot, focusActor, frame), curZ = actorZAt(shot, focusActor, frame);
+  const gain = spanX >= 0.55 || spanZ >= 0.35 ? 0.88 : 0.72;
+  return {
+    dxM: (curX - midX) * STAGE_W * gain,
+    dzM: (curZ - midZ) * STAGE_D * gain,
+  };
+};
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const mixComp = (a: Comp, b: Comp, t: number): Comp => ({
@@ -398,7 +447,7 @@ const targetOf = (shot: ResolvedShot, axes: Axes, framing: Framing, who: string 
       x = lerp(x, (Math.min(...xs) + Math.max(...xs)) / 2, 0.78);
     }
   }
-  if (framing === "wide" || framing === "vast") x = lerp(0.5, x, 0.35);
+  if ((framing === "wide" || framing === "vast") && shot.camera !== "tracking") x = lerp(0.5, x, 0.35);
   return make(x, z, aim, lying);
 };
 
@@ -431,7 +480,7 @@ const DRIFT: Record<ResolvedShot["camera"], [number, number, number]> = {
   craneDown: [11, -19, -0.16],
   dollyZoom: [5, 0.6, 0.38],
   flyThrough: [6, -1.8, -0.36],
-  tracking: [20, 0.8, -0.05],
+  tracking: [10, 0.8, -0.04],
 };
 
 const PLANS = new Map<string, Plan>();
@@ -476,22 +525,28 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   const insertShare = shot.insert && shot.insert.type !== "none" ? INSERT_SHARE : 0;
   const cap = sizeCap(shot.actors.length, insertShare, format);
   const fi = LADDER.indexOf(shot.framing as Framing);
-  const hasExplicitAngle = !!(shot.camAngle && shot.camAngle !== "auto");
-  const azMax = scenery.indoor ? 26 : (hasExplicitAngle ? 44 : 40);
-  const elMin = hasExplicitAngle ? -10 : (scenery.indoor ? -9 : -7);
-  const elMax = scenery.indoor ? (hasExplicitAngle ? 20 : 17) : (hasExplicitAngle ? 35 : 34);
+  const explicitCamAngle = shot.camAngle && shot.camAngle !== "auto" ? shot.camAngle : undefined;
+  const hasExplicitAngle = !!explicitCamAngle;
+  // v35 Ricks Clips full cinematic angle envelope: true worm (-16°), heroic low (-9°), high (+25°), bird (+41°), dramatic OTS (±36..56°)
+  const azMax = scenery.indoor
+    ? (explicitCamAngle === "ots" ? 38 : 28)
+    : (explicitCamAngle === "ots" ? 56 : hasExplicitAngle ? 50 : 40);
+  const elMin = hasExplicitAngle ? (scenery.indoor ? -12 : -17) : (scenery.indoor ? -9 : -7);
+  const elMax = scenery.indoor ? (hasExplicitAngle ? 24 : 17) : (hasExplicitAngle ? 44 : 34);
   // (with lettering about, the heights are tried in finer steps: a sign straight behind the cast is whole only from a narrow band of heights,
   //  where it stands clear above the heads and not yet in the top of the frame)
   const lettered = scenery.signs.length > 0 || shot.props.some((q) => q.label);
   const elGrid = hasExplicitAngle
-    ? (scenery.indoor ? [-10, -5, 1, 7, 13, 19] : [-10, -6, -2, 3, 8, 14, 20, 27, 34])
+    ? (scenery.indoor ? [-12, -7, -2, 3, 9, 16, 23] : [-16, -11, -7, -2, 3, 9, 16, 25, 33, 41])
     : (scenery.indoor ? [-9, -3, 2, 7, 12, 17] : lettered ? [-7, -2, 3, 8, 14, 17, 20, 23, 27, 34] : [-7, -2, 3, 8, 14, 20, 27, 34]);
   const azGrid: number[] = [];
   /** How much stricter than the check the planner is: enough for the hand-held wobble, and for the shake of an impact when the shot has one. */
-  const SL = shot.fx.includes("shake") || shot.camShake === "impact" || shot.camShake === "earthquake" || shot.beatsResolved.some((b) => b.fx === "shake" || b.fx === "explosion" || b.shake === "impact" || b.shake === "earthquake" || b.sfx === "boom" || b.sfx === "impact" || b.sfx === "crash") ? SLACK : SLACK_CALM;
+  const SL = shot.fx.includes("shake") || shot.camShake === "impact" || shot.camShake === "earthquake" || shot.camShake === "run" || shot.camShake === "handheld" || shot.beatsResolved.some((b) => b.fx === "shake" || b.fx === "explosion" || b.shake === "impact" || b.shake === "earthquake" || b.sfx === "boom" || b.sfx === "impact" || b.sfx === "crash") ? SLACK : SLACK_CALM;
   for (let a = -azMax; a <= azMax + 0.1; a += scenery.indoor ? 6.5 : 5) azGrid.push(a);
   // the last resort looks from further round and from higher up than a camera normally goes
-  const azWide: number[] = [], elWide = scenery.indoor ? [-9, 2, 12, 22] : [-7, 3, 14, 27, 40, 52];
+  const azWide: number[] = [], elWide = scenery.indoor
+    ? (hasExplicitAngle ? [-11, 2, 12, 23] : [-9, 2, 12, 22])
+    : (hasExplicitAngle ? [-14, -7, 3, 14, 27, 40, 52] : [-7, 3, 14, 27, 40, 52]);
   for (let a = -(scenery.indoor ? 44 : 68); a <= (scenery.indoor ? 44 : 68) + 0.1; a += scenery.indoor ? 11 : 8.5) azWide.push(a);
   const others = shot.actors.filter((a) => a.id !== (shot.focus ?? shot.actors[0]?.id)).map((a) => a.id);
   const [driftAz, driftEl, driftDist] = DRIFT[shot.camera] ?? DRIFT.drift;
@@ -712,8 +767,13 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       return "in";
     });
   };
-  const viewOf = (c: Comp): View => {
-    const eye = eyeOf(c, axes), look = lookOf(c, tan);
+  const viewOf = (c: Comp, frame?: number): View => {
+    const rawEye = eyeOf(c, axes), rawLook = lookOf(c, tan);
+    const tr = frame !== undefined ? trackingDeltaFor(shot, frame) : { dxM: 0, dzM: 0 };
+    const ox = axes.right[0] * tr.dxM + axes.back[0] * tr.dzM;
+    const oz = axes.right[2] * tr.dxM + axes.back[2] * tr.dzM;
+    const eye: V3 = [rawEye[0] + ox, rawEye[1], rawEye[2] + oz];
+    const look: V3 = [rawLook[0] + ox, rawLook[1], rawLook[2] + oz];
     if (shot.camOffset === "leftThird" || shot.camOffset === "rightThird") {
       const visH = 2 * tan * c.dist, visW = (visH * FW) / FH;
       const shift = shot.camOffset === "leftThird" ? 0.11 * visW : -0.11 * visW;
@@ -751,10 +811,11 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   const hasEventMotion = (shot.eventsResolved ?? []).some((ev) =>
     ev.action === "walk" || ev.action === "step" || ev.action === "pressButton" || ev.action === "openDoor" || ev.action === "closeDoor" || ev.action === "pickUp" || ev.action === "pullCollar" || ev.action === "pull",
   );
-  const still = !hasEventMotion && shot.camera !== "crashZoom" && shot.actors.every((a) => a.moveTo === undefined && a.enter === "none" && a.exit === "none") && !shot.beatsResolved.some((b) => b.zoom || b.pose);
+  const still = !hasEventMotion && shot.camera !== "crashZoom" && shot.actors.every((a) => a.moveTo === undefined && !(a.moves && a.moves.length) && a.enter === "none" && a.exit === "none") && !shot.beatsResolved.some((b) => b.zoom || b.pose);
   const spanOf = (f0: number, f1: number): number[] => {
     if (still) return [f0];
     const frames = [f0, Math.floor((f0 + f1) / 2), f1 - 1];
+    if (shot.camera === "tracking") for (let f = f0 + 6; f < f1 - 1; f += 6) frames.push(f);
     if (shot.camera === "crashZoom" && f0 < 9) for (let f = f0 + 1; f < Math.min(f1, 10); f++) frames.push(f); // the crash zoom starts wide: every frame of it counts
     for (const b of shot.beatsResolved) if (b.zoom && b.frame >= f0 && b.frame < f1) frames.push(Math.min(f1 - 1, b.frame + 2), Math.min(f1 - 1, b.frame + 4), Math.min(f1 - 1, b.frame + 7));
     if (shot.actors.some((a) => a.enter !== "none") && f0 < 17 && f1 > 17) frames.push(17); // the first frame after a walk-in
@@ -767,8 +828,16 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
    */
   const faults = (c: Comp, frames: number[]): { signs: SignState[]; cut: number; crowd: number; world: number } => {
     const all: SignState[][] = []; let cut = 0, crowd = 0, world = 1;
+    const leadActor = shot.camera === "tracking" ? (shot.actors.find((a) => a.id === shot.focus) ?? shot.actors[0]) : undefined;
     for (const f of frames) {
-      const v = viewOf(dress(shot, c, f));
+      const v = viewOf(dress(shot, c, f), f);
+      if (leadActor) {
+        if (v.from[1] < scenery.floorFor(v.from[0], v.from[2]) - 0.02) cut++;
+        else {
+          const leadPos = worldOf(axes, actorXAt(shot, leadActor, f), actorZAt(shot, leadActor, f), 1.05);
+          if (scenery.reach(leadPos, v.from) < 0.999) cut++;
+        }
+      }
       world = Math.min(world, worldFrom(v, f));
       if (signs.length) {
         const seen = survey(v, f, SL);
@@ -777,7 +846,10 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
         for (let i = 0; i < signs.length; i++) for (let j = i + 1; j < signs.length; j++) if (seen.states[i] === "safe" && seen.states[j] === "safe" && touches(seen.boxes[i]!, seen.boxes[j]!, 46)) pairs++;
         crowd = Math.max(crowd, pairs);
       }
-      cut = Math.max(cut, beans(v, f, SL).filter((b) => b === "cut").length);
+      const bStates = beans(v, f, SL);
+      const leadIdx = leadActor ? shot.actors.indexOf(leadActor) : -1;
+      const leadLost = leadIdx >= 0 && bStates[leadIdx] === "out" ? 1 : 0;
+      cut = Math.max(cut, bStates.filter((b) => b === "cut").length + leadLost);
     }
     // a picture in which the world keeps too little of the frame counts like a cut bean: it breaks a floor gate (gate 6)
     return { signs: signs.map((_, i) => all.map((st) => st[i]).find(badSign) ?? (all.every((st) => st[i] === "safe") ? "safe" : "out")), cut: cut + (world < WORLD_PLAN ? 1 : 0), crowd, world };
@@ -884,13 +956,13 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const heights = scenery.indoor ? (tight ? [-3, 0, 3] : [0, 2, 5]) : framing === "vast" ? [5, 8, 11] : tight ? [-5, -1, 2, 5] : [1, 4, 7, 10];
     const autoEl = heights[Math.floor(rand(seed * 53 + k * 3.1) * heights.length) % heights.length];
     const camAngle = shot.camAngle && shot.camAngle !== "auto" ? shot.camAngle : undefined;
-    const wantEl = camAngle === "worm" ? -10
-      : camAngle === "low" ? -6
+    const wantEl = camAngle === "worm" ? (scenery.indoor ? -11 : -15)
+      : camAngle === "low" ? (scenery.indoor ? -7 : -9)
       : camAngle === "eye" ? 2
       : camAngle === "pov" ? 1
-      : camAngle === "ots" ? 3
-      : camAngle === "high" ? (scenery.indoor ? 15 : 21)
-      : camAngle === "bird" ? (scenery.indoor ? 19 : 33)
+      : camAngle === "ots" ? 4
+      : camAngle === "high" ? (scenery.indoor ? 17 : 25)
+      : camAngle === "bird" ? (scenery.indoor ? 23 : 41)
       : autoEl;
     // For OTS (Over-The-Shoulder), prefer an oblique 3/4 side angle on the side of the non-focus actor
     const otsSign = (() => {
@@ -924,7 +996,16 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
         dist: far, lift: liftTo ?? liftAt(here), lead: false, off: Math.abs(Math.log(far / dist)) + 0.15,
       };
     };
-    const beanPts = shot.actors.map((a) => ({ p: worldOf(axes, actorXAt(shot, a, mid), a.z), half: 0.5, top: HEIGHT * 1.2 }));
+    const endF = Math.max(0, shot.duration - 1);
+    const beanPts = shot.actors.map((a) => ({
+      p: worldOf(
+        axes,
+        shot.camera === "tracking" ? (actorXAt(shot, a, 0) + actorXAt(shot, a, endF)) * 0.5 : actorXAt(shot, a, mid),
+        shot.camera === "tracking" ? (actorZAt(shot, a, 0) + actorZAt(shot, a, endF)) * 0.5 : actorZAt(shot, a, mid),
+      ),
+      half: 0.5,
+      top: HEIGHT * 1.2,
+    }));
     const focalProps = (!shot.aim && !who && framing !== "vast")
       ? shot.props
           .map((q, pi) => ({ q, pi, b: propBoundsWorld(pi) }))
@@ -968,19 +1049,23 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
         // centre that must be whole in the picture — not a hypothetical bean
         // standing under the window, whose feet would sit below the frame
         // whenever the camera looks up at the glass (E22 #13).
-        const q = proj(viewOf(c))(target.chest);
+        const q = proj(viewOf(c, mid))(target.chest);
         return q.depth > 0.3 && q.x > 100 && q.x < FW - 100 && q.y > 100 && q.y < FH - 100;
       }
-      const q = proj(viewOf(c))(target.ground), top = q.y - UNITS * 1.15 * q.s;
+      const leadActor = shot.actors.find((a) => a.id === aimedId) ?? shot.actors[0];
+      const leadGround = shot.camera === "tracking" && leadActor
+        ? worldOf(axes, actorXAt(shot, leadActor, mid), actorZAt(shot, leadActor, mid))
+        : target.ground;
+      const q = proj(viewOf(c, mid))(leadGround), top = q.y - UNITS * 1.15 * q.s;
       return q.depth > 0.3 && q.x > 150 && q.x < FW - 150 && top > (wide ? 60 : 110) && q.y < FH - (wide ? 60 : 150);
     };
     /** Smaller flaws of a picture of beans: one of the group left outside, a post standing across a bean, a post growing out of a head. */
     const flaws = (c: Comp): number => {
-      const project = proj(viewOf(c));
+      const project = proj(viewOf(c, from));
       let n = 0;
       const heads: { box: Box; depth: number; id: string }[] = [], bodies: { box: Box; depth: number }[] = [];
       for (const a of shot.actors) {
-        const q = project(worldOf(axes, actorXAt(shot, a, from), a.z)), kk = q.s * a.scale;
+        const q = project(worldOf(axes, actorXAt(shot, a, from), actorZAt(shot, a, from))), kk = q.s * a.scale;
         const head: Box = [q.x - 74 * kk, q.y - UNITS * 1.08 * kk, q.x + 74 * kk, q.y - UNITS * 0.62 * kk];
         const inside = q.depth > 0.3 && head[0] >= 12 && head[2] <= FW - 12 && head[1] >= 12 && head[3] <= FH - 12;
         if (!inside && group) n += 0.6;
@@ -1162,13 +1247,18 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
           if (mustLight && focalProps.length && propErrDbg >= 100) continue;
           let score = rand(seed * 977 + k * 7.3 + az * 1.31 + el * 3.7 + want * 0.37 + (aimed.lead ? 0 : 0.73)) * 0.9;
           if (light) score += anyLit ? 0.3 : last ? 30 : 6; // every shot shows a light source: by its last set-up at the latest. Once it has, the camera is free to look elsewhere
-          score -= Math.abs(c.el - wantEl) / (camAngle ? 3.5 : 9);
+          // v35: explicit camAngle (worm/low/high/bird/ots/dutch/eye) carries real directorial weight so dramatic angles actually win!
+          score -= Math.abs(c.el - wantEl) * (camAngle ? 1.55 : 1 / 9);
           if (camAngle === "ots") {
             const absAz = Math.abs(c.az);
-            score += absAz >= 24 && absAz <= 44 ? 3.5 : -Math.abs(absAz - 34) * 0.14;
-            score += Math.sign(c.az) === otsSign ? 2.0 : -0.8;
+            score += absAz >= 32 && absAz <= 56 ? 14.0 : -Math.abs(absAz - 44) * 0.65;
+            score += Math.sign(c.az) === otsSign ? 5.0 : -2.5;
           } else if (camAngle === "pov") {
-            score += Math.abs(c.az) <= 18 ? 2.4 : -Math.abs(c.az - 10) * 0.12;
+            score += Math.abs(c.az) <= 16 ? 5.0 : -Math.abs(c.az - 8) * 0.35;
+          } else if (shot.camera === "tracking") {
+            // Side-3/4 tracking vantage emphasizes sweeping world parallax as the runner tears past
+            const absAz = Math.abs(c.az);
+            score += absAz >= 10 && absAz <= 32 ? 3.5 : -Math.abs(absAz - 20) * 0.12;
           }
           score -= (1 - c.dist / want) * 5; // an arm cut short by a wall gives a tighter picture than was asked for
           score -= flaws(c) * 5 + headSpread(c) * 0.1 + aimed.off * 3.2 + (aimed.lead ? 0 : 0.5) + (ri === 3 ? 2 + (Math.abs(az) > azMax ? 1.5 : 0) + (el > elMax ? 1.5 : 0) : 0);
@@ -1189,7 +1279,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
           // the camera would rather fly to its next picture than jump there: a picture it can only reach by a cut (the flight would drag a sign through a bad place) loses a little
           if (prevSetup && signs.length && (!best || score > best.score)) {
             let dirty = false;
-            for (const g of [-4, -2, 0, 2, 4]) { const fl = mixComp(track(prevSetup, from + g), c, inOut((g + MOVE / 2) / MOVE)); if (probe(viewOf(dress(shot, fl, from + g)), from + g, SL).some(badSign)) { dirty = true; break; } }
+            for (const g of [-4, -2, 0, 2, 4]) { const fl = mixComp(track(prevSetup, from + g), c, inOut((g + MOVE / 2) / MOVE)); if (probe(viewOf(dress(shot, fl, from + g), from + g), from + g, SL).some(badSign)) { dirty = true; break; } }
             if (dirty) score -= 1.7;
           }
           if (!best || score > best.score) best = { c, score, light, signs: f.signs, cut: f.cut, world: f.world, propErr: propErrDbg };
@@ -1206,7 +1296,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     }
     // a reaction shot whose subject hides behind another bean is no reaction shot: the camera stays with the lead instead
     if (who && best) {
-      const project = proj(viewOf(best.c)), spot = (id: string) => { const a = shot.actors.find((x) => x.id === id)!; const q = project(worldOf(axes, actorXAt(shot, a, from), a.z)); return { q, k: q.s * a.scale }; };
+      const project = proj(viewOf(best.c, from)), spot = (id: string) => { const a = shot.actors.find((x) => x.id === id)!; const q = project(worldOf(axes, actorXAt(shot, a, from), actorZAt(shot, a, from))); return { q, k: q.s * a.scale }; };
       const me = spot(who), head: Box = [me.q.x - 74 * me.k, me.q.y - UNITS * 1.08 * me.k, me.q.x + 74 * me.k, me.q.y - UNITS * 0.62 * me.k];
       const hiddenBy = shot.actors.some((a) => {
         if (a.id === who) return false;
@@ -1234,7 +1324,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const tilt = shot.camRoll !== undefined
       ? shot.camRoll
       : camAngle === "dutch"
-        ? (dir > 0 ? 5.5 : -5.5)
+        ? (dir > 0 ? 8.5 : -8.5)
         : 0;
     const directedAz = shot.camera === "orbit" || shot.camera === "arcLeft" || shot.camera === "arcRight" || shot.camera.startsWith("pan");
     const ends = (scale: number): [Comp, Comp] => {
@@ -1255,7 +1345,8 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const worse = (r: { signs: SignState[]; cut: number }) => r.cut > now.cut || r.signs.some((st, i) => badSign(st) && !badSign(now.signs[i]));
     const driftClean = (x: Comp, y: Comp) => {
       if (!watch) return true;
-      for (let f = from; f < to; f += still ? 4 : 2) if (worse(faults(mixComp(x, y, (f - from) / Math.max(1, to - from)), [f]))) return false;
+      const step = still ? 4 : (shot.camera === "tracking" && signs.length ? 1 : 2);
+      for (let f = from; f < to; f += step) if (worse(faults(mixComp(x, y, (f - from) / Math.max(1, to - from)), [f]))) return false;
       return !worse(faults(y, [to - 1]));
     };
     // When swinging around the subject would push a sign or a bean over a line, the camera travels along its own line of sight instead: backing
@@ -1431,7 +1522,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       const eye = eyeOf(c, axes);
       const chest = f < s1.from ? chest0 : chest1;
       if (eye[1] < scenery.floorFor(eye[0], eye[2]) || scenery.reach(chest, eye) < 0.999) { s1.cut = true; break; }
-      if (signs.length && probe(viewOf(dress(shot, c, f)), f, SL).some(badSign)) s1.cut = true;
+      if (signs.length && probe(viewOf(dress(shot, c, f), f), f, SL).some(badSign)) s1.cut = true;
     }
   }
 
@@ -1443,7 +1534,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     u.arrive = true;
     for (let f = 0; f < ARRIVE && u.arrive; f++) {
       const c = arriving(track(u, u.from + f), f, dirK), eye = eyeOf(c, axes);
-      if (eye[1] < scenery.floorFor(eye[0], eye[2]) || scenery.reach(chest, eye) < 0.999 || probe(viewOf(dress(shot, c, u.from + f)), u.from + f, SL).some(badSign)) u.arrive = false;
+      if (eye[1] < scenery.floorFor(eye[0], eye[2]) || scenery.reach(chest, eye) < 0.999 || probe(viewOf(dress(shot, c, u.from + f), u.from + f), u.from + f, SL).some(badSign)) u.arrive = false;
     }
   }
 
@@ -1459,7 +1550,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       const c: Comp = { ...first, az: first.az + side * dAz, el: first.el + dEl, dist: first.dist * far, roll: first.roll + side * 7 };
       const ok = settle(c, chest, true);
       let clear = true; // the dive must not sweep a sign across the edge of the frame, or behind a bean, on its way in
-      if (signs.length) for (let f = 0; f < OPENING && clear; f++) clear = !probe(viewOf(dress(shot, mixComp(c, track(setups[0], f), easeOut(clamp(f / OPENING))), f)), f, SL).some(badSign);
+      if (signs.length) for (let f = 0; f < OPENING && clear; f++) clear = !probe(viewOf(dress(shot, mixComp(c, track(setups[0], f), easeOut(clamp(f / OPENING))), f), f), f, SL).some(badSign);
       if (ok && ok.dist >= c.dist * 0.98 && Math.abs(ok.el - c.el) < 0.5 && clear) { opening = c; break; }
     }
   }
@@ -1470,7 +1561,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
   };
   const ok = (c: Comp, frame: number): boolean => {
     if (!clearEye(c)) return false;
-    if (probe(viewOf(c), frame, SL).some(badSign)) return false;
+    if (probe(viewOf(c, frame), frame, SL).some(badSign)) return false;
     // the arrival must not push the lead actor's head out of the picture (E22 #6:
     // a walking actor starts at the frame edge, the 7-degree arrival offset shoved
     // his head off-screen for the first 9 frames, so the walk's clause start failed).
@@ -1483,7 +1574,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const lead = shot.actors[0];
     if (lead) {
       const st = stateAt(lead.id, frame);
-      const project = proj(viewOf(c));
+      const project = proj(viewOf(c, frame));
       const footW = worldOf(axes, st.x / W, st.a.z, -st.yOff / METRE);
       const foot = project(footW);
       if (foot.depth <= 0.3) return false;
@@ -1770,25 +1861,16 @@ export const shotView = (shot: ResolvedShot, plan: Plan, frame: number, before?:
     }
   }
 
-  // 3) Smooth lateral tracking when camera === "tracking" and focus actor walks/runs (moveTo or causal event)
-  // When 3D signage exists in the location, rely on planShot's sign-safe tracking drift so signs are never clipped.
-  let trackDx = 0;
-  if (shot.camera === "tracking" && plan.signTexts.length === 0) {
-    const focusActor = shot.actors.find((a) => a.id === shot.focus) ?? shot.actors[0];
-    if (focusActor) {
-      const x0 = actorXAt(shot, focusActor, 0);
-      const x1 = actorXAt(shot, focusActor, Math.max(0, shot.duration - 1));
-      if (Math.abs(x1 - x0) > 0.02) {
-        const midX = (x0 + x1) * 0.5;
-        trackDx = (actorXAt(shot, focusActor, frame) - midX) * STAGE_W * 0.45;
-      }
-    }
-  }
+  // 3) v35 True Cinematic Tracking Dolly: exact same trackingDeltaFor() used inside planShot()!
+  // Works seamlessly even in open worlds that have 3D place signs, giving genuine multi-metre parallax chases.
+  const tr = trackingDeltaFor(shot, frame);
+  const trackOx = plan.axes.right[0] * tr.dxM + plan.axes.back[0] * tr.dzM;
+  const trackOz = plan.axes.right[2] * tr.dxM + plan.axes.back[2] * tr.dzM;
 
   const rawEye = eyeOf(c, plan.axes);
   const rawLook = lookOf(c, tan);
-  const eye: V3 = [rawEye[0] + plan.axes.right[0] * trackDx, rawEye[1], rawEye[2] + plan.axes.right[2] * trackDx];
-  const lookBase: V3 = [rawLook[0] + plan.axes.right[0] * trackDx, rawLook[1], rawLook[2] + plan.axes.right[2] * trackDx];
+  const eye: V3 = [rawEye[0] + trackOx, rawEye[1], rawEye[2] + trackOz];
+  const lookBase: V3 = [rawLook[0] + trackOx, rawLook[1], rawLook[2] + trackOz];
 
   const FW = plan.w ?? W, FH = plan.h ?? H;
   const visH = 2 * tan * c.dist, visW = (visH * FW) / FH;

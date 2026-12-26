@@ -1,19 +1,19 @@
 {
   "name": "open_world_saigon_rooftop_skyline",
   "sky": [
-    "#281d54",
-    "#cc566a",
-    "#ffae66"
+    "#22184c",
+    "#c85268",
+    "#ffb066"
   ],
   "ground": {
-    "color": "#282e46",
+    "color": "#242a44",
     "pattern": "concrete",
-    "tile": 4
+    "tile": 4.5
   },
   "haze": [
-    "#d86c72",
-    36,
-    210
+    "#c66474",
+    72,
+    360
   ],
   "sun": {
     "dir": [
@@ -23,9 +23,9 @@
     ],
     "strength": 4.2,
     "color": "#ff9e58",
-    "range": 20
+    "range": 24
   },
-  "ambient": 1.05,
+  "ambient": 1.08,
   "fill": 0.48,
   "shade": "#6a4870",
   "camera": {
@@ -44,7 +44,7 @@
       1.9,
       -4.5
     ],
-    "fov": 50
+    "fov": 52
   },
   "stage": [
     0,
@@ -52,14 +52,14 @@
     1.8
   ],
   "ambience": "town",
-  "wind": 0.85,
-  "clouds": 0.48,
+  "wind": 0.88,
+  "clouds": 0.5,
   "parts": [
     {
       "box": [
-        24,
+        96,
         0.16,
-        14
+        16
       ],
       "at": [
         0,
@@ -72,42 +72,42 @@
     },
     {
       "box": [
-        24.6,
+        96.6,
         0.48,
-        0.52
+        0.54
       ],
       "at": [
         0,
         -0.12,
-        -4.8
+        -5.2
       ],
       "color": "#384050",
       "pattern": "concrete"
     },
     {
       "box": [
-        24,
+        96,
         1.05,
         0.08
       ],
       "at": [
         0,
         0.36,
-        -4.8
+        -5.2
       ],
       "color": "#90c8f2",
-      "opacity": 0.42
+      "opacity": 0.38
     },
     {
       "box": [
-        24.2,
+        96.2,
         0.08,
         0.12
       ],
       "at": [
         0,
         1.41,
-        -4.8
+        -5.2
       ],
       "color": "#d8e0ec",
       "pattern": "brushed_metal"
@@ -119,16 +119,16 @@
         0.1
       ],
       "at": [
-        -11,
+        -44,
         0.35,
-        -4.8
+        -5.2
       ],
       "color": "#b8c4d4",
       "pattern": "brushed_metal",
       "repeat": {
-        "count": 12,
+        "count": 45,
         "step": [
-          2,
+          2.0,
           0,
           0
         ]
@@ -139,9 +139,27 @@
       "at": [
         -4.6,
         0.16,
-        -1.6
+        -1.9
       ],
       "turn": 14
+    },
+    {
+      "use": "rooftop_pergola_vn",
+      "at": [
+        -24.0,
+        0.16,
+        -2.2
+      ],
+      "turn": 8
+    },
+    {
+      "use": "rooftop_pergola_vn",
+      "at": [
+        22.0,
+        0.16,
+        -2.2
+      ],
+      "turn": -10
     },
     {
       "box": [
@@ -153,7 +171,7 @@
       "at": [
         -4.6,
         3.56,
-        -0.05
+        -0.35
       ],
       "turn": 14,
       "color": "#262c3a"
@@ -166,7 +184,7 @@
       "at": [
         -4.58,
         3.62,
-        0.05
+        -0.25
       ],
       "turn": 14,
       "color": "#1e283c",
@@ -176,9 +194,9 @@
     {
       "use": "telescope_3d",
       "at": [
-        3.6,
+        4.2,
         0.16,
-        -3.2
+        -3.6
       ],
       "turn": -25,
       "scale": 1.05
@@ -186,45 +204,20 @@
     {
       "use": "cafe_table_set",
       "at": [
-        4.4,
+        8.6,
         0.16,
-        1.2
+        -1.2
       ],
       "scale": 0.95
     },
     {
-      "box": [
-        2.2,
-        0.66,
-        0.72
-      ],
+      "use": "cafe_table_set",
       "at": [
-        4.8,
+        -13.5,
         0.16,
-        -4.1
+        -1.2
       ],
-      "color": "#3c4250",
-      "pattern": "concrete"
-    },
-    {
-      "blob": 0.62,
-      "at": [
-        4.4,
-        0.92,
-        -4.1
-      ],
-      "color": "#2d8c4a",
-      "pattern": "foliage"
-    },
-    {
-      "blob": 0.56,
-      "at": [
-        5.3,
-        0.88,
-        -4.1
-      ],
-      "color": "#3ca256",
-      "pattern": "foliage"
+      "scale": 0.95
     },
     {
       "cyl": [
@@ -233,149 +226,310 @@
         0.82
       ],
       "at": [
-        -2.6,
+        -36,
         0.16,
-        -4.2
+        -4.5
       ],
-      "color": "#2a303c"
+      "color": "#2a303c",
+      "repeat": {
+        "count": 15,
+        "step": [
+          5.2,
+          0,
+          0
+        ]
+      }
     },
     {
       "ball": 0.14,
       "at": [
-        -2.6,
+        -36,
         1.04,
-        -4.2
+        -4.5
       ],
       "color": "#ffd478",
-      "glow": true
-    },
-    {
-      "cyl": [
-        0.08,
-        0.1,
-        0.82
-      ],
-      "at": [
-        2.6,
-        0.16,
-        -4.2
-      ],
-      "color": "#2a303c"
-    },
-    {
-      "ball": 0.14,
-      "at": [
-        2.6,
-        1.04,
-        -4.2
-      ],
-      "color": "#ffd478",
-      "glow": true
+      "glow": true,
+      "repeat": {
+        "count": 15,
+        "step": [
+          5.2,
+          0,
+          0
+        ]
+      }
     },
     {
       "use": "landmark_tower_3d",
       "at": [
-        2.2,
-        -24,
-        -44
+        5.0,
+        -16,
+        -60
       ],
-      "scale": 1.05
+      "scale": 1.55
     },
     {
-      "box": [
-        8.5,
-        36,
-        8.5
-      ],
+      "use": "skyscraper",
       "at": [
-        -14,
+        -18,
         -22,
-        -38
+        -42
       ],
-      "color": "#425880",
-      "glow": true,
-      "pattern": "neon_facade",
-      "tile": 9
+      "scale": 1.75,
+      "color": "#3c527a"
     },
     {
-      "box": [
-        9,
-        28,
-        9
-      ],
+      "use": "skyscraper",
       "at": [
+        22,
+        -22,
+        -40
+      ],
+      "scale": 1.65,
+      "color": "#445c88"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        -36,
         -24,
-        -20,
-        -46
+        -52
       ],
-      "color": "#3a4c72",
-      "glow": true,
-      "pattern": "neon_facade",
-      "tile": 9
+      "scale": 2.05,
+      "color": "#34486e"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        40,
+        -24,
+        -50
+      ],
+      "scale": 1.95,
+      "color": "#3e547c"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        -56,
+        -26,
+        -64
+      ],
+      "scale": 2.2,
+      "color": "#364a72"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        60,
+        -26,
+        -62
+      ],
+      "scale": 2.15,
+      "color": "#3c5078"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        -12,
+        -24,
+        -84
+      ],
+      "scale": 2.4,
+      "color": "#425884"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        26,
+        -24,
+        -88
+      ],
+      "scale": 2.5,
+      "color": "#3a507a"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        -44,
+        -26,
+        -96
+      ],
+      "scale": 2.65,
+      "color": "#32466e"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        52,
+        -26,
+        -98
+      ],
+      "scale": 2.55,
+      "color": "#3a4e76"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        -82,
+        -28,
+        -82
+      ],
+      "scale": 2.4,
+      "color": "#34486c"
+    },
+    {
+      "use": "skyscraper",
+      "at": [
+        86,
+        -28,
+        -84
+      ],
+      "scale": 2.45,
+      "color": "#384c74"
     },
     {
       "box": [
-        8.2,
-        32,
-        8.2
+        13,
+        74,
+        13
       ],
       "at": [
+        -28,
+        -26,
+        -128
+      ],
+      "color": "#3a4e76",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 10
+    },
+    {
+      "box": [
         15,
-        -22,
-        -36
-      ],
-      "color": "#48608a",
-      "glow": true,
-      "pattern": "neon_facade",
-      "tile": 9
-    },
-    {
-      "box": [
-        9.5,
-        26,
-        9.5
+        84,
+        15
       ],
       "at": [
-        26,
-        -20,
-        -44
+        16,
+        -26,
+        -136
       ],
-      "color": "#3c5076",
+      "color": "#425680",
       "glow": true,
       "pattern": "neon_facade",
-      "tile": 9
+      "tile": 10
     },
     {
       "box": [
-        7.6,
-        24,
-        7.6
+        14,
+        68,
+        14
+      ],
+      "at": [
+        -68,
+        -26,
+        -132
+      ],
+      "color": "#36486e",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 10
+    },
+    {
+      "box": [
+        14,
+        72,
+        14
+      ],
+      "at": [
+        72,
+        -26,
+        -134
+      ],
+      "color": "#3c5078",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 10
+    },
+    {
+      "box": [
+        16,
+        88,
+        16
       ],
       "at": [
         -6,
-        -20,
-        -52
+        -26,
+        -168
       ],
-      "color": "#384a6e",
+      "color": "#384a70",
       "glow": true,
       "pattern": "neon_facade",
-      "tile": 9
+      "tile": 11
     },
     {
       "box": [
-        8.8,
-        30,
-        8.8
+        18,
+        78,
+        18
       ],
       "at": [
-        10,
-        -22,
-        -56
+        -96,
+        -28,
+        -162
       ],
-      "color": "#40547c",
+      "color": "#324468",
       "glow": true,
       "pattern": "neon_facade",
-      "tile": 9
+      "tile": 11
+    },
+    {
+      "box": [
+        18,
+        82,
+        18
+      ],
+      "at": [
+        98,
+        -28,
+        -165
+      ],
+      "color": "#36486c",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 11
+    },
+    {
+      "box": [
+        20,
+        92,
+        20
+      ],
+      "at": [
+        44,
+        -26,
+        -196
+      ],
+      "color": "#34466a",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 12
+    },
+    {
+      "box": [
+        20,
+        86,
+        20
+      ],
+      "at": [
+        -48,
+        -26,
+        -198
+      ],
+      "color": "#304266",
+      "glow": true,
+      "pattern": "neon_facade",
+      "tile": 12
     }
   ],
   "scatter": []

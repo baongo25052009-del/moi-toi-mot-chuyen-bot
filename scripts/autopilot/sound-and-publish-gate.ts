@@ -14,7 +14,7 @@ export const NIGHT_MOODY_BLACKLIST_SFX = new Set([
   "ding", "shimmer", "success", "fail", "boing", "squeak", "blip", "pop", "slide", "magic", "sparkle", "chime", "zap",
 ]);
 export const NIGHT_MOODY_TRAP_FX = new Set(["question", "stars", "confetti", "exclaim", "zzz", "glow"]);
-export const LATE_NIGHT_STORY_RE = /(đêm|khuya|nửa đêm|tầng 13|mất ngủ|người chết|người đã khuất|ma |kinh dị|truyện đêm|mất trí nhớ|lặng người|tâm sự)/i;
+export const LATE_NIGHT_STORY_RE = /(đêm|khuya|nửa đêm|tầng 13|mất ngủ|người chết|người đã khuất|(?<![\p{L}])con ma\b|(?<![\p{L}])bóng ma\b|kinh dị|truyện đêm|mất trí nhớ|lặng người|tâm sự)/iu;
 
 export type SoundAuditResult = {
   passed: boolean;

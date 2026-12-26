@@ -14,6 +14,9 @@ export const stageOf = (env: Pick<Env, "horizon">) => {
   };
 };
 
+const STAGE_W_M = 4.2; // must stay in sync with stage.ts STAGE_W
+const STAGE_D_M = 3.0; // must stay in sync with stage.ts STAGE_D
+
 export type ActorState = {
   a: Actor;
   pose: Pose; prevPose?: Pose; poseAge: number;
@@ -21,7 +24,43 @@ export type ActorState = {
   expression: Expression; exprAge: number;
   holding?: string; // resolved: the actor's starting prop, changed by beats with holding/dropHolding (E22 v4)
   x: number; y: number; zPos: number; s: number; opacity: number; walking: number; facing: "left" | "right" | "front";
+  walkDistMetres: number; // v35: cumulative ground distance travelled in metres (locks stride to floor — zero stomping in place!)
+  speedMps: number; // v35: instantaneous ground speed in m/s
   yOff: number; sMul: number; rotateDeg: number; // entrance + 3D vertical/rotation choreography
+};
+
+/** Cumulative horizontal metres travelled along sparse ActorMove[] keyframes up to time t. */
+const movesGroundDistAt = (
+  moves: NonNullable<Actor["moves"]>,
+  base: { x: number; y: number; z: number; rotate: number; facing: "left" | "right" | "front" },
+  t: number,
+): { distM: number; speedMps: number } => {
+  const ms = moves.map((m) => ({ ...m, at: typeof m.at === "number" ? m.at : 0 })).sort((a, b) => a.at - b.at);
+  let curX = base.x, curZ = base.z;
+  const pts = ms.map((m) => {
+    curX = m.x ?? curX;
+    curZ = m.z ?? curZ;
+    return { at: m.at, x: curX, z: curZ };
+  });
+  if (pts.length < 2 || t <= pts[0].at) return { distM: 0, speedMps: 0 };
+  let distM = 0;
+  let speedMps = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const segM = Math.hypot((b.x - a.x) * STAGE_W_M, (b.z - a.z) * STAGE_D_M);
+    if (t >= b.at) {
+      distM += segM;
+      continue;
+    }
+    const dt = Math.max(1e-6, b.at - a.at);
+    const rawU = clamp((t - a.at) / dt, 0, 1);
+    const u = rawU * rawU * (3 - 2 * rawU);
+    const duDt = (6 * rawU * (1 - rawU)) / dt;
+    distM += segM * u;
+    speedMps = segM * duDt;
+    break;
+  }
+  return { distM, speedMps };
 };
 
 
@@ -58,6 +97,8 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
     let x = a.x;
     let zPos = a.z;
     let walking = 0;
+    let walkDistMetres = 0;
+    let speedMps = 0;
     let facing = a.facing;
     let opacity = 1;
     let yOff = 0;
@@ -68,6 +109,7 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
     const delayF = (a.moveDelay ?? 0) * fps; // seconds -> frames; the walk starts here, not at frame 0
     if (a.moves && a.moves.length > 0) {
       const mv = actorMoveAt(a.moves, { x: a.x, y: 0, z: a.z, rotate: a.rotate ?? 0, facing: a.facing }, t);
+      const gd = movesGroundDistAt(a.moves, { x: a.x, y: 0, z: a.z, rotate: a.rotate ?? 0, facing: a.facing }, t);
       x = mv.x;
       zPos = clamp(mv.z, 0, 1);
       yOff -= mv.y; // positive mv.y lifts upward above floor
@@ -75,13 +117,50 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
       rotateDeg = mv.rot;
       facing = mv.facing;
       const airborne = mv.y > 18 || a.float || pose === "floatZeroG" || pose === "swim" || pose === "flySuper" || pose === "treadWater" || pose === "fall" || pose === "levitate" || seated;
-      if (mv.moving && !airborne) walking = Math.abs(mv.dxPerSec) > 0.25 ? 1.8 : 1;
+      if (!airborne) {
+        walkDistMetres += gd.distM;
+        speedMps = gd.speedMps;
+        if (mv.moving && speedMps > 0.06) {
+          walking = speedMps >= 2.1 || Math.abs(mv.dxPerSec) > 0.45 ? clamp(1.55 + (speedMps - 2.0) * 0.18, 1.55, 2.3) : 1;
+        }
+      }
     } else if (a.moveTo !== undefined) {
       // moveDelay (E22 v4): the walk starts this many seconds into the shot, not at frame 0
-      const q = clamp((frame - delayF) / Math.max(1, durFrames - delayF));
-      x = lerp(a.x, a.moveTo, ease(q));
-      walking = Math.abs(a.moveTo - a.x) > 0.02 && frame >= delayF && q < 0.98 ? 1 : 0;
-      if (walking) facing = a.moveTo > a.x ? "right" : "left";
+      const spanF = Math.max(1, durFrames - delayF);
+      const q = clamp((frame - delayF) / spanF);
+      // v35: brisk constant-cruise sprint curve for long running chases (smooth 12% ramp at start/end so runner doesn't crawl in place!)
+      const isSprintMove = (pose === "run" || pose === "sprintRace") && Math.abs(a.moveTo - a.x) >= 0.45;
+      let progress: number;
+      let dpDq: number;
+      if (isSprintMove) {
+        const ramp = 0.12;
+        if (q <= 0) { progress = 0; dpDq = 0; }
+        else if (q >= 1) { progress = 1; dpDq = 0; }
+        else if (q < ramp) {
+          const u = q / ramp;
+          progress = (0.5 * u * u * ramp) / (1 - ramp);
+          dpDq = u / (1 - ramp);
+        } else if (q > 1 - ramp) {
+          const u = (1 - q) / ramp;
+          progress = 1 - (0.5 * u * u * ramp) / (1 - ramp);
+          dpDq = u / (1 - ramp);
+        } else {
+          progress = (q - 0.5 * ramp) / (1 - ramp);
+          dpDq = 1 / (1 - ramp);
+        }
+      } else {
+        progress = ease(q);
+        dpDq = q > 0 && q < 1 ? 6 * q * (1 - q) : 0;
+      }
+      x = lerp(a.x, a.moveTo, progress);
+      const totalM = Math.abs(a.moveTo - a.x) * STAGE_W_M;
+      walkDistMetres += totalM * progress;
+      speedMps = frame >= delayF && q < 0.99 ? (totalM * dpDq) / (spanF / fps) : 0;
+      const movingNow = Math.abs(a.moveTo - a.x) > 0.02 && frame >= delayF && q < 0.98;
+      if (movingNow) {
+        walking = isSprintMove || speedMps >= 2.2 ? clamp(1.6 + (speedMps - 2.0) * 0.18, 1.6, 2.3) : 1;
+        facing = a.moveTo > a.x ? "right" : "left";
+      }
     }
     // Lockstep ride along an animated prop (e.g. sitting inside a moving car/boat/rocket)
     if (a.rideProp !== undefined && shot.props[a.rideProp]) {
@@ -100,8 +179,10 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
     if (a.enter === "left" || a.enter === "right") {
       const q = clamp(frame / enterF);
       const from = a.enter === "left" ? -0.35 : 1.35;
-      x = lerp(from, x, easeOut(q));
-      if (q < 1) { walking = 1.4; facing = a.enter === "left" ? "right" : "left"; }
+      const targetEnterX = x;
+      x = lerp(from, targetEnterX, easeOut(q));
+      walkDistMetres += Math.abs(targetEnterX - from) * STAGE_W_M * easeOut(q);
+      if (q < 1) { walking = Math.max(walking, 1.4); facing = a.enter === "left" ? "right" : "left"; }
     } else if (a.enter === "pop") sMul *= easeOutBack(clamp(frame / 10));
     else if (a.enter === "drop") {
       const q = clamp(frame / 12);
@@ -113,15 +194,17 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
       const q = clamp((frame - exitStart) / exitF);
       if (a.exit === "fade") opacity *= 1 - q;
       else {
-        x = lerp(x, a.exit === "left" ? -0.4 : 1.4, q * q);
-        walking = 1.6;
+        const destX = a.exit === "left" ? -0.4 : 1.4;
+        walkDistMetres += Math.abs(destX - x) * STAGE_W_M * (q * q);
+        x = lerp(x, destX, q * q);
+        walking = Math.max(walking, 1.6);
         facing = a.exit;
       }
     }
     // A beat can start or stop an in-place gait. An explicit moveTo owns its
     // movement window: the actor must not keep stepping after reaching it.
-    if (pose === "walk" || pose === "run") {
-      const gait = pose === "run" ? 1.8 : 1;
+    if (pose === "walk" || pose === "run" || pose === "sprintRace") {
+      const gait = pose === "sprintRace" ? 2.1 : pose === "run" ? 1.85 : 1;
       if (a.moveTo === undefined && !(a.moves && a.moves.length) && frame >= delayF) walking = Math.max(walking, gait);
       else if (walking > 0) walking = Math.max(walking, gait);
     }
@@ -130,9 +213,11 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
     if (a.lift) yOff -= a.lift * s; // B03 R4: lying on a bed — raise the whole figure onto the mattress
     if (a.flip) rotateDeg += t * 400;
     return {
-      a, pose: walking && pose === "stand" ? "walk" : pose, prevPose, poseAge, seated, prevSeated, seatedDrop,
+      a, pose: walking && pose === "stand" ? (walking > 1.4 ? "run" : "walk") : pose, prevPose, poseAge, seated, prevSeated, seatedDrop,
       expression, exprAge, holding,
-      x: x * W, y: st.y(zPos) + yOff, zPos, s, opacity, walking, facing, yOff, sMul: Math.max(0.01, sMul), rotateDeg,
+      x: x * W, y: st.y(zPos) + yOff, zPos, s, opacity, walking, facing,
+      walkDistMetres, speedMps,
+      yOff, sMul: Math.max(0.01, sMul), rotateDeg,
       _i: idx,
     } as ActorState;
   });
