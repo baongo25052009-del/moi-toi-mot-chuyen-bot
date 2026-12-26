@@ -124,10 +124,23 @@
       "fx": ["sparkle"],
       "camShake": "subtle",
       "props": [
-        { "id": "hero_lantern_3", "type": "magic_lantern_3d", "x": 0.60, "z": 0.50, "scale": 0.90, "glow": true }
+        { "id": "hero_lantern_3", "type": "magic_lantern_3d", "x": 0.60, "z": 0.50, "scale": 0.90, "glow": true, "initialState": "on" }
       ],
       "actors": [
         { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "inspect", "expression": "smug" }
+      ],
+      "events": [
+        {
+          "id": "ev_blow_out_lantern_3",
+          "actor": "minh",
+          "action": "toggleLight",
+          "target": "hero_lantern_3.switch",
+          "triggerState": "off",
+          "at": "hít",
+          "contactAt": "tắt",
+          "endAt": "sông",
+          "sfx": "whoosh"
+        }
       ],
       "beats": [
         { "at": "thổi", "actor": "minh", "pose": "reach", "expression": "determined", "sfx": "whoosh" },
@@ -161,7 +174,7 @@
       "focus": "minh",
       "say": "Trên bến thuyền giữa núi đá vôi, một chiếc rương gỗ cổ khóa kín hiện ra!",
       "props": [
-        { "id": "bay_chest_5", "type": "treasure_chest_3d", "x": 0.58, "z": 0.50, "scale": 0.84, "glow": true }
+        { "id": "bay_chest_5", "type": "treasure_chest_3d", "x": 0.58, "z": 0.50, "scale": 0.84, "initialState": "closed" }
       ],
       "actors": [
         { "id": "minh", "x": 0.36, "z": 0.58, "facing": "right", "pose": "inspect", "expression": "surprised" }
@@ -180,11 +193,24 @@
       "focus": "mai",
       "say": "Mai chỉ tay vào chiếc đèn lồng đồng trên tay Minh, bảo hãy thắp sáng nó lần nữa xem sao!",
       "props": [
-        { "id": "hero_lantern_6", "type": "magic_lantern_3d", "x": 0.50, "z": 0.50, "scale": 0.88, "glow": true }
+        { "id": "hero_lantern_6", "type": "magic_lantern_3d", "x": 0.50, "z": 0.50, "scale": 0.88, "glow": true, "initialState": "off" }
       ],
       "actors": [
         { "id": "mai", "x": 0.30, "z": 0.58, "facing": "right", "pose": "point", "expression": "determined" },
         { "id": "minh", "x": 0.68, "z": 0.58, "facing": "left", "pose": "think", "expression": "surprised" }
+      ],
+      "events": [
+        {
+          "id": "ev_ignite_lantern_6",
+          "actor": "minh",
+          "action": "toggleLight",
+          "target": "hero_lantern_6.switch",
+          "triggerState": "on",
+          "at": "hãy",
+          "contactAt": "thắp",
+          "endAt": "sao",
+          "sfx": "magic"
+        }
       ],
       "beats": [
         { "at": "đèn", "actor": "mai", "pose": "point", "expression": "determined", "sfx": "click" },

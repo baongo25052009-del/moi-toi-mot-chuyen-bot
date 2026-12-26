@@ -17,7 +17,9 @@ export type NarrationSyncIssue = {
     | "PROP_TOO_FAR_FOR_PORTRAIT"
     | "LOCATION_INDOOR_OUTDOOR_MISMATCH"
     | "MISSING_ALARM_REACTION"
-    | "MISSING_EYEWEAR_VISUAL";
+    | "MISSING_EYEWEAR_VISUAL"
+    | "MISSING_LIGHT_TOGGLE_STATE"
+    | "MISSING_CONTAINER_STATE";
   shotIndex: number;
   message: string;
 };
@@ -50,6 +52,8 @@ const INTERACTIVE_PROP_TYPES = new Set([
   "moneybag",
   "briefcase_3d",
   "safe_vault_3d",
+  "treasure_chest_3d",
+  "iron_chest_3d",
   "key_3d",
   "key",
   "door",
@@ -69,7 +73,11 @@ const INTERACTIVE_PROP_TYPES = new Set([
   "magic_lantern_3d",
   "lotus_candle_3d",
   "lantern",
+  "lamp",
 ]);
+
+const LIGHT_PROP_TYPES = new Set(["magic_lantern_3d", "lantern", "lamp", "lotus_candle_3d", "campfire_3d"]);
+const CONTAINER_PROP_TYPES = new Set(["treasure_chest_3d", "iron_chest_3d", "safe_vault_3d"]);
 
 const DIRECTIONAL_POSES = new Set([
   "point",
@@ -98,6 +106,13 @@ export const NARRATION_SYNC_BINDINGS: SyncBinding[] = [
     anyProp: ["lotus_candle_3d", "lantern"],
     anyHolding: ["lantern"],
     defaultProp: { type: "lotus_candle_3d", scale: 1.0, glow: true },
+  },
+  {
+    id: "treasure_chest",
+    label: "chiếc rương",
+    re: /(?:chiếc\s+rương|cái\s+rương|rương\s+gỗ|rương\s+cổ|nắp\s+rương|rương\s+nặng)/i,
+    anyProp: ["treasure_chest_3d", "iron_chest_3d", "chest", "crate"],
+    defaultProp: { type: "treasure_chest_3d", scale: 0.84 },
   },
   {
     id: "red_button",
@@ -167,6 +182,10 @@ export const NARRATION_SYNC_BINDINGS: SyncBinding[] = [
 ];
 
 const PRESS_BUTTON_VERB_RE = /(?:nhấn\s+(?:thẳng|mạnh|ngay|xuống)?|bấm\s+(?:thẳng|mạnh|ngay|xuống)?|ấn\s+(?:thẳng|mạnh|ngay|xuống)?|đập\s+(?:mạnh\s+)?vào)\s*(?:[^,.]{0,16})?(?:nút|cái\s+nút|chiếc\s+nút|một\s+cái)/i;
+const LIGHT_OFF_VERB_RE = /(?:thổi\s+(?:mạnh\s+)?tắt|tắt\s+(?:phụt|ngấm|ngay|hết|hẳn|đi)?\s*(?:chiếc\s+|ánh\s+)?(?:đèn|lửa|điện)|dập\s+tắt\s+(?:ngọn\s+lửa|chiếc\s+đèn))/i;
+const LIGHT_ON_VERB_RE = /(?:bật\s+(?:sáng|lại|ngay|lên)?\s*(?:lại\s+)?(?:chiếc\s+|ánh\s+)?(?:đèn|điện)|thắp\s+(?:sáng|lại|lên)\s*(?:nó|chiếc\s+đèn|ngọn\s+đèn|lồng\s+đèn)?)/i;
+const CHEST_CLOSED_RE = /(?:rương[^,.]{0,20}(?:khóa\s+kín|đóng\s+kín|đậy\s+kín|nặng\s+trịch)|khóa\s+kín[^,.]{0,16}rương)/i;
+const CHEST_OPEN_VERB_RE = /(?:bật\s+(?:tung\s+)?nắp\s+rương|mở\s+(?:tung\s+|nắp\s+)?(?:chiếc\s+)?rương|mở\s+(?:tung\s+)?két\s+sắt)/i;
 const QUOTED_NOTE_TEXT_RE = /(?:tờ\s+giấy|giấy\s+dán|tấm\s+biển|mảnh\s+giấy|biên\s+bản|hợp\s+đồng)[^,.]{0,28}(?:ghi\s+rõ|viết\s+rõ|in\s+đậm|có\s+dòng\s+chữ)/i;
 const ALARM_RE = /(?:còi\s+báo\s+động|báo\s+động\s+hú|còi\s+hú\s+vang|đèn\s+báo\s+động)/i;
 const SUNGLASSES_RE = /(?:đeo\s+kính\s+râm|kính\s+râm\s+thể\s+thao|kính\s+mát\s+vào|kính\s+đen\s+vào)/i;
@@ -247,6 +266,77 @@ export function auditNarrationVisualSync(
             code: "MISSING_PRESS_EVENT",
             shotIndex: i,
             message: `Shot ${i}: lời kể nói nhấn/bấm nút ("${pressMatch[0]}") nhưng thiếu sự kiện IK "pressButton" trong shot.events để tay chạm thật vào nút!`,
+          });
+        }
+      }
+    }
+
+    // 2b. v34 Turning lights/lanterns OFF or ON MUST actually change visual light state on screen!
+    const lightOffMatch = LIGHT_OFF_VERB_RE.exec(say);
+    const lightOnMatch = LIGHT_ON_VERB_RE.exec(say);
+    const lightProp = shot.props.find((p) => LIGHT_PROP_TYPES.has(p.type));
+    if (lightOffMatch && lightProp) {
+      const before = say.slice(Math.max(0, lightOffMatch.index - 28), lightOffMatch.index);
+      if (!NEGATED_PRESS_RE.test(before)) {
+        const hasToggleOff =
+          (shot.events ?? []).some(
+            (ev) =>
+              (ev.action === "toggleLight" || ev.action === "pressButton") &&
+              (ev.triggerState === "off" || ev.afterState === "off"),
+          ) ||
+          lightProp.initialState === "off" ||
+          Boolean(shot.worldFx?.blackoutAt !== undefined);
+        if (!hasToggleOff) {
+          issues.push({
+            severity: "error",
+            code: "MISSING_LIGHT_TOGGLE_STATE",
+            shotIndex: i,
+            message: `Shot ${i}: lời kể nói tắt đèn/thổi tắt lửa ("${lightOffMatch[0]}") nhưng đèn "${lightProp.type}" vẫn sáng nguyên (thiếu event "toggleLight" triggerState:"off" hoặc worldFx.blackoutAt)!`,
+          });
+        }
+      }
+    }
+    if (lightOnMatch && lightProp) {
+      const before = say.slice(Math.max(0, lightOnMatch.index - 28), lightOnMatch.index);
+      if (!NEGATED_PRESS_RE.test(before)) {
+        const hasToggleOn = (shot.events ?? []).some(
+          (ev) =>
+            (ev.action === "toggleLight" || ev.action === "pressButton") &&
+            (ev.triggerState === "on" || ev.afterState === "on"),
+        );
+        if (!hasToggleOn) {
+          issues.push({
+            severity: "error",
+            code: "MISSING_LIGHT_TOGGLE_STATE",
+            shotIndex: i,
+            message: `Shot ${i}: lời kể nói bật/thắp sáng đèn ("${lightOnMatch[0]}") nhưng thiếu initialState:"off" + event "toggleLight" triggerState:"on" để đèn thực sự bật sáng lên trên màn hình!`,
+          });
+        }
+      }
+    }
+
+    // 2c. v34 Locked/closed chests must NOT show open overflowing gold; opening a chest/safe must animate openDoor!
+    const containerProp = shot.props.find((p) => CONTAINER_PROP_TYPES.has(p.type));
+    if (containerProp) {
+      const openMatch = CHEST_OPEN_VERB_RE.exec(say);
+      if (openMatch) {
+        const hasOpenAnim =
+          (shot.events ?? []).some((ev) => ev.action === "openDoor") || containerProp.initialState === "open";
+        if (!hasOpenAnim) {
+          issues.push({
+            severity: "error",
+            code: "MISSING_CONTAINER_STATE",
+            shotIndex: i,
+            message: `Shot ${i}: lời kể nói mở rương/mở két ("${openMatch[0]}") nhưng thiếu event "openDoor" trên "${containerProp.type}" để nắp/cửa thực sự bật mở!`,
+          });
+        }
+      } else if (CHEST_CLOSED_RE.test(say)) {
+        if (containerProp.initialState !== "closed" && containerProp.initialState !== "locked") {
+          issues.push({
+            severity: "error",
+            code: "MISSING_CONTAINER_STATE",
+            shotIndex: i,
+            message: `Shot ${i}: lời kể nói rương khóa kín/đóng kín nhưng "${containerProp.type}" thiếu initialState:"closed" (khiến nắp rương bị mở sẵn)!`,
           });
         }
       }
@@ -508,6 +598,81 @@ export function compileShotVisualSync(
           shotObj.events = events;
         }
       }
+    }
+  }
+
+  // 4b. v34 Auto-bind real toggleLight ON/OFF event so lights/lanterns genuinely turn off/on on screen!
+  const lightOffMatch = LIGHT_OFF_VERB_RE.exec(sayStr);
+  const lightOnMatch = LIGHT_ON_VERB_RE.exec(sayStr);
+  const lightPropObj = props.find((p) => LIGHT_PROP_TYPES.has(String(p.type ?? "")));
+  if (lightPropObj && lead && (lightOffMatch || lightOnMatch)) {
+    const m = lightOffMatch ?? lightOnMatch!;
+    const before = sayStr.slice(Math.max(0, m.index - 28), m.index);
+    if (!NEGATED_PRESS_RE.test(before)) {
+      const wantOff = Boolean(lightOffMatch);
+      const alreadyHasToggle = events.some((ev) => ev.action === "toggleLight");
+      if (!alreadyHasToggle) {
+        if (!lightPropObj.id) lightPropObj.id = "light_sync";
+        if (!lightPropObj.initialState) lightPropObj.initialState = wantOff ? "on" : "off";
+        const tokens = sayStr
+          .replace(/[.,!?;:"“”()—–…]/g, " ")
+          .split(/\s+/)
+          .filter(Boolean);
+        const verbIdx = tokens.findIndex((tok) => (wantOff ? /^(tắt|thổi|dập)$/i : /^(bật|thắp|sáng)$/i).test(tok));
+        const contactWord = tokens[verbIdx >= 0 ? verbIdx : Math.min(tokens.length - 1, Math.floor(tokens.length * 0.55))] ?? tokens[0];
+        const prepWord = tokens[Math.max(0, (verbIdx >= 0 ? verbIdx : Math.floor(tokens.length * 0.5)) - 2)] ?? contactWord;
+        const endWord = tokens[Math.min(tokens.length - 1, (verbIdx >= 0 ? verbIdx : Math.floor(tokens.length * 0.55)) + 2)] ?? contactWord;
+        if (contactWord) {
+          events.push({
+            id: `ev_light_${String(lightPropObj.id)}`,
+            actor: String(lead.id),
+            action: "toggleLight",
+            target: `${String(lightPropObj.id)}.switch`,
+            triggerState: wantOff ? "off" : "on",
+            at: prepWord,
+            contactAt: contactWord,
+            endAt: endWord,
+            sfx: wantOff ? "whoosh" : "click",
+          });
+          shotObj.events = events;
+        }
+      }
+    }
+  }
+
+  // 4c. v34 Auto-bind closed/open chest & vault states so locked chests never appear pre-opened!
+  const containerPropObj = props.find((p) => CONTAINER_PROP_TYPES.has(String(p.type ?? "")));
+  if (containerPropObj) {
+    const openMatch = CHEST_OPEN_VERB_RE.exec(sayStr);
+    if (openMatch && lead) {
+      if (!containerPropObj.id) containerPropObj.id = "chest_sync";
+      if (!containerPropObj.initialState) containerPropObj.initialState = "closed";
+      const alreadyHasOpen = events.some((ev) => ev.action === "openDoor" && String(ev.target ?? "").startsWith(String(containerPropObj.id)));
+      if (!alreadyHasOpen) {
+        const tokens = sayStr
+          .replace(/[.,!?;:"“”()—–…]/g, " ")
+          .split(/\s+/)
+          .filter(Boolean);
+        const verbIdx = tokens.findIndex((tok) => /^(bật|mở|nắp)$/i.test(tok));
+        const contactWord = tokens[verbIdx >= 0 ? verbIdx : Math.min(tokens.length - 1, Math.floor(tokens.length * 0.55))] ?? tokens[0];
+        const prepWord = tokens[Math.max(0, (verbIdx >= 0 ? verbIdx : Math.floor(tokens.length * 0.5)) - 2)] ?? contactWord;
+        const endWord = tokens[Math.min(tokens.length - 1, (verbIdx >= 0 ? verbIdx : Math.floor(tokens.length * 0.55)) + 2)] ?? contactWord;
+        if (contactWord) {
+          events.push({
+            id: `ev_open_${String(containerPropObj.id)}`,
+            actor: String(lead.id),
+            action: "openDoor",
+            target: String(containerPropObj.id),
+            at: prepWord,
+            contactAt: contactWord,
+            endAt: endWord,
+            sfx: "creak",
+          });
+          shotObj.events = events;
+        }
+      }
+    } else if (CHEST_CLOSED_RE.test(sayStr) && !containerPropObj.initialState) {
+      containerPropObj.initialState = "closed";
     }
   }
 

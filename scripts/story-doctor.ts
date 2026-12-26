@@ -17,6 +17,7 @@ import { SEATED_POSES, STANDING_BREAK_POSES } from "../src/character/poses";
 import { buildTimeline } from "../src/timeline";
 import { auditTimelineEvents } from "../src/events/validator";
 import { auditNarrationVisualSync } from "../src/events/narrationSync";
+import { auditStoryCraft } from "../src/events/storyQuality";
 import { loadLibrary } from "./location-lib";
 
 type SyncRule = {
@@ -241,18 +242,20 @@ export function runZeroDumbChecks(story: Story): DumbBugResult {
         warnings.push(`⚠️  [v16:${issue.code}${issue.needsReview ? " — CẦN KIỂM TRA" : ""}] ${issue.message}`);
       }
     }
-    // v32 ShotDirector 1:1 Narration-to-Visual Sync Audit
+    // v32/v34 ShotDirector 1:1 Narration-to-Visual & Prop-State Sync Audit
     const syncIssues = auditNarrationVisualSync(story, locMap, lib?.objects ?? {});
     for (const si of syncIssues) {
       const hardSync =
         si.code === "WRONG_ACTOR_FACING_PROP" ||
         si.code === "MISSING_PRESS_EVENT" ||
         si.code === "MISSING_WRITTEN_TEXT_VISUAL" ||
-        si.code === "MISSING_EYEWEAR_VISUAL";
+        si.code === "MISSING_EYEWEAR_VISUAL" ||
+        si.code === "MISSING_LIGHT_TOGGLE_STATE" ||
+        si.code === "MISSING_CONTAINER_STATE";
       if (si.severity === "error" && hardSync) {
-        errors.push(`❌ [v32:${si.code}] ${si.message}`);
+        errors.push(`❌ [v34:${si.code}] ${si.message}`);
       } else {
-        warnings.push(`⚠️  [v32:${si.code}] ${si.message}`);
+        warnings.push(`⚠️  [v34:${si.code}] ${si.message}`);
       }
     }
   } catch {
@@ -438,6 +441,12 @@ function auditStory(story: Story, filePath: string, zeroDumbOnly = false) {
   console.log(`\n🔥 3. KIỂM TRA HOOK, NHỊP DỰNG & GIỮ CHÂN NGƯỜI XEM (${pacingHits.length} lưu ý):`);
   if (!pacingHits.length) console.log("   ✅ Nhịp dựng & Hook đạt chuẩn Viral Shorts!");
   else pacingHits.forEach((h) => console.log("  " + h));
+
+  const craftIssues = auditStoryCraft(story);
+  warnings += craftIssues.length;
+  console.log(`\n✍️  4. CHỐNG SPAM TÊN RIÊNG & CHỐNG LẶP MÔ-TÍP CŨ v34 (${craftIssues.length} vấn đề):`);
+  if (!craftIssues.length) console.log("   ✅ Kể chuyện tự nhiên bằng vai trò/biệt danh, cốt truyện mới mẻ không lặp mô-típ!");
+  else craftIssues.forEach((c) => console.log(`  ⚠️  [v34:${c.code}] ${c.message}`));
 
   const score = Math.max(0, 100 - errors * 18 - warnings * 6);
   const rank = score >= 90 ? "S+ KIỆT TÁC VIRAL 🏆" : score >= 75 ? "A RẤT TỐT (chỉnh thêm chút là bùng nổ)" : score >= 55 ? "B TRUNG BÌNH (cần sửa các cảnh báo trên)" : "C CẦN SỬA GẤP TRƯỚC KHI RENDER";

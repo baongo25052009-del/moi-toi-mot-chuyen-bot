@@ -2129,7 +2129,7 @@ export const Location3D: React.FC<{
   const gl = useThree((s) => s.gl);
   const softGl = isSoftwareWebGL(gl);
   if (softGl && gl.shadowMap.type === THREE.PCFSoftShadowMap) gl.shadowMap.type = THREE.PCFShadowMap;
-  const shadowMapSize = softGl ? 2048 : SHADOW_MAP;
+  const shadowMapSize = softGl ? 1024 : SHADOW_MAP;
   if (view) aimCamera(camera, view);
   else {
     camera.position.set(...cam.from).lerp(new THREE.Vector3(...cam.to), t);
@@ -2194,7 +2194,34 @@ export const Location3D: React.FC<{
   }, [scenery, location.stage, indoor, isNight, isWarmMagic, near]);
 
   const dark = qa === "lights";
-  const effectiveLamps = blackoutMul < 0.5 ? localLamps.filter((l) => l.isFire) : localLamps;
+  // v34: Dynamic real PointLights for interactive lit extra props (magic_lantern_3d, lantern, lamp, lotus_candle_3d, campfire_3d)
+  // When toggled OFF (state.lit <= 0.5), the PointLight immediately extinguishes so nearby ground & characters visibly darken!
+  const dynamicExtraLamps: LocalLamp[] = [];
+  if (!near && !dark && extras.length > 0) {
+    for (const e of extras) {
+      const isLightProp =
+        e.use === "magic_lantern_3d" ||
+        e.use === "lantern" ||
+        e.use === "lamp" ||
+        e.use === "lotus_candle_3d" ||
+        e.use === "campfire_3d";
+      if (!isLightProp) continue;
+      if (e.state?.lit !== undefined && e.state.lit <= 0.5) continue;
+      const yOff = e.use === "magic_lantern_3d" ? 0.92 * e.scale : e.use === "lotus_candle_3d" ? 0.22 * e.scale : 0.42 * e.scale;
+      dynamicExtraLamps.push({
+        at: [e.at[0], e.at[1] + yOff, e.at[2] + 0.12],
+        color: e.color ?? "#ffb840",
+        intensity: isNight ? 10.5 : isWarmMagic ? 7.2 : 5.0,
+        distance: 11.0,
+        isFire: true,
+        rawY: e.at[1] + yOff,
+      });
+    }
+  }
+  const baseEffectiveLamps = blackoutMul < 0.5 ? localLamps.filter((l) => l.isFire) : localLamps;
+  const effectiveLamps = dynamicExtraLamps.length > 0
+    ? [...dynamicExtraLamps, ...baseEffectiveLamps].slice(0, 8)
+    : baseEffectiveLamps;
   applyLight(activeLight, indoor, sunDir, camera, dark ? [] : effectiveLamps);
 
   const hasAnim = useMemo(() => {
@@ -2418,10 +2445,10 @@ export const Location3D: React.FC<{
         shadow-radius={2.0}
         shadow-bias={-0.0004}
         shadow-normalBias={0.025}
-        shadow-camera-left={-r}
-        shadow-camera-right={r}
-        shadow-camera-top={r}
-        shadow-camera-bottom={-r}
+        shadow-camera-left={-(softGl ? Math.min(r, 16) : r)}
+        shadow-camera-right={softGl ? Math.min(r, 16) : r}
+        shadow-camera-top={softGl ? Math.min(r, 16) : r}
+        shadow-camera-bottom={-(softGl ? Math.min(r, 16) : r)}
         shadow-camera-near={10}
         shadow-camera-far={500}
       />
@@ -2436,10 +2463,10 @@ export const Location3D: React.FC<{
         color={isNight ? "#b8d0ff" : indoor ? "#e2eeff" : sun.color}
         castShadow={false}
       />
-      {/* Up to 8 real local PointLights (Hoi An lanterns, streetlamps, neon signs, villa pendants, flickering firelight) */}
+      {/* Up to 8 real local PointLights (including dynamic interactive lanterns/lamps from effectiveLamps!) */}
       {!dark &&
         !near &&
-        localLamps.map((l, i) => {
+        effectiveLamps.map((l, i) => {
           const flick = l.isFire ? 0.90 + 0.16 * Math.sin(time * 9.5 + i * 2.1) + 0.08 * Math.sin(time * 17.3 + i) : blackoutMul;
           return (
             <pointLight

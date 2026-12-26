@@ -275,11 +275,184 @@ export function appendMetallicGlintParts(parts: Part[], phaseSec: number, yCente
 }
 
 /**
+ * v34: Articulate `treasure_chest_3d` and `iron_chest_3d` lids (0 = flat shut with brass padlock, contents hidden;
+ * 1 = lid swung back -58° around rear hinge revealing gold or forged-iron decoy block inside).
+ */
+export function buildArticulatedChestParts(defParts: Part[], openAmt: number): Part[] {
+  const clamped = Math.max(0, Math.min(1, openAmt));
+  const out: Part[] = [];
+  // Parts 0 (body box) & 1 (brass rim) stay anchored; Part 2 is the hinged lid; Parts 3+ are interior contents
+  defParts.forEach((pt, pi) => {
+    if (pi <= 1) {
+      out.push(pt);
+      return;
+    }
+    if (pi === 2) {
+      // Hinge axis runs along rear top lip: y = 0.68, z = -0.42
+      const openDeg = clamped * 58;
+      const rad = (openDeg * Math.PI) / 180;
+      // Local vector from hinge (0, 0.68, -0.42) to closed lid center (0, 0.68, 0) is (0, 0, +0.42)
+      const dy = 0.42 * Math.sin(rad);
+      const dz = 0.42 * Math.cos(rad);
+      out.push({
+        ...pt,
+        at: [0, 0.68 + dy, -0.42 + dz],
+        turn: [-openDeg, 0, 0],
+      });
+      return;
+    }
+    // Interior contents (gold/gems or heavy iron block + note) only visible once lid opens (> 0.12)
+    if (clamped > 0.12) {
+      const reveal = Math.min(1, (clamped - 0.12) / 0.35);
+      const baseScale = typeof pt.scale === "number" ? [pt.scale, pt.scale, pt.scale] : pt.scale ?? [1, 1, 1];
+      out.push({
+        ...pt,
+        scale: [baseScale[0], baseScale[1] * (0.25 + 0.75 * reveal), baseScale[2]],
+      });
+    }
+  });
+
+  // Prominent brass front padlock when closed/locked!
+  if (clamped < 0.25) {
+    out.push(
+      mkPart({ box: [0.18, 0.20, 0.08], at: [0, 0.48, 0.45], color: "#d4a028", round: 0.015 }),
+      mkPart({ box: [0.05, 0.08, 0.09], at: [0, 0.54, 0.46], color: "#27272a", ink: false }),
+      mkPart({
+        tube: [
+          [-0.055, 0.66, 0.45],
+          [-0.055, 0.76, 0.45],
+          [0.055, 0.76, 0.45],
+          [0.055, 0.66, 0.45],
+        ],
+        r: 0.018,
+        color: "#cbd5e1",
+      }),
+    );
+  }
+  return out;
+}
+
+/** v34: Articulate `safe_vault_3d` steel door + brass dial wheel swinging open around left hinge (-82°). */
+export function buildArticulatedVaultParts(defParts: Part[], openAmt: number): Part[] {
+  const clamped = Math.max(0, Math.min(1, openAmt));
+  const out: Part[] = [];
+  const openDeg = -clamped * 82;
+  const rad = (openDeg * Math.PI) / 180;
+  const pivotX = -0.42;
+  const pivotZ = 0.44;
+
+  defParts.forEach((pt, pi) => {
+    // Parts 1..4 are front steel door slab + brass wheel + spokes
+    if (pi >= 1 && pi <= 4) {
+      const rx = pt.at[0] - pivotX;
+      const rz = pt.at[2] - pivotZ;
+      const nx = rx * Math.cos(rad) + rz * Math.sin(rad) + pivotX;
+      const nz = -rx * Math.sin(rad) + rz * Math.cos(rad) + pivotZ;
+      const baseT = turnOf(pt.turn);
+      const wheelSpin = pi >= 3 ? clamped * 160 : 0;
+      out.push({
+        ...pt,
+        at: [nx, pt.at[1], nz],
+        turn: [baseT[0], baseT[1] + openDeg, baseT[2] + wheelSpin],
+      });
+      return;
+    }
+    out.push(pt);
+  });
+
+  if (clamped > 0.1) {
+    // Dark recessed steel interior cavity + stacked gold bars inside when vault swings open
+    out.push(
+      mkPart({ box: [0.80, 1.00, 0.08], at: [0, 0.12, 0.43], color: "#0f172a", ink: false, shadow: false }),
+      mkPart({ box: [0.58, 0.14, 0.24], at: [0, 0.22, 0.26], color: "#eab308", glow: false }),
+      mkPart({ box: [0.46, 0.14, 0.20], at: [0, 0.36, 0.26], color: "#facc15", glow: false }),
+    );
+  }
+  return out;
+}
+
+/**
+ * v34: Real ON/OFF light articulation for lanterns, lamps, lotus candles & campfires.
+ * - lit <= 0.5: strips emissive glow, darkens silk/bulb to unlit charcoal/parchment, and emits rising smoke wisps when just extinguished!
+ * - lit > 0.5: vivid warm glow + soft translucent golden aura halo so ON vs OFF reads unmistakably in a 1-second glance.
+ */
+export function applyLightToggleParts(parts: Part[], useName: string, lit: number, smokePhase?: number): Part[] {
+  const isOn = lit > 0.5;
+  let glowAnchor: [number, number, number] = [0, 0.85, 0];
+  let glowColor = "#ffba32";
+
+  const out: Part[] = parts.map((pt) => {
+    if (!pt.glow) return pt;
+    glowAnchor = [pt.at[0], pt.at[1], pt.at[2]];
+    if (pt.color && pt.color !== "main") glowColor = pt.color;
+    if (!isOn) {
+      const offColor =
+        pt.pattern === "lantern_silk" || useName === "magic_lantern_3d"
+          ? "#4a423b"
+          : useName === "lotus_candle_3d"
+            ? "#332c28"
+            : "#383a40";
+      return {
+        ...pt,
+        glow: false,
+        color: offColor,
+        anim: undefined,
+      };
+    }
+    return {
+      ...pt,
+      glow: true,
+    };
+  });
+
+  if (isOn) {
+    // Soft translucent warm halo around the glowing lamp/lantern core so lit state pops dramatically
+    const haloR = useName === "magic_lantern_3d" ? 0.38 : useName === "lotus_candle_3d" ? 0.18 : 0.24;
+    const haloY = useName === "magic_lantern_3d" ? glowAnchor[1] + 0.22 : glowAnchor[1] + 0.08;
+    out.push(
+      mkPart({
+        ball: haloR,
+        at: [glowAnchor[0], haloY, glowAnchor[2]],
+        color: glowColor,
+        opacity: 0.24,
+        glow: true,
+        ink: false,
+        shadow: false,
+      }),
+    );
+  } else if (smokePhase !== undefined && smokePhase >= 0 && smokePhase < 2.6) {
+    // Curling pale smoke wisps rising from the newly extinguished lantern/candle!
+    const topY = useName === "magic_lantern_3d" ? glowAnchor[1] + 0.58 : glowAnchor[1] + 0.24;
+    for (let k = 0; k < 3; k++) {
+      const age = smokePhase + k * 0.22;
+      const rise = Math.min(0.85, age * 0.34);
+      const sway = Math.sin(age * 4.5 + k * 1.9) * 0.09;
+      const op = Math.max(0.08, 0.42 * (1 - smokePhase / 2.6) * (1 - k * 0.16));
+      out.push(
+        mkPart({
+          ball: 0.055 + k * 0.022 + rise * 0.04,
+          at: [glowAnchor[0] + sway, topY + rise, glowAnchor[2] + (k - 1) * 0.03],
+          color: "#cbd5e1",
+          opacity: op,
+          glow: false,
+          ink: false,
+          shadow: false,
+        }),
+      );
+    }
+  }
+
+  return out;
+}
+
+/**
  * Pure articulation pass for all 3D extras in a shot:
  * - Auto wall-mounted indoor `door` & `blast_door_3d` (with swinging/sliding animation + dark corridor recess)
  * - Depressible glowing `mystery_button_3d` / `glass_pedestal_3d`
  * - Swiveling `security_cam_3d` with scanning beam
  * - Switchable `monitor_wall_3d` display + pulsing `speaker_3d` PA rings
+ * - v34: Articulated `treasure_chest_3d` / `iron_chest_3d` lids & `safe_vault_3d` doors (`state.open`)
+ * - v34: Real ON/OFF light extinguishing/ignition + smoke wisps (`state.lit`) on lanterns/lamps/candles
  * - Animated 3D metallic star-glints (`state.glint === true`)
  */
 export function articulateExtras(
@@ -299,6 +472,7 @@ export function articulateExtras(
         st &&
         (st.open !== undefined ||
           st.pressed ||
+          st.lit !== undefined ||
           st.glowColor ||
           st.aimDeg !== undefined ||
           st.glint ||
@@ -323,6 +497,10 @@ export function articulateExtras(
         e.scale,
         st?.wallMount !== false,
       );
+    } else if ((e.use === "treasure_chest_3d" || e.use === "iron_chest_3d") && st?.open !== undefined) {
+      newParts = buildArticulatedChestParts(def.parts, st.open);
+    } else if (e.use === "safe_vault_3d" && st?.open !== undefined) {
+      newParts = buildArticulatedVaultParts(def.parts, st.open);
     } else if (e.use === "security_cam_3d") {
       const aimDeg = st?.aimDeg ?? 0;
       const rad = (aimDeg * Math.PI) / 180;
@@ -372,6 +550,10 @@ export function articulateExtras(
         }
         return pt;
       });
+    }
+
+    if (st?.lit !== undefined) {
+      newParts = applyLightToggleParts(newParts, e.use, st.lit, st.smokePhase);
     }
 
     if (st?.glint) {

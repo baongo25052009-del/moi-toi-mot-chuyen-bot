@@ -44,6 +44,25 @@ export const OBJECT_ANCHORS: Record<string, { points: Record<string, V3>; halfBo
   water_bottle_3d: { points: { center: [0, 0.16, 0], cap: [0, 0.31, 0] }, halfBox: [0.10, 0.34, 0.10] },
   coin_gold_3d: { points: { center: [0, 0.11, 0] }, halfBox: [0.12, 0.12, 0.04] },
   note_card_3d: { points: { center: [0, 0.10, 0] }, halfBox: [0.15, 0.12, 0.03] },
+  magic_lantern_3d: {
+    points: { handle: [0.18, 0.88, 0], switch: [0.18, 0.82, 0], center: [0.14, 0.82, 0] },
+    halfBox: [0.34, 1.48, 0.30],
+  },
+  lantern: { points: { handle: [0, 0.24, 0], switch: [0, 0.16, 0], center: [0, 0.18, 0] }, halfBox: [0.14, 0.42, 0.14] },
+  lamp: { points: { switch: [0, 0.24, 0], center: [0, 0.28, 0] }, halfBox: [0.18, 0.48, 0.18] },
+  lotus_candle_3d: { points: { center: [0, 0.12, 0], switch: [0, 0.12, 0] }, halfBox: [0.28, 0.18, 0.28] },
+  treasure_chest_3d: {
+    points: { handle: [0, 0.62, 0.42], lid: [0, 0.72, 0.42], center: [0, 0.56, 0] },
+    halfBox: [0.70, 0.92, 0.46],
+  },
+  iron_chest_3d: {
+    points: { handle: [0, 0.62, 0.42], lid: [0, 0.72, 0.42], center: [0, 0.56, 0] },
+    halfBox: [0.70, 0.92, 0.46],
+  },
+  safe_vault_3d: {
+    points: { handle: [0.06, 0.62, 0.52], dial: [0.06, 0.62, 0.52], center: [0, 0.62, 0] },
+    halfBox: [0.56, 1.26, 0.48],
+  },
 };
 
 /** Solid floor obstacles that actors must route cleanly around instead of phasing through. */
@@ -355,6 +374,7 @@ export function evaluateShotEvents(
     const p = shot.props[pi];
     const initOpen = p.initialState === "open" ? 1 : p.initialState === "closed" || p.initialState === "locked" ? 0 : undefined;
     const initPressed = p.initialState === "pressed" ? 1 : 0;
+    const initLit = p.initialState === "off" ? 0 : p.initialState === "on" ? 1 : undefined;
     const initGlow =
       p.initialState === "pressed"
         ? "#22c55e"
@@ -368,6 +388,7 @@ export function evaluateShotEvents(
       renderState: {
         open: initOpen,
         pressed: initPressed,
+        lit: initLit,
         glowColor: initGlow,
         glint: p.glint === true ? true : undefined,
         glintPhase: p.glint === true ? t : undefined,
@@ -382,7 +403,11 @@ export function evaluateShotEvents(
           p.type === "security_cam_3d" ||
           p.type === "speaker_3d" ||
           p.type === "monitor_wall_3d" ||
-          p.type === "cable_run_3d",
+          p.type === "cable_run_3d" ||
+          p.type === "treasure_chest_3d" ||
+          p.type === "iron_chest_3d" ||
+          p.type === "safe_vault_3d" ||
+          p.type === "magic_lantern_3d",
       },
     });
   }
@@ -851,35 +876,118 @@ export function evaluateShotEvents(
         act.d.poseOverride = "pressButton";
         act.d.poseAgeFrames = frame - prepF;
 
-        // Secondary causal device (e.g. blast_door_3d) ONLY reacts AFTER button press contact!
+        // Secondary causal device (e.g. blast_door_3d OR a lamp/lantern toggled by a switch!) ONLY reacts AFTER button press contact!
         if (triggerIdx >= 0 && frame >= contF + 2) {
           const trState = propMap.get(triggerIdx)!;
           const trigU = endF > contF + 2 ? smoothstep((frame - (contF + 2)) / (endF - (contF + 2))) : 1;
-          const wantOpen = ev.triggerState === "open" ? 1 : 0;
-          const startOpen = trState.renderState.open ?? (wantOpen === 0 ? 1 : 0);
-          trState.renderState.open = lerp(startOpen, wantOpen, trigU);
-          if (trigU >= 0.95) {
-            trState.renderState.glowColor = ev.triggerState === "open" ? "#22c55e" : "#ff2e38";
+          if (ev.triggerState === "on" || ev.triggerState === "off") {
+            const wantLit = ev.triggerState === "on" ? 1 : 0;
+            trState.renderState.lit = wantLit;
+            if (wantLit === 0) trState.renderState.smokePhase = Math.max(0, (frame - (contF + 2)) / fps);
+          } else {
+            const wantOpen = ev.triggerState === "open" ? 1 : 0;
+            const startOpen = trState.renderState.open ?? (wantOpen === 0 ? 1 : 0);
+            trState.renderState.open = lerp(startOpen, wantOpen, trigU);
+            if (trigU >= 0.95) {
+              trState.renderState.glowColor = ev.triggerState === "open" ? "#22c55e" : "#ff2e38";
+            }
           }
         }
       }
       continue;
     }
 
-    // -------------------------------- 9. OPEN DOOR / CLOSE DOOR (hand grips handle -> door swings/slides!)
+    // -------------------------------- 8b. v34 TOGGLE LIGHT (turn lantern/lamp/candle ON or OFF right on spoken contact word!)
+    if (ev.action === "toggleLight" && propIdx >= 0) {
+      const lampProp = shot.props[propIdx];
+      const lampState = propMap.get(propIdx)!;
+      lampState.renderState.ignoreZeroG = true;
+      const wantOff =
+        ev.triggerState === "off" ||
+        ev.afterState === "off" ||
+        (ev.triggerState === undefined && ev.afterState === undefined && (lampState.renderState.lit ?? 1) > 0.5);
+      const wantLit = wantOff ? 0 : 1;
+      const startLit = lampState.renderState.lit ?? (wantLit === 0 ? 1 : 0);
+
+      // Keep actor at a crisp, non-clipping side reach distance from the lantern/lamp
+      const sideSign = act.base.x <= lampProp.x ? -1 : 1;
+      const reachGap = lampProp.type === "magic_lantern_3d" ? 0.19 : 0.16;
+      const standX = ev.targetX ?? clamp(lampProp.x + sideSign * reachGap, 0.10, 0.90);
+      const standZ = ev.targetZ ?? clamp(lampProp.z + 0.04, 0.08, 0.94);
+      const moveDx = standX - act.x;
+      const moveDz = standZ - act.z;
+
+      if (frame < contF) {
+        lampState.renderState.lit = startLit;
+      }
+      if (frame >= prepF) {
+        const approachU = contF > prepF ? smoothstep((frame - prepF) / (contF - prepF)) : 1;
+        act.d.dx += moveDx * approachU;
+        act.d.dz += moveDz * approachU;
+        act.d.facing = lampProp.x >= act.base.x + act.d.dx ? "right" : "left";
+        if (shot.gravityMode !== "zeroG" && frame < contF && Math.hypot(moveDx, moveDz) > 0.03) {
+          act.d.walkDistMetres += Math.hypot(moveDx * STAGE_W, moveDz * STAGE_D) * approachU;
+        }
+
+        if (frame >= contF) {
+          lampState.renderState.lit = wantLit;
+          if (wantLit === 0) {
+            lampState.renderState.smokePhase = Math.max(0, (frame - contF) / fps);
+          } else {
+            lampState.renderState.smokePhase = undefined;
+          }
+          // Also propagate optional secondary light target if specified
+          if (triggerIdx >= 0) {
+            const trState = propMap.get(triggerIdx)!;
+            trState.renderState.lit = wantLit;
+            if (wantLit === 0) trState.renderState.smokePhase = Math.max(0, (frame - contF) / fps);
+          }
+        }
+
+        const lampWorld = propAnchorWorld(
+          axes,
+          lampProp,
+          { x: lampProp.x, z: lampProp.z, liftPx: lampProp.y ?? 0, rotYDeg: camTurnDeg + lampProp.rotate },
+          targetRef?.anchor ?? "switch",
+          lampState.renderState,
+        );
+        const fadeOut = frame > endF ? clamp(1 - (frame - endF) / 8, 0, 1) : 1;
+        act.d.handTargetWorld = lampWorld;
+        act.d.handWeight = approachU * fadeOut;
+        act.d.poseOverride = "reach";
+        act.d.poseAgeFrames = frame - prepF;
+      }
+      continue;
+    }
+
+    // -------------------------------- 9. OPEN DOOR / CLOSE DOOR (doors, blast doors, treasure/iron chests & vault safes!)
     if ((ev.action === "openDoor" || ev.action === "closeDoor") && propIdx >= 0) {
       const doorProp = shot.props[propIdx];
       const doorState = propMap.get(propIdx)!;
       doorState.renderState.ignoreZeroG = true;
       const wantOpen = ev.action === "openDoor" ? 1 : 0;
       const startOpen = doorState.renderState.open ?? (wantOpen === 1 ? 0 : 1);
+      const isChest = doorProp.type === "treasure_chest_3d" || doorProp.type === "iron_chest_3d";
+      const isSafe = doorProp.type === "safe_vault_3d";
 
-      // Stand cleanly in front/side of the door jamb so torso NEVER clips through the door slab!
-      const clearX = ev.targetX ?? clamp(doorProp.x - 0.16, 0.08, 0.92);
-      const clearZ = ev.targetZ ?? clamp(doorProp.z + 0.14, 0.14, 0.95);
+      // Stand cleanly to the side/front of door jamb, chest, or vault so torso NEVER clips through!
+      const sideSign = act.base.x <= doorProp.x ? -1 : 1;
+      const clearX =
+        ev.targetX ??
+        (isChest || isSafe
+          ? clamp(doorProp.x + sideSign * 0.22, 0.10, 0.90)
+          : clamp(doorProp.x - 0.16, 0.08, 0.92));
+      const clearZ =
+        ev.targetZ ??
+        (isChest || isSafe
+          ? clamp(doorProp.z + 0.06, 0.12, 0.95)
+          : clamp(doorProp.z + 0.14, 0.14, 0.95));
       const moveDx = clearX - act.x;
       const moveDz = clearZ - act.z;
 
+      if (frame < contF) {
+        doorState.renderState.open = startOpen;
+      }
       if (frame >= prepF) {
         const approachU = contF > prepF ? smoothstep((frame - prepF) / (contF - prepF)) : 1;
         act.d.dx += moveDx * approachU;
@@ -893,13 +1001,13 @@ export function evaluateShotEvents(
           axes,
           doorProp,
           { x: doorProp.x, z: doorProp.z, liftPx: doorProp.y ?? 0, rotYDeg: camTurnDeg + doorProp.rotate },
-          "handle",
+          isChest ? "lid" : isSafe ? "dial" : "handle",
           doorState.renderState,
         );
         const fadeOut = frame > endF ? clamp(1 - (frame - endF) / 8, 0, 1) : 1;
         act.d.handTargetWorld = handleWorld;
         act.d.handWeight = approachU * fadeOut;
-        act.d.poseOverride = ev.action === "closeDoor" ? "push" : "holdHandle";
+        act.d.poseOverride = ev.action === "closeDoor" ? "push" : isChest ? "reach" : "holdHandle";
         act.d.poseAgeFrames = frame - prepF;
         act.d.anchored = frame >= contF && frame <= endF;
       }

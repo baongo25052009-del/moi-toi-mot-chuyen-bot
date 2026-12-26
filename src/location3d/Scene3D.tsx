@@ -206,7 +206,7 @@ export const Scene3D: React.FC<{
           ),
         });
       }
-      if (p.glow) glows.push({ kind: "glow", x: s.x, y: s.y - 110 * s.s, r: 380 * s.s, color: p.color ?? "#ffe28a", a: 0.5 + 0.12 * Math.sin(t * 5) });
+      if (p.glow && pKin?.renderState.lit !== 0) glows.push({ kind: "glow", x: s.x, y: s.y - 110 * s.s, r: 380 * s.s, color: p.color ?? "#ffe28a", a: 0.5 + 0.12 * Math.sin(t * 5) });
     }
   });
 

@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-25T11:35:42.896Z",
   "source": "gemini-free:gemini-flash-latest",
   "styleDirectives": [
+    "Kể chuyện tự nhiên không đọc tên riêng lặp lại: Gọi nhân vật bằng vai trò/biệt danh/đại từ sinh động ('một tên trộm', 'lão thợ rèn', 'thanh niên này', 'ông khách khó tính', 'hắn', 'gã', 'lão'...) thay vì đọc tên riêng liên tục từng câu!",
+    "Chống mô-típ cũ & tăng chất hài thông minh: Cấm lặp kịch bản 'trao chìa khóa vàng', 'cấm bấm nút đỏ / cấm thổi đèn nhận 10 tỷ vì làm đúng luật' hay 'rạp thực tế ảo'; thay bằng đấu trí đời thường, phản đòn hài hước hoặc nhân quả bất ngờ cười ra nước mắt!",
+    "Hành động & vật thể thật 100%: Lời kể nói tắt/bật đèn thì đèn phải TẮT/BẬT thật (toggleLight); nói rương khóa kín thì rương phải đóng nắp có ổ khóa (initialState:'closed'); nói bật mở rương/két thì nắp/cửa phải xoay mở thật (openDoor)!",
     "Hook 0-2.5s: Đặt nhân vật ở khung hình 0 ngay giữa hành động (35-50% chiều cao màn hình), đạo cụ xung đột xuất hiện lập tức không dùng chuyển cảnh lia máy trống.",
-    "Diễn xuất 2.5D: Áp dụng nghiêm ngặt Anticipation 4-6 frame trước mọi cử động nhanh, đập pose chính trong 1 frame rồi đàn hồi (overshoot) 6-10 frame để tạo trọng lực chân thực.",
-    "Phối màu & Đổ bóng: Duy trì nguồn sáng ấm rực (Highlight L95 >= 88) tạo vệt sáng tập trung, toàn bộ bóng đổ chuyển sắc tím chàm (L 3..18), cấm tuyệt đối sắc xám đục.",
-    "Bố cục Staging: Mỗi cảnh chỉ duy trì 1 tâm điểm thị giác rõ ràng; khán giả tắt toàn bộ âm thanh trên điện thoại vẫn nắm trọn 100% tình huống qua hành động nhân vật.",
     "Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối."
   ],
   "freshViralIdeas": [

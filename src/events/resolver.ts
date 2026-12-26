@@ -73,6 +73,8 @@ function defaultPhaseDurations(action: ActionEvent["action"]): { prep: number; r
     case "openDoor":
     case "closeDoor":
       return { prep: 0.35, res: 0.85 };
+    case "toggleLight":
+      return { prep: 0.35, res: 0.65 };
     case "holdAnchor":
     case "grab":
       return { prep: 0.30, res: 0.90 };
@@ -89,6 +91,11 @@ function defaultEventSfx(ev: ActionEvent): { contact?: string; impact?: string }
   switch (ev.action) {
     case "pressButton":
       return { contact: ev.sfx ?? "click", impact: ev.impactSfx ?? (ev.triggerTarget ? "door" : undefined) };
+    case "toggleLight":
+      return {
+        contact: ev.sfx ?? (ev.triggerState === "off" || ev.afterState === "off" ? "whoosh" : "click"),
+        impact: ev.impactSfx,
+      };
     case "closeDoor":
       return { contact: ev.sfx ?? "door", impact: ev.impactSfx ?? "impact" };
     case "openDoor":
@@ -146,10 +153,11 @@ export function resolveShotEvents(
       prepareSec = startHit.sec;
       contactSec = Math.max(prepareSec + 0.08, contactHit.sec);
     } else {
-      // If only `at` is given on instantaneous verbs (drop, pressButton, throw, impact),
+      // If only `at` is given on instantaneous verbs (drop, pressButton, toggleLight, throw, impact),
       // land contact RIGHT ON the spoken cue word and start prepare `prepDur` earlier!
       const instantPeak =
         ev.action === "pressButton" ||
+        ev.action === "toggleLight" ||
         ev.action === "drop" ||
         ev.action === "release" ||
         ev.action === "throw" ||

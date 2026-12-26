@@ -26,6 +26,7 @@ export const ACTION_VERBS = [
   "impact",
   "handOver",
   "aimCamera",
+  "toggleLight",
 ] as const;
 
 export type ActionVerb = (typeof ACTION_VERBS)[number];
@@ -87,8 +88,10 @@ export type ResolvedEvent = ActionEvent & {
 };
 
 export type PropRenderState = {
-  open?: number; // 0 = closed, 1 = fully open (doors, blast_door_3d)
+  open?: number; // 0 = closed, 1 = fully open (doors, blast_door_3d, treasure_chest_3d, iron_chest_3d, safe_vault_3d)
   pressed?: number; // 0 = unpressed, 1 = fully depressed (mystery_button_3d, glass_pedestal_3d)
+  lit?: number; // v34: 0 = completely off/extinguished, 1 = lit/glowing (magic_lantern_3d, lantern, lamp, lotus_candle_3d, campfire_3d)
+  smokePhase?: number; // v34: seconds elapsed since extinguishing a flame/lantern (drives rising smoke wisp)
   glowColor?: string; // status LED / button / monitor screen feedback override
   ignoreZeroG?: boolean; // anchored or currently held prop must never randomly tumble in zero-G
   aimDeg?: number; // v16: yaw swivel angle in degrees for security_cam_3d head + scanning cone

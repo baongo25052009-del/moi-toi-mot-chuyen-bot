@@ -56,6 +56,7 @@ import { sceneryOf } from "../../src/location3d/bounds";
 import { planShot, shotView } from "../../src/location3d/stage";
 import { auditTimelineEvents } from "../../src/events/validator";
 import { auditNarrationVisualSync, compileShotVisualSync } from "../../src/events/narrationSync";
+import { auditStoryCraft } from "../../src/events/storyQuality";
 import { loadLibrary } from "../location-lib";
 import { ALL_100_EPISODES, episodeToStory, type ScriptEpisode } from "../script-bank-100";
 import { prepare, slugOf, type Prepared } from "../prepare";
@@ -295,6 +296,7 @@ export const ALLOWED_PROPS = [
   "money_pile_3d",
   "safe_vault_3d",
   "treasure_chest_3d",
+  "iron_chest_3d",
   "scoreboard_3d",
   "mystery_button_3d",
   "glass_pedestal_3d",
@@ -368,6 +370,7 @@ const PROMPT_EVENT_ACTIONS = [
   "walk",
   "liftToEye",
   "drop",
+  "toggleLight",
 ] as const;
 
 const VALID_POSES = new Set<string>(POSES);
@@ -1549,12 +1552,20 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
                 press: "pressButton",
                 pushButton: "pressButton",
                 open: "openDoor",
+                openChest: "openDoor",
                 close: "closeDoor",
                 handover: "handOver",
                 give: "handOver",
                 pullcollar: "pullCollar",
                 aim: "aimCamera",
                 lift: "liftToEye",
+                turnOff: "toggleLight",
+                turnOn: "toggleLight",
+                blowOut: "toggleLight",
+                extinguish: "toggleLight",
+                ignite: "toggleLight",
+                switchLight: "toggleLight",
+                toggle: "toggleLight",
               });
               if (act) e.action = act;
             }
@@ -1775,7 +1786,7 @@ export function formatValidationError(err: unknown): string {
  */
 export function validateStoryComplete(
   story: Story,
-  opts: { requireAiQuality?: boolean; genre?: Genre } = {},
+  opts: { requireAiQuality?: boolean; genre?: Genre; customTopic?: string } = {},
 ): { ok: true } | { ok: false; report: string } {
   const errors: string[] = [];
   const lib = getLibrary();
@@ -1928,7 +1939,9 @@ export function validateStoryComplete(
   }
   if (opts.requireAiQuality) {
     const syncErrs = auditNarrationVisualSync(story, locations, lib.objects).filter((x) => x.severity === "error");
-    for (const se of syncErrs) errors.push(`[v32:narration-sync:${se.code}] ${se.message}`);
+    for (const se of syncErrs) errors.push(`[v34:narration-sync:${se.code}] ${se.message}`);
+    const craftErrs = auditStoryCraft(story, { allowTopicText: opts.customTopic }).filter((x) => x.severity === "error");
+    for (const ce of craftErrs) errors.push(`[v34:story-craft:${ce.code}] ${ce.message}`);
     if ((board.facts.offscreenProps ?? 0) > 0) {
       errors.push(
         `[v32:offscreen-props] Có ${board.facts.offscreenProps} đạo cụ bị cắt/ra ngoài khung hình dọc 9:16! Hãy đặt prop sát gần nhân vật (|prop.x - actor.x| <= 0.26) hoặc đổi framing sang medium/full.`,
@@ -2065,19 +2078,19 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
   const isHorror = genre === "horror";
   const genreBrief: Record<Genre, string> = {
     rule_bent:
-      'Thể loại SERIES CHỦ LỰC "THẾ GIỚI LỆCH MỘT LUẬT": Một quy luật đời thường bất ngờ bị bẻ lệch (VD: trọng lực nghiêng 30°, ma sát biến mất 10 phút, đồ càng nhẹ càng nặng, mọi vật rơi chậm 5 giây, tiếng vang biến thành vật rắn...). BỘ 3 NHÂN VẬT CỐ ĐỊNH: 1) "tit" (Tít — tò mò, hay thử mẹo, áo hoodie cam #ec7026, tóc messy nâu #5e331c, skin="#fbd9b6", build normal), 2) "may" (Mây — thực tế, hơi cầu toàn, áo khoác jacket xanh cổ vịt #1f6f70, accentColor="#f2ba40", tóc bob xanh đen #173440, glasses="square", skin="#fde0c2", build normal), 3) "nut" (Nút — linh vật đá nhỏ kỳ quặc species="creature", color="#c86c4a", accentColor="#8ea882", build kid — luôn hiểu thế giới theo kiểu đồ ăn/giấc ngủ nhưng vô tình cứu bồ bằng hành động!). BẮT BUỘC dùng "light": "diorama_warm" ở đa số cảnh, đặt "worldRule": {"kind": "gravity_tilt"|"gravity_up"|"zero_friction"|"time_freeze"|"bounce_world"|"heavy_light"|"magnet_pull", "triggerAt": 0.4, "angleDeg": 30} ở các cảnh luật bị lệch để đồ vật (ceramic_mug_3d, biscuit_jar_3d, book_stack_3d, chair) TRƯỢT/LẬT/BAY TRƯỚC rồi nhân vật mới mất thăng bằng! Hài duyên dáng từ tính cách & hậu quả, KHÔNG kinh dị, KHÔNG tối om!',
+      'Thể loại HÀI HƯỚC — "THẾ GIỚI LỆCH MỘT LUẬT": Một quy luật đời thường bất ngờ bị bẻ lệch tạo nên hàng loạt tình huống dở khóc dở cười (VD: trọng lực nghiêng 30°, ma sát biến mất 10 phút, ai nói khoác thì đồ trên tay tự trượt đi, đồ càng nhẹ càng nặng ngàn cân...). Nhân vật mới mẻ theo đúng nghề nghiệp/vai trò từng tập (VD: lão thợ rèn, tên trộm, chàng shipper, ông khách khó tính, bà chủ quán — TUYỆT ĐỐI KHÔNG đọc tên riêng lặp đi lặp lại!). Đặt "worldRule": {"kind": "gravity_tilt"|"gravity_up"|"zero_friction"|"time_freeze"|"bounce_world"|"heavy_light"|"magnet_pull", "triggerAt": 0.4, "angleDeg": 30} ở các cảnh luật bị lệch để đồ vật (ceramic_mug_3d, biscuit_jar_3d, book_stack_3d, chair) TRƯỢT/LẬT/BAY TRƯỚC rồi nhân vật mới mất thăng bằng! Hài duyên dáng, KHÔNG kinh dị!',
     history_weird:
-      "Thể loại: CHUYỆN CÓ THẬT KỲ DỊ TRONG LỊCH SỬ (phong cách Ricks Clips — những sự kiện có thật ngoài đời khó tin đến mức tưởng bịa: giải đấu kỳ quặc, phát minh điên rồ, vụ lách luật lịch sử, vụ trộm kinh điển, chiến lược thiên tài, sự cố hài hước có thật!). KHÔNG kinh dị, KHÔNG phòng thí nghiệm tối — hãy dùng bối cảnh BAN NGÀY / HOÀNG HÔN tươi sáng, ngoài trời, rực rỡ và kể chuyện duyên dáng, cuốn hút!",
+      "Thể loại: CHUYỆN CÓ THẬT KỲ DỊ & HÀI HƯỚC TRONG LỊCH SỬ (phong cách Ricks Clips — những sự kiện có thật ngoài đời khó tin đến mức tưởng bịa: giải đấu kỳ quặc, phát minh điên rồ, vụ lách luật lịch sử cười ra nước mắt, vụ trộm kinh điển tự chui vào rọ, chiến lược thiên tài!). Gọi nhân vật bằng vai trò/nghề nghiệp ('nhà phát minh', 'tên trộm', 'vị vua', 'anh lính', 'tay thương lái') thay vì lặp tên riêng. Bối cảnh BAN NGÀY / HOÀNG HÔN rực rỡ!",
     clever_trick:
-      "Thể loại: MÁNH KHÓE THÔNG MINH / LÁCH LUẬT / PHẢN ĐÒN CỰC GẮT (chuyện đời thường, thương trường, chợ, quán cà phê, tòa án, văn phòng, gameshow: một nhân vật bị chèn ép hoặc gặp luật lệ oái oăm rồi dùng trí thông minh lật ngược tình thế cực hả hê!). Bối cảnh BAN NGÀY tươi sáng, biểu cảm hài hước — TUYỆT ĐỐI KHÔNG kinh dị, KHÔNG tối om!",
+      "Thể loại: HÀI ĐẤU TRÍ / PHẢN ĐÒN CỰC GẮT / NHÂN QUẢ CƯỜI RA NƯỚC MẮT (chuyện đời thường, phố cổ, chợ, xưởng thợ rèn, quán ăn, tòa án, sân thượng: một kẻ khôn lỏi/tên trộm/ông khách hống hách định giở trò nhưng gặp đúng cao thủ như lão thợ rèn, bà chủ tiệm hay tay bảo vệ lật kèo cực hả hê!). Hài hước duyên dáng, CẤM mô-típ 'trao chìa khóa vàng / cấm bấm nút nhận 10 tỷ'!",
     science_mystery:
-      "Thể loại: BÍ ẨN KHOA HỌC & HIỆN TƯỢNG TỰ NHIÊN / SINH TỒN CÓ THẬT (hiện tượng kỳ lạ ngoài đại dương, núi tuyết, sa mạc, rừng rậm, đảo hoang, bầu trời, tàu thủy hoặc trạm không gian: mở đầu bằng câu hỏi/sự cố gây sốc rồi giải mã bằng vật lý/sinh tồn cực thông minh!). Ánh sáng ban ngày/hoàng hôn sống động — KHÔNG làm phòng thí nghiệm kinh dị!",
+      "Thể loại: BÍ ẨN KHOA HỌC & MẸO VẬT LÝ CỰC THÔNG MINH (hiện tượng kỳ lạ ngoài đại dương, vịnh biển, núi tuyết, đồi thông, đảo hoang, trạm vũ trụ: mở đầu bằng cú sốc hoặc trò cá cược hài hước rồi giải mã bằng vật lý/sinh tồn cực thông minh!). Ánh sáng ban ngày/hoàng hôn sống động — KHÔNG phòng lab tối om!",
     whatif:
-      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' ĐỘC LẠ ĐA BỐI CẢNH (ý tưởng mới hoàn toàn chưa từng làm — VD: mọi âm thanh trên Trái Đất biến mất một ngày, bạn đột nhiên nói được tiếng động vật, mọi người đều thấy thanh pin năng lượng trên đầu, tiền giấy biến thành thời gian... Bối cảnh ban ngày/hoàng hôn đa dạng từ thành phố, công viên, bãi biển tới quán cà phê!).",
+      "Thể loại: GIẢ TƯỞNG 'SẼ RA SAO NẾU' HÀI HƯỚC & ĐỘC LẠ (ý tưởng mới toanh chưa từng làm — VD: mọi cái bóng biết mách lẻo chủ nhân, đồ ăn bạn khen ngon sẽ lập tức nhân đôi, mọi lời khoe khoang hiện giá tiền thật trên trán, máy đếm bước chân biến thành tiền trả nợ... Gọi nhân vật bằng 'thanh niên này', 'anh shipper', 'ông hàng xóm', 'gã trộm', 'hắn'!).",
     scifi:
-      "Thể loại: KHOA HỌC VIỄN TƯỞNG TƯƠI SÁNG & PHIÊU LƯU (du hành thời gian, cảng vũ trụ, thành phố tương lai ban ngày, robot đời thường giúp việc tạo tình huống dở khóc dở cười, công nghệ đọc ký ức hay dịch chuyển tức thời — CẤM mô-típ phòng lab tối om / camera an ninh / sập cửa khóa nhốt kiểu kinh dị!).",
+      "Thể loại: KHOA HỌC VIỄN TƯỞNG HÀI HƯỚC & PHIÊU LƯU (du hành thời gian gặp sự cố oái oăm, robot giúp việc hiểu quá sát nghĩa đen gây cười bể bụng, công nghệ đọc ký ức hay dịch chuyển tức thời — CẤM mô-típ phòng lab tối om / sập cửa khóa nhốt / rạp thực tế ảo!).",
     horror:
-      "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA CÓ TWIST THÔNG MINH (câu chuyện lạ lùng ở rừng đêm, tàu điện ngầm cuối ngày, con hẻm cũ, căn nhà cổ hay ngôi đền tre — CẤM lặp tầng 13, thang máy, 3 giờ sáng hay phòng thí nghiệm khóa cửa!).",
+      "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA CÓ TWIST THÔNG MINH (câu chuyện lạ lùng ở phố cổ đêm sương, biệt thự đồi thông, rừng đêm, tàu điện ngầm cuối ngày hay ngôi đền tre — CẤM lặp tầng 13, thang máy, 3 giờ sáng hay phòng thí nghiệm khóa cửa!).",
   };
 
   // Dynamically discover newly self-evolved 3D worlds (`locations/auto_*.json`) so videos NEVER stay stuck on old scenes!
@@ -2152,46 +2165,46 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
 
   const sampleShot = isHorror
     ? `{
-  "say": "Khánh bước nhanh qua hành lang tối rồi cúi nhặt chiếc chìa khóa cũ trên sàn.",
-  "location": "open_world_haunted_house",
-  "light": "horror_moon",
-  "grade": "horror_cold",
-  "framing": "full",
-  "focus": "khanh",
-  "camera": "tracking",
-  "camAngle": "low",
+  "say": "Tên trộm lẻn sát hiên nhà cổ rồi thò tay tắt phụt chiếc đèn lồng sáng rực!",
+  "location": "open_world_hoian_lantern_river",
+  "light": "night",
+  "grade": "cinematic",
+  "framing": "medium",
+  "focus": "thief",
+  "camera": "pushIn",
+  "camAngle": "eye",
   "lens": "standard",
   "transition": "cut",
-  "fx": ["fogCrawl"],
-  "sfx": ["footsteps", "metal"],
-  "actors": [{ "id": "khanh", "x": 0.30, "z": 0.56, "pose": "sneak", "expression": "worried", "facing": "right", "talking": false }],
-  "props": [{ "id": "old_key", "type": "key_3d", "x": 0.54, "z": 0.56, "scale": 0.72 }],
-  "beats": [{ "at": "chìa", "actor": "khanh", "pose": "examineFloor", "expression": "surprised", "sfx": "metal" }],
-  "events": [{ "actor": "khanh", "action": "pickUp", "target": "old_key", "at": "cúi", "contactAt": "nhặt", "endAt": "sàn", "sfx": "metal" }]
+  "fx": ["fireflies"],
+  "sfx": ["footsteps", "whoosh"],
+  "actors": [{ "id": "thief", "x": 0.36, "z": 0.56, "pose": "sneak", "expression": "scheming", "facing": "right", "talking": false }],
+  "props": [{ "id": "porch_lantern", "type": "magic_lantern_3d", "x": 0.62, "z": 0.52, "scale": 0.90, "glow": true, "initialState": "on" }],
+  "beats": [{ "at": "phụt", "actor": "thief", "pose": "chinSmug", "expression": "smug" }],
+  "events": [{ "actor": "thief", "action": "toggleLight", "target": "porch_lantern.switch", "triggerState": "off", "at": "thò", "contactAt": "tắt", "endAt": "rực", "sfx": "whoosh" }]
 }`
     : `{
-  "say": "Giữa khu chợ nắng gắt, Nam mỉm cười trao chiếc phong bì vàng khiến ông chủ sững sờ.",
-  "location": "open_world_comedy_market",
+  "say": "Thanh niên láu cá hả hê bật tung nắp rương, còn lão thợ rèn phía sau chỉ khoanh tay cười thầm!",
+  "location": "open_world_halong_floating_village",
   "light": "day",
   "grade": "golden_anime",
-  "framing": "medium",
-  "focus": "nam",
+  "framing": "full",
+  "focus": "thief",
   "camera": "arcRight",
   "camAngle": "eye",
   "lens": "standard",
   "transition": "cut",
-  "fx": ["dust", "godrays"],
-  "sfx": ["crowd", "paper"],
+  "fx": ["dust"],
+  "sfx": ["creak"],
   "actors": [
-    { "id": "nam", "x": 0.34, "z": 0.52, "pose": "talk", "expression": "smug", "facing": "right", "talking": true },
-    { "id": "ongchu", "x": 0.68, "z": 0.52, "pose": "crossed", "expression": "suspicious", "facing": "left", "talking": false }
+    { "id": "thief", "x": 0.34, "z": 0.56, "pose": "inspect", "expression": "grin", "facing": "right", "talking": false },
+    { "id": "blacksmith", "x": 0.72, "z": 0.54, "pose": "crossed", "expression": "smug", "facing": "left", "talking": false }
   ],
-  "props": [{ "id": "gold_env", "type": "envelope_3d", "x": 0.50, "z": 0.52, "scale": 0.9 }],
+  "props": [{ "id": "decoy_chest", "type": "iron_chest_3d", "x": 0.54, "z": 0.52, "scale": 0.82, "initialState": "closed" }],
   "beats": [
-    { "at": "mỉm", "actor": "nam", "pose": "handOver", "expression": "grin" },
-    { "at": "sững", "actor": "ongchu", "pose": "jawDrop", "expression": "shocked", "sfx": "gasp" }
+    { "at": "tung", "actor": "thief", "pose": "jawDrop", "expression": "shocked", "sfx": "gasp" },
+    { "at": "thầm", "actor": "blacksmith", "pose": "laughBelly", "expression": "laugh" }
   ],
-  "events": [{ "actor": "nam", "action": "handOver", "target": "gold_env", "triggerTarget": "actor:ongchu", "at": "trao", "contactAt": "phong", "endAt": "chủ", "sfx": "paper" }]
+  "events": [{ "actor": "thief", "action": "openDoor", "target": "decoy_chest", "at": "hả", "contactAt": "bật", "endAt": "rương", "sfx": "creak" }]
 }`;
 
   const recentList = usedTitles.slice(-18).map((t) => `- ${t}`).join("\n") || "(chưa có)";
@@ -2200,86 +2213,77 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     ? `\nCHỦ ĐỀ BẮT BUỘC DO CHỦ KÊNH ĐẶT TRÊN WEB STUDIO:\n"${customTopic.trim()}"\nHãy biến đúng ý tưởng này thành câu chuyện hoạt hình **46–58 giây (TỐI THIỂU 45 GIÂY)** cực cuốn, mạch truyện rõ ràng dễ hiểu đầu-cuối, xem xong muốn tua lại ngay!\n`
     : "";
 
-  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v30 (phong cách hoạt hình 2D sắc nét viền mực đậm trong thế giới 3D có đèn ấm & bóng tím chàm, chớp mắt chuyển cảm xúc tự nhiên, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **190–235 từ tiếng Việt**).
+  return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v34 (phong cách nhân vật 2D sắc nét trong thế giới 3D điện ảnh có ánh sáng đèn thật & bóng tím chàm, giọng kể hài hước duyên dáng kiểu Ricks Clips Việt Nam, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
+Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **195–240 từ tiếng Việt**).
 ${topicDirective}
 ${genreBrief[genre]}
 ${evolutionSection}
 
-CÔNG THỨC TRIỆU VIEW YOUTUBE SHORTS 2026 (GIỮ CHÂN 0–3 GIÂY & VÒNG LẶP XEM LẠI):
-- HỒI 1 — SCROLL-STOPPER HOOK 0–2.5 GIÂY (Cảnh S00: TỐI ĐA 14 TỪ, MỞ THẲNG VÀO BIẾN CỐ!):
-  * S00 PHẢI đánh thẳng vào nghịch lý / con số cụ thể / tình huống sốc ngay từ giây 0 (VD: "Anh giao hàng bấm nhầm nút đỏ — cả tòa nhà lập tức đóng băng trong đúng năm phút!").
-  * TUYỆT ĐỐI CẤM mở bài buồn ngủ kiểu sách giáo khoa ("Giữa góc phố đông đúc, Nam mang theo...", "Tưởng tượng...", "Xin chào...", "Hôm nay...").
-  * Cảnh S01–S02 giải thích cực rõ quy luật / mức cược cụ thể bằng hành động nhìn thấy ngay khi TẮT TIẾNG!
-- HỒI 2 — LEO THANG HÀNH ĐỘNG & ĐẠO CỤ CÓ THẬT (Cảnh S03–S07, 12–30s):
-  * QUY TẮC 1:1 THỊ GIÁC (BẮT BUỘC!): CHỈ chọn câu chuyện xoay quanh vật thể CÓ THẬT trong kho đạo cụ 3D của engine (${ALLOWED_PROPS.slice(0, 28).join(", ")}) — VD: chìa khóa, két sắt, cọc tiền, phong bì, điện thoại, ly cà phê, bảng điểm, nút bí mật, camera an ninh, vali, cửa sắt, đồng hồ, sách, cúp! TUYỆT ĐỐI KHÔNG bịa cốt truyện phụ thuộc động vật/vật thể không có model 3D (như 200 con gà, đàn voi, rồng...) khiến màn hình trống trơn không khớp lời kể!
-  * Dùng **3 bối cảnh 3D gắn kết chặt** (ở lại 3–5 cảnh mỗi nơi, KHÔNG nhảy cảnh rời rạc).
-- HỒI 3 — BƯỚC NGOẶT GÂY TÒ MÒ (Cảnh S08–S10, 30–43s):
-  * Tạo điểm ngoặt rõ ràng ("Nhưng đúng lúc đó...") khiến người xem phải ở lại biết đáp án. Mọi đạo cụ dùng ở cú lật PHẢI xuất hiện rõ từ hồi 1–2 (Chekhov's Gun!).
-- HỒI 4 — IM LẶNG 0.72s & CÚ LẬT ĐẮT GIÁ NỐI VÒNG LẶP (Cảnh S11–S14, 43–56s):
-  * ĐẶT \`"silenceDrop": true\` và \`"framing": "close"\` ở cảnh hé lộ cú twist cuối!
-  * Cú twist PHẢI có lời giải thích bất ngờ nhưng CỰC KỲ HỢP LÝ khiến khán giả phải ồ lên và muốn tua lại xem từ đầu!
-  * TUYỆT ĐỐI CẤM kết cụt/nhạt kiểu "Chẳng ai hiểu anh ta làm vậy để làm gì cả" HOẶC kết bằng lời kêu gọi ("Bạn chọn A hay B?", "Comment bên dưới nhé!", "Đăng ký kênh..."). Mọi câu hỏi tranh luận chỉ đặt trong \`ownerComment\`!
-- GIỌNG ĐỌC & ÂM THANH KHỚP 1:1 KỊCH BẢN (QUAN TRỌNG NHẤT):
-  * GIỮ 100% GIỌNG KỂ NHẤT QUÁN **"Ngọc Huyền" với \`"rate": "+0%"\`** (giọng 48kHz tự nhiên hoàn hảo, KHÔNG đặt \`voiceOverride\`!).
-  * CHỈ ĐẶT \`sfx\` KHI LỜI KỂ HOẶC HÌNH ẢNH CÓ ĐÚNG ÂM THANH ĐÓ (1–2 SFX đắt giá mỗi cảnh, CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!):
-    - Còi báo / đèn đỏ hú -> \`"alarm"\`
-    - Gõ kính / gõ cửa -> \`"knock"\`
-    - Mở / đóng cửa -> \`"door"\` hoặc \`"creak"\`
-    - Bước chân chạy / rình -> \`"footsteps"\`
-    - Tim đập hồi hộp -> \`"heartbeat"\`
-    - Rơi đồ / va chạm -> \`"thud"\` hoặc \`"impact"\`
-    - Mở tờ giấy / phong bì -> \`"paper"\`
-    - Bấm nút / điện thoại -> \`"click"\`
-    - Tiền thưởng / xu -> \`"cash"\` hoặc \`"coins"\`
-- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): Trả về mảng 3 tiêu đề tiếng Việt gây tò mò cực mạnh, **<= 60 ký tự mỗi câu** (KHÔNG nhồi hashtag!).
-- BÌNH LUẬN CHỦ KÊNH RIÊNG CHO TẬP NÀY ("ownerComment"): 1 câu hỏi tranh luận ngắn (45–180 ký tự có emoji) bám sát cú twist để kéo bình luận.
+LUẬT KỂ CHUYỆN TRIỆU VIEW v34 (QUAN TRỌNG NHẤT — VI PHẠM SẼ BỊ LOẠI NGAY LẬP TỨC!):
+1. TUYỆT ĐỐI KHÔNG ĐỌC TÊN RIÊNG LẶP ĐI LẶP LẠI (CẤM "Minh... Mai... Minh... Cụ Hòa..."):
+   - Khán giả cực kỳ ngán kiểu kể chuyện máy móc cứ lặp đi lặp lại tên riêng từng câu!
+   - HÃY đặt tên nhân vật trong \`cast\` bằng **VAI TRÒ / NGHỀ NGHIỆP / BIỆT DANH SINH ĐỘNG**:
+     VD: \`"thief": {"name": "Tên trộm", ...}\`, \`"blacksmith": {"name": "Lão thợ rèn", ...}\`, \`"shipper": {"name": "Anh shipper", ...}\`, \`"boss": {"name": "Ông chủ khó tính", ...}\`, \`"guard": {"name": "Tay bảo vệ", ...}\`!
+   - Trong lời kể \`"say"\`, gọi nhân vật tự nhiên, linh hoạt và giàu tính hài hước như người thật kể chuyện: **"một tên trộm khét tiếng"**, **"lão thợ rèn"**, **"thanh niên này"**, **"hắn"**, **"gã"**, **"lão"**, **"anh chàng"**, **"ông khách"**, **"cô thu ngân"**, **"tay bảo vệ"** — tuyệt đối không lặp tên riêng quá 1–2 lần cả video!
+2. HÀI HƯỚC, THÔNG MINH & TUYỆT ĐỐI CẤM MÔ-TÍP CŨ NHÀM CHÁN:
+   - **CẤM TUYỆT ĐỐI** các mô-típ đã lặp lại gây chán:
+     * ❌ Cấm *"trao chìa khóa vàng / trao chìa khóa tiệm"*
+     * ❌ Cấm *"tờ giấy ghi tuyệt đối cấm chạm/bấm nút đỏ/thổi đèn -> cuối cùng nhận thưởng 10 tỷ/10 triệu vì làm đúng luật"*
+     * ❌ Cấm *"cụ già giả vờ thử lòng rồi tặng cả gia tài"*
+     * ❌ Cấm *"hóa ra là rạp thực tế ảo / diễn viên đóng kịch / trò chơi khăm nhận tiền"*
+   - HÃY kể những câu chuyện **HÀI HƯỚC, LẬT KÈO THÔNG MINH, NHÂN QUẢ BẤT NGỜ** (tên trộm tự chui vào bẫy, lão thợ rèn dạy kẻ hống hách bài học nhớ đời, khách hàng lầy lội gặp đúng chủ quán cao tay, mẹo lách luật có thật cười ra nước mắt, thanh niên láu cá gậy ông đập lưng ông!).
+3. CÔNG THỨC GIỮ CHÂN 0–3 GIÂY & CÚ LẬT ĐẮT GIÁ:
+   - HỒI 1 — SCROLL-STOPPER HOOK (Cảnh S00: <= 16 từ, vào thẳng tình huống tréo ngoe / hành động hài ngay giây 0!). TUYỆT ĐỐI CẤM mở bài sách giáo khoa ("Tưởng tượng...", "Xin chào...", "Hôm nay...").
+   - HỒI 2 — LEO THANG HÀI HƯỚC & ĐẠO CỤ CÓ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 30).join(", ")}) — KHÔNG bịa thú vật/đồ vật không có model! Dùng **3–4 bối cảnh 3D gắn kết chặt**.
+   - HỒI 3 — CAO TRÀO BẤT NGỜ (Cảnh S08–S10): Mọi chi tiết tạo cú twist phải gài sẵn từ hồi 1–2 (Chekhov's Gun!).
+   - HỒI 4 — IM LẶNG 0.72s & CÚ LẬT CƯỜI BỂ BỤNG (Cảnh S11–S14): Đặt \`"silenceDrop": true\` và \`"framing": "close"\` ngay cú twist cuối! CẤM kết cụt và CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
+4. THAO TÁC VẬT THỂ THẬT 100% TRÊN MÀN HÌNH (HẾT LỖI "BẬT ĐÈN TẮT ĐÈN KHÔNG CÓ"!):
+   - Lời kể nói **tắt đèn / thổi tắt đèn** -> BẮT BUỘC đặt \`"initialState": "on"\` trên \`magic_lantern_3d\`/\`lamp\`/\`lantern\` + event \`"action": "toggleLight"\`, \`"triggerState": "off"\` để đèn TẮT TỐI THẬT + bốc khói ngay trên khung hình!
+   - Lời kể nói **bật đèn / thắp sáng đèn** -> BẮT BUỘC đặt \`"initialState": "off"\` + event \`"action": "toggleLight"\`, \`"triggerState": "on"\` để đèn BẬT SÁNG RỰC THẬT trên khung hình!
+   - Lời kể nói **rương khóa kín / đóng kín** -> BẮT BUỘC đặt \`"initialState": "closed"\` trên \`treasure_chest_3d\`/\`iron_chest_3d\` (để nắp đóng chặt có ổ khóa vàng!).
+   - Lời kể nói **bật mở rương / mở két sắt** -> BẮT BUỘC đặt \`"initialState": "closed"\` + event \`"action": "openDoor"\` để nắp/cửa XOAY MỞ THẬT trên khung hình!
+   - Lời kể nói **bấm nút** -> BẮT BUỘC dùng \`mystery_button_3d\` + event \`"action": "pressButton"\`!
+   - Lời kể đọc chữ trên **mảnh giấy / hóa đơn / bảng cảnh báo** -> BẮT BUỘC có \`insert: {"type":"document",...}\` hoặc đạo cụ \`paper\` có \`label\` tiếng Việt!
+5. GIỌNG ĐỌC & ÂM THANH KHỚP 1:1:
+   - GIỮ 100% GIỌNG **"Ngọc Huyền" với \`"rate": "+0%"\`** (KHÔNG đặt \`voiceOverride\`!).
+   - CHỈ đặt 1–2 \`sfx\` đúng hành động mỗi cảnh (CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!).
+- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): 3 tiêu đề tiếng Việt gây tò mò/hài hước <= 60 ký tự (KHÔNG nhồi hashtag!).
+- BÌNH LUẬN CHỦ KÊNH ("ownerComment"): 1 câu hỏi vui/tranh luận (45–180 ký tự có emoji) bám sát cú twist.
 
-LUẬT SÁNG TẠO & CHẤT LƯỢNG BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
+LUẬT KỸ THUẬT & CHẤT LƯỢNG BẮT BUỘC:
 1. CHỐNG LẶP CHỦ ĐỀ & 100% TIẾNG VIỆT TRONG VIDEO:
    - CẤM làm chủ đề tình yêu / crush / hẹn hò.
-   - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, vé mời, bảng điểm PHẢI viết bằng tiếng Việt tự nhiên (VD: "ĐỪNG BẤM", "LỐI RA", "HÓA ĐƠN", "TUYỆT MẬT", "CÀ PHÊ"). TUYỆT ĐỐI CẤM để chữ tiếng Anh như STOP, EXIT, OPEN, MENU, CAFE, TOP SECRET, DANGER, TICKET!
-   - ƯU TIÊN bối cảnh & tình huống GẦN GŨI ĐỜI THƯỜNG VIỆT NAM (xe buýt đêm, con hẻm cũ, quán cà phê/quán ăn đêm, chung cư, shipper ca đêm, chợ, công sở, lớp học, phòng xử án, ngân hàng, quy luật lạ ngoài phố)!
-   - CẤM lặp lại bất kỳ chủ đề cũ nào: mất trọng lực 24h, kim loại biến mất 24h, nói dối 2.000đ, thí nghiệm 100 tỷ, thời gian sống còn lại, IQ vô cực, giàu như Elon Musk, IQ 1000 vs EQ 1000, tầng 13 lúc 3 giờ sáng, mỗi nhịp tim +20.000đ, mật mã thí nghiệm phòng 44, phòng thí nghiệm khóa cửa, Olympic 1904 thuốc chuột, đại chiến đà điểu, cửa sổ pachinko, tàu ngầm ma, bóng đen tách chủ, lông vũ nặng ngàn cân, mua sân vận động bằng gà trống, trà sữa thời cổ đại, hay các tiêu đề sau:
+   - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, insert PHẢI viết tiếng Việt có dấu (VD: "GỬI TÊN TRỘM", "HÓA ĐƠN", "TUYỆT MẬT", "LỐI RA"). CẤM chữ tiếng Anh!
+   - CẤM lặp lại bất kỳ tiêu đề/chủ đề cũ nào sau đây:
 ${recentList}
 2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
-   - Dùng **3 bối cảnh 3D (location) gắn kết chặt với mạch truyện**.
+   - Dùng **3–4 bối cảnh 3D (location) gắn kết chặt với mạch truyện**.
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này (ưu tiên các bối cảnh ĐẦU danh sách): ${allowedLocs.join(", ")}.${avoidLocsLine}
-   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)} (CẤM dùng cyberpunk/neon tím chói trên cảnh ban ngày/hài!).
+   - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
-   - CẤM dùng hiệu ứng sticker/làm bẩn khung hình như scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave, money!
-   - TUYỆT ĐỐI KHÔNG dùng fx godrays trong nhà (cafe/phòng khách/lớp học/văn phòng/bệnh viện), dưới đáy biển hoặc ban đêm!
+   - CẤM hiệu ứng làm bẩn hình (scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave) và KHÔNG dùng godrays trong nhà/ban đêm/đáy biển!
 3. TẠO HÌNH NHÂN VẬT STICK-BEAN ĐA DẠNG (KHO TÓC & TRANG PHỤC v31) & DIỄN XUẤT KHỚP 1:1:
-   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/lashes) — trang phục & màu áo PHẢI khớp chính xác mô tả trong lời kể!
-   - Khuyến khích dùng kho tạo hình v31 phong phú (22 kiểu tóc, 26 trang phục, 6 kiểu kính):
+   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/mustache/lashes):
      * Kiểu tóc (hair): ${JSON.stringify(HAIR)} (nổi bật: "curlyPuff", "baldSide", "twoBlock", "sleekBob", "wolfCut", "highPuff", "braids", "pompadour", "sideSwept", "ancientTopknot")
      * Trang phục (outfit): ${JSON.stringify(OUTFITS)} (nổi bật: "stripedTee", "cardigan", "aoDai", "aoBaBa", "streetHoodie", "chefApron", "policeVn", "zipJacket", "trenchCoat", "royalRobe")
      * Kính mắt (glasses): ["none", "round", "square", "sunglasses", "sportShades", "heartShades", "monocle"]
-     Ví dụ tạo hình Stick-Bean viral cực nét:
-     {"khanh":{"name":"Khánh","color":"#2a569e","outfit":"stripedTee","hair":"curlyPuff","hairColor":"#4a2c1c","hat":"none","glasses":"sportShades","build":"normal"},
-      "linh":{"name":"Linh","color":"#e11d48","outfit":"aoDai","hair":"sleekBob","hairColor":"#1e1b24","hat":"none","lashes":true,"glasses":"none"},
-      "ongba":{"name":"Ông Ba","color":"#cc9e28","outfit":"cardigan","hair":"baldSide","hairColor":"#e6e8f0","hat":"none","mustache":true,"glasses":"monocle","build":"big"}}
-   - ĐẶT "focus": "<actorId>" (nhân vật chính của cảnh) trên MỌI cảnh để camera khóa khung hình chuẩn xác!
-   - Đổi cỡ cảnh "framing" linh hoạt xuyên suốt phim (BẮT BUỘC kết hợp ít nhất 3 cỡ: "close", "medium", "full", "wide" — mở đầu S00 bằng "medium"/"close", cú twist cuối bằng "close"!) và góc máy "camAngle" ("eye", "low", "high", "ots" — hạn chế tối đa "dutch"!).
-   - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"), còn lúc giọng kể ngôi thứ 3 đọc thì đặt "talking": false để nhân vật diễn biểu cảm tự nhiên kiểu Ricks Clips! KHÔNG đặt \`voiceOverride\`!
-   - KHỚP 1:1 HÀNH ĐỘNG & ĐẠO CỤ VỚI LỜI KỂ (LUẬT TỐI THƯỢNG v32 — XEM TẮT TIẾNG VẪN HIỂU 100%):
-      * Lời kể nhắc BẤT KỲ đồ vật cụ thể nào (nút đỏ, tờ giấy, hóa đơn, tiền, chìa khóa, ly cà phê, điện thoại, cửa, kính râm) -> ĐỒ VẬT ĐÓ PHẢI XUẤT HIỆN RÕ RÀNG TRONG KHUNG HÌNH!
-      * Nút đỏ -> BẮT BUỘC dùng "mystery_button_3d" (bệ đứng cao ngang hông có nút đỏ phát sáng 3D) kèm event "pressButton" khi nhân vật nhấn nút (để tay chạm thật vào nút!). CẤM chỉ tay vào khoảng không!
-      * Lời kể đọc chữ trên tờ giấy / bảng cảnh báo / biên bản / hợp đồng ("ghi rõ...", "dòng chữ...") -> BẮT BUỘC dùng "insert": {"type":"document","title":"CẢNH BÁO!","color":"#facc15","lines":["TUYỆT ĐỐI","CẤM CHẠM TAY!"],"highlight":1} hoặc đạo cụ "paper" có "label" tiếng Việt to rõ!
-      * Trong khung dọc 9:16, đặt đạo cụ tương tác SÁT CẠNH nhân vật (|prop.x - actor.x| = 0.22..0.28, ví dụ actor x:0.38 và prop x:0.62) và nhân vật PHẢI quay mặt (facing) về phía đạo cụ để KHÔNG BAO GIỜ bị cắt đạo cụ ra khỏi mép màn hình!
-      * Bối cảnh (location) PHẢI khớp đúng trong nhà / ngoài trời theo lời kể (trong tiệm bánh/gian bếp -> "open_world_vietnam_bakery_inside" hoặc "open_world_cafe"; ngoài phố/trước cửa tiệm -> "open_world_vietnam_street" hoặc "open_world_city").
-      * Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats: 1 beat hành động cho nhân vật chính + 1 beat phản ứng ngay sau đó cho nhân vật thứ 2 (không ai đứng đơ như tượng!).
-      * CẤM spam pose vẫy tay vô cớ (wave, armsUp, barricade) khi lời kể KHÔNG vẫy tay hay chặn cửa!
-   - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression" khớp từ khóa trong "say", và ít nhất 3–4 sự kiện nhân-quả thật trong "events".
-   - QUAN TRỌNG VỀ "walk": chỉ dùng event "walk" khi nhân vật THỰC SỰ bước đi một đoạn rõ ràng (>= 0.18 theo trục x hoặc z). TUYỆT ĐỐI KHÔNG tạo event "walk" đứng yên tại chỗ (targetX == x)!
-4. CẤU TRÚC JSON BEANMEN v32 CHUẨN 100%:
+     Ví dụ tạo hình vai diễn sinh động:
+     {"thief":{"name":"Tên trộm","color":"#1e293b","accentColor":"#ef4444","outfit":"streetHoodie","hair":"wolfCut","hairColor":"#241b16","hat":"none","glasses":"sportShades","build":"normal"},
+      "blacksmith":{"name":"Lão thợ rèn","color":"#7c2d12","accentColor":"#eab308","outfit":"chefApron","hair":"baldSide","hairColor":"#d1d5db","hat":"none","mustache":true,"beard":true,"glasses":"none","build":"big"},
+      "guard":{"name":"Tay bảo vệ","color":"#1d4ed8","accentColor":"#facc15","outfit":"policeVn","hair":"short","hairColor":"#18181b","hat":"cap","glasses":"none","build":"normal"}}
+   - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!).
+   - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"); lúc giọng kể đọc thì đặt "talking": false!
+   - Trong khung dọc 9:16, đặt đạo cụ tương tác SÁT CẠNH nhân vật (|prop.x - actor.x| = 0.20..0.28) và nhân vật PHẢI quay mặt (facing) về phía đạo cụ!
+   - Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats (1 hành động + 1 phản ứng) để không ai đứng đơ như tượng!
+   - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression", và ít nhất 3–4 sự kiện thật trong "events" (không dùng event "walk" đứng yên tại chỗ!).
+4. CẤU TRÚC JSON BEANMEN v34 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
-   - "title": tiêu đề tiếng Việt cực cuốn <= 60 ký tự (KHÔNG dài lê thê!).
-   - "titleVariants": mảng gồm đúng 3 phương án tiêu đề tiếng Việt <= 60 ký tự để A/B test CTR.
-   - "ownerComment": bình luận chủ kênh bám sát cú twist tập này (45–180 ký tự).
+   - "title": tiêu đề tiếng Việt hài hước/gây tò mò <= 60 ký tự.
+   - "titleVariants": mảng 3 phương án tiêu đề <= 60 ký tự.
+   - "ownerComment": bình luận chủ kênh bám sát cú twist (45–180 ký tự).
    - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
-   - "shots": **12 đến 15 cảnh** (tổng **190–235 từ tiếng Việt**, mỗi cảnh 13–19 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper, insert.
-   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, dof, motionBlur, sub. Chỉ dùng "insert" (type "document" / "phone" / "counter") khi lời kể đọc chữ trên tờ giấy/tin nhắn/số liệu cụ thể!
+   - "shots": **12 đến 15 cảnh** (tổng **195–240 từ tiếng Việt**, mỗi cảnh 13–20 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper, insert.
+   - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
      camera: ${JSON.stringify(PROMPT_DYNAMIC_CAMERAS)}
@@ -2295,14 +2299,13 @@ ${recentList}
      lens: ${JSON.stringify(LENS_PRESETS)}
      events[].action: ${JSON.stringify(PROMPT_EVENT_ACTIONS)}
      events[].direction: ${JSON.stringify(ACTION_DIRECTIONS)}
-   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Đặt prop gần nhân vật trong khoảng 0.22..0.28 theo trục x (hoặc khác z >= 0.14) để vừa KHÔNG xuyên cơ thể vừa hiện trọn trong khung dọc 9:16! Với key_3d / coin_gold_3d đặt scale 0.65..0.80.
-   - Đặt actors[].x trong 0.28..0.72 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x để không bao giờ đứng dính sát vai nhau!
-   - Mọi tên nhân vật xuất hiện trong "say" PHẢI có mặt trong actors[] của cảnh đó!
-   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "mười nghìn", "hai trăm nghìn", "ba giờ sáng") để khớp 100% mốc từ TTS!
+   - "props": CHỈ dùng các type: ${ALLOWED_PROPS.join(", ")}. Đặt prop gần nhân vật trong khoảng 0.20..0.28 theo trục x (hoặc khác z >= 0.14).
+   - Đặt actors[].x trong 0.28..0.72 và z trong 0.28..0.66; 2 nhân vật cùng cảnh cách nhau >= 0.28 theo x!
+   - VIẾT MỌI CON SỐ TRONG "say" BẰNG CHỮ TIẾNG VIỆT (VD: "tám mươi ký", "tầng tám mươi tám", "mười phút") để khớp 100% mốc từ TTS!
    - Mọi "at", "contactAt", "endAt" trong beats/events PHẢI là 1 từ tiếng Việt xuất hiện NGUYÊN VĂN trong "say" của cảnh đó!
-   - Cảnh cuối PHẢI kết trọn câu có twist/pay-off rõ ràng, KHÔNG spoken CTA, KHÔNG bỏ lửng! Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm.
+   - Cảnh cuối PHẢI kết trọn câu có cú lật hài hước/thông minh rõ ràng, KHÔNG spoken CTA! Chỉ dùng "fogCrawl" tối đa 2 cảnh ngoài trời ban đêm.
 
-VÍ DỤ 1 SHOT MẪU ĐẸP & HỢP LỆ CHO THỂ LOẠI NÀY:
+VÍ DỤ 1 SHOT MẪU ĐẸP, HÀI HƯỚC & HỢP LỆ CHO THỂ LOẠI NÀY:
 ${sampleShot}
 ${prevError ? `\n⚠️ LẦN TRƯỚC BỊ LỖI KIỂM ĐỊNH SAU — HÃY SỬA SẠCH 100% CÁC LỖI NÀY:\n${prevError}\n` : ""}
 Trả về JSON thuần (không giải thích thêm):`;
@@ -3163,7 +3166,7 @@ async function generateVerifiedStory(
           continue;
         }
         const cleaned = sanitizeStoryForCleanShort(parsed);
-        const audit = validateStoryComplete(cleaned, { requireAiQuality: true, genre });
+        const audit = validateStoryComplete(cleaned, { requireAiQuality: true, genre, customTopic });
         if (audit.ok) {
           fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
           fs.writeFileSync(outStoryPath, JSON.stringify(cleaned, null, 2) + "\n", "utf8");

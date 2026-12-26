@@ -1,0 +1,347 @@
+{
+  "title": "Tên Trộm Dám Ăn Cắp Rương Của Lão Thợ Rèn!",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "thief": {
+      "name": "Tên trộm",
+      "color": "#1e293b",
+      "accentColor": "#ef4444",
+      "outfit": "streetHoodie",
+      "hair": "wolfCut",
+      "hairColor": "#241b16",
+      "hat": "none",
+      "glasses": "sportShades",
+      "build": "normal"
+    },
+    "blacksmith": {
+      "name": "Lão thợ rèn",
+      "color": "#7c2d12",
+      "accentColor": "#eab308",
+      "outfit": "chefApron",
+      "hair": "baldSide",
+      "hairColor": "#d1d5db",
+      "hat": "none",
+      "mustache": true,
+      "beard": true,
+      "glasses": "none",
+      "build": "big"
+    },
+    "guard": {
+      "name": "Tay bảo vệ",
+      "color": "#1d4ed8",
+      "accentColor": "#facc15",
+      "outfit": "policeVn",
+      "hair": "short",
+      "hairColor": "#18181b",
+      "hat": "cap",
+      "glasses": "none",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "thief",
+      "say": "Chập tối, một tên trộm lẻn vào phố cổ nhắm chiếc rương cổ nặng trịch trước cửa!",
+      "fx": ["fireflies"],
+      "props": [
+        { "id": "decoy_chest_0", "type": "iron_chest_3d", "x": 0.58, "z": 0.50, "scale": 0.76, "initialState": "closed" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "sneak", "expression": "scheming" }
+      ],
+      "beats": [
+        { "at": "phố", "actor": "thief", "pose": "point", "expression": "grin", "sfx": "footsteps" },
+        { "at": "rương", "actor": "thief", "pose": "chinSmug", "expression": "smug" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "arcLeft",
+      "focus": "thief",
+      "say": "Thấy chiếc đèn lồng ngay hiên còn sáng rực, hắn liền thò tay tắt phụt ánh lửa đi!",
+      "fx": ["fireflies"],
+      "props": [
+        { "id": "porch_lantern_1", "type": "magic_lantern_3d", "x": 0.60, "z": 0.50, "scale": 0.90, "glow": true, "initialState": "on" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.36, "z": 0.56, "facing": "right", "pose": "sneak", "expression": "suspicious" }
+      ],
+      "events": [
+        {
+          "id": "ev_extinguish_lantern_1",
+          "actor": "thief",
+          "action": "toggleLight",
+          "target": "porch_lantern_1.switch",
+          "triggerState": "off",
+          "at": "thò",
+          "contactAt": "tắt",
+          "endAt": "đi",
+          "sfx": "whoosh"
+        }
+      ],
+      "beats": [
+        { "at": "sáng", "actor": "thief", "pose": "inspect", "expression": "scheming" },
+        { "at": "lửa", "actor": "thief", "pose": "chinSmug", "expression": "smug" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panRight",
+      "focus": "thief",
+      "say": "Xong xuôi, thanh niên này vênh mặt gồng hết sức kéo lê chiếc rương cổ chạy trốn!",
+      "props": [
+        { "id": "decoy_chest_2", "type": "iron_chest_3d", "x": 0.58, "z": 0.50, "scale": 0.76, "initialState": "closed" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "push", "expression": "determined" }
+      ],
+      "beats": [
+        { "at": "gồng", "actor": "thief", "pose": "shiver", "expression": "sweatSmile", "sfx": "thud" },
+        { "at": "trốn", "actor": "thief", "pose": "push", "expression": "angry" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "arcRight",
+      "focus": "blacksmith",
+      "say": "Lão thợ rèn đứng trên hiên thấy hết, nhưng chẳng hô hoán mà chỉ bình thản uống trà!",
+      "fx": ["fireflies"],
+      "actors": [
+        { "id": "blacksmith", "x": 0.34, "z": 0.56, "facing": "right", "pose": "drink", "holding": "cup", "expression": "smug" },
+        { "id": "thief", "x": 0.72, "z": 0.44, "facing": "right", "pose": "sneak", "moveTo": 0.78, "expression": "scheming" }
+      ],
+      "beats": [
+        { "at": "thấy", "actor": "blacksmith", "pose": "drink", "expression": "grin" },
+        { "at": "trà", "actor": "blacksmith", "pose": "chinSmug", "expression": "laugh", "sfx": "chime" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "vast",
+      "camAngle": "high",
+      "camera": "craneDown",
+      "lens": "wide",
+      "focus": "thief",
+      "say": "Chạy tới tận bến thuyền ngoài vịnh biển, gã trộm mừng rơn vì tưởng cắt đuôi êm ru!",
+      "props": [
+        { "id": "decoy_chest_4", "type": "iron_chest_3d", "x": 0.62, "z": 0.50, "scale": 0.80, "initialState": "closed" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "run", "moveTo": 0.40, "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "mừng", "actor": "thief", "pose": "cheer", "expression": "grin", "sfx": "water" },
+        { "at": "êm", "actor": "thief", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "thief",
+      "say": "Hắn đặt rương xuống bến gỗ, hả hê bẻ khóa rồi bật tung nắp rương mơ thấy núi vàng!",
+      "props": [
+        { "id": "decoy_chest_5", "type": "iron_chest_3d", "x": 0.60, "z": 0.50, "scale": 0.82, "initialState": "closed" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "inspect", "expression": "grin" }
+      ],
+      "events": [
+        {
+          "id": "ev_open_decoy_chest_5",
+          "actor": "thief",
+          "action": "openDoor",
+          "target": "decoy_chest_5",
+          "at": "bẻ",
+          "contactAt": "bật",
+          "endAt": "vàng",
+          "sfx": "creak"
+        }
+      ],
+      "beats": [
+        { "at": "hả", "actor": "thief", "pose": "inspect", "expression": "starstruck" },
+        { "at": "vàng", "actor": "thief", "pose": "jawDrop", "expression": "shocked" }
+      ]
+    },
+    {
+      "location": "open_world_halong_floating_village",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "dollyZoom",
+      "focus": "thief",
+      "say": "Ai ngờ chẳng có xu vàng nào, bên trong chỉ có khối sắt đặc cùng mảnh giấy ghi rõ lời cảm ơn!",
+      "insert": {
+        "type": "document",
+        "title": "GỬI TÊN TRỘM:",
+        "color": "#facc15",
+        "lines": ["CẢM ƠN ĐÃ KHIÊNG HỘ", "KHỐI SẮT TÁM MƯƠI KÝ!", "— LÃO THỢ RÈN"],
+        "highlight": 1
+      },
+      "props": [
+        { "id": "decoy_chest_6", "type": "iron_chest_3d", "x": 0.60, "z": 0.50, "scale": 0.80, "initialState": "open" }
+      ],
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "jawDrop", "expression": "shocked" }
+      ],
+      "beats": [
+        { "at": "sắt", "actor": "thief", "pose": "shockJump", "expression": "shocked", "sfx": "paper" },
+        { "at": "ơn", "actor": "thief", "pose": "facepalm", "expression": "cry", "sfx": "fail" }
+      ]
+    },
+    {
+      "location": "open_world_dalat_pine_villa",
+      "light": "diorama_warm",
+      "framing": "wide",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "blacksmith",
+      "say": "Thì ra cả tuần nay lão thợ rèn đau đầu vì không ai chịu khiêng khối sắt nặng lên đồi thông!",
+      "fx": ["petals"],
+      "props": [
+        { "id": "scrap_crate_7", "type": "crate", "x": 0.62, "z": 0.50, "scale": 0.90 }
+      ],
+      "actors": [
+        { "id": "blacksmith", "x": 0.36, "z": 0.56, "facing": "right", "pose": "think", "expression": "worried" }
+      ],
+      "beats": [
+        { "at": "đầu", "actor": "blacksmith", "pose": "pointUp", "expression": "grin", "sfx": "ding" },
+        { "at": "thông", "actor": "blacksmith", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_dalat_pine_villa",
+      "light": "diorama_warm",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "arcLeft",
+      "focus": "blacksmith",
+      "say": "Biết tỏng kẻ gian hay lảng vảng, lão cố tình sơn rương thật đẹp đặt ngay trước cửa làm mồi!",
+      "props": [
+        { "id": "decoy_chest_8", "type": "iron_chest_3d", "x": 0.56, "z": 0.50, "scale": 0.76, "initialState": "closed" }
+      ],
+      "actors": [
+        { "id": "blacksmith", "x": 0.34, "z": 0.56, "facing": "right", "pose": "chinSmug", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "sơn", "actor": "blacksmith", "pose": "point", "expression": "grin", "sfx": "chime" },
+        { "at": "mồi", "actor": "blacksmith", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_dalat_pine_villa",
+      "light": "diorama_warm",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panLeft",
+      "focus": "guard",
+      "say": "Lão còn gắn máy định vị dưới đáy rương để chú bảo vệ cầm điện thoại theo dấu nhẹ nhàng!",
+      "props": [
+        { "id": "tracker_screen_9", "type": "monitor_wall_3d", "x": 0.50, "z": 0.44, "scale": 0.84, "initialState": "on", "color": "#22c55e" }
+      ],
+      "actors": [
+        { "id": "blacksmith", "x": 0.28, "z": 0.58, "facing": "right", "pose": "point", "expression": "smug" },
+        { "id": "guard", "x": 0.70, "z": 0.58, "facing": "left", "pose": "phoneLook", "holding": "phone", "expression": "grin" }
+      ],
+      "beats": [
+        { "at": "vị", "actor": "blacksmith", "pose": "chinSmug", "expression": "laugh", "sfx": "click" },
+        { "at": "nhàng", "actor": "guard", "pose": "cheer", "expression": "happy" }
+      ]
+    },
+    {
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "framing": "vast",
+      "camAngle": "high",
+      "camera": "craneDown",
+      "lens": "wide",
+      "focus": "thief",
+      "say": "Cuối chiều trên sân thượng tầng tám mươi tám, thanh niên láu cá bị tóm gọn khi đang ngồi thở dốc!",
+      "actors": [
+        { "id": "thief", "x": 0.34, "z": 0.56, "facing": "right", "pose": "sitLow", "seated": true, "expression": "cry" },
+        { "id": "guard", "x": 0.68, "z": 0.56, "facing": "left", "pose": "crossed", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "tóm", "actor": "guard", "pose": "point", "expression": "laugh", "sfx": "footsteps" },
+        { "at": "dốc", "actor": "thief", "pose": "sitLow", "expression": "shocked" }
+      ]
+    },
+    {
+      "location": "open_world_saigon_rooftop_skyline",
+      "light": "sunset_crimson",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "blacksmith",
+      "silenceDrop": true,
+      "say": "Lão thợ rèn bước tới bật sáng chiếc đèn lồng rồi hỏi lần sau còn nhận khiêng hộ miễn phí không?",
+      "props": [
+        { "id": "rooftop_lantern_11", "type": "magic_lantern_3d", "x": 0.52, "z": 0.50, "scale": 0.88, "glow": true, "initialState": "off" }
+      ],
+      "actors": [
+        { "id": "blacksmith", "x": 0.30, "z": 0.56, "facing": "right", "pose": "walk", "expression": "smug" },
+        { "id": "thief", "x": 0.74, "z": 0.58, "facing": "left", "pose": "cower", "expression": "cry" }
+      ],
+      "events": [
+        {
+          "id": "ev_ignite_lantern_11",
+          "actor": "blacksmith",
+          "action": "toggleLight",
+          "target": "rooftop_lantern_11.switch",
+          "triggerState": "on",
+          "at": "bước",
+          "contactAt": "bật",
+          "endAt": "lồng",
+          "sfx": "click"
+        }
+      ],
+      "beats": [
+        { "at": "hỏi", "actor": "blacksmith", "pose": "laughBelly", "expression": "laugh", "sfx": "ding" },
+        { "at": "không", "actor": "thief", "pose": "facepalm", "expression": "cry", "sfx": "fail" }
+      ]
+    },
+    {
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "framing": "wide",
+      "camAngle": "eye",
+      "camera": "pullOut",
+      "focus": "blacksmith",
+      "say": "Từ hôm đó phố cổ hết sạch trộm cắp, còn gã kia chạy mất dép thề không dám đụng đồ thợ rèn!",
+      "fx": ["fireflies"],
+      "actors": [
+        { "id": "blacksmith", "x": 0.31, "z": 0.56, "facing": "right", "pose": "laughBelly", "expression": "laugh" },
+        { "id": "guard", "x": 0.52, "z": 0.54, "facing": "right", "pose": "cheer", "expression": "happy" },
+        { "id": "thief", "x": 0.74, "z": 0.56, "facing": "right", "pose": "run", "moveTo": 0.92, "expression": "scared" }
+      ],
+      "beats": [
+        { "at": "chạy", "actor": "thief", "pose": "run", "expression": "terrified", "sfx": "footsteps" },
+        { "at": "rèn", "actor": "blacksmith", "pose": "clap", "expression": "laugh", "sfx": "chime" }
+      ]
+    }
+  ]
+}
