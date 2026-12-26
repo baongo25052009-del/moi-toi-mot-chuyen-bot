@@ -184,18 +184,19 @@ await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
 const final = path.join(outDir, `${slug}${preview ? "-preview" : "-candidate"}.mp4`);
 const vf = preview
   ? "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p"
-  : "unsharp=3:3:0.24:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p";
+  : "unsharp=3:3:0.26:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p";
 await ff([
   "-y", "-v", "error", "-i", rawOut, "-i", m4a,
   "-map", "0:v:0", "-map", "1:a:0",
   "-vf", vf,
+  "-fps_mode", "cfr", "-r", "30",
   "-c:v", "libx264",
   "-preset", preview ? "fast" : "medium",
   "-crf", preview ? "24" : "15",
   "-profile:v", "high", "-level", "4.2",
   "-tune", "animation",
   "-x264-params", "ref=4:bframes=2:keyint=15:min-keyint=15:scenecut=0:deblock=0,0",
-  "-maxrate", "16M", "-bufsize", "32M",
+  "-maxrate", "18M", "-bufsize", "36M",
   "-pix_fmt", "yuv420p",
   "-color_range", "tv",
   "-colorspace", "bt709",

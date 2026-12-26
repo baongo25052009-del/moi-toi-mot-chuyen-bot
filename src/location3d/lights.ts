@@ -36,18 +36,18 @@ export type LightName =
 
 export const LIGHTS: Record<LightName, LightPreset> = {
   day: {
-    // Crisp sunlit cinema daylight: warm natural sun key + clean cool-slate shadow depth (no muddy purple sidewalks)
-    az: 75, el: 48,
-    lit: [1.46, 1.42, 1.32], shade: [0.44, 0.48, 0.58], lift: [0.026, 0.034, 0.062], lambert: 0.38, sideK: 0.86, term: 0.24,
-    rimCol: [1.0, 0.96, 0.84], rimStr: 0.32,
-    atmoCol: [0.62, 0.76, 0.94], atmoSunCol: [1.0, 0.95, 0.82], atmoNear: 22, atmoFar: 145, atmoStr: 0.36,
-    wet: 0.10, specBoost: 1.0,
-    charTint: [1.0, 0.99, 0.97], charShade: 0.92, charGrad: 0.06, bodyGrad: 0.13, sideTint: [0.92, 0.94, 0.99],
-    charRimCol: [1.0, 0.96, 0.84], charRimStr: 0.32,
-    blob: [0.56, 0.56, 0.60], actorShadow: false,
-    top: "#2f74d8", hor: "#c0daf8", skyCurve: [0.0, 0.5, 0.6], fog: "#b6d2f2", fogNear: 28, fogFar: 280, sunDisc: "#fff7dc",
-    sunCol: "#fff3dd", sunI: 2.9, sky: "#dcecff", ground: "#b89c78", hemiI: 0.55,
-    bias: -0.00025, normalBias: 0.015,
+    // v31 Bright sunlit Pixar/cartoon daylight: crisp warm sunlight + clean cool-lavender cast shadows + real diagonal stick-leg shadows!
+    az: 68, el: 44,
+    lit: [1.56, 1.50, 1.38], shade: [0.52, 0.56, 0.68], lift: [0.032, 0.040, 0.072], lambert: 0.36, sideK: 0.88, term: 0.22,
+    rimCol: [1.0, 0.97, 0.88], rimStr: 0.34,
+    atmoCol: [0.66, 0.80, 0.96], atmoSunCol: [1.0, 0.96, 0.86], atmoNear: 26, atmoFar: 165, atmoStr: 0.30,
+    wet: 0.08, specBoost: 1.05,
+    charTint: [1.0, 0.995, 0.985], charShade: 0.94, charGrad: 0.05, bodyGrad: 0.11, sideTint: [0.94, 0.95, 1.0],
+    charRimCol: [1.0, 0.97, 0.88], charRimStr: 0.30,
+    blob: [0.52, 0.54, 0.66], actorShadow: true,
+    top: "#3f84ea", hor: "#cce4ff", skyCurve: [0.0, 0.5, 0.6], fog: "#c2ddf8", fogNear: 34, fogFar: 300, sunDisc: "#fff9e2",
+    sunCol: "#fff5e0", sunI: 3.4, sky: "#e4f2ff", ground: "#c6ab88", hemiI: 0.62,
+    bias: -0.0003, normalBias: 0.018,
   },
   golden: {
     // Rich Makoto Shinkai golden hour: warm honey-amber sunbeams vs clean slate-violet shadows (no heavy purple floor wash!)
@@ -205,17 +205,17 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     bias: -0.0005, normalBias: 0.025,
   },
   diorama_warm: {
-    // Signature handcrafted miniature daylight for "Thế Giới Lệch Một Luật": warm honey key + deep slate-teal shadows + crisp brass rim
-    az: 42, el: 34,
-    lit: [1.58, 1.40, 1.16], shade: [0.27, 0.34, 0.49], lift: [0.020, 0.026, 0.048], lambert: 0.44, sideK: 0.85, term: 0.24,
-    rimCol: [1.0, 0.86, 0.56], rimStr: 0.52,
-    atmoCol: [0.70, 0.78, 0.88], atmoSunCol: [1.0, 0.90, 0.70], atmoNear: 20, atmoFar: 135, atmoStr: 0.30,
-    wet: 0.05, specBoost: 0.82,
-    charTint: [1.0, 0.97, 0.93], charShade: 0.90, charGrad: 0.06, bodyGrad: 0.14, sideTint: [0.88, 0.91, 0.97],
-    charRimCol: [1.0, 0.86, 0.58], charRimStr: 0.44,
-    blob: [0.42, 0.44, 0.56], actorShadow: true,
-    top: "#447bc0", hor: "#f5d7b0", skyCurve: [0.03, 0.52, 0.85], fog: "#e8d2b8", fogNear: 28, fogFar: 220, sunDisc: "#fff2cc",
-    sunCol: "#ffebd0", sunI: 3.4, sky: "#dce8f6", ground: "#b88a64", hemiI: 0.56,
+    // v31 Bright sunlit diorama daylight: warm sunny key + clean cool-lavender shadows + crisp architectural depth
+    az: 46, el: 38,
+    lit: [1.56, 1.44, 1.24], shade: [0.40, 0.44, 0.58], lift: [0.026, 0.032, 0.056], lambert: 0.40, sideK: 0.86, term: 0.24,
+    rimCol: [1.0, 0.90, 0.66], rimStr: 0.44,
+    atmoCol: [0.72, 0.80, 0.92], atmoSunCol: [1.0, 0.92, 0.76], atmoNear: 22, atmoFar: 145, atmoStr: 0.26,
+    wet: 0.05, specBoost: 0.88,
+    charTint: [1.0, 0.985, 0.96], charShade: 0.93, charGrad: 0.05, bodyGrad: 0.12, sideTint: [0.92, 0.94, 0.99],
+    charRimCol: [1.0, 0.90, 0.66], charRimStr: 0.36,
+    blob: [0.46, 0.48, 0.60], actorShadow: true,
+    top: "#4684d4", hor: "#f5e0c2", skyCurve: [0.03, 0.52, 0.85], fog: "#ead8c0", fogNear: 30, fogFar: 240, sunDisc: "#fff5d4",
+    sunCol: "#ffeed6", sunI: 3.5, sky: "#e2eefb", ground: "#c49c78", hemiI: 0.62,
     bias: -0.0003, normalBias: 0.02,
   },
 };

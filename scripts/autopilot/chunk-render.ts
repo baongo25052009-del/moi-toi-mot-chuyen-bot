@@ -71,7 +71,7 @@ async function main() {
   const chunkFrames = Math.max(90, Number(args.find((a) => a.startsWith("--chunk-frames="))?.split("=")[1] ?? "300"));
   const maxChunks = Number(args.find((a) => a.startsWith("--max-chunks="))?.split("=")[1] ?? "0") || 0;
   const scaleRaw = args.find((a) => a.startsWith("--scale="))?.split("=")[1];
-  const scale = scaleRaw === "1080p" ? 1 : scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
+  const scale = scaleRaw === "1080p" ? 1 : scaleRaw === "864p" ? 0.8 : scaleRaw === "720p" ? 2 / 3 : scaleRaw === "540p" ? 0.5 : scaleRaw ? Math.max(0.25, Math.min(2, Number(scaleRaw) || 1)) : 1;
   const upscaleRaw = args.find((a) => a.startsWith("--upscale="))?.split("=")[1];
   const cfg = DEFAULT_CONFIG(root);
 
@@ -244,20 +244,21 @@ async function main() {
             : "1080:1920"
           : null;
     const vf = targetDims
-      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.32:3:3:0.0,format=yuv420p`
-      : `unsharp=3:3:0.24:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
-    log(`Encoding YouTube Shorts crisp BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
+      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.36:3:3:0.0,format=yuv420p`
+      : `unsharp=3:3:0.26:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
+    log(`Encoding YouTube Shorts v31 crisp CFR 30fps BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
     await ff([
       "-y", "-v", "error", "-i", rawOut, "-i", m4a,
       "-map", "0:v:0", "-map", "1:a:0",
       "-vf", vf,
+      "-fps_mode", "cfr", "-r", "30",
       "-c:v", "libx264",
       "-preset", "medium",
       "-crf", "15",
       "-profile:v", "high", "-level", "4.2",
       "-tune", "animation",
       "-x264-params", "ref=4:bframes=2:keyint=15:min-keyint=15:scenecut=0:deblock=0,0",
-      "-maxrate", "16M", "-bufsize", "32M",
+      "-maxrate", "18M", "-bufsize", "36M",
       "-pix_fmt", "yuv420p",
       "-color_range", "tv",
       "-colorspace", "bt709",

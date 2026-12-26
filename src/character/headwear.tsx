@@ -5,9 +5,11 @@ import type { HAIR, HATS } from "../catalog";
 export type Hair = (typeof HAIR)[number];
 export type Hat = (typeof HATS)[number];
 
-const SW = 3.8; // Refined studio-grade illustration contour (sleek, never chunky 5.5px marker)
+const SW = 4.2; // v31 Crisp cartoon hair outline matching the 4.6px bean head contour
 
-// Hair is drawn ON TOP of the angular sculpted head silhouette (width ~±54, crown -66, chin +65).
+// v31 Hair fits snugly onto the plump 116x109 rounded cream bean head (crown -54, bottom +55, sides ±58).
+const BEAN_HAIR_FIT = "translate(0 5) scale(1.05 0.88)";
+
 export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behind?: boolean; flatten?: number }> = ({
   hair, color, look, behind, flatten = 0,
 }) => {
@@ -23,49 +25,45 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
   const flatScaleY = 1 - Math.max(0, Math.min(1, flatten)) * 0.56;
 
   if (behind) {
+    let behindNode: React.ReactNode = null;
     if (hair === "long") {
-      return (
+      behindNode = (
         <g>
           <path d={`M -56 -18 C -72 28 -68 78 -50 112 Q -24 106 0 112 Q 24 106 50 112 C 68 78 72 28 56 -18 Z`} {...sBack} />
           <path d="M -36 16 Q -42 62 -32 104 M 36 16 Q 42 62 32 104 M -10 26 Q -12 68 -8 106" stroke={deep} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.65} />
         </g>
       );
-    }
-    if (hair === "bob" || hair === "sleekBob") {
-      return (
+    } else if (hair === "bob" || hair === "sleekBob") {
+      behindNode = (
         <g>
           <path d={`M -58 -14 C -76 22 -70 60 -50 78 L -24 70 L 24 70 L 50 78 C 70 60 76 22 58 -14 Z`} {...sBack} />
           <path d="M -44 18 Q -48 48 -38 70 M 44 18 Q 48 48 38 70" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.6} />
         </g>
       );
-    }
-    if (hair === "wolfCut") {
-      return (
+    } else if (hair === "wolfCut") {
+      behindNode = (
         <g>
           <path d={`M -58 -12 C -68 10 -66 34 -56 58 L -38 44 L -22 60 L 0 46 L 22 60 L 38 44 L 56 58 C 66 34 68 10 58 -12 Z`} {...sBack} />
           <path d="M -44 18 L -50 50 M 0 24 L 0 44 M 44 18 L 50 50" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.62} />
         </g>
       );
-    }
-    if (hair === "messy" || hair === "spiky" || hair === "curly" || hair === "curlyPuff" || hair === "sideSwept") {
-      return (
+    } else if (hair === "messy" || hair === "spiky" || hair === "curly" || hair === "curlyPuff" || hair === "sideSwept") {
+      behindNode = (
         <path
           d={`M -56 -14 C -64 6 -60 28 -44 42 C -34 48 -18 48 0 46 C 22 46 42 42 50 28 C 60 14 60 -4 54 -16 Z`}
           {...sBack}
         />
       );
-    }
-    if (hair === "ponytail") {
-      return (
+    } else if (hair === "ponytail") {
+      behindNode = (
         <g>
           <path d={`M 42 -40 C 78 -44 106 -16 92 48 C 86 68 68 78 58 76 C 74 44 74 10 44 -12 Z`} {...sBack} fill={color} />
           <path d="M 64 -24 C 84 -6 84 26 70 58" stroke={hi} strokeWidth={4.2} fill="none" strokeLinecap="round" opacity={0.62} />
           <path d="M 52 -16 C 68 6 68 32 58 58" stroke={deep} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.6} />
         </g>
       );
-    }
-    if (hair === "bun" || hair === "ancientTopknot") {
-      return (
+    } else if (hair === "bun" || hair === "ancientTopknot" || hair === "highPuff") {
+      behindNode = (
         <g>
           {hair === "ancientTopknot" && (
             <g>
@@ -76,16 +74,45 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
               <circle cx={50} cy={-73.8} r={4.2} fill="#f4cb58" stroke={INK} strokeWidth={2.0} />
             </g>
           )}
-          <circle cx={0} cy={-80} r={hair === "ancientTopknot" ? 26 : 24} {...sBack} fill={color} />
+          <circle cx={0} cy={hair === "highPuff" ? -84 : -80} r={hair === "highPuff" ? 29 : hair === "ancientTopknot" ? 26 : 24} {...sBack} fill={color} />
           <path d="M -13 -89 Q 0 -99 15 -86" stroke={hi} strokeWidth={3.8} fill="none" strokeLinecap="round" opacity={0.68} />
           <path d="M -18 -72 Q 0 -64 18 -72" stroke={deep} strokeWidth={2.2} fill="none" opacity={0.55} />
           {hair === "ancientTopknot" && (
             <rect x={-18} y={-62} width={36} height={9} rx={4} fill="#e6b83e" stroke={INK} strokeWidth={2.4} />
           )}
+          {hair === "highPuff" && (
+            <rect x={-20} y={-64} width={40} height={11} rx={5.5} fill="#f45878" stroke={INK} strokeWidth={2.6} />
+          )}
         </g>
       );
+    } else if (hair === "braids") {
+      behindNode = (
+        <g>
+          {/* Twin braided pigtails descending cleanly on both sides with coral bows */}
+          {[-1, 1].map((side) => (
+            <g key={side}>
+              <path
+                d={`M ${side * 50} -8 C ${side * 66} 12 ${side * 68} 44 ${side * 58} 88 C ${side * 52} 96 ${side * 42} 92 ${side * 44} 78 C ${side * 50} 48 ${side * 50} 18 ${side * 42} -6 Z`}
+                {...sBack}
+                fill={color}
+              />
+              {[14, 34, 54, 72].map((by) => (
+                <path key={by} d={`M ${side * 47} ${by} Q ${side * 56} ${by + 6} ${side * 62} ${by - 2}`} stroke={deep} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+              ))}
+              <circle cx={side * 52} cy={78} r={6.5} fill="#f45878" stroke={INK} strokeWidth={2.4} />
+            </g>
+          ))}
+        </g>
+      );
+    } else if (hair === "twoBlock") {
+      behindNode = (
+        <path
+          d="M -54 -14 C -60 4 -56 20 -44 30 L 44 30 C 56 20 60 4 54 -14 Z"
+          {...sBack}
+        />
+      );
     }
-    return null;
+    return behindNode ? <g transform={BEAN_HAIR_FIT}>{behindNode}</g> : null;
   }
 
   const gradDef = (
@@ -101,17 +128,84 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
   // Soft cast shadow dropped onto upper forehead directly under the hairline
   const foreheadShadow = (
     <path
-      d="M -52 -16 C -30 -28 30 -28 52 -16 L 52 -24 C 28 -36 -28 -36 -52 -24 Z"
+      d="M -52 -18 C -30 -30 30 -30 52 -18 L 52 -26 C 28 -38 -28 -38 -52 -26 Z"
       fill="#3a202c"
-      opacity={0.18}
+      opacity={0.14}
     />
   );
 
+  // v31 Direct bean-head native silhouettes for curlyPuff & baldSide (100% calibrated to 116x109 cream bean!)
+  if (hair === "curlyPuff") {
+    return (
+      <g>
+        {gradDef}
+        <g transform={`translate(0 -52) scale(1 ${flatScaleY}) translate(0 52)`}>
+          {/* Iconic fluffy scalloped curly cloud framing temples cleanly above brows & sportShades */}
+          <path
+            d="M -57 4
+               C -69 -4 -72 -24 -60 -36
+               C -66 -54 -48 -72 -28 -70
+               C -20 -86 16 -88 26 -72
+               C 48 -74 68 -56 62 -36
+               C 74 -24 70 -4 57 4
+               C 52 -8 49 -22 44 -30
+               C 34 -34 26 -40 16 -34
+               C 6 -44 -6 -44 -16 -34
+               C -26 -40 -36 -34 -44 -30
+               C -50 -20 -52 -8 -57 4 Z"
+            {...s}
+          />
+          {/* Playful curved inner curl scallops */}
+          <path
+            d="M -38 -48 C -32 -60 -18 -58 -15 -47
+               M -4 -56 C 4 -68 20 -66 23 -53
+               M 24 -44 C 35 -54 47 -46 47 -34
+               M -47 -32 C -38 -42 -26 -40 -23 -31
+               M -12 -42 C -2 -50 10 -48 13 -39"
+            stroke={deep}
+            strokeWidth={3.2}
+            fill="none"
+            strokeLinecap="round"
+            opacity={0.78}
+          />
+          <path d="M -24 -68 Q 0 -77 24 -66 M 32 -56 Q 48 -52 53 -40" stroke={sheen} strokeWidth={4.2} fill="none" strokeLinecap="round" opacity={0.48} />
+        </g>
+      </g>
+    );
+  }
+  if (hair === "baldSide") {
+    const tuftCol = color === "#8a4b24" || color === "#2a1b14" ? "#e6e8f0" : color;
+    const tuftLo = shade(tuftCol, -0.24);
+    return (
+      <g>
+        {/* Crisp glossy bald cream dome specular highlight */}
+        <ellipse cx={-20} cy={-38} rx={15} ry={6} transform="rotate(-20 -20 -38)" fill="#ffffff" opacity={0.76} />
+        {/* Fluffy puffy scalloped cartoon side-hair tufts hugging x = ±58 */}
+        <path
+          d="M -54 -20 C -65 -20 -68 -10 -63 -2 C -69 4 -64 16 -53 14 C -47 8 -48 -8 -50 -18 Z"
+          fill={tuftCol}
+          stroke={INK}
+          strokeWidth={3.6}
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 54 -20 C 65 -20 68 -10 63 -2 C 69 4 64 16 53 14 C 47 8 48 -8 50 -18 Z"
+          fill={tuftCol}
+          stroke={INK}
+          strokeWidth={3.6}
+          strokeLinejoin="round"
+        />
+        <path d="M -59 -10 Q -55 -4 -57 4 M 59 -10 Q 55 -4 57 4" stroke={tuftLo} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.75} />
+      </g>
+    );
+  }
+
+  let frontNode: React.ReactNode = null;
   switch (hair) {
     case "none":
       return null;
     case "short":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -122,14 +216,14 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
             d={`M -56 -12 C -62 -56 -28 -78 2 -78 C 34 -78 62 -58 56 -14 C 46 -28 34 -32 22 -24 C 14 -36 4 -38 -6 -28 C -18 -20 -30 -32 -42 -24 C -48 -20 -52 -16 -56 -12 Z`}
             {...s}
           />
-          {/* Glossy anime highlight ribbon + fine hair lock separation */}
           <path d="M -30 -56 Q -4 -68 24 -56" stroke={sheen} strokeWidth={5.2} fill="none" strokeLinecap="round" opacity={0.55} />
           <path d="M -18 -61 Q 0 -67 16 -60" stroke="#ffffff" strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.28} />
           <path d="M -22 -44 Q -14 -34 -8 -28 M 14 -46 Q 20 -35 24 -26" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
         </g>
       );
+      break;
     case "parted":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -143,8 +237,9 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d="M 22 -50 Q 34 -42 42 -28" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.52} />
         </g>
       );
+      break;
     case "spiky":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -156,12 +251,12 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           </g>
         </g>
       );
-    case "messy": {
-      return (
+      break;
+    case "messy":
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          {/* Tapered sideburns framing ears */}
           <path d="M -56 -24 C -60 -10 -56 0 -49 -5 C -46 -12 -46 -18 -45 -24 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
           <path d="M 56 -24 C 60 -10 56 0 49 -5 C 46 -12 46 -18 45 -24 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
           <g transform={`translate(0 -66) scale(1 ${flatScaleY}) translate(0 66)`}>
@@ -179,17 +274,14 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d="M -20 -46 Q -10 -36 -2 -30 M 18 -48 Q 28 -38 34 -30" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.58} />
         </g>
       );
-    }
+      break;
     case "curly":
-      // v28 Sculpted organic modern curly/wavy hair (COMPLETELY replaces the 6 flat broccoli circles!)
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          {/* Tapered curly temple sideburns */}
           <path d="M -55 -20 C -60 -10 -56 2 -48 -2 C -45 -8 -46 -15 -45 -22 Z" fill={dark} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
           <path d="M 55 -20 C 60 -10 56 2 48 -2 C 45 -8 46 -15 45 -22 Z" fill={dark} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
-          {/* Volumetric outer sculpted wavy-curly silhouette */}
           <g transform={`translate(0 -62) scale(1 ${flatScaleY}) translate(0 62)`}>
             <path
               d="M -57 -18
@@ -204,7 +296,6 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
                 C -46 -22 -52 -18 -57 -18 Z"
               {...s}
             />
-            {/* Deep inner curl crevice arcs for lush 3D hair volume */}
             <path
               d="M -38 -52 C -32 -64 -16 -64 -12 -52 M -6 -58 C 4 -72 22 -70 28 -56 M 24 -48 C 36 -58 48 -52 50 -38 M -46 -36 C -38 -46 -24 -44 -20 -34 M -8 -36 C 2 -46 18 -44 22 -32"
               stroke={deep}
@@ -213,7 +304,6 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
               strokeLinecap="round"
               opacity={0.72}
             />
-            {/* Glossy layered curl sheen ribbons */}
             <path
               d="M -34 -68 C -22 -76 -8 -74 0 -66 M 10 -74 C 24 -78 38 -70 44 -58 M -44 -48 C -36 -56 -24 -56 -18 -48 M 18 -52 C 30 -56 42 -50 46 -40"
               stroke={sheen}
@@ -222,20 +312,18 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
               strokeLinecap="round"
               opacity={0.56}
             />
-            {/* Crisp micro crown specular glints */}
             <path d="M -20 -72 Q -6 -77 6 -72 M 18 -72 Q 30 -72 38 -64" stroke="#ffffff" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.26} />
           </g>
         </g>
       );
+      break;
     case "bob":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          {/* Left & right sculpted cheek-framing bob locks */}
           <path d="M -58 -24 C -63 6 -60 36 -56 50 L -39 58 L -46 12 C -47 -8 -44 -20 -42 -28 Z" {...s} />
           <path d="M 58 -24 C 63 6 58 36 52 56 L 38 44 L 46 -18 C 45 -24 47 -28 52 -28 Z" {...s} />
-          {/* Sculpted crown & smooth asymmetrical swept bangs */}
           <path
             d="M -58 -22 C -62 -60 -28 -80 2 -80 C 34 -80 62 -60 58 -22 C 42 -34 16 -38 -12 -34 C -30 -32 -46 -26 -58 -22 Z"
             {...s}
@@ -243,13 +331,13 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d="M -30 -56 Q 4 -69 38 -52" stroke={sheen} strokeWidth={5.2} fill="none" strokeLinecap="round" opacity={0.62} />
           <path d="M -14 -62 Q 6 -67 24 -59" stroke="#ffffff" strokeWidth={1.9} fill="none" strokeLinecap="round" opacity={0.30} />
           <path d="M -52 6 Q -51 28 -48 44 M 50 4 Q 49 26 45 42" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
-          {/* Signature polished brass hairclip */}
           <rect x={24} y={-44} width={18} height={6} rx={2.5} fill="#f2ba48" stroke={INK} strokeWidth={2.2} transform="rotate(14 33 -41)" />
           <line x1={27} y1={-42} x2={39} y2={-39} stroke="#fff6d4" strokeWidth={1.4} strokeLinecap="round" opacity={0.75} />
         </g>
       );
+      break;
     case "long":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -262,21 +350,22 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d="M -36 -38 Q -44 -20 -48 -4 M 36 -38 Q 44 -20 48 -4" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.52} />
         </g>
       );
+      break;
     case "ponytail":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
           <path d={`M -57 -8 C -62 -58 -26 -78 2 -78 C 34 -78 62 -58 57 -8 C 48 -30 24 -40 0 -40 C -26 -40 -48 -30 -57 -8 Z`} {...s} />
           <path d="M -28 -58 Q 2 -69 32 -56" stroke={sheen} strokeWidth={4.8} fill="none" strokeLinecap="round" opacity={0.58} />
           <path d="M -12 -64 Q 4 -68 20 -61" stroke="#ffffff" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.28} />
-          {/* Sculpted satin hair tie */}
           <ellipse cx={48} cy={-42} rx={8.5} ry={6.5} fill="#e2507a" stroke={INK} strokeWidth={2.8} transform="rotate(-24 48 -42)" />
           <path d="M 44 -45 Q 48 -47 52 -44" stroke="#ffb8ce" strokeWidth={2.0} fill="none" strokeLinecap="round" />
         </g>
       );
+      break;
     case "bun":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -284,50 +373,30 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <path d="M -26 -58 Q 0 -68 26 -58" stroke={sheen} strokeWidth={4.6} fill="none" strokeLinecap="round" opacity={0.56} />
         </g>
       );
+      break;
     case "mohawk":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           <path d={`M -14 -64 L -10 -106 L 0 -88 L 6 -114 L 14 -90 L 24 -108 L 22 -62 Q 4 -68 -14 -64 Z`} {...s} />
           <path d="M 4 -106 L 4 -72" stroke={sheen} strokeWidth={3.0} strokeLinecap="round" opacity={0.55} />
         </g>
       );
+      break;
     case "old":
-      return (
+      frontNode = (
         <g>
           <path d={`M -57 4 C -63 -14 -56 -34 -46 -40 C -40 -24 -48 -10 -49 6 Z`} fill="#e4e6ee" stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
           <path d={`M 57 4 C 63 -14 56 -34 46 -40 C 40 -24 48 -10 49 6 Z`} fill="#e4e6ee" stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
           <path d="M -54 -20 Q -52 -10 -51 0 M 54 -20 Q 52 -10 51 0" stroke="#9ea4b4" strokeWidth={1.8} fill="none" strokeLinecap="round" />
         </g>
       );
-    case "curlyPuff":
-      return (
-        <g>
-          {gradDef}
-          {foreheadShadow}
-          <g transform={`translate(0 -64) scale(1 ${flatScaleY}) translate(0 64)`}>
-            <path
-              d="M -60 -10 C -72 -26 -70 -54 -52 -66 C -52 -86 -28 -96 -8 -88 C 6 -102 32 -96 42 -78 C 64 -80 74 -56 66 -34 C 72 -22 66 -8 56 -8 C 46 -22 36 -22 28 -32 C 16 -20 4 -22 -4 -32 C -16 -20 -30 -24 -40 -32 C -48 -20 -54 -14 -60 -10 Z"
-              {...s}
-            />
-            <path
-              d="M -42 -58 C -34 -72 -18 -70 -14 -56 M -4 -66 C 8 -80 26 -76 30 -60 M 26 -54 C 40 -64 52 -56 54 -40 M -46 -38 C -36 -48 -22 -46 -18 -34 M -6 -40 C 6 -50 22 -48 26 -34"
-              stroke={deep}
-              strokeWidth={2.8}
-              fill="none"
-              strokeLinecap="round"
-              opacity={0.74}
-            />
-            <path d="M -32 -76 Q -8 -86 16 -76 M 24 -70 Q 44 -68 52 -52" stroke={sheen} strokeWidth={4.2} fill="none" strokeLinecap="round" opacity={0.52} />
-          </g>
-        </g>
-      );
+      break;
     case "sleekBob":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          {/* Clean architectural cheek-framing bob with tiny gold earrings */}
           <path d="M -62 -24 C -68 8 -66 44 -56 64 L -40 58 C -46 34 -48 4 -44 -26 Z" {...s} />
           <path d="M 62 -24 C 68 8 66 44 56 64 L 40 58 C 46 34 48 4 44 -26 Z" {...s} />
           <path
@@ -340,8 +409,9 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           <circle cx={52} cy={42} r={4.6} fill="#f4be36" stroke={INK} strokeWidth={2.2} />
         </g>
       );
+      break;
     case "sideSwept":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
@@ -357,49 +427,123 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
           </g>
         </g>
       );
-    case "baldSide":
-      return (
-        <g>
-          {/* Classic cartoon bald dome specular gleam + puffy tufted side hair */}
-          <ellipse cx={-20} cy={-46} rx={15} ry={6.5} transform="rotate(-20 -20 -46)" fill="#ffffff" opacity={0.72} />
-          <path d="M -56 -24 C -68 -20 -68 2 -54 10 C -48 4 -48 -10 -48 -20 Z" fill={color === "#8a4b24" ? "#e4e6ee" : color} stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
-          <path d="M 56 -24 C 68 -20 68 2 54 10 C 48 4 48 -10 48 -20 Z" fill={color === "#8a4b24" ? "#e4e6ee" : color} stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
-          <path d="M -60 -12 Q -56 -6 -53 0 M 60 -12 Q 56 -6 53 0" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
-        </g>
-      );
+      break;
     case "wolfCut":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
           <g transform={`translate(0 -62) scale(1 ${flatScaleY}) translate(0 62)`}>
-            {/* Trendy layered wolf-cut with dynamic top texture & wispy forehead strands */}
             <path
-              d="M -58 -6 C -66 -40 -50 -68 -28 -80 L -16 -92 L -4 -82 L 14 -94 L 24 -80 C 48 -72 66 -44 58 -6 C 48 -24 38 -36 28 -22 C 18 -38 6 -40 -4 -22 C -16 -38 -32 -36 -42 -20 C -48 -14 -53 -10 -58 -6 Z"
+              d="M -58 -10 C -66 -42 -50 -68 -28 -80 L -16 -92 L -4 -82 L 14 -94 L 24 -80 C 48 -72 66 -44 58 -10 C 48 -28 38 -42 28 -30 C 18 -44 6 -46 -4 -30 C -16 -44 -32 -42 -42 -28 C -48 -20 -53 -14 -58 -10 Z"
               {...s}
             />
             <path d="M -26 -66 Q 2 -78 30 -64" stroke={sheen} strokeWidth={4.8} fill="none" strokeLinecap="round" opacity={0.56} />
-            <path d="M -26 -46 L -16 -24 M 2 -48 L 4 -24 M 26 -46 L 20 -24" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.60} />
+            <path d="M -26 -50 L -18 -34 M 2 -52 L 4 -34 M 26 -50 L 20 -34" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.60} />
           </g>
         </g>
       );
+      break;
     case "ancientTopknot":
-      return (
+      frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          {/* Swept-back classic historical hairline with delicate side strands */}
           <path d="M -56 -12 C -62 -56 -26 -76 0 -76 C 26 -76 62 -56 56 -12 C 44 -34 20 -44 0 -44 C -20 -44 -44 -34 -56 -12 Z" {...s} />
           <path d="M -55 -14 C -58 10 -54 28 -48 36 M 55 -14 C 58 10 54 28 48 36" stroke={color} strokeWidth={6.5} fill="none" strokeLinecap="round" />
           <path d="M -55 -14 C -58 10 -54 28 -48 36 M 55 -14 C 58 10 54 28 48 36" stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" />
           <path d="M -26 -58 Q 0 -68 26 -58" stroke={sheen} strokeWidth={4.4} fill="none" strokeLinecap="round" opacity={0.55} />
         </g>
       );
+      break;
+    case "twoBlock":
+      frontNode = (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Gen-Z Korean/Vietnamese fluffy middle-parted two-block curtain bangs */}
+          <g transform={`translate(0 -62) scale(1 ${flatScaleY}) translate(0 62)`}>
+            <path
+              d="M -58 -12 C -66 -54 -34 -82 0 -82 C 34 -82 66 -54 58 -12 C 46 -22 36 -30 24 -28 C 12 -32 6 -44 0 -52 C -6 -44 -12 -32 -24 -28 C -36 -30 -46 -22 -58 -12 Z"
+              {...s}
+            />
+            <path d="M -32 -60 Q -14 -72 -2 -58 M 32 -60 Q 14 -72 2 -58" stroke={sheen} strokeWidth={4.8} fill="none" strokeLinecap="round" opacity={0.58} />
+            <path d="M -28 -44 Q -16 -38 -8 -32 M 28 -44 Q 16 -38 8 -32" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.58} />
+          </g>
+        </g>
+      );
+      break;
+    case "highPuff":
+      frontNode = (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Cute wispy airy bangs framing the round bean face under the high top bun */}
+          <path
+            d="M -58 -12 C -62 -58 -28 -78 0 -78 C 28 -78 62 -58 58 -12 C 46 -28 34 -36 22 -30 C 12 -38 4 -38 -4 -30 C -14 -38 -28 -36 -40 -28 C -48 -24 -53 -18 -58 -12 Z"
+            {...s}
+          />
+          <path d="M -28 -58 Q 0 -70 28 -58" stroke={sheen} strokeWidth={4.8} fill="none" strokeLinecap="round" opacity={0.58} />
+          <path d="M -14 -42 L -10 -31 M 12 -42 L 8 -31" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
+        </g>
+      );
+      break;
+    case "braids":
+      frontNode = (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Clean center-parted smooth crown leading into twin braided pigtails */}
+          <path
+            d="M -58 -8 C -64 -58 -28 -80 0 -80 C 28 -80 64 -58 58 -8 C 46 -28 24 -42 0 -46 C -24 -42 -46 -28 -58 -8 Z"
+            {...s}
+          />
+          <line x1={0} y1={-78} x2={0} y2={-46} stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+          <path d="M -34 -58 Q -18 -68 -6 -58 M 6 -58 Q 18 -68 34 -58" stroke={sheen} strokeWidth={4.6} fill="none" strokeLinecap="round" opacity={0.56} />
+        </g>
+      );
+      break;
+    case "pompadour":
+      frontNode = (
+        <g>
+          {gradDef}
+          {foreheadShadow}
+          {/* Sleek high-volume swept Elvis/MC pompadour wave with crisp tapered temples */}
+          <path d="M -55 -20 C -58 -8 -54 4 -47 -2 L -46 -20 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
+          <path d="M 55 -20 C 58 -8 54 4 47 -2 L 46 -20 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
+          <g transform={`translate(0 -58) scale(1 ${flatScaleY}) translate(0 58)`}>
+            <path
+              d="M -56 -16 C -64 -48 -52 -94 -8 -98 C 28 -102 64 -86 68 -56 C 70 -40 58 -28 54 -16 C 38 -34 10 -42 -22 -38 C -38 -36 -48 -26 -56 -16 Z"
+              {...s}
+            />
+            <path d="M -28 -78 Q 12 -92 48 -72" stroke={sheen} strokeWidth={5.6} fill="none" strokeLinecap="round" opacity={0.64} />
+            <path d="M -30 -56 Q 8 -68 48 -50 M -12 -44 Q 16 -52 44 -38" stroke={deep} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.60} />
+          </g>
+        </g>
+      );
+      break;
   }
-  return null;
+  return frontNode ? <g transform={BEAN_HAIR_FIT}>{frontNode}</g> : null;
 };
 
 export const HatShape: React.FC<{ hat: Hat; color?: string; look: number }> = ({ hat, color, look }) => {
+  if (hat === "none") return null;
+  if (hat === "astronaut") {
+    return (
+      <g>
+        <circle cx={0} cy={0} r={86} fill="rgba(170,215,255,0.22)" stroke={INK} strokeWidth={SW} />
+        <path d="M -56 -46 Q -38 -70 -10 -74" stroke="#ffffff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.78} />
+      </g>
+    );
+  }
+  return (
+    <g transform="translate(0 7) scale(1.04 0.90)">
+      <HatShapeInner hat={hat} color={color} look={look} />
+    </g>
+  );
+};
+
+const HatShapeInner: React.FC<{ hat: Hat; color?: string; look: number }> = ({ hat, color, look }) => {
   const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
   const s = (fill: string) => ({ fill, stroke: INK, strokeWidth: SW, strokeLinejoin: "round" as const });
   const vis = look * 10;
@@ -418,7 +562,7 @@ export const HatShape: React.FC<{ hat: Hat; color?: string; look: number }> = ({
       ),
     };
   };
-  const brimShadow = <path d="M -54 -28 Q 0 -22 54 -28 L 52 -34 Q 0 -28 -52 -34 Z" fill="#221628" opacity={0.22} />;
+  const brimShadow = <path d="M -54 -28 Q 0 -22 54 -28 L 52 -34 Q 0 -28 -52 -34 Z" fill="#221628" opacity={0.18} />;
 
   switch (hat) {
     case "none":

@@ -12,7 +12,7 @@ import { aimForFrame, angleDelta, characterPoint, rightHand, rot2, strikeSwing, 
 import { resolveActors } from "../src/scene/actorState";
 import { sampleRig } from "../src/location3d/rigFrame";
 import { axesOf, projector, planShot, shotView, worldOf, METRE } from "../src/location3d/stage";
-import { headCircle, headCircleFromState, headPop, poleLengthFor } from "../src/location3d/rigGeometry";
+import { HEAD_OUTLINE_HALF, HEAD_R, headCircle, headCircleFromState, headPop, poleLengthFor } from "../src/location3d/rigGeometry";
 import { circleInFrame } from "../src/scene/readability";
 import { W, H, clamp } from "../src/theme";
 import { BUILD } from "../src/character/build";
@@ -102,7 +102,7 @@ test("shared actor adapter includes build, actual facing, scale, entrance and fp
   tl.story.cast.worker.build = "kid";
   const s = resolveActors(shot, { horizon: 1000 }, 36, shot.duration, 24)[0];
   const rig = sampleRig(shot, tl.story.cast, s, 36, 24, axesOf(tl.locations!.room), projector({ from: [0, 3, 8], look: [0, 1, 0], fov: 50, roll: 0 }));
-  assert.equal(rig.state.facing, "left"); assert.equal(rig.hand.build?.leg, 78);
+  assert.equal(rig.state.facing, "left"); assert.equal(rig.hand.build?.leg, BUILD.kid.leg);
   assert.equal(rig.hand.t, 1.5); assert.equal(rig.card.s, rig.screen.s * 1.3);
   assert.equal(resolveActors(shot, { horizon: 1000 }, 23, shot.duration, 24)[0].walking, 0);
 });
@@ -258,15 +258,17 @@ test("final review rejects stale hashes, unchecked frames, failed actions and pr
 });
 
 test("head circle follows the real lying transform instead of the standing box", () => {
-  const foot = { x: 732.8, y: 1500, s: 2 };
+  const standHeadY = rightHand({ build: BUILD.normal, pose: "stand", t: 0 }).head[1];
+  const expectedRadius = (HEAD_R + HEAD_OUTLINE_HALF) * (BUILD.normal.head ?? 1) * 2;
+  const foot = { x: expectedRadius + 16 - 2 * standHeadY, y: 1500, s: 2 };
   const standing = headCircle({ build: BUILD.normal, pose: "stand", t: 0, footScreen: foot, leanDeg: 0, actorScale: 1, sMul: 1 });
-  assert.deepEqual(standing.centre, [732.8, 927.52]); // head above the feet
-  assert.ok(Math.abs(standing.radius - 142.5) < 1e-9); // (68 + 6.5/2) * 1 * 1 * 2
+  assert.ok(Math.abs(standing.centre[0] - foot.x) < 1e-9 && Math.abs(standing.centre[1] - (foot.y + 2 * standHeadY)) < 1e-9);
+  assert.ok(Math.abs(standing.radius - expectedRadius) < 1e-9);
   const lying = headCircle({ build: BUILD.normal, pose: "lie", t: 0, footScreen: foot, leanDeg: 0, actorScale: 1, sMul: 1, exprAge: 999 });
   const pulling = headCircle({ build: BUILD.normal, pose: "liePull", t: 0, footScreen: foot, leanDeg: 0, actorScale: 1, sMul: 1, exprAge: 999 });
   assert.deepEqual(pulling.centre, lying.centre);
-  assert.ok(Math.abs(lying.centre[0] - 160.32) < 1e-9 && lying.centre[1] === 1380); // head lies horizontal, left of the feet, near foot height — NOT above them
-  assert.ok(Math.abs(lying.radius - 142.5) < 1e-9);
+  assert.ok(Math.abs(lying.centre[0] - (foot.x + 2 * standHeadY)) < 1e-9 && lying.centre[1] === 1380); // head lies horizontal, left of the feet, near foot height — NOT above them
+  assert.ok(Math.abs(lying.radius - expectedRadius) < 1e-9);
   assert.equal(circleInFrame(lying.centre, lying.radius, 1080, 1920), true);
 });
 test("expression pop enlarges the drawn head envelope, and the outline counts", () => {
@@ -275,16 +277,18 @@ test("expression pop enlarges the drawn head envelope, and the outline counts", 
   assert.ok(Math.abs(headPop(4) - 1.07) < 1e-9); // peak of 1 + 0.07*sin(exprAge/8*pi)
   assert.equal(headPop(8), 1);
   assert.equal(headPop(999), 1);
-  // Lying head at the frame edge: settled, it fits (left edge 17.5px >= 12); at
-  // the pop peak (exprAge 4, radius 152.5px) the same head is cropped (7.5px < 12).
-  // A constant 68 (radius 136, left edge 24px) would have called both in-frame.
-  const foot = { x: 732.8, y: 1500, s: 2 };
+  // Lying head at the frame edge: settled, it fits (left edge 16px >= 12); at
+  // the pop peak (exprAge 4) the same head is cropped (< 12px).
+  // Ignoring the outline/pop would have called both in-frame.
+  const standHeadY = rightHand({ build: BUILD.normal, pose: "stand", t: 0 }).head[1];
+  const expectedRadius = (HEAD_R + HEAD_OUTLINE_HALF) * (BUILD.normal.head ?? 1) * 2;
+  const foot = { x: expectedRadius + 16 - 2 * standHeadY, y: 1500, s: 2 };
   const settled = headCircle({ build: BUILD.normal, pose: "lie", t: 0, footScreen: foot, leanDeg: 0, actorScale: 1, sMul: 1, exprAge: 999 });
   const popping = headCircle({ build: BUILD.normal, pose: "lie", t: 0, footScreen: foot, leanDeg: 0, actorScale: 1, sMul: 1, exprAge: 4 });
-  assert.ok(Math.abs(popping.radius - 152.475) < 1e-9);
+  assert.ok(Math.abs(popping.radius - expectedRadius * 1.07) < 1e-9);
   assert.equal(circleInFrame(settled.centre, settled.radius, 1080, 1920), true);
   assert.equal(circleInFrame(popping.centre, popping.radius, 1080, 1920), false);
-  assert.equal(circleInFrame(popping.centre, 68 * 2, 1080, 1920), true); // the old constant would miss it
+  assert.equal(circleInFrame(popping.centre, HEAD_R * (BUILD.normal.head ?? 1) * 2, 1080, 1920), true); // ignoring outline/pop misses it
 });
 test("lying head is left of the feet through the shared sampler, not above them", () => {
   const tl = fixture(), s = tl.shots[0];
@@ -339,10 +343,9 @@ test("a hidden yawner does not count toward the plural", () => {
 
 test("carried pole never crosses the head circle, any gait phase, build or expression pop", () => {
   // E22 v4: the old carry swing (±24 card units with the gait) put the shaft
-  // through the forehead at f49 (normal -4.84, kid -17.39, tall -7.24 rig-units
-  // inside the head circle). swingR=0 for carryPole fixed it; this locks it in
+  // through the forehead at f49. swingR=0 for carryPole fixed it; this locks it in
   // for every gait phase (f=0..119, seed 0.3), every build, and the expression
-  // pop at its peak (head swells 7%, exprAge 4). Radius = (68 + 6.5/2) * head * pop.
+  // pop at its peak (head swells 7%, exprAge 4). Radius = (HEAD_R + HEAD_OUTLINE_HALF) * head * pop.
   const segDist = (p: V2, a: V2, b: V2): number => {
     const vx = b[0] - a[0], vy = b[1] - a[1], wx = p[0] - a[0], wy = p[1] - a[1];
     const t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / (vx * vx + vy * vy)));
@@ -350,7 +353,7 @@ test("carried pole never crosses the head circle, any gait phase, build or expre
   };
   for (const name of Object.keys(BUILD) as (keyof typeof BUILD)[]) {
     const build = BUILD[name];
-    const radius = 71.25 * (build.head ?? 1) * headPop(4);
+    const radius = (HEAD_R + HEAD_OUTLINE_HALF) * (build.head ?? 1) * headPop(4);
     for (let f = 0; f <= 119; f++) {
       const rig = rightHand({ pose: "carryPole", t: f / 30, walking: 1, seed: 0.3, build });
       const a: V2 = [rig.held[0] + rot2(0, 102, rig.tilt)[0], rig.held[1] + rot2(0, 102, rig.tilt)[1]];

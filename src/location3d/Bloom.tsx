@@ -22,7 +22,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
-export const BLOOM_PARAMS = { strength: 0.34, radius: 0.50, threshold: 1.02 } as const;
+export const BLOOM_PARAMS = { strength: 0.24, radius: 0.42, threshold: 1.24 } as const;
 
 export const Bloom: React.FC = () => {
   const gl = useThree((s) => s.gl);

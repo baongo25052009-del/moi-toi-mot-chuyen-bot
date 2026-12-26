@@ -116,152 +116,28 @@ function proceduralSquashY(pose: Pose, poseT: number | undefined, expression: Ex
   return clamp(sq, 0.84, 1.18);
 }
 
-/** Sculpted tailored human torso silhouette (natural sloped shoulders, chest taper, gentle waist & curved hem — NEVER a flat toaster box!) */
+/** v31 Iconic compact rounded capsule/pill bean torso (sleek, friendly viral cartoon silhouette!) */
 const bodyPath = (w: number, yT: number, yB: number, flare = 0) => {
   const h = yB - yT;
-  const sw = w * 0.49;
-  const cw = w * 0.44;
-  const ww = w * (0.41 + flare);
+  const sw = w * 0.48;
+  const cw = w * (0.49 + flare * 0.45);
+  const ww = w * (0.46 + flare);
   return `M 0 ${yT}
-    C ${sw * 0.48} ${yT} ${sw * 0.92} ${yT + h * 0.08} ${sw} ${yT + h * 0.24}
-    C ${sw * 1.01} ${yT + h * 0.46} ${cw} ${yT + h * 0.68} ${ww} ${yB - h * 0.08}
-    Q ${ww * 0.92} ${yB + 3} 0 ${yB + 5}
-    Q ${-ww * 0.92} ${yB + 3} ${-ww} ${yB - h * 0.08}
-    C ${-cw} ${yT + h * 0.68} ${-sw * 1.01} ${yT + h * 0.46} ${-sw} ${yT + h * 0.24}
-    C ${-sw * 0.92} ${yT + h * 0.08} ${-sw * 0.48} ${yT} 0 ${yT} Z`;
+    C ${sw * 0.65} ${yT} ${sw} ${yT + h * 0.14} ${sw} ${yT + h * 0.34}
+    C ${cw} ${yT + h * 0.58} ${ww} ${yT + h * 0.78} ${ww} ${yB - h * 0.10}
+    C ${ww} ${yB + 5} ${ww * 0.52} ${yB + 10} 0 ${yB + 10}
+    C ${-ww * 0.52} ${yB + 10} ${-ww} ${yB + 5} ${-ww} ${yB - h * 0.10}
+    C ${-ww} ${yT + h * 0.78} ${-cw} ${yT + h * 0.58} ${-sw} ${yT + h * 0.34}
+    C ${-sw} ${yT + h * 0.14} ${-sw * 0.65} ${yT} 0 ${yT} Z`;
 };
 
-/** Sculpted angular teen/adult anime-cartoon head silhouette centered cleanly over the neck pivot (ZERO round ball heads!) */
-const headContourPath = (look: number): string => {
-  if (look > 0) {
-    return `M -2 -66
-      C 30 -66 52 -46 52 -15
-      L 53 9
-      C 52 26 42 42 24 55
-      L 4 65
-      C -6 66 -18 61 -30 51
-      L -46 32
-      C -53 21 -54 4 -54 -16
-      C -54 -48 -33 -66 -2 -66 Z`;
-  }
-  return `M 0 -66
-    C 33 -66 54 -46 54 -15
-    L 52 13
-    C 50 29 38 43 20 55
-    L 0 65
-    L -20 55
-    C -38 43 -50 29 -52 13
-    L -54 -15
-    C -54 -46 -33 -66 0 -66 Z`;
-};
-
-/** Studio-illustrated hand with sleek contour, warm palm shading, and crisp gesture anatomy. */
-const HandSvg: React.FC<{
-  pos: Vec;
-  from: Vec;
-  skin: string;
-  shape: HandShape2D;
-  side: number;
-}> = ({ pos, from, skin, shape, side }) => {
-  const dx = pos[0] - from[0];
-  const dy = pos[1] - from[1];
-  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-  const skinLo = mix(skin, "#b8685a", 0.28);
-  const s = { fill: skin, stroke: INK, strokeWidth: 3.1, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
-  if (shape === "grip" || shape === "rim") {
-    return (
-      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-        <rect x={-4} y={-10} width={20} height={20} rx={8} {...s} />
-        <path d="M 0 3 Q 8 8 15 4" fill="none" stroke={skinLo} strokeWidth={2.4} strokeLinecap="round" opacity={0.65} />
-        <line x1={6.5} y1={-8} x2={6.5} y2={8} stroke={INK} strokeWidth={2.0} opacity={0.82} />
-        <line x1={11.5} y1={-7.5} x2={11.5} y2={7.5} stroke={INK} strokeWidth={1.8} opacity={0.78} />
-        <path d={`M -2 ${-side * 8.5} Q 9 ${-side * 13.5} 12.5 ${-side * 2.5}`} fill={skin} stroke={INK} strokeWidth={3.0} strokeLinecap="round" />
-      </g>
-    );
-  }
-  if (shape === "point") {
-    return (
-      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-        <path d={`M -4 -8.5 Q 8 -10.5 13.5 -5.5 L 13.5 8.5 Q 6 11 -4 8.5 Z`} {...s} />
-        <path d={`M 8 ${-side * 6.5} L 27 ${-side * 6.5} Q 31 ${-side * 3.8} 27 ${-side * 1.0} L 8 ${-side * 1.0} Z`} {...s} strokeWidth={2.8} />
-        <path d={`M -1 ${-side * 7.5} Q 8 ${-side * 14} 11.5 ${-side * 6.5}`} fill={skin} stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
-      </g>
-    );
-  }
-  if (shape === "relaxed") {
-    return (
-      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-        <path d={`M -4 -8.5 C 6 -11 17 -9.5 23 -3.5 C 25 2 21 8.5 13.5 9.5 C 6 10.2 -1 9 -4 7.5 Z`} {...s} />
-        <path d="M 1 4 Q 10 7.5 19 4" fill="none" stroke={skinLo} strokeWidth={2.2} strokeLinecap="round" opacity={0.55} />
-        <path d={`M -1 ${-side * 7.5} Q 7.5 ${-side * 15} 13 ${-side * 9.5} Q 12 ${-side * 4.5} 5.5 ${-side * 3.8}`} {...s} strokeWidth={2.8} />
-        <line x1={12} y1={-2.8} x2={19.5} y2={-1.8} stroke={INK} strokeWidth={1.8} strokeLinecap="round" opacity={0.68} />
-        <line x1={11} y1={2.8} x2={17.8} y2={3.2} stroke={INK} strokeWidth={1.8} strokeLinecap="round" opacity={0.68} />
-      </g>
-    );
-  }
-  const spread = shape === "splay" ? 20 : 12;
-  return (
-    <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
-      <path d="M -4 -8.5 Q 7 -11 12.5 -6.5 L 13.5 6.5 Q 7 11 -4 8.5 Z" {...s} />
-      <path d={`M 0 ${-side * 7.5} L 8.5 ${-side * 17} Q 13.5 ${-side * 18} 13.5 ${-side * 12.5} L 5.5 ${-side * 5.5}`} {...s} strokeWidth={2.8} />
-      {[-1.3, -0.45, 0.45, 1.3].map((fi, i) => (
-        <g key={i} transform={`translate(10.5 ${fi * 4.2}) rotate(${fi * spread * 0.5})`}>
-          <rect x={-1} y={-2.3} width={i === 1 || i === 2 ? 14.5 : 12} height={4.6} rx={2.3} fill={skin} stroke={INK} strokeWidth={2.4} />
-        </g>
-      ))}
-    </g>
-  );
-};
-
-/** Multi-part tailored sneaker or polished dress shoe planted 100% flush on ground y=0 (zero under-sole bulge!). */
-const ShoeSvg: React.FC<{
-  pos: Vec;
-  angleDeg: number;
-  color: string;
-  look: number;
-  side: number;
-  dress?: boolean;
-}> = ({ pos, angleDeg, color, look, side, dress = false }) => {
-  const dir = look > 0 ? 1 : side;
-  const cx = pos[0] + dir * 7;
-  const cy = pos[1] - 7.5;
-  const hi = shade(color, 0.28);
-  const lo = shade(color, -0.26);
-  if (dress) {
-    return (
-      <g transform={`translate(${cx} ${cy}) rotate(${angleDeg}) scale(${dir} 1)`}>
-        {/* Sleek polished leather oxford/loafer */}
-        <path d="M -17 -12 L -2 -12 C 11 -12 24 -5 27 2.5 L -17 2.5 Z" fill={color} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
-        {/* Glossy toe specular highlight */}
-        <path d="M 6 -7 Q 16 -5 21 -1" stroke={hi} strokeWidth={2.8} fill="none" strokeLinecap="round" opacity={0.72} />
-        <path d="M -14 -8 L -10 1" stroke={lo} strokeWidth={2.0} opacity={0.6} />
-        {/* Stacked low leather heel & outsole flush with y=0 */}
-        <path d="M -18 2.5 L 27.5 2.5 L 26.5 7.2 L -4 7.2 L -4 5.2 L -18 5.2 Z" fill="#1e1a1e" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
-        <rect x={-18} y={4.8} width={13} height={3.0} rx={1} fill="#141114" stroke={INK} strokeWidth={2.0} />
-      </g>
-    );
-  }
-  return (
-    <g transform={`translate(${cx} ${cy}) rotate(${angleDeg}) scale(${dir} 1)`}>
-      {/* Padded ankle collar & curved tongue */}
-      <path d="M -15 -14 Q -8 -17 2 -14 L 5 -9 L -15 -9 Z" fill={lo} stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
-      {/* Sculpted sneaker upper with directional highlight & heel counter */}
-      <path d="M -16 -11.5 L 4 -11.5 C 14 -11.5 24 -4.5 25.5 2.5 L -17 2.5 Z" fill={color} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
-      <path d="M -16 -8 C -10 -8 -7 -4 -7 2.5 L -17 2.5 Z" fill={lo} opacity={0.75} />
-      {/* Side sport swoosh/stripe & vamp highlight */}
-      <path d="M -7 -5 Q 2 -2 11 -5.5" stroke="#faf6ee" strokeWidth={3.0} fill="none" strokeLinecap="round" opacity={0.9} />
-      <path d="M -4 -9 Q 8 -9 16 -4" stroke={hi} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.55} />
-      {/* Crisp toe-cap */}
-      <path d="M 14.5 -5.5 C 21 -3.8 24.2 -1 25.5 2.5 L 14.5 2.5 Z" fill="#f7f2e8" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
-      {/* Criss-cross shoelaces */}
-      <line x1={2} y1={-9.5} x2={7.5} y2={-7.5} stroke="#fffdf8" strokeWidth={2.2} strokeLinecap="round" />
-      <line x1={5} y1={-6.2} x2={10.5} y2={-4.2} stroke="#fffdf8" strokeWidth={2.2} strokeLinecap="round" />
-      {/* Two-tone cushioned white midsole + thin dark rubber outsole flush on y=0 */}
-      <rect x={-18} y={1.8} width={44.5} height={5.6} rx={2.5} fill="#faf6ee" stroke={INK} strokeWidth={2.8} />
-      <line x1={-15} y1={6.6} x2={24} y2={6.6} stroke="#282430" strokeWidth={2.2} strokeLinecap="round" />
-    </g>
-  );
-};
+/** v31 Iconic smooth rounded cream bean/egg head (friendly plump comic silhouette — ZERO angular anime jaw!) */
+const headContourPath = (_look: number): string =>
+  `M 0 -54
+    C 36 -54 58 -33 58 0
+    C 58 34 36 55 0 55
+    C -36 55 -58 34 -58 0
+    C -58 -33 -36 -54 0 -54 Z`;
 
 /** Pure-Code Faceted Geometric Terracotta-and-Moss Stone-Golem Mascot (Nút — ZERO round balls!). */
 const CreatureCharacter: React.FC<CharacterProps> = (p) => {
@@ -537,17 +413,17 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const drop = p.bodyDropOverride ?? pd.drop;
   const yB = -leg + 8 + drop - bob; // body bottom
   const yT = yB - b.bh * (1 + breathe); // body top
-  const headR = 64 * b.head;
-  // v29 Ricks Clips turtle head-drop recoil on shock/fear/cower beats (pulls head cleanly into shoulders then settles)
+  const headR = 56 * b.head;
+  // v29/v31 Ricks Clips turtle head-drop recoil on shock/fear/cower beats
   const recoilAge = Math.min(poseAgeFrames, p.exprAge ?? 999);
   const turtleDrop =
     (TURTLE_RECOIL_POSES.has(p.pose) || TURTLE_RECOIL_EXPRS.has(p.expression)) && recoilAge >= 0 && recoilAge < 22
       ? 11 * Math.sin(clamp(recoilAge / 14) * Math.PI) * Math.exp(-recoilAge / 18)
       : 0;
-  const headY = yT - headR * 0.96 + turtleDrop; // Natural anatomical neck spacing + comedic shock recoil
+  const headY = yT - headR * 0.74 + turtleDrop; // Snug iconic bean-head seating directly on pill shoulders (zero giraffe neck!)
   const shoulderY = yT + 26;
-  const sx = b.bw * 0.41;
-  const hipY = yB - 10;
+  const sx = b.bw * 0.44;
+  const hipY = yB - 4;
 
   // ---------------- arms (exact shared rig math + optional direct IK overrides) ----------------
   const hammerSwing = p.pose === "hammer" ? strikeSwing(t, p.strikeTimes ?? []) : 0;
@@ -608,7 +484,7 @@ export const Character: React.FC<CharacterProps> = (p) => {
             ? Math.sin(t * 2.1 + (side > 0 ? 1.8 : 0)) * 12
             : 0;
     return {
-      pos: [side * (24 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
+      pos: [side * (19 + lg.out) + (lg.dx ?? 0) + stepX, -lg.lift - liftY - kickY],
       liftNorm: swingUp,
       stepX,
     };
@@ -717,41 +593,25 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const light = p.light ?? { side: -0.6, color: "#fff4dc", strength: 0.5 };
   const lightSide = light.side * mirror;
   const litDir = lightSide < 0 ? -1 : 1;
-  const hi = shade(base, 0.22), lo = shade(base, -0.26);
-  // v29/v30 Luminous warm ivory-peach skin (bright & readable at phone size, never flat chalk or muddy tan!)
-  const skin = ch.skin === "#ffffff" ? "#fff0e0" : ch.skin;
-  const headShadow = mix(skin, "#c97468", 0.28);
-  const red = p.expression === "furious" ? 0.48 : p.expression === "angry" ? 0.14 : 0;
-  const irisHex = ch.outfit === "jacket" || ch.outfit === "zipJacket" || ch.color.startsWith("#1") || ch.color.startsWith("#2") ? "#275464" : "#6c3e20";
-  const isFormalOutfit =
-    ch.outfit === "suit" || ch.outfit === "uniform" || ch.outfit === "labcoat" ||
-    ch.outfit === "vest" || ch.outfit === "trenchCoat" || ch.outfit === "cardigan" ||
-    ch.outfit === "aoDai" || ch.outfit === "royalRobe";
-  const pantsCol =
-    ch.outfit === "suit"
-      ? shade(base, -0.34)
-      : ch.outfit === "royalRobe"
-        ? "#3a1b24"
-        : ch.outfit === "aoDai"
-          ? "#f7f3ea"
-          : ch.outfit === "uniform"
-            ? "#1e273c"
-            : ch.outfit === "hoodie" || ch.outfit === "tshirt" || ch.outfit === "jacket" || ch.outfit === "stripedTee" || ch.outfit === "zipJacket"
-              ? "#242c3e"
-              : "#2b3240";
-  const shoeCol = isFormalOutfit ? "#2b201c" : ch.outfit === "hoodie" || ch.outfit === "zipJacket" ? shade(base, -0.14) : "#382a26";
+  const hi = shade(base, 0.18), lo = shade(base, -0.22);
+  // v31 Luminous warm cream-ivory bean head (clean comic readability on mobile Shorts!)
+  const skin = ch.skin === "#ffffff" ? "#fffdf4" : ch.skin;
+  const skinWarmMid = ch.skin === "#ffffff" ? "#fff0e0" : ch.skin;
+  const headShadow = mix(skin, "#9a95b2", 0.34);
+  const red = p.expression === "furious" ? 0.45 : p.expression === "angry" ? 0.12 : 0;
+  const irisHex = "#18151f";
 
-  const SW = 4.1; // v30 crisp inked cartoon-cinema contour (reads cleanly on mobile Shorts)
+  const SW = 4.6; // v31 crisp bold uniform charcoal cartoon ink contour
   const flare =
     ch.outfit === "dress" || ch.outfit === "robe" || ch.outfit === "aoDai" || ch.outfit === "royalRobe"
-      ? 0.17
+      ? 0.16
       : ch.outfit === "trenchCoat"
-        ? 0.12
+        ? 0.10
         : 0;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
-  // ---------------- Shaded Clothed Sleeves + Tailored Cuffs + Expressive Hands ----------------
-  const armLen = b.bh * 0.48;
+  // ---------------- v31 Sleek Fluid Stick Arms + Cute Cartoon Dot / Gesture Hands ----------------
+  const armLen = b.bh * 0.52;
   const drawClothedArm = (s: Vec, h: Vec, bend: number, side: number, shape: HandShape2D, elbowOverride?: number) => {
     const elbow = elbowOverride !== undefined
       ? solveJoint2Bone(s, h, armLen, armLen * 0.96, elbowOverride)
@@ -759,190 +619,82 @@ export const Character: React.FC<CharacterProps> = (p) => {
     const d = elbowOverride !== undefined
       ? jointedLimbPath(s, elbow, h)
       : `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${elbow[0].toFixed(1)} ${elbow[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`;
-    const sleeveBase = ch.outfit === "labcoat" ? "#f2f2ee" : base;
-    const sleeveFill = side < 0 ? shade(sleeveBase, -0.14) : sleeveBase;
-    const sleeveHi = shade(sleeveFill, 0.22);
-    const sleeveLo = shade(sleeveFill, -0.24);
-    const cuffX = h[0] - (h[0] - elbow[0]) * 0.11;
-    const cuffY = h[1] - (h[1] - elbow[1]) * 0.11;
-    const cuffAng = (Math.atan2(h[1] - elbow[1], h[0] - elbow[0]) * 180) / Math.PI;
+    const ang = (Math.atan2(h[1] - elbow[1], h[0] - elbow[0]) * 180) / Math.PI;
     return (
       <g>
-        {/* Sleek outer ink contour */}
-        <path d={d} stroke={INK} strokeWidth={20.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Main cloth sleeve volume */}
-        <path d={d} stroke={sleeveFill} strokeWidth={13.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Subtle directional cloth light strip & underside shadow */}
-        <g transform={`translate(${(-litDir * 2.2).toFixed(1)} -1.8)`}>
-          <path d={d} stroke={sleeveHi} strokeWidth={4.2} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.48} />
-        </g>
-        <g transform={`translate(${(litDir * 2.4).toFixed(1)} 2.2)`}>
-          <path d={d} stroke={sleeveLo} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.44} />
-        </g>
-        {/* Subtle elbow crease fold strictly centered on the true sleeve curve midpoint */}
-        {(() => {
-          const mx = elbowOverride !== undefined
-            ? 0.15 * s[0] + 0.70 * elbow[0] + 0.15 * h[0]
-            : 0.25 * s[0] + 0.50 * elbow[0] + 0.25 * h[0];
-          const my = elbowOverride !== undefined
-            ? 0.15 * s[1] + 0.70 * elbow[1] + 0.15 * h[1]
-            : 0.25 * s[1] + 0.50 * elbow[1] + 0.25 * h[1];
-          const adx = h[0] - s[0], ady = h[1] - s[1];
-          const alen = Math.max(1, Math.hypot(adx, ady));
-          const nx = -ady / alen, ny = adx / alen;
-          return (
-            <path
-              d={`M ${(mx - nx * 2.8).toFixed(1)} ${(my - ny * 2.8).toFixed(1)} L ${(mx + nx * 2.8).toFixed(1)} ${(my + ny * 2.8).toFixed(1)}`}
-              stroke={sleeveLo}
-              strokeWidth={1.8}
-              fill="none"
-              strokeLinecap="round"
-              opacity={0.58}
-            />
-          );
-        })()}
-        {/* Outfit-tailored cuff (crisp white shirt cuff peeking under suit/labcoat OR ribbed knit cuff on hoodie/sweater) */}
-        <g transform={`translate(${cuffX.toFixed(1)} ${cuffY.toFixed(1)}) rotate(${cuffAng.toFixed(1)})`}>
-          {isFormalOutfit && (
-            <rect x={0} y={-6.4} width={6.5} height={12.8} rx={2.0} fill="#fbfbf8" stroke={INK} strokeWidth={2.0} />
-          )}
-          <rect x={-5.5} y={-7.8} width={8.5} height={15.6} rx={3.0} fill={shade(sleeveFill, -0.18)} stroke={INK} strokeWidth={2.5} />
-          <line x1={-2} y1={-6} x2={-2} y2={6} stroke={shade(sleeveFill, -0.34)} strokeWidth={1.5} opacity={0.65} />
-        </g>
-        {/* Expressive shaded hand */}
-        <HandSvg pos={h} from={elbow} skin={skin} shape={shape} side={side} />
+        {/* Clean sleek charcoal stick arm */}
+        <path d={d} stroke={INK} strokeWidth={7.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Expressive minimalist cartoon stick hand (cute round nub default, clean pointer when pointing) */}
+        {shape === "point" ? (
+          <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
+            <circle cx={0} cy={0} r={6.2} fill={INK} />
+            <line x1={3} y1={0} x2={16} y2={0} stroke={INK} strokeWidth={5.2} strokeLinecap="round" />
+          </g>
+        ) : shape === "open" || shape === "splay" ? (
+          <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
+            <circle cx={0} cy={0} r={6.4} fill={INK} />
+            <line x1={2} y1={-3} x2={11} y2={-7} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+            <line x1={3} y1={0} x2={13} y2={0} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+            <line x1={2} y1={3} x2={11} y2={7} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+          </g>
+        ) : (
+          <circle cx={h[0]} cy={h[1]} r={6.6} fill={INK} />
+        )}
       </g>
     );
   };
 
-  // ---------------- Shaded Tailored Trousers + Multi-Part Sneakers / Dress Shoes (ZERO under-sole black bulge!) ----------------
+  // ---------------- v31 Long Slender Dark Stick Legs + Minimalist Flat Grounded Cartoon Feet ----------------
   const shoeAngleL = p.customLegs?.shoeAngleL ?? (walking > 0.1 ? -lfObj.liftNorm * 22 : 0);
   const shoeAngleR = p.customLegs?.shoeAngleR ?? (walking > 0.1 ? -rfObj.liftNorm * 22 : 0);
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
-    const col = darker ? shade(pantsCol, -0.14) : pantsCol;
-    const pHi = shade(col, 0.22);
-    const pLo = shade(col, -0.26);
-    const dx = legData.ankle[0] - legData.knee[0], dy = legData.ankle[1] - legData.knee[1];
-    const cuffAng = (Math.atan2(dy, dx) * 180) / Math.PI - 90;
-    const hipPt = side < 0 ? lhip : rhip;
-    const kmx = 0.14 * hipPt[0] + 0.72 * legData.knee[0] + 0.14 * legData.ankle[0];
-    const kmy = 0.14 * hipPt[1] + 0.72 * legData.knee[1] + 0.14 * legData.ankle[1];
+    const legCol = darker ? "#1b1722" : INK;
+    const dir = look > 0 ? 1 : side;
+    const fx = legData.foot[0];
+    const fy = legData.foot[1] - 4.0;
+    const legLineD = `M ${(side < 0 ? lhip[0] : rhip[0]).toFixed(1)} ${(side < 0 ? lhip[1] : rhip[1]).toFixed(1)} Q ${legData.knee[0].toFixed(1)} ${legData.knee[1].toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)}`;
     return (
       <g>
-        {/* Sleek trouser contour stopping cleanly at ankle (NEVER pokes below shoe sole!) */}
-        <path d={legData.path} stroke={INK} strokeWidth={21.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={legData.path} stroke={col} strokeWidth={14.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Dimensional trouser front highlight & inner shadow fold */}
-        <g transform={`translate(${(-litDir * 2.2).toFixed(1)} 0)`}>
-          <path d={legData.path} stroke={pHi} strokeWidth={4.0} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.40} />
-        </g>
-        <g transform={`translate(${(litDir * 2.4).toFixed(1)} 0)`}>
-          <path d={legData.path} stroke={pLo} strokeWidth={3.8} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.44} />
-        </g>
-        {/* Subtle knee fabric crease strictly inside trouser bend */}
-        <path
-          d={`M ${(kmx - 3.2).toFixed(1)} ${(kmy + 0.6).toFixed(1)} Q ${kmx.toFixed(1)} ${(kmy + 2.6).toFixed(1)} ${(kmx + 3.2).toFixed(1)} ${(kmy + 0.6).toFixed(1)}`}
-          stroke={pLo}
-          strokeWidth={1.8}
-          fill="none"
-          strokeLinecap="round"
-          opacity={0.58}
-        />
-        {/* Shoe sits below trouser cuff */}
-        <ShoeSvg pos={legData.foot} angleDeg={angle} color={shoeCol} look={look} side={side} dress={isFormalOutfit} />
-        {/* Crisp tailored trouser ankle hem overlapping shoe collar cleanly */}
-        <g transform={`translate(${legData.ankle[0].toFixed(1)} ${legData.ankle[1].toFixed(1)}) rotate(${cuffAng.toFixed(1)})`}>
-          <rect x={-9.5} y={-4.5} width={19} height={7.5} rx={2.6} fill={shade(col, -0.08)} stroke={INK} strokeWidth={2.5} />
-          <line x1={-7.5} y1={0.5} x2={7.5} y2={0.5} stroke={pLo} strokeWidth={1.4} opacity={0.7} />
+        {/* Crisp slender stick leg all the way to heel */}
+        <path d={legLineD} stroke={legCol} strokeWidth={7.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Minimalist sleek flat cartoon stick foot planted 100% flush on ground y=0 */}
+        <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${dir} 1)`}>
+          <path d="M -3 0 L 18 0" stroke={legCol} strokeWidth={8.2} fill="none" strokeLinecap="round" />
         </g>
       </g>
     );
   };
 
-  // ---------------- Anatomically Locked Tapered Neck + Sculpted Angular Head ----------------
+  // ---------------- v31 Rounded Cream Bean Head (Zero giraffe neck, zero dumpling ears!) ----------------
   const headPathD = headContourPath(look);
   const headClipId = `hc${uid}`;
   const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod);
-  const neckShift = Math.sin((headTilt * Math.PI) / 180) * 3.5;
-  const neckTopY = headY + 34;
-  const neckBotY = yT + 9;
-  const neck = (
-    <g>
-      <path
-        d={`M ${-12 + neckShift} ${neckTopY} C ${-12 + neckShift * 0.4} ${yT - 4} -13 ${yT + 4} -14 ${neckBotY} Q 0 ${neckBotY + 8} 14 ${neckBotY} C 13 ${yT + 4} ${12 + neckShift * 0.4} ${yT - 4} ${12 + neckShift} ${neckTopY} Z`}
-        fill={skin}
-      />
-      {/* Natural cast shadow from jawline onto throat + subtle clavicle hollow */}
-      <path
-        d={`M ${-12 + neckShift} ${headY + 46} Q ${neckShift} ${headY + 67} ${12 + neckShift} ${headY + 46} L ${12 + neckShift} ${neckTopY} L ${-12 + neckShift} ${neckTopY} Z`}
-        fill={headShadow}
-        opacity={0.68}
-      />
-      <path
-        d={`M ${-12 + neckShift} ${neckTopY + 4} C ${-12 + neckShift * 0.4} ${yT - 3} -13 ${yT + 4} -14 ${neckBotY} Q 0 ${neckBotY + 8} 14 ${neckBotY} C 13 ${yT + 4} ${12 + neckShift * 0.4} ${yT - 3} ${12 + neckShift} ${neckTopY + 4}`}
-        fill="none"
-        stroke={INK}
-        strokeWidth={3.4}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </g>
-  );
+  // No bulky floating neck column — bean head sits naturally right onto the rounded pill shoulders
+  const neck = null;
 
-  // Head pivots directly on exact anatomical neck-skull joint (0, 48)
+  // Head pivots directly on its lower base joint (0, 44)
   const head = (
-    <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 48) scale(${b.head * pop})`}>
+    <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
       <defs>
         <clipPath id={headClipId}>
           <path d={headPathD} />
         </clipPath>
-        <linearGradient id={`hg${uid}`} x1={litDir > 0 ? 1 : 0} y1={0.08} x2={litDir > 0 ? 0 : 1} y2={0.92}>
-          <stop offset="0" stopColor={mix(skin, "#fff9f0", 0.26)} />
-          <stop offset="0.54" stopColor={mix(skin, "#ff4b3e", red)} />
+        <linearGradient id={`hg${uid}`} x1={litDir > 0 ? 0.85 : 0.15} y1={0.05} x2={litDir > 0 ? 0.15 : 0.85} y2={0.98}>
+          <stop offset="0" stopColor={mix(skin, "#ffffff", 0.35)} />
+          <stop offset="0.62" stopColor={mix(skinWarmMid, "#ff4b3e", red)} />
           <stop offset="1" stopColor={mix(headShadow, "#c8241e", red)} />
         </linearGradient>
       </defs>
 
-      {/* Anatomically shaded side ear(s) */}
-      {look > 0 ? (
-        <g transform="translate(-52 7)">
-          <path d="M 4 -13 C -11 -15 -13 13 2 17 Z" fill={skin} stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
-          <path d="M -1 -8 C -7 -6 -8 8 1 11 Z" fill={headShadow} opacity={0.42} />
-          <path d="M -3 -5 C -7 0 -5 7 0 9" fill="none" stroke={INK} strokeWidth={2.0} strokeLinecap="round" opacity={0.78} />
-        </g>
-      ) : (
-        <>
-          <g>
-            <path d="M -51 -6 C -64 -8 -65 19 -51 23 Z" fill={skin} stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
-            <path d="M -53 0 C -59 2 -59 13 -52 16" fill="none" stroke={headShadow} strokeWidth={2.6} strokeLinecap="round" opacity={0.65} />
-          </g>
-          <g>
-            <path d="M 51 -6 C 64 -8 65 19 51 23 Z" fill={skin} stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
-            <path d="M 53 0 C 59 2 59 13 52 16" fill="none" stroke={headShadow} strokeWidth={2.6} strokeLinecap="round" opacity={0.65} />
-          </g>
-        </>
-      )}
-
-      {/* Sculpted angular head with soft studio highlight, Ricks Clips fixed glossy shine & graphic-novel jawline shadow */}
+      {/* Smooth rounded cream bean head with crisp soft lavender lower-dome rim shading */}
       <path d={headPathD} fill={`url(#hg${uid})`} />
       <g clipPath={`url(#${headClipId})`}>
-        {/* Soft sunlit forehead/cheekbone bounce highlight */}
-        <ellipse cx={-litDir * 24} cy={-22} rx={25} ry={29} fill="#fffaf2" opacity={0.28} />
-        {/* v29 Ricks Clips fixed glossy highlight ("THE SHINE") so every face gleams cleanly at phone size */}
-        <ellipse cx={-litDir * 28} cy={-38} rx={12.5} ry={5.4} transform={`rotate(${-litDir * 26} ${-litDir * 28} -38)`} fill="#ffffff" opacity={0.78} />
-        <ellipse cx={-litDir * 39} cy={-26} rx={3.6} ry={2.4} transform={`rotate(${-litDir * 26} ${-litDir * 39} -26)`} fill="#ffffff" opacity={0.68} />
-        {/* v30 Cool violet-lavender cheek & jawline shadow plane for tactile 3D dome pop */}
-        <path
-          d={
-            litDir < 0
-              ? "M 22 -74 C 46 -26 42 28 6 74 L 68 74 L 68 -74 Z"
-              : "M -22 -74 C -46 -26 -42 28 -6 74 L -68 74 L -68 -74 Z"
-          }
-          fill={mix(headShadow, "#6c64a8", 0.38)}
-          opacity={0.24}
-        />
-        {/* Subtle under-chin cool shadow rim */}
-        <path d="M -28 49 Q 0 68 28 49 L 34 70 L -34 70 Z" fill={mix(headShadow, "#645ea0", 0.34)} opacity={0.24} />
+        {/* Clean sunlit upper highlight */}
+        <ellipse cx={-litDir * 24} cy={-26} rx={22} ry={16} fill="#ffffff" opacity={0.34} />
+        <ellipse cx={-litDir * 26} cy={-34} rx={11.5} ry={4.6} transform={`rotate(${-litDir * 22} ${-litDir * 26} -34)`} fill="#ffffff" opacity={0.78} />
+        {/* Soft cool lavender-slate lower crescent shadow for crisp 3D dome depth */}
+        <path d="M -62 24 C -36 52 36 52 62 24 L 64 62 L -64 62 Z" fill={mix(headShadow, "#76709e", 0.42)} opacity={0.34} />
+        <path d="M -28 49 Q 0 68 28 49 L 34 70 L -34 70 Z" fill={mix(headShadow, "#645ea0", 0.34)} opacity={0.28} />
       </g>
       <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 
@@ -992,10 +744,23 @@ export const Character: React.FC<CharacterProps> = (p) => {
           />
         );
       })()}
-      {ch.mustache && (
-        <path d={`M ${look * 14 - 22} 25 q 10 -10 22 -2 q 12 -8 22 2 q -10 10 -22 0 q -12 10 -22 0 Z`} fill={mix(ch.hairColor, INK, 0.26)} stroke={INK} strokeWidth={2.4} />
-      )}
-      {ch.beard && <path d="M -48 24 Q -42 74 0 78 Q 42 74 48 24 Q 30 50 0 50 Q -30 50 -48 24 Z" fill={ch.hairColor} stroke={INK} strokeWidth={3.4} />}
+      {ch.mustache && (() => {
+        const mox = look * 12;
+        const mFill =
+          (ch.hair === "baldSide" || ch.hair === "old") && (ch.hairColor === "#8a4b24" || ch.hairColor === "#2a1b14")
+            ? "#e6e8f0"
+            : ch.hairColor;
+        return (
+          <path
+            d={`M ${mox - 23} 18 C ${mox - 18} 8 ${mox - 5} 9 ${mox} 15 C ${mox + 5} 9 ${mox + 18} 8 ${mox + 23} 18 C ${mox + 14} 22 ${mox + 5} 20 ${mox} 16 C ${mox - 5} 20 ${mox - 14} 22 ${mox - 23} 18 Z`}
+            fill={mFill}
+            stroke={INK}
+            strokeWidth={2.8}
+            strokeLinejoin="round"
+          />
+        );
+      })()}
+      {ch.beard && <path d="M -46 18 Q -40 60 0 64 Q 40 60 46 18 Q 28 42 0 42 Q -28 42 -46 18 Z" fill={ch.hairColor} stroke={INK} strokeWidth={3.4} />}
       {ch.glasses !== "none" && <Glasses kind={ch.glasses} look={look} tilt={p.glassesTilt} />}
       <g transform={`rotate(${((walking ? Math.sin(phase - 0.55) * 3.4 : Math.sin(t * 2.2 + seed * 7) * 1.1) + (p.talking ? Math.sin(t * 9.5 - 0.5 + seed * 4) * 1.4 : 0)).toFixed(2)} 0 -22)`}>
         <HairShape hair={ch.hair} color={ch.hairColor} look={look} flatten={p.hairFlatten} />
@@ -1058,17 +823,18 @@ export const Character: React.FC<CharacterProps> = (p) => {
           }
           fill="rgba(22,14,36,0.16)"
         />
+        {/* v31 Clean dark trouser-base cap at bottom of pill torso (classic Stick-Bean silhouette) */}
+        {ch.outfit !== "dress" && ch.outfit !== "robe" && ch.outfit !== "aoDai" && ch.outfit !== "royalRobe" && ch.outfit !== "trenchCoat" && (
+          <rect x={-b.bw} y={yB - 11} width={b.bw * 2} height={24} fill="#262834" stroke={INK} strokeWidth={2.4} />
+        )}
         {/* Subtle bottom garment hem shadow */}
-        <rect x={-b.bw} y={yB - 12} width={b.bw * 2} height={18} fill="rgba(18,12,28,0.12)" />
-        {/* Organic shoulder & waist fabric drapery creases */}
-        <path d={`M ${-b.bw * 0.36} ${yT + b.bh * 0.36} Q ${-b.bw * 0.18} ${yT + b.bh * 0.42} ${-b.bw * 0.05} ${yT + b.bh * 0.38}`} stroke={lo} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.55} />
-        <path d={`M ${b.bw * 0.34} ${yT + b.bh * 0.48} Q ${b.bw * 0.18} ${yT + b.bh * 0.54} ${b.bw * 0.06} ${yT + b.bh * 0.50}`} stroke={lo} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.48} />
+        <rect x={-b.bw} y={yB - 10} width={b.bw * 2} height={22} fill="rgba(18,12,28,0.12)" />
         {/* Delicate soft shoulder highlight catchlight */}
         <path
           d={`M ${-litDir * b.bw * 0.18} ${yT + 8} Q ${-litDir * b.bw * 0.36} ${yT + 18} ${-litDir * b.bw * 0.42} ${yT + b.bh * 0.30}`}
           fill="none"
           stroke={light.color}
-          strokeWidth={4.6}
+          strokeWidth={4.2}
           strokeLinecap="round"
           opacity={0.14 * light.strength}
         />
@@ -1109,13 +875,13 @@ export const Character: React.FC<CharacterProps> = (p) => {
   return (
     <g transform={outerTransform}>
       {!actionRot && (
-        <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.65} ry={lieRot ? 180 : 9} fill="rgba(22,14,30,0.14)" />
+        <ellipse cx={lieRot ? -60 : 0} cy={lieRot ? -170 : 0} rx={lieRot ? 12 : b.bw * 0.56} ry={lieRot ? 180 : 7.5} fill="rgba(22,14,34,0.16)" />
       )}
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
         {drawLeg(lLeg, shoeAngleL, -1, true)}
         {drawLeg(rLeg, shoeAngleR, 1, false)}
         <g transform={`rotate(${tilt} 0 ${yB})`}>
-          <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 48) scale(${b.head * pop})`}>
+          <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
             <HairShape hair={ch.hair} color={ch.hairColor} look={look} behind flatten={p.hairFlatten} />
           </g>
           {drawClothedArm(ls, lh, pd.l.bend, -1, handShapeL, p.customArms?.elbowBendL)}
@@ -1520,6 +1286,97 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
         </g>
       );
     }
+    case "aoBaBa": {
+      // Iconic Southern Vietnamese Áo Bà Ba + checkered Khăn Rằn scarf around the collar!
+      const scarf = ch.accentColor ?? "#f8f6f0";
+      return (
+        <g>
+          {/* Classic center vertical button placket + twin lower front patch pockets */}
+          <line x1={0} y1={yT + 20} x2={0} y2={yB} stroke={INK} strokeWidth={2.6} />
+          {[0.34, 0.50, 0.66, 0.80].map((f) => (
+            <circle key={f} cx={0} cy={yT + h * f} r={3.0} fill="#f4f0e4" stroke={INK} strokeWidth={1.6} />
+          ))}
+          <rect x={-w * 0.42} y={yT + h * 0.58} width={w * 0.30} height={h * 0.24} rx={4} fill={cLo} {...S} strokeWidth={2.0} />
+          <rect x={w * 0.12} y={yT + h * 0.58} width={w * 0.30} height={h * 0.24} rx={4} fill={cLo} {...S} strokeWidth={2.0} />
+          {/* Iconic black-and-white checkered Khăn Rằn draped neatly across the shoulders */}
+          <path d={`M -34 ${yT - 2} Q 0 ${yT + 22} 34 ${yT - 2} L 28 ${yT + 14} Q 0 ${yT + 30} -28 ${yT + 14} Z`} fill={scarf} {...S} />
+          <path d={`M -22 ${yT + 14} L -28 ${yT + 56} L -14 ${yT + 56} L -10 ${yT + 18} Z`} fill={scarf} {...S} strokeWidth={2.2} />
+          <path d={`M 22 ${yT + 14} L 28 ${yT + 52} L 14 ${yT + 52} L 10 ${yT + 18} Z`} fill={scarf} {...S} strokeWidth={2.2} />
+          {[-22, -10, 2, 14, 24].map((sx0) => (
+            <line key={sx0} x1={sx0} y1={yT + 3} x2={sx0 - 4} y2={yT + 20} stroke="#1d1b24" strokeWidth={3.0} opacity={0.82} />
+          ))}
+          <line x1={-25} y1={yT + 34} x2={-13} y2={yT + 34} stroke="#1d1b24" strokeWidth={3.2} />
+          <line x1={13} y1={yT + 32} x2={25} y2={yT + 32} stroke="#1d1b24" strokeWidth={3.2} />
+        </g>
+      );
+    }
+    case "streetHoodie": {
+      // Bold Gen-Z colorblock streetwear hoodie with hood drawstrings, front kangaroo pocket & chest emblem
+      const pop = ch.accentColor ?? "#facc15";
+      return (
+        <g>
+          {/* Contrast colorblock upper chest yoke */}
+          <rect x={-w} y={yT - 4} width={w * 2} height={h * 0.34} fill={cLo} />
+          <line x1={-w} y1={yT + h * 0.30} x2={w} y2={yT + h * 0.30} stroke={pop} strokeWidth={5.0} />
+          {/* Cozy hood collar & dangling white drawstrings with metal aglets */}
+          <path d={`M -26 ${yT - 2} Q 0 ${yT + 20} 26 ${yT - 2}`} fill="none" stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+          <line x1={-10} y1={yT + 10} x2={-12} y2={yT + 42} stroke="#f8fafc" strokeWidth={3.4} strokeLinecap="round" />
+          <line x1={10} y1={yT + 10} x2={12} y2={yT + 38} stroke="#f8fafc" strokeWidth={3.4} strokeLinecap="round" />
+          <circle cx={-12} cy={yT + 42} r={2.6} fill={pop} stroke={INK} strokeWidth={1.4} />
+          <circle cx={12} cy={yT + 38} r={2.6} fill={pop} stroke={INK} strokeWidth={1.4} />
+          {/* Kangaroo pouch pocket */}
+          <path d={`M -${w * 0.36} ${yT + h * 0.56} L ${w * 0.36} ${yT + h * 0.56} L ${w * 0.42} ${yB - 14} L -${w * 0.42} ${yB - 14} Z`} fill={cLo} {...S} strokeWidth={2.2} />
+          {/* Streetwear bolt emblem */}
+          <path d={`M ${w * 0.16} ${yT + h * 0.37} L ${w * 0.28} ${yT + h * 0.37} L ${w * 0.21} ${yT + h * 0.45} L ${w * 0.30} ${yT + h * 0.45} L ${w * 0.15} ${yT + h * 0.54}`} fill="none" stroke={pop} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      );
+    }
+    case "chefApron": {
+      // Warm Vietnamese baker / street-chef apron over white shirt with red neckerchief & pocket utensils
+      const apronCol = ch.accentColor ?? "#faf8f4";
+      return (
+        <g>
+          {/* Red chef neckerchief */}
+          <path d={`M -22 ${yT - 2} L 0 ${yT + 24} L 22 ${yT - 2} Z`} fill="#d9322a" {...S} />
+          {/* Apron straps & full bib */}
+          <line x1={-22} y1={yT + 2} x2={-22} y2={yT + 34} stroke={INK} strokeWidth={4.2} />
+          <line x1={22} y1={yT + 2} x2={22} y2={yT + 34} stroke={INK} strokeWidth={4.2} />
+          <rect x={-w * 0.44} y={yT + 26} width={w * 0.88} height={h - 32} rx={6} fill={apronCol} {...S} strokeWidth={2.6} />
+          {/* Crisp apron vertical stripes */}
+          {[-0.28, -0.14, 0, 0.14, 0.28].map((f) => (
+            <line key={f} x1={w * f} y1={yT + 28} x2={w * f} y2={yB - 10} stroke={cLo} strokeWidth={2.2} opacity={0.42} />
+          ))}
+          {/* Center waist pocket with wooden spoon handle peeking out */}
+          <line x1={10} y1={yT + h * 0.44} x2={16} y2={yT + h * 0.62} stroke="#b8783e" strokeWidth={5.2} strokeLinecap="round" />
+          <rect x={-w * 0.32} y={yT + h * 0.56} width={w * 0.64} height={h * 0.24} rx={4} fill={shade(apronCol, -0.06)} {...S} strokeWidth={2.2} />
+        </g>
+      );
+    }
+    case "policeVn": {
+      // Crisp Vietnamese traffic/security officer uniform with red-gold epaulets, twin flap pockets & gold badge star
+      const gold = ch.accentColor ?? "#f6c940";
+      return (
+        <g>
+          {/* Red-and-gold shoulder epaulets */}
+          <rect x={-w * 0.48} y={yT - 2} width={w * 0.30} height={11} rx={3} fill="#c82b24" stroke={INK} strokeWidth={2.0} />
+          <rect x={w * 0.18} y={yT - 2} width={w * 0.30} height={11} rx={3} fill="#c82b24" stroke={INK} strokeWidth={2.0} />
+          <circle cx={-w * 0.33} cy={yT + 3.5} r={2.6} fill={gold} />
+          <circle cx={w * 0.33} cy={yT + 3.5} r={2.6} fill={gold} />
+          {/* Folded uniform collar + dark tie */}
+          <path d={`M -22 ${yT - 2} L -12 ${yT + 20} L 0 ${yT + 10} Z`} fill={cHi} {...S} strokeWidth={2.2} />
+          <path d={`M 22 ${yT - 2} L 12 ${yT + 20} L 0 ${yT + 10} Z`} fill={cHi} {...S} strokeWidth={2.2} />
+          <Tie x={0} y={yT + 8} color="#28362a" h={h * 0.48} />
+          {/* Twin buttoned chest flap pockets + gold star shield */}
+          <rect x={-w * 0.42} y={yT + h * 0.32} width={w * 0.28} height={h * 0.22} rx={3} fill={cLo} {...S} strokeWidth={2.0} />
+          <rect x={w * 0.14} y={yT + h * 0.32} width={w * 0.28} height={h * 0.22} rx={3} fill={cLo} {...S} strokeWidth={2.0} />
+          <circle cx={w * 0.28} cy={yT + h * 0.23} r={7.5} fill={gold} stroke={INK} strokeWidth={2.0} />
+          <circle cx={w * 0.28} cy={yT + h * 0.23} r={3.2} fill="#d82b24" />
+          {/* Leather utility belt + brass buckle */}
+          <rect x={-w} y={yB - 24} width={w * 2} height={13} fill="#3a2418" stroke={INK} strokeWidth={2.2} />
+          <rect x={-10} y={yB - 25} width={20} height={15} rx={3} fill={gold} stroke={INK} strokeWidth={2.0} />
+        </g>
+      );
+    }
   }
   return null;
 };
@@ -1559,49 +1416,92 @@ const Badge: React.FC<{ yT: number; w: number }> = ({ yT, w }) => (
   </g>
 );
 
-const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses" | "sportShades"; look: number; tilt?: number }> = ({ kind, look, tilt = 0 }) => {
-  const ox = look * 13;
-  if (kind === "sportShades") {
+const Glasses: React.FC<{ kind: "round" | "square" | "sunglasses" | "sportShades" | "heartShades" | "monocle"; look: number; tilt?: number }> = ({ kind, look, tilt = 0 }) => {
+  const uid = React.useId().replace(/[^a-zA-Z0-9_]/g, "");
+  const ox = look * 12;
+  if (kind === "heartShades") {
+    const heartAt = (cx: number) =>
+      `M ${cx} 13 C ${cx - 19} 1 ${cx - 21} -13 ${cx - 10} -15 C ${cx - 4} -16 ${cx} -11 ${cx} -8 C ${cx} -11 ${cx + 4} -16 ${cx + 10} -15 C ${cx + 21} -13 ${cx + 19} 1 ${cx} 13 Z`;
     return (
-      <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined}>
-        {/* Sleek wrap-around glossy sport visor shades */}
-        <path
-          d={`M ${ox - 47} -10 Q ${ox} -16 ${ox + 47} -10 L ${ox + 43} 10 Q ${ox + 22} 22 ${ox + 5} 10 Q ${ox} 6 ${ox - 5} 10 Q ${ox - 22} 22 ${ox - 43} 10 Z`}
-          fill="#182034"
-          stroke={INK}
-          strokeWidth={3.4}
-          strokeLinejoin="round"
-        />
-        <path d={`M ${ox - 38} -5 Q ${ox} -10 ${ox + 38} -5`} stroke="#7ec8ff" strokeWidth={3.6} fill="none" strokeLinecap="round" opacity={0.62} />
-        <path d={`M ${ox - 28} -6 L ${ox - 12} 10 M ${ox + 12} -6 L ${ox + 28} 10`} stroke="#ffffff" strokeWidth={3.2} strokeLinecap="round" opacity={0.55} />
+      <g transform={tilt ? `rotate(${tilt} ${ox} -1)` : undefined}>
+        <line x1={ox - 7} y1={-5} x2={ox + 7} y2={-5} stroke={INK} strokeWidth={3.4} />
+        <path d={heartAt(ox - 19.5)} fill="#ff4d79" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+        <path d={heartAt(ox + 19.5)} fill="#ff4d79" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+        <path d={`M ${ox - 28} -7 Q ${ox - 24} -11 ${ox - 20} -8 M ${ox + 11} -7 Q ${ox + 15} -11 ${ox + 19} -8`} stroke="#ffffff" strokeWidth={2.8} fill="none" strokeLinecap="round" opacity={0.78} />
+      </g>
+    );
+  }
+  if (kind === "monocle") {
+    const mx = ox + 19;
+    return (
+      <g transform={tilt ? `rotate(${tilt} ${ox} -1)` : undefined}>
+        {/* Aristocratic golden monocle with gleaming glass lens and delicate gold hanging chain */}
+        <path d={`M ${mx + 15} 5 Q ${mx + 26} 24 ${mx + 14} 48`} fill="none" stroke="#eab308" strokeWidth={2.4} strokeDasharray="3 2" strokeLinecap="round" />
+        <circle cx={mx} cy={-1} r={16} fill="rgba(215,240,255,0.24)" stroke="#eab308" strokeWidth={4.2} />
+        <circle cx={mx} cy={-1} r={17.5} fill="none" stroke={INK} strokeWidth={1.8} />
+        <path d={`M ${mx - 8} -8 L ${mx - 1} -1`} stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.72} />
+      </g>
+    );
+  }
+  if (kind === "sportShades") {
+    const visorGradId = `svgVis${uid}`;
+    const visorClipId = `svgVcl${uid}`;
+    const visorPath = `M ${ox - 49} -11 Q ${ox} -16 ${ox + 49} -11 L ${ox + 45} 9 Q ${ox + 22} 22 ${ox + 5} 11 Q ${ox} 7 ${ox - 5} 11 Q ${ox - 22} 22 ${ox - 45} 9 Z`;
+    return (
+      <g transform={tilt ? `rotate(${tilt} ${ox} 1)` : undefined}>
+        <defs>
+          <linearGradient id={visorGradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#141828" />
+            <stop offset="0.48" stopColor="#1e315c" />
+            <stop offset="0.72" stopColor="#3c66b0" />
+            <stop offset="0.82" stopColor="#f5a64a" />
+            <stop offset="0.91" stopColor="#5898e6" />
+            <stop offset="1" stopColor="#1f2d52" />
+          </linearGradient>
+          <clipPath id={visorClipId}>
+            <path d={visorPath} />
+          </clipPath>
+        </defs>
+        {/* Sleek wrap-around glossy metallic sport visor shades */}
+        <path d={visorPath} fill={`url(#${visorGradId})`} />
+        <g clipPath={`url(#${visorClipId})`}>
+          {/* Crisp top horizon rim reflection */}
+          <path d={`M ${ox - 46} -6 Q ${ox} -10 ${ox + 46} -6`} stroke="#a8dcff" strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.75} />
+          {/* Diagonal glossy specular reflection bars */}
+          <path d={`M ${ox - 34} -16 L ${ox - 16} 22 L ${ox - 6} 22 L ${ox - 24} -16 Z`} fill="#ffffff" opacity={0.28} />
+          <path d={`M ${ox - 17} -16 L ${ox + 1} 22 L ${ox + 5} 22 L ${ox - 13} -16 Z`} fill="#ffffff" opacity={0.18} />
+          {/* Warm sunset horizon gleam streak */}
+          <path d={`M ${ox - 40} 7 Q ${ox} 11 ${ox + 40} 7`} stroke="#ffd28a" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.85} />
+        </g>
+        <path d={visorPath} fill="none" stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
       </g>
     );
   }
   if (kind === "sunglasses")
     return (
-      <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined}>
-        <path d={`M ${ox - 42} -8 L ${ox - 4} -8 L ${ox - 8} 14 Q ${ox - 24} 22 ${ox - 38} 12 Z M ${ox + 4} -8 L ${ox + 42} -8 L ${ox + 38} 12 Q ${ox + 24} 22 ${ox + 8} 14 Z`} fill="#15161f" stroke={INK} strokeWidth={3.0} />
-        <line x1={ox - 6} y1={-6} x2={ox + 6} y2={-6} stroke={INK} strokeWidth={3.0} />
-        <path d={`M ${ox - 34} -4 L ${ox - 22} 8 M ${ox + 12} -4 L ${ox + 24} 8`} stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.42} />
+      <g transform={tilt ? `rotate(${tilt} ${ox} 0)` : undefined}>
+        <path d={`M ${ox - 40} -10 L ${ox - 4} -10 L ${ox - 8} 12 Q ${ox - 22} 19 ${ox - 36} 10 Z M ${ox + 4} -10 L ${ox + 40} -10 L ${ox + 36} 10 Q ${ox + 22} 19 ${ox + 8} 12 Z`} fill="#15161f" stroke={INK} strokeWidth={3.2} />
+        <line x1={ox - 6} y1={-8} x2={ox + 6} y2={-8} stroke={INK} strokeWidth={3.2} />
+        <path d={`M ${ox - 32} -6 L ${ox - 20} 6 M ${ox + 12} -6 L ${ox + 24} 6`} stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.46} />
       </g>
     );
-  const r = 17;
+  const r = 15.5;
   return (
-    <g transform={tilt ? `rotate(${tilt} ${ox} 2)` : undefined} fill="rgba(225,240,255,0.16)" stroke={INK} strokeWidth={3.0} strokeLinejoin="round">
+    <g transform={tilt ? `rotate(${tilt} ${ox} -1)` : undefined} fill="rgba(225,240,255,0.16)" stroke={INK} strokeWidth={3.2} strokeLinejoin="round">
       {kind === "round" ? (
         <>
-          <circle cx={ox - 22} cy={2} r={r} />
-          <circle cx={ox + 22} cy={2} r={r} />
-          <path d={`M ${ox - 31} -5 L ${ox - 24} 2 M ${ox + 13} -5 L ${ox + 20} 2`} stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" opacity={0.55} />
+          <circle cx={ox - 19} cy={-1} r={r} />
+          <circle cx={ox + 19} cy={-1} r={r} />
+          <path d={`M ${ox - 27} -7 L ${ox - 21} -1 M ${ox + 11} -7 L ${ox + 17} -1`} stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" opacity={0.58} />
         </>
       ) : (
         <>
-          <path d={`M ${ox - 40} -10 L ${ox - 6} -10 L ${ox - 8} 13 L ${ox - 36} 14 Z`} />
-          <path d={`M ${ox + 6} -10 L ${ox + 40} -10 L ${ox + 36} 14 L ${ox + 8} 13 Z`} />
-          <path d={`M ${ox - 34} -6 L ${ox - 26} 2 M ${ox + 12} -6 L ${ox + 20} 2`} stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" opacity={0.52} />
+          <path d={`M ${ox - 37} -12 L ${ox - 5} -12 L ${ox - 7} 10 L ${ox - 34} 11 Z`} />
+          <path d={`M ${ox + 5} -12 L ${ox + 37} -12 L ${ox + 34} 11 L ${ox + 7} 10 Z`} />
+          <path d={`M ${ox - 31} -8 L ${ox - 24} -1 M ${ox + 11} -8 L ${ox + 18} -1`} stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" opacity={0.55} />
         </>
       )}
-      <line x1={ox - 6} y1={-1} x2={ox + 6} y2={-1} />
+      <line x1={ox - 5} y1={-3} x2={ox + 5} y2={-3} />
     </g>
   );
 };

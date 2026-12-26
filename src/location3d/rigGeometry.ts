@@ -18,8 +18,8 @@ import type { ActorState } from "../scene/actorState";
 import type { LocationData, Objects } from "./schema";
 import { resolvePart, surfaceOf } from "./targets";
 
-export const HEAD_R = 68; // Character.tsx:177 — head circle radius, rig units
-export const HEAD_OUTLINE_HALF = 6.5 / 2; // Character.tsx:139 — SW=6.5, half on each side
+export const HEAD_R = 58; // Character.tsx — v31 rounded bean head half-width, rig units
+export const HEAD_OUTLINE_HALF = 4.6 / 2; // Character.tsx — SW=4.6, half on each side
 
 export type HeadCircleInput = {
   pose: string;

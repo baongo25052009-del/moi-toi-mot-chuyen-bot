@@ -217,6 +217,8 @@ export const HAIR = [
   "none", "short", "parted", "spiky", "curly", "bob", "long", "ponytail", "bun", "mohawk", "messy", "old",
   // v30 Expressive Character Hair Pack (+6 -> 18 total)
   "curlyPuff", "sleekBob", "sideSwept", "baldSide", "wolfCut", "ancientTopknot",
+  // v31 Stick-Bean Cinema Hair Pack (+4 -> 22 total)
+  "twoBlock", "highPuff", "braids", "pompadour",
 ] as const;
 
 export const HATS = [
@@ -229,6 +231,8 @@ export const OUTFITS = [
   "tshirt", "hoodie", "jacket", "vest", "sweater", "spacesuit", "robe", "jersey",
   // v30 Tailored Character Outfit Pack (+6 -> 22 total)
   "stripedTee", "trenchCoat", "cardigan", "zipJacket", "aoDai", "royalRobe",
+  // v31 Vietnamese & Streetwear Outfit Pack (+4 -> 26 total)
+  "aoBaBa", "streetHoodie", "chefApron", "policeVn",
 ] as const;
 
 export const BUILDS = ["normal", "big", "skinny", "kid", "tall"] as const;

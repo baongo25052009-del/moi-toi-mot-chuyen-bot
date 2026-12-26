@@ -1,8 +1,9 @@
 export const BUILD = {
-  normal: { bw: 106, bh: 148, leg: 100, head: 1, scale: 1 },
-  big: { bw: 150, bh: 160, leg: 92, head: 1.05, scale: 1.06 },
-  skinny: { bw: 80, bh: 150, leg: 112, head: 0.95, scale: 1 },
-  kid: { bw: 96, bh: 118, leg: 78, head: 1.12, scale: 0.74 },
-  tall: { bw: 100, bh: 170, leg: 140, head: 1, scale: 1.05 },
+  // v31 Iconic Stick-Bean proportions: compact rounded pill torso, long slender stick legs, bold readable cream bean head
+  normal: { bw: 86, bh: 112, leg: 132, head: 1.04, scale: 1 },
+  big: { bw: 108, bh: 116, leg: 118, head: 1.06, scale: 1.04 },
+  skinny: { bw: 76, bh: 114, leg: 136, head: 1.0, scale: 1 },
+  kid: { bw: 76, bh: 92, leg: 98, head: 1.12, scale: 0.78 },
+  tall: { bw: 86, bh: 122, leg: 146, head: 1.0, scale: 1.05 },
 } as const;
 

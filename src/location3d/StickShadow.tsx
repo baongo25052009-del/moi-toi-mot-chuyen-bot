@@ -24,7 +24,7 @@ const bonesOf = (f: Figure): Bone[] => {
   const target = poseDefFor(f.pose, !!f.seated, dropSeat), from = f.prevPose ? poseDefFor(f.prevPose, f.prevSeated ?? !!f.seated, dropSeat) : target;
   const pd = lerpPose(from, target, easeOut(clamp(f.poseAge / 7)));
   const phase = f.t * Math.PI * 2 * (f.walking > 1.2 ? 2.6 : 1.7) + hashStr(f.id) * 10;
-  const yB = -b.leg + 8 + pd.drop, yT = yB - b.bh, headR = 68 * b.head, headY = yT - headR * 0.68, shoulderY = yT + 34, sx = b.bw * 0.4;
+  const yB = -b.leg + 8 + pd.drop, yT = yB - b.bh, headR = 56 * b.head, headY = yT - headR * 0.74, shoulderY = yT + 28, sx = b.bw * 0.44;
   const hand = (a: ArmT, side: number, swing: number): P => {
     if (a.at === "chin") return [12, headY + headR * 0.82];
     if (a.at === "face") return [4, headY + 6];
@@ -33,17 +33,17 @@ const bonesOf = (f: Figure): Bone[] => {
   };
   const swing = f.walking ? Math.sin(phase) * 24 * Math.min(f.walking, 1.4) : 0;
   const foot = (out: number, dx: number, lift: number, side: number, ph: number): P => [
-    side * (22 + out) + dx + (f.walking ? Math.sin(ph) * (f.walking > 1.2 ? 40 : 26) : 0),
+    side * (19 + out) + dx + (f.walking ? Math.sin(ph) * (f.walking > 1.2 ? 40 : 26) : 0),
     -lift - (f.walking ? Math.max(0, -Math.cos(ph)) * (f.walking > 1.2 ? 26 : 14) : 0),
   ];
-  const hip = yB - 6;
+  const hip = yB - 4;
   const bones: Bone[] = [
     { a: [0, yT], b: [0, yB], r: b.bw * 0.46, round: true },
     { a: [0, headY], b: [0, headY], r: headR, round: true },
-    { a: [-sx, shoulderY], b: hand(pd.l, -1, swing), r: 7 },
-    { a: [sx, shoulderY], b: hand(pd.r, 1, -swing), r: 7 },
-    { a: [-b.bw * 0.2, hip], b: foot(pd.ll.out, pd.ll.dx ?? 0, pd.ll.lift, -1, phase), r: 7 },
-    { a: [b.bw * 0.2, hip], b: foot(pd.rl.out, pd.rl.dx ?? 0, pd.rl.lift, 1, phase + Math.PI), r: 7 },
+    { a: [-sx, shoulderY], b: hand(pd.l, -1, swing), r: 10.0 },
+    { a: [sx, shoulderY], b: hand(pd.r, 1, -swing), r: 10.0 },
+    { a: [-b.bw * 0.22, hip], b: foot(pd.ll.out, pd.ll.dx ?? 0, pd.ll.lift, -1, phase), r: 11.5 },
+    { a: [b.bw * 0.22, hip], b: foot(pd.rl.out, pd.rl.dx ?? 0, pd.rl.lift, 1, phase + Math.PI), r: 11.5 },
   ];
   const mirror = f.facing === "left" ? -1 : 1;
   const tilt = (((pd.tilt + (f.walking ? 2 : 0)) * Math.PI) / 180) * mirror;
@@ -69,16 +69,19 @@ export const StickShadow: React.FC<{ figure: Figure; foot: V3; right: V3; scale:
     <>
       {bonesOf(figure).map((bone, i) => {
         const a = world(bone.a), b = world(bone.b), dir = b.clone().sub(a), len = dir.length(), r = bone.r * u;
+        const mid = a.clone().add(b).multiplyScalar(0.5);
         const q = len > 1e-4 ? new THREE.Quaternion().setFromUnitVectors(UP, dir.clone().normalize()) : new THREE.Quaternion();
-        const size = bone.round ? new THREE.Vector3(r, Math.max(r, len / 2 + r * 0.5), r) : new THREE.Vector3(r, Math.max(len, 1e-3), r);
-        const matrix = new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), q, size);
+        const size: [number, number, number] = bone.round
+          ? [r, Math.max(r, len / 2 + r * 0.5), r]
+          : [r, Math.max(len, 1e-3), r];
         return (
           <mesh
             key={i}
             geometry={bone.round ? sphere : cylinder}
             material={invisible}
-            matrix={matrix}
-            matrixAutoUpdate={false}
+            position={[mid.x, mid.y, mid.z]}
+            quaternion={q}
+            scale={size}
             castShadow
             frustumCulled={false}
             ref={(m) => {

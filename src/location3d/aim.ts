@@ -7,7 +7,7 @@ import { clamp, easeOut, hashStr } from "../theme";
 import { limbControl, type ArmCurve } from "../character/limb";
 
 export type V2 = [number, number];
-export const BUILD_NORMAL = { bw: 106, bh: 148, leg: 100, head: 1 };
+export const BUILD_NORMAL = { bw: 86, bh: 112, leg: 132, head: 1.04 };
 
 /** Rotate (x,y) by deg clockwise in screen coords (y down). */
 export const rot2 = (x: number, y: number, deg: number): V2 => {
@@ -84,8 +84,8 @@ export const rightHand = (o: HandOpts): { hand: V2; handRaw: V2; leftRaw: V2; he
   const breathe = Math.sin(o.t * 2.4 + seed * 6) * 0.012;
   const yB = -b.leg + 8 + pd.drop - bob;
   const yT = yB - b.bh * (1 + breathe);
-  const shoulderY = yT + 34;
-  const sx = b.bw * 0.4;
+  const shoulderY = yT + 28;
+  const sx = b.bw * 0.44;
   const swingL = walking ? Math.sin(phase) * 24 * Math.min(walking, 1.4) : 0;
   // The carrying arm must not swing with the gait: a carried pole swings ±24
   // card units across the face every step (E22 v4: s04/s11 the pole crossed
@@ -165,7 +165,7 @@ export const rightHand = (o: HandOpts): { hand: V2; handRaw: V2; leftRaw: V2; he
   const examX = o.pose === "examineFloor" ? Math.sin(o.t * 3.6 + seed) * 14 : 0;
   // resolveArm, exactly as Character.tsx: an arm "at" chin/face/ear sits on the head, the rest hang from the shoulder
   const look = (o.facing ?? "front") === "front" ? 0 : 1;
-  const headR = 68 * (b.head ?? 1), headY = yT - headR * 0.68;
+  const headR = 56 * (b.head ?? 1), headY = yT - headR * 0.74;
   const arm = (a: (typeof target)["r"], swingV: number, side = 1): V2 => {
     if (a.at === "chin") return [12 + look * 10, headY + headR * 0.82];
     if (a.at === "face") return [look * 10 + 4, headY + 6];

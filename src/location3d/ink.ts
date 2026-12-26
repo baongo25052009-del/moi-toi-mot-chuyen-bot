@@ -55,12 +55,12 @@ export type InkOptions = {
 };
 
 const DEF: Required<InkOptions> = {
-  // v30 Crisp Cartoon-Cinema 2.5D Ink + SSAO: clean dark espresso architectural contours paired with rich crevice depth
-  color: "#16111e", strength: 0.62,
-  widthNear: 2.15, widthFar: 0.95, distNear: 5, distFar: 85, creaseScale: 0.56,
-  depthLo: 0.015, depthHi: 0.044, angleLo: 48, angleHi: 68, concaveGain: 0.42,
-  farOpacity: 0.68, fadeNear: 85, fadeFar: 280,
-  aoStrength: 0.72,
+  // v31 Crisp Sunlit Cartoon-Cinema 2.5D Ink + SSAO: clean architectural charcoal lines without muddy corners
+  color: "#1a1624", strength: 0.56,
+  widthNear: 2.02, widthFar: 0.90, distNear: 5, distFar: 85, creaseScale: 0.54,
+  depthLo: 0.016, depthHi: 0.046, angleLo: 50, angleHi: 70, concaveGain: 0.36,
+  farOpacity: 0.64, fadeNear: 85, fadeFar: 280,
+  aoStrength: 0.70,
 };
 
 const FS_VERT = /* glsl */ `

@@ -1,0 +1,304 @@
+{
+  "title": "Tiệm Bánh Mì Mười Tỷ Và Nút Đỏ",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "khanh": {
+      "name": "Khánh Thường",
+      "color": "#2a569e",
+      "accentColor": "#f8f6f0",
+      "outfit": "stripedTee",
+      "hair": "curlyPuff",
+      "hairColor": "#4a2c1c",
+      "hat": "none",
+      "skin": "#fffdf4",
+      "build": "normal",
+      "glasses": "none"
+    },
+    "khanhVip": {
+      "name": "Khánh Ngầu",
+      "color": "#2a569e",
+      "accentColor": "#f8f6f0",
+      "outfit": "stripedTee",
+      "hair": "curlyPuff",
+      "hairColor": "#4a2c1c",
+      "hat": "none",
+      "skin": "#fffdf4",
+      "build": "normal",
+      "glasses": "sportShades"
+    },
+    "ongBa": {
+      "name": "Ông Ba",
+      "color": "#cc9e28",
+      "accentColor": "#b82c26",
+      "outfit": "cardigan",
+      "hair": "baldSide",
+      "hairColor": "#e6e8f0",
+      "hat": "none",
+      "skin": "#fffdf4",
+      "build": "big",
+      "mustache": true,
+      "glasses": "monocle",
+      "bowtie": "#b82c26"
+    },
+    "lan": {
+      "name": "Lan",
+      "color": "#e03e52",
+      "accentColor": "#f6d155",
+      "outfit": "aoDai",
+      "hair": "sleekBob",
+      "hairColor": "#1c1824",
+      "hat": "none",
+      "skin": "#fffdf4",
+      "build": "skinny",
+      "lashes": true
+    },
+    "hung": {
+      "name": "Anh Hùng",
+      "color": "#5f7a4e",
+      "accentColor": "#f6c940",
+      "outfit": "policeVn",
+      "hair": "pompadour",
+      "hairColor": "#1b1d28",
+      "hat": "police",
+      "hatColor": "#4b623d",
+      "skin": "#fffdf4",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "ongBa",
+      "say": "Ông Ba treo biển bán tiệm bánh mì cũ giá mười tỷ làm cả phố bật cười.",
+      "actors": [
+        { "id": "ongBa", "x": 0.34, "z": 0.56, "facing": "right", "pose": "hips", "expression": "smug" },
+        { "id": "lan", "x": 0.72, "z": 0.56, "facing": "left", "pose": "talk", "expression": "laugh" }
+      ],
+      "beats": [
+        { "at": "mười", "actor": "ongBa", "pose": "pointUp", "expression": "grin" },
+        { "at": "cười", "actor": "lan", "pose": "laughBelly", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panRight",
+      "focus": "khanh",
+      "say": "Ai ngờ Khánh ung dung bước tới, vỗ vai ông Ba đòi mua ngay lập tức!",
+      "actors": [
+        { "id": "ongBa", "x": 0.32, "z": 0.56, "facing": "right", "pose": "stand", "expression": "neutral" },
+        { "id": "khanh", "x": 0.78, "z": 0.56, "facing": "left", "pose": "walk", "moveTo": 0.62, "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "mua", "actor": "khanh", "pose": "point", "expression": "grin" },
+        { "at": "tức", "actor": "ongBa", "pose": "dodge", "expression": "surprised" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "close",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "ongBa",
+      "say": "Ông Ba trợn mắt hét lớn, tưởng thằng nhóc áo sọc đang đùa giỡn trước cửa tiệm.",
+      "actors": [
+        { "id": "ongBa", "x": 0.42, "z": 0.56, "facing": "right", "pose": "accuse", "expression": "angry" },
+        { "id": "khanh", "x": 0.74, "z": 0.56, "facing": "left", "pose": "shrug", "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "hét", "actor": "ongBa", "pose": "accuse", "expression": "furious" },
+        { "at": "đùa", "actor": "khanh", "pose": "wave", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "close",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "khanhVip",
+      "say": "Khánh bình tĩnh đeo kính râm thể thao vào, cười khẩy mở tập tiền sáng chói!",
+      "props": [
+        { "type": "money_pile_3d", "x": 0.78, "z": 0.52, "scale": 0.85, "enter": "pop" }
+      ],
+      "actors": [
+        { "id": "khanhVip", "x": 0.48, "z": 0.56, "facing": "front", "pose": "hero", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "cười", "actor": "khanhVip", "pose": "point", "expression": "smug", "sfx": "chime" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "drift",
+      "focus": "lan",
+      "say": "Lan mặc áo dài đỏ đi ngang qua, tròn mắt kinh ngạc chạy lại hóng chuyện ngay.",
+      "actors": [
+        { "id": "lan", "x": 0.34, "z": 0.56, "facing": "right", "pose": "jawDrop", "expression": "surprised" },
+        { "id": "khanhVip", "x": 0.68, "z": 0.56, "facing": "left", "pose": "chinSmug", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "ngạc", "actor": "lan", "pose": "shockJump", "expression": "shocked" },
+        { "at": "chuyện", "actor": "khanhVip", "pose": "wave", "expression": "laugh" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panLeft",
+      "focus": "ongBa",
+      "say": "Ông Ba vội vàng trao chìa khóa vàng cho Khánh, rồi khẽ dặn một điều kỳ lạ.",
+      "actors": [
+        { "id": "ongBa", "x": 0.34, "z": 0.56, "facing": "right", "pose": "handOver", "holding": "key", "expression": "scheming" },
+        { "id": "khanh", "x": 0.68, "z": 0.56, "facing": "left", "pose": "receiveItem", "expression": "happy" }
+      ],
+      "beats": [
+        { "at": "trao", "actor": "khanh", "pose": "holdUp", "expression": "grin", "sfx": "pop" },
+        { "at": "dặn", "actor": "ongBa", "pose": "whisper", "expression": "scheming" }
+      ]
+    },
+    {
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "khanh",
+      "say": "Bước vào gian bếp cà phê bên trong, Khánh thấy một chiếc nút đỏ trên bàn.",
+      "props": [
+        { "type": "button", "x": 0.72, "z": 0.54, "scale": 0.95, "label": "ĐỪNG BẤM" }
+      ],
+      "actors": [
+        { "id": "khanh", "x": 0.34, "z": 0.56, "facing": "right", "pose": "inspect", "expression": "surprised" }
+      ],
+      "beats": [
+        { "at": "nút", "actor": "khanh", "pose": "point", "expression": "surprised" }
+      ]
+    },
+    {
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "framing": "close",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "khanh",
+      "say": "Trên tờ giấy dán cạnh đó ghi rõ, tuyệt đối cấm chạm tay vào nút này!",
+      "props": [
+        { "type": "button", "x": 0.74, "z": 0.54, "scale": 0.95, "label": "ĐỪNG BẤM" }
+      ],
+      "actors": [
+        { "id": "khanh", "x": 0.38, "z": 0.56, "facing": "right", "pose": "think", "expression": "suspicious" }
+      ],
+      "beats": [
+        { "at": "cấm", "actor": "khanh", "pose": "pointBrain", "expression": "smug" }
+      ]
+    },
+    {
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "drift",
+      "focus": "khanhVip",
+      "say": "Tính tò mò nổi lên, Khánh cười tự tin rồi thò tay nhấn thẳng một cái thật mạnh!",
+      "props": [
+        { "type": "button", "x": 0.70, "z": 0.54, "scale": 0.95, "label": "ĐỪNG BẤM" }
+      ],
+      "actors": [
+        { "id": "khanhVip", "x": 0.38, "z": 0.56, "facing": "right", "pose": "pressButton", "expression": "smug" }
+      ],
+      "beats": [
+        { "at": "nhấn", "actor": "khanhVip", "pose": "pressButton", "expression": "grin", "sfx": "click" }
+      ]
+    },
+    {
+      "location": "open_world_cafe",
+      "light": "diorama_warm",
+      "framing": "close",
+      "camAngle": "low",
+      "camera": "crashZoom",
+      "camShake": "impact",
+      "silenceDrop": true,
+      "focus": "khanh",
+      "say": "Đột nhiên còi báo động hú vang, cả tủ bánh mì bung ra hàng trăm hóa đơn nợ!",
+      "props": [
+        { "type": "paper", "x": 0.72, "z": 0.54, "scale": 0.95, "label": "HÓA ĐƠN NỢ", "enter": "drop" }
+      ],
+      "actors": [
+        { "id": "khanh", "x": 0.40, "z": 0.56, "facing": "right", "pose": "shockJump", "expression": "shocked" }
+      ],
+      "beats": [
+        { "at": "hú", "actor": "khanh", "pose": "jawDrop", "expression": "shocked", "sfx": "alarm" },
+        { "at": "nợ", "actor": "khanh", "pose": "facepalm", "expression": "scared" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "full",
+      "camAngle": "eye",
+      "camera": "panRight",
+      "focus": "hung",
+      "say": "Ngoài cửa, anh Hùng cảnh sát bước tới giơ biên bản nợ thuế lên tới hai mươi tỷ!",
+      "actors": [
+        { "id": "hung", "x": 0.32, "z": 0.56, "facing": "right", "pose": "point", "holding": "paper", "holdingLabel": "NỢ THUẾ", "expression": "determined" },
+        { "id": "khanh", "x": 0.70, "z": 0.56, "facing": "left", "pose": "backAway", "expression": "shocked" }
+      ],
+      "beats": [
+        { "at": "giơ", "actor": "hung", "pose": "accuse", "expression": "determined" },
+        { "at": "tỷ", "actor": "khanh", "pose": "collapse", "expression": "shocked", "sfx": "boom" }
+      ]
+    },
+    {
+      "location": "open_world_city",
+      "light": "day",
+      "framing": "medium",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "ongBa",
+      "say": "Ngoài phố lớn, ông Ba đã ôm trọn mười tỷ cười khoái chí nhảy lên xe cao chạy xa bay!",
+      "actors": [
+        { "id": "ongBa", "x": 0.36, "z": 0.56, "facing": "right", "pose": "run", "moveTo": 0.72, "holding": "moneybag", "expression": "laugh" }
+      ],
+      "beats": [
+        { "at": "cười", "actor": "ongBa", "pose": "cheer", "expression": "laugh", "sfx": "chime" }
+      ]
+    },
+    {
+      "location": "open_world_vietnam_street",
+      "light": "day",
+      "framing": "close",
+      "camAngle": "eye",
+      "camera": "pushIn",
+      "focus": "khanh",
+      "say": "Khánh đứng hình trước tiệm bánh mì, hóa ra mua hời mười tỷ lại ôm nợ gấp đôi!",
+      "actors": [
+        { "id": "khanh", "x": 0.42, "z": 0.56, "facing": "front", "pose": "facepalm", "expression": "shocked" },
+        { "id": "lan", "x": 0.72, "z": 0.56, "facing": "left", "pose": "laughBelly", "expression": "laugh" }
+      ],
+      "beats": [
+        { "at": "ôm", "actor": "khanh", "pose": "collapse", "expression": "cry" },
+        { "at": "đôi", "actor": "lan", "pose": "point", "expression": "laugh" }
+      ]
+    }
+  ]
+}

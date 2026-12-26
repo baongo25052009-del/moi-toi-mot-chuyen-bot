@@ -196,11 +196,12 @@ export const KaraokeCaptions: React.FC<{
           const isPast = t > w.end + 0.06;
           const cleanWord = w.text.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "");
           const isShock = SHOCK_KEYWORD_RE.test(cleanWord);
-          const activeColor = isShock ? (isHorrorMood ? "#ff4757" : "#ffd60a") : "#ffe135";
-          const color = isSpoken ? activeColor : isPast ? "#f8fafc" : "#ffffff";
+          // v31 Iconic viral Shorts bold golden-yellow typography with punchy active pop & thick crisp black outline
+          const activeColor = isShock ? (isHorrorMood ? "#ff4757" : "#fff04a") : "#ffe430";
+          const color = isSpoken ? activeColor : isPast ? "#ffd924" : "#ffea58";
           const wordAge = Math.max(0, t - w.start);
-          const wordScale = isSpoken ? 1 + 0.11 * Math.sin(clamp(wordAge / 0.13) * Math.PI * 0.5) : 1;
-          const wordLift = isSpoken ? -5 * Math.sin(clamp(wordAge / 0.13) * Math.PI * 0.5) : 0;
+          const wordScale = isSpoken ? 1 + 0.12 * Math.sin(clamp(wordAge / 0.12) * Math.PI * 0.5) : 1;
+          const wordLift = isSpoken ? -5.5 * Math.sin(clamp(wordAge / 0.12) * Math.PI * 0.5) : 0;
 
           return (
             <span
@@ -209,15 +210,15 @@ export const KaraokeCaptions: React.FC<{
                 display: "inline-block",
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isWide ? 60 : 66,
-                letterSpacing: -0.4,
+                fontSize: isWide ? 62 : 68,
+                letterSpacing: -0.5,
                 color,
                 transform: isSpoken ? `translateY(${wordLift.toFixed(1)}px) scale(${wordScale.toFixed(3)})` : undefined,
-                WebkitTextStroke: isWide ? "9px #160e1c" : "10px #160e1c",
+                WebkitTextStroke: isWide ? "10px #0f0c14" : "11px #0f0c14",
                 paintOrder: "stroke fill",
                 textShadow: isSpoken
-                  ? `0 6px 0 #140c1a, 0 10px 22px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.75)"}`
-                  : "0 5px 0 #140c1a, 0 9px 18px rgba(0,0,0,0.78)",
+                  ? `0 6px 0 #0f0c14, 0 11px 22px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.72)"}`
+                  : "0 5px 0 #0f0c14, 0 9px 16px rgba(0,0,0,0.68)",
               }}
             >
               {w.text}
