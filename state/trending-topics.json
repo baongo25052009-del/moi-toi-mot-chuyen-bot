@@ -1,14 +1,14 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-27T14:31:25.550Z",
-  "sourceProvider": "live-rss-deterministic",
+  "updatedAt": "2026-12-27T14:41:24.627Z",
+  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
   "counts": {
     "shortsSignals": 14,
-    "vnScienceNews": 0,
+    "vnScienceNews": 8,
     "vnTrends": 2,
     "usTrends": 6,
-    "ytPopularVN": 0,
-    "ownChannelAnalyzed": 0
+    "ytPopularVN": 6,
+    "ownChannelAnalyzed": 8
   },
   "winningPatterns": [
     "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
@@ -117,6 +117,90 @@
   ],
   "trendingSignals": [
     {
+      "source": "yt_popular_vn",
+      "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
+      "meta": "5,1 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "BI HUỲNH MỞ KHÓA TẤT TẦN TẬT SKIN MỚI TRONG BLOX FRUITS",
+      "meta": "2,4 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
+      "meta": "2,4 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
+      "meta": "1 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 34): Sư Tử Đột Biến 🦁",
+      "meta": "1,5 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "CẢ HỘI CHỢ XÚC ĐỘNG KHI NGHE BÀ LÃO ĂN XIN HÁT CA KHÚC NÀY - NỖI ĐAU NGƯỜI SA CƠ - MỸ NHUNG AI",
+      "meta": "5,6 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Nỗi phiền lòng của 'viện sĩ đẹp trai nhất Trung Quốc'",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Thủ khoa Ngọc Thạch về làng, xóm giềng chia vui với anh trai Nhất Thương 'một đời thương em'",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Cặp song sinh 'chớp' học bổng tiến sĩ Mỹ trước ngày tốt nghiệp",
+      "meta": "Tin khoa học VN",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Cậu bé thần đồng từng trở thành tiến sĩ vật lý năm 15 tuổi giờ ra sao?",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Bí mật vật liệu xây dựng từ máu động vật thời cổ đại",
+      "meta": "Tin khoa học VN",
+      "genreHint": "history_weird"
+    },
+    {
       "source": "trends_vn",
       "title": "joão pedro",
       "meta": "200+ lượt tìm",
@@ -130,50 +214,135 @@
     },
     {
       "source": "trends_us",
+      "title": "serie b",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_us",
       "title": "jack nicklaus",
-      "meta": "200+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_us",
-      "title": "joão pedro",
-      "meta": "200+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_us",
-      "title": "jeff bezos",
-      "meta": "200+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_us",
-      "title": "steeler game today",
-      "meta": "100+ lượt tìm",
+      "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
-  "ownChannelTop": [],
+  "ownChannelTop": [
+    {
+      "videoId": "SRfG4_jVd5U",
+      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Thở Dưới Nước Mãi Mãi?",
+      "genre": "history_weird",
+      "views": 1389,
+      "likes": 7
+    },
+    {
+      "videoId": "9WNbPnt_ydI",
+      "title": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình",
+      "genre": "whatif",
+      "views": 1285,
+      "likes": 8
+    },
+    {
+      "videoId": "4ltdSF2SyIw",
+      "title": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
+      "genre": "rule_bent",
+      "views": 1265,
+      "likes": 11
+    },
+    {
+      "videoId": "WRm5O28mx44",
+      "title": "Bí Ẩn Tàu Ngầm Ma Mắc Kẹt Dưới Lớp Băng Dày Chín Mét",
+      "genre": "science_mystery",
+      "views": 1243,
+      "likes": 6
+    },
+    {
+      "videoId": "U7xPranEsUE",
+      "title": "Đừng Bấm Tầng 13 Lúc 3 Giờ Sáng — Bạn Có Thấy Bóng Đen Ở Giây Đầu?",
+      "genre": "horror",
+      "views": 1242,
+      "likes": 6
+    },
+    {
+      "videoId": "5yH0k_pQNUg",
+      "title": "Sẽ Ra Sao Nếu Chiếc Gương Trong Phòng Bạn Phản Chiếu Chậm Hơn 3 Giây?",
+      "genre": "horror",
+      "views": 1189,
+      "likes": 5
+    },
+    {
+      "videoId": "kFOWoS5K1J4",
+      "title": "Thám Tử Số 1 Thế Giới Đấu Kẻ Nói Dối Hoàn Hảo Nhất!",
+      "genre": "clever_trick",
+      "views": 1165,
+      "likes": 9
+    },
+    {
+      "videoId": "eExralZmCAU",
+      "title": "IQ 1000 Đấu EQ 1000: Ai Mới Là Người Thắng Trong Cuộc Sống?",
+      "genre": "clever_trick",
+      "views": 1133,
+      "likes": 12
+    }
+  ],
   "viralIdeaQueue": [
     {
+      "genre": "whatif",
+      "title": "Chuyện Gì Xảy Ra Nếu Mọi Giọt Nước Mắt Đều Hóa Thành Kim Cươ",
+      "hook": "Khóc xong một trận, anh hoảng hốt thấy nhà đầy kim cương!",
+      "twist": "Khi mọi người thi nhau khóc để làm giàu, thế giới cạn nước mắt và kim cương mất giá trị hoàn toàn.",
+      "suggestedSetting": "Căn phòng khách ngập lấp lánh ánh kim cương dưới bóng đèn vàng",
+      "inspirationSource": "Zack D. Films (Farmer Carves His Will Into A Tractor)",
+      "score": 96,
+      "reason": "Khai thác chủ đề tham vọng con người với hình ảnh 3D lung linh dễ kích thích tò mò."
+    },
+    {
+      "genre": "scifi",
+      "title": "Bức Ảnh 58 Năm Trước Chứa Một Chi Tiết Không Thể Tồn Tại",
+      "hook": "Phóng viên phóng to bức ảnh cũ và phát hiện một bóng người lạ.",
+      "twist": "Đó chính là hình ảnh phản chiếu của chính anh ta xuyên không từ tương lai về.",
+      "suggestedSetting": "Phòng làm việc tối tăm ngập tràn màn hình máy tính thập niên cũ",
+      "inspirationSource": "sci_vn (AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8)",
+      "score": 95,
+      "reason": "Yếu tố xuyên không kết hợp dữ liệu khoa học thực tế tạo cú twist rợn tóc gáy."
+    },
+    {
       "genre": "clever_trick",
-      "title": "Màn Lách Luật Khiến Cả Tiệm Phải Đứng Hình!",
-      "hook": "Một vị khách nghĩ ra mẹo cực dị để khỏi phải trả tiền, ai ngờ chủ tiệm còn cao tay hơn.",
-      "twist": "Cả hai đều tính toán trước từ giây đầu tiên và cái kết lật ngược hoàn toàn.",
-      "suggestedSetting": "Quán cà phê góc phố đông đúc với quầy thu ngân và bảng giá tiếng Việt",
-      "inspirationSource": "Ricks Clips (15 triệu lượt xem): The Instinct That Makes You Crash",
-      "score": 92,
-      "reason": "Mô-típ từ video 15 triệu lượt xem: Chuyện kể 1 biến cố bất ngờ."
+      "title": "Mẹo Thoát Khỏi Căn Phòng Bằng Cách Đếm Ngược Từng Con Kiến",
+      "hook": "Bị nhốt trong kho tối, anh ta nhìn chằm chằm vào bầy kiến.",
+      "twist": "Hành vi đếm kiến vô tình làm thay đổi nhịp tim, mở khóa cửa từ bằng cảm biến sinh trắc học.",
+      "suggestedSetting": "Nhà kho gỗ cũ kỹ với ánh sáng hắt qua khe cửa sổ bụi bặm",
+      "inspirationSource": "Ricks Clips (How One Cart Stopped an Entire Army)",
+      "score": 94,
+      "reason": "Mẹo sinh tồn độc lạ pha lẫn sự căng thẳng giữ chân người xem đến giây cuối."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Mật Về Tấm Khiên Chịu Nhiệt 1.000 Độ C Dưới Lòng Đất",
+      "hook": "Lò luyện kim bùng cháy, thứ vật liệu lạ lùng này không hề xém cạnh.",
+      "twist": "Đó không phải kim loại, mà là hợp chất bọt khí cổ xưa từng dùng trong kiến trúc lăng mộ.",
+      "suggestedSetting": "Xưởng cơ khí ngầm với những tia lửa hàn bắn tung tóe",
+      "inspirationSource": "sci_vn ('Khói đóng băng' chịu nhiệt 1.000 độ C)",
+      "score": 93,
+      "reason": "Giải mã cơ chế vật liệu thực tế với hình ảnh trực quan cực kỳ bắt mắt."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Lý Do Bất Ngờ Khiến Tướng Quân Phải Rải Muối Lên Cả Vùng Đất",
+      "hook": "Đội quân dừng lại bên cánh đồng và bắt đầu đổ hàng tấn muối.",
+      "twist": "Họ không làm đất cằn cỗi để trị kẻ thù, mà để hút sạch mạch nước ngầm làm sập hầm ngầm đối phương.",
+      "suggestedSetting": "Cánh đồng hoang vu dưới bầu trời xám xịt thời chiến tranh cổ đại",
+      "inspirationSource": "Ricks Clips (How Mine Salting Worked)",
+      "score": 91,
+      "reason": "Chiến thuật lịch sử ít ai biết kết hợp hình ảnh trực quan hoành tráng."
     },
     {
       "genre": "rule_bent",
-      "title": "Luật Lệ Kỳ Lạ: Ai Ngáp Một Cái Mất Ngay 50 Nghìn!",
-      "hook": "Sáng nay cả phố bỗng áp dụng một luật kỳ quặc: cứ ngáp là ví tự động bay tiền.",
-      "twist": "Kẻ đứng thu tiền cuối cùng lại thua trắng vì bị đối thủ chiếu đúng một đoạn video ngáp liên hoàn.",
-      "suggestedSetting": "Đại lộ thành phố buổi sáng đông người qua lại với biển báo quy luật rõ nét",
-      "inspirationSource": "Cấu trúc giữ người xem kiểu giả tưởng 1 luật bị lệch",
-      "score": 88,
-      "reason": "Dễ hiểu khi tắt tiếng, mở đầu hài hước và có cú lật logic."
+      "title": "Sẽ Ra Sao Nếu Mỗi Bước Chân Đều Phát Ra Âm Thanh Kèn Harmoni",
+      "hook": "Vừa bước ra phố, mỗi cú đặt chân của anh ta lại vang lên một nốt nhạc.",
+      "twist": "Cả thành phố biến thành một bản giao hưởng khổng lồ khiến kẻ trộm không thể trốn chạy.",
+      "suggestedSetting": "Con phố lát đá dài về đêm với đèn đường lung linh",
+      "inspirationSource": "yt_popular_vn (DISCO REMIX THẬP NIÊN 90)",
+      "score": 90,
+      "reason": "Tạo nghịch lý âm thanh vui nhộn, dễ lan truyền mạnh trên nền tảng ngắn."
     }
   ]
 }

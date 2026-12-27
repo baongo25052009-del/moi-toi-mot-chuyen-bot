@@ -107,6 +107,15 @@
       "artifact": "src/extensions/custom-fx.tsx#sweatBurstArc",
       "summary": "Hiệu ứng giọt mồ hôi và hạt năng lượng văng theo cung tròn xung quanh đầu, hoàn toàn không che mặt nhân vật",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-27T14:41:24.628Z",
+      "mode": "trends",
+      "provider": "gemini-free:gemini-3.5-flash-lite",
+      "kind": "research",
+      "artifact": "state/trending-topics.json",
+      "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 2 xu hướng VN -> 6 ý tưởng điểm cao",
+      "verified": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T14:25:35.139Z",
-  "source": "live-rss-deterministic + live TrendRadar (14 Shorts, 8 SciVN, 2 TrendsVN)",
+  "updatedAt": "2026-12-27T14:41:24.627Z",
+  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 2 TrendsVN)",
   "styleDirectives": [
     "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
     "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
@@ -10,39 +10,46 @@
   ],
   "freshViralIdeas": [
     {
-      "genre": "science_mystery",
-      "title": "Sự Thật Lạ: AI phát hiện chi tiết bị bỏ qua 58 năm",
-      "hook": "Có một phát hiện mới nghe như chuyện đùa: AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8.",
-      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
-      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
+      "genre": "whatif",
+      "title": "Chuyện Gì Xảy Ra Nếu Mọi Giọt Nước Mắt Đều Hóa Thành Kim Cươ",
+      "hook": "Khóc xong một trận, anh hoảng hốt thấy nhà đầy kim cương!",
+      "twist": "Khi mọi người thi nhau khóc để làm giàu, thế giới cạn nước mắt và kim cương mất giá trị hoàn toàn.",
+      "suggestedSetting": "Căn phòng khách ngập lấp lánh ánh kim cương dưới bóng đèn vàng"
     },
     {
-      "genre": "science_mystery",
-      "title": "Sự Thật Lạ: 'Khói đóng băng' chịu nhiệt 1.000 độ C",
-      "hook": "Có một phát hiện mới nghe như chuyện đùa: 'Khói đóng băng' chịu nhiệt 1.000 độ C.",
-      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
-      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Sự Thật Lạ: 'Kính hiển vi' tạo tia X sáng gấp 1.000",
-      "hook": "Có một phát hiện mới nghe như chuyện đùa: 'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời.",
-      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
-      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
+      "genre": "scifi",
+      "title": "Bức Ảnh 58 Năm Trước Chứa Một Chi Tiết Không Thể Tồn Tại",
+      "hook": "Phóng viên phóng to bức ảnh cũ và phát hiện một bóng người lạ.",
+      "twist": "Đó chính là hình ảnh phản chiếu của chính anh ta xuyên không từ tương lai về.",
+      "suggestedSetting": "Phòng làm việc tối tăm ngập tràn màn hình máy tính thập niên cũ"
     },
     {
       "genre": "clever_trick",
-      "title": "Màn Lách Luật Khiến Cả Tiệm Phải Đứng Hình!",
-      "hook": "Một vị khách nghĩ ra mẹo cực dị để khỏi phải trả tiền, ai ngờ chủ tiệm còn cao tay hơn.",
-      "twist": "Cả hai đều tính toán trước từ giây đầu tiên và cái kết lật ngược hoàn toàn.",
-      "suggestedSetting": "Quán cà phê góc phố đông đúc với quầy thu ngân và bảng giá tiếng Việt"
+      "title": "Mẹo Thoát Khỏi Căn Phòng Bằng Cách Đếm Ngược Từng Con Kiến",
+      "hook": "Bị nhốt trong kho tối, anh ta nhìn chằm chằm vào bầy kiến.",
+      "twist": "Hành vi đếm kiến vô tình làm thay đổi nhịp tim, mở khóa cửa từ bằng cảm biến sinh trắc học.",
+      "suggestedSetting": "Nhà kho gỗ cũ kỹ với ánh sáng hắt qua khe cửa sổ bụi bặm"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Mật Về Tấm Khiên Chịu Nhiệt 1.000 Độ C Dưới Lòng Đất",
+      "hook": "Lò luyện kim bùng cháy, thứ vật liệu lạ lùng này không hề xém cạnh.",
+      "twist": "Đó không phải kim loại, mà là hợp chất bọt khí cổ xưa từng dùng trong kiến trúc lăng mộ.",
+      "suggestedSetting": "Xưởng cơ khí ngầm với những tia lửa hàn bắn tung tóe"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Lý Do Bất Ngờ Khiến Tướng Quân Phải Rải Muối Lên Cả Vùng Đất",
+      "hook": "Đội quân dừng lại bên cánh đồng và bắt đầu đổ hàng tấn muối.",
+      "twist": "Họ không làm đất cằn cỗi để trị kẻ thù, mà để hút sạch mạch nước ngầm làm sập hầm ngầm đối phương.",
+      "suggestedSetting": "Cánh đồng hoang vu dưới bầu trời xám xịt thời chiến tranh cổ đại"
     },
     {
       "genre": "rule_bent",
-      "title": "Luật Lệ Kỳ Lạ: Ai Ngáp Một Cái Mất Ngay 50 Nghìn!",
-      "hook": "Sáng nay cả phố bỗng áp dụng một luật kỳ quặc: cứ ngáp là ví tự động bay tiền.",
-      "twist": "Kẻ đứng thu tiền cuối cùng lại thua trắng vì bị đối thủ chiếu đúng một đoạn video ngáp liên hoàn.",
-      "suggestedSetting": "Đại lộ thành phố buổi sáng đông người qua lại với biển báo quy luật rõ nét"
+      "title": "Sẽ Ra Sao Nếu Mỗi Bước Chân Đều Phát Ra Âm Thanh Kèn Harmoni",
+      "hook": "Vừa bước ra phố, mỗi cú đặt chân của anh ta lại vang lên một nốt nhạc.",
+      "twist": "Cả thành phố biến thành một bản giao hưởng khổng lồ khiến kẻ trộm không thể trốn chạy.",
+      "suggestedSetting": "Con phố lát đá dài về đêm với đèn đường lung linh"
     }
   ],
   "evolvedLocations": [
