@@ -71,14 +71,16 @@ jobs:
             ARGS+=("--url=${EVOLVE_URL}")
           fi
           npx tsx scripts/autopilot/evolution-agent.ts "${ARGS[@]}"
+          npx tsx scripts/autopilot/self-train.ts out || true
+          npx tsx scripts/qa/anti-flaw-shield.ts || true
 
       - name: Commit & push verified new 3D worlds, 2.5D code & research insights
         run: |
           git config user.name "beanmen-evolution-agent"
           git config user.email "bot@users.noreply.github.com"
-          git add locations/auto_*.json presets/evolution-briefs.json references/VIRAL_RESEARCH_LATEST.md src/extensions/custom-fx.tsx state/evolution-log.json 2>/dev/null || true
+          git add locations/auto_*.json presets/evolution-briefs.json references/VIRAL_RESEARCH_LATEST.md src/extensions/custom-fx.tsx state/evolution-log.json state/agent-training-memory.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "feat(evolution): autonomous 2.5D R&D insights, new 3D world & verified code [skip ci]"
+            git commit -m "feat(evolution): autonomous 2.5D R&D insights, self-training memory & verified code [skip ci]"
             for attempt in 1 2 3; do
               if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
                 exit 0

@@ -44,6 +44,7 @@ export type VisualQaReport = {
     finalCaptionPixelsRatio: number;
     maxStaticStreakSec: number;
     meanLuma: number;
+    meanSharpness: number;
   };
   vision?: VisionReview;
 };
@@ -59,13 +60,14 @@ ffmpeg = sys.argv[2]
 tmp = tempfile.mkdtemp(prefix="vqa_")
 try:
     subprocess.run(
-        [ffmpeg, "-y", "-v", "error", "-i", mp4, "-vf", "fps=2,scale=270:480", os.path.join(tmp, "f_%04d.png")],
+        [ffmpeg, "-y", "-v", "error", "-i", mp4, "-vf", "fps=2,scale=540:960", os.path.join(tmp, "f_%04d.png")],
         check=True,
     )
     files = sorted(f for f in os.listdir(tmp) if f.endswith(".png"))
     void_frames = []
     fog_frames = []
     lumas = []
+    sharpnesses = []
     prev_arr = None
     cur_static = 0
     max_static = 0
@@ -76,21 +78,21 @@ try:
         arr = np.asarray(img, dtype=np.float32)
         h, w, _ = arr.shape
         luma = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
+        # Pure-NumPy discrete 2D Laplacian variance (measures true edge crispness at 540x960!)
+        lap = -4.0 * luma[1:-1, 1:-1] + luma[:-2, 1:-1] + luma[2:, 1:-1] + luma[1:-1, :-2] + luma[1:-1, 2:]
+        sharpnesses.append(float(lap.var()))
         mean_l = float(luma.mean())
         lumas.append(mean_l)
         dark_ratio = float((luma < 14.0).mean())
-        # S1 void detection: virtually solid pitch-black/empty screen
         if mean_l < 13.0 and dark_ratio > 0.84:
             void_frames.append(round(idx * 0.5, 2))
 
-        # S2 fog washout detection: bottom 30% has high grey uniformity + low saturation + low texture std
         bot = arr[int(h * 0.70):, :, :]
         bot_luma = luma[int(h * 0.70):, :]
         bot_sat = bot.max(axis=2) - bot.min(axis=2)
         if float(bot_luma.mean()) > 135.0 and float(bot_luma.std()) < 16.0 and float(bot_sat.mean()) < 18.0:
             fog_frames.append(round(idx * 0.5, 2))
 
-        # Static freeze streak detection (pixel MAE < 1.3 across consecutive 0.5s frames)
         if prev_arr is not None:
             diff = float(np.abs(arr - prev_arr).mean())
             if diff < 1.3:
@@ -101,11 +103,9 @@ try:
                 cur_static = 0
         prev_arr = arr
 
-        # Caption safe-zone brightness/contrast presence in last 3 sampled frames (final ~1.5s)
         if idx >= max(0, len(files) - 3):
             cap_zone = arr[int(h * 0.58):int(h * 0.80), int(w * 0.08):int(w * 0.92), :]
             cap_l = 0.2126 * cap_zone[:, :, 0] + 0.7152 * cap_zone[:, :, 1] + 0.0722 * cap_zone[:, :, 2]
-            # Bright white/yellow/red caption text glyphs inside caption safe zone
             bright_text = (cap_l > 205.0) | ((cap_zone[:, :, 0] > 210) & (cap_zone[:, :, 1] > 175))
             last_caption_ratios.append(float(bright_text.mean()))
 
@@ -116,6 +116,7 @@ try:
         "finalCaptionPixelsRatio": round(max(last_caption_ratios) if last_caption_ratios else 0.0, 5),
         "maxStaticStreakSec": round(max_static * 0.5, 2),
         "meanLuma": round(float(np.mean(lumas)) if lumas else 0.0, 2),
+        "meanSharpness": round(float(np.mean(sharpnesses)) if sharpnesses else 0.0, 2),
     }))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
@@ -234,6 +235,13 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
       pass: metrics.finalCaptionPixelsRatio >= 0.0025,
       measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% bright text in final 1.5s`,
       target: ">= 0.25% caption glyph area in final 1.5s",
+    },
+    {
+      id: "visual.sharpness_floor",
+      severity: "S2",
+      pass: metrics.meanSharpness >= 120,
+      measured: `Laplacian=${metrics.meanSharpness.toFixed(1)} @ 540x960`,
+      target: ">= 120.0 (crisp edges, zero blurry upscale)",
     },
   ];
 

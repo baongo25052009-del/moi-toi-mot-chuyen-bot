@@ -111,8 +111,13 @@ async function main() {
       if (f.lightless.length > 0) problems.push(`lightless=${f.lightless.length}`);
       if (f.shadowless.length > 0) problems.push(`shadowless=${f.shadowless.length}`);
       if (f.hookProblems.length > 0) problems.push(`hookProblems=${f.hookProblems.length}`);
+      const { runAntiFlawShield } = await import("../qa/anti-flaw-shield");
+      const shield = runAntiFlawShield(storyPath);
+      for (const sc of shield.checks.filter((c) => !c.pass)) {
+        problems.push(`L${sc.layer}:${sc.id}(${sc.detail.slice(0, 60)})`);
+      }
       if (problems.length > 0) {
-        throw new Error(`Strict pre-render board gate failed before frame 0 (${problems.join(", ")}) — aborting early to save render quota!`);
+        throw new Error(`Strict pre-render board & 6-layer Anti-Flaw gate failed before frame 0 (${problems.join(", ")}) — aborting early to save render quota!`);
       }
     }
 
@@ -232,6 +237,10 @@ async function main() {
     await masterAudio(rawOut, m4a, log, extractMasterHints(timeline));
     const candidate = path.join(outDir, `${slug}-candidate.mp4`);
     const candidateTmp = path.join(outDir, `${slug}-candidate.tmp.mp4`);
+    const targetFpsRaw = Number(args.find((a) => a.startsWith("--fps="))?.split("=")[1] ?? "30");
+    const targetFps = targetFpsRaw === 60 ? 60 : 30;
+    const interpMode = args.find((a) => a.startsWith("--interp="))?.split("=")[1] ?? "mci"; // mci | blend | dup
+    const srcFps = timeline.fps || 30;
     const isWide = timeline.story.format === "16:9";
     const targetDims =
       upscaleRaw === "720p" && scale < 2 / 3 - 0.01
@@ -243,22 +252,37 @@ async function main() {
             ? "1920:1080"
             : "1080:1920"
           : null;
-    const vf = targetDims
-      ? `scale=${targetDims}:flags=lanczos:out_range=tv:out_color_matrix=bt709,unsharp=3:3:0.36:3:3:0.0,format=yuv420p`
-      : `unsharp=3:3:0.26:3:3:0.0,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p`;
-    log(`Encoding YouTube Shorts v31 crisp CFR 30fps BT.709 yuv420p master${targetDims ? ` (${targetDims})` : ""}...`);
+    // v38 Ultra-Sharp pipeline: Lanczos upscale (when needed) -> AMD FidelityFX CAS zero-halo sharpening -> BT.709 tv range -> optional scene-cut-safe 60fps
+    const scaleFilter = targetDims
+      ? `scale=${targetDims}:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.38`
+      : `cas=0.28,scale=out_range=tv:out_color_matrix=bt709`;
+    const fpsFilter =
+      targetFps === 60 && srcFps < 60
+        ? interpMode === "dup"
+          ? `,fps=60`
+          : interpMode === "blend"
+            ? `,tblend=all_mode=average,framestep=1,fps=60`
+            : `,minterpolate=fps=60:mi_mode=mci:mc_mode=obmc:me_mode=epzs:mb_size=16:search_param=16:scd=fdiff:scd_threshold=10`
+        : "";
+    const vf = `${scaleFilter}${fpsFilter},format=yuv420p`;
+    const preset = args.includes("--fast-encode") ? "medium" : "slow";
+    const crf = targetFps === 60 ? "15" : "14";
+    const maxrate = targetFps === 60 ? "28M" : "22M";
+    const bufsize = targetFps === 60 ? "56M" : "44M";
+    const x264Params = `ref=4:bframes=2:keyint=${targetFps}:min-keyint=${targetFps}:scenecut=0:aq-mode=3:aq-strength=0.9:deblock=-1,-1`;
+    log(`Encoding YouTube Shorts v38 Ultra-Sharp CFR ${targetFps}fps BT.709 yuv420p master${targetDims ? ` (${targetDims})` : " (native 1080p)"} [cas, crf=${crf}, preset=${preset}${fpsFilter ? `, interp=${interpMode}` : ""}]...`);
     await ff([
       "-y", "-v", "error", "-i", rawOut, "-i", m4a,
       "-map", "0:v:0", "-map", "1:a:0",
       "-vf", vf,
-      "-fps_mode", "cfr", "-r", "30",
+      "-fps_mode", "cfr", "-r", String(targetFps),
       "-c:v", "libx264",
-      "-preset", "medium",
-      "-crf", "15",
-      "-profile:v", "high", "-level", "4.2",
+      "-preset", preset,
+      "-crf", crf,
+      "-profile:v", "high", "-level", targetFps === 60 ? "4.2" : "4.1",
       "-tune", "animation",
-      "-x264-params", "ref=4:bframes=2:keyint=15:min-keyint=15:scenecut=0:deblock=0,0",
-      "-maxrate", "18M", "-bufsize", "36M",
+      "-x264-params", x264Params,
+      "-maxrate", maxrate, "-bufsize", bufsize,
       "-pix_fmt", "yuv420p",
       "-color_range", "tv",
       "-colorspace", "bt709",

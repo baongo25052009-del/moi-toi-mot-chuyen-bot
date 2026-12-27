@@ -48,6 +48,11 @@ export type AnalyzedSample = {
   lufs: number;
   lra: number;
   silenceDrops: number;
+  width?: number;
+  height?: number;
+  fps?: number;
+  bitrateMbps?: number;
+  sharpnessLaplacian?: number;
 };
 
 export type EvolutionBriefs = {
@@ -250,6 +255,23 @@ m_lra = re.findall(r"LRA:\\s*([\\d.]+)\\s*LU", eb)
 sil = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", mp4, "-vn", "-af", "silencedetect=noise=-45dB:d=0.4", "-f", "null", "-"], capture_output=True, text=True).stderr
 sil_count = len(re.findall(r"silence_duration:", sil))
 
+# 4. Native stream specs + discrete Laplacian sharpness @ 540x960
+ffprobe = ffmpeg.replace("ffmpeg", "ffprobe") if "ffmpeg" in ffmpeg else "ffprobe"
+width, height, fps, bitrate_mbps = 0, 0, 0.0, 0.0
+try:
+    pr = json.loads(subprocess.check_output([ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate,bit_rate", "-of", "json", mp4]).decode())
+    st = (pr.get("streams") or [{}])[0]
+    width, height = int(st.get("width") or 0), int(st.get("height") or 0)
+    rf = str(st.get("r_frame_rate") or "0")
+    fps = float(rf.split("/")[0]) / max(1.0, float(rf.split("/")[1])) if "/" in rf else float(rf or 0)
+    bitrate_mbps = float(st.get("bit_rate") or 0) / 1_000_000.0
+except Exception:
+    pass
+raw_s = subprocess.check_output([ffmpeg, "-v", "error", "-i", mp4, "-vf", "fps=1,scale=540:960,format=gray", "-f", "rawvideo", "-"])
+SF = np.frombuffer(raw_s, dtype=np.uint8).reshape(-1, 960, 540).astype(np.float32)
+sh_vals = [float((-4.0 * im[1:-1,1:-1] + im[:-2,1:-1] + im[2:,1:-1] + im[1:-1,:-2] + im[1:-1,2:]).var()) for im in SF[:12]]
+sharp_lap = float(np.mean(sh_vals)) if sh_vals else 0.0
+
 print(json.dumps({
     "durationSec": round(dur, 2),
     "cutsPerMin": round((cuts / max(1.0, dur)) * 60.0, 1),
@@ -264,6 +286,11 @@ print(json.dumps({
     "lufs": round(float(m_i[-1]), 2) if m_i else -14.0,
     "lra": round(float(m_lra[-1]), 2) if m_lra else 5.0,
     "silenceDrops": sil_count,
+    "width": width,
+    "height": height,
+    "fps": round(fps, 2),
+    "bitrateMbps": round(bitrate_mbps, 2),
+    "sharpnessLaplacian": round(sharp_lap, 1),
 }))
 `;
   try {

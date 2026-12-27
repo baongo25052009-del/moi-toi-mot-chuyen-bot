@@ -8,14 +8,22 @@ on:
         required: true
         type: string
       scale:
-        description: "Internal render scale (upscaled cleanly to 1080x1920 BT.709)"
+        description: "Internal render scale (720p/1080p ultra-sharp lanczos+CAS to 1080x1920 BT.709)"
         required: false
-        default: "540p"
+        default: "720p"
         type: choice
         options:
           - 540p
           - 720p
           - 1080p
+      fps:
+        description: "Output frame rate (CFR 60fps scene-cut-safe motion interpolation or 30fps)"
+        required: false
+        default: "60"
+        type: choice
+        options:
+          - "30"
+          - "60"
 
 permissions:
   contents: read
@@ -73,20 +81,22 @@ jobs:
           path: ~/.cache/huggingface
           key: vieneu-tts-v3-turbo-v2
 
-      - name: Render Full HD 1080x1920 BT.709 Short
+      - name: Render Ultra-Sharp 1080x1920 BT.709 Short
         env:
           BEAN_GL: swangle
           BEAN_CONCURRENCY: "1"
           STORY_PATH: ${{ github.event.inputs.story_path }}
-          RENDER_SCALE: ${{ github.event.inputs.scale || '540p' }}
+          RENDER_SCALE: ${{ github.event.inputs.scale || '720p' }}
+          RENDER_FPS: ${{ github.event.inputs.fps || '60' }}
         run: |
           UPSCALE_ARG=""
           if [ "$RENDER_SCALE" != "1080p" ]; then
             UPSCALE_ARG="--upscale=1080p"
           fi
-          npx tsx scripts/autopilot/chunk-render.ts "$STORY_PATH" --lane=shorts --scale="$RENDER_SCALE" $UPSCALE_ARG --chunk-frames=300 --strict-board
+          npx tsx scripts/qa/anti-flaw-shield.ts "$STORY_PATH"
+          npx tsx scripts/autopilot/chunk-render.ts "$STORY_PATH" --lane=shorts --scale="$RENDER_SCALE" $UPSCALE_ARG --fps="$RENDER_FPS" --interp=mci --chunk-frames=300 --strict-board
 
-      - name: Run Full Automated QA Suite (Self-Check + Full Gate + Whisper VI ASR + Pixel Visual QA)
+      - name: Run Full Automated QA Suite (Self-Check + Full Gate + Whisper VI ASR + Pixel Visual QA + Self-Train)
         id: qa
         continue-on-error: true
         run: |
@@ -97,6 +107,7 @@ jobs:
           QA_EXIT=0
           npx tsx scripts/qa/full-gate.ts "$MP4" || QA_EXIT=$?
           npx tsx scripts/qa/visual-pixel-qa.ts "$MP4" || QA_EXIT=$?
+          npx tsx scripts/autopilot/self-train.ts "$(dirname "$MP4")" || true
           exit $QA_EXIT
 
       - name: Upload Rendered MP4, SRT, Contact Sheet & Full QA Reports

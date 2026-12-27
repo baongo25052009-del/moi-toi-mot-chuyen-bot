@@ -263,7 +263,7 @@ export const PostChain: React.FC<{ cinema?: CinemaOpts; ready?: boolean }> = ({ 
     c.addPass(cinemaPass);
     c.addPass(new OutputPass());
     let fxaaPass: ShaderPass | null = null;
-    if (softGl) {
+    if (softGl && gl.getPixelRatio() < 0.7) {
       fxaaPass = new ShaderPass(FXAAShader);
       fxaaPass.material.uniforms["resolution"].value.set(1 / rtW, 1 / rtH);
       c.addPass(fxaaPass);

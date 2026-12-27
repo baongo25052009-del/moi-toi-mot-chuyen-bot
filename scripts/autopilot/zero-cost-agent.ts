@@ -2247,6 +2247,19 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
         ].join("\n");
       }
     }
+    const memPath = path.join(REPO_ROOT, "state", "agent-training-memory.json");
+    if (fs.existsSync(memPath)) {
+      const mem = JSON.parse(fs.readFileSync(memPath, "utf8")) as { learnedRules?: string[]; bannedCliches?: string[] };
+      const rules = (mem.learnedRules ?? []).slice(0, 6);
+      const bans = (mem.bannedCliches ?? []).slice(0, 8);
+      if (rules.length || bans.length) {
+        evolutionSection += [
+          `\nBỘ NHỚ TỰ HUẤN LUYỆN CHỐNG SẠN (state/agent-training-memory.json):`,
+          ...rules.map((r) => `- ${r}`),
+          ...(bans.length ? [`- CẤM TUYỆT ĐỐI MÔ-TÍP CŨ: ${bans.join(" | ")}`] : []),
+        ].join("\n");
+      }
+    }
   } catch {
     // non-fatal
   }

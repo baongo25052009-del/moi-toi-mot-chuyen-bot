@@ -1,0 +1,106 @@
+{
+  "version": "v38",
+  "updatedAt": "2026-12-27T11:50:00Z",
+  "qualityTargets": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "bitrateMbpsMin1080p30": 4.0,
+    "bitrateMbpsMin1080p60": 6.0,
+    "laplacianSharpnessMin": 120.0,
+    "lufs": -14.0,
+    "truePeakMax": -2.0,
+    "lraMin": 4.0,
+    "lraMax": 12.0,
+    "motion1sP10": 5.27,
+    "motion1sMedian": 12.23,
+    "lumaL50Min": 52,
+    "chromaP90Min": 52
+  },
+  "learnedRules": [
+    "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
+    "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",
+    "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
+    "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
+    "CROWD VARIETY (v37): Crowd3D dùng 16 archetype khác biệt hoàn toàn (tóc, nón lá, mũ ngược, kính râm, ria, áo tình nguyện, máy ảnh, cà vạt, cờ VN, biển cổ vũ) trên 1 GPU texture chung không clone; luôn vẽ tóc sau (drawHairBack) TRƯỚC mặt da để không bao giờ che đen mặt.",
+    "CONTINUITY & COHERENCE (v36): Giữ 1 đại bối cảnh liền mạch 240m+ (hoặc các khu vực liên kết logic), giữ đúng vật phẩm xuyên suốt ('vali' -> 'briefcase', cấm biến thành 'moneybag'), bắt buộc shot.crowd cho mọi cảnh giải chạy/đám đông.",
+    "NARRATION & ROLE NAMES (v35): Cấm đọc lặp tên riêng; gọi bằng vai trò hài hước ('tên trộm', 'viên cảnh sát', 'ông trọng tài', 'lão thợ rèn'). Giọng Ngọc Huyền 48kHz +0% nguyên bản, chèn khoảng lặng 0.65-0.72s trước cú twist cuối.",
+    "BIOMECHANICS & CAMERA (v36-v38): Chạy bứt tốc thật (tapered polygon legs, tất trắng, giày nổi gót, vệt gió, mồ hôi) kèm camera:'tracking' >= 0.96 gain; đa dạng >= 5 góc quay (worm/low/high/bird/ots/dutch/eye) với đường cong vận tốc hình chuông mịn."
+  ],
+  "bannedCliches": [
+    "trao chìa khóa vàng",
+    "bật đèn tắt đèn",
+    "cấm bấm nút nhận 10 tỷ",
+    "phòng thí nghiệm tối om khóa cửa",
+    "tầng 13 thang máy 3 giờ sáng",
+    "bài học đạo lý sáo rỗng cuối video"
+  ],
+  "asrLoanwordAliases": {
+    "vali": "vali",
+    "va li": "vali",
+    "vò ly": "vali",
+    "vo ly": "vali",
+    "volle": "vali",
+    "volley": "vali",
+    "vá li": "vali",
+    "ma ra tông": "marathon",
+    "ma ra thon": "marathon",
+    "mara thon": "marathon",
+    "cú": "cup",
+    "cúp": "cup",
+    "phố địch": "vo dich",
+    "vô định": "vo dich",
+    "trạy": "chay",
+    "giải trạy": "giai chay",
+    "chọn tay": "trong tai"
+  },
+  "runHistory": [
+    {
+      "version": "v36",
+      "date": "2026-12-27",
+      "commit": "196ed2e",
+      "ciRunId": "52075123632",
+      "renderMin": 68,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "lufs": -14.0,
+      "truePeak": -2.2,
+      "lra": 5.7,
+      "fullGatePassed": 22,
+      "fullGateTotal": 23,
+      "visualQaPassed": 4,
+      "visualQaTotal": 4,
+      "defectsFixedNext": [
+        "Floating briefcase + 2-stick table",
+        "Naked box skyscrapers",
+        "Identical 8-variant crowd clones",
+        "Slow 68m texture-clone render"
+      ]
+    },
+    {
+      "version": "v37",
+      "date": "2026-12-27",
+      "commit": "a8babc9",
+      "ciRunId": "52093192808",
+      "renderMin": 44,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "lufs": -14.1,
+      "truePeak": -2.2,
+      "lra": 5.2,
+      "fullGatePassed": 22,
+      "fullGateTotal": 23,
+      "visualQaPassed": 4,
+      "visualQaTotal": 4,
+      "defectsFixedNext": [
+        "540p blurry upscale -> native 720p/1080p + CAS + 60fps",
+        "Double-bulb streetlamp glow offset",
+        "FXAA blur at 1080p & keyint=15 pulse",
+        "ASR false-positive loanwords (vali/vò ly/volle)",
+        "Crowd3D 144x224 -> 216x336 sharper sprite sheet"
+      ]
+    }
+  ]
+}

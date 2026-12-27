@@ -65,6 +65,16 @@ async function detectSilenceWindows(mp4Path: string): Promise<Array<{ start: num
 }
 
 export function runWhisperAsr(mp4Path: string, refScript: string): { wer: number; phoneticWer: number; baseWer: number; transcript: string; lastWordEnd: number; lastWord: string } {
+  const memPath = path.resolve(import.meta.dirname, "../../state/agent-training-memory.json");
+  let aliases: Record<string, string> = {};
+  try {
+    if (fs.existsSync(memPath)) {
+      const m = JSON.parse(fs.readFileSync(memPath, "utf8")) as { asrLoanwordAliases?: Record<string, string> };
+      aliases = m.asrLoanwordAliases ?? {};
+    }
+  } catch {
+    aliases = {};
+  }
   const pyCode = `
 import json, re, subprocess, sys, unicodedata
 import numpy as np
@@ -73,12 +83,13 @@ from faster_whisper import WhisperModel
 mp4_path = sys.argv[1]
 ref_text = sys.argv[2]
 ffmpeg_bin = sys.argv[3]
+aliases = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
 
 NUM_MAP = {
   "0":"không","1":"một","2":"hai","3":"ba","4":"bốn","5":"năm","6":"sáu","7":"bảy","8":"tám","9":"chín","10":"mười",
   "100":"trăm","24h":"hai mươi bốn giờ","15":"mười lăm","20":"hai mươi","30":"ba mươi",
   "40":"bốn mươi","50":"năm mươi","60":"sáu mươi","70":"bảy mươi","80":"tám mươi","90":"chín mươi",
-  "1000":"một nghìn"
+  "1000":"một nghìn","099":"không chín chín"
 }
 def norm_words(s):
     s = unicodedata.normalize("NFC", s.lower())
@@ -94,12 +105,19 @@ def norm_words(s):
     for k, v in NUM_MAP.items():
         s = re.sub(r"\\b" + re.escape(k) + r"\\b", v, s)
     s = re.sub(r"[^0-9a-zà-ỹ\\s]", " ", s)
+    s = re.sub(r"\\s+", " ", s).strip()
+    return [w for w in s.split() if w]
+
+def apply_aliases(words):
+    s = " " + " ".join(words) + " "
+    for k in sorted(aliases.keys(), key=len, reverse=True):
+        s = s.replace(" " + k.lower() + " ", " " + aliases[k].lower() + " ")
     return [w for w in s.split() if w]
 
 def fold_hanoi_homophones(words):
     # Northern Vietnamese (Ngọc Huyền Hanoi accent) merges initial s/x, d/gi/r, tr/ch phonetically
     out = []
-    for w in words:
+    for w in apply_aliases(words):
         w = re.sub(r"^gi", "d", w)
         w = re.sub(r"^r", "d", w)
         w = re.sub(r"^x", "s", w)
@@ -108,8 +126,6 @@ def fold_hanoi_homophones(words):
     return out
 
 def fold_base_syllables(words):
-    # Strip Vietnamese tone marks after Hanoi consonant folding so Whisper-small tone slips (Minh->mình, ga->gà)
-    # don't mask genuine dropped/garbled syllables.
     out = []
     for w in fold_hanoi_homophones(words):
         nfd = unicodedata.normalize("NFD", w)
@@ -128,14 +144,13 @@ def edit_dist(a, b):
             prev = cur
     return dp[-1]
 
-# Decode directly via ffmpeg to 16kHz mono float32 PCM (avoids PyAV metadata_errors mismatches across versions)
 pcm = subprocess.check_output(
     [ffmpeg_bin, "-v", "error", "-i", mp4_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1"],
 )
 audio = np.frombuffer(pcm, dtype=np.float32)
 
 model = WhisperModel("small", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(audio, language="vi", beam_size=5, word_timestamps=True, vad_filter=False, initial_prompt="Tiếng Việt chuẩn: Sếp Mai, Ông Ba, Nam, Minh, Tít, Mây, Thầy Hùng.")
+segs, _ = model.transcribe(audio, language="vi", beam_size=5, word_timestamps=True, vad_filter=False, initial_prompt="Tiếng Việt chuẩn: giải marathon, vali bạc, cúp vô địch, tên trộm, viên cảnh sát, ông trọng tài.")
 segs = list(segs)
 transcript = " ".join(s.text.strip() for s in segs).strip()
 last_end = 0.0
@@ -153,7 +168,7 @@ p_wer = (edit_dist(fold_hanoi_homophones(ref_w), fold_hanoi_homophones(hyp_w)) /
 b_wer = (edit_dist(fold_base_syllables(ref_w), fold_base_syllables(hyp_w)) / max(1, len(ref_w))) * 100.0
 print(json.dumps({"wer": round(wer, 2), "phoneticWer": round(p_wer, 2), "baseWer": round(b_wer, 2), "transcript": transcript, "lastWordEnd": round(last_end, 2), "lastWord": last_word}, ensure_ascii=False))
 `;
-  const out = execFileSync("python3", ["-c", pyCode, mp4Path, refScript, process.env.BEAN_FFMPEG ?? "ffmpeg"], {
+  const out = execFileSync("python3", ["-c", pyCode, mp4Path, refScript, process.env.BEAN_FFMPEG ?? "ffmpeg", JSON.stringify(aliases)], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
     timeout: 180_000,
@@ -207,10 +222,16 @@ async function main() {
   const drift = Math.abs(vDur - aDur);
   const fpsStr = String(v.r_frame_rate ?? "");
   const fpsNum = fpsStr.includes("/") ? Number(fpsStr.split("/")[0]) / Math.max(1, Number(fpsStr.split("/")[1])) : Number(fpsStr);
+  const is60 = Math.abs(fpsNum - 60) < 0.1;
+  const vBitrateMbps = Number(v.bit_rate ?? 0) > 0
+    ? Number(v.bit_rate) / 1_000_000
+    : (fs.statSync(mp4Path).size * 8) / Math.max(1, vDur) / 1_000_000;
+  const minMbps = is60 ? 6.0 : 4.0;
 
   const checks: GateCheck[] = [
     { id: "codec.dims", group: "Codec", pass: Number(v.width) === 1080 && Number(v.height) === 1920, measured: `${v.width}x${v.height}`, target: "1080x1920" },
-    { id: "codec.fps", group: "Codec", pass: Math.abs(fpsNum - 30) < 0.05, measured: `${fpsNum.toFixed(2)} fps`, target: "30 fps" },
+    { id: "codec.fps", group: "Codec", pass: Math.abs(fpsNum - 30) < 0.05 || Math.abs(fpsNum - 60) < 0.1, measured: `${fpsNum.toFixed(2)} fps`, target: "30 or 60 fps CFR" },
+    { id: "codec.bitrate", group: "Codec", pass: vBitrateMbps >= minMbps, measured: `${vBitrateMbps.toFixed(2)} Mbps`, target: `>= ${minMbps.toFixed(1)} Mbps` },
     { id: "codec.h264", group: "Codec", pass: v.codec_name === "h264", measured: String(v.codec_name), target: "h264" },
     { id: "codec.pixfmt", group: "Codec", pass: v.pix_fmt === "yuv420p", measured: String(v.pix_fmt), target: "yuv420p (NOT yuvj420p)" },
     { id: "codec.color", group: "Codec", pass: v.color_space === "bt709" && v.color_range === "tv", measured: `${v.color_space ?? "unset"} / ${v.color_range ?? "unset"}`, target: "bt709 / tv (limited)" },

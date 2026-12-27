@@ -182,8 +182,8 @@ test("v31 #4: Bright sunlit daylight shadows, bloom-free cream faces, StickShado
   const chunkSrc = fs.readFileSync(path.resolve("scripts/autopilot/chunk-render.ts"), "utf8");
   const makeSrc = fs.readFileSync(path.resolve("scripts/make.ts"), "utf8");
   for (const [name, src] of [["chunk-render.ts", chunkSrc], ["make.ts", makeSrc]] as const) {
-    assert.ok(src.includes('"-fps_mode", "cfr", "-r", "30"'), `${name} must lock CFR 30fps smoothness`);
-    assert.ok(src.includes('"-maxrate", "18M"'), `${name} must allow 18M crisp bitrate peak`);
+    assert.ok(src.includes('"-fps_mode", "cfr", "-r", "30"') || src.includes('"-fps_mode", "cfr", "-r", String(targetFps)'), `${name} must lock CFR 30/60fps smoothness`);
+    assert.ok(src.includes('"-maxrate", "18M"') || src.includes('const maxrate = targetFps === 60 ? "28M" : "22M"'), `${name} must allow >= 18M crisp bitrate peak`);
   }
 });
 

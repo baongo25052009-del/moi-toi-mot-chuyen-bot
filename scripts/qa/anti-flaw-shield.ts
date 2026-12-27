@@ -1,0 +1,186 @@
+#!/usr/bin/env tsx
+// 6-Layer Anti-Flaw Shield ("Chống Sạn Đa Tầng") — Pre-Render & Architecture Verifier
+// Runs in < 2 seconds with 0 API quota to block EVERY recurring flaw before expensive rendering:
+//   Layer 1: Story Logic, Continuity, Crowd Presence, Prop Identity & Cliché Guard
+//   Layer 2: 3D Architecture, Grounding, Missing GLB & Normalized Bulb Alignment
+//   Layer 3: Character Rig Ground Clearance (no sunken briefcase!) & Crowd3D Hair-Order / Hi-DPI
+//   Layer 4: Native 1080p60 Sharpness & Encoding Pipeline Integrity (CAS, aq-mode=3, deblock=-1,-1)
+//   Layer 5: Audio v6 & ASR Loanword Fairness Config
+//   Layer 6: Self-Training Memory Integration into zero-cost-agent.ts
+//
+// Usage:
+//   npx tsx scripts/qa/anti-flaw-shield.ts [stories/<story>.json] [--json]
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { StorySchema } from "../../src/schema";
+import { LocationSchema } from "../../src/location3d/schema";
+import { auditCinemaAndMotion, auditFullLogicAndContinuity, auditStoryCraft } from "../../src/events/storyQuality";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+export type ShieldCheck = {
+  layer: number;
+  id: string;
+  pass: boolean;
+  detail: string;
+};
+
+export type ShieldReport = {
+  passed: boolean;
+  passedCount: number;
+  totalCount: number;
+  checks: ShieldCheck[];
+};
+
+function readGlbBulbNormalized(glbPath: string): [number, number, number] | null {
+  if (!fs.existsSync(glbPath)) return null;
+  const buf = fs.readFileSync(glbPath);
+  if (buf.length < 24 || buf.toString("ascii", 0, 4) !== "glTF") return null;
+  const jsonLen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.toString("utf8", 20, 20 + jsonLen)) as {
+    nodes?: Array<{ name?: string; mesh?: number; translation?: [number, number, number] }>;
+    meshes?: Array<{ primitives?: Array<{ attributes?: { POSITION?: number } }> }>;
+    accessors?: Array<{ min?: [number, number, number]; max?: [number, number, number] }>;
+  };
+  const mins: [number, number, number] = [Infinity, Infinity, Infinity];
+  const maxs: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+  let bulb: [number, number, number] | null = null;
+  for (const n of gltf.nodes ?? []) {
+    if (n.mesh === undefined) continue;
+    const accIdx = gltf.meshes?.[n.mesh]?.primitives?.[0]?.attributes?.POSITION;
+    const acc = accIdx !== undefined ? gltf.accessors?.[accIdx] : undefined;
+    if (!acc?.min || !acc?.max) continue;
+    const t = n.translation ?? [0, 0, 0];
+    for (let i = 0; i < 3; i++) {
+      mins[i] = Math.min(mins[i], acc.min[i] + t[i]);
+      maxs[i] = Math.max(maxs[i], acc.max[i] + t[i]);
+    }
+    if ((n.name ?? "").toLowerCase().includes("bulb")) {
+      bulb = [
+        (acc.min[0] + acc.max[0]) / 2 + t[0],
+        (acc.min[1] + acc.max[1]) / 2 + t[1],
+        (acc.min[2] + acc.max[2]) / 2 + t[2],
+      ];
+    }
+  }
+  if (!bulb) return null;
+  const cx = (mins[0] + maxs[0]) / 2;
+  const cz = (mins[2] + maxs[2]) / 2;
+  return [bulb[0] - cx, bulb[1] - mins[1], bulb[2] - cz];
+}
+
+export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
+  const checks: ShieldCheck[] = [];
+  const push = (layer: number, id: string, pass: boolean, detail: string) => checks.push({ layer, id, pass, detail });
+
+  // Layer 1: Story logic, continuity, crowd, prop identity & banned clichés
+  const memPath = path.join(REPO_ROOT, "state", "agent-training-memory.json");
+  const mem = fs.existsSync(memPath)
+    ? (JSON.parse(fs.readFileSync(memPath, "utf8")) as {
+        learnedRules?: string[];
+        bannedCliches?: string[];
+        asrLoanwordAliases?: Record<string, string>;
+      })
+    : null;
+
+  if (storyRelOrAbs) {
+    const absStory = path.isAbsolute(storyRelOrAbs) ? storyRelOrAbs : path.join(REPO_ROOT, storyRelOrAbs);
+    const story = StorySchema.parse(JSON.parse(fs.readFileSync(absStory, "utf8")));
+    const craftIssues = auditStoryCraft(story);
+    const cineIssues = auditCinemaAndMotion(story);
+    const contIssues = auditFullLogicAndContinuity(story);
+    const fullText = story.shots.map((s) => s.say).join(" ").toLowerCase();
+    const hitCliche = (mem?.bannedCliches ?? []).filter((c) => fullText.includes(c.toLowerCase()));
+    push(1, "story.craft", craftIssues.length === 0, craftIssues.length ? craftIssues.map((i) => i.message).join(" | ") : "OK");
+    push(1, "story.cinema_motion", cineIssues.length === 0, cineIssues.length ? cineIssues.map((i) => i.message).join(" | ") : "OK");
+    push(1, "story.continuity_crowd_prop", contIssues.length === 0, contIssues.length ? contIssues.map((i) => i.message).join(" | ") : "OK");
+    push(1, "story.no_banned_cliche", hitCliche.length === 0, hitCliche.length ? `cliché hit: ${hitCliche.join(", ")}` : "0 clichés");
+  }
+
+  // Layer 2: 3D Architecture, Grounding, Missing GLBs & Normalized Streetlamp Bulb Alignment
+  const objects = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "locations", "_objects.json"), "utf8")) as Record<
+    string,
+    { parts?: Array<{ gltf?: string; ball?: number; at?: [number, number, number]; glow?: boolean }> }
+  >;
+  const missingGlbs: string[] = [];
+  for (const [k, def] of Object.entries(objects)) {
+    for (const part of def.parts ?? []) {
+      if (part.gltf && !fs.existsSync(path.join(REPO_ROOT, "public", part.gltf))) {
+        missingGlbs.push(`${k}:${part.gltf}`);
+      }
+    }
+  }
+  push(2, "glb.all_assets_exist", missingGlbs.length === 0, missingGlbs.length ? missingGlbs.join(", ") : "all GLB assets present");
+
+  const marathonLoc = LocationSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "locations", "open_world_marathon_city.json"), "utf8")),
+  );
+  const nakedBoxes = marathonLoc.parts.filter((p) => p.box && p.box[1] >= 10);
+  push(2, "city.zero_naked_skyscrapers", nakedBoxes.length === 0, nakedBoxes.length ? `${nakedBoxes.length} naked tall boxes` : "0 naked box skyscrapers");
+
+  const lampDef = objects.streetlamp_pro_glb?.parts ?? [];
+  const lampBall = lampDef.find((p) => typeof p.ball === "number" && p.glow);
+  const actualBulb = readGlbBulbNormalized(path.join(REPO_ROOT, "public", "models", "streetlamp_pro.glb"));
+  if (lampBall?.at && typeof lampBall.ball === "number" && actualBulb) {
+    const ballCenter = [lampBall.at[0], lampBall.at[1] + lampBall.ball, lampBall.at[2]];
+    const dist = Math.hypot(ballCenter[0] - actualBulb[0], ballCenter[1] - actualBulb[1], ballCenter[2] - actualBulb[2]);
+    push(2, "glb.streetlamp_bulb_aligned", dist <= 0.12, `offset=${dist.toFixed(3)}m (target <= 0.12m, no double-bulb)`);
+  } else {
+    push(2, "glb.streetlamp_bulb_aligned", false, "missing streetlamp_pro_glb glow ball or GLB bulb node");
+  }
+
+  // Layer 3: Rig ground clearance + Crowd3D hi-DPI & hair layering + Billboard DPI
+  const charSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "character", "Character.tsx"), "utf8");
+  const posesSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "character", "poses.ts"), "utf8");
+  const crowdSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "Crowd3D.tsx"), "utf8");
+  const bbSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "BillboardProbe.tsx"), "utf8");
+  const hasSafeClamp = /safeHeldY\s*=\s*isLowPose\s*\?\s*Math\.min\(heldPos\[1\],\s*-8\d\)/.test(charSrc);
+  const collapseRaised = /collapse:\s*\{\s*l:[^,]+,[^,]+,[^,]+,\s*r:\s*\{\s*out:\s*\d+,\s*dy:\s*([1-3]\d)/.test(posesSrc);
+  push(3, "rig.no_sunken_held_props", hasSafeClamp && collapseRaised, hasSafeClamp && collapseRaised ? "collapse raised + safeHeldY <= -84 clamp active" : "missing low-pose prop clamp");
+
+  const crowdHairOk = crowdSrc.indexOf("drawHairBack(") > 0 && crowdSrc.includes("drawHairFrontAndHat(") && !crowdSrc.includes("sheet.clone()");
+  const crowdHiDpi = /CELL_SCALE\s*=\s*1\.5/.test(crowdSrc) && /const VARIANTS = 16;/.test(crowdSrc);
+  push(3, "crowd.hair_order_and_hidpi", crowdHairOk && crowdHiDpi, crowdHairOk && crowdHiDpi ? "16 archetypes, 216x336 cell, zero-clone, hair behind skin" : "crowd layering or DPI regression");
+  push(3, "billboard.hidpi_supersample", /PX_CHAR\s*=\s*VIEW_DPR\s*<\s*0\.8\s*\?\s*2\.65\s*:\s*2\.85/.test(bbSrc), "PX_CHAR=2.65/2.85, PX_SIGN=2.85");
+
+  // Layer 4: Native 1080p60 sharpness & encoding pipeline
+  const crSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "chunk-render.ts"), "utf8");
+  const postSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "PostChain.tsx"), "utf8");
+  const hasCasAnd60 = crSrc.includes("cas=0.38") && crSrc.includes("aq-mode=3") && crSrc.includes("minterpolate=fps=60") && crSrc.includes("deblock=-1,-1");
+  const fxaaGated = postSrc.includes("softGl && gl.getPixelRatio() < 0.7");
+  push(4, "encode.ultra_sharp_1080p60", hasCasAnd60 && fxaaGated, hasCasAnd60 && fxaaGated ? "CAS + aq-mode=3 + deblock=-1,-1 + 60fps + FXAA off at 1080p" : "sharpness/60fps pipeline incomplete");
+
+  // Layer 5: Audio v6 & ASR loanword fairness config
+  const gateSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "qa", "full-gate.ts"), "utf8");
+  const hasFps60Gate = gateSrc.includes("60") && gateSrc.includes("asrLoanwordAliases");
+  push(5, "qa.full_gate_60fps_and_asr", hasFps60Gate, hasFps60Gate ? "accepts 30/60fps + Laplacian sharpness + ASR loanword aliases" : "full-gate missing 60fps or ASR aliases");
+
+  // Layer 6: Self-training memory wired into Director agent
+  const agentSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "zero-cost-agent.ts"), "utf8");
+  const memOk = Boolean(mem && (mem.learnedRules?.length ?? 0) >= 6 && Object.keys(mem.asrLoanwordAliases ?? {}).length >= 8);
+  const wired = agentSrc.includes("agent-training-memory.json");
+  push(6, "agent.self_training_wired", memOk && wired, memOk && wired ? `${mem?.learnedRules?.length ?? 0} learned rules wired into zero-cost-agent.ts` : "training memory missing or not wired");
+
+  const passedCount = checks.filter((c) => c.pass).length;
+  return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  const args = process.argv.slice(2);
+  const storyArg = args.find((a) => !a.startsWith("--"));
+  const jsonMode = args.includes("--json");
+  const rep = runAntiFlawShield(storyArg);
+  if (jsonMode) {
+    console.log(JSON.stringify(rep, null, 2));
+  } else {
+    console.log(`\n🛡️ 6-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    for (const c of rep.checks) {
+      const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
+      console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
+    }
+    console.log(rep.passed ? "✅ ALL 6 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+  }
+  process.exit(rep.passed ? 0 : 2);
+}

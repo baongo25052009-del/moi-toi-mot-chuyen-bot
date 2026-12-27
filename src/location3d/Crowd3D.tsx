@@ -17,8 +17,9 @@ import { STAGE_W, worldOf, type Axes } from "./stage";
 type CrowdSpec = NonNullable<Shot["crowd"]>;
 
 const FRAMES = 8;
-const CELL_W = 144;
-const CELL_H = 224;
+const CELL_SCALE = 1.5;
+const CELL_W = Math.round(144 * CELL_SCALE); // 216px wide (2.25x sharper at 1080p!)
+const CELL_H = Math.round(224 * CELL_SCALE); // 336px tall
 const VARIANTS = 16;
 
 type Archetype = {
@@ -254,8 +255,8 @@ function paintVariantFrame(g: CanvasRenderingContext2D, ox: number, oy: number, 
   const sc = a.build === "kid" ? 0.78 : a.build === "stocky" ? 1.04 : 1.0;
 
   g.save();
-  g.translate(ox + CELL_W / 2, oy + CELL_H - 18);
-  g.scale(sc, sc);
+  g.translate(ox + CELL_W / 2, oy + CELL_H - 18 * CELL_SCALE);
+  g.scale(sc * CELL_SCALE, sc * CELL_SCALE);
 
   if (isRunner) {
     const bob = Math.pow(Math.abs(Math.sin(phase)), 0.72) * 14 - (Math.cos(phase * 2) > 0.62 ? 4 : 0);

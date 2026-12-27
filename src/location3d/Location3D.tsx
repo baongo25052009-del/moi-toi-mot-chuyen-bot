@@ -52,7 +52,7 @@ export function isSoftwareWebGL(gl: THREE.WebGLRenderer): boolean {
   if (soft) lastDetectedSoftGl = true;
   return soft;
 }
-const texAniso = (want: number): number => (lastDetectedSoftGl ? Math.min(4, want) : want);
+const texAniso = (want: number): number => (lastDetectedSoftGl ? Math.min(8, want) : want);
 
 const CACHE = new Map<string, unknown>();
 const once = <T,>(key: string, make: () => T): T => {

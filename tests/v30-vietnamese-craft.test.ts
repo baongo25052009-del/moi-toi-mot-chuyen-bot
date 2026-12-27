@@ -227,10 +227,10 @@ test("v30 #4: Crisp cartoon InkPass defaults & YouTube Shorts high-clarity H.264
     ["scripts/autopilot/chunk-render.ts", chunkSrc],
   ] as const) {
     assert.ok(src.includes("crf: 12") || src.includes("preview ? 26 : 12"), `${label} must render intermediate at visually lossless CRF 12`);
-    assert.ok(src.includes('"-crf", "15"') || src.includes('"-crf", preview ? "24" : "15"'), `${label} must encode YouTube master at CRF 15`);
+    assert.ok(src.includes('"-crf", "15"') || src.includes('"-crf", preview ? "24" : "15"') || src.includes('const crf = targetFps === 60 ? "15" : "14"'), `${label} must encode YouTube master at CRF 14-15`);
     assert.ok(src.includes('"-tune", "animation"'), `${label} must use -tune animation for crisp flat-fill cartoon outlines`);
-    assert.ok(src.includes("keyint=15:min-keyint=15"), `${label} must use 0.5s closed GOP (keyint=15) for YouTube Shorts smoothness`);
-    assert.ok(src.includes("unsharp="), `${label} must apply subtle micro-sharpening to survive YouTube re-encoding`);
+    assert.ok(src.includes("keyint=15:min-keyint=15") || src.includes("keyint=${targetFps}:min-keyint=${targetFps}"), `${label} must use closed GOP for YouTube Shorts smoothness`);
+    assert.ok(src.includes("unsharp=") || src.includes("cas="), `${label} must apply sharpening (unsharp or AMD CAS) to survive YouTube re-encoding`);
     assert.ok(src.includes('"-colorspace", "bt709"'), `${label} must tag BT.709 color space`);
   }
   assert.ok(agentSrc.includes('effectiveProfile === "ultra_1080p" ? "1080p" : "720p"'), "zero-cost-agent balanced_1080p must render internally at crisp 720p (not blurry 540p)");

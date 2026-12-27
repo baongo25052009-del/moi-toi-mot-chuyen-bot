@@ -13,21 +13,22 @@ Don't swap any of these unless the user asks.
 
 | Part | What to use |
 |---|---|
-| Places and big objects | **3D**, from `locations/`. Low-poly territory, moderately detailed key objects, small details. |
-| Characters | **2D bean men** from `src/character/`. Never build a character in 3D. |
-| Narration | **edge-tts** (free, needs internet). Default voice `en-US-AndrewMultilingualNeural` at `+22%`. |
-| Sound effects | The 62 sounds in `public/sfx/`. Most are added automatically. |
-| Ambience | The 10 stereo beds in `public/ambience/`. Chosen by the location, never by hand. |
-| Music | The 6 moods in `public/music/`. |
-| Quality bar | `QUALITY_GATES.md`. The FLOOR is the level of the reference channel and must pass. The STRETCH targets sit above it and are the aim. |
+| Places and big objects | **3D + Blender 4.0.2 `.glb`**, from `locations/` and `public/models/` (18 sculpted textured models, 0 VND, no naked box skyscrapers `>= 10m`). |
+| Characters & Crowds | **2D bean men** from `src/character/` (`PX_CHAR >= 2.65`, low-pose `safeHeldY <= -84` anti-sink clamp) + **16-archetype `Crowd3D`** (`216×336` single shared texture, `drawHairBack` before skin). |
+| Narration | **VieNeu-TTS Ngọc Huyền 48kHz `+0%`** (pure untouched Vietnamese narration, Audio v6 Zero-Buzz `-14.0 LUFS`, `<= -2.0 dBTP`, `LRA >= 4.0 LU`, `0.65–0.72s` pre-twist silence drop). |
+| Output Video | **Native `1080×1920` (720p/1080p → 1080p Lanczos + AMD CAS sharpening, `aq-mode=3`, `deblock=-1,-1`, BT.709 `tv`, CFR `60 fps` scene-cut-safe `minterpolate`)**. |
+| Captions | **100% Vietnamese NFC burn-in karaoke captions** (`burnCaptions: true`, never split protected compound words). |
+| Sound effects & Ambience | 62 SFX (`public/sfx/`), 10 stereo beds (`public/ambience/`), 6 music moods (`public/music/`). |
+| Quality & Self-Training | **6-Layer Anti-Flaw Shield** (`npx tsx scripts/qa/anti-flaw-shield.ts`), `full-gate.ts` (30/60fps, bitrate floor, Whisper VI ASR w/ loanword aliases), `visual-pixel-qa.ts` (Laplacian sharpness `>= 120`), and closed-loop **`state/agent-training-memory.json`** (`scripts/autopilot/self-train.ts`). |
 
-No paid APIs and no AI-generated video.
+No paid APIs and no AI-generated video. 100% 0-VND stack.
 
-The reference shorts set the numbers (how much the picture moves, how loud the sound is). They are never a source for scenes, topics or style: our look is 2D bean men in low-poly places.
+The reference shorts (Ricks Clips, Fern, Nutshell, Zack D. Films, What If) set the measured numbers (`skills/ricksclips-style-shorts/reference/STYLE_NUMBERS.md`): how much the picture moves, CIELAB L/chroma, shadow hue, framing, and loudness. Never copy scripts, assets, or characters.
 
 ## Steps
 
-1. **Write the script** (rules below). Aim for 190 to 210 words, about 60 seconds. Keep it to 2 to 5 places.
+1. **Load self-training memory first:** check `state/agent-training-memory.json` and `presets/evolution-briefs.json` (automatically injected into `zero-cost-agent.ts`). Never repeat banned clichés or proper-name spam — use vivid roles (`tên trộm`, `viên cảnh sát`, `ông trọng tài`, `lão thợ rèn`).
+2. **Write the Vietnamese script** (`45–75s`, `195–240` words, 12–15 shots, cohesive 1–2 zone geography, exact prop continuity e.g. `vali` → `briefcase`, `shot.crowd` on every race/public scene).
 2. **List what the story needs:** every place, every object that stands in a scene, and every item someone holds.
 3. **Check what exists:** `npx tsx scripts/locations.ts --list`
 4. **Build whatever is missing** (next section). Do this before storyboarding.
