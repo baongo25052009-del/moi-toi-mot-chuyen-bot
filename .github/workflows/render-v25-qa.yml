@@ -93,6 +93,8 @@ jobs:
           if [ "$RENDER_SCALE" != "1080p" ]; then
             UPSCALE_ARG="--upscale=1080p"
           fi
+          npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write
+          npx tsx scripts/autopilot/self-heal-video.ts "$STORY_PATH" --write
           npx tsx scripts/qa/anti-flaw-shield.ts "$STORY_PATH"
           npx tsx scripts/autopilot/chunk-render.ts "$STORY_PATH" --lane=shorts --scale="$RENDER_SCALE" $UPSCALE_ARG --fps="$RENDER_FPS" --interp=mci --chunk-frames=300 --strict-board
 

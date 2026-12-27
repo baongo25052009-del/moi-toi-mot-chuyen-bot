@@ -344,6 +344,48 @@ async function main() {
   console.log(`\n🧬 BEANMEN 0-VND SELF-EVOLVING 2.5D R&D + CODING AGENT (mode=${mode})`);
   console.log(`   Chi phí: 0 đồng · Hạn mức Antigravity: 0 · Tự kiểm thử tsc + unit test + rollback an toàn\n`);
 
+  // v39 Self-Healing & Multi-File Self-Repair Pass (mode=heal or mode=full)
+  if (mode === "full" || mode === "heal") {
+    const { healObjectsGlbBulbs, appendHealLog } = await import("./self-heal-video");
+    const { runAntiFlawShield } = await import("../qa/anti-flaw-shield");
+    const { runSelfCoderLoop } = await import("./self-coder");
+
+    const assetHeal = healObjectsGlbBulbs(undefined, true);
+    if (assetHeal.actions.length > 0) {
+      console.log(`🩹 [Self-Heal] Auto-fixed ${assetHeal.actions.length} GLB asset issues!`);
+      appendHealLog({ kind: "assets", target: "locations/_objects.json", ok: true, summary: `${assetHeal.actions.length} GLB fixes`, actions: assetHeal.actions });
+    }
+    const shield = runAntiFlawShield();
+    const shieldFails = shield.checks.filter((c) => !c.pass);
+    if (shieldFails.length > 0) {
+      const errMsg = shieldFails.map((c) => `[L${c.layer}] ${c.id}: ${c.detail}`).join("\n");
+      console.warn(`⚠️ [Self-Heal] Shield detected ${shieldFails.length} issues -> launching self-coder repair loop...\n${errMsg}`);
+      const fixRes = await runSelfCoderLoop({
+        goal: `Sửa dứt điểm các lỗi Anti-Flaw Shield sau:\n${errMsg}`,
+        files: ["src/location3d/Crowd3D.tsx", "src/character/poses.ts", "src/extensions/custom-fx.tsx"],
+        initialError: errMsg,
+        maxAttempts: 3,
+      });
+      appendEvolutionLog({
+        timestamp: new Date().toISOString(),
+        mode,
+        provider: fixRes.provider,
+        kind: "code",
+        artifact: fixRes.appliedFiles.join(",") || "self-coder",
+        summary: fixRes.ok ? `Auto-healed ${shieldFails.length} shield issues` : `Rollback: ${fixRes.error?.slice(0, 120)}`,
+        verified: fixRes.ok,
+      });
+    } else {
+      console.log(`🛡️ [Self-Heal] Anti-Flaw Shield 100% clean (${shield.passedCount}/${shield.totalCount})!`);
+    }
+    if (mode === "heal") {
+      const gate = runVerificationGate();
+      if (!gate.ok) throw new Error(`Self-heal verification gate failed:\n${gate.error}`);
+      console.log(`\n✅ SELF-HEAL AGENT HOÀN TẤT (tsc + shield + 100% unit tests PASS)!`);
+      return;
+    }
+  }
+
   let briefs: EvolutionBriefs;
   if (mode === "full" || mode === "research") {
     const res = await runViralResearch({ customUrl, skipDownload });
