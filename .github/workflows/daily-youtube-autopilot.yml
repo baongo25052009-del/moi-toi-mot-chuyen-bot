@@ -267,7 +267,9 @@ jobs:
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json presets/evolution-briefs.json 2>/dev/null || true
+          for p in state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json presets/evolution-briefs.json; do
+            [ -e "$p" ] && git add "$p" || true
+          done
           shopt -s nullglob
           AUTO_STORIES=(stories/auto-*.json)
           if [ ${#AUTO_STORIES[@]} -gt 0 ]; then
