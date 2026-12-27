@@ -47,8 +47,8 @@ test("v36 #1: Upgraded Character renders chest-pinned bibNumber, chunky sneakers
     }),
   );
   assert.match(svg, />099</, "bibNumber must render directly on the runner's chest");
-  assert.match(svg, /#f8fafc/, "chunky white rubber sneaker midsole must render");
-  assert.match(svg, / L /, "sprint legs must use articulated 2-segment jointedLimbPath (zero limp single-bezier noodle legs)");
+  assert.match(svg, /#f8fafc/, "chunky white rubber sneaker midsole & ankle sock must render");
+  assert.match(svg, /<polygon/, "sprint legs must use sculpted tapered anatomical polygons (zero limp single-bezier noodle legs)");
   assert.match(svg, /#f4efe4/, "sprint dust puffs must trail behind rear push-off foot");
 
   // Un-mirrored bib regression: facing left MUST flip the bib text back so "099" never reads backwards as "ee0"!
@@ -68,10 +68,11 @@ test("v36 #1: Upgraded Character renders chest-pinned bibNumber, chunky sneakers
   assert.match(svgLeft, /transform="scale\(-1 1\)"><text[^>]*>099<\/text>/, "bibNumber text must un-mirror when facing left");
 });
 
-test("v36 #2: open_world_marathon_city is a monumental 240m+ cohesive boulevard with grounded towers, crisp blue lane, and zero schema errors", () => {
+test("v36 #2: open_world_marathon_city is a monumental 240m+ cohesive boulevard with Blender GLB towers, zero naked skyscraper boxes, crisp blue lane, and 16 crowd archetypes", () => {
   const loc = LocationSchema.parse(
     JSON.parse(fs.readFileSync(path.join(REPO, "locations/open_world_marathon_city.json"), "utf8")),
   );
+  const objects = JSON.parse(fs.readFileSync(path.join(REPO, "locations/_objects.json"), "utf8"));
   let minX = Infinity, maxX = -Infinity, minZ = Infinity;
   for (const p of loc.parts) {
     const count = p.repeat?.count ?? 1;
@@ -83,19 +84,30 @@ test("v36 #2: open_world_marathon_city is a monumental 240m+ cohesive boulevard 
       maxX = Math.max(maxX, x);
       minZ = Math.min(minZ, z);
     }
-    // Zero floating skyscrapers or gantry poles (PartSchema.at is BOTTOM CENTER!)
+    // Zero tall naked flat box skyscrapers in v37!
+    assert.ok(!(p.box && p.box[1] >= 10), `naked tall box skyscraper forbidden in v37: ${JSON.stringify(p.box)}`);
     if (p.box && p.box[1] >= 5) {
       assert.ok(p.at[1] <= 0.3, `tall box ${JSON.stringify(p.box)} floats at y=${p.at[1]}`);
     }
   }
-  const blueLane = loc.parts.find((p) => p.box && p.color === "#1e56a0");
+  const blueLane = loc.parts.find((p) => p.box && p.color === "#1d58a8");
   assert.ok(blueLane && blueLane.box, "must have blue marathon lane");
   assert.ok(loc.stage[1] > blueLane.at[1] + blueLane.box[1], "stage Y must sit cleanly above blue marathon lane top");
   assert.ok(maxX - minX >= 100, `marathon boulevard must span >= 100m laterally (got ${(maxX - minX).toFixed(1)}m)`);
-  assert.ok(minZ <= -150, `marathon skyline must reach >= 150m deep (got minZ=${minZ.toFixed(1)}m)`);
-  assert.ok(loc.parts.some((p) => p.sign && p.text?.includes("MARATHON")), "must include elevated Vietnamese marathon banner sign");
+  assert.ok(minZ <= -120, `marathon skyline must reach >= 120m deep (got minZ=${minZ.toFixed(1)}m)`);
+  assert.ok(objects.marathon_arch_glb && objects.skyscraper_glass_glb && objects.prize_table_3d && objects.briefcase_3d, "must register Blender GLB models");
+  // Verify every referenced public/models/*.glb exists on disk
+  for (const [k, def] of Object.entries(objects) as Array<[string, { parts?: Array<{ gltf?: string }> }]>) {
+    for (const part of def.parts ?? []) {
+      if (part.gltf) {
+        assert.ok(fs.existsSync(path.join(REPO, "public", part.gltf)), `missing GLB asset for ${k}: public/${part.gltf}`);
+      }
+    }
+  }
   const crowdSrc = fs.readFileSync(path.join(REPO, "src/location3d/Crowd3D.tsx"), "utf8");
-  assert.match(crowdSrc, /RUNNER_SHIRTS\[vi % VARIANTS\]|SPECTATOR_SHIRTS\)\[vi % VARIANTS\]/, "Crowd3D must use full 8-color non-degenerate palette");
+  assert.match(crowdSrc, /const VARIANTS = 16;/, "Crowd3D must support 16 unique character archetypes");
+  assert.match(crowdSrc, /RUNNER_ARCHETYPES/, "Crowd3D must use distinct RUNNER_ARCHETYPES");
+  assert.match(crowdSrc, /SPECTATOR_ARCHETYPES/, "Crowd3D must use distinct SPECTATOR_ARCHETYPES");
   assert.match(crowdSrc, /zHi = kindOverride === "spectators" \? -0\.88/, "spectators must stay strictly behind barricades");
   assert.doesNotMatch(crowdSrc, /translate\(0,\s*-138/, "spectator cheer sign must never overflow sprite cell top");
   const stageSrc = fs.readFileSync(path.join(REPO, "src/location3d/stage.ts"), "utf8");

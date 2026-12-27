@@ -230,11 +230,11 @@ export function estimateActorHandWorld(
     lx = 0.46 * dir * scale;
     ly = 1.08 * scale;
   } else if (pose === "handOver") {
-    lx = 0.44 * dir * scale;
-    ly = 0.80 * scale;
+    lx = 0.42 * dir * scale;
+    ly = isHeavyCarry ? 0.36 * scale : 0.78 * scale;
   } else if (pose === "receiveItem") {
-    lx = 0.36 * dir * scale;
-    ly = 0.72 * scale;
+    lx = 0.34 * dir * scale;
+    ly = isHeavyCarry ? 0.34 * scale : 0.70 * scale;
   } else if (pose === "hold" && !isHeavyCarry) {
     // Character "hold" pose cups hands in front of chest/waist (-148 SVG units = 0.69m) — keep prop right inside hands!
     lx = 0.18 * dir * scale;
@@ -243,9 +243,9 @@ export function estimateActorHandWorld(
     lx = 0.44 * dir * scale;
     ly = 1.04 * scale;
   } else if (isHeavyCarry) {
-    // Carry heavy briefcases/suitcases cleanly low at arm's length by the side — NEVER over the face!
-    lx = 0.44 * dir * scale;
-    ly = 0.44 * scale;
+    // Carry heavy briefcases/suitcases cleanly low by the top handle at arm's length — NEVER floating over the face!
+    lx = 0.40 * dir * scale;
+    ly = 0.30 * scale;
   }
   const natural: V3 = [
     foot[0] + axes.right[0] * lx + axes.back[0] * 0.04,
@@ -611,7 +611,18 @@ export function evaluateShotEvents(
       const moveDx = standX - act.x;
       const moveDz = standZ - act.z;
       const detourZ = needsStep ? computeWalkDetourZ(act.x, act.z, standX, standZ, gatherWalkObstacles(ev.actor, propIdx)) : 0;
-      const propGround = propAnchorWorld(axes, p, { x: p.x, z: p.z, liftPx: p.y ?? 0, rotYDeg: camTurnDeg + p.rotate }, "center", ps.renderState);
+      const hostTable = shot.props.find(
+        (sp) =>
+          sp !== p &&
+          ["table", "prize_table_3d", "dining_table", "desk", "counter", "bar_counter", "water_station"].includes(sp.type) &&
+          Math.abs(sp.x - p.x) <= 0.36 * (sp.scale ?? 1) &&
+          Math.abs(sp.z - p.z) <= 0.22 * (sp.scale ?? 1),
+      );
+      const tableTopM = hostTable
+        ? (hostTable.type === "table" || hostTable.type === "prize_table_3d" ? 0.80 : hostTable.type === "counter" || hostTable.type === "bar_counter" ? 1.04 : 0.78) * (hostTable.scale ?? 1)
+        : 0;
+      const baseLiftPx = (p.y ?? 0) > 0 ? p.y! : tableTopM * METRE;
+      const propGround = propAnchorWorld(axes, p, { x: p.x, z: p.z, liftPx: baseLiftPx, rotYDeg: camTurnDeg + p.rotate }, "center", ps.renderState);
       if (frame >= prepF) {
         if (needsStep) {
           act.d.dx += moveDx * prepU;
@@ -1060,9 +1071,11 @@ export function evaluateShotEvents(
       } else {
         const gFoot = worldOf(axes, act.x, act.z, act.liftPx / METRE);
         const rFoot = worldOf(axes, recv.x, recv.z, recv.liftPx / METRE);
+        const propType = shot.props[propIdx]?.type;
+        const isHeavy = propType === "briefcase_3d" || propType === "suitcase";
         const midPoint: V3 = [
           (gFoot[0] + rFoot[0]) * 0.5 + axes.back[0] * 0.04,
-          Math.min(gFoot[1], rFoot[1]) + 0.84 * Math.min(act.base.scale, recv.base.scale),
+          Math.min(gFoot[1], rFoot[1]) + (isHeavy ? 0.38 : 0.84) * Math.min(act.base.scale, recv.base.scale),
           (gFoot[2] + rFoot[2]) * 0.5 + axes.back[2] * 0.04,
         ];
         act.d.facing = recv.x >= act.x ? "right" : "left";
@@ -1091,9 +1104,9 @@ export function evaluateShotEvents(
           act.d.handWeight = pullBack * 0.65;
           const rDir = recv.d.facing === "left" ? -1 : 1;
           const recvHold: V3 = [
-            rFoot[0] + axes.right[0] * (0.36 * rDir * recv.base.scale) + axes.back[0] * 0.04,
-            rFoot[1] + 0.74 * recv.base.scale,
-            rFoot[2] + axes.right[2] * (0.36 * rDir * recv.base.scale) + axes.back[2] * 0.04,
+            rFoot[0] + axes.right[0] * ((isHeavy ? 0.38 : 0.36) * rDir * recv.base.scale) + axes.back[0] * 0.04,
+            rFoot[1] + (isHeavy ? 0.32 : 0.74) * recv.base.scale,
+            rFoot[2] + axes.right[2] * ((isHeavy ? 0.38 : 0.36) * rDir * recv.base.scale) + axes.back[2] * 0.04,
           ];
           recv.d.poseOverride = "receiveItem";
           recv.d.poseAgeFrames = frame - contF;

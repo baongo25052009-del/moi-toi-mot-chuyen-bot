@@ -1922,7 +1922,11 @@ export const projector = (view: View, cw = W, ch = H) => {
   };
 };
 
-const ALIAS: Record<string, string> = { pinetree: "pine" };
+const ALIAS: Record<string, string> = {
+  pinetree: "pine",
+  table: "prize_table_3d",
+  trophy: "trophy_3d",
+};
 
 /** The 3D object for a story prop, if the library has one. Labels and glow need the 2D drawing, when there is one. */
 export const object3dFor = (type: string, objects: Objects, plain: boolean) => {

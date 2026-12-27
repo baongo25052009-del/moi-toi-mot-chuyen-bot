@@ -38465,62 +38465,21 @@
     ]
   },
   "briefcase_3d": {
-    "main": "#94a3b8",
+    "main": "#cbd5e1",
     "parts": [
       {
-        "box": [
+        "gltf": "models/briefcase_silver.glb",
+        "bounds": [
           0.56,
-          0.38,
-          0.16
-        ],
-        "at": [
-          0,
-          0.19,
-          0
-        ],
-        "color": "main",
-        "pattern": "metal",
-        "round": 0.03
-      },
-      {
-        "box": [
-          0.18,
-          0.05,
-          0.05
-        ],
-        "at": [
-          0,
-          0.41,
-          0
-        ],
-        "color": "#1e293b",
-        "round": 0.015
-      },
-      {
-        "box": [
-          0.07,
-          0.05,
+          0.44,
           0.18
         ],
         "at": [
-          -0.16,
-          0.34,
+          0,
+          0,
           0
         ],
-        "color": "#facc15"
-      },
-      {
-        "box": [
-          0.07,
-          0.05,
-          0.18
-        ],
-        "at": [
-          0.16,
-          0.34,
-          0
-        ],
-        "color": "#facc15"
+        "shadow": true
       }
     ]
   },
@@ -41318,6 +41277,339 @@
           4
         ],
         "color": "#fef9c3"
+      }
+    ]
+  },
+  "prize_table_3d": {
+    "main": "#b91c1c",
+    "parts": [
+      {
+        "gltf": "models/prize_table.glb",
+        "bounds": [
+          1.84,
+          0.8,
+          0.94
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "trophy_3d": {
+    "main": "#facc15",
+    "parts": [
+      {
+        "gltf": "models/trophy_gold.glb",
+        "bounds": [
+          0.42,
+          0.52,
+          0.24
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "marathon_arch_glb": {
+    "main": "#dc2626",
+    "parts": [
+      {
+        "gltf": "models/marathon_arch.glb",
+        "bounds": [
+          10.4,
+          6.5,
+          1.8
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "grandstand_glb": {
+    "main": "#dc2626",
+    "parts": [
+      {
+        "gltf": "models/grandstand_pro.glb",
+        "bounds": [
+          11.4,
+          5.4,
+          5.0
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "barricade_glb": {
+    "main": "#ea580c",
+    "parts": [
+      {
+        "gltf": "models/barricade_pro.glb",
+        "bounds": [
+          2.9,
+          1.05,
+          0.56
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "police_cruiser_glb": {
+    "main": "#1d4ed8",
+    "parts": [
+      {
+        "gltf": "models/police_cruiser.glb",
+        "bounds": [
+          4.6,
+          1.72,
+          1.96
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "tree_stylized_glb": {
+    "main": "#2f855a",
+    "parts": [
+      {
+        "gltf": "models/tree_stylized.glb",
+        "bounds": [
+          4.0,
+          5.8,
+          4.0
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "shophouse_vn_glb": {
+    "main": "#e6cc9e",
+    "parts": [
+      {
+        "gltf": "models/shophouse_vn.glb",
+        "bounds": [
+          5.6,
+          8.8,
+          5.6
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "water_station_glb": {
+    "main": "#2563eb",
+    "parts": [
+      {
+        "gltf": "models/water_station.glb",
+        "bounds": [
+          3.5,
+          3.1,
+          2.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "streetlamp_pro_glb": {
+    "main": "#1f3a34",
+    "parts": [
+      {
+        "gltf": "models/streetlamp_pro.glb",
+        "bounds": [
+          1.4,
+          5.8,
+          1.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      },
+      {
+        "ball": 0.17,
+        "at": [
+          0,
+          4.97,
+          0.96
+        ],
+        "color": "#fff2b2",
+        "glow": true
+      }
+    ]
+  },
+  "skyscraper_glass_glb": {
+    "main": "#4a6fa5",
+    "parts": [
+      {
+        "gltf": "models/skyscraper_glass.glb",
+        "bounds": [
+          19.8,
+          58.6,
+          17.8
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "skyscraper_apt_glb": {
+    "main": "#e2ceb2",
+    "parts": [
+      {
+        "gltf": "models/skyscraper_apt.glb",
+        "bounds": [
+          18.6,
+          42.8,
+          15.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "skyscraper_spire_glb": {
+    "main": "#2e446c",
+    "parts": [
+      {
+        "gltf": "models/skyscraper_spire.glb",
+        "bounds": [
+          22.2,
+          84.0,
+          20.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "shophouse_cafe_glb": {
+    "main": "#f2c95c",
+    "parts": [
+      {
+        "gltf": "models/shophouse_cafe.glb",
+        "bounds": [
+          5.6,
+          9.0,
+          5.6
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "shophouse_pho_glb": {
+    "main": "#b8e3d1",
+    "parts": [
+      {
+        "gltf": "models/shophouse_pho.glb",
+        "bounds": [
+          5.6,
+          8.8,
+          5.6
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "planter_bush_glb": {
+    "main": "#2f855a",
+    "parts": [
+      {
+        "gltf": "models/planter_bush.glb",
+        "bounds": [
+          2.8,
+          1.35,
+          1.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
+      }
+    ]
+  },
+  "pole_banner_glb": {
+    "main": "#1d4ed8",
+    "parts": [
+      {
+        "gltf": "models/pole_banner.glb",
+        "bounds": [
+          1.2,
+          4.4,
+          0.2
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "shadow": true
       }
     ]
   }

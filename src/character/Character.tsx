@@ -670,36 +670,85 @@ export const Character: React.FC<CharacterProps> = (p) => {
     );
   };
 
-  // ---------------- v36 Articulated Athletic Capsule Legs + Chunky Running Sneakers ----------------
+  // ---------------- v37 Tapered Athletic Running Legs + Shorts Cuffs + White Socks + Smear Arcs ----------------
   const shoeAngleL = p.customLegs?.shoeAngleL ?? lfObj.shoePitch;
   const shoeAngleR = p.customLegs?.shoeAngleR ?? rfObj.shoePitch;
   const legStrokeW = isSprint ? 11.2 : walking > 0.1 ? 9.6 : 8.4;
   const sneakerAccent = ch.accentColor ?? (ch.outfit === "policeVn" ? "#1e3a8a" : ch.color);
+  const segPoly = (ax: number, ay: number, bx: number, by: number, wa: number, wb: number): string => {
+    const dx = bx - ax, dy = by - ay;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    return `${(ax + nx * wa).toFixed(1)},${(ay + ny * wa).toFixed(1)} ${(bx + nx * wb).toFixed(1)},${(by + ny * wb).toFixed(1)} ${(bx - nx * wb).toFixed(1)},${(by - ny * wb).toFixed(1)} ${(ax - nx * wa).toFixed(1)},${(ay - ny * wa).toFixed(1)}`;
+  };
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
-    const legCol = darker ? "#16121e" : "#251d30";
+    const legCol = darker ? "#191423" : "#2b2238";
+    const hiCol = darker ? "#261f34" : "#3f3352";
     const dir = look > 0 ? 1 : side;
     const fx = legData.foot[0];
     const fy = legData.foot[1] - 4.0;
-    const upperCol = darker ? shade(sneakerAccent, -0.35) : shade(sneakerAccent, -0.05);
+    const hx = side * (b.bw * 0.22);
+    const hy = hipY;
+    const kx = legData.knee[0];
+    const ky = legData.knee[1];
+    const ax = legData.ankle[0];
+    const ay = legData.ankle[1];
+    const upperCol = darker ? shade(sneakerAccent, -0.32) : shade(sneakerAccent, -0.02);
     const soleCol = darker ? "#cbd5e1" : "#f8fafc";
-    const shoeScale = isSprint ? 1.32 : walking > 0.1 ? 1.22 : 1.15;
+    const shoeScale = isSprint ? 1.38 : walking > 0.1 ? 1.24 : 1.15;
+    const activeRun = walking > 0.1 || isSprint;
+    const thighPts = segPoly(hx, hy, kx, ky, isSprint ? 12.2 : 10.5, isSprint ? 8.6 : 7.6);
+    const shinPts = segPoly(kx, ky, ax, ay, isSprint ? 8.4 : 7.4, isSprint ? 5.6 : 5.2);
+    const sockTopX = lerp(kx, ax, 0.72);
+    const sockTopY = lerp(ky, ay, 0.72);
+    const sockPts = segPoly(sockTopX, sockTopY, ax, ay, 6.2, 5.8);
+    const shortEndX = lerp(hx, kx, 0.42);
+    const shortEndY = lerp(hy, ky, 0.42);
+    const shortPts = segPoly(hx, hy - 2, shortEndX, shortEndY, isSprint ? 14.5 : 13.0, isSprint ? 12.6 : 11.4);
+    const shortCol = darker ? shade(ch.color, -0.45) : "#1e293b";
     return (
       <g>
-        {/* Crisp articulated 2-segment thigh -> bent knee -> shin (zero limp spaghetti curves!) */}
-        <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Chunky stylized running sneaker planted flush on y=0 during contact & pitched on toe-off/recovery */}
+        {activeRun ? (
+          <g>
+            {/* Dynamic sprint smear arc behind fast-recovering airborne shoe */}
+            {isSprint && fy < -12 && (
+              <path
+                d={`M ${(fx - 46).toFixed(1)} ${(fy - 6).toFixed(1)} Q ${(fx - 20).toFixed(1)} ${(fy + 10).toFixed(1)} ${(fx + 2).toFixed(1)} ${(fy - 2).toFixed(1)}`}
+                stroke={darker ? "rgba(255,255,255,0.28)" : "rgba(255,252,235,0.48)"}
+                strokeWidth={7}
+                fill="none"
+                strokeLinecap="round"
+              />
+            )}
+            {/* Outer ink silhouette for cohesive tapered athletic thigh -> knee -> calf */}
+            <polygon points={thighPts} fill={legCol} stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
+            <polygon points={shinPts} fill={legCol} stroke={INK} strokeWidth={4.0} strokeLinejoin="round" />
+            <circle cx={kx} cy={ky} r={isSprint ? 8.6 : 7.6} fill={legCol} stroke={INK} strokeWidth={3.6} />
+            {/* Subtle knee highlight separating front/back leg */}
+            {!darker && <circle cx={kx + 2.2} cy={ky - 1.5} r={3.2} fill={hiCol} opacity={0.85} />}
+            {/* Running shorts cuff seamlessly bridging torso to swinging thigh */}
+            <polygon points={shortPts} fill={shortCol} stroke={INK} strokeWidth={3.8} strokeLinejoin="round" />
+            {/* Crisp white athletic ankle sock */}
+            <polygon points={sockPts} fill={darker ? "#cbd5e1" : "#f8fafc"} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
+          </g>
+        ) : (
+          <g>
+            <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        )}
+        {/* Chunky stylized running sneaker with contrast heel tab & bright midsole */}
         <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
           <path
-            d="M -9 -10 L 6 -10 Q 17 -10 21 -2 L 21 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
+            d="M -9 -10 L 6 -10 Q 17 -10 22 -2 L 22 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
             fill={upperCol}
             stroke={INK}
-            strokeWidth={3.6}
+            strokeWidth={3.5}
             strokeLinejoin="round"
           />
-          <rect x={-11} y={-1} width={33} height={6.2} rx={3} fill={soleCol} stroke={INK} strokeWidth={2.8} />
-          {/* Crisp sneaker side stripe */}
-          <path d="M -3 -5 L 8 -3" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" opacity={0.85} />
+          <rect x={-12} y={-8} width={6.5} height={7} rx={2} fill={darker ? "#94a3b8" : "#facc15"} stroke={INK} strokeWidth={1.8} />
+          <rect x={-11} y={-1} width={34} height={6.5} rx={3.2} fill={soleCol} stroke={INK} strokeWidth={2.8} />
+          <path d="M -2 -5.5 L 10 -3" stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.9} />
         </g>
       </g>
     );
@@ -955,11 +1004,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
       )}
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
         {showSprintDust && (
-          <g opacity={(1 - puffPhase) * 0.65}>
-            <circle cx={-48 - puffPhase * 42} cy={-8 - puffPhase * 12} r={9 + puffPhase * 11} fill="#f4efe4" />
-            <circle cx={-68 - puffPhase * 52} cy={-5 - puffPhase * 18} r={6 + puffPhase * 8} fill="#ece4d4" />
-            <line x1={-34 - puffPhase * 24} y1={-46} x2={-78 - puffPhase * 30} y2={-46} stroke="#fffdf7" strokeWidth={2.8} strokeLinecap="round" opacity={0.55} />
-            <line x1={-42 - puffPhase * 28} y1={-28} x2={-90 - puffPhase * 26} y2={-28} stroke="#fffdf7" strokeWidth={2.2} strokeLinecap="round" opacity={0.42} />
+          <g opacity={(1 - puffPhase) * 0.72}>
+            <circle cx={-48 - puffPhase * 42} cy={-8 - puffPhase * 12} r={10 + puffPhase * 12} fill="#f4efe4" />
+            <circle cx={-68 - puffPhase * 52} cy={-5 - puffPhase * 18} r={7 + puffPhase * 9} fill="#ece4d4" />
+            <circle cx={-38 - puffPhase * 28} cy={-16 - puffPhase * 22} r={5 + puffPhase * 6} fill="#fffdf7" opacity={0.7} />
+            <line x1={-34 - puffPhase * 24} y1={-56} x2={-86 - puffPhase * 34} y2={-56} stroke="#fffdf7" strokeWidth={3.2} strokeLinecap="round" opacity={0.62} />
+            <line x1={-42 - puffPhase * 28} y1={-32} x2={-98 - puffPhase * 28} y2={-32} stroke="#fffdf7" strokeWidth={2.4} strokeLinecap="round" opacity={0.48} />
           </g>
         )}
         {drawLeg(lLeg, shoeAngleL, -1, true)}
@@ -973,14 +1023,25 @@ export const Character: React.FC<CharacterProps> = (p) => {
           {body}
           {neck}
           {head}
+          {isSprint && (p.expression === "terrified" || p.expression === "worried" || p.expression === "determined" || p.expression === "furious") && (
+            <g opacity={0.9}>
+              <ellipse cx={headShiftX - 54 - puffPhase * 20} cy={headY - 8 + puffPhase * 16} rx={4.5} ry={7.2} transform={`rotate(-28 ${headShiftX - 54 - puffPhase * 20} ${headY - 8 + puffPhase * 16})`} fill="#38bdf8" stroke={INK} strokeWidth={1.8} />
+              <ellipse cx={headShiftX - 66 - puffPhase * 26} cy={headY + 12 + puffPhase * 12} rx={3.4} ry={5.4} transform={`rotate(-24 ${headShiftX - 66 - puffPhase * 26} ${headY + 12 + puffPhase * 12})`} fill="#7dd3fc" stroke={INK} strokeWidth={1.5} />
+            </g>
+          )}
           {drawClothedArm(rs, rh, pd.r.bend, 1, handShapeR, p.customArms?.elbowBendR)}
         </g>
       </g>
-      {p.held && (
-        <g transform={`translate(${heldPos[0] * mirror} ${heldPos[1]}) rotate(${p.heldAngle ?? (tilt + (p.pose === "hammer" ? hammerSwing * 50 : 0)) * mirror})`}>
-          {p.held}
-        </g>
-      )}
+      {p.held && (() => {
+        const isLowPose = !lieRot && !actionRot && (p.pose === "collapse" || p.pose === "beg" || p.pose === "crouchPick" || p.pose === "examineFloor" || p.pose === "crawl");
+        const safeHeldY = isLowPose ? Math.min(heldPos[1], -84) : heldPos[1];
+        const safeRot = p.heldAngle ?? (isLowPose ? 0 : (tilt + (p.pose === "hammer" ? hammerSwing * 50 : 0)) * mirror);
+        return (
+          <g transform={`translate(${heldPos[0] * mirror} ${safeHeldY}) rotate(${safeRot})`}>
+            {p.held}
+          </g>
+        );
+      })()}
     </g>
   );
 };

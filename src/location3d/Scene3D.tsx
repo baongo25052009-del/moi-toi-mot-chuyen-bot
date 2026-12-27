@@ -90,12 +90,14 @@ export const Scene3D: React.FC<{
 
   // ------------------------------------------------ props: 3D object if available, otherwise 3D billboard (never dropped!)
   const SURFACE_HEIGHT_M: Record<string, number> = {
-    table: 0.78,
+    table: 0.80,
+    prize_table_3d: 0.80,
     dining_table: 0.78,
     desk: 0.78,
     counter: 1.04,
     bar_counter: 1.04,
     pedestal: 1.05,
+    water_station: 0.78,
     coffee_table: 0.46,
     bench: 0.46,
     crate: 0.62,

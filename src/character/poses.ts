@@ -181,7 +181,7 @@ export const POSE_DEFS: Record<Pose, PoseDef> = {
     tilt: 0, drop: 54, headTilt: 0,
   },
   collapse: {
-    l: { out: 22, dy: 82, bend: 16 }, r: { out: 22, dy: 82, bend: 16 },
+    l: { out: 22, dy: 82, bend: 16 }, r: { out: 24, dy: 28, bend: 18 },
     ll: { out: 12, lift: 0, bend: 24 }, rl: { out: 12, lift: 0, bend: 24 },
     tilt: 18, drop: 66, headTilt: 24,
   },

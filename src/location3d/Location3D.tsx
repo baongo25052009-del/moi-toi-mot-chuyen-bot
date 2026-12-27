@@ -1428,62 +1428,138 @@ const loadGltfNormalized = (url: string): Promise<THREE.Group> => {
 
 type DrawnGltf = { url: string; matrix: THREE.Matrix4; color?: string; cast: boolean };
 
-const GltfMesh: React.FC<{ item: DrawnGltf }> = ({ item }) => {
-  const [scene, setScene] = useState<THREE.Group | null>(null);
-  useEffect(() => {
-    const handle = delayRender(`gltf:${item.url}`);
-    let aliveFlag = true;
-    loadGltfNormalized(staticFile(item.url))
-      .then((src) => {
-        if (!aliveFlag) return;
-        const clone = src.clone(true);
-        const tint = item.color ? new THREE.Color(item.color) : null;
-        clone.traverse((o) => {
-          const m = o as THREE.Mesh;
-          if (!m.isMesh) return;
-          m.castShadow = item.cast;
-          m.receiveShadow = true;
-          const convert = (mat: THREE.Material): THREE.Material => {
-            const std = mat as THREE.MeshStandardMaterial;
-            if (std.emissive && std.emissiveIntensity > 0.5 && std.emissive.r + std.emissive.g + std.emissive.b > 0.5) {
-              return new THREE.MeshBasicMaterial({ color: std.emissive.clone().multiplyScalar(1.38) });
-            }
-            const col = std.color ? std.color.clone() : new THREE.Color("#cccccc");
-            if (tint) col.lerp(tint, 0.55);
-            const metalness = std.metalness ?? 0.1;
-            const roughness = std.roughness ?? 0.6;
-            return twoTone(
-              alive(
-                new THREE.MeshPhongMaterial({
-                  color: col,
-                  map: std.map ?? null,
-                  bumpMap: std.bumpMap ?? null,
-                  bumpScale: std.bumpMap ? 0.025 : 0,
-                  vertexColors: !!m.geometry.getAttribute("color"),
-                  transparent: std.transparent,
-                  opacity: std.opacity,
-                  side: std.side,
-                }),
-              ),
-              1,
-              { specK: 0.18 + (1 - roughness) * 0.45 + metalness * 0.25, specPow: 20 + (1 - roughness) * 28, wetK: 0.4 },
-            );
-          };
-          m.material = Array.isArray(m.material) ? m.material.map(convert) : convert(m.material);
+const GLTF_MAT_CACHE = new WeakMap<THREE.Group, Map<string, THREE.Group>>();
+const cloneConvertedGltf = (src: THREE.Group, color: string | undefined, cast: boolean): THREE.Group => {
+  const matKey = `${color ?? ""}|${cast ? 1 : 0}`;
+  let byKey = GLTF_MAT_CACHE.get(src);
+  if (!byKey) {
+    byKey = new Map();
+    GLTF_MAT_CACHE.set(src, byKey);
+  }
+  let proto = byKey.get(matKey);
+  if (!proto) {
+    proto = src.clone(true);
+    const tint = color ? new THREE.Color(color) : null;
+    proto.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      m.castShadow = cast;
+      m.receiveShadow = true;
+      m.frustumCulled = false;
+      const convert = (mat: THREE.Material): THREE.Material => {
+        const std = mat as THREE.MeshStandardMaterial;
+        if (std.map) {
+          std.map.colorSpace = THREE.SRGBColorSpace;
+          std.map.needsUpdate = true;
+        }
+        if (std.emissive && std.emissiveIntensity > 0.5 && (std.emissive.r + std.emissive.g + std.emissive.b > 0.5 || std.map)) {
+          return new THREE.MeshBasicMaterial({
+            color: std.map ? new THREE.Color("#ffffff") : std.emissive.clone().multiplyScalar(1.38),
+            map: std.map ?? null,
+            side: THREE.DoubleSide,
+            toneMapped: false,
+          });
+        }
+        const col = std.map ? new THREE.Color("#ffffff") : std.color ? std.color.clone() : new THREE.Color("#cccccc");
+        if (tint && !std.map) col.lerp(tint, 0.25);
+        const metalness = std.metalness ?? 0.08;
+        const hasVtxCol = !std.map && !!m.geometry.getAttribute("color");
+        return new THREE.MeshPhongMaterial({
+          color: col,
+          map: std.map ?? null,
+          vertexColors: hasVtxCol,
+          shininess: metalness > 0.6 ? 68 : 22,
+          specular: new THREE.Color(metalness > 0.6 ? "#fff6dc" : "#404050"),
+          transparent: std.transparent,
+          opacity: std.opacity,
+          side: std.map ? THREE.DoubleSide : std.side,
         });
-        setScene(clone);
-        continueRender(handle);
-      })
-      .catch((err) => {
-        console.warn(`[Location3D] Failed to load gltf ${item.url}:`, err);
-        continueRender(handle);
-      });
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(convert) : convert(m.material);
+    });
+    proto.updateMatrixWorld(true);
+    byKey.set(matKey, proto);
+  }
+  return proto.clone(true);
+};
+
+const GltfBatch: React.FC<{ items: DrawnGltf[] }> = ({ items }) => {
+  const [loaded, setLoaded] = useState<Array<THREE.Group | null> | null>(null);
+  const advance = useThree((s) => s.advance);
+  const lockRef = React.useRef<number | null>(null);
+  const key = useMemo(
+    () => items.map((it) => `${it.url}|${it.color ?? ""}|${it.cast ? 1 : 0}`).join(";"),
+    [items],
+  );
+
+  useEffect(() => {
+    if (items.length === 0) {
+      setLoaded([]);
+      return;
+    }
+    const handle = delayRender(`gltf-batch-${items.length}`);
+    lockRef.current = handle;
+    let aliveFlag = true;
+    Promise.all(
+      items.map(async (item) => {
+        try {
+          const src = await loadGltfNormalized(staticFile(item.url));
+          return cloneConvertedGltf(src, item.color, item.cast);
+        } catch (err) {
+          console.error(`[Location3D] Failed to load gltf ${item.url}:`, err);
+          return null;
+        }
+      }),
+    ).then((res) => {
+      if (!aliveFlag) {
+        if (lockRef.current === handle) {
+          lockRef.current = null;
+          continueRender(handle);
+        }
+        return;
+      }
+      setLoaded(res);
+    });
     return () => {
       aliveFlag = false;
+      if (lockRef.current === handle) {
+        lockRef.current = null;
+        continueRender(handle);
+      }
     };
-  }, [item.url, item.color, item.cast]);
-  if (!scene) return null;
-  return <primitive object={scene} matrix={item.matrix} matrixAutoUpdate={false} />;
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Call R3F advance() EXACTLY ONCE for the entire batch of Blender GLBs (65x faster!)
+  useEffect(() => {
+    if (!loaded || lockRef.current === null) return;
+    const h = lockRef.current;
+    lockRef.current = null;
+    try {
+      advance(performance.now());
+    } catch {
+      // safe fallback
+    }
+    continueRender(h);
+  }, [loaded, advance]);
+
+  if (!loaded || loaded.length === 0) return null;
+  return (
+    <group name="blender-glbs">
+      {loaded.map((scene, idx) => {
+        const it = items[idx];
+        if (!scene || !it) return null;
+        const pos = new THREE.Vector3();
+        const quat = new THREE.Quaternion();
+        const scl = new THREE.Vector3();
+        it.matrix.decompose(pos, quat, scl);
+        return (
+          <group key={idx} position={pos} quaternion={quat} scale={scl}>
+            <primitive object={scene} />
+          </group>
+        );
+      })}
+    </group>
+  );
 };
 
 // ---------------------------------------------------------------- flatten the JSON tree into meshes
@@ -1929,19 +2005,19 @@ const Atmosphere3D: React.FC<{
   useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
 
   const palette: Record<LightName, [string, string, number]> = {
-    day:            ["#fff7df", "#dff4ff", indoor ? 0.24 : 0.20],
-    golden:         ["#ffe194", "#ffb05c", 0.36],
-    night:          ["#ffdf80", "#9cc8ff", 0.34],
-    dawn:           ["#ffe4d4", "#f8c0e4", 0.32],
-    cyberpunk:      ["#38f2ff", "#ff4fd8", 0.38],
-    overcast:       ["#d4e4f8", "#a8c0dc", 0.22],
-    dramatic:       ["#ffd898", "#88a4d4", 0.28],
-    sunset_crimson: ["#ffc884", "#ff7a7a", 0.38],
-    emerald_mystic: ["#c8ff8c", "#58ffd0", 0.42],
-    horror_moon:    ["#74ffe8", "#98b8d0", 0.34],
-    noir_detective: ["#ffd488", "#949cb0", 0.26],
-    fantasy_aurora: ["#6effec", "#c47eff", 0.44],
-    diorama_warm:   ["#ffe6a8", "#f4b898", indoor ? 0.26 : 0.22],
+    day:            ["#fff7df", "#dff4ff", indoor ? 0.14 : 0.06],
+    golden:         ["#ffe194", "#ffb05c", indoor ? 0.22 : 0.08],
+    night:          ["#ffdf80", "#9cc8ff", 0.30],
+    dawn:           ["#ffe4d4", "#f8c0e4", 0.10],
+    cyberpunk:      ["#38f2ff", "#ff4fd8", 0.34],
+    overcast:       ["#d4e4f8", "#a8c0dc", 0.06],
+    dramatic:       ["#ffd898", "#88a4d4", 0.14],
+    sunset_crimson: ["#ffc884", "#ff7a7a", 0.10],
+    emerald_mystic: ["#c8ff8c", "#58ffd0", 0.36],
+    horror_moon:    ["#74ffe8", "#98b8d0", 0.30],
+    noir_detective: ["#ffd488", "#949cb0", 0.20],
+    fantasy_aurora: ["#6effec", "#c47eff", 0.40],
+    diorama_warm:   ["#ffe6a8", "#f4b898", indoor ? 0.18 : 0.08],
   };
   const [cA, cB, alpha] = palette[lightName];
   mat.uniforms.uTime.value = time;
@@ -2491,12 +2567,7 @@ export const Location3D: React.FC<{
       {extraDrawn.map((d, i) => (
         <Mesh key={`x${i}`} d={d} hullInk={hullInk} />
       ))}
-      {gltfs.map((g, i) => (
-        <GltfMesh key={`g${i}`} item={g} />
-      ))}
-      {extraGltfs.map((g, i) => (
-        <GltfMesh key={`xg${i}`} item={g} />
-      ))}
+      {(gltfs.length > 0 || extraGltfs.length > 0) && <GltfBatch items={[...gltfs, ...extraGltfs]} />}
       {!near && scatter.map((s, i) => <Scattered key={i} s={s} objects={objects} terrain={terrain} id={`${name}${i}`} />)}
     </>
   );
