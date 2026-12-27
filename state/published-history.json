@@ -344,6 +344,26 @@
       "pendingComment": "Nếu thần thời gian cho chọn: Sống BẤT TỬ mãi mãi (A) hay Sống 80 năm nhưng GIÀU NHẤT THẾ GIỚI (B)? 👇",
       "commentPosted": false,
       "createdAt": "2026-12-26T16:35:13.765Z"
+    },
+    {
+      "id": "auto-2026-12-30-1798360313442",
+      "slug": "s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h-n-trong-7-ng-y-shorts",
+      "title": "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày? #shorts",
+      "genre": "science_mystery",
+      "source": "script-bank-100",
+      "episodeId": "E047",
+      "storyPath": "stories/auto-2026-12-30-s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h.json",
+      "locations": [
+        "open_world_city",
+        "open_world_snow_mountain",
+        "open_world_bunker_shelter"
+      ],
+      "videoId": "-aoM2cKvy3c",
+      "scheduledAtUTC": "2026-12-30T13:30:00Z",
+      "scheduledAtVN": "2026-12-30T20:30:00+07:00",
+      "pendingComment": "Nếu Mặt Trời tắt 7 ngày và trời lạnh -40°C, bạn sẽ trú ở nhà (A) hay xuống ga tàu điện ngầm sâu dưới đất (B)? 👇",
+      "commentPosted": false,
+      "createdAt": "2026-12-27T08:31:53.442Z"
     }
   ]
 }
