@@ -387,9 +387,9 @@ export async function remasterVideoIfFlawed(mp4Path: string, opts?: { targetFps?
 
   const tmpOut = abs.replace(/\.mp4$/i, ".healed.tmp.mp4");
   const fpsFilter = needsFps
-    ? `,minterpolate=fps=60:mi_mode=mci:mc_mode=obmc:me_mode=epzs:mb_size=16:search_param=16:scd=fdiff:scd_threshold=10`
+    ? `minterpolate=fps=60:mi_mode=mci:mc_mode=obmc:me_mode=bilat:me=hexbs:mb_size=16:search_param=7:scd=fdiff:scd_threshold=10,`
     : "";
-  const vf = `scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.40${fpsFilter},format=yuv420p`;
+  const vf = `${fpsFilter}scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.40,format=yuv420p`;
   await ff([
     "-y", "-v", "error", "-i", abs,
     "-vf", vf,

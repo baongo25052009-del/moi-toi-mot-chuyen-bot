@@ -57,6 +57,9 @@ test("v38 #2: Closed-loop self-training memory loads into Director prompt and le
   }
 });
 
+import { execFileSync } from "node:child_process";
+import { ffmpegPath } from "../scripts/qa/ff";
+
 test("v38 #3: Sharpness & 60fps master pipeline enforces native high-DPI textures, CAS sharpening, aq-mode=3, and zero double-bulb lamp", () => {
   const cr = fs.readFileSync(path.join(REPO, "scripts", "autopilot", "chunk-render.ts"), "utf8");
   assert.match(cr, /cas=0\.38/, "must apply AMD FidelityFX CAS sharpening when upscaling");
@@ -64,6 +67,19 @@ test("v38 #3: Sharpness & 60fps master pipeline enforces native high-DPI texture
   assert.match(cr, /aq-mode=3/, "must use aq-mode=3 for crisp flat gradients & dark ink outlines");
   assert.match(cr, /deblock=-1,-1/, "must use negative deblock to keep vector outlines razor-sharp");
   assert.match(cr, /runAntiFlawShield/, "chunk-render must enforce 6-layer Anti-Flaw Shield pre-render");
+
+  // Real FFmpeg regression guard: execute the EXACT minterpolate filter string from chunk-render.ts!
+  const miMatch = cr.match(/minterpolate=fps=60[^`"',]+/);
+  assert.ok(miMatch, "expected minterpolate filter expression in chunk-render.ts");
+  execFileSync(
+    ffmpegPath(),
+    ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=128x224:rate=30:duration=0.15", "-vf", `${miMatch[0]},format=yuv420p`, "-f", "null", "-"],
+    { stdio: "pipe" },
+  );
+
+  // Also ensure self-heal-video.ts never regresses to invalid me_mode=epzs
+  const sh = fs.readFileSync(path.join(REPO, "scripts", "autopilot", "self-heal-video.ts"), "utf8");
+  assert.ok(!sh.includes("me_mode=epzs"), "self-heal-video.ts must not use invalid me_mode=epzs");
 
   const wf = fs.readFileSync(path.join(REPO, ".github", "workflows", "render-v25-qa.yml"), "utf8");
   assert.match(wf, /default:\s*"720p"/, "CI render workflow must default to crisp >= 720p internal scale");
