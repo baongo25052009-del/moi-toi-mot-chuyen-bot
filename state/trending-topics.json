@@ -1,0 +1,179 @@
+{
+  "version": "v41",
+  "updatedAt": "2026-12-27T14:31:25.550Z",
+  "sourceProvider": "live-rss-deterministic",
+  "counts": {
+    "shortsSignals": 14,
+    "vnScienceNews": 0,
+    "vnTrends": 2,
+    "usTrends": 6,
+    "ytPopularVN": 0,
+    "ownChannelAnalyzed": 0
+  },
+  "winningPatterns": [
+    "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
+    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (4/10 video nhiều view nhất)",
+    "Mở câu hỏi tò mò (Tại sao?) (2/10 video nhiều view nhất)"
+  ],
+  "hotShorts": [
+    {
+      "channel": "Ricks Clips",
+      "title": "The Instinct That Makes You Crash",
+      "views": 15000000,
+      "viewsText": "15 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "How One Cart Stopped an Entire Army",
+      "views": 12000000,
+      "viewsText": "12 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How Spider-Man’s Tray Scene Was Filmed 🤔",
+      "views": 10000000,
+      "viewsText": "10 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "How Mine Salting Worked",
+      "views": 9000000,
+      "viewsText": "9 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "Why Drivers Started Filming The Road",
+      "views": 7400000,
+      "viewsText": "7,4 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "Why These Men Can't Go Outside For a Month",
+      "views": 6300000,
+      "viewsText": "6,3 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Farmer Carves His Will Into A Tractor 😢",
+      "views": 4700000,
+      "viewsText": "4,7 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How Cancer Works 🤔",
+      "views": 4100000,
+      "viewsText": "4,1 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "He Lost His Wedding Ring Cutting A Christmas Tree 😨",
+      "views": 3000000,
+      "viewsText": "3 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Her Nose Ring Got Stuck In A Chair 😨",
+      "views": 2800000,
+      "viewsText": "2,8 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "The Spike Effect",
+      "views": 2700000,
+      "viewsText": "2,7 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How American Soldiers Tricked The British 😏",
+      "views": 2600000,
+      "viewsText": "2,6 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "He Pushed Ice Until It Melted 🤨",
+      "views": 2400000,
+      "viewsText": "2,4 triệu lượt xem",
+      "patternNote": "Thử thách / Giới hạn cực đoan"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "Why Samurai Feared The Flying Thunder",
+      "views": 2100000,
+      "viewsText": "2,1 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    }
+  ],
+  "trendingSignals": [
+    {
+      "source": "trends_vn",
+      "title": "joão pedro",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "dự báo thời tiết tết nguyên đán 2027",
+      "meta": "500+ lượt tìm",
+      "genreHint": "history_weird"
+    },
+    {
+      "source": "trends_us",
+      "title": "jack nicklaus",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_us",
+      "title": "joão pedro",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_us",
+      "title": "jeff bezos",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_us",
+      "title": "steeler game today",
+      "meta": "100+ lượt tìm",
+      "genreHint": "whatif"
+    }
+  ],
+  "ownChannelTop": [],
+  "viralIdeaQueue": [
+    {
+      "genre": "clever_trick",
+      "title": "Màn Lách Luật Khiến Cả Tiệm Phải Đứng Hình!",
+      "hook": "Một vị khách nghĩ ra mẹo cực dị để khỏi phải trả tiền, ai ngờ chủ tiệm còn cao tay hơn.",
+      "twist": "Cả hai đều tính toán trước từ giây đầu tiên và cái kết lật ngược hoàn toàn.",
+      "suggestedSetting": "Quán cà phê góc phố đông đúc với quầy thu ngân và bảng giá tiếng Việt",
+      "inspirationSource": "Ricks Clips (15 triệu lượt xem): The Instinct That Makes You Crash",
+      "score": 92,
+      "reason": "Mô-típ từ video 15 triệu lượt xem: Chuyện kể 1 biến cố bất ngờ."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Luật Lệ Kỳ Lạ: Ai Ngáp Một Cái Mất Ngay 50 Nghìn!",
+      "hook": "Sáng nay cả phố bỗng áp dụng một luật kỳ quặc: cứ ngáp là ví tự động bay tiền.",
+      "twist": "Kẻ đứng thu tiền cuối cùng lại thua trắng vì bị đối thủ chiếu đúng một đoạn video ngáp liên hoàn.",
+      "suggestedSetting": "Đại lộ thành phố buổi sáng đông người qua lại với biển báo quy luật rõ nét",
+      "inspirationSource": "Cấu trúc giữ người xem kiểu giả tưởng 1 luật bị lệch",
+      "score": 88,
+      "reason": "Dễ hiểu khi tắt tiếng, mở đầu hài hước và có cú lật logic."
+    }
+  ]
+}

@@ -233,6 +233,10 @@ jobs:
           fi
           RUN_HEAL=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfHeal===false?"false":"true")}catch{console.log("true")}')
           RUN_TRAIN=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfTrain===false?"false":"true")}catch{console.log("true")}')
+          RUN_RESEARCH=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoResearch===false?"false":"true")}catch{console.log("true")}')
+          if [ "$RUN_RESEARCH" = "true" ]; then
+            npx tsx scripts/autopilot/trend-radar.ts --max-per-channel=12 || true
+          fi
           if [ "$RUN_HEAL" = "true" ]; then
             npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write || true
           fi
@@ -263,7 +267,7 @@ jobs:
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json 2>/dev/null || true
+          git add state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json presets/evolution-briefs.json 2>/dev/null || true
           shopt -s nullglob
           AUTO_STORIES=(stories/auto-*.json)
           if [ ${#AUTO_STORIES[@]} -gt 0 ]; then

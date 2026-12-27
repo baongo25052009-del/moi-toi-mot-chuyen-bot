@@ -26,6 +26,7 @@ import {
   runViralResearch,
   type EvolutionBriefs,
 } from "./research-viral-channels";
+import { runTrendRadar } from "./trend-radar";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const LOCATIONS_DIR = path.join(REPO_ROOT, "locations");
@@ -387,7 +388,26 @@ async function main() {
   }
 
   let briefs: EvolutionBriefs;
-  if (mode === "full" || mode === "research") {
+  if (mode === "trends" || mode === "full" || mode === "research") {
+    const trendSnap = await runTrendRadar({ maxPerChannel: 12 }).catch((err) => {
+      console.warn(`⚠️ [TrendRadar] Lỗi tạm thời: ${String(err).slice(0, 140)}`);
+      return null;
+    });
+    if (trendSnap) {
+      appendEvolutionLog({
+        timestamp: new Date().toISOString(),
+        mode,
+        provider: trendSnap.sourceProvider,
+        kind: "research",
+        artifact: "state/trending-topics.json",
+        summary: `Quét trực tiếp ${trendSnap.counts.shortsSignals} Shorts triệu view, ${trendSnap.counts.vnScienceNews} tin khoa học VN, ${trendSnap.counts.vnTrends} xu hướng VN -> ${trendSnap.viralIdeaQueue.length} ý tưởng điểm cao`,
+        verified: true,
+      });
+    }
+    if (mode === "trends") {
+      console.log(`\n✅ TREND RADAR HOÀN TẤT (đã cập nhật state/trending-topics.json & presets/evolution-briefs.json)!`);
+      return;
+    }
     const res = await runViralResearch({ customUrl, skipDownload });
     briefs = res.briefs;
     appendEvolutionLog({

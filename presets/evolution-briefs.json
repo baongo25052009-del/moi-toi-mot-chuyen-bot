@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T10:36:10.397Z",
-  "source": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-27T14:25:35.139Z",
+  "source": "live-rss-deterministic + live TrendRadar (14 Shorts, 8 SciVN, 2 TrendsVN)",
   "styleDirectives": [
     "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
     "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
@@ -10,46 +10,39 @@
   ],
   "freshViralIdeas": [
     {
-      "genre": "rule_bent",
-      "title": "Chạy Nước Rút Về Đích Đội Lùi Để Nhận Cúp Vàng Gấp Đôi!",
-      "hook": "Tại sao nhà vô địch marathon toàn thế giới lại chọn chạy giật lùi về đích?",
-      "twist": "Hóa ra chạy giật lùi giúp quét mã QR phía sau áo đấu đối thủ để nhận thưởng trước khi họ cán đích!",
-      "suggestedSetting": "Đại lộ marathon chính rộng 240m với vạch đích neon, khán đài và 20 vận động viên nền."
-    },
-    {
-      "genre": "whatif",
-      "title": "Chiếc Đồng Hồ Bấm Giờ Quay Ngược Khiến Toàn Bộ Vận Động Viên",
-      "hook": "Đồng hồ đếm ngược bỗng đảo chiều khiến các vận động viên đang chạy phải lùi lại!",
-      "twist": "Khi đồng hồ về 0, ai chạy lùi nhanh nhất lại chính là người vừa phá kỷ lục thế giới năm ngoái.",
-      "suggestedSetting": "Đường chạy điền kinh trong nhà có mái vòm kính và bảng điện tử LED đếm ngược."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Bình Nước Thể Thao Phát Sáng Báo Động Đỏ Khi Chạy Quá Tốc Độ",
-      "hook": "Cứ chạy nhanh qua 25km/h là bình nước trên tay vận động viên lại phun bọt xà phòng!",
-      "twist": "Đó là thiết bị chống gian lận trọng lượng tự động kích hoạt bọt để đo lực đạp chân xuống mặt đường.",
-      "suggestedSetting": "Cung đường đua ven bờ hồ trung tâm thành phố có vạch kẻ đường chia làn rõ nét."
+      "genre": "science_mystery",
+      "title": "Sự Thật Lạ: AI phát hiện chi tiết bị bỏ qua 58 năm",
+      "hook": "Có một phát hiện mới nghe như chuyện đùa: AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8.",
+      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
+      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
     },
     {
       "genre": "science_mystery",
-      "title": "Giày Thể Thao Tự Động Buộc Dây Khi Phát Hiện Kẻ Đuổi Theo Sa",
-      "hook": "Đôi giày tự động thắt chặt dây ngay khoảnh khắc đối thủ bứt tốc vượt lên!",
-      "twist": "Cơ chế lò xo bên trong gót giày tự kích hoạt nhờ áp lực bàn chân của người chạy sát phía sau.",
-      "suggestedSetting": "Đoạn đường dốc thoai thoải lát đá cuội với hàng rào sắt và đèn đường chiếu bóng tím."
+      "title": "Sự Thật Lạ: 'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "hook": "Có một phát hiện mới nghe như chuyện đùa: 'Khói đóng băng' chịu nhiệt 1.000 độ C.",
+      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
+      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
     },
     {
-      "genre": "whatif",
-      "title": "Bảng Số Đeo Ngực Đổi Màu Đỏ Chót Khi Vận Động Viên Nói Dối T",
-      "hook": "Biển số trên ngực bỗng chuyển từ trắng sang đỏ rực ngay khi anh ta khoe chạy nhanh!",
-      "twist": "Đó là cảm biến nhịp tim tích hợp giấy quỳ đổi màu theo lượng mồ hôi tiết ra khi phét lác.",
-      "suggestedSetting": "Khu vực xuất phát giải marathon với giàn khung truss kim loại và hàng rào chắn di động."
+      "genre": "science_mystery",
+      "title": "Sự Thật Lạ: 'Kính hiển vi' tạo tia X sáng gấp 1.000",
+      "hook": "Có một phát hiện mới nghe như chuyện đùa: 'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời.",
+      "twist": "Hóa ra nguyên lý đứng sau lại cực kỳ đời thường và dễ hiểu đến bất ngờ.",
+      "suggestedSetting": "Phòng thí nghiệm kính sáng trưng kết hợp sân thượng hoàng hôn"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Màn Lách Luật Khiến Cả Tiệm Phải Đứng Hình!",
+      "hook": "Một vị khách nghĩ ra mẹo cực dị để khỏi phải trả tiền, ai ngờ chủ tiệm còn cao tay hơn.",
+      "twist": "Cả hai đều tính toán trước từ giây đầu tiên và cái kết lật ngược hoàn toàn.",
+      "suggestedSetting": "Quán cà phê góc phố đông đúc với quầy thu ngân và bảng giá tiếng Việt"
     },
     {
       "genre": "rule_bent",
-      "title": "Vạch Đích Bỗng Tự Động Rút Ngay Khi Có Người Sắp Cán Mốc!",
-      "hook": "Vạch đích trắng trên đường bỗng trượt dài về phía sau khiến vận động viên hụt chân!",
-      "twist": "Hóa ra vạch đích được gắn bánh xe cảm biến để tự động né người chạy về đích sai làn.",
-      "suggestedSetting": "Đường đua thẳng tắp dài 150m có thảm cao su đen và vạch sơn phản quang vàng rực."
+      "title": "Luật Lệ Kỳ Lạ: Ai Ngáp Một Cái Mất Ngay 50 Nghìn!",
+      "hook": "Sáng nay cả phố bỗng áp dụng một luật kỳ quặc: cứ ngáp là ví tự động bay tiền.",
+      "twist": "Kẻ đứng thu tiền cuối cùng lại thua trắng vì bị đối thủ chiếu đúng một đoạn video ngáp liên hoàn.",
+      "suggestedSetting": "Đại lộ thành phố buổi sáng đông người qua lại với biển báo quy luật rõ nét"
     }
   ],
   "evolvedLocations": [

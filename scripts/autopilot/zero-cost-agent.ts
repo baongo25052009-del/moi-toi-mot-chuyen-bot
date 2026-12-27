@@ -2276,6 +2276,38 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
         ].join("\n");
       }
     }
+    const trendsPath = path.join(REPO_ROOT, "state", "trending-topics.json");
+    if (fs.existsSync(trendsPath)) {
+      const tr = JSON.parse(fs.readFileSync(trendsPath, "utf8")) as {
+        winningPatterns?: string[];
+        hotShorts?: Array<{ channel: string; title: string; viewsText: string; patternNote: string }>;
+        ownChannelTop?: Array<{ title: string; genre: string; views: number }>;
+        viralIdeaQueue?: Array<{ genre: string; title: string; hook: string; twist: string; score: number }>;
+      };
+      const topPatterns = (tr.winningPatterns ?? []).slice(0, 3);
+      const topShorts = (tr.hotShorts ?? []).slice(0, 4);
+      const ownTop = (tr.ownChannelTop ?? []).slice(0, 3);
+      const hotIdeas = (tr.viralIdeaQueue ?? []).filter((i) => i.genre === genre || genre === "whatif").slice(0, 2);
+      if (topPatterns.length || topShorts.length || ownTop.length || hotIdeas.length) {
+        evolutionSection += [
+          `\nRADAR XU HƯỚNG YOUTUBE & VN TRỰC TIẾP (state/trending-topics.json):`,
+          ...topPatterns.map((p) => `- Công thức đang thắng: ${p}`),
+          ...(topShorts.length
+            ? [
+                `- Mẫu video triệu view mới quét (chỉ học cấu trúc câu hook/twist, KHÔNG đạo nhái): ${topShorts
+                  .map((s) => `[${s.channel} ${s.viewsText}] ${s.title}`)
+                  .join(" | ")}`,
+              ]
+            : []),
+          ...(ownTop.length
+            ? [`- Chủ đề đang ăn view trên CHÍNH kênh mình: ${ownTop.map((v) => `${v.title} (${v.views} views)`).join(" | ")}`]
+            : []),
+          ...(hotIdeas.length && !customTopic
+            ? [`- Ý tưởng bắt trend điểm cao nhất (có thể chọn và làm thật sâu sắc): ${hotIdeas.map((i) => `[${i.score}đ] "${i.title}" (Hook: ${i.hook} | Twist: ${i.twist})`).join(" ; ")}`]
+            : []),
+        ].join("\n");
+      }
+    }
   } catch {
     // non-fatal
   }
