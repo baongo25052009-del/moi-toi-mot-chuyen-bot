@@ -106,4 +106,30 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
       </g>
     );
   },
+  // Auto-evolved 2.5D FX (2026-12-27)
+  sweatBurstArc: ({ age, fps, head, sz, W }) => {
+    const t = age / fps;
+    const x = Math.max(80, Math.min(W - 80, head.x));
+    const y = head.y - 120 * sz;
+    const phase = (t * 4) % (Math.PI * 2);
+    const arcX = x + Math.cos(phase) * 50 * sz;
+    const arcY = y + Math.sin(phase) * 20 * sz;
+    const opacity = 0.85 + 0.15 * Math.sin(t * 10);
+    return (
+      <g opacity={opacity}>
+        <circle
+          cx={arcX}
+          cy={arcY}
+          r={5 * sz}
+          fill="#38bdf8"
+        />
+        <circle
+          cx={x - Math.cos(phase) * 45 * sz}
+          cy={arcY - 10 * sz}
+          r={3.5 * sz}
+          fill="#bae6fd"
+        />
+      </g>
+    );
+  },
 };

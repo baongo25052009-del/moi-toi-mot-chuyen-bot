@@ -1,47 +1,47 @@
 # Báo Cáo Nghiên Cứu Kênh Hoạt Hình 2.5D Triệu View (Tự Động 0-VND)
 
-- **Cập nhật:** 2026-12-25T11:35:42.896Z
-- **Nguồn tổng hợp:** `gemini-free:gemini-flash-latest`
+- **Cập nhật:** 2026-12-27T10:36:10.397Z
+- **Nguồn tổng hợp:** `gemini-free:gemini-flash-lite-latest`
 - **Số video triệu view đã đo số liệu trực tiếp:** 0 *(clip tạm đã tự xóa sau khi đo số liệu)*
 
 ## 1. Số Liệu Đo Thực Tế Từ Kênh Tham Khảo
 > Chưa tải mẫu video trực tiếp trong lượt này — áp dụng bộ chuẩn đo thực tế từ `ricksclips-style-shorts/reference/STYLE_NUMBERS.md` & `presets/master-animation-craft.json`.
 
 ## 2. Chỉ Dẫn Phong Cách 2.5D Mới Nhất (Tự Động Nạp Vào Agent Đạo Diễn)
-1. Hook 0-2.5s: Đặt nhân vật ở khung hình 0 ngay giữa hành động (35-50% chiều cao màn hình), đạo cụ xung đột xuất hiện lập tức không dùng chuyển cảnh lia máy trống.
-2. Diễn xuất 2.5D: Áp dụng nghiêm ngặt Anticipation 4-6 frame trước mọi cử động nhanh, đập pose chính trong 1 frame rồi đàn hồi (overshoot) 6-10 frame để tạo trọng lực chân thực.
-3. Phối màu & Đổ bóng: Duy trì nguồn sáng ấm rực (Highlight L95 >= 88) tạo vệt sáng tập trung, toàn bộ bóng đổ chuyển sắc tím chàm (L 3..18), cấm tuyệt đối sắc xám đục.
-4. Bố cục Staging: Mỗi cảnh chỉ duy trì 1 tâm điểm thị giác rõ ràng; khán giả tắt toàn bộ âm thanh trên điện thoại vẫn nắm trọn 100% tình huống qua hành động nhân vật.
-5. Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối.
+1. Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.
+2. Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.
+3. Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi.
+4. Cơ chế chạy bộ vật lý 8 pha: Chân tiếp đất nén sâu, đầu gối gập tự nhiên, người ngả 3/4 về trước, bóng chi sau đổ màu tím chàm đậm.
+5. Ánh sáng ấm & bóng tím: Nguồn sáng chính từ đèn vàng ấm (5500K-3000K), bóng đổ sâu màu tím chàm đậm đặc trưng Ricks Clips.
 
 ## 3. Ý Tưởng Kịch Bản & Bối Cảnh Mới Đã Sáng Tạo
-### 1. [RULE_BENT] Máy Rút Tiền Nhả Gấp Đôi Khi Nhập Sai Mã PIN!
-- **Hook 0–2s:** Nhập sai mã pin, cây ATM bất ngờ nhả thêm một triệu đồng!
-- **Twist:** Số tiền nhả thêm không phải lỗi ngân hàng, mà trừ thẳng vào tài khoản của người xếp hàng tiếp theo.
-- **Bối cảnh 3D đề xuất:** Buồng ATM vách kính sáng đèn vàng neon trên vỉa hè đêm vắng người.
+### 1. [RULE_BENT] Chạy Nước Rút Về Đích Đội Lùi Để Nhận Cúp Vàng Gấp Đôi!
+- **Hook 0–2s:** Tại sao nhà vô địch marathon toàn thế giới lại chọn chạy giật lùi về đích?
+- **Twist:** Hóa ra chạy giật lùi giúp quét mã QR phía sau áo đấu đối thủ để nhận thưởng trước khi họ cán đích!
+- **Bối cảnh 3D đề xuất:** Đại lộ marathon chính rộng 240m với vạch đích neon, khán đài và 20 vận động viên nền.
 
-### 2. [CLEVER_TRICK] Kẻ Trộm Mở Két Sắt Bằng Đúng Một Cốc Nước Đá!
-- **Hook 0–2s:** Đặt cốc nước đá lên két sắt, mười giây sau cánh cửa tự bật mở!
-- **Twist:** Nhiệt độ đóng băng làm co thanh cảm ứng chống cháy khẩn cấp, khiến chốt an toàn tự nhả chốt.
-- **Bối cảnh 3D đề xuất:** Văn phòng công ty tối om, chỉ có vệt đèn pin chiếu vào két sắt kim loại xám bóng.
+### 2. [WHATIF] Chiếc Đồng Hồ Bấm Giờ Quay Ngược Khiến Toàn Bộ Vận Động Viên
+- **Hook 0–2s:** Đồng hồ đếm ngược bỗng đảo chiều khiến các vận động viên đang chạy phải lùi lại!
+- **Twist:** Khi đồng hồ về 0, ai chạy lùi nhanh nhất lại chính là người vừa phá kỷ lục thế giới năm ngoái.
+- **Bối cảnh 3D đề xuất:** Đường chạy điền kinh trong nhà có mái vòm kính và bảng điện tử LED đếm ngược.
 
-### 3. [HORROR] Thang Máy Báo Quá Tải Khi Bạn Bước Vào Một Mình!
-- **Hook 0–2s:** Thang máy trống trơn nhưng bảng điện tử hiển thị quá tải mười người!
-- **Twist:** Cảm biến trọng lượng dưới đáy thang bị đè sập bởi một người đang bám ngược ngay dưới gầm cabin.
-- **Bối cảnh 3D đề xuất:** Cabin thang máy chung cư cũ đèn vàng chập chờn, bảng nút số đỏ rực.
+### 3. [CLEVER_TRICK] Bình Nước Thể Thao Phát Sáng Báo Động Đỏ Khi Chạy Quá Tốc Độ
+- **Hook 0–2s:** Cứ chạy nhanh qua 25km/h là bình nước trên tay vận động viên lại phun bọt xà phòng!
+- **Twist:** Đó là thiết bị chống gian lận trọng lượng tự động kích hoạt bọt để đo lực đạp chân xuống mặt đường.
+- **Bối cảnh 3D đề xuất:** Cung đường đua ven bờ hồ trung tâm thành phố có vạch kẻ đường chia làn rõ nét.
 
-### 4. [WHATIF] Nếu Mỗi Lần Bấm Còi Xe, Bình Xăng Tụt Mất Một Lít?
-- **Hook 0–2s:** Vừa bấm còi ba tiếng, kim xăng xe máy lập tức tụt về vạch đỏ!
-- **Twist:** Thợ sửa xe đã nối lén dây còi vào van xả đáy bình xăng để kéo khách vào tiệm cứu hộ ngay góc đường.
-- **Bối cảnh 3D đề xuất:** Đoạn đường kẹt xe giờ tan tầm, khói xe bốc lên dưới ánh đèn đường vàng gắt.
+### 4. [SCIENCE_MYSTERY] Giày Thể Thao Tự Động Buộc Dây Khi Phát Hiện Kẻ Đuổi Theo Sa
+- **Hook 0–2s:** Đôi giày tự động thắt chặt dây ngay khoảnh khắc đối thủ bứt tốc vượt lên!
+- **Twist:** Cơ chế lò xo bên trong gót giày tự kích hoạt nhờ áp lực bàn chân của người chạy sát phía sau.
+- **Bối cảnh 3D đề xuất:** Đoạn đường dốc thoai thoải lát đá cuội với hàng rào sắt và đèn đường chiếu bóng tím.
 
-### 5. [HISTORY_WEIRD] Hai Thành Phố Tử Chiến Chỉ Vì Một Chiếc Xô Gỗ Cũ!
-- **Hook 0–2s:** Một chiếc xô gỗ múc nước giếng làm bùng nổ cuộc chiến hai nghìn người!
-- **Twist:** Chiếc xô không hề chứa báu vật, toán lính cướp nó chỉ để đựng đống củ cải vừa đào trộm ở giếng làng.
-- **Bối cảnh 3D đề xuất:** Quảng trường pháo đài đá trung cổ châu Âu với chiếc giếng nước bằng đá rêu phong.
+### 5. [WHATIF] Bảng Số Đeo Ngực Đổi Màu Đỏ Chót Khi Vận Động Viên Nói Dối T
+- **Hook 0–2s:** Biển số trên ngực bỗng chuyển từ trắng sang đỏ rực ngay khi anh ta khoe chạy nhanh!
+- **Twist:** Đó là cảm biến nhịp tim tích hợp giấy quỳ đổi màu theo lượng mồ hôi tiết ra khi phét lác.
+- **Bối cảnh 3D đề xuất:** Khu vực xuất phát giải marathon với giàn khung truss kim loại và hàng rào chắn di động.
 
-### 6. [SCIENCE_MYSTERY] Hạt Thủy Tinh Đỡ Được Đạn Súng Nhưng Nổ Tung Khi Bẻ Đuôi!
-- **Hook 0–2s:** Búa tạ đập không vỡ, nhưng búng nhẹ phần đuôi liền nổ tung thành bụi!
-- **Twist:** Lực căng bề mặt cực đại tạo lớp giáp bất tử ở đầu giọt, nhưng chỉ một vết nứt ở đuôi sẽ giải phóng sóng chấn động phá hủy toàn bộ kết cấu.
-- **Bối cảnh 3D đề xuất:** Bàn thí nghiệm cơ khí bằng thép, đèn rọi công nghiệp chiếu thẳng vào giọt thủy tinh trong suốt.
+### 6. [RULE_BENT] Vạch Đích Bỗng Tự Động Rút Ngay Khi Có Người Sắp Cán Mốc!
+- **Hook 0–2s:** Vạch đích trắng trên đường bỗng trượt dài về phía sau khiến vận động viên hụt chân!
+- **Twist:** Hóa ra vạch đích được gắn bánh xe cảm biến để tự động né người chạy về đích sai làn.
+- **Bối cảnh 3D đề xuất:** Đường đua thẳng tắp dài 150m có thảm cao su đen và vạch sơn phản quang vàng rực.
 

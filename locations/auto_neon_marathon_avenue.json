@@ -1,0 +1,374 @@
+{
+  "name": "auto_neon_marathon_avenue",
+  "sky": [
+    "#201838",
+    "#422b5c",
+    "#783f6b"
+  ],
+  "ground": {
+    "color": "#2c2830",
+    "pattern": "asphalt",
+    "tile": 2
+  },
+  "sun": {
+    "dir": [
+      -2,
+      3.2,
+      -7
+    ],
+    "strength": 1.8,
+    "color": "#ffd2a0",
+    "range": 22
+  },
+  "ambient": 1.15,
+  "fill": 0.65,
+  "shade": "#3d284f",
+  "camera": {
+    "from": [
+      0,
+      1.8,
+      8
+    ],
+    "to": [
+      0,
+      1.5,
+      6
+    ],
+    "look": [
+      0,
+      1.2,
+      -4
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "night",
+  "wind": 0.1,
+  "clouds": 0.3,
+  "parts": [
+    {
+      "box": [
+        260,
+        0.3,
+        100
+      ],
+      "at": [
+        0,
+        -0.2,
+        -60
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#26222b",
+      "glow": false,
+      "pattern": "asphalt",
+      "tile": 4,
+      "shadow": true
+    },
+    {
+      "use": "grandstand",
+      "at": [
+        -16,
+        0,
+        -10
+      ],
+      "turn": 90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "grandstand",
+      "at": [
+        16,
+        0,
+        -10
+      ],
+      "turn": -90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "grandstand",
+      "at": [
+        -16,
+        0,
+        -40
+      ],
+      "turn": 90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "grandstand",
+      "at": [
+        16,
+        0,
+        -40
+      ],
+      "turn": -90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        -8.5,
+        0,
+        -5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        8.5,
+        0,
+        -5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        -8.5,
+        0,
+        -25
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        8.5,
+        0,
+        -25
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        -8.5,
+        0,
+        -45
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        8.5,
+        0,
+        -45
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        -5,
+        0,
+        2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        5,
+        0,
+        2
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        -5,
+        0,
+        -15
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        5,
+        0,
+        -15
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        -5,
+        0,
+        -35
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "stanchion",
+      "at": [
+        5,
+        0,
+        -35
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "power_pole",
+      "at": [
+        -11,
+        0,
+        -18
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "power_pole",
+      "at": [
+        11,
+        0,
+        -52
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "hydrant",
+      "at": [
+        -8,
+        0,
+        4
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "mailbox",
+      "at": [
+        8.2,
+        0,
+        3.5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "road_sign",
+      "at": [
+        -9,
+        4.5,
+        -10
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "tree",
+      "at": [
+        -14,
+        0,
+        5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "tree",
+      "at": [
+        14,
+        0,
+        5
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "pine",
+      "at": [
+        -14,
+        0,
+        -65
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "pine",
+      "at": [
+        14,
+        0,
+        -65
+      ],
+      "turn": 0,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    }
+  ],
+  "scatter": []
+}

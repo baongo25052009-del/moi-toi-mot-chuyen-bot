@@ -1,55 +1,55 @@
 {
-  "updatedAt": "2026-12-25T11:35:42.896Z",
-  "source": "gemini-free:gemini-flash-latest",
+  "updatedAt": "2026-12-27T10:36:10.397Z",
+  "source": "gemini-free:gemini-flash-lite-latest",
   "styleDirectives": [
-    "Đám đông sống động chuẩn Ricks Clips (v36): Mọi cảnh giải chạy marathon, cuộc đua, cổ động viên, sân vận động hoặc chợ đông BẮT BUỘC gắn shot.crowd (16-28 nhân vật nền có số áo, vẫy cờ, reo hò sau rào chắn) — CẤM làm giải chạy 1 người trên phố hoang vắng!",
-    "Liên kết địa lý & không gian logic tuyệt đối (v36): Giữ câu chuyện xuyên suốt trong 1 đại bối cảnh 240m liền mạch (VD: open_world_marathon_city) hoặc 2 bối cảnh cùng khu vực — CẤM dịch chuyển tức thời vô lý giữa Sài Gòn -> Hội An -> Hạ Long -> Đà Lạt!",
-    "Nhất quán đạo cụ 1:1 & số áo gắn ngực thật (v36): Vật bị cướp ('vali') phải giữ đúng holding:'briefcase' suốt từ đầu tới cuối (CẤM biến thành bao tải moneybag!). Số áo vận động viên dùng actor.bibNumber gắn thẳng trên ngực áo thay vì tờ giấy lơ lửng trước bụng!",
-    "Đầy đủ góc quay điện ảnh & chạy 8 pha thật (v36): >= 5 góc máy khác nhau (worm/low/high/bird/ots/dutch/eye) + lens đa dạng + cảnh chạy thật 12-18m kèm camera:'tracking', đầu gối gập rõ, giày thể thao bám đất, đầu nghiêng 3/4 hướng chạy!",
-    "Kể chuyện cuốn hút kiểu Ricks Clips, cấm lặp tên riêng & cấm đạo lý nhạt: Gọi bằng vai trò ('tên trộm', 'viên cảnh sát', 'ông trọng tài'), chèn silenceDrop 0.7s trước twist cuối, kết bằng cú lật cười bể bụng!"
+    "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
+    "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
+    "Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi.",
+    "Cơ chế chạy bộ vật lý 8 pha: Chân tiếp đất nén sâu, đầu gối gập tự nhiên, người ngả 3/4 về trước, bóng chi sau đổ màu tím chàm đậm.",
+    "Ánh sáng ấm & bóng tím: Nguồn sáng chính từ đèn vàng ấm (5500K-3000K), bóng đổ sâu màu tím chàm đậm đặc trưng Ricks Clips."
   ],
   "freshViralIdeas": [
     {
       "genre": "rule_bent",
-      "title": "Máy Rút Tiền Nhả Gấp Đôi Khi Nhập Sai Mã PIN!",
-      "hook": "Nhập sai mã pin, cây ATM bất ngờ nhả thêm một triệu đồng!",
-      "twist": "Số tiền nhả thêm không phải lỗi ngân hàng, mà trừ thẳng vào tài khoản của người xếp hàng tiếp theo.",
-      "suggestedSetting": "Buồng ATM vách kính sáng đèn vàng neon trên vỉa hè đêm vắng người."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Kẻ Trộm Mở Két Sắt Bằng Đúng Một Cốc Nước Đá!",
-      "hook": "Đặt cốc nước đá lên két sắt, mười giây sau cánh cửa tự bật mở!",
-      "twist": "Nhiệt độ đóng băng làm co thanh cảm ứng chống cháy khẩn cấp, khiến chốt an toàn tự nhả chốt.",
-      "suggestedSetting": "Văn phòng công ty tối om, chỉ có vệt đèn pin chiếu vào két sắt kim loại xám bóng."
-    },
-    {
-      "genre": "horror",
-      "title": "Thang Máy Báo Quá Tải Khi Bạn Bước Vào Một Mình!",
-      "hook": "Thang máy trống trơn nhưng bảng điện tử hiển thị quá tải mười người!",
-      "twist": "Cảm biến trọng lượng dưới đáy thang bị đè sập bởi một người đang bám ngược ngay dưới gầm cabin.",
-      "suggestedSetting": "Cabin thang máy chung cư cũ đèn vàng chập chờn, bảng nút số đỏ rực."
+      "title": "Chạy Nước Rút Về Đích Đội Lùi Để Nhận Cúp Vàng Gấp Đôi!",
+      "hook": "Tại sao nhà vô địch marathon toàn thế giới lại chọn chạy giật lùi về đích?",
+      "twist": "Hóa ra chạy giật lùi giúp quét mã QR phía sau áo đấu đối thủ để nhận thưởng trước khi họ cán đích!",
+      "suggestedSetting": "Đại lộ marathon chính rộng 240m với vạch đích neon, khán đài và 20 vận động viên nền."
     },
     {
       "genre": "whatif",
-      "title": "Nếu Mỗi Lần Bấm Còi Xe, Bình Xăng Tụt Mất Một Lít?",
-      "hook": "Vừa bấm còi ba tiếng, kim xăng xe máy lập tức tụt về vạch đỏ!",
-      "twist": "Thợ sửa xe đã nối lén dây còi vào van xả đáy bình xăng để kéo khách vào tiệm cứu hộ ngay góc đường.",
-      "suggestedSetting": "Đoạn đường kẹt xe giờ tan tầm, khói xe bốc lên dưới ánh đèn đường vàng gắt."
+      "title": "Chiếc Đồng Hồ Bấm Giờ Quay Ngược Khiến Toàn Bộ Vận Động Viên",
+      "hook": "Đồng hồ đếm ngược bỗng đảo chiều khiến các vận động viên đang chạy phải lùi lại!",
+      "twist": "Khi đồng hồ về 0, ai chạy lùi nhanh nhất lại chính là người vừa phá kỷ lục thế giới năm ngoái.",
+      "suggestedSetting": "Đường chạy điền kinh trong nhà có mái vòm kính và bảng điện tử LED đếm ngược."
     },
     {
-      "genre": "history_weird",
-      "title": "Hai Thành Phố Tử Chiến Chỉ Vì Một Chiếc Xô Gỗ Cũ!",
-      "hook": "Một chiếc xô gỗ múc nước giếng làm bùng nổ cuộc chiến hai nghìn người!",
-      "twist": "Chiếc xô không hề chứa báu vật, toán lính cướp nó chỉ để đựng đống củ cải vừa đào trộm ở giếng làng.",
-      "suggestedSetting": "Quảng trường pháo đài đá trung cổ châu Âu với chiếc giếng nước bằng đá rêu phong."
+      "genre": "clever_trick",
+      "title": "Bình Nước Thể Thao Phát Sáng Báo Động Đỏ Khi Chạy Quá Tốc Độ",
+      "hook": "Cứ chạy nhanh qua 25km/h là bình nước trên tay vận động viên lại phun bọt xà phòng!",
+      "twist": "Đó là thiết bị chống gian lận trọng lượng tự động kích hoạt bọt để đo lực đạp chân xuống mặt đường.",
+      "suggestedSetting": "Cung đường đua ven bờ hồ trung tâm thành phố có vạch kẻ đường chia làn rõ nét."
     },
     {
       "genre": "science_mystery",
-      "title": "Hạt Thủy Tinh Đỡ Được Đạn Súng Nhưng Nổ Tung Khi Bẻ Đuôi!",
-      "hook": "Búa tạ đập không vỡ, nhưng búng nhẹ phần đuôi liền nổ tung thành bụi!",
-      "twist": "Lực căng bề mặt cực đại tạo lớp giáp bất tử ở đầu giọt, nhưng chỉ một vết nứt ở đuôi sẽ giải phóng sóng chấn động phá hủy toàn bộ kết cấu.",
-      "suggestedSetting": "Bàn thí nghiệm cơ khí bằng thép, đèn rọi công nghiệp chiếu thẳng vào giọt thủy tinh trong suốt."
+      "title": "Giày Thể Thao Tự Động Buộc Dây Khi Phát Hiện Kẻ Đuổi Theo Sa",
+      "hook": "Đôi giày tự động thắt chặt dây ngay khoảnh khắc đối thủ bứt tốc vượt lên!",
+      "twist": "Cơ chế lò xo bên trong gót giày tự kích hoạt nhờ áp lực bàn chân của người chạy sát phía sau.",
+      "suggestedSetting": "Đoạn đường dốc thoai thoải lát đá cuội với hàng rào sắt và đèn đường chiếu bóng tím."
+    },
+    {
+      "genre": "whatif",
+      "title": "Bảng Số Đeo Ngực Đổi Màu Đỏ Chót Khi Vận Động Viên Nói Dối T",
+      "hook": "Biển số trên ngực bỗng chuyển từ trắng sang đỏ rực ngay khi anh ta khoe chạy nhanh!",
+      "twist": "Đó là cảm biến nhịp tim tích hợp giấy quỳ đổi màu theo lượng mồ hôi tiết ra khi phét lác.",
+      "suggestedSetting": "Khu vực xuất phát giải marathon với giàn khung truss kim loại và hàng rào chắn di động."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Vạch Đích Bỗng Tự Động Rút Ngay Khi Có Người Sắp Cán Mốc!",
+      "hook": "Vạch đích trắng trên đường bỗng trượt dài về phía sau khiến vận động viên hụt chân!",
+      "twist": "Hóa ra vạch đích được gắn bánh xe cảm biến để tự động né người chạy về đích sai làn.",
+      "suggestedSetting": "Đường đua thẳng tắp dài 150m có thảm cao su đen và vạch sơn phản quang vàng rực."
     }
   ],
   "evolvedLocations": [
@@ -70,6 +70,12 @@
       "theme": "Phòng trưng bày gương cổ điển lấp lánh ánh đèn vàng 3D và bóng đổ tím sâu.",
       "genre": "rule_bent",
       "createdAt": "2026-12-23T10:36:19.119Z"
+    },
+    {
+      "name": "auto_neon_marathon_avenue",
+      "theme": "Đại lộ marathon đêm với vạch đích neon, khán đài lớn và hàng rào dọc đường chạy thoáng rộng",
+      "genre": "rule_bent",
+      "createdAt": "2026-12-27T10:36:22.417Z"
     }
   ],
   "evolvedFeatures": [
@@ -84,6 +90,12 @@
       "file": "src/extensions/custom-fx.tsx",
       "summary": "Hiệu ứng vòng sáng năng lượng tím chàm 2.5D xoay quanh vị trí đầu nhân vật với nguyên lý squash and stretch, hoàn toàn không che mặt",
       "createdAt": "2026-12-23T10:37:07.202Z"
+    },
+    {
+      "name": "sweatBurstArc",
+      "file": "src/extensions/custom-fx.tsx",
+      "summary": "Hiệu ứng giọt mồ hôi và hạt năng lượng văng theo cung tròn xung quanh đầu, hoàn toàn không che mặt nhân vật",
+      "createdAt": "2026-12-27T10:37:11.290Z"
     }
   ],
   "measuredBenchmarks": {
