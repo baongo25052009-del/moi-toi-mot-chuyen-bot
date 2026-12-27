@@ -29,6 +29,7 @@ import { z } from "zod";
 import { StorySchema, type AmbienceCue, type Shot, type Story, type Timeline } from "../../src/schema";
 import { CUSTOM_FX_REGISTRY } from "../../src/extensions/custom-fx";
 import { callGeminiGenerateContent } from "./gemini-free";
+import { healStoryObject } from "./self-heal-video";
 import {
   BUILDS,
   CAM_ANGLES,
@@ -3887,6 +3888,14 @@ async function main() {
   }
   // Self-healing board check BEFORE frame 0 (guarantees beanCutFrames=0, badSigns=0, lightless=0!)
   story = autoHealStoryBoard(story, finalStoryPath, genre, !dryRun);
+  if (studioCfg.autoSelfHeal !== false) {
+    const healed = healStoryObject(story);
+    if (healed.actions.length > 0) {
+      story = healed.story;
+      console.log(`🩹 Self-Heal Story trước khi dựng: đã tự sửa ${healed.actions.length} điểm (${healed.actions.map((a) => a.rule).slice(0, 6).join(", ")})`);
+      writeJsonAtomic(finalStoryPath, story);
+    }
+  }
   if (studioCfg.burnCaptions === false && story.burnCaptions !== false) {
     story = { ...story, burnCaptions: false };
     writeJsonAtomic(finalStoryPath, story);

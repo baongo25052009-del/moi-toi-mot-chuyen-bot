@@ -48,7 +48,7 @@ export type HealReport = {
   actions: HealAction[];
 };
 
-const CROWD_RE = /\b(marathon|giải\s+chạy|đường\s+đua|cuộc\s+đua|đoàn\s+đua|khán\s+giả|cổ\s+động|sân\s+vận\s+động|hò\s+reo|chợ\s+đông|dòng\s+người)\b/i;
+const CROWD_RE = /(?:marathon|giải\s+chạy|đường\s+đua|cuộc\s+đua|đoàn\s+đua|đoàn\s+người|khán\s+giả|cổ\s+động(?:\s+viên)?|đám\s+đông|hàng\s+trăm\s+người|hàng\s+ngàn\s+người|sân\s+vận\s+động|reo\s+hò|hò\s+reo|vạch\s+đích|chợ\s+đông|dòng\s+người)/i;
 const VALI_RE = /\b(va-?li|vali)\b/i;
 const SPRINT_RE = /\b(bứt\s+tốc|lao\s+đi|phóng\s+như\s+tên|chạy\s+thục\s+mạng|rượt\s+đuổi|chạy\s+trốn)\b/i;
 const TRAVEL_RE = /\b(tới|đến|đi\s+qua|bay\s+sang|lên\s+xe|chuyển\s+sang|rời\s+khỏi|xuống|vào\s+trong)\b/i;
@@ -204,6 +204,31 @@ export function healStoryObject(input: Story): { story: Story; actions: HealActi
         shot.location = dominantLoc;
       }
     });
+
+    // Ensure cinematic angle variety (>= 4 distinct, >= 3 dramatic) matching Layer 1 storyQuality gate
+    if (story.shots.length >= 6) {
+      const distinct = () =>
+        new Set(
+          story.shots
+            .map((s) => s.camAngle)
+            .filter((ang): ang is NonNullable<typeof ang> => Boolean(ang && ang !== "auto")),
+        );
+      let dSet = distinct();
+      let dramatic = [...dSet].filter((a) => a !== "eye");
+      let cursor = 0;
+      const targets = ["high", "ots", "low", "bird", "worm", "dutch"] as const;
+      while ((dSet.size < 4 || dramatic.length < 3) && cursor < story.shots.length) {
+        const idx = 1 + ((cursor * 2) % (story.shots.length - 1));
+        const pick = targets.find((t) => !dSet.has(t)) ?? ANGLE_CYCLE[cursor % ANGLE_CYCLE.length];
+        if (story.shots[idx].camAngle !== pick) {
+          log(pass, `S${idx}`, "camera.angle_diversity", `${story.shots[idx].camAngle ?? "auto"} -> ${pick}`);
+          story.shots[idx].camAngle = pick;
+          dSet = distinct();
+          dramatic = [...dSet].filter((a) => a !== "eye");
+        }
+        cursor++;
+      }
+    }
 
     // Ensure intentional pre-twist silenceDrop exists (required by Audio v6 QA gate!)
     if (story.shots.length >= 6 && !story.shots.some((s) => s.silenceDrop === true)) {
