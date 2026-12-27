@@ -67,13 +67,25 @@ jobs:
           EVOLVE_MODE: ${{ github.event.inputs.mode || 'full' }}
           EVOLVE_URL: ${{ github.event.inputs.video_url || '' }}
         run: |
+          EVENT_NAME="${{ github.event_name }}"
+          RUN_RESEARCH=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoResearch===false?"false":"true")}catch{console.log("true")}')
+          RUN_HEAL=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfHeal===false?"false":"true")}catch{console.log("true")}')
+          RUN_TRAIN=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfTrain===false?"false":"true")}catch{console.log("true")}')
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$RUN_RESEARCH" != "true" ]; then
+            echo "Tự học hỏi & nghiên cứu đang tạm tắt từ trang quản lý."
+            exit 0
+          fi
           ARGS=("--mode=${EVOLVE_MODE}")
           if [ -n "$EVOLVE_URL" ]; then
             ARGS+=("--url=${EVOLVE_URL}")
           fi
-          npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write || true
+          if [ "$RUN_HEAL" = "true" ] || [ "$EVOLVE_MODE" = "heal" ]; then
+            npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write || true
+          fi
           npx tsx scripts/autopilot/evolution-agent.ts "${ARGS[@]}"
-          npx tsx scripts/autopilot/self-train.ts out || true
+          if [ "$RUN_TRAIN" = "true" ]; then
+            npx tsx scripts/autopilot/self-train.ts out || true
+          fi
           npx tsx scripts/qa/anti-flaw-shield.ts || true
 
       - name: Commit & push verified new 3D worlds, 2.5D code & research insights

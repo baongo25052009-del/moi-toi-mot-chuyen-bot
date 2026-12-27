@@ -113,9 +113,14 @@ export type StudioConfig = {
   publishSlotsVN: string[];
   preferredGenres: Genre[];
   renderProfile: "balanced_1080p" | "ultra_1080p";
+  outputFps?: 30 | 60;
+  burnCaptions?: boolean;
   autoRetryOnFail: boolean;
   maxDailyRetries?: number;
   autoCommentAfterPublish: boolean;
+  autoSelfHeal?: boolean;
+  autoSelfTrain?: boolean;
+  autoResearch?: boolean;
   queue: StudioQueueItem[];
   updatedAt?: string;
 };
@@ -457,9 +462,14 @@ export function loadStudioConfig(): StudioConfig {
     publishSlotsVN: ["11:15", "20:30"],
     preferredGenres: [...GENRE_ROTATION],
     renderProfile: "balanced_1080p",
+    outputFps: 60,
+    burnCaptions: true,
     autoRetryOnFail: true,
     maxDailyRetries: 3,
     autoCommentAfterPublish: true,
+    autoSelfHeal: true,
+    autoSelfTrain: true,
+    autoResearch: true,
     queue: [],
   };
   const raw = readJsonSafe<Partial<StudioConfig>>(STUDIO_CONFIG_PATH);
@@ -477,6 +487,11 @@ export function loadStudioConfig(): StudioConfig {
     preferredGenres: preferredGenres.length > 0 ? preferredGenres : defaults.preferredGenres,
     publishSlotsVN: publishSlotsVN.length > 0 ? publishSlotsVN : defaults.publishSlotsVN,
     renderProfile: raw.renderProfile === "ultra_1080p" ? "ultra_1080p" : "balanced_1080p",
+    outputFps: raw.outputFps === 30 ? 30 : 60,
+    burnCaptions: raw.burnCaptions !== false,
+    autoSelfHeal: raw.autoSelfHeal !== false,
+    autoSelfTrain: raw.autoSelfTrain !== false,
+    autoResearch: raw.autoResearch !== false,
     queue: Array.isArray(raw.queue) ? raw.queue : [],
   };
 }
@@ -3872,6 +3887,10 @@ async function main() {
   }
   // Self-healing board check BEFORE frame 0 (guarantees beanCutFrames=0, badSigns=0, lightless=0!)
   story = autoHealStoryBoard(story, finalStoryPath, genre, !dryRun);
+  if (studioCfg.burnCaptions === false && story.burnCaptions !== false) {
+    story = { ...story, burnCaptions: false };
+    writeJsonAtomic(finalStoryPath, story);
+  }
   const relStoryPath = path.relative(REPO_ROOT, finalStoryPath);
   console.log(`📝 Kịch bản đã lưu & tự kiểm bố cục: ${relStoryPath}`);
   console.log(`🏷️ 3 phương án tiêu đề A/B (<=60 ký tự):`);
@@ -3895,6 +3914,7 @@ async function main() {
   const srtPath = path.join(outDir, `${slug}.srt`);
   let thumbPath: string | undefined;
 
+  const outputFps = studioCfg.outputFps === 30 ? 30 : 60;
   for (let qaRound = 1; qaRound <= 2; qaRound++) {
     const chunkArgs = [
       "tsx",
@@ -3903,10 +3923,11 @@ async function main() {
       "--lane=shorts",
       `--scale=${renderScale}`,
       ...(renderScale === "720p" || renderScale === "540p" ? ["--upscale=1080p"] : []),
+      `--fps=${outputFps}`,
       "--chunk-frames=300",
       "--strict-board",
     ];
-    console.log(`\n🎬 [Vòng ${qaRound}/2] Bắt đầu render Full HD 1080x1920 (9:16, profile=${effectiveProfile}, internal=${renderScale})...`);
+    console.log(`\n🎬 [Vòng ${qaRound}/2] Bắt đầu render Full HD 1080x1920 ${outputFps}fps (9:16, profile=${effectiveProfile}, internal=${renderScale})...`);
     execFileSync("npx", chunkArgs, { cwd: REPO_ROOT, stdio: "inherit", env: { ...process.env } });
 
     if (!fs.existsSync(mp4Path)) {

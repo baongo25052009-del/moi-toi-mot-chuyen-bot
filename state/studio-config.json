@@ -18,9 +18,14 @@
     "horror"
   ],
   "renderProfile": "balanced_1080p",
+  "outputFps": 60,
+  "burnCaptions": true,
   "autoRetryOnFail": true,
   "maxDailyRetries": 3,
   "autoCommentAfterPublish": true,
+  "autoSelfHeal": true,
+  "autoSelfTrain": true,
+  "autoResearch": true,
   "queue": [],
-  "updatedAt": "2026-12-22T05:45:00.000Z"
+  "updatedAt": "2026-12-27T13:10:00.000Z"
 }

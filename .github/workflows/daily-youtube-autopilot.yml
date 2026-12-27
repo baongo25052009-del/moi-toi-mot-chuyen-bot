@@ -231,9 +231,15 @@ jobs:
             echo "⚠️ Thiếu YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN trong GitHub Secrets -> chạy chế độ --skip-upload."
             ARGS+=("--skip-upload")
           fi
-          npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write || true
+          RUN_HEAL=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfHeal===false?"false":"true")}catch{console.log("true")}')
+          RUN_TRAIN=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoSelfTrain===false?"false":"true")}catch{console.log("true")}')
+          if [ "$RUN_HEAL" = "true" ]; then
+            npx tsx scripts/autopilot/self-heal-video.ts --heal-assets --write || true
+          fi
           npm run agent:zero -- "${ARGS[@]}"
-          npx tsx scripts/autopilot/self-train.ts out || true
+          if [ "$RUN_TRAIN" = "true" ]; then
+            npx tsx scripts/autopilot/self-train.ts out || true
+          fi
 
       - name: Upload rendered MP4, Thumbnail, Metadata, QA Sheet & Reports as downloadable Artifact (7 days)
         if: always()
