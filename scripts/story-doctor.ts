@@ -17,7 +17,7 @@ import { SEATED_POSES, STANDING_BREAK_POSES } from "../src/character/poses";
 import { buildTimeline } from "../src/timeline";
 import { auditTimelineEvents } from "../src/events/validator";
 import { auditNarrationVisualSync } from "../src/events/narrationSync";
-import { auditCinemaAndMotion, auditStoryCraft } from "../src/events/storyQuality";
+import { auditCinemaAndMotion, auditFullLogicAndContinuity, auditStoryCraft } from "../src/events/storyQuality";
 import { loadLibrary } from "./location-lib";
 
 type SyncRule = {
@@ -105,7 +105,7 @@ export type DumbBugResult = {
   motionRisk: string[];
 };
 
-export function runZeroDumbChecks(story: Story): DumbBugResult {
+export function runZeroDumbChecks(story: Story, opts: { strictContinuity?: boolean } = {}): DumbBugResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const motionRisk: string[] = [];
@@ -258,6 +258,12 @@ export function runZeroDumbChecks(story: Story): DumbBugResult {
         warnings.push(`⚠️  [v34:${si.code}] ${si.message}`);
       }
     }
+    // v36 Logic, World Continuity, Crowd Presence & Prop Consistency Audit
+    const logicIssues = auditFullLogicAndContinuity(story);
+    for (const li of logicIssues) {
+      if (li.severity === "error" && opts.strictContinuity) errors.push(`❌ [v36:${li.code}] ${li.message}`);
+      else warnings.push(`⚠️  [v36:${li.code}] ${li.message}`);
+    }
   } catch {
     // Non-fatal fallback if library files are unavailable in isolated unit tests
   }
@@ -269,7 +275,7 @@ function auditStory(story: Story, filePath: string, zeroDumbOnly = false) {
   console.log(`\n🩺 STORY DOCTOR v10 AUDIT — "${story.title}" (${path.basename(filePath)})`);
   console.log("═".repeat(76));
 
-  const dumb = runZeroDumbChecks(story);
+  const dumb = runZeroDumbChecks(story, { strictContinuity: true });
   let errors = dumb.errors.length;
   let warnings = dumb.warnings.length + dumb.motionRisk.length;
   const syncHits: string[] = [];

@@ -56,7 +56,7 @@ import { sceneryOf } from "../../src/location3d/bounds";
 import { planShot, shotView } from "../../src/location3d/stage";
 import { auditTimelineEvents } from "../../src/events/validator";
 import { auditNarrationVisualSync, compileShotVisualSync } from "../../src/events/narrationSync";
-import { auditCinemaAndMotion, auditStoryCraft } from "../../src/events/storyQuality";
+import { auditCinemaAndMotion, auditFullLogicAndContinuity, auditStoryCraft } from "../../src/events/storyQuality";
 import { loadLibrary } from "../location-lib";
 import { ALL_100_EPISODES, episodeToStory, type ScriptEpisode } from "../script-bank-100";
 import { prepare, slugOf, type Prepared } from "../prepare";
@@ -154,7 +154,8 @@ export const GENRE_ROTATION: Genre[] = [
 ];
 
 export const ALLOWED_LOCATIONS = [
-  // v33 Ultra-detailed signature Vietnamese & cinema worlds (highest visual craft!)
+  // v36 Flagship monumental 240m crowd-ready arena + v33 signature Vietnamese worlds
+  "open_world_marathon_city",
   "open_world_hoian_lantern_river",
   "open_world_dalat_pine_villa",
   "open_world_saigon_rooftop_skyline",
@@ -218,19 +219,19 @@ export const ALLOWED_LOCATIONS = [
 
 export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
   rule_bent: [
-    "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
+    "open_world_marathon_city", "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
     "open_world_carnival_ferris", "open_world_cable_car_sky", "open_world_temple_bamboo", "open_world_livingroom",
     "open_world_comedy_market", "open_world_workshop", "open_world_classroom", "open_world_village",
     "open_world_harbor", "open_world_park", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   history_weird: [
-    "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
+    "open_world_marathon_city", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
     "open_world_school_track", "racetrack", "harbor", "deck", "railway", "plains",
     "gallery", "palace132", "temple", "open_world_snow_mountain", "open_world_courtroom",
     "open_world_comedy_market", "open_world_village", "open_world_vietnam_street",
   ],
   clever_trick: [
-    "open_world_hoian_lantern_river", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
+    "open_world_marathon_city", "open_world_hoian_lantern_river", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
     "open_world_penthouse_office", "open_world_courtroom", "open_world_comedy_market", "bankvault",
     "gameshow", "gallery", "open_world_carnival_ferris", "open_world_livingroom",
     "open_world_classroom", "office", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
@@ -241,7 +242,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "open_world_camp_forest", "open_world_spaceport", "cockpit", "desert", "deck", "railway", "open_world_workshop",
   ],
   whatif: [
-    "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
+    "open_world_marathon_city", "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
     "open_world_cable_car_sky", "open_world_carnival_ferris", "open_world_tropical_beach", "open_world_snow_mountain",
     "open_world_desert_island", "open_world_penthouse_office", "open_world_temple_bamboo", "open_world_school_track",
     "open_world_comedy_market", "open_world_livingroom", "open_world_village", "open_world_city", "open_world_vietnam_street",
@@ -309,6 +310,7 @@ export const ALLOWED_PROPS = [
   "note_card_3d",
   "key_3d",
   "coin_gold_3d",
+  "briefcase",
   "briefcase_3d",
   "water_bottle_3d",
   "camera_tripod",
@@ -405,10 +407,10 @@ const SHOT_ALLOWED_KEYS = new Set([
   "actors", "props", "framing", "focus", "setups", "camera",
   "camAngle", "lens", "camFov", "camRoll", "camSpeed", "camStart", "camDuration", "camEase", "camOffset", "camShake",
   "transitionFrames", "fx", "beats", "sfx", "transition", "quote", "worldFx", "worldRule", "events", "gravityMode", "narrativeMode",
-  "silenceDrop", "voiceOverride", "whisper", "insert",
+  "silenceDrop", "voiceOverride", "whisper", "insert", "crowd",
 ]);
 const ACTOR_ALLOWED_KEYS = new Set([
-  "id", "x", "z", "pose", "expression", "facing", "holding", "holdingLabel",
+  "id", "x", "z", "pose", "expression", "facing", "holding", "holdingLabel", "bibNumber",
   "talking", "enter", "exit", "moveTo", "moveDelay", "scale", "seated", "lift",
   "flip", "rotate", "float", "gravityMode", "rideProp", "moves",
 ]);
@@ -1727,29 +1729,74 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
       return s;
     });
 
-  // Deterministic auto-repair #6 (v29): ensure >= 3 distinct framings & >= 3 coherent 3D locations on AI stories
+  // Deterministic auto-repair #6 (v36): keep geographic continuity (NEVER randomly teleport across cities!) & ensure framing diversity
   const shotsOut = out.shots as Array<Record<string, unknown>>;
   if (shotsOut.length >= 6) {
-    const usedLocs = new Set(shotsOut.map((sh) => String(sh.location ?? "")).filter(Boolean));
-    if (genre && usedLocs.size < 3) {
-      const pool = GENRE_LOCATIONS[genre].filter((l) => !usedLocs.has(l) && lib.locations.some((x) => x.name === l));
-      const targets = [Math.floor(shotsOut.length * 0.35), Math.floor(shotsOut.length * 0.72)];
-      for (const idx of targets) {
-        if (usedLocs.size >= 3 || pool.length === 0) break;
-        const pick = pool.shift()!;
-        const spanEnd = Math.min(shotsOut.length, idx + 2);
-        for (let k = idx; k < spanEnd; k++) {
-          shotsOut[k].location = pick;
-        }
-        usedLocs.add(pick);
-      }
-    }
     const usedFramings = new Set(shotsOut.map((sh) => String(sh.framing ?? "full")));
     if (usedFramings.size < 3) {
       const rhythm: Array<Shot["framing"]> = ["medium", "full", "close", "medium", "full", "close"];
       shotsOut.forEach((sh, i) => {
         sh.framing = i === shotsOut.length - 1 ? "close" : rhythm[i % rhythm.length];
       });
+    }
+
+    // Deterministic auto-repair #8 (v36): fix hallucinated LLM event actions, suitcase/briefcase continuity, and auto-populate crowd on mass events!
+    const fullStoryText = `${String(out.title ?? "")} ${shotsOut.map((sh) => String(sh.say ?? "")).join(" ")}`;
+    const storyIsSuitcase = /(?:vali|va\s+li|cặp\s+táp)/i.test(fullStoryText);
+    const storyIsMarathon = /(?:marathon|giải\s+chạy|cuộc\s+đua)/i.test(fullStoryText);
+    for (const sh of shotsOut) {
+      const sayText = String(sh.say ?? "");
+      const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
+      // 8a. Sanitize hallucinated event verbs (e.g. "sweep" seen in real CI run 51942162808!)
+      if (Array.isArray(sh.events)) {
+        const cleanedEvents: Array<Record<string, unknown>> = [];
+        for (const evRaw of sh.events as Array<Record<string, unknown>>) {
+          const act = String(evRaw.action ?? "");
+          if (act === "snatch" || act === "take" || act === "steal") {
+            evRaw.action = "pickUp";
+            cleanedEvents.push(evRaw);
+          } else if (act === "sweep" || act === "clap" || act === "cheer" || act === "run" || act === "jump") {
+            const target = shActors.find((a) => a.id === evRaw.actor) ?? shActors[0];
+            if (target && VALID_POSES.has(act)) target.pose = act;
+          } else if (VALID_ACTIONS.has(act)) {
+            cleanedEvents.push(evRaw);
+          }
+        }
+        sh.events = cleanedEvents;
+      }
+      // 8b. Keep suitcase prop identity 100% consistent ("vali" -> "briefcase", NEVER "moneybag"!)
+      if (storyIsSuitcase) {
+        const mentionsVali = /(?:vali|va\s+li|cặp\s+táp)/i.test(sayText);
+        for (const a of shActors) {
+          const h = String(a.holding ?? "");
+          if ((h === "moneybag" || h === "bag") && (mentionsVali || a.pose === "run" || a.pose === "sprintRace")) {
+            a.holding = "briefcase";
+          }
+        }
+        if (Array.isArray(sh.beats)) {
+          for (const b of sh.beats as Array<Record<string, unknown>>) {
+            const bh = String(b.holding ?? "");
+            if ((bh === "moneybag" || bh === "bag") && mentionsVali) {
+              b.holding = "briefcase";
+            }
+          }
+        }
+      }
+      // 8c. Auto-inject living crowd on marathon/race/crowd/market shots if missing (zero empty-street marathons!)
+      const framing = String(sh.framing ?? "medium");
+      const isClose = framing === "close" || framing === "extreme";
+      const isMassShot = /(?:marathon|giải\s+chạy|cuộc\s+đua|khán\s+giả|cổ\s+động\s+viên|đám\s+đông|reo\s+hò|vạch\s+đích|sân\s+vận\s+động|chợ\s+đông)/i.test(sayText)
+        || (storyIsMarathon && shActors.some((a) => a.pose === "run" || a.pose === "sprintRace"));
+      if (!isClose && isMassShot && shActors.length <= 3 && !sh.crowd) {
+        const isMarket = /chợ/i.test(sayText);
+        const isSpecOnly = /(?:khán\s+giả|cổ\s+động\s+viên|vạch\s+đích|reo\s+hò)/i.test(sayText)
+          && !shActors.some((a) => a.pose === "run" || a.pose === "sprintRace");
+        sh.crowd = {
+          kind: isMarket ? "market" : isSpecOnly ? "spectators" : "runners",
+          count: isSpecOnly ? 20 : 22,
+          area: isSpecOnly ? "sidelines" : "both",
+        };
+      }
     }
 
     // Deterministic auto-repair #7 (v35): zero running-in-place & Ricks Clips multi-angle cinema!
@@ -1879,8 +1926,8 @@ export function validateStoryComplete(
   });
 
   if (opts.requireAiQuality) {
-    if (usedLocNames.size < 3) {
-      errors.push(`[diversity] Phim phải dùng ít nhất 3 bối cảnh 3D (location) khác nhau để hình ảnh đa dạng, không bị nhàm chán (hiện chỉ có ${usedLocNames.size}: ${[...usedLocNames].join(", ")}).`);
+    if (usedLocNames.size < 1) {
+      errors.push(`[location] Phim phải có ít nhất 1 bối cảnh 3D (location) hợp lệ!`);
     }
     const framings = new Set(story.shots.map((s) => s.framing));
     if (framings.size < 2) {
@@ -1955,7 +2002,7 @@ export function validateStoryComplete(
   }
 
   // 3. Zero-Dumb-Bug gate + motion risk
-  const dumb = runZeroDumbChecks(story);
+  const dumb = runZeroDumbChecks(story, { strictContinuity: opts.strictCinema });
   for (const e of dumb.errors) errors.push(`[zero-dumb] ${e}`);
   for (const m of dumb.motionRisk) errors.push(`[motion-risk] ${m}`);
 
@@ -1995,6 +2042,8 @@ export function validateStoryComplete(
     if (opts.strictCinema) {
       const cinemaErrs = auditCinemaAndMotion(story).filter((x) => x.severity === "error");
       for (const ci of cinemaErrs) errors.push(`[v35:cinema:${ci.code}] ${ci.message}`);
+      const logicErrs = auditFullLogicAndContinuity(story).filter((x) => x.severity === "error");
+      for (const li of logicErrs) errors.push(`[v36:logic:${li.code}] ${li.message}`);
     }
     if ((board.facts.offscreenProps ?? 0) > 0) {
       errors.push(
@@ -2302,7 +2351,10 @@ LUẬT KỂ CHUYỆN & ĐIỆN ẢNH TRIỆU VIEW v35 (QUAN TRỌNG NHẤT — V
    - BẮT BUỘC cho nhân vật chạy **12–18 mét thật** trên đại lộ/bến tàu/sân thượng rộng (VD: \`"x": -1.5, "moveTo": 2.1, "facing": "right"\`) kết hợp \`"camera": "tracking"\` + \`"lens": "wide"\` (hoặc \`"ultraWide"\`) để máy quay lia đuổi theo sát sườn nhân vật trong khi nhà cửa, đèn lồng, cây cối, núi non lướt vùn vụt phía sau!
 5. CÔNG THỨC GIỮ CHÂN 0–3 GIÂY & THAO TÁC VẬT THỂ THẬT 100%:
    - HỒI 1 — SCROLL-STOPPER HOOK (Cảnh S00: <= 16 từ, \`framing: "vast"\` hoặc \`"wide"\` + \`camAngle: "worm"\` khoe ngay thế giới khổng lồ và tình huống sốc ngay giây 0!). CẤM mở bài sách giáo khoa ("Tưởng tượng...", "Xin chào...", "Hôm nay...").
-   - HỒI 2 — LEO THANG & ĐẠO CỤ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 30).join(", ")}) — Dùng **3–4 bối cảnh 3D rộng lớn gắn kết chặt**.
+   - HỒI 2 — LEO THANG & ĐẠO CỤ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 32).join(", ")}) — **GIỮ LIÊN KẾT KHÔNG GIAN LOGIC TUYỆT ĐỐI** (1 đại bối cảnh 240m liền mạch như \`open_world_marathon_city\` hoặc 2 bối cảnh CÙNG khu vực — CẤM dịch chuyển tức thời Sài Gòn -> Hội An -> Hạ Long -> Đà Lạt!).
+   - **ĐÁM ĐÔNG SỐNG ĐỘNG (\`shot.crowd\`)**: Mọi cảnh giải chạy marathon, cuộc đua, cổ động viên, sân vận động hoặc chợ đông **BẮT BUỘC** gắn \`"crowd": {"kind": "runners"|"spectators"|"market"|"students", "count": 18, "area": "both"}\`! CẤM làm giải chạy chỉ có 1-2 người trên đường hoang vắng!
+   - **SỐ ÁO GẮN NGỰC THẬT (\`actor.bibNumber\`)**: Vận động viên/người chạy đua đặt \`"bibNumber": "099"\` thẳng trên nhân vật (gắn chắc vào ngực áo — CẤM thả tờ giấy lơ lửng trước bụng!).
+   - **NHẤT QUÁN ĐẠO CỤ 1:1**: Nếu lời kể nói **"chiếc vali"** thì **MỌI** cảnh phải dùng \`"holding": "briefcase"\` (khớp \`briefcase_3d\`) — CẤM biến vali thành \`"moneybag"\` hay bao tải!
    - HỒI 3–4 — CAO TRÀO, IM LẶNG 0.72s & CÚ LẬT CƯỜI BỂ BỤNG (Cảnh S08–S14): Đặt \`"silenceDrop": true\` ngay trước cú chốt! CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
    - Tắt/bật đèn thật dùng \`"action": "toggleLight"\` (\`"triggerState": "off"|"on"\`); mở rương/két thật dùng \`"initialState": "closed"\` + \`"action": "openDoor"\`; bấm nút dùng \`"action": "pressButton"\`; đọc giấy tờ dùng \`insert: {"type":"document",...}\` tiếng Việt!
 6. GIỌNG ĐỌC & ÂM THANH KHỚP 1:1:
@@ -2317,8 +2369,8 @@ LUẬT KỸ THUẬT & CHẤT LƯỢNG BẮT BUỘC:
    - **100% CHỮ TRONG VIDEO PHẢI LÀ TIẾNG VIỆT CÓ DẤU**: Mọi \`props[].label\`, \`actors[].holdingLabel\`, bảng hiệu, nhãn giấy tờ, insert PHẢI viết tiếng Việt có dấu (VD: "VỀ ĐÍCH", "SỐ 099", "HÓA ĐƠN", "TUYỆT MẬT"). CẤM chữ tiếng Anh!
    - CẤM lặp lại bất kỳ tiêu đề/chủ đề cũ nào sau đây:
 ${recentList}
-2. BỐI CẢNH GẮN KẾT & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
-   - Dùng **3–4 bối cảnh 3D (location) gắn kết chặt với mạch truyện**.
+2. BỐI CẢNH LIỀN MẠCH & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
+   - Ưu tiên **1 đại bối cảnh 3D liền mạch rộng 180–240m** (VD: \`open_world_marathon_city\`, \`open_world_hoian_lantern_river\`, \`open_world_dalat_pine_villa\`, \`open_world_saigon_rooftop_skyline\`, \`open_world_halong_floating_village\`) và chỉ chuyển sang bối cảnh thứ 2 nếu cùng thành phố hoặc lời kể nói rõ di chuyển! CẤM nhảy 3–4 thành phố xa nhau trong 60 giây!
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này (ưu tiên các bối cảnh ĐẦU danh sách): ${allowedLocs.join(", ")}.${avoidLocsLine}
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.

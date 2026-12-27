@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-25T11:35:42.896Z",
   "source": "gemini-free:gemini-flash-latest",
   "styleDirectives": [
-    "Đầy đủ góc quay điện ảnh kiểu Ricks Clips (v35): Cấm quay 1 góc 'eye' phẳng suốt video! Bắt buộc dùng >= 5 góc máy khác nhau (worm -15° ngước lên khoe thế giới 200m, low -9° anh hùng, high +25° toàn cảnh, bird +41° nhìn từ trên xuống, ots 3/4 qua vai, dutch ±8.5° kịch tính) kèm lens ultraWide/wide/portrait!",
-    "Cảnh chạy thật không dặm chân tại chỗ (v35): Mọi cảnh chạy (pose run/sprintRace) phải cho nhân vật chạy thật 12–18 mét trên đại lộ/bến tàu/sân thượng rộng (x: -1.4 -> moveTo: 2.0) kết hợp camera:'tracking' để nhà cửa, đèn lồng, núi non lướt vùn vụt phía sau!",
-    "Kể chuyện cuốn hút, không đọc tên riêng lặp lại & cấm đạo lý sách giáo khoa: Gọi nhân vật bằng vai trò/biệt danh sinh động ('tên trộm', 'viên cảnh sát', 'ông trọng tài', 'hắn', 'gã'...); cấm mô-típ 'trao chìa khóa vàng / cấm bấm nút nhận 10 tỷ' và cấm kết 'từ hôm đó hết sạch...' — kết bằng cú lật cười bể bụng!",
-    "Hành động & vật thể thật 100%: Lời kể nói tắt/bật đèn thì đèn phải TẮT/BẬT thật (toggleLight); nói rương khóa kín thì rương phải đóng nắp (initialState:'closed'); nói bật mở rương/két thì nắp/cửa phải xoay mở thật (openDoor)!",
-    "Nhịp dựng & Cú lật: Đổi góc máy hoặc biến chuyển hành động mỗi 1.5-2.5s; chèn khoảng lặng âm thanh tuyệt đối 0.7s trước khi twist xuất hiện ở 3 giây cuối."
+    "Đám đông sống động chuẩn Ricks Clips (v36): Mọi cảnh giải chạy marathon, cuộc đua, cổ động viên, sân vận động hoặc chợ đông BẮT BUỘC gắn shot.crowd (16-28 nhân vật nền có số áo, vẫy cờ, reo hò sau rào chắn) — CẤM làm giải chạy 1 người trên phố hoang vắng!",
+    "Liên kết địa lý & không gian logic tuyệt đối (v36): Giữ câu chuyện xuyên suốt trong 1 đại bối cảnh 240m liền mạch (VD: open_world_marathon_city) hoặc 2 bối cảnh cùng khu vực — CẤM dịch chuyển tức thời vô lý giữa Sài Gòn -> Hội An -> Hạ Long -> Đà Lạt!",
+    "Nhất quán đạo cụ 1:1 & số áo gắn ngực thật (v36): Vật bị cướp ('vali') phải giữ đúng holding:'briefcase' suốt từ đầu tới cuối (CẤM biến thành bao tải moneybag!). Số áo vận động viên dùng actor.bibNumber gắn thẳng trên ngực áo thay vì tờ giấy lơ lửng trước bụng!",
+    "Đầy đủ góc quay điện ảnh & chạy 8 pha thật (v36): >= 5 góc máy khác nhau (worm/low/high/bird/ots/dutch/eye) + lens đa dạng + cảnh chạy thật 12-18m kèm camera:'tracking', đầu gối gập rõ, giày thể thao bám đất, đầu nghiêng 3/4 hướng chạy!",
+    "Kể chuyện cuốn hút kiểu Ricks Clips, cấm lặp tên riêng & cấm đạo lý nhạt: Gọi bằng vai trò ('tên trộm', 'viên cảnh sát', 'ông trọng tài'), chèn silenceDrop 0.7s trước twist cuối, kết bằng cú lật cười bể bụng!"
   ],
   "freshViralIdeas": [
     {

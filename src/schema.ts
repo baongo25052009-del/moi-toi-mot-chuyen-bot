@@ -54,6 +54,7 @@ export const ActorSchema = z.object({
   facing: z.enum(["left", "right", "front"]).default("front"),
   holding: z.enum(PROPS).optional().describe("prop drawn in the actor's hand"),
   holdingLabel: z.string().optional(),
+  bibNumber: z.string().max(8).optional().describe("v36: marathon race bib pinned straight onto the character's chest (e.g. '099')"),
   grip: z.object({
     prop: z.number().int().min(0),
     point: z.tuple([z.number().finite(), z.number().finite()]).describe("right-hand contact point in the flat prop's drawing coordinates"),
@@ -281,6 +282,18 @@ export const ShotSchema = z.object({
   silenceDrop: z.boolean().optional().describe("v24: drops music & ambience cleanly for ~0.62s right before this twist shot lands"),
   voiceOverride: z.string().optional().describe("v24: optional VieNeu 48kHz character voice override for dialogue shots (e.g. 'Thiện Minh', 'Quỳnh Anh')"),
   whisper: z.boolean().optional().describe("v24: intimate hushed suspense voice processing for late-night horror beats"),
+  // v36: living animated 2.5D background crowds (marathon runners, cheering spectators, marketgoers, students, commuters)
+  crowd: z.object({
+    kind: z.enum(["runners", "spectators", "market", "students", "commuters"]).default("runners"),
+    count: z.number().int().min(4).max(36).default(16),
+    speed: z.number().min(0).max(8).optional().describe("forward sprint/walk speed in m/s for moving crowds (default 4.4 for runners)"),
+    direction: z.enum(["left", "right", "mixed"]).optional(),
+    area: z.enum(["lane", "sidelines", "both", "behind"]).default("both"),
+    zMin: z.number().min(0).max(1).optional(),
+    zMax: z.number().min(0).max(1).optional(),
+    spreadX: z.number().min(4).max(40).optional().describe("lateral world width in metres over which the crowd spans"),
+    centerX: z.number().optional().describe("optional world X offset (metres) around the focus stage"),
+  }).strict().optional(),
 }).strict();
 
 export const ThumbnailSchema = z.object({

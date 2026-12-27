@@ -46,6 +46,7 @@ export type CharacterProps = {
   walking?: number; // walk speed multiplier (0 = standing)
   walkDist?: number; // v15: cumulative horizontal metres travelled — locks stride phase to ground distance (zero foot-sliding!)
   held?: React.ReactNode;
+  bibNumber?: string; // v36: marathon race bib pinned straight onto the character's chest
   strikeTimes?: number[]; // contact times (s, shot-relative): the hammer swing peaks at each one (E22 v4). Empty = no unscheduled strikes.
   heldAngle?: number; // absolute rotate() for the held prop (E22 v4 aim override); undefined = natural (tilt + swing*50)
   handTarget?: Vec;
@@ -643,10 +644,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
       ? jointedLimbPath(s, elbow, h)
       : `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${elbow[0].toFixed(1)} ${elbow[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`;
     const ang = (Math.atan2(h[1] - elbow[1], h[0] - elbow[0]) * 180) / Math.PI;
+    const armW = isSprint ? 9.6 : 7.8;
     return (
       <g>
-        {/* Clean sleek charcoal stick arm */}
-        <path d={d} stroke={INK} strokeWidth={7.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Clean sleek charcoal capsule arm */}
+        <path d={d} stroke={INK} strokeWidth={armW + 2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={side < 0 ? "#181320" : "#261e30"} strokeWidth={armW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {/* Expressive minimalist cartoon stick hand (cute round nub default, clean pointer when pointing) */}
         {shape === "point" ? (
           <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
@@ -667,37 +670,52 @@ export const Character: React.FC<CharacterProps> = (p) => {
     );
   };
 
-  // ---------------- v31/v35 Long Slender Dark Stick Legs + Dynamic Athletic Grounded Feet ----------------
+  // ---------------- v36 Articulated Athletic Capsule Legs + Chunky Running Sneakers ----------------
   const shoeAngleL = p.customLegs?.shoeAngleL ?? lfObj.shoePitch;
   const shoeAngleR = p.customLegs?.shoeAngleR ?? rfObj.shoePitch;
+  const legStrokeW = isSprint ? 11.2 : walking > 0.1 ? 9.6 : 8.4;
+  const sneakerAccent = ch.accentColor ?? (ch.outfit === "policeVn" ? "#1e3a8a" : ch.color);
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
-    const legCol = darker ? "#1b1722" : INK;
+    const legCol = darker ? "#16121e" : "#251d30";
     const dir = look > 0 ? 1 : side;
     const fx = legData.foot[0];
     const fy = legData.foot[1] - 4.0;
-    const legLineD = `M ${(side < 0 ? lhip[0] : rhip[0]).toFixed(1)} ${(side < 0 ? lhip[1] : rhip[1]).toFixed(1)} Q ${legData.knee[0].toFixed(1)} ${legData.knee[1].toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)}`;
+    const upperCol = darker ? shade(sneakerAccent, -0.35) : shade(sneakerAccent, -0.05);
+    const soleCol = darker ? "#cbd5e1" : "#f8fafc";
+    const shoeScale = isSprint ? 1.32 : walking > 0.1 ? 1.22 : 1.15;
     return (
       <g>
-        {/* Crisp slender stick leg all the way to heel */}
-        <path d={legLineD} stroke={legCol} strokeWidth={7.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Minimalist sleek flat cartoon stick foot planted 100% flush on ground y=0 */}
-        <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${dir} 1)`}>
-          <path d="M -3 0 L 18 0" stroke={legCol} strokeWidth={8.2} fill="none" strokeLinecap="round" />
+        {/* Crisp articulated 2-segment thigh -> bent knee -> shin (zero limp spaghetti curves!) */}
+        <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Chunky stylized running sneaker planted flush on y=0 during contact & pitched on toe-off/recovery */}
+        <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
+          <path
+            d="M -9 -10 L 6 -10 Q 17 -10 21 -2 L 21 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
+            fill={upperCol}
+            stroke={INK}
+            strokeWidth={3.6}
+            strokeLinejoin="round"
+          />
+          <rect x={-11} y={-1} width={33} height={6.2} rx={3} fill={soleCol} stroke={INK} strokeWidth={2.8} />
+          {/* Crisp sneaker side stripe */}
+          <path d="M -3 -5 L 8 -3" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" opacity={0.85} />
         </g>
       </g>
     );
   };
 
-  // ---------------- v31 Rounded Cream Bean Head (Zero giraffe neck, zero dumpling ears!) ----------------
+  // ---------------- v31/v36 Rounded Cream Bean Head (with dynamic 3/4 forward sprint lean!) ----------------
   const headPathD = headContourPath(look);
   const headClipId = `hc${uid}`;
-  const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod);
+  const headShiftX = isSprint ? 9 : walking > 0.1 ? 3.5 : 0;
+  const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod - (isSprint ? 4.5 : 0));
   // No bulky floating neck column — bean head sits naturally right onto the rounded pill shoulders
   const neck = null;
 
   // Head pivots directly on its lower base joint (0, 44)
   const head = (
-    <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
+    <g transform={`translate(${headShiftX} ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
       <defs>
         <clipPath id={headClipId}>
           <path d={headPathD} />
@@ -864,6 +882,31 @@ export const Character: React.FC<CharacterProps> = (p) => {
       </g>
       <path d={bp} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
       {ch.badge && <Badge yT={yT} w={b.bw} />}
+      {p.bibNumber && (
+        <g transform={`translate(${isSprint ? 4 : 0} ${yT + b.bh * 0.46})`}>
+          <rect x={-26} y={-19} width={52} height={38} rx={4} fill="#fffdf7" stroke={INK} strokeWidth={3.2} />
+          <rect x={-24.5} y={-17.5} width={49} height={9.5} rx={2} fill="#dc2626" />
+          {/* 4 tiny metallic safety pins at bib corners */}
+          <circle cx={-20} cy={-13} r={1.8} fill="#e2e8f0" stroke={INK} strokeWidth={1.0} />
+          <circle cx={20} cy={-13} r={1.8} fill="#e2e8f0" stroke={INK} strokeWidth={1.0} />
+          <circle cx={-20} cy={13} r={1.8} fill="#e2e8f0" stroke={INK} strokeWidth={1.0} />
+          <circle cx={20} cy={13} r={1.8} fill="#e2e8f0" stroke={INK} strokeWidth={1.0} />
+          <g transform={mirror < 0 ? "scale(-1 1)" : undefined}>
+            <text
+              x={0}
+              y={12}
+              textAnchor="middle"
+              fill="#14111a"
+              fontFamily={FONT}
+              fontWeight={900}
+              fontSize={p.bibNumber.length <= 3 ? 21 : 16}
+              letterSpacing="0.5"
+            >
+              {p.bibNumber}
+            </text>
+          </g>
+        </g>
+      )}
     </g>
   );
 
@@ -905,22 +948,24 @@ export const Character: React.FC<CharacterProps> = (p) => {
         <ellipse
           cx={lieRot ? -60 : 0}
           cy={lieRot ? -170 : 0}
-          rx={lieRot ? 12 : b.bw * 0.56 * shadowAirScale}
-          ry={lieRot ? 180 : 7.5 * shadowAirScale}
-          fill="rgba(22,14,34,0.16)"
+          rx={lieRot ? 12 : b.bw * 0.62 * shadowAirScale}
+          ry={lieRot ? 180 : 8.5 * shadowAirScale}
+          fill="rgba(22,14,34,0.22)"
         />
       )}
       <g transform={`scale(${mirror * sqX} ${sqY})`}>
         {showSprintDust && (
-          <g opacity={(1 - puffPhase) * 0.55}>
-            <circle cx={-56 - puffPhase * 34} cy={-10 - puffPhase * 12} r={8 + puffPhase * 10} fill="#f4efe4" />
-            <circle cx={-74 - puffPhase * 42} cy={-6 - puffPhase * 16} r={5 + puffPhase * 7} fill="#ece4d4" />
+          <g opacity={(1 - puffPhase) * 0.65}>
+            <circle cx={-48 - puffPhase * 42} cy={-8 - puffPhase * 12} r={9 + puffPhase * 11} fill="#f4efe4" />
+            <circle cx={-68 - puffPhase * 52} cy={-5 - puffPhase * 18} r={6 + puffPhase * 8} fill="#ece4d4" />
+            <line x1={-34 - puffPhase * 24} y1={-46} x2={-78 - puffPhase * 30} y2={-46} stroke="#fffdf7" strokeWidth={2.8} strokeLinecap="round" opacity={0.55} />
+            <line x1={-42 - puffPhase * 28} y1={-28} x2={-90 - puffPhase * 26} y2={-28} stroke="#fffdf7" strokeWidth={2.2} strokeLinecap="round" opacity={0.42} />
           </g>
         )}
         {drawLeg(lLeg, shoeAngleL, -1, true)}
         {drawLeg(rLeg, shoeAngleR, 1, false)}
         <g transform={`rotate(${tilt} 0 ${yB})`}>
-          <g transform={`translate(0 ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
+          <g transform={`translate(${headShiftX} ${headY}) rotate(${headTilt} 0 44) scale(${b.head * pop})`}>
             <HairShape hair={ch.hair} color={ch.hairColor} look={look} behind flatten={p.hairFlatten} />
           </g>
           {drawClothedArm(ls, lh, pd.l.bend, -1, handShapeL, p.customArms?.elbowBendL)}

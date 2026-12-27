@@ -1,0 +1,681 @@
+{
+  "title": "Tên Trộm Cướp Vali... Vô Tình Vô Địch Giải Marathon!",
+  "seriesTag": "Cười Lật Kèo 2.5D",
+  "format": "9:16",
+  "cleanMode": true,
+  "burnCaptions": true,
+  "loopBack": true,
+  "noTransitionSfx": true,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "thief": {
+      "name": "Tên trộm",
+      "color": "#dc2626",
+      "accentColor": "#facc15",
+      "outfit": "streetHoodie",
+      "hair": "wolfCut",
+      "hairColor": "#1f1916",
+      "hat": "none",
+      "glasses": "sportShades",
+      "build": "normal"
+    },
+    "officer": {
+      "name": "Viên cảnh sát",
+      "color": "#1d4ed8",
+      "accentColor": "#facc15",
+      "outfit": "policeVn",
+      "hair": "short",
+      "hairColor": "#18181b",
+      "hat": "cap",
+      "hatColor": "#1e3a8a",
+      "mustache": true,
+      "glasses": "none",
+      "build": "big"
+    },
+    "referee": {
+      "name": "Ông trọng tài",
+      "color": "#111827",
+      "accentColor": "#f8fafc",
+      "outfit": "stripedTee",
+      "hair": "baldSide",
+      "hairColor": "#d1d5db",
+      "hat": "none",
+      "glasses": "round",
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Một tên trộm cướp vali giữa giải chạy... lại ẵm luôn cúp vô địch!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "vast",
+      "focus": "thief",
+      "camera": "craneUp",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["whoosh"],
+      "crowd": { "kind": "runners", "count": 24, "area": "both", "speed": 4.2, "spreadX": 26 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.68,
+          "pose": "hero",
+          "expression": "smug",
+          "facing": "right",
+          "holding": "trophy",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.68,
+          "z": 0.64,
+          "pose": "accuse",
+          "expression": "furious",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "cướp", "actor": "officer", "pose": "point", "expression": "angry" },
+        { "at": "vô", "actor": "thief", "pose": "cheer", "expression": "grin" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ngay cạnh bàn trao thưởng ở vạch xuất phát, hắn lẻn tới giật phắt chiếc vali bạc!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
+      "crowd": { "kind": "spectators", "count": 18, "area": "sidelines", "spreadX": 20 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.66,
+          "pose": "sneak",
+          "expression": "scheming",
+          "facing": "right",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.72,
+          "z": 0.62,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "prize_table",
+          "type": "table",
+          "x": 0.54,
+          "z": 0.56,
+          "scale": 0.78,
+          "anchored": true
+        },
+        {
+          "id": "prize_case",
+          "type": "briefcase_3d",
+          "x": 0.54,
+          "z": 0.58,
+          "scale": 0.90,
+          "initialState": "ground"
+        }
+      ],
+      "beats": [
+        { "at": "giật", "actor": "officer", "pose": "shockJump", "expression": "shocked", "sfx": "impact" }
+      ],
+      "events": [
+        {
+          "actor": "thief",
+          "action": "pickUp",
+          "target": "prize_case",
+          "at": "lẻn",
+          "contactAt": "giật",
+          "endAt": "bạc",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Còi báo động rú lên, tên trộm ôm chặt vali lao thẳng vào đường chạy đông nghịt!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "dutch",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["alarm", "footsteps"],
+      "crowd": { "kind": "runners", "count": 24, "area": "both", "speed": 4.6, "spreadX": 28 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": -1.2,
+          "moveTo": 2.1,
+          "z": 0.70,
+          "pose": "sprintRace",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "briefcase",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -1.65,
+          "moveTo": 1.45,
+          "z": 0.64,
+          "pose": "run",
+          "expression": "furious",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "rú", "actor": "officer", "pose": "run", "expression": "furious" },
+        { "at": "lao", "actor": "thief", "pose": "sprintRace", "expression": "determined" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Gã chẳng còn đường nào lui vì trước mặt là cả đoàn vận động viên đang lao rầm rập!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "vast",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
+      "crowd": { "kind": "runners", "count": 28, "area": "both", "speed": 4.8, "spreadX": 30 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": -0.25,
+          "moveTo": 0.95,
+          "z": 0.70,
+          "pose": "sprintRace",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "briefcase",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -0.68,
+          "moveTo": 0.42,
+          "z": 0.64,
+          "pose": "run",
+          "expression": "angry",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "đoàn", "actor": "thief", "pose": "sprintRace", "expression": "shocked" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Không chịu thua, gã láu cá ghim ngay tấm biển số không chín chín thẳng lên ngực áo!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "lens": "portrait",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["ding"],
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.48,
+          "z": 0.66,
+          "pose": "chinSmug",
+          "expression": "scheming",
+          "facing": "front",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "ghim", "actor": "thief", "pose": "hero", "expression": "grin" },
+        { "at": "ngực", "actor": "thief", "pose": "hero", "expression": "smug" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Hắn hòa luôn vào dòng người rồi cắm đầu bứt tốc như tên lửa giữa tiếng hò reo!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["whoosh", "footsteps"],
+      "crowd": { "kind": "runners", "count": 26, "area": "both", "speed": 5.0, "spreadX": 28 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": -1.4,
+          "moveTo": 2.2,
+          "z": 0.72,
+          "pose": "sprintRace",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -1.9,
+          "moveTo": 1.45,
+          "z": 0.64,
+          "pose": "run",
+          "expression": "angry",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "tốc", "actor": "thief", "pose": "sprintRace", "expression": "grin" },
+        { "at": "reo", "actor": "officer", "pose": "run", "expression": "shocked" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Thấy bóng cảnh sát bám sát sau lưng, gã sợ mất mật vượt phắt qua cả đoàn đua!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "bird",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["footsteps"],
+      "crowd": { "kind": "runners", "count": 26, "area": "both", "speed": 4.9, "spreadX": 28 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": -1.2,
+          "moveTo": 2.3,
+          "z": 0.70,
+          "pose": "sprintRace",
+          "expression": "terrified",
+          "facing": "right",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -1.8,
+          "moveTo": 1.25,
+          "z": 0.64,
+          "pose": "run",
+          "expression": "furious",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "vượt", "actor": "thief", "pose": "sprintRace", "expression": "terrified" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ông trọng tài bấm đồng hồ mà trợn tròn mắt vì tưởng gặp thiên tài phá kỷ lục!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "cinematic",
+      "framing": "full",
+      "focus": "referee",
+      "camera": "tracking",
+      "camAngle": "ots",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["tick"],
+      "crowd": { "kind": "spectators", "count": 18, "area": "sidelines", "spreadX": 20 },
+      "actors": [
+        {
+          "id": "referee",
+          "x": 0.36,
+          "z": 0.64,
+          "pose": "hold",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "stopwatch",
+          "talking": false
+        },
+        {
+          "id": "thief",
+          "x": 0.60,
+          "z": 0.68,
+          "pose": "sprintRace",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "moveTo": 1.05,
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "trợn", "actor": "referee", "pose": "jawDrop", "expression": "mindBlown" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Càng sợ bị bắt, gã chạy càng điên cuồng, bỏ xa viên cảnh sát tới cả đoạn dài!",
+      "location": "open_world_marathon_city",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "wide",
+      "focus": "thief",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "camShake": "run",
+      "transition": "whipRight",
+      "fx": ["dust"],
+      "sfx": ["whoosh", "footsteps"],
+      "crowd": { "kind": "runners", "count": 26, "area": "both", "speed": 4.4, "spreadX": 28 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": -0.8,
+          "moveTo": 1.6,
+          "z": 0.72,
+          "pose": "sprintRace",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": -1.3,
+          "moveTo": 1.05,
+          "z": 0.64,
+          "pose": "run",
+          "expression": "worried",
+          "facing": "right",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "xa", "actor": "officer", "pose": "run", "expression": "sad" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Vừa lao qua vạch đích, gã gục xuống thở dốc giữa tiếng reo hò vang trời!",
+      "location": "open_world_marathon_city",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "framing": "full",
+      "focus": "thief",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["confetti"],
+      "sfx": ["success"],
+      "crowd": { "kind": "spectators", "count": 24, "area": "sidelines", "spreadX": 22 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.36,
+          "z": 0.68,
+          "pose": "collapse",
+          "expression": "worried",
+          "facing": "right",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "referee",
+          "x": 0.70,
+          "z": 0.64,
+          "pose": "cheer",
+          "expression": "starstruck",
+          "facing": "left",
+          "holding": "trophy",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "gục", "actor": "thief", "pose": "collapse", "expression": "dead" },
+        { "at": "vang", "actor": "referee", "pose": "holdUp", "expression": "grin" }
+      ],
+      "events": []
+    },
+    {
+      "say": "Ông trọng tài trao ngay cúp vàng kèm cọc tiền thưởng lớn gấp đôi số tiền trong vali!",
+      "location": "open_world_marathon_city",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "crashZoom",
+      "camAngle": "low",
+      "lens": "portrait",
+      "silenceDrop": true,
+      "transition": "cut",
+      "fx": ["sparkle"],
+      "sfx": ["ding"],
+      "crowd": { "kind": "spectators", "count": 20, "area": "sidelines", "spreadX": 20 },
+      "actors": [
+        {
+          "id": "referee",
+          "x": 0.34,
+          "z": 0.66,
+          "pose": "handOver",
+          "expression": "grin",
+          "facing": "right",
+          "talking": false
+        },
+        {
+          "id": "thief",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "receiveItem",
+          "expression": "surprised",
+          "facing": "left",
+          "holding": "briefcase",
+          "bibNumber": "099",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "award_trophy",
+          "type": "trophy",
+          "x": 0.50,
+          "z": 0.62,
+          "scale": 0.62,
+          "initialState": "ground"
+        },
+        {
+          "id": "prize_cash",
+          "type": "money_pile_3d",
+          "x": 0.50,
+          "z": 0.52,
+          "scale": 0.72,
+          "anchored": true
+        }
+      ],
+      "beats": [
+        { "at": "gấp", "actor": "thief", "pose": "jawDrop", "expression": "mindBlown" }
+      ],
+      "events": [
+        {
+          "actor": "referee",
+          "action": "handOver",
+          "target": "award_trophy",
+          "at": "trao",
+          "contactAt": "cúp",
+          "endAt": "lớn",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "say": "Viên cảnh sát vừa lết tới, tên trộm trả lại nguyên chiếc vali bạc rồi cười tươi!",
+      "location": "open_world_marathon_city",
+      "light": "sunset_crimson",
+      "grade": "cinematic",
+      "framing": "medium",
+      "focus": "thief",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "standard",
+      "transition": "cut",
+      "fx": ["dust"],
+      "sfx": ["whoosh"],
+      "crowd": { "kind": "spectators", "count": 18, "area": "sidelines", "spreadX": 18 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.34,
+          "z": 0.66,
+          "pose": "handOver",
+          "expression": "smug",
+          "facing": "right",
+          "bibNumber": "099",
+          "talking": false
+        },
+        {
+          "id": "officer",
+          "x": 0.68,
+          "z": 0.66,
+          "pose": "receiveItem",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [
+        {
+          "id": "returned_case",
+          "type": "briefcase_3d",
+          "x": 0.49,
+          "z": 0.62,
+          "scale": 0.68,
+          "initialState": "ground"
+        }
+      ],
+      "beats": [
+        { "at": "trả", "actor": "officer", "pose": "jawDrop", "expression": "shocked" },
+        { "at": "tươi", "actor": "thief", "pose": "chinSmug", "expression": "grin" }
+      ],
+      "events": [
+        {
+          "actor": "thief",
+          "action": "handOver",
+          "target": "returned_case",
+          "at": "tên",
+          "contactAt": "trả",
+          "endAt": "bạc",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Tôi chỉ mượn cho có động lực chạy thôi! Thế là gã ôm luôn cúp vàng đi về!",
+      "location": "open_world_marathon_city",
+      "light": "golden",
+      "grade": "golden_anime",
+      "framing": "full",
+      "focus": "thief",
+      "camera": "pullOut",
+      "camAngle": "worm",
+      "lens": "wide",
+      "transition": "cut",
+      "fx": ["confetti"],
+      "sfx": ["success"],
+      "quote": "thief",
+      "crowd": { "kind": "spectators", "count": 20, "area": "sidelines", "spreadX": 18 },
+      "actors": [
+        {
+          "id": "thief",
+          "x": 0.36,
+          "z": 0.66,
+          "pose": "hero",
+          "expression": "smug",
+          "facing": "right",
+          "holding": "trophy",
+          "bibNumber": "099",
+          "talking": true
+        },
+        {
+          "id": "officer",
+          "x": 0.70,
+          "z": 0.64,
+          "pose": "facepalm",
+          "expression": "shocked",
+          "facing": "left",
+          "talking": false
+        }
+      ],
+      "props": [],
+      "beats": [
+        { "at": "chạy", "actor": "thief", "pose": "cheer", "expression": "laugh" },
+        { "at": "cúp", "actor": "officer", "pose": "slapForehead", "expression": "dead" }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -32,7 +32,7 @@ export type Extra = {
 
 const HEIGHT = 1.7; // a stickman in metres
 export const METRE = 362 / HEIGHT; // character drawing units per metre
-const STAGE_W = 4.2; // metres from x=0 to x=1 in a story
+export const STAGE_W = 4.2; // metres from x=0 to x=1 in a story
 const STAGE_D = 3; // metres from z=0 to z=1 in a story
 /** The 3D picture is drawn at exactly the frame size, pixel for pixel. (It used to be enlarged by 3 % to hide the edges of a blur. Nothing is blurred any more, and the enlargement itself softened every frame.) */
 export const OVERSCAN = 1;
@@ -302,7 +302,7 @@ export const trackingDeltaFor = (shot: ResolvedShot, frame: number): { dxM: numb
   if (spanX <= 0.02 && spanZ <= 0.02) return { dxM: 0, dzM: 0 };
   const midX = (x0 + x1) * 0.5, midZ = (z0 + z1) * 0.5;
   const curX = actorXAt(shot, focusActor, frame), curZ = actorZAt(shot, focusActor, frame);
-  const gain = spanX >= 0.55 || spanZ >= 0.35 ? 0.88 : 0.72;
+  const gain = spanX >= 0.55 || spanZ >= 0.35 ? 0.98 : 0.85;
   return {
     dxM: (curX - midX) * STAGE_W * gain,
     dzM: (curZ - midZ) * STAGE_D * gain,

@@ -107,7 +107,9 @@ export function refillLaneBuffer(
       const story = episodeToStory(ep);
       if (lane === "shorts") {
         story.format = "9:16";
-        story.shots = story.shots.slice(0, 4); // tight < 60s vertical Short cut
+        if (story.shots.length > 15) {
+          story.shots = story.shots.slice(0, 15); // preserve complete 4-act arc (45-59s), never hack to 4 shots!
+        }
       }
       writeJsonAtomic(storyPath, story);
       writeJsonAtomic(actionsPath, buildActionsManifest(story, slug));

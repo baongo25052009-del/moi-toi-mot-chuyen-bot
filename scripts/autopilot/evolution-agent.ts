@@ -203,11 +203,11 @@ Trả về JSON dạng:
     ...
   }
 }
-QUY TẮC BẮT BUỘC:
+QUY TẮC BẮT BUỘC (v36 MONUMENTAL WORLD):
 1. "location.name" bắt đầu bằng "auto_", chỉ gồm chữ thường a-z, số, dấu gạch dưới (<= 32 ký tự).
-2. Bắt buộc có ít nhất 2 nguồn sáng thật ("streetlamp", "ceiling_light", "wall_sconce", "lamp", hoặc "lantern") và 8-18 parts.
-3. Không đặt vật cản ngay trên sân khấu stage [0, 0, 1.5] (giữ vùng x in [-1.8, 1.8], z in [0.5, 2.5] thoáng cho nhân vật diễn!).
-4. Mọi biển hiệu/chữ viết ("sign") trong bối cảnh 3D PHẢI 100% Tiếng Việt có dấu chuẩn NFC (CẤM chữ tiếng Anh như STOP, OPEN, CAFE, MENU, EXIT!).
+2. Bắt buộc có ít nhất 2 nguồn sáng thật ("streetlamp", "ceiling_light", "wall_sconce", "lamp", hoặc "lantern") và 18-32 parts (dùng repeat/scatter để xây thế giới NGOÀI TRỜI sâu >= 140m, rộng >= 90m — CẤM phòng hộp bé tí 10x10m!).
+3. Không đặt vật cản ngay trên sân khấu stage [0, 0, 1.5] và giữ hành lang chạy thoáng rộng (x in [-24, 24], z in [-1.5, 3.0]) để nhân vật & đám đông shot.crowd chạy không bị vướng!
+4. Mọi biển hiệu/chữ viết ("sign") trong bối cảnh 3D PHẢI 100% Tiếng Việt có dấu chuẩn NFC (CẤM chữ tiếng Anh như STOP, OPEN, CAFE, MENU, EXIT!) và treo cao y >= 4.2m khi ở trên đường chạy!
 ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`;
 
     const llm = await callFreeLlmWaterfall(systemPrompt, userPrompt);

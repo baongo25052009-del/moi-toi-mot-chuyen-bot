@@ -372,25 +372,27 @@ ${samples.length ? JSON.stringify(samples, null, 2) : "(Không tải được m�
 3) Các ý tưởng đã dùng trước đó (CẤM TRÙNG LẶP):
 ${JSON.stringify(existingBriefs.freshViralIdeas.map((i) => i.title))}
 
-QUY TẮC BẮT BUỘC CHO Ý TƯỞNG TRIỆU VIEW:
-- Mỗi ý tưởng PHẢI xoay quanh đồ vật & hành động CỤ THỂ dựng được 1:1 trong thế giới 3D (chìa khóa, két sắt, phong bì tiền, điện thoại, ly cà phê, camera an ninh, bảng điểm, cửa khóa, vali, đồng hồ, nút đỏ...) — CẤM ý tưởng trừu tượng thơ mộng (như "cửa hàng bán ký ức", "bông hoa đếm ngược")!
-- Hook 0–2.5s PHẢI <= 14 từ, đánh thẳng vào biến cố hoặc con số gây sốc khiến người lướt phải dừng tay ngay!
-- Twist cuối PHẢI bất ngờ nhưng 100% logic, nối vòng lặp về cảnh mở đầu, KHÔNG spoken CTA!
+QUY TẮC BẮT BUỘC CHO Ý TƯỞNG TRIỆU VIEW (v36 RICKS CLIPS × ZACK D. FILMS):
+- Mỗi ý tưởng PHẢI xoay quanh đồ vật & hành động CỤ THỂ dựng được 1:1 trong thế giới 3D (két sắt, phong bì tiền, điện thoại, ly cà phê, camera an ninh, bảng điểm, cửa khóa, vali bạc, đồng hồ bấm giờ, cúp vàng, vạch đích...) — CẤM ý tưởng trừu tượng thơ mộng và CẤM lặp mô-típ cũ ("chìa khóa vàng", "nút đỏ nhận 10 tỷ thử lòng", "rạp thực tế ảo")!
+- Liên kết không gian tuyệt đối: Toàn bộ câu chuyện diễn ra trong 1 đại bối cảnh liền mạch (VD: đại lộ marathon 240m, phố cổ đèn lồng, bến tàu cảng, trường học...) — CẤM nhảy 3-4 thành phố không liên quan!
+- Đám đông thật: Mọi giải chạy, cuộc thi, sân vận động, chợ đông PHẢI ghi chú cần crowd nền sống động!
+- Hook 0–2.5s PHẢI <= 14 từ, đánh thẳng vào biến cố hài hước/gây sốc khiến người lướt phải dừng tay ngay!
+- Twist cuối PHẢI bất ngờ nhưng 100% logic, nối vòng lặp về cảnh mở đầu, KHÔNG đạo lý sách giáo khoa, KHÔNG spoken CTA!
 
 Hãy xuất JSON theo đúng định dạng:
 {
-  "styleDirectives": ["5 quy tắc đạo diễn 2.5D sắc gọn tiếng Việt để tăng retention 0-3s, diễn xuất anticipation-overshoot, ánh sáng ấm & bóng tím"],
+  "styleDirectives": ["5 quy tắc đạo diễn 2.5D sắc gọn tiếng Việt về đám đông nền sống động, liên kết địa lý logic, nhất quán đạo cụ, chạy 8 pha thật, góc quay đa dạng & ánh sáng ấm bóng tím"],
   "freshViralIdeas": [
     {
       "genre": "whatif" | "rule_bent" | "horror" | "history_weird" | "clever_trick" | "science_mystery",
-      "title": "Tiêu đề tiếng Việt <= 56 ký tự gây tò mò cực mạnh (có con số hoặc nghịch lý)",
+      "title": "Tiêu đề tiếng Việt <= 56 ký tự gây tò mò/hài hước (có con số hoặc nghịch lý)",
       "hook": "Câu mở 0-2.5s <= 14 từ vào thẳng biến cố cụ thể",
       "twist": "Cú lật thông minh cực hợp lý ở 3 giây cuối nối vòng lặp về cảnh mở",
-      "suggestedSetting": "Bối cảnh 3D gần gũi đời thực (quán cà phê, ngân hàng, thang máy, con hẻm, công sở, lớp học...)"
+      "suggestedSetting": "1 đại bối cảnh 3D liền mạch đời thực (đại lộ marathon 240m, bến tàu, sân thượng, chợ cổ, lớp học...)"
     }
   ]
 }
-Tạo đúng 6 ý tưởng hoàn toàn mới cực cuốn, dễ hiểu 100% khi tắt tiếng.`;
+Tạo đúng 6 ý tưởng hoàn toàn mới cực cuốn, hài hước, zero sạn logic, dễ hiểu 100% khi tắt tiếng.`;
 
   const llm = await callFreeLlmWaterfall(systemPrompt, userPrompt);
   let nextDirectives = existingBriefs.styleDirectives;

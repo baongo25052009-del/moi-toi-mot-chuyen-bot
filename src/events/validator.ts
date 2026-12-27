@@ -45,7 +45,7 @@ const ACTION_PATTERNS: { re: RegExp; hint: ExpectedActionHint }[] = [
   { re: /nhặt\s+(?:chiếc\s+)?chìa\s+khóa|cầm\s+(?:chiếc\s+)?chìa\s+khóa/i, hint: { phrase: "nhặt/cầm chìa khóa", verbs: ["pickUp", "grab"], requiredPropTypes: ["key_3d", "key"] } },
   { re: /mở\s+(?:chiếc\s+)?phong\s+bì|rút\s+tấm\s+thiệp/i, hint: { phrase: "cầm/mở phong bì", verbs: ["pickUp", "grab", "liftToEye", "handOver"], requiredPropTypes: ["envelope_3d", "invitation_card_3d", "letter", "card"] } },
   { re: /nhấc\s+(?:chiếc\s+)?va-?li|xách\s+(?:chiếc\s+)?va-?li/i, hint: { phrase: "nhấc vali", verbs: ["pickUp", "grab"], requiredPropTypes: ["briefcase_3d", "suitcase"] } },
-  { re: /(?:đưa|trao|gửi)\s+(?:tận\s+tay\s+)?(?:tấm\s+)?(?:thư|lời\s+mời|thiệp|phong\s+bì)/i, hint: { phrase: "trao lời mời/thiệp", verbs: ["handOver", "grab", "liftToEye"], requiredPropTypes: ["invitation_card_3d", "envelope_3d", "letter", "card"] } },
+  { re: /(?:đưa|trao|gửi)\s+(?:tận\s+tay\s+)?(?:tấm\s+)?(?:thư(?![\p{L}])|lời\s+mời|thiệp|phong\s+bì)/iu, hint: { phrase: "trao lời mời/thiệp", verbs: ["handOver", "grab", "liftToEye"], requiredPropTypes: ["invitation_card_3d", "envelope_3d", "letter", "card"] } },
 ];
 
 type VisualElementRule = {

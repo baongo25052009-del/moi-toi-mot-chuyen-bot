@@ -315,6 +315,34 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     }
+    case "briefcase": {
+      const k = c ?? "#9aa5b4";
+      return (
+        <g>
+          {/* Grip handle arch */}
+          <path d="M -28 -116 L -28 -134 Q -28 -144 -18 -144 L 18 -144 Q 28 -144 28 -134 L 28 -116" fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M -28 -116 L -28 -134 Q -28 -144 -18 -144 L 18 -144 Q 28 -144 28 -134 L 28 -116" fill="none" stroke="#2c313d" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+          {/* Metallic silver-slate briefcase shell */}
+          <rect x={-76} y={-114} width={152} height={110} rx={12} {...s(k, 5)} />
+          {/* Upper beveled lid seam + specular reflection bar */}
+          <path d="M -72 -102 L 72 -102" stroke="#e8eef6" strokeWidth={4} opacity={0.55} strokeLinecap="round" />
+          <path d="M -75 -74 L 75 -74" stroke={INK} strokeWidth={3.8} />
+          <path d="M -60 -98 L -28 -16 L -12 -16 L -44 -98 Z" fill="#ffffff" opacity={0.22} />
+          {/* Vertical reinforcing aluminum ribs */}
+          <rect x={-46} y={-112} width={8} height={106} rx={2} fill={shade(k, 0.16)} opacity={0.55} />
+          <rect x={38} y={-112} width={8} height={106} rx={2} fill={shade(k, 0.16)} opacity={0.55} />
+          {/* Reinforced dark corner guards */}
+          <path d="M -76 -96 L -76 -104 Q -76 -114 -66 -114 L -58 -114" fill="none" stroke="#394150" strokeWidth={7} strokeLinecap="round" />
+          <path d="M 76 -96 L 76 -104 Q 76 -114 66 -114 L 58 -114" fill="none" stroke="#394150" strokeWidth={7} strokeLinecap="round" />
+          <path d="M -76 -22 L -76 -14 Q -76 -4 -66 -4 L -58 -4" fill="none" stroke="#394150" strokeWidth={7} strokeLinecap="round" />
+          <path d="M 76 -22 L 76 -14 Q 76 -4 66 -4 L 58 -4" fill="none" stroke="#394150" strokeWidth={7} strokeLinecap="round" />
+          {/* Twin golden brass clasps */}
+          <rect x={-40} y={-84} width={18} height={22} rx={3} {...s("#f2c230", 3.5)} />
+          <rect x={22} y={-84} width={18} height={22} rx={3} {...s("#f2c230", 3.5)} />
+          {o.label ? <Label x={0} y={-36} text={o.label} size={24} w={118} color="#1f2937" /> : null}
+        </g>
+      );
+    }
     case "bag":
     case "moneybag": {
       const k = c ?? (type === "moneybag" ? "#c9a46a" : "#b07a4a");
@@ -2776,7 +2804,7 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   chopsticks: { s: 0.55, dy: 60 }, // B04 R2: student eats with these (shots 4/9/10/11)
   cashvnd: { s: 0.45, dy: 30 }, // B04 R2: VND bills the student pays with (shot 6)
   map: { s: 0.28, dy: 270, dx: -140 }, // E27 v4 (QC v3 S11): the red X sits at the map's top-right corner (local +140,-270); dx/dy put the X exactly at the hand so the hand grips the map's top corner ON the X, and the smaller scale keeps the map off the face
-  bag: { s: 0.6, dy: 60 }, moneybag: { s: 0.6, dy: 60 }, lightbulb: { s: 0.5, dy: 60 }, pencil: { s: 0.55, dy: 60 }, pencil_b07: { s: 0.32, dy: 40 },
+  bag: { s: 0.6, dy: 60 }, briefcase: { s: 0.50, dy: 142 }, moneybag: { s: 0.6, dy: 60 }, lightbulb: { s: 0.5, dy: 60 }, pencil: { s: 0.55, dy: 60 }, pencil_b07: { s: 0.32, dy: 40 },
   flag: { s: 0.6, dy: 120 }, sign: { s: 0.5, dy: 150 }, bucket: { s: 0.6, dy: 40 }, paintcan: { s: 0.6, dy: 40 },
   trophy: { s: 0.6, dy: 50 }, camera: { s: 0.55, dy: 30 }, pizza: { s: 0.6, dy: 20 }, cake: { s: 0.6, dy: 40 }, guitar: { s: 0.5, dy: 60 }, // B03 R3 (stills R1 F1): 0.75 hid ongcu's head; 500u guitar at 0.5 = 250u, head shows above the body
   bomb: { s: 0.45, dy: 50 }, dynamite: { s: 0.5, dy: 60 }, syringe: { s: 0.5, dy: 60 }, pill: { s: 0.5, dy: 20 },

@@ -15,6 +15,7 @@ import { CANVAS, Location3D } from "./Location3D";
 import { PostChain } from "./PostChain";
 import { Billboards, CharTextureBaker, type BakedCard, type BakedTexState } from "./BillboardProbe";
 import { Character3D } from "./Character3D";
+import { Crowd3D } from "./Crowd3D";
 import { inferLightPreset, type LightName } from "./lights";
 import { evaluateWorldRule, RuleSeamFX } from "./RulePhysics";
 import { sampleRig, samplePoleAim } from "./rigFrame";
@@ -371,6 +372,7 @@ export const Scene3D: React.FC<{
         walking={s.walking}
         walkDist={(s.walkDistMetres + (ad?.walkDistMetres ?? 0)) > 0 ? (s.walkDistMetres + (ad?.walkDistMetres ?? 0)) : undefined}
         held={held}
+        bibNumber={s.a.bibNumber}
         strikeTimes={strikeTimes}
         heldAngle={heldAngle}
         handTarget={finalHandTarget}
@@ -550,6 +552,7 @@ export const Scene3D: React.FC<{
             <Location3D location={location} objects={objects} view={view} extras={extras} time={clock} shotTime={t} worldFx={shot.worldFx} qa={qa} light={activeLight} postInk={!mask} />
             {shadows}
             {figures3d}
+            {!mask && shot.crowd && <Crowd3D crowd={shot.crowd} axes={axes} camPos={view.from} t={t} shotSeed={shot.index * 31 + 7} />}
             {!mask && <RuleSeamFX evalRule={ruleEval} origin={ruleOrigin} t={t} />}
             {needsBillboardBake && <Billboards chars={bakedCards} texState={texState} frame={frame} onFrameRenderedRef={onFrameRenderedRef} />}
             {!mask && <PostChain cinema={cinemaOpts} ready={!needsBillboardBake || texState.frame === frame} />}

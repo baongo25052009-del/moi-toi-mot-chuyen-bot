@@ -12,7 +12,10 @@ export type StoryCraftIssue = {
     | "PREMISE_OVERLAP"
     | "RUN_IN_PLACE_BUG"
     | "FLAT_CAMERA_ANGLES"
-    | "PREACHY_MORAL_ENDING";
+    | "PREACHY_MORAL_ENDING"
+    | "TELEPORT_GEOGRAPHY_BUG"
+    | "MISSING_CROWD_BUG"
+    | "PROP_MISMATCH_BUG";
   message: string;
 };
 
@@ -236,4 +239,170 @@ export function auditCinemaAndMotion(story: Story): StoryCraftIssue[] {
 
   return issues;
 }
+
+/** Distinct geographic/city regions — consecutive shots may move inside the same region or adjacent everyday zones, NEVER teleport across distant cities without travel narration! */
+const REGION_MAP: Record<string, string> = {
+  open_world_marathon_city: "marathon_city",
+  stadium: "marathon_city",
+  racetrack: "marathon_city",
+  open_world_saigon_rooftop_skyline: "saigon",
+  open_world_rooftop_sunset: "saigon",
+  open_world_penthouse_office: "saigon",
+  open_world_hoian_lantern_river: "hoian",
+  open_world_halong_floating_village: "halong",
+  open_world_dalat_pine_villa: "dalat",
+  open_world_cable_car_sky: "dalat",
+  open_world_snow_mountain: "mountain",
+  open_world_underwater_ocean: "ocean",
+  open_world_tropical_beach: "beach",
+  open_world_desert_island: "beach",
+  open_world_spaceport: "space",
+  cockpit: "space",
+  open_world_prehistoric_wild: "prehistoric",
+  open_world_temple_bamboo: "ancient",
+  palace132: "ancient",
+  temple: "ancient",
+  open_world_haunted_house: "horror",
+  open_world_dark_forest: "horror",
+  open_world_bunker_shelter: "horror",
+  open_world_elevator_13: "horror",
+};
+
+const DISTANT_EXCLUSIVE_REGIONS = new Set([
+  "saigon",
+  "hoian",
+  "halong",
+  "dalat",
+  "marathon_city",
+  "ocean",
+  "space",
+  "prehistoric",
+  "mountain",
+]);
+
+const TRAVEL_TRANSITION_RE =
+  /(?:máy bay|bay tới|bay sang|chuyến tàu|lái xe tới|chạy xe sang|dịch chuyển|xuyên không|giấc mơ|tỉnh giấc|về tới nhà|hôm sau|ngày hôm sau|tuần sau|tháng sau|một năm sau)/i;
+
+/**
+ * v36 World Geographic Continuity Gate:
+ * Prevents nonsensical city teleportation (e.g. Saigon 88th-floor rooftop -> Hoi An -> Ha Long -> Da Lat -> back to Saigon!)
+ * inside one continuous scene without any travel/time-skip narration.
+ */
+export function auditWorldContinuity(story: Story): StoryCraftIssue[] {
+  const issues: StoryCraftIssue[] = [];
+  const usedDistinctRegions: string[] = [];
+
+  for (let i = 0; i < story.shots.length; i++) {
+    const loc = story.shots[i].location;
+    if (!loc) continue;
+    const reg = REGION_MAP[loc];
+    if (reg && DISTANT_EXCLUSIVE_REGIONS.has(reg) && !usedDistinctRegions.includes(reg)) {
+      usedDistinctRegions.push(reg);
+    }
+    if (i === 0) continue;
+    const prevLoc = story.shots[i - 1].location;
+    if (!prevLoc || prevLoc === loc) continue;
+    const prevReg = REGION_MAP[prevLoc];
+    if (
+      prevReg &&
+      reg &&
+      prevReg !== reg &&
+      DISTANT_EXCLUSIVE_REGIONS.has(prevReg) &&
+      DISTANT_EXCLUSIVE_REGIONS.has(reg) &&
+      !TRAVEL_TRANSITION_RE.test(story.shots[i].say) &&
+      !TRAVEL_TRANSITION_RE.test(story.shots[i - 1].say)
+    ) {
+      issues.push({
+        severity: "error",
+        code: "TELEPORT_GEOGRAPHY_BUG",
+        message: `Shot ${i - 1} -> ${i}: nhảy bối cảnh phi logic giữa hai vùng xa nhau ("${prevLoc}" [${prevReg}] -> "${loc}" [${reg}]) mà không có cảnh di chuyển! Hãy giữ trọn mạch truyện trong 1 thế giới liền mạch rộng lớn (hoặc các bối cảnh cùng thành phố/khu vực)!`,
+      });
+    }
+  }
+
+  if (usedDistinctRegions.length >= 3) {
+    const hasAnyTravel = story.shots.some((s) => TRAVEL_TRANSITION_RE.test(s.say));
+    if (!hasAnyTravel) {
+      issues.push({
+        severity: "error",
+        code: "TELEPORT_GEOGRAPHY_BUG",
+        message: `Kịch bản dịch chuyển qua ${usedDistinctRegions.length} vùng/thành phố tách biệt (${usedDistinctRegions.join(" -> ")}) trong chưa đầy 1 phút -> rời rạc, phi logic! Hãy chọn 1 đại bối cảnh duy nhất (VD: open_world_marathon_city) hoặc 2 bối cảnh gắn kết chặt chẽ.`,
+      });
+    }
+  }
+  return issues;
+}
+
+const MASS_CROWD_RE =
+  /(?:marathon|giải\s+chạy|cuộc\s+đua|khán\s+giả|cổ\s+động\s+viên|đám\s+đông|hàng\s+trăm\s+người|hàng\s+ngàn\s+người|reo\s+hò|vạch\s+đích|sân\s+vận\s+động|đoàn\s+người|chợ\s+đông)/i;
+
+/**
+ * v36 Crowd Presence Gate:
+ * Never render a "marathon", "cheering crowd", "finish line", or "busy market" on a completely deserted street with 1-2 actors!
+ */
+export function auditCrowdPresence(story: Story): StoryCraftIssue[] {
+  const issues: StoryCraftIssue[] = [];
+  const isMarathonStory = /(?:marathon|giải\s+chạy|cuộc\s+đua)/i.test(
+    `${story.title} ${story.shots.map((s) => s.say).join(" ")}`,
+  );
+
+  story.shots.forEach((shot, i) => {
+    if (shot.framing === "close" || shot.framing === "extreme") return;
+    const isMassShot = MASS_CROWD_RE.test(shot.say) || (isMarathonStory && shot.actors.some((a) => a.pose === "run" || a.pose === "sprintRace"));
+    if (!isMassShot) return;
+    if (shot.actors.length <= 3 && (!shot.crowd || shot.crowd.count < 8)) {
+      issues.push({
+        severity: "error",
+        code: "MISSING_CROWD_BUG",
+        message: `Shot ${i}: lời kể nói về sự kiện đông người ("${shot.say.slice(0, 60)}...") nhưng trên màn hình chỉ có ${shot.actors.length} nhân vật (thiếu shot.crowd)! Hãy thêm crowd: { kind: "runners"|"spectators"|"market", count: 16..28, area: "both" }!`,
+      });
+    }
+  });
+  return issues;
+}
+
+const SUITCASE_TEXT_RE = /(?:vali|va\s+li|cặp\s+táp)/i;
+const WRONG_FOR_SUITCASE = new Set(["moneybag", "bag", "box", "bucket"]);
+
+/**
+ * v36 Prop Identity & Continuity Gate:
+ * Blocks morphing props where narration says "vali" (suitcase) yet the character holds a brown "moneybag" or "bag"!
+ */
+export function auditPropContinuity(story: Story): StoryCraftIssue[] {
+  const issues: StoryCraftIssue[] = [];
+  const storyIsSuitcase = SUITCASE_TEXT_RE.test(`${story.title} ${story.shots.map((s) => s.say).join(" ")}`);
+
+  story.shots.forEach((shot, i) => {
+    const mentionsSuitcase = SUITCASE_TEXT_RE.test(shot.say);
+    for (const a of shot.actors) {
+      if (a.holding && WRONG_FOR_SUITCASE.has(a.holding) && (mentionsSuitcase || (storyIsSuitcase && (a.pose === "run" || a.pose === "sprintRace")))) {
+        issues.push({
+          severity: "error",
+          code: "PROP_MISMATCH_BUG",
+          message: `Shot ${i} (${a.id}): câu chuyện nói về "chiếc vali" nhưng nhân vật lại cầm "${a.holding}" -> sai đạo cụ (biến vali thành bao tải)! Hãy dùng holding: "briefcase" xuyên suốt để khớp 100% với briefcase_3d!`,
+        });
+      }
+    }
+    for (const b of shot.beats) {
+      if (b.holding && WRONG_FOR_SUITCASE.has(b.holding) && mentionsSuitcase) {
+        issues.push({
+          severity: "error",
+          code: "PROP_MISMATCH_BUG",
+          message: `Shot ${i} beat @ "${b.at}": lời kể nói về "chiếc vali" nhưng beat đổi holding sang "${b.holding}"! Hãy dùng holding: "briefcase"!`,
+        });
+      }
+    }
+  });
+  return issues;
+}
+
+/** Combined v36 Logic, World Continuity, Crowd Presence & Prop Consistency Audit. */
+export function auditFullLogicAndContinuity(story: Story): StoryCraftIssue[] {
+  return [
+    ...auditWorldContinuity(story),
+    ...auditCrowdPresence(story),
+    ...auditPropContinuity(story),
+  ];
+}
+
 

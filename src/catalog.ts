@@ -241,7 +241,7 @@ export const PROPS = [
   // furniture / room
   "desk", "table", "chair", "stool", "bed", "blanket", "couch", "shelf", "lamp", "floorlamp", "door", "window", "plant", "trashcan",
   // objects
-  "box", "crate", "barrel", "bag", "moneybag", "money", "coins", "coin", "gem", "trophy", "key", "lock", "book", "paper",
+  "box", "crate", "barrel", "bag", "briefcase", "moneybag", "money", "coins", "coin", "gem", "trophy", "key", "lock", "book", "paper",
   "letter", "card", "photo", "playcard", "ticket", "phone", "laptop", "computer", "tv", "clock", "stopwatch", "calendar", "button", "lever", "liemachine", "rampump", "firebox",
   "lightbulb", "bottle", "potion", "cup", "mug", "plate", "food", "pizza", "cake", "bucket", "paintcan", "hammer", "wrench",
   "pencil", "pencil_b07", "magnifier", "telescope", "mirror", "camera", "microphone", "megaphone", "flag", "sign", "arrowsign", "board", "chart",
