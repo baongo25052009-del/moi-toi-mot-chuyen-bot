@@ -1,22 +1,22 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-28T06:37:01.774Z",
-  "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.149 lượt xem) · đăng 1 bình luận mới",
-  "medianViews": 1149,
+  "updatedAt": "2026-12-28T10:23:43.280Z",
+  "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem) · đổi thử 4 tiêu đề mới",
+  "medianViews": 1177,
   "videosChecked": 14,
-  "commentsPostedThisRun": 1,
-  "titlesSwappedThisRun": 0,
+  "commentsPostedThisRun": 0,
+  "titlesSwappedThisRun": 4,
   "trackedVideos": [
     {
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 887,
+      "views": 1263,
       "likes": 11,
-      "comments": 0,
+      "comments": 1,
       "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
       "scheduledAtVN": "2026-12-28T11:15:00+07:00"
     },
     {
@@ -33,38 +33,38 @@
     },
     {
       "videoId": "SBrJugKQQU0",
-      "title": "Vụ Mua Lại Sân Vận Động Bằng Hai Trăm Con Gà Trống",
+      "title": "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động?",
       "privacyStatus": "public",
       "views": 1033,
       "likes": 5,
       "comments": 1,
       "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-25T11:15:00+07:00"
     },
     {
       "videoId": "wYw_4IemDCg",
-      "title": "Khi Đồ Càng Nhẹ Càng Nặng Ngàn Cân Còn Két Sắt Lại Bay Lơ Lửng",
+      "title": "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời?",
       "privacyStatus": "public",
       "views": 1049,
       "likes": 8,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-23T20:30:00+07:00"
     },
     {
       "videoId": "lVRrP4YaTgk",
-      "title": "Sẽ Ra Sao Nếu Bạn Phải Sinh Tồn 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
+      "title": "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
       "privacyStatus": "public",
       "views": 993,
       "likes": 6,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-22T19:00:00+07:00"
     },
     {
@@ -141,14 +141,14 @@
     },
     {
       "videoId": "dJbE_1K8Sac",
-      "title": "Mật Mã Thí Nghiệm Phòng Bốn Mươi Tư",
+      "title": "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này",
       "privacyStatus": "public",
       "views": 900,
       "likes": 7,
       "comments": 3,
       "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-10T19:00:00+07:00"
     }
   ],
@@ -163,6 +163,30 @@
       "videoId": "nE2Zyo83Xvw",
       "action": "comment_posted",
       "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào? #\""
+    },
+    {
+      "at": "2026-12-28T10:23:43.280Z",
+      "videoId": "SBrJugKQQU0",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động? #short\" (Sau 78h chỉ đạt 1033 view (< ngưỡng 1130) → chuyển sang tiêu đề B)"
+    },
+    {
+      "at": "2026-12-28T10:23:43.280Z",
+      "videoId": "wYw_4IemDCg",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời? #sho\" (Sau 117h chỉ đạt 1049 view (< ngưỡng 1130) → chuyển sang tiêu đề B)"
+    },
+    {
+      "at": "2026-12-28T10:23:43.280Z",
+      "videoId": "lVRrP4YaTgk",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie? #\" (Sau 142h chỉ đạt 993 view (< ngưỡng 1130) → chuyển sang tiêu đề B)"
+    },
+    {
+      "at": "2026-12-28T10:23:43.280Z",
+      "videoId": "dJbE_1K8Sac",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện \" (Sau 430h chỉ đạt 900 view (< ngưỡng 1130) → chuyển sang tiêu đề B)"
     }
   ]
 }
