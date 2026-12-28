@@ -214,6 +214,57 @@ export function critiqueStory(
   if (visualActionSync < 70) {
     rewriteAdvice.push("Thêm `beats` hoặc `events` đúng từ động từ hành động ở mỗi cảnh kể chuyện.");
   }
+  // v50 real-video QA lessons: penalize 10/10 single-location monoculture, empty stages, and speedlines on calm poses.
+  const uniqueLocs = new Set(shots.map((s) => s.location || "").filter(Boolean));
+  if (shots.length >= 7 && uniqueLocs.size <= 1) {
+    visualActionSync -= 18;
+    weaknesses.push(`Cả ${shots.length} cảnh kẹt cứng 1 bối cảnh duy nhất (${[...uniqueLocs][0] || "trống"})`);
+    rewriteAdvice.push("Đổi qua lại 2–3 bối cảnh khớp lời kể (VD: auto_sky_observatory + open_world_cyber_lab / open_world_detective_office).");
+  }
+  const emptyPropShots = shots.filter((s) => (s.props?.length ?? 0) === 0).length;
+  if (shots.length >= 6 && emptyPropShots / shots.length > 0.55) {
+    visualActionSync -= 16;
+    weaknesses.push(`${emptyPropShots}/${shots.length} cảnh trống đạo cụ (chỉ đứng nói suông)`);
+    rewriteAdvice.push("Đặt đạo cụ kể chuyện cụ thể (laptop/phone/monitor_wall_3d/desk/book/telescope_3d) khớp lời kể.");
+  }
+  const CALM_POSES = new Set(["stand", "think", "talk", "read", "inspect", "pointBook", "nod"]);
+  const calmSpeedlineShots = shots.filter(
+    (s) =>
+      Array.isArray((s as { fx?: string[] }).fx) &&
+      (s as { fx?: string[] }).fx!.includes("speedlines") &&
+      (s.actors ?? []).every((a) => CALM_POSES.has(a.pose ?? "stand") && !a.moveTo),
+  ).length;
+  if (calmSpeedlineShots > 0) {
+    visualActionSync -= Math.min(20, calmSpeedlineShots * 10);
+    weaknesses.push(`${calmSpeedlineShots} cảnh đứng/suy nghĩ bình tĩnh nhưng bị bắn speedlines`);
+    rewriteAdvice.push("Chỉ dùng speedlines khi chạy nhanh/nổ/giật mình mạnh, tuyệt đối bỏ ở cảnh đứng nghĩ.");
+  }
+  // v51 rules from 01_KICH_BAN.md, 02_PHAN_CANH.md, 03_HOAT_HINH.md:
+  const sharedFrameShots = shots.filter((s) => (s.actors?.length ?? 0) >= 2).length;
+  if (shots.length >= 6 && sharedFrameShots === 0) {
+    visualActionSync -= 16;
+    weaknesses.push("Hai nhân vật không bao giờ đứng chung khung hình (chỉ thay phiên đứng lẻ)");
+    rewriteAdvice.push("Tạo ít nhất 2–3 cảnh có 2 nhân vật cùng khung tương tác (giữ đúng trái–phải theo luật 180°).");
+  }
+  const idleStandShots = shots.filter(
+    (s) =>
+      (s.actors ?? []).length > 0 &&
+      (s.actors ?? []).every((a) => (a.pose ?? "stand") === "stand" && !a.moveTo) &&
+      (s.beats?.length ?? 0) === 0 &&
+      (s.events?.length ?? 0) === 0,
+  ).length;
+  if (idleStandShots >= 2) {
+    visualActionSync -= Math.min(26, idleStandShots * 8);
+    weaknesses.push(`${idleStandShots} cảnh nhân vật đứng yên không cử động (pose=stand, 0 hành động)`);
+    rewriteAdvice.push("Dùng đúng động từ hành động: soi->inspect, chụp->photo, cười chê->laughBelly, sững sờ->jawDrop/dodge, tìm thấy->pickUp.");
+  }
+  const UNVERIFIED_CLAIM_RE = /(?:công\s+nghệ\s+ai\s+hiện\s+đại\s+đã\s+quét|ai\s+đã\s+xác\s+nhận|ba\s+vết\s+bụi\s+tương\s+tự|bức\s+ảnh\s+mặt\s+trăng\s+năm\s+xưa|cả\s+thế\s+giới\s+phải\s+tò\s+mò)/i;
+  const fullNarr = shots.map((s) => String(s.say ?? "")).join(" ");
+  if (UNVERIFIED_CLAIM_RE.test(fullNarr)) {
+    visualActionSync -= 22;
+    weaknesses.push("Kịch bản có chi tiết không rõ nguồn/bịa (VD: 'AI đã xác nhận', 'ảnh năm xưa' không rõ tàu/năm)");
+    rewriteAdvice.push("Bỏ chi tiết không có nguồn; nêu rõ sự kiện/năm/địa điểm thật hoặc nói rõ giả thuyết 'Nếu...'.");
+  }
   visualActionSync = Math.max(0, Math.min(100, visualActionSync));
 
   // 5. Camera Cinematography Diversity (0-100)

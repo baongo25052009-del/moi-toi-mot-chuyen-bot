@@ -148,9 +148,9 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
   // Layer 4: Native 1080p60 sharpness & encoding pipeline
   const crSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "chunk-render.ts"), "utf8");
   const postSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "PostChain.tsx"), "utf8");
-  const hasCasAnd60 = /cas=0\.(?:3[8-9]|4[0-5])/.test(crSrc) && crSrc.includes("aq-mode=3") && crSrc.includes("minterpolate=fps=60") && crSrc.includes("deblock=-1,-1");
+  const hasCasAnd60 = /cas=0\.(?:3[8-9]|4[0-5])/.test(crSrc) && crSrc.includes("aq-mode=3") && crSrc.includes("minterpolate=fps=60") && crSrc.includes("deblock=-1,-1") && crSrc.includes('?? "dup"');
   const fxaaGated = postSrc.includes("softGl && gl.getPixelRatio() < 0.7");
-  push(4, "encode.ultra_sharp_1080p60", hasCasAnd60 && fxaaGated, hasCasAnd60 && fxaaGated ? "CAS + aq-mode=3 + deblock=-1,-1 + 60fps + FXAA off at 1080p" : "sharpness/60fps pipeline incomplete");
+  push(4, "encode.ultra_sharp_1080p60", hasCasAnd60 && fxaaGated, hasCasAnd60 && fxaaGated ? "CAS + aq-mode=3 + deblock=-1,-1 + clean dup 60fps + FXAA off at 1080p" : "sharpness/60fps/zero-ghosting pipeline incomplete");
 
   // Layer 5: Audio v6 & ASR loanword fairness config
   const gateSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "qa", "full-gate.ts"), "utf8");
@@ -219,6 +219,36 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
     growthOk ? "Dynamic SEO + Hero A/B thumbnails + containsSyntheticMedia=false + 2h post-publish optimizer active" : "v48 YouTube growth pipeline incomplete",
   );
 
+  // Layer 10: v51 Vietnamese compound subtitles + Claude 12 hard rules + truthfulness & closer framing
+  const capSrc = fs.existsSync(path.join(REPO_ROOT, "src", "scene", "KaraokeCaptions.tsx"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "src", "scene", "KaraokeCaptions.tsx"), "utf8")
+    : "";
+  const criticSrc = fs.existsSync(path.join(REPO_ROOT, "scripts", "autopilot", "story-critic.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "story-critic.ts"), "utf8")
+    : "";
+  const stageSrc = fs.existsSync(path.join(REPO_ROOT, "src", "location3d", "stage.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "stage.ts"), "utf8")
+    : "";
+  const skillPackOk =
+    fs.existsSync(path.join(REPO_ROOT, "skills", "moitoi-claude-shorts", "SKILL.md")) &&
+    fs.existsSync(path.join(REPO_ROOT, "tools", "kiem_tra_video.py")) &&
+    fs.existsSync(path.join(REPO_ROOT, "tools", "chia_phu_de.py"));
+  const v51Ok =
+    capSrc.includes("groupCompoundTokens") &&
+    capSrc.includes("thiên văn học") &&
+    criticSrc.includes("UNVERIFIED_CLAIM_RE") &&
+    criticSrc.includes("sharedFrameShots") &&
+    /medium:\s*0\.5[2-9]/.test(stageSrc) &&
+    skillPackOk;
+  push(
+    10,
+    "quality.claude_12_rules_and_subs",
+    v51Ok,
+    v51Ok
+      ? "Whole-phrase VI captions + 12 hard rules + truthfulness + shared-frame + closer framing + tools/ active"
+      : "v51 subtitle/truthfulness/framing/skill-pack incomplete",
+  );
+
   const passedCount = checks.filter((c) => c.pass).length;
   return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
 }
@@ -231,12 +261,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   if (jsonMode) {
     console.log(JSON.stringify(rep, null, 2));
   } else {
-    console.log(`\n🛡️ 9-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    console.log(`\n🛡️ 10-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
     for (const c of rep.checks) {
       const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
       console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
     }
-    console.log(rep.passed ? "✅ ALL 9 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+    console.log(rep.passed ? "✅ ALL 10 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
   }
   process.exit(rep.passed ? 0 : 2);
 }

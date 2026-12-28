@@ -104,10 +104,11 @@ try:
         prev_arr = arr
 
         if idx >= max(0, len(files) - 3):
+            # v51 fix: match active golden-yellow (#ffe033) or horror-crimson (#ff4d5a) caption phrase (never counts white rockets/concrete!)
             cap_zone = arr[int(h * 0.58):int(h * 0.80), int(w * 0.08):int(w * 0.92), :]
-            cap_l = 0.2126 * cap_zone[:, :, 0] + 0.7152 * cap_zone[:, :, 1] + 0.0722 * cap_zone[:, :, 2]
-            bright_text = (cap_l > 205.0) | ((cap_zone[:, :, 0] > 210) & (cap_zone[:, :, 1] > 175))
-            last_caption_ratios.append(float(bright_text.mean()))
+            yellow_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] > 170) & (cap_zone[:, :, 2] < 130)
+            red_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] < 110) & (cap_zone[:, :, 2] < 120)
+            last_caption_ratios.append(float((yellow_text | red_text).mean()))
 
     print(json.dumps({
         "sampledFrames": len(files),
@@ -129,20 +130,67 @@ finally:
   return JSON.parse(lines[lines.length - 1]) as VisualQaReport["metrics"];
 }
 
-async function runFreeGeminiVisionReview(sheetPath: string, title: string, timelinePath?: string): Promise<VisionReview | undefined> {
+function extractKeyframeJpegsBase64(mp4Path: string, count = 6): string[] {
+  const pyCode = `
+import base64, json, os, shutil, subprocess, sys, tempfile
+mp4, ffmpeg, count = sys.argv[1], sys.argv[2], int(sys.argv[3])
+tmp = tempfile.mkdtemp(prefix="vqa_kf_")
+try:
+    subprocess.run([ffmpeg, "-y", "-v", "error", "-i", mp4, "-vf", "fps=1,scale=540:960", os.path.join(tmp, "k_%03d.jpg")], check=True)
+    files = sorted(f for f in os.listdir(tmp) if f.endswith(".jpg"))
+    if not files:
+        print("[]")
+    else:
+        idxs = sorted(set(int(round(i * (len(files) - 1) / max(1, count - 1))) for i in range(count)))
+        out = []
+        for idx in idxs:
+            with open(os.path.join(tmp, files[idx]), "rb") as fh:
+                out.append(base64.b64encode(fh.read()).decode("ascii"))
+        print(json.dumps(out))
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+`;
+  try {
+    const raw = execFileSync("python3", ["-c", pyCode, mp4Path, ffmpegPath(), String(count)], {
+      encoding: "utf8",
+      timeout: 60_000,
+      maxBuffer: 16 * 1024 * 1024,
+    }).trim();
+    const lines = raw.split("\n").filter(Boolean);
+    return JSON.parse(lines[lines.length - 1]) as string[];
+  } catch {
+    return [];
+  }
+}
+
+async function runFreeGeminiVisionReview(
+  mp4Path: string,
+  sheetPath: string,
+  title: string,
+  timelinePath?: string,
+): Promise<VisionReview | undefined> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || !fs.existsSync(sheetPath)) return undefined;
-  const imgB64 = fs.readFileSync(sheetPath).toString("base64");
+  if (!apiKey) return undefined;
+  // v50 fix: attach 6 crisp 540x960 keyframes so Vision AI can actually inspect faces, hands, screens, and clipping!
+  const keyframes = extractKeyframeJpegsBase64(mp4Path, 6);
+  const imageParts: Array<{ inline_data: { mime_type: string; data: string } }> = keyframes.length
+    ? keyframes.map((data) => ({ inline_data: { mime_type: "image/jpeg", data } }))
+    : fs.existsSync(sheetPath)
+      ? [{ inline_data: { mime_type: "image/png", data: fs.readFileSync(sheetPath).toString("base64") } }]
+      : [];
+  if (!imageParts.length) return undefined;
+
   let scriptSummary = "";
   if (timelinePath && fs.existsSync(timelinePath)) {
     try {
       const tl = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as {
         fps?: number;
-        shots?: Array<{ from: number; duration: number; say: string; location?: string }>;
+        shots?: Array<{ from: number; duration: number; say: string; location?: string; props?: Array<{ type?: string }> }>;
       };
       const fps = tl.fps ?? 30;
       const lines = (tl.shots ?? []).map(
-        (s, idx) => `  S${idx} (${(s.from / fps).toFixed(1)}-${((s.from + s.duration) / fps).toFixed(1)}s, set=${s.location ?? "2d"}): "${s.say}"`,
+        (s, idx) =>
+          `  S${idx} (${(s.from / fps).toFixed(1)}-${((s.from + s.duration) / fps).toFixed(1)}s, set=${s.location ?? "2d"}, props=[${(s.props ?? []).map((p) => p.type).join(",")}]): "${s.say}"`,
       );
       if (lines.length) scriptSummary = `\nShot-by-shot Vietnamese narration script:\n${lines.join("\n")}\n`;
     } catch {
@@ -150,19 +198,17 @@ async function runFreeGeminiVisionReview(sheetPath: string, title: string, timel
     }
   }
   const prompt = [
-    `You are an independent QA-Visual Director auditing a 9:16 2D-on-3D animated Vietnamese Short titled "${title}".`,
+    `You are a strict, skeptical QA-Visual Director auditing a 9:16 2D-on-3D animated Vietnamese Short titled "${title}".`,
     scriptSummary,
-    `Inspect this 0.5s contact sheet carefully for S1 blockers:`,
-    `- NARRATION-TO-VISUAL MISMATCH (CRITICAL S1!): Does what is visible on screen ACTUALLY match what the Vietnamese narrator is saying? Flag as S1 if the narration describes a red button, warning note, money pile, suitcase/vali, key, police ticket, or indoor bakery/kitchen, yet the object is missing/cropped off-screen or morphed into a different object (e.g. suitcase turning into a brown sack)!`,
-    `- MISSING CROWD (CRITICAL S1!): If the narration mentions a marathon, race, stadium, busy market, or cheering spectators, verify there is a real crowd of background runners/spectators visible — NOT an empty deserted street with only 1-2 people!`,
-    `- TELEPORTING / BROKEN GEOGRAPHY (CRITICAL S1!): Flag if characters randomly teleport across unrelated distant cities/biomes (e.g. skyscraper rooftop -> lantern town -> sea pier -> pine hill) without travel context!`,
-    `- RUNNING & BIB PHYSICS: Flag if runners appear frozen/sliding sideways with stiff straight wire legs or floating paper bibs disconnected from their chest.`,
-    `- Any prop overlapping a character's mouth/eyes`,
-    `- Any character sliced by a wall, frame edge, or flat top hair cut`,
-    `- Any pitch-black empty void frames or dense grey fog swallowing shoes`,
-    `- Any broken/cut-off Vietnamese subtitles or missing subtitles in the final frame`,
-    `Note: Illustrated 2D Stick-Bean characters standing inside lit 3D worlds is the intentional signature 2.5D style (Ricks Clips style) — NEVER flag the 2D-on-3D art style itself as a defect.`,
-    `Return ONLY valid JSON: {"scores":{"hook":0-10,"picture":0-10,"motion":0-10,"framing":0-10,"ending":0-10,"overall":0-10},"s1Defects":["..."],"summary":"1 concise sentence in Vietnamese"}.`,
+    `Inspect these ${keyframes.length || 1} sampled frames carefully. DO NOT flatter or hand out 9/10 scores easily! Flag S1 defects honestly:`,
+    `- GHOSTING / DOUBLE-EXPOSURE (CRITICAL S1!): Flag smeared, melted, doubled faces, eyes, or garbled yellow subtitle letters.`,
+    `- PROP CLIPPING / FLOATING (CRITICAL S1!): Flag detached/oversized props slicing through a character's body/hoodie/face, or hands pointing at nothing / touching a tripod leg instead of lens/laptop screen.`,
+    `- BLANK SCREENS / ZERO VISUAL EVIDENCE (CRITICAL S1!): Flag blank solid-color phone/laptop/monitor screens with no real UI/content, OR narration describing a specific photo/clue/dust/number while the screen shows nothing related.`,
+    `- SUBTITLE COLLISION: Flag yellow subtitles overlapping shoes or floor props (like a laptop resting on bare concrete).`,
+    `- SINGLE-LOCATION / CALM SPEEDLINES: Flag if every frame is stuck in one unrelated backdrop (e.g. moon photo story stuck in front of a toy rocket) or anime speedlines fire during calm standing/thinking shots.`,
+    `- Any pitch-black empty void frames, cut-off characters, or dense grey fog swallowing shoes.`,
+    `Note: Clean 2D Stick-Bean characters inside lit 3D worlds is the intentional art style — judge execution defects strictly, never the 2D-on-3D art style itself.`,
+    `Return ONLY valid JSON: {"scores":{"hook":0-10,"picture":0-10,"motion":0-10,"framing":0-10,"ending":0-10,"overall":0-10},"s1Defects":["..."],"summary":"1 honest sentence in Vietnamese"}.`,
   ].join("\n");
 
   try {
@@ -171,15 +217,12 @@ async function runFreeGeminiVisionReview(sheetPath: string, title: string, timel
       contents: [
         {
           role: "user",
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: "image/png", data: imgB64 } },
-          ],
+          parts: [{ text: prompt }, ...imageParts],
         },
       ],
       responseMimeType: "application/json",
-      temperature: 0.2,
-      timeoutMs: 45_000,
+      temperature: 0.1,
+      timeoutMs: 55_000,
     });
     const text = res.text;
     const first = text.indexOf("{");
@@ -233,8 +276,8 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
       id: "visual.final_caption_visible",
       severity: "S2",
       pass: metrics.finalCaptionPixelsRatio >= 0.0025,
-      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% bright text in final 1.5s`,
-      target: ">= 0.25% caption glyph area in final 1.5s",
+      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% yellow caption text in final 1.5s`,
+      target: ">= 0.25% yellow caption glyph area in final 1.5s",
     },
     {
       id: "visual.sharpness_floor",
@@ -245,11 +288,40 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
     },
   ];
 
+  const timelinePath = path.join(outDir, "timeline.json");
+  if (fs.existsSync(timelinePath)) {
+    try {
+      const tl = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as {
+        shots?: Array<{ location?: string; props?: unknown[] }>;
+      };
+      const shs = tl.shots ?? [];
+      if (shs.length >= 6) {
+        const uniqLocs = new Set(shs.map((s) => s.location || "").filter(Boolean));
+        const emptyProps = shs.filter((s) => (s.props?.length ?? 0) === 0).length;
+        checks.push({
+          id: "visual.scene_variety",
+          severity: "S2",
+          pass: uniqLocs.size >= 2,
+          measured: `${uniqLocs.size} unique location(s) across ${shs.length} shots`,
+          target: ">= 2 locations",
+        });
+        checks.push({
+          id: "visual.prop_density",
+          severity: "S2",
+          pass: emptyProps / shs.length <= 0.65,
+          measured: `${emptyProps}/${shs.length} empty-prop shots`,
+          target: "<= 65% empty-prop shots",
+        });
+      }
+    } catch {
+      // ignore malformed timeline
+    }
+  }
+
   let vision: VisionReview | undefined;
   if (opts?.withVision) {
     const sheetPath = path.join(outDir, `${slug}-qa-sheet.png`);
-    const timelinePath = path.join(outDir, "timeline.json");
-    vision = await runFreeGeminiVisionReview(sheetPath, opts.title ?? slug, timelinePath);
+    vision = await runFreeGeminiVisionReview(absMp4, sheetPath, opts.title ?? slug, timelinePath);
     if (vision) {
       checks.push({
         id: "vision.free_ai_score",

@@ -239,7 +239,8 @@ async function main() {
     const candidateTmp = path.join(outDir, `${slug}-candidate.tmp.mp4`);
     const targetFpsRaw = Number(args.find((a) => a.startsWith("--fps="))?.split("=")[1] ?? "30");
     const targetFps = targetFpsRaw === 60 ? 60 : 30;
-    const interpMode = args.find((a) => a.startsWith("--interp="))?.split("=")[1] ?? "mci"; // mci | blend | dup
+    // v50 fix: default to clean frame-exact "dup" (fps=60) so 2D cartoon pose snaps & subtitle pop-ins NEVER smear into double-exposed faces or melted text; keep --interp=mci opt-in only.
+    const interpMode = args.find((a) => a.startsWith("--interp="))?.split("=")[1] ?? "dup"; // dup | mci | blend
     const srcFps = timeline.fps || 30;
     const isWide = timeline.story.format === "16:9";
     const targetDims =
@@ -252,7 +253,7 @@ async function main() {
             ? "1920:1080"
             : "1080:1920"
           : null;
-    // v47 Cinema-Sharp pipeline: interpolate at 720p -> Lanczos+CAS sharpen -> gentle Pixar/Ricks-Clips color punch -> BT.709 tv range
+    // v47 Cinema-Sharp pipeline: CFR 60fps -> Lanczos+CAS sharpen -> gentle Pixar/Ricks-Clips color punch -> BT.709 tv range
     const scaleFilter = targetDims
       ? `scale=${targetDims}:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.40,eq=saturation=1.06:contrast=1.02`
       : `cas=0.30,eq=saturation=1.06:contrast=1.02,scale=out_range=tv:out_color_matrix=bt709`;

@@ -10,13 +10,14 @@ type CaptionChunk = {
   end: number;
 };
 
-// High-impact Vietnamese keywords (horror, shock, numbers, twists) pop in vivid crimson or gold!
+// Standalone high-impact Vietnamese keywords (tested on WHOLE compound phrase tokens — never hits "không" inside "không gian"!)
 const SHOCK_KEYWORD_RE =
-  /^(không|đừng|chết|máu|ma|bóng|đen|sốc|sợ|kinh|hoàng|biến|mất|vỡ|sập|ngã|rơi|đột|ngột|bất|ngờ|bí|mật|sự|thật|lật|kèo|khóa|chặt|tầng|ba|mười|trăm|nghìn|triệu|tỷ|còi|đỏ|dối|hú|dừng|lại|không!|đừng!|\d+.*)$/i;
+  /^(không|đừng|không phải|chết|máu|ma|bóng đen|sốc|sợ|kinh hoàng|biến mất|vỡ|sập|ngã|rơi|đột ngột|bất ngờ|bí mật|bí ẩn|sự thật|lật kèo|khóa chặt|tầng 13|tầng mười ba|nói dối|còi hú|dừng lại|khổng lồ|nguy hiểm|tuyệt mật|\d+.*)$/i;
 
 /**
- * Common Vietnamese 2-syllable compound words & idiomatic pairs that must NEVER be split across
- * adjacent caption chunks (prevents broken reading like "im phăng | phắc" or "đèn phố lập | lòe").
+ * Common Vietnamese 2-to-4 syllable compound words & idiomatic pairs that must NEVER be split across
+ * adjacent caption chunks AND must be highlighted as one cohesive unit when spoken!
+ * Includes all entries from chia_phu_de.py + real QA failures ("thiên văn học", "phi thuyền", "vũ trụ", "công trình").
  */
 export const BROKEN_COMPOUND_PAIRS = new Set<string>([
   "lập tức", "lập lòe", "phăng phắc", "im phăng", "trống không", "nói dối", "tăng lương",
@@ -40,86 +41,295 @@ export const BROKEN_COMPOUND_PAIRS = new Set<string>([
   "tàu cuối", "xe cuối", "bến cuối", "chuyến cuối", "rùng mình", "rợn người", "tái mét",
   "cảm ơn", "kiểm tra", "trả lời", "chìa khóa", "tắt ngấm", "mười nghìn", "trừ mất",
   "buột miệng", "bịt miệng", "giải nhất", "học sinh", "lớp học", "trường học", "bình tĩnh",
-  "mỉm cười", "áp dụng", "giờ học", "nửa lời", "lặng lẽ", "giải lớn", "đêm tối",
+  "mỉm cười", "áp dụng", "giờ học", "nửa lời", "giải lớn", "đêm tối",
   "phong bì", "đánh rơi", "bán lỗ", "lỗ vốn", "phần trăm", "năm phút", "bảy giờ",
   "sáng nay", "thành phố", "hôm nay", "lời nói", "bám theo", "cửa toa", "tờ đề", "đề kiểm",
+  // v51 additions from chia_phu_de.py & Short #68 subtitle QA audit
+  "thiên văn", "văn học", "phi thuyền", "vũ trụ", "ánh sáng", "đôi khi", "thế giới",
+  "hiện đại", "xác nhận", "công trình", "thấu kính", "ống kính", "nhỏ xíu", "bí ẩn",
+  "mặt trăng", "mặt trời", "trái đất", "hành tinh", "tự hành", "thỏ ngọc", "dân mạng",
+  "giả thuyết", "điều khiển", "cà rốt", "quang học", "kinh điển", "căn cứ", "không gian",
+  "không khí", "cuộn phim", "bức ảnh", "máy ảnh", "bất thường", "vật thể", "hình trụ",
+  "phóng đại", "phóng to", "cổ đại", "rộng lớn", "kì thú", "kỳ thú", "khám phá",
+  "vô số", "chiếu xiên", "khổng lồ", "vết bụi", "hạt bụi", "tương tự", "khác biệt",
+  "khẳng định", "bằng chứng", "tảng đá", "căn chòi", "cái bóng", "văn minh", "bề mặt",
+  "khoa học", "kỹ sư", "bác sĩ", "thám tử", "bảo vệ", "trọng tài", "tài khoản",
+  "ngân hàng", "số dư", "biến động", "chuyển khoản", "bức tường", "máy quay", "phụ đề",
+  "tò mò", "dấu vết", "vài milimét", "nửa thế", "thế kỷ", "lập luận", "chân trời",
+  "năm xưa", "im lìm", "khẳng định", "phát hiện", "liền phóng", "trò đùa", "tấm ảnh",
 ]);
 
+/** Multi-syllable (3-to-4 syllable) Vietnamese phrases matched greedily as single unbreakable & unified-highlight tokens. */
+export const COMPOUND_PHRASES: ReadonlyArray<string> = [
+  "nhà thiên văn học",
+  "người ngoài hành tinh",
+  "im phăng phắc",
+  "ngay lập tức",
+  "lập lòe",
+  "đèn phố",
+  "đề kiểm tra",
+  "mười hai giờ",
+  "nền văn minh",
+  "lỗi quang học",
+  "căn chòi bí ẩn",
+  "khải hoàn môn",
+  "các nhà khoa học",
+  "thiên văn học",
+  "nửa thế kỷ",
+  "nhà khoa học",
+  "nữ bác sĩ",
+  "viên cảnh sát",
+  "không gian sâu",
+  "đội điều khiển",
+  "chiếc kính lúp",
+  "máy quét ai",
+  "tài khoản",
+  "ngân hàng",
+  "chuyển khoản",
+  "phi thuyền",
+  "công trình",
+  "thấu kính",
+  "ống kính",
+  "mặt trăng",
+  "mặt trời",
+  "trái đất",
+  "hành tinh",
+  "thỏ ngọc",
+  "vũ trụ",
+  "ánh sáng",
+  "đôi khi",
+  "thế giới",
+  "hiện đại",
+  "xác nhận",
+  "nhỏ xíu",
+  "bí ẩn",
+  "bí mật",
+  "tự hành",
+  "dân mạng",
+  "giả thuyết",
+  "điều khiển",
+  "cà rốt",
+  "quang học",
+  "kinh điển",
+  "căn cứ",
+  "không gian",
+  "không khí",
+  "không phải",
+  "cuộn phim",
+  "bức ảnh",
+  "máy ảnh",
+  "tấm ảnh",
+  "bất thường",
+  "vật thể",
+  "hình trụ",
+  "phóng đại",
+  "phóng to",
+  "cổ đại",
+  "rộng lớn",
+  "kì thú",
+  "kỳ thú",
+  "khám phá",
+  "vô số",
+  "chiếu xiên",
+  "khổng lồ",
+  "vết bụi",
+  "hạt bụi",
+  "tương tự",
+  "hoàn toàn",
+  "khác biệt",
+  "bật cười",
+  "khẳng định",
+  "bằng chứng",
+  "tảng đá",
+  "cái bóng",
+  "bề mặt",
+  "dấu vết",
+  "phát hiện",
+  "tò mò",
+  "năm xưa",
+  "im lìm",
+  "trò đùa",
+  "lập tức",
+  "bất ngờ",
+  "đột ngột",
+  "sự thật",
+  "bóng đen",
+  "bóng tối",
+  "điện thoại",
+  "tin nhắn",
+  "màn hình",
+  "đồng hồ",
+  "hóa đơn",
+  "hợp đồng",
+  "cảnh sát",
+  "cảnh báo",
+  "báo động",
+  "nguy hiểm",
+  "chìa khóa",
+  "cửa kính",
+  "cửa sổ",
+  "hành lang",
+  "công ty",
+  "văn phòng",
+  "nhân viên",
+  "thành phố",
+  "quay lại",
+  "dừng lại",
+  "giật mình",
+  "kiểm tra",
+  "trả lời",
+  "cảm ơn",
+  "cuối cùng",
+  "thì ra",
+  "hóa ra",
+  "biến mất",
+  "nói dối",
+  "lạnh gáy",
+  "kinh hoàng",
+  "hoảng hốt",
+  "chân trời",
+  "nửa đêm",
+  "bàn tay",
+  "ngón tay",
+  "đôi mắt",
+  "ánh mắt",
+  "nụ cười",
+  "tiếng cười",
+  "khóa chặt",
+  "mở cửa",
+  "đóng sầm",
+  "học sinh",
+  "lớp học",
+  "trường học",
+  "khoa học",
+  "kỹ sư",
+  "bác sĩ",
+  "thám tử",
+  "trọng tài",
+];
+
 const cleanSyllable = (txt: string) =>
-  txt.normalize("NFC").toLowerCase().replace(/[^a-zà-ỹ]/g, "");
+  txt.normalize("NFC").toLowerCase().replace(/[^a-zà-ỹ0-9]/g, "");
+
+const SORTED_PHRASES: string[][] = [...new Set(COMPOUND_PHRASES.map((p) => p.normalize("NFC").toLowerCase().trim()))]
+  .map((p) => p.split(/\s+/))
+  .sort((a, b) => b.length - a.length);
+
+export type PhraseToken = {
+  words: Word[];
+  text: string;
+  start: number;
+  end: number;
+  hardStop: boolean;
+  softStop: boolean;
+};
 
 /**
- * Splits timeline words into crisp 2-to-5 word bursts (always <= 2 lines on 9:16), normalized to
- * Unicode NFC, respecting punctuation pauses AND never splitting Vietnamese compound pairs.
+ * Groups consecutive syllable-level `Word` entries into semantic Vietnamese phrase tokens
+ * ("thiên văn học", "phi thuyền", "vũ trụ", "không gian") so chunking NEVER splits them and
+ * karaoke highlighting lights up the FULL compound word cleanly!
  */
-export function buildCaptionChunks(words: Word[]): CaptionChunk[] {
-  const normWords: Word[] = words.map((w) => ({ ...w, text: w.text.normalize("NFC") }));
-  const chunks: CaptionChunk[] = [];
-  let cur: Word[] = [];
-  let chars = 0;
-
-  const flush = () => {
-    if (!cur.length) return;
-    chunks.push({
-      words: cur,
-      start: cur[0].start,
-      end: cur[cur.length - 1].end,
-    });
-    cur = [];
-    chars = 0;
-  };
-
-  for (let i = 0; i < normWords.length; i++) {
-    const w = normWords[i];
-    const wLen = w.text.length;
-    const prev = cur[cur.length - 1];
-    const gap = prev ? w.start - prev.end : 0;
-    const prevHardStop = prev ? /[.!?…:]$/.test(prev.text) : false;
-    const prevSoftStop = prev ? /[,;—–]$/.test(prev.text) : false;
-
-    const wantsFlush =
-      cur.length > 0 &&
-      (prevHardStop ||
-        gap >= 0.34 ||
-        cur.length >= 4 ||
-        (cur.length >= 2 && prevSoftStop) ||
-        chars + wLen + 1 > 21);
-
-    if (wantsFlush) {
-      // Never split a 2-syllable Vietnamese compound pair across chunks unless separated by hard stop or huge pause!
-      const pair = prev ? `${cleanSyllable(prev.text)} ${cleanSyllable(w.text)}` : "";
-      const isProtectedCompound = !prevHardStop && gap < 0.36 && BROKEN_COMPOUND_PAIRS.has(pair);
-      if (isProtectedCompound) {
-        if (cur.length >= 3) {
-          // Carry the compound's first syllable cleanly into the new chunk with its partner!
-          // Chained compounds ("im phăng phắc") carry back as a whole so the carry never splits another pair.
-          const carried: Word[] = [cur.pop()!];
-          while (
-            cur.length >= 2 &&
-            carried.length < 3 &&
-            BROKEN_COMPOUND_PAIRS.has(`${cleanSyllable(cur[cur.length - 1].text)} ${cleanSyllable(carried[0].text)}`)
-          ) {
-            carried.unshift(cur.pop()!);
-          }
-          flush();
-          cur.push(...carried);
-          chars = carried.reduce((n, c) => n + c.text.length + 1, 0);
+export function groupCompoundTokens(words: Word[]): PhraseToken[] {
+  const norm = words.map((w) => ({ ...w, text: w.text.normalize("NFC") }));
+  const tokens: PhraseToken[] = [];
+  let i = 0;
+  while (i < norm.length) {
+    let matchedLen = 1;
+    // Try multi-syllable dictionary match (longest first), never crossing hard punctuation or long silence
+    for (const pat of SORTED_PHRASES) {
+      if (pat.length <= 1 || i + pat.length > norm.length) continue;
+      let ok = true;
+      for (let k = 0; k < pat.length; k++) {
+        const w = norm[i + k];
+        if (cleanSyllable(w.text) !== pat[k]) {
+          ok = false;
+          break;
         }
-        // Else keep both syllables together in current chunk (max 3..4 words)
-      } else {
-        flush();
+        if (k < pat.length - 1) {
+          if (/[.!?…:,;—–]$/.test(w.text) || norm[i + k + 1].start - w.end >= 0.36) {
+            ok = false;
+            break;
+          }
+        }
+      }
+      if (ok) {
+        matchedLen = pat.length;
+        break;
       }
     }
-    cur.push(w);
-    chars += wLen + 1;
+    // Also honor 2-syllable BROKEN_COMPOUND_PAIRS fallback if not already matched
+    if (matchedLen === 1 && i + 1 < norm.length) {
+      const a = norm[i];
+      const b = norm[i + 1];
+      if (!/[.!?…:,;—–]$/.test(a.text) && b.start - a.end < 0.36) {
+        const pair = `${cleanSyllable(a.text)} ${cleanSyllable(b.text)}`;
+        if (BROKEN_COMPOUND_PAIRS.has(pair)) matchedLen = 2;
+      }
+    }
+    const slice = norm.slice(i, i + matchedLen);
+    const last = slice[slice.length - 1];
+    tokens.push({
+      words: slice,
+      text: slice.map((w) => w.text).join(" "),
+      start: slice[0].start,
+      end: last.end,
+      hardStop: /[.!?…:]$/.test(last.text),
+      softStop: /[,;—–]$/.test(last.text),
+    });
+    i += matchedLen;
+  }
+  return tokens;
+}
+
+/**
+ * Splits timeline words into crisp, single-line Vietnamese caption bursts (1-2 compound words / <= 5-6 syllables
+ * where possible), normalized to Unicode NFC, respecting punctuation pauses AND never splitting Vietnamese compounds!
+ */
+export function buildCaptionChunks(words: Word[]): CaptionChunk[] {
+  const tokens = groupCompoundTokens(words);
+  const chunks: CaptionChunk[] = [];
+  let curToks: PhraseToken[] = [];
+  let curSyls = 0;
+  let curChars = 0;
+
+  const flush = () => {
+    if (!curToks.length) return;
+    const flatWords = curToks.flatMap((tk) => tk.words);
+    chunks.push({
+      words: flatWords,
+      start: flatWords[0].start,
+      end: flatWords[flatWords.length - 1].end,
+    });
+    curToks = [];
+    curSyls = 0;
+    curChars = 0;
+  };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tk = tokens[i];
+    const prev = curToks[curToks.length - 1];
+    const gap = prev ? tk.start - prev.end : 0;
+    const wantsFlush =
+      curToks.length > 0 &&
+      (prev.hardStop ||
+        gap >= 0.34 ||
+        prev.softStop ||
+        curToks.length >= 2 && curSyls + tk.words.length > 5 ||
+        curSyls + tk.words.length > 6 ||
+        curChars + tk.text.length + 1 > 25);
+
+    if (wantsFlush) flush();
+    curToks.push(tk);
+    curSyls += tk.words.length;
+    curChars += tk.text.length + 1;
   }
   flush();
 
-  // Post-pass: absorb any awkward 1-word orphan chunk if it belongs to the same clause (gap < 0.35s)
+  // Post-pass: absorb awkward 1-syllable orphan chunk into previous chunk when clause stays short (<= 6 syllables)
   for (let i = chunks.length - 1; i >= 1; i--) {
     const c = chunks[i];
     const p = chunks[i - 1];
-    if (c.words.length === 1 && p.words.length <= 4) {
+    if (c.words.length === 1 && p.words.length <= 5) {
       const lastPrev = p.words[p.words.length - 1];
       const gap = c.start - lastPrev.end;
       if (!/[.!?…:]$/.test(lastPrev.text) && gap < 0.35) {
@@ -148,9 +358,10 @@ export const KaraokeCaptions: React.FC<{
     const isLast = idx === chunks.length - 1;
     if (isLast) return t >= c.start - 0.03;
     const nextStart = chunks[idx + 1].start;
-    return t >= c.start - 0.03 && t <= Math.min(c.end + 0.14, nextStart - 0.02);
+    return t >= c.start - 0.03 && t <= Math.min(c.end + 0.16, nextStart - 0.02);
   });
   const active = activeIdx >= 0 ? chunks[activeIdx] : undefined;
+  const activePhrases = useMemo(() => (active ? groupCompoundTokens(active.words) : []), [active]);
   if (!active) return null;
 
   const isHorrorMood =
@@ -158,7 +369,7 @@ export const KaraokeCaptions: React.FC<{
     timeline.shots.some((s) => s.light === "horror_moon" || s.light === "noir_detective");
 
   const chunkAge = Math.max(0, t - active.start);
-  const popScale = 0.88 + 0.12 * easeOutBack(clamp(chunkAge / 0.11));
+  const popScale = 0.90 + 0.10 * easeOutBack(clamp(chunkAge / 0.10));
 
   return (
     <AbsoluteFill
@@ -167,10 +378,10 @@ export const KaraokeCaptions: React.FC<{
         boxSizing: "border-box",
         justifyContent: "flex-end",
         alignItems: "center",
-        // Strictly inside YouTube Shorts UI safe zone (clears bottom title/handle AND right action buttons!)
-        paddingBottom: isWide ? 64 : 445,
-        paddingLeft: isWide ? 140 : 68,
-        paddingRight: isWide ? 140 : 142,
+        // Positioned around ~71% height on 9:16 (clears YouTube Shorts bottom title/handle & right buttons!)
+        paddingBottom: isWide ? 64 : 472,
+        paddingLeft: isWide ? 140 : 60,
+        paddingRight: isWide ? 140 : 126,
       }}
     >
       <div
@@ -183,37 +394,36 @@ export const KaraokeCaptions: React.FC<{
           alignItems: "baseline",
           columnGap: isWide ? 22 : 18,
           rowGap: isWide ? 10 : 8,
-          maxWidth: isWide ? 1320 : 850,
+          maxWidth: isWide ? 1380 : 900,
           textAlign: "center",
           lineHeight: 1.18,
-          padding: "4px 12px",
-          // Pure floating viral Shorts typography — zero grey rectangle covering 3D scenery
+          padding: "4px 10px",
           background: "transparent",
         }}
       >
-        {active.words.map((w, idx) => {
-          const isSpoken = t >= w.start - 0.02 && t <= w.end + 0.06;
-          const isPast = t > w.end + 0.06;
-          const cleanWord = w.text.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "");
-          const isShock = SHOCK_KEYWORD_RE.test(cleanWord);
-          // v31 Iconic viral Shorts bold golden-yellow typography with punchy active pop & thick crisp black outline
-          const activeColor = isShock ? (isHorrorMood ? "#ff4757" : "#fff04a") : "#ffe430";
-          const color = isSpoken ? activeColor : isPast ? "#ffd924" : "#ffea58";
-          const wordAge = Math.max(0, t - w.start);
-          const wordScale = isSpoken ? 1 + 0.12 * Math.sin(clamp(wordAge / 0.12) * Math.PI * 0.5) : 1;
-          const wordLift = isSpoken ? -5.5 * Math.sin(clamp(wordAge / 0.12) * Math.PI * 0.5) : 0;
+        {activePhrases.map((tk, idx) => {
+          const isSpoken = t >= tk.start - 0.02 && t <= tk.end + 0.08;
+          const cleanPhrase = tk.text.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "").toLowerCase();
+          const isShock = SHOCK_KEYWORD_RE.test(cleanPhrase);
+          // Whole-phrase highlight (matches chia_phu_de.py: crisp white resting text + bright golden-yellow active phrase!)
+          const activeColor = isShock && isHorrorMood ? "#ff4d5a" : "#ffe033";
+          const color = isSpoken ? activeColor : "#ffffff";
+          const phraseAge = Math.max(0, t - tk.start);
+          const phraseScale = isSpoken ? 1 + 0.09 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 1;
+          const phraseLift = isSpoken ? -5 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 0;
 
           return (
             <span
-              key={`${idx}-${w.start}`}
+              key={`${idx}-${tk.start}`}
               style={{
                 display: "inline-block",
+                whiteSpace: "nowrap",
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isWide ? 62 : 68,
-                letterSpacing: -0.5,
+                fontSize: isWide ? 62 : 70,
+                letterSpacing: -0.4,
                 color,
-                transform: isSpoken ? `translateY(${wordLift.toFixed(1)}px) scale(${wordScale.toFixed(3)})` : undefined,
+                transform: isSpoken ? `translateY(${phraseLift.toFixed(1)}px) scale(${phraseScale.toFixed(3)})` : undefined,
                 WebkitTextStroke: isWide ? "10px #0f0c14" : "11px #0f0c14",
                 paintOrder: "stroke fill",
                 textShadow: isSpoken
@@ -221,7 +431,7 @@ export const KaraokeCaptions: React.FC<{
                   : "0 5px 0 #0f0c14, 0 9px 16px rgba(0,0,0,0.68)",
               }}
             >
-              {w.text}
+              {tk.text}
             </span>
           );
         })}

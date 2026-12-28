@@ -1191,6 +1191,41 @@ export function alignShotActionToNarration(s: Record<string, unknown>, lib: Load
     objects: lib.objects,
     locations: lib.locations,
   });
+
+  // 8b. v50 Real-Video Defect Guards:
+  //   - Never pressButton on a camera_tripod (no button — actor poked the tripod leg!).
+  //   - Seat ground-level laptop / computer / book_stack_3d on a desk so they never sit on bare concrete behind subtitles.
+  const finalProps = Array.isArray(s.props) ? (s.props as Array<Record<string, unknown>>) : [];
+  const finalEvents = Array.isArray(s.events) ? (s.events as Array<Record<string, unknown>>) : [];
+  const tripodIds = new Set(finalProps.filter((p) => p.type === "camera_tripod").map((p) => String(p.id ?? "")));
+  if (tripodIds.size > 0 && finalEvents.length > 0) {
+    s.events = finalEvents.filter((ev) => !(ev.action === "pressButton" && tripodIds.has(String(ev.target ?? ""))));
+  }
+  const NEEDS_DESK = new Set(["laptop", "computer", "book_stack_3d"]);
+  const HAS_SURFACE = new Set(["desk", "table", "counter", "bar_counter", "coffee_table", "workbench", "prize_table_3d", "dining_table", "crate", "shelf"]);
+  const screenProp = finalProps.find((p) => NEEDS_DESK.has(String(p.type ?? "")) && !p.y);
+  if (screenProp && !finalProps.some((p) => HAS_SURFACE.has(String(p.type ?? ""))) && finalProps.length < 4) {
+    finalProps.unshift({
+      id: "auto_desk",
+      type: "desk",
+      x: typeof screenProp.x === "number" ? screenProp.x : 0.62,
+      z: typeof screenProp.z === "number" ? screenProp.z : 0.48,
+      scale: 0.92,
+      rotate: 0,
+      glow: false,
+      enter: "none",
+      float: false,
+      count: 1,
+    });
+    s.props = finalProps;
+  }
+  // Ensure lead actor faces interactive laptop/monitor prop instead of facing front away from it!
+  if (screenProp && actorsArr.length === 1 && typeof screenProp.x === "number" && typeof actorsArr[0].x === "number") {
+    const dxProp = screenProp.x - actorsArr[0].x;
+    if (Math.abs(dxProp) > 0.08 && (!actorsArr[0].facing || actorsArr[0].facing === "front")) {
+      actorsArr[0].facing = dxProp > 0 ? "right" : "left";
+    }
+  }
 }
 
 const IN_WORLD_VI_PHRASES: ReadonlyArray<readonly [RegExp, string]> = [
@@ -2520,7 +2555,8 @@ LUẬT KỸ THUẬT & CHẤT LƯỢNG BẮT BUỘC:
    - CẤM lặp lại bất kỳ tiêu đề/chủ đề cũ nào sau đây:
 ${recentList}
 2. BỐI CẢNH LIỀN MẠCH & ÁNH SÁNG RICKS CLIPS SẮC NÉT:
-   - Ưu tiên **1 đại bối cảnh 3D liền mạch rộng 180–240m** (VD: \`open_world_marathon_city\`, \`open_world_hoian_lantern_river\`, \`open_world_dalat_pine_villa\`, \`open_world_saigon_rooftop_skyline\`, \`open_world_halong_floating_village\`) và chỉ chuyển sang bối cảnh thứ 2 nếu cùng thành phố hoặc lời kể nói rõ di chuyển! CẤM nhảy 3–4 thành phố xa nhau trong 60 giây!
+   - Dùng **2–3 bối cảnh 3D logic cùng mạch truyện** (VD: đài thiên văn \`auto_sky_observatory\` -> phòng lab \`open_world_cyber_lab\`, hoặc quán bánh mì ngoài phố -> bên trong bếp) — **CẤM đứng chết cả 10–15 cảnh ở 1 bệ tàu/góc đường duy nhất**, và CẤM nhảy 3–4 thành phố vô lý không liên quan!
+   - KHÔNG đặt \`laptop\`/\`book_stack_3d\` trực tiếp dưới đất trần — luôn đi kèm \`desk\`/\`table\`, không gắn \`pressButton\` lên \`camera_tripod\`, và không dùng \`speedlines\` ở cảnh đứng nghĩ!
    - "location" CHỈ chọn trong danh sách phù hợp thể loại này (ưu tiên các bối cảnh ĐẦU danh sách): ${allowedLocs.join(", ")}.${avoidLocsLine}
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
@@ -2534,7 +2570,12 @@ ${recentList}
      {"thief":{"name":"Tên trộm","color":"#dc2626","accentColor":"#facc15","outfit":"streetHoodie","hair":"wolfCut","hairColor":"#241b16","hat":"none","glasses":"sportShades","build":"normal"},
       "officer":{"name":"Viên cảnh sát","color":"#1d4ed8","accentColor":"#facc15","outfit":"policeVn","hair":"short","hairColor":"#18181b","hat":"cap","mustache":true,"glasses":"none","build":"big"},
       "referee":{"name":"Ông trọng tài","color":"#111827","accentColor":"#f8fafc","outfit":"stripedTee","hair":"baldSide","hairColor":"#d1d5db","hat":"none","glasses":"round","build":"normal"}}
-   - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!).
+   - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!), đảm bảo **>= 3 cảnh cận mặt ("close") và >= 2 cảnh cận vật chứng ("focus": "prop:...")**!
+   - **QUY TẮC 12 LUẬT CỨNG (skills/moitoi-claude-shorts):**
+     * **NÓI GÌ THẤY NẤY**: tắt tiếng vẫn đoán được từng câu đang kể gì (nói Mặt Trăng/ảnh/bụi/số tiền -> phải có đúng bối cảnh/đạo cụ đó, cấm bãi tên lửa lạc quẻ!).
+     * **KHÔNG BỊA**: CẤM tự bịa "AI đã xác nhận", "ba vết bụi tương tự", "suốt nửa thế kỷ" hay "bức ảnh năm xưa" không rõ tên tàu/năm! Chuyện thật phải nêu rõ mốc/nguồn; chuyện giả tưởng nói rõ "Nếu...".
+     * **ĐÚNG NGƯỜI & ĐỨNG CHUNG KHUNG**: câu nói "các nhà khoa học" / "họ" phải chiếu đúng nhà khoa học/nhóm; BẮT BUỘC **>= 3 cảnh có 2 nhân vật đứng chung khung** (giữ nguyên trái–phải luật 180°), 1 người làm 1 người phản ứng!
+     * **CẤM ĐỨNG ĐƠ**: ánh xạ động từ thành hành động thật (soi->\`inspect\`+kính lúp, cười chê->\`laughBelly\`, khẳng định->\`pointUp\`/\`nod\`, sững sờ->\`jawDrop\`/\`dodge\`, tìm thấy->\`pickUp\`, đi lại->\`moveTo\`).
    - CHỈ bật "talking": true khi nhân vật ĐANG NÓI THOẠI TRỰC TIẾP (có "quote"); lúc giọng kể đọc thì đặt "talking": false!
    - Trong khung dọc 9:16, đặt đạo cụ tương tác SÁT CẠNH nhân vật (|prop.x - actor.x| = 0.20..0.28) và nhân vật PHẢI quay mặt (facing) về phía đạo cụ!
    - Khi cảnh có 2 nhân vật, ĐẶT ít nhất 2 beats (1 hành động + 1 phản ứng) để không ai đứng đơ như tượng!
@@ -3191,13 +3232,15 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
 /** Suggests a concrete visible prop matching the Vietnamese narration so shots never stay empty! */
 function inferPropForShotText(say: string): { type: string; scale: number } | null {
   const s = say.toLowerCase();
-  if (/(trà sữa|ly trà|tách trà|cà phê|nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9 };
+  if (/(trà sữa|ly trà|tách trà|cà phê|cốc nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9 };
   if (/(chìa khóa|ổ khóa|mở khóa|vặn khóa)/i.test(s)) return { type: "key_3d", scale: 0.72 };
-  if (/(thỏi vàng|tiền|tỷ|triệu|giàu|tài khoản|đồng bạc)/i.test(s)) return { type: "money_pile_3d", scale: 0.85 };
-  if (/(két sắt|mật mã|khóa chặt|hầm)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
+  if (/(tài khoản|số dư|ngân hàng|chuyển khoản|điện thoại|tin nhắn|nhắn tin)/i.test(s)) return { type: "phone", scale: 0.85 };
+  if (/(thỏi vàng|tập tiền|cọc tiền|tiền mặt|vali tiền|xấp tiền|đồng bạc)/i.test(s)) return { type: "money_pile_3d", scale: 0.85 };
+  if (/(két sắt|mở két|cửa két)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
+  if (/(kính lúp|soi kỹ|soi kĩ|phóng to)/i.test(s)) return { type: "magnifier", scale: 0.65 };
   if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92 };
-  if (/(công thức|sách|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
-  if (/(điện thoại|máy tính|siêu máy|hệ thống|tin nhắn)/i.test(s)) return { type: "phone", scale: 0.85 };
+  if (/(công thức|cuốn sách|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
+  if (/(máy tính|laptop|siêu máy|hệ thống|quét ai)/i.test(s)) return { type: "laptop", scale: 0.85 };
   if (/(cánh cửa|bật mở|đóng sầm)/i.test(s)) return { type: "door", scale: 0.92 };
   if (/(phong bì|lá thư|vé|thiệp)/i.test(s)) return { type: "envelope_3d", scale: 0.85 };
   return null;
@@ -4116,6 +4159,7 @@ async function main() {
       `--scale=${renderScale}`,
       ...(renderScale === "720p" || renderScale === "540p" ? ["--upscale=1080p"] : []),
       `--fps=${outputFps}`,
+      "--interp=dup",
       "--chunk-frames=300",
       "--strict-board",
     ];

@@ -493,35 +493,117 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     }
-    case "phone":
+    case "phone": {
+      const lbl = (o.label ?? "").trim();
+      const isMoney = /(\+|\-|đồng|vnd|triệu|tỷ|tiền|số\s*dư|nhận)/i.test(lbl);
+      const isAlert = /(cảnh\s*báo|mật|lỗi|khẩn|trừ|-\d)/i.test(lbl);
+      const accent = c ?? (isAlert ? "#ef4444" : isMoney ? "#22c55e" : "#38bdf8");
       return (
         <g transform="translate(0 -80)">
-          <rect x={-44} y={-80} width={88} height={160} rx={14} {...s("#22252e")} />
-          <rect x={-36} y={-66} width={72} height={128} rx={6} fill={c ?? "#7fd0ff"} />
-          <Label x={0} y={-4} text={o.label} size={18} w={66} color={INK} />
+          <rect x={-46} y={-82} width={92} height={164} rx={15} {...s("#151922")} />
+          <rect x={-38} y={-70} width={76} height={136} rx={8} fill="#0f172a" />
+          {/* Top notch + live status dots */}
+          <rect x={-14} y={-70} width={28} height={8} rx={4} fill="#151922" />
+          <text x={-29} y={-56} fontSize={7.5} fontWeight={800} fill="#cbd5e1" fontFamily="sans-serif">20:30</text>
+          <rect x={21} y={-62} width={11} height={6} rx={1.5} fill="#22c55e" />
+          {/* Glowing header notification card */}
+          <rect x={-32} y={-48} width={64} height={44} rx={7} fill={accent} fillOpacity={0.22} stroke={accent} strokeWidth={2.2} />
+          <circle cx={-20} cy={-35} r={5.5} fill={accent} />
+          <rect x={-10} y={-39} width={34} height={5} rx={2.5} fill="#f8fafc" />
+          <rect x={-10} y={-31} width={22} height={4} rx={2} fill="#cbd5e1" />
+          {/* Context mini graph / chat lines */}
+          <rect x={-32} y={4} width={64} height={44} rx={7} fill="#1e293b" />
+          <rect x={-25} y={12} width={44} height={6} rx={3} fill="#38bdf8" fillOpacity={0.8} />
+          <rect x={-25} y={23} width={50} height={5} rx={2.5} fill="#64748b" />
+          <rect x={-25} y={33} width={36} height={5} rx={2.5} fill="#64748b" />
+          <rect x={-14} y={56} width={28} height={4} rx={2} fill="#94a3b8" />
+          {/* Screen sheen */}
+          <path d="M -36 -56 L -12 -68 L 4 -68 L -36 -38 Z" fill="rgba(255,255,255,0.12)" />
+          {lbl && <Label x={0} y={-14} text={lbl} size={11.5} w={56} color="#ffffff" stroke="#0f172a" />}
         </g>
       );
-    case "laptop":
+    }
+    case "laptop": {
+      const lbl = (o.label ?? "").trim();
+      const isScan = /(ai|quét|scan|ảnh|trăng|bụi|kính|lỗi)/i.test(lbl);
+      const scanY = -109 + ((Math.sin(t * 2.8) * 0.5 + 0.5) * 68);
       return (
         <g>
-          <path d="M -90 0 L 90 0 L 76 -16 L -76 -16 Z" {...s("#9aa3ae")} />
-          <rect x={-74} y={-126} width={148} height={110} rx={8} {...s("#3a3f4a")} />
-          <rect x={-64} y={-116} width={128} height={90} rx={4} fill={c ?? "#7fd0ff"} />
-          <Label x={0} y={-71} text={o.label} size={20} w={120} />
+          {/* Aluminum keyboard deck with subtle key rows & trackpad */}
+          <path d="M -98 0 L 98 0 L 82 -20 L -82 -20 Z" {...s("#94a3b8")} />
+          <path d="M -68 -16 L 68 -16 L 75 -9 L -75 -9 Z" fill="#334155" />
+          <rect x={-20} y={-7} width={40} height={5} rx={1.5} fill="#64748b" />
+          {/* Screen bezel & dark glass display */}
+          <rect x={-80} y={-130} width={160} height={112} rx={9} {...s("#1e293b")} />
+          <rect x={-71} y={-121} width={142} height={94} rx={4} fill="#0b1220" />
+          {/* Window header bar */}
+          <rect x={-71} y={-121} width={142} height={14} rx={3} fill="#1e293b" />
+          <circle cx={-62} cy={-114} r={3} fill="#ef4444" />
+          <circle cx={-53} cy={-114} r={3} fill="#facc15" />
+          <circle cx={-44} cy={-114} r={3} fill="#22c55e" />
+          {isScan ? (
+            <g>
+              {/* Diegetic Moon/photo analysis panel + live laser scan sweep */}
+              <rect x={-64} y={-102} width={66} height={66} rx={4} fill="#0f172a" stroke="#38bdf8" strokeWidth={1.6} />
+              <circle cx={-31} cy={-69} r={22} fill="#cbd5e1" />
+              <circle cx={-38} cy={-74} r={5} fill="#94a3b8" />
+              <circle cx={-23} cy={-60} r={6} fill="#94a3b8" />
+              <circle cx={-28} cy={-73} r={3.5} fill="#0f172a" />
+              <rect x={-35} y={-80} width={14} height={14} fill="none" stroke="#ef4444" strokeWidth={2} strokeDasharray="3 2" />
+              <line x1={-63} y1={scanY} x2={1} y2={scanY} stroke="#22d3ee" strokeWidth={2.5} opacity={0.9} />
+              {/* Right readout pill + status bars */}
+              <rect x={9} y={-100} width={54} height={16} rx={3} fill="#0ea5e9" fillOpacity={0.30} stroke="#22d3ee" strokeWidth={1.2} />
+              <rect x={9} y={-78} width={44} height={6} rx={2.5} fill="#22c55e" />
+              <rect x={9} y={-67} width={34} height={6} rx={2.5} fill="#facc15" />
+              <rect x={9} y={-56} width={50} height={6} rx={2.5} fill="#38bdf8" />
+              <rect x={9} y={-44} width={28} height={6} rx={2.5} fill="#94a3b8" />
+              {lbl && <Label x={36} y={-88} text={lbl} size={10} w={48} color="#f8fafc" stroke="#0b1220" />}
+            </g>
+          ) : (
+            <g>
+              <rect x={-64} y={-101} width={56} height={66} rx={4} fill={c ?? "#1e3a5f"} />
+              <rect x={-56} y={-93} width={40} height={8} rx={2} fill="#38bdf8" />
+              <rect x={-56} y={-78} width={32} height={5} rx={2} fill="#e2e8f0" />
+              <rect x={-56} y={-67} width={38} height={5} rx={2} fill="#94a3b8" />
+              <rect x={-56} y={-56} width={24} height={5} rx={2} fill="#94a3b8" />
+              <rect x={2} y={-101} width={60} height={66} rx={4} fill="#172033" />
+              <rect x={10} y={-56} width={8} height={16} fill="#38bdf8" />
+              <rect x={22} y={-70} width={8} height={30} fill="#22c55e" />
+              <rect x={34} y={-84} width={8} height={44} fill="#facc15" />
+              <rect x={46} y={-64} width={8} height={24} fill="#f97316" />
+              {lbl && <Label x={0} y={-32} text={lbl} size={12} w={128} color="#f8fafc" stroke="#0b1220" />}
+            </g>
+          )}
+          <path d="M -69 -106 L -38 -119 L -20 -119 L -69 -90 Z" fill="rgba(255,255,255,0.09)" />
         </g>
       );
+    }
     case "computer":
     case "tv": {
       const big = type === "tv";
-      const w = big ? 300 : 200, h = big ? 190 : 140;
+      const w = big ? 300 : 210, h = big ? 190 : 146;
+      const top = -40 - h;
+      const panelH = o.label ? h - 82 : h - 68;
       return (
         <g>
           <rect x={-30} y={-40} width={60} height={40} {...s("#4a4f5a")} />
           <rect x={-70} y={-12} width={140} height={12} rx={4} {...s("#4a4f5a")} />
-          <rect x={-w / 2} y={-40 - h} width={w} height={h} rx={10} {...s("#2a2d36")} />
-          <rect x={-w / 2 + 12} y={-28 - h} width={w - 24} height={h - 24} rx={4} fill={c ?? "#4fb3e8"} />
-          <path d={`M ${-w / 2 + 30} ${-h + 0} L ${-w / 2 + 70} ${-h - 10}`} {...ln(8, "rgba(255,255,255,0.4)")} />
-          <Label x={0} y={-40 - h / 2} text={o.label} size={34} w={w - 40} color="#fff" stroke={INK} />
+          <rect x={-w / 2} y={top} width={w} height={h} rx={10} {...s("#1f2430")} />
+          <rect x={-w / 2 + 12} y={top + 12} width={w - 24} height={h - 24} rx={5} fill="#0c1526" />
+          {/* Header status strip */}
+          <rect x={-w / 2 + 12} y={top + 12} width={w - 24} height={22} rx={4} fill="#1e293b" />
+          <circle cx={-w / 2 + 28} cy={top + 23} r={5} fill="#ef4444" />
+          <rect x={-w / 2 + 42} y={top + 19} width={72} height={8} rx={3} fill="#94a3b8" />
+          {/* Multi-panel screen graphic */}
+          <rect x={-w / 2 + 24} y={top + 42} width={w * 0.44} height={panelH} rx={6} fill={c ?? "#1d4ed8"} fillOpacity={0.35} stroke="#38bdf8" strokeWidth={2} />
+          <circle cx={-w / 2 + 24 + w * 0.22} cy={top + 42 + panelH * 0.5} r={big ? 30 : 22} fill="#cbd5e1" opacity={0.9} />
+          <circle cx={-w / 2 + 24 + w * 0.19} cy={top + 42 + panelH * 0.42} r={big ? 7 : 5} fill="#64748b" />
+          <rect x={14} y={top + 46} width={w * 0.34} height={11} rx={4} fill="#facc15" />
+          <rect x={14} y={top + 65} width={w * 0.28} height={9} rx={3} fill="#38bdf8" />
+          <rect x={14} y={top + 82} width={w * 0.32} height={9} rx={3} fill="#e2e8f0" opacity={0.75} />
+          <rect x={14} y={top + 99} width={w * 0.22} height={9} rx={3} fill="#22c55e" />
+          <path d={`M ${-w / 2 + 18} ${top + 56} L ${-w / 2 + 78} ${top + 18}`} {...ln(9, "rgba(255,255,255,0.14)")} />
+          {o.label && <Label x={0} y={top + h - 18} text={o.label} size={big ? 21 : 17} w={w - 48} color="#fff" stroke={INK} />}
         </g>
       );
     }
@@ -1922,9 +2004,16 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
     case "magnifier":
       return (
         <g>
-          <path d="M 30 -60 L 80 0" {...ln(18)} />
-          <circle cx={0} cy={-100} r={60} fill="rgba(200,235,255,0.5)" stroke={INK} strokeWidth={12} />
-          <path d="M -30 -130 Q -10 -150 14 -146" {...ln(6, "#fff")} />
+          {/* Turned wood handle + metal collar ferrule joining outer bezel cleanly */}
+          <line x1={35} y1={-55} x2={76} y2={-2} stroke="#5c3317" strokeWidth={17} strokeLinecap="round" />
+          <line x1={35} y1={-55} x2={76} y2={-2} stroke="#925224" strokeWidth={10} strokeLinecap="round" />
+          <line x1={33} y1={-57} x2={43} y2={-44} stroke="#cbd5e1" strokeWidth={14} strokeLinecap="butt" />
+          {/* Optical lens with metallic ring, reticle & glass sheen */}
+          <circle cx={0} cy={-100} r={54} fill="rgba(186,230,253,0.42)" stroke="#334155" strokeWidth={11} />
+          <circle cx={0} cy={-100} r={49} fill="none" stroke="#e2e8f0" strokeWidth={3} />
+          <circle cx={0} cy={-100} r={22} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={2} strokeDasharray="6 5" />
+          <path d="M -28 -124 Q -10 -144 16 -138" {...ln(6, "rgba(255,255,255,0.88)")} />
+          <circle cx={20} cy={-74} r={5} fill="rgba(255,255,255,0.72)" />
         </g>
       );
     case "telescope":
@@ -2797,7 +2886,7 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   phone: { s: 0.55, dy: 40 }, card: { s: 0.6, dy: 50 }, prizecard: { s: 0.3, dy: 10 }, cash: { s: 0.8, dy: 30 }, balltray: { s: 0.7, dy: 50 }, photo: { s: 0.6, dy: 50 }, playcard: { s: 0.6, dy: 50 }, ticket: { s: 0.6, dy: 50 },   sheet_b06: { s: 0.6, dy: 50 }, paper: { s: 0.55, dy: 60 }, // F04 v2 (QC v1 S11/S14): prizecard was 0.6/50 — the card rendered ~180px, ~90% of a head, floating off the hand; 0.3/10 makes it ~90px, palm-sized, sitting AT the hand
   letter: { s: 0.44, dy: 58, dx: 22 }, coin: { s: 0.6, dy: 20 }, money: { s: 0.8, dy: 30 }, cup: { s: 0.6, dy: 30 },
   mug: { s: 0.6, dy: 30 }, hammer: { s: 0.75, dy: 90 }, wrench: { s: 0.7, dy: 80 }, stopwatch: { s: 0.5, dy: 40 },
-  magnifier: { s: 0.65, dy: 60 }, telescope: { s: 0.65, dy: 70 }, book: { s: 0.9, dy: 10 }, key: { s: 0.6, dy: 20 }, bottle: { s: 0.55, dy: 50 },
+  magnifier: { s: 0.42, dy: 45 }, telescope: { s: 0.65, dy: 70 }, book: { s: 0.9, dy: 10 }, key: { s: 0.6, dy: 20 }, bottle: { s: 0.55, dy: 50 },
   potion: { s: 0.5, dy: 50 }, flask: { s: 0.5, dy: 50 }, gun: { s: 0.7, dy: 30 }, machinegun: { s: 0.5, dy: 40 }, sword: { s: 0.7, dy: 50 },
   microphone: { s: 0.6, dy: 70 }, megaphone: { s: 0.7, dy: 10 }, box: { s: 0.7, dy: 50 }, crate: { s: 0.7, dy: 50 }, meatbox: { s: 0.34, dy: 100 }, // B04 R2 (stills R1): 0.55/40 rendered ~371px wide and covered the owner's face — 0.34 ≈ 1 head-width, dy 100 drops the rim below the chin
   phobowl: { s: 0.35, dy: 70 }, // B04 R2: held bowl was a giant trough hiding the owner's torso — 0.35 ≈ 1 head-width, dy 70 keeps it at chest height

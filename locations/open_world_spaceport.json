@@ -181,22 +181,24 @@
    "turn": 30
   },
   {
-   "use": "crystal_cluster",
+   "use": "skyscraper",
    "at": [
-    5.6,
+    -1.5,
     0,
-    -0.6
+    -26
    ],
-   "color": "#48f0ff"
+   "scale": 0.9,
+   "color": "#1a2848"
   },
   {
-   "use": "crystal_cluster",
+   "use": "skyscraper",
    "at": [
-    -6.2,
+    18.5,
     0,
-    -8.2
+    -22
    ],
-   "color": "#ff58c8"
+   "scale": 1.05,
+   "color": "#1f2a4c"
   },
   {
    "use": "crane_hoist",

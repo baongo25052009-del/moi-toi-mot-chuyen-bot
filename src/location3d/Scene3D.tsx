@@ -156,9 +156,16 @@ export const Scene3D: React.FC<{
       if (op <= 0.01) continue;
       const z = clamp(zBase + mv.dz + pr.dz, 0, 1);
       const lift2 = lift + mv.dy + pr.dy;
-      const at: V3 = (i === 0 && pKin?.overrideWorldAt)
+      const rawAt: V3 = (i === 0 && pKin?.overrideWorldAt)
         ? pKin.overrideWorldAt
         : worldOf(axes, stand.x + dx * p.scale + mv.dx + pr.dx + slide / W, z, lift2 / METRE);
+      // v50 fix: pull attached hand-held props slightly toward camera so they NEVER slice behind the actor's torso!
+      let at: V3 = rawAt;
+      if (i === 0 && pKin?.attachedTo) {
+        const vx = view.from[0] - rawAt[0], vy = view.from[1] - rawAt[1], vz = view.from[2] - rawAt[2];
+        const vl = Math.hypot(vx, vy, vz) || 1;
+        at = [rawAt[0] + (vx / vl) * 0.16, rawAt[1] + (vy / vl) * 0.04, rawAt[2] + (vz / vl) * 0.16];
+      }
       if (object) {
         const yTurn = camTurn + p.rotate + mv.rot;
         const tx = (p.tiltX ?? 0) + pr.tiltX;
@@ -181,7 +188,8 @@ export const Scene3D: React.FC<{
       const s = project(at);
       if (s.depth < 0.2) continue;
       const propEl = drawProp(p.type as PropType, { color: p.color, label: p.label, t, seed: rand(pi * 13 + i), scale: p.scale, openAt: p.openAt, phase: p.phase });
-      const propScale = p.scale * mv.scaleMul * Math.max(0.001, sMul);
+      const handCap = i === 0 && pKin?.attachedTo ? (HELD[p.type as PropType]?.s ?? 0.55) : 1;
+      const propScale = p.scale * handCap * mv.scaleMul * Math.max(0.001, sMul);
 
       // In normal renders, bake 2D props into 3D billboards so they share true depth & fog with characters!
       // Signs get generous vertical viewBox (SIGN_LIFT=470 + 160 = 650) and unlit crisp readability.
@@ -619,25 +627,32 @@ export const Scene3D: React.FC<{
           </AbsoluteFill>
         )}
         {shot.tint && !mask && <AbsoluteFill style={{ backgroundColor: shot.tint, opacity: 0.22, mixBlendMode: "soft-light" }} />}
-        {!lightsOnly && !matte && (
-          <Fx
-            shot={
-              scenery.indoor || isNight
-                ? {
-                    ...shot,
-                    fx: shot.fx.filter((f) => f !== "godrays"),
-                    beatsResolved: shot.beatsResolved.map((b) => (b.fx === "godrays" ? { ...b, fx: undefined } : b)),
-                  }
-                : shot
-            }
-            frame={frame}
-            fps={fps}
-            focus={focus}
-            head={head}
-            zoom={charScale / 1.25}
-            format={format}
-          />
-        )}
+        {!lightsOnly && !matte && (() => {
+          const CALM_POSES = new Set(["stand", "think", "talk", "read", "inspect", "point", "pointBook", "pointUp", "pointDown", "nod", "shakeHead", "smile", "shrug", "sit", "type", "phoneLook", "laugh", "laughBelly"]);
+          const ACTION_FX = new Set(["explosion", "lightning", "shake", "rage", "cracks", "shockwave"]);
+          const isCalmShot =
+            shot.actors.every((a) => CALM_POSES.has(a.pose ?? "stand") && !a.moveTo) &&
+            !shot.fx.some((f) => ACTION_FX.has(f)) &&
+            !shot.events?.some((e) => ["throw", "push", "kick", "fall", "drop", "knock"].includes(e.action));
+          const dropFx = (f: string) =>
+            (f === "godrays" && (scenery.indoor || isNight)) || (f === "speedlines" && isCalmShot);
+          const filteredShot = {
+            ...shot,
+            fx: shot.fx.filter((f) => !dropFx(f)),
+            beatsResolved: shot.beatsResolved.map((b) => (b.fx && dropFx(b.fx) ? { ...b, fx: undefined } : b)),
+          };
+          return (
+            <Fx
+              shot={filteredShot}
+              frame={frame}
+              fps={fps}
+              focus={focus}
+              head={head}
+              zoom={charScale / 1.25}
+              format={format}
+            />
+          );
+        })()}
         {!mask && shot.letterbox && <Letterbox frame={frame} format={format} />}
       </AbsoluteFill>
       {hasInsert && (
