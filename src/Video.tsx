@@ -4,6 +4,7 @@ import type { Mix, ResolvedShot, Timeline } from "./schema";
 import { Scene, PostFX } from "./scene/Scene";
 import { KaraokeCaptions } from "./scene/KaraokeCaptions";
 import { Scene3D } from "./location3d/Scene3D";
+import { FONT } from "./font";
 import { H, W, clamp, easeOut } from "./theme";
 
 /** Default frames a cross-fade takes. Can be overridden per shot with `shot.transitionFrames`. */
@@ -177,6 +178,82 @@ const musicCurve = (tl: Timeline, mix: Mix, fps: number, dropEnv: Float32Array):
   return out;
 };
 
+const SeriesAndSubscribeOverlay: React.FC<{ tl: Timeline; frame: number; fps: number }> = ({ tl, frame, fps }) => {
+  const format = tl.story.format ?? "9:16";
+  const isWide = format === "16:9";
+  const t = frame / fps;
+  const totalSec = tl.durationInFrames / fps;
+  const topPx = isWide ? 42 : 96;
+
+  // 1) Opening series identity badge (0.0s -> 2.4s)
+  const seriesText = (tl.story.seriesTag ?? "").normalize("NFC").trim();
+  const showSeries = seriesText.length >= 2 && t <= 2.4;
+  const seriesOp = showSeries ? clamp(Math.min(t / 0.22, (2.4 - t) / 0.35)) : 0;
+
+  // 2) Subtle end-beat subscribe reminder (last 2.6s only for full episodes >= 15s)
+  const ctaStart = totalSec - 2.6;
+  const showSub = totalSec >= 15 && t >= ctaStart;
+  const subAge = Math.max(0, t - ctaStart);
+  const subOp = showSub ? clamp(Math.min(subAge / 0.28, (totalSec - t) / 0.25)) : 0;
+  const subY = showSub ? Math.round((1 - easeOut(clamp(subAge / 0.32))) * -18) : 0;
+  const subPulse = showSub ? 1 + 0.025 * Math.sin(subAge * Math.PI * 2.2) : 1;
+
+  if (seriesOp <= 0.01 && subOp <= 0.01) return null;
+
+  return (
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        alignItems: isWide ? "flex-start" : "center",
+        justifyContent: "flex-start",
+        paddingTop: topPx,
+        paddingLeft: isWide ? 56 : 0,
+      }}
+    >
+      {seriesOp > 0.01 && (
+        <div
+          style={{
+            opacity: seriesOp,
+            padding: isWide ? "8px 18px" : "9px 24px",
+            borderRadius: 999,
+            background: "rgba(15, 16, 26, 0.72)",
+            border: "2px solid rgba(255, 224, 96, 0.78)",
+            boxShadow: "0 6px 18px rgba(0, 0, 0, 0.42)",
+            color: "#ffe866",
+            fontFamily: FONT,
+            fontSize: isWide ? 22 : 28,
+            fontWeight: 900,
+            letterSpacing: 0.6,
+            textTransform: "uppercase",
+          }}
+        >
+          {seriesText}
+        </div>
+      )}
+      {subOp > 0.01 && (
+        <div
+          style={{
+            opacity: subOp,
+            transform: `translateY(${subY}px) scale(${subPulse.toFixed(3)})`,
+            padding: isWide ? "9px 22px" : "11px 28px",
+            borderRadius: 999,
+            background: "linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(185, 28, 28, 0.92))",
+            border: "2px solid rgba(255, 255, 255, 0.85)",
+            boxShadow: "0 8px 22px rgba(0, 0, 0, 0.48)",
+            color: "#fff",
+            fontFamily: FONT,
+            fontSize: isWide ? 22 : 29,
+            fontWeight: 900,
+            letterSpacing: 0.3,
+          }}
+        >
+          {"🔔 ĐĂNG KÝ · Tập mới 11:15 & 20:30"}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<Timeline> = (tl) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -185,6 +262,7 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
   const dropEnv = useMemo(() => silenceDropCurve(tl, fps), [tl.shots, tl.durationInFrames, fps]);
   const music = useMemo(() => musicCurve(tl, mix, fps, dropEnv), [tl.words, tl.durationInFrames, mix, fps, dropEnv]);
   const showCaptions = tl.story.burnCaptions === true && qa !== "matte" && qa !== "lights" && qa !== "sound";
+  const showGrowthBadge = qa !== "matte" && qa !== "lights" && qa !== "sound";
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {qa !== "sound" && shots.map((s, i) => {
@@ -201,6 +279,7 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
       })}
       {qa !== "matte" && qa !== "lights" && qa !== "sound" && <PostFX frame={frame} />}
       {showCaptions && <KaraokeCaptions timeline={tl} frame={frame} fps={fps} />}
+      {showGrowthBadge && <SeriesAndSubscribeOverlay tl={tl} frame={frame} fps={fps} />}
       {tl.voiceSrc && <Audio src={staticFile(tl.voiceSrc)} volume={mix.voice * HEADROOM} />}
       {tl.musicSrc && <Audio src={staticFile(tl.musicSrc)} loop volume={(f) => (music[clamp(f, 0, music.length - 1)] ?? 0) * HEADROOM} />}
       {(tl.ambience ?? []).map((a, i) => {

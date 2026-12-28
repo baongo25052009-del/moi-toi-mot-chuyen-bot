@@ -67,6 +67,7 @@ async function uploadResumable(
     privacyStatus: withSchedule ? "private" : (cfg.privacyStatus ?? "public"),
     ...(withSchedule && cfg.publishAt ? { publishAt: cfg.publishAt } : {}),
     selfDeclaredMadeForKids: false,
+    containsSyntheticMedia: false,
     embeddable: true,
     publicStatsViewable: true,
   });
@@ -156,6 +157,23 @@ async function uploadResumable(
   }
 }
 
+async function withTransientRetry<T>(label: string, fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      lastErr = e;
+      const msg = String(e);
+      const transient = /\b(500|502|503|504|429)\b|timeout|ECONNRESET|fetch failed/i.test(msg);
+      if (!transient || attempt === maxAttempts) break;
+      console.warn(`⚠️ ${label} lỗi tạm (${msg.slice(0, 120)}) -> thử lại (${attempt + 1}/${maxAttempts})...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+  throw lastErr;
+}
+
 async function applyScheduleViaUpdate(accessToken: string, videoId: string, publishAt: string): Promise<void> {
   const resp = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", {
     method: "PUT",
@@ -169,6 +187,7 @@ async function applyScheduleViaUpdate(accessToken: string, videoId: string, publ
         privacyStatus: "private",
         publishAt,
         selfDeclaredMadeForKids: false,
+        containsSyntheticMedia: false,
         embeddable: true,
         publicStatsViewable: true,
       },
@@ -186,22 +205,24 @@ async function setThumbnail(accessToken: string, videoId: string, thumbPath: str
     throw new Error(`Thumbnail exceeds 2MB (${bytes.length} bytes)`);
   }
   const mime = /\.jpe?g$/i.test(thumbPath) ? "image/jpeg" : "image/png";
-  const resp = await fetch(
-    `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": mime,
-        "Content-Length": String(bytes.length),
+  await withTransientRetry("thumbnails.set", async () => {
+    const resp = await fetch(
+      `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": mime,
+          "Content-Length": String(bytes.length),
+        },
+        body: bytes,
+        signal: AbortSignal.timeout(60_000),
       },
-      body: bytes,
-      signal: AbortSignal.timeout(60_000),
-    },
-  );
-  if (!resp.ok) {
-    throw new Error(`thumbnails.set (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
-  }
+    );
+    if (!resp.ok) {
+      throw new Error(`thumbnails.set (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
+    }
+  });
 }
 
 async function uploadSrt(accessToken: string, videoId: string, srtPath: string): Promise<void> {
@@ -222,44 +243,63 @@ async function uploadSrt(accessToken: string, videoId: string, srtPath: string):
     `--${boundary}--`,
     "",
   ].join("\r\n");
-  const resp = await fetch(
-    "https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": `multipart/related; boundary=${boundary}`,
+  await withTransientRetry("captions.insert", async () => {
+    const resp = await fetch(
+      "https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": `multipart/related; boundary=${boundary}`,
+        },
+        body,
+        signal: AbortSignal.timeout(60_000),
       },
-      body,
-      signal: AbortSignal.timeout(60_000),
-    },
-  );
-  if (!resp.ok) {
-    throw new Error(`captions.insert (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
+    );
+    if (!resp.ok) {
+      throw new Error(`captions.insert (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
+    }
+  });
+}
+
+async function isVideoInPlaylist(accessToken: string, playlistId: string, videoId: string): Promise<boolean> {
+  try {
+    const resp = await fetch(
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=id&playlistId=${encodeURIComponent(playlistId)}&videoId=${encodeURIComponent(videoId)}&maxResults=1`,
+      { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(15_000) },
+    );
+    if (!resp.ok) return false;
+    const json = (await resp.json()) as { items?: unknown[] };
+    return Array.isArray(json.items) && json.items.length > 0;
+  } catch {
+    return false;
   }
 }
 
 async function addToPlaylist(accessToken: string, playlistId: string, videoId: string): Promise<void> {
-  const resp = await fetch(
-    "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json; charset=UTF-8",
-      },
-      body: JSON.stringify({
-        snippet: {
-          playlistId,
-          resourceId: { kind: "youtube#video", videoId },
+  if (await isVideoInPlaylist(accessToken, playlistId, videoId)) return;
+  await withTransientRetry(`playlistItems.insert ${playlistId}`, async () => {
+    const resp = await fetch(
+      "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json; charset=UTF-8",
         },
-      }),
-      signal: AbortSignal.timeout(30_000),
-    },
-  );
-  if (!resp.ok) {
-    throw new Error(`playlistItems.insert ${playlistId} (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
-  }
+        body: JSON.stringify({
+          snippet: {
+            playlistId,
+            resourceId: { kind: "youtube#video", videoId },
+          },
+        }),
+        signal: AbortSignal.timeout(30_000),
+      },
+    );
+    if (!resp.ok) {
+      throw new Error(`playlistItems.insert ${playlistId} (${resp.status}): ${(await resp.text()).slice(0, 300)}`);
+    }
+  });
 }
 
 async function postComment(accessToken: string, videoId: string, textOriginal: string): Promise<string> {

@@ -1,0 +1,70 @@
+name: Post-Publish YouTube Growth Optimizer
+
+on:
+  schedule:
+    # Run every 2 hours (0-cost, ~15s) to post owner comments shortly after videos go public & run safe A/B title checks
+    - cron: "13 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Chỉ kiểm tra và in kế hoạch, không sửa video hay đăng bình luận"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beanmen-post-publish-growth
+  cancel-in-progress: false
+
+jobs:
+  optimize-published:
+    name: Đăng bình luận & tối ưu sau khi đăng
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node packages
+        run: npm ci --no-audit --no-fund
+
+      - name: Run post-publish comments, stats & A/B title check
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npx tsx scripts/autopilot/post-publish-optimizer.ts --dry-run
+          else
+            npx tsx scripts/autopilot/post-publish-optimizer.ts
+          fi
+
+      - name: Persist growth stats & updated history
+        if: success() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "beanmen-zero-cost-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for p in state/published-history.json state/growth-log.json; do
+            [ -e "$p" ] && git add "$p" || true
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(growth): update post-publish comments, view stats & A/B titles [skip ci]"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi

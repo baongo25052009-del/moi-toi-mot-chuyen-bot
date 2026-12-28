@@ -86,6 +86,14 @@ import { DEFAULT_CONFIG } from "./types";
 import { readJsonSafe, writeJsonAtomic } from "./lock-and-disk";
 import { makeVnSlot, toVnParts } from "./vn-schedule";
 import { consumeQuota, getAccessToken } from "./youtube-publish";
+import {
+  buildGrowthMetadata,
+  buildHeroThumbnails,
+  loadCachedTrendTitles,
+  upgradeOwnerComment,
+  type TitleAbStatus,
+  type VideoStatPoint,
+} from "./youtube-growth";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE_DIR = path.join(REPO_ROOT, "state");
@@ -133,6 +141,7 @@ export type StudioConfig = {
   autoSelfTrain?: boolean;
   autoResearch?: boolean;
   autoCiHeal?: boolean;
+  autoAbTitle?: boolean;
   queue: StudioQueueItem[];
   updatedAt?: string;
 };
@@ -141,17 +150,25 @@ export type HistoryEntry = {
   id: string;
   slug: string;
   title: string;
+  titleVariants?: [string, string, string];
+  activeTitleIndex?: number;
+  abStatus?: TitleAbStatus;
+  titleChanges?: Array<{ at: string; fromTitle: string; toTitle: string; reason: string; viewsAtChange: number }>;
   genre: Genre;
   source: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local" | "script-bank-100";
   episodeId?: string;
   storyPath: string;
   locations?: string[];
   videoId?: string;
+  privacyStatus?: string;
+  publishedAt?: string;
   scheduledAtUTC?: string;
   scheduledAtVN?: string;
   pendingComment?: string;
   commentPosted?: boolean;
   commentId?: string;
+  thumbBPath?: string;
+  statsHistory?: VideoStatPoint[];
   createdAt: string;
 };
 
@@ -485,6 +502,7 @@ export function loadStudioConfig(): StudioConfig {
     autoSelfTrain: true,
     autoResearch: true,
     autoCiHeal: true,
+    autoAbTitle: true,
     queue: [],
   };
   const raw = readJsonSafe<Partial<StudioConfig>>(STUDIO_CONFIG_PATH);
@@ -508,6 +526,7 @@ export function loadStudioConfig(): StudioConfig {
     autoSelfTrain: raw.autoSelfTrain !== false,
     autoResearch: raw.autoResearch !== false,
     autoCiHeal: raw.autoCiHeal !== false,
+    autoAbTitle: raw.autoAbTitle !== false,
     queue: Array.isArray(raw.queue) ? raw.queue : [],
   };
 }
@@ -3333,19 +3352,19 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
 function defaultOwnerCommentForGenre(genre: Genre): string {
   switch (genre) {
     case "rule_bent":
-      return "Nếu quy luật này bị lệch thật ngoài đời, bạn sẽ tận dụng giống Tít, cố sửa giống Mây hay cứ kệ như Nút?! 😂 Gợi ý quy luật tập sau bên dưới nhé! 👇";
+      return "Nếu luật đời bị bẻ ngược thật ngoài đời, bạn chọn tận dụng để làm giàu (A) hay cố sửa lại cho đúng (B)? Kéo lại 0:02 xem chi tiết nhé! 👇";
     case "history_weird":
-      return "Chuyện có thật ngoài đời mà nghe cứ như bịa đúng không?! 🤯 Bạn còn biết câu chuyện lịch sử nào bá đạo hơn nữa không, kể bên dưới nhé! 👇";
+      return "Chuyện có thật mà nghe cứ như bịa đúng không?! Bạn tin 100% (A) hay nửa tin nửa ngờ (B)? Kể thêm chuyện lạ bạn biết bên dưới nhé! 👇";
     case "clever_trick":
-      return "Pha xử lý này bạn chấm mấy điểm trên 10?! 😂 Nếu là bạn ở tình huống đó thì bạn sẽ giải quyết thế nào? Bình luận bên dưới nhé! 👇";
+      return "Pha xử lý lật kèo này bạn chấm mấy điểm trên 10? Comment A (8–10đ) hay B (dưới 8đ) — bạn có nghĩ ra cách đỉnh hơn không?! 👇";
     case "science_mystery":
-      return "Trước khi xem hết video bạn có đoán đúng lời giải thích khoa học này không?! 🔬 Bình luận đáp án của bạn bên dưới nhé! 👇";
+      return "Bạn đoán ra lời giải thích khoa học từ giây 0:03 (A) hay xem tới cú chốt cuối mới vỡ òa (B)? Bình luận thật nhé! 👇";
     case "whatif":
-      return "Nếu điều này thật sự xảy ra ngay ngày mai, việc đầu tiên bạn sẽ làm là gì?! 🤔 Bình luận ý tưởng bá đạo nhất của bạn bên dưới nhé! 👇";
+      return "Nếu chuyện này xảy ra thật ngay sáng mai, bạn chọn làm liều thử một lần (A) hay đứng yên né xa (B)? Bình luận nhé! 👇";
     case "scifi":
-      return "Nếu công nghệ này xuất hiện ngoài đời thật bạn có dám thử không?! 🚀 Bình luận lựa chọn của bạn bên dưới nhé! 👇";
+      return "Nếu công nghệ này có thật ngoài đời, bạn dám thử ngay (A) hay sợ hậu quả nên né (B)? 👇";
     case "horror":
-      return "Bạn có kịp phát hiện chi tiết bất thường ngay ở giây đầu tiên không?! 😱 Thử kéo lại 0:01 kiểm tra rồi bình luận bên dưới nhé! 👇";
+      return "Kéo lại đúng giây 0:01 nhìn kỹ góc khung hình xem có thấy chi tiết bất thường không?! Ai thấy điểm danh (A) hoặc chưa thấy (B) nhé! 👇";
   }
 }
 
@@ -3514,41 +3533,17 @@ async function generateVerifiedStory(
   throw new Error(`No fallback episode passed audit! Tried ${candidates.length}. First failures:\n${failures.slice(0, 5).join("\n")}`);
 }
 
-function buildAutoThumbnail(mp4Path: string, title: string, outThumbPath: string): string | undefined {
-  const bin = ffmpegPath();
-  const cleanHeadline = title.replace(/\s*#shorts\s*$/i, "").trim().slice(0, 48);
-  for (const seekSec of ["12", "4", "1"]) {
-    try {
-      execFileSync(
-        bin,
-        [
-          "-y",
-          "-v",
-          "error",
-          "-ss",
-          seekSec,
-          "-i",
-          mp4Path,
-          "-vf",
-          "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720:(iw-1280)/2:min(ih-720\\,ih*0.16),eq=contrast=1.08:saturation=1.12",
-          "-frames:v",
-          "1",
-          "-q:v",
-          "3",
-          outThumbPath,
-        ],
-        { cwd: REPO_ROOT, stdio: "ignore" },
-      );
-      if (fs.existsSync(outThumbPath) && fs.statSync(outThumbPath).size > 5000) {
-        console.log(`🖼️ Đã trích thumbnail 1280x720 tự động tại ${seekSec}s (${cleanHeadline})`);
-        return outThumbPath;
-      }
-    } catch {
-      // try earlier timestamp
-    }
+function buildAutoThumbnail(
+  mp4Path: string,
+  title: string,
+  outThumbPath: string,
+  outThumbBPath?: string,
+): { thumbPath?: string; thumbBPath?: string } {
+  const res = buildHeroThumbnails(mp4Path, title, outThumbPath, outThumbBPath);
+  if (!res.thumbPath) {
+    console.warn("⚠️ Không trích được thumbnail tự động (không chặn upload).");
   }
-  console.warn("⚠️ Không trích được thumbnail tự động (không chặn upload).");
-  return undefined;
+  return { thumbPath: res.thumbPath, thumbBPath: res.thumbBPath };
 }
 
 /**
@@ -3751,46 +3746,13 @@ export function buildUploadMetadata(
   ownerComment: string,
   playlists: { horror?: string; whatif?: string; shorts?: string },
 ) {
-  // Include valid YouTube playlist IDs (both classic 18-34 char IDs and live 13-char PL... IDs)
-  const playlistIds = [
-    genre === "horror" ? playlists.horror : playlists.whatif,
-    playlists.shorts,
-  ].filter((id): id is string => Boolean(id && /^PL[A-Za-z0-9_-]{8,}$/.test(id)));
-
-  const hashtagsByGenre: Record<Genre, string> = {
-    rule_bent: "#MoiToiMotChuyen #TheGioiLechMotLuat #Shorts #HoatHinh3D #HaiTinhHuong",
-    history_weird: "#MoiToiMotChuyen #Shorts #ChuyenCoThat #LichSuKyLa #HoatHinh3D",
-    clever_trick: "#MoiToiMotChuyen #Shorts #ThongMinh #ChuyenLaCoThat #HoatHinh3D",
-    science_mystery: "#MoiToiMotChuyen #Shorts #BiAnKhoaHoc #KienThucThuVi #HoatHinh3D",
-    whatif: "#MoiToiMotChuyen #Shorts #SeRaSaoNeu #HoatHinh3D #GiaTuong",
-    scifi: "#MoiToiMotChuyen #Shorts #KhoaHocVienTuong #HoatHinh3D #SeRaSaoNeu",
-    horror: "#MoiToiMotChuyen #Shorts #HoatHinhKinhDi #HoatHinh3D #TruyenMaDemKhuya",
-  };
-  const tagsByGenre: Record<Genre, string[]> = {
-    rule_bent: ["Mỗi Tối Một Chuyện", "Thế Giới Lệch Một Luật", "hoạt hình 3D", "hài tình huống", "sẽ ra sao nếu", "youtube shorts", "shorts"],
-    history_weird: ["Mỗi Tối Một Chuyện", "chuyện có thật", "lịch sử kỳ lạ", "hoạt hình 3D", "kiến thức thú vị", "youtube shorts", "shorts"],
-    clever_trick: ["Mỗi Tối Một Chuyện", "mánh khóe thông minh", "lách luật", "hoạt hình 3D", "hài hước thông minh", "youtube shorts", "shorts"],
-    science_mystery: ["Mỗi Tối Một Chuyện", "bí ẩn khoa học", "hiện tượng tự nhiên", "hoạt hình 3D", "sinh tồn", "youtube shorts", "shorts"],
-    whatif: ["Mỗi Tối Một Chuyện", "sẽ ra sao nếu", "hoạt hình 3D", "hoạt hình giả tưởng", "youtube shorts", "shorts"],
-    scifi: ["Mỗi Tối Một Chuyện", "khoa học viễn tưởng", "hoạt hình 3D", "sẽ ra sao nếu", "youtube shorts", "shorts"],
-    horror: ["Mỗi Tối Một Chuyện", "hoạt hình kinh dị", "hoạt hình 3D", "truyện ma đêm khuya", "kinh dị việt nam", "youtube shorts", "shorts"],
-  };
-
-  const hook = story.shots[0]?.say ?? story.title;
-  const description = [
-    story.title.replace(/\s*#shorts\s*$/i, ""),
-    "",
-    hook,
-    "",
-    `👇 ${ownerComment}`,
-    "",
-    "🔔 Đăng ký ngay để không bỏ lỡ tập hoạt hình mới mỗi tối: https://www.youtube.com/@moitoimotchuyenofficial?sub_confirmation=1",
-    "🎬 Xem trọn bộ hoạt hình 3D siêu cuốn tại kênh Mỗi Tối Một Chuyện (@moitoimotchuyenofficial)!",
-    "",
-    hashtagsByGenre[genre],
-  ].join("\n");
-
-  return { description, tags: tagsByGenre[genre], playlistIds };
+  const studioCfg = loadStudioConfig();
+  const trendTitles = loadCachedTrendTitles(REPO_ROOT);
+  const built = buildGrowthMetadata(story, genre, ownerComment, playlists, {
+    trendTitles,
+    publishSlotsVN: studioCfg.publishSlotsVN,
+  });
+  return { description: built.description, tags: built.tags, playlistIds: built.playlistIds };
 }
 
 /** Self-healing pre-render board doctor: fixes beanCutFrames, spoiled signs, lightless/shadowless shots BEFORE frame 0. */
@@ -4105,6 +4067,7 @@ async function main() {
   const mp4Path = path.join(outDir, `${slug}-candidate.mp4`);
   const srtPath = path.join(outDir, `${slug}.srt`);
   let thumbPath: string | undefined;
+  let thumbBPath: string | undefined;
 
   const outputFps = studioCfg.outputFps === 30 ? 30 : 60;
   for (let qaRound = 1; qaRound <= 2; qaRound++) {
@@ -4145,7 +4108,14 @@ async function main() {
       gateFailed = true;
     }
 
-    thumbPath = buildAutoThumbnail(mp4Path, story.title, path.join(outDir, `${slug}-thumb-1280x720.jpg`));
+    const thumbs = buildAutoThumbnail(
+      mp4Path,
+      story.title,
+      path.join(outDir, `${slug}-thumb-1280x720.jpg`),
+      path.join(outDir, `${slug}-thumb-b-1280x720.jpg`),
+    );
+    thumbPath = thumbs.thumbPath;
+    thumbBPath = thumbs.thumbBPath;
 
     try {
       execFileSync("npx", ["tsx", "scripts/qa/self-check.ts", mp4Path], { cwd: REPO_ROOT, stdio: "inherit" });
@@ -4237,8 +4207,9 @@ async function main() {
   }
 
   // Always emit complete metadata.json bundle (3 A/B titles, description, tags, ownerComment, asset paths)
+  const sharpenedComment = upgradeOwnerComment(ownerComment, genre);
   const localPlaylists = readJsonSafe<{ horror?: string; whatif?: string; shorts?: string }>(PLAYLISTS_PATH) ?? {};
-  const previewMeta = buildUploadMetadata(story, genre, ownerComment, localPlaylists);
+  const previewMeta = buildUploadMetadata(story, genre, sharpenedComment, localPlaylists);
   writeJsonAtomic(path.join(outDir, "metadata.json"), {
     slug,
     genre,
@@ -4247,7 +4218,7 @@ async function main() {
     titleVariants,
     description: previewMeta.description,
     tags: previewMeta.tags,
-    ownerComment,
+    ownerComment: sharpenedComment,
     voice: story.voice,
     burnCaptions: story.burnCaptions ?? true,
     loopBack: story.loopBack ?? true,
@@ -4258,9 +4229,10 @@ async function main() {
       mp4: path.relative(REPO_ROOT, mp4Path),
       srt: fs.existsSync(srtPath) ? path.relative(REPO_ROOT, srtPath) : undefined,
       thumbnail: thumbPath ? path.relative(REPO_ROOT, thumbPath) : undefined,
+      thumbnailB: thumbBPath ? path.relative(REPO_ROOT, thumbBPath) : undefined,
       qaSheet: path.relative(REPO_ROOT, path.join(outDir, `${slug}-qa-sheet.png`)),
     },
-    abTestRule: "Giữ bản tiêu đề A trong 24h đầu; nếu Viewed vs Swiped Away < 65% hoặc CTR < 4.5%, đổi sang bản B rồi C.",
+    abTestRule: "Giữ bản A 24h đầu; nếu lượt xem thấp hơn ngưỡng kênh, post-publish-optimizer tự đổi sang bản B rồi C.",
   });
 
   let videoId: string | undefined;
@@ -4269,7 +4241,7 @@ async function main() {
   let commentId: string | undefined;
   if (!skipUpload) {
     const playlists = await resolveLivePlaylists();
-    const meta = buildUploadMetadata(story, genre, ownerComment, playlists);
+    const meta = buildUploadMetadata(story, genre, sharpenedComment, playlists);
     const uploadSlug = `auto-${runStamp}-${slug.slice(0, 28)}`;
     const jobCfgPath = path.join(outDir, "youtube-upload-job.json");
     writeJsonAtomic(jobCfgPath, {
@@ -4285,7 +4257,7 @@ async function main() {
       publishAt: slot.utcIso,
       publishAtVN: slot.labelVN,
       playlistIds: meta.playlistIds,
-      ownerComment,
+      ownerComment: sharpenedComment,
     });
 
     console.log(`\n⬆️ Đang tải lên & hẹn lịch YouTube (${slot.labelVN})...`);
@@ -4315,6 +4287,9 @@ async function main() {
     id: `auto-${runStamp}-${Date.now()}`,
     slug,
     title: story.title,
+    titleVariants,
+    activeTitleIndex: 0,
+    abStatus: "testing_a",
     genre,
     source,
     episodeId,
@@ -4323,9 +4298,11 @@ async function main() {
     videoId,
     scheduledAtUTC: videoId ? (actualPublishAt ?? slot.utcIso) : undefined,
     scheduledAtVN: videoId ? slot.vnIso : undefined,
-    pendingComment: ownerComment,
+    pendingComment: sharpenedComment,
     commentPosted,
     commentId,
+    thumbBPath: thumbBPath ? path.relative(REPO_ROOT, thumbBPath) : undefined,
+    statsHistory: [],
     createdAt: new Date().toISOString(),
   });
   saveHistory(history);

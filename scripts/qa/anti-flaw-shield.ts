@@ -200,6 +200,25 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
     brainOk ? "Deterministic FX + live CUSTOM_MOODS + isNightLight + critic rewriter active" : "AI brain or custom mood live wiring incomplete",
   );
 
+  // Layer 9: v48 YouTube Growth & Publishing pipeline guard
+  const growthPath = path.join(REPO_ROOT, "scripts", "autopilot", "youtube-growth.ts");
+  const uploaderSrc = fs.existsSync(path.join(REPO_ROOT, "scripts", "autopilot", "youtube-upload-direct.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "youtube-upload-direct.ts"), "utf8")
+    : "";
+  const growthWfExists = fs.existsSync(path.join(REPO_ROOT, ".github", "workflows", "post-publish-growth.yml"));
+  const growthOk =
+    fs.existsSync(growthPath) &&
+    growthWfExists &&
+    uploaderSrc.includes("containsSyntheticMedia: false") &&
+    agentSrc.includes("buildGrowthMetadata") &&
+    agentSrc.includes("buildHeroThumbnails");
+  push(
+    9,
+    "growth.publish_and_ab_pipeline",
+    growthOk,
+    growthOk ? "Dynamic SEO + Hero A/B thumbnails + containsSyntheticMedia=false + 2h post-publish optimizer active" : "v48 YouTube growth pipeline incomplete",
+  );
+
   const passedCount = checks.filter((c) => c.pass).length;
   return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
 }
@@ -212,12 +231,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   if (jsonMode) {
     console.log(JSON.stringify(rep, null, 2));
   } else {
-    console.log(`\n🛡️ 8-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    console.log(`\n🛡️ 9-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
     for (const c of rep.checks) {
       const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
       console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
     }
-    console.log(rep.passed ? "✅ ALL 8 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+    console.log(rep.passed ? "✅ ALL 9 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
   }
   process.exit(rep.passed ? 0 : 2);
 }

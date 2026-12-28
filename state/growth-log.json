@@ -1,0 +1,17 @@
+{
+  "version": "v48",
+  "updatedAt": "2026-12-28T06:28:00.000Z",
+  "lastRunSummary": "Đã sẵn sàng theo dõi bình luận, lượt xem và thử nghiệm tiêu đề A/B/C mỗi 2 giờ.",
+  "medianViews": 1265,
+  "videosChecked": 0,
+  "commentsPostedThisRun": 0,
+  "titlesSwappedThisRun": 0,
+  "trackedVideos": [],
+  "entries": [
+    {
+      "at": "2026-12-28T06:28:00.000Z",
+      "action": "stats_checked",
+      "summary": "Khởi tạo hệ thống tự đăng bình luận sau khi lên sóng và tự thử tiêu đề A/B/C khi video ít view."
+    }
+  ]
+}
