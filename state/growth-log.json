@@ -1,17 +1,17 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-28T10:23:43.280Z",
-  "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem) · đổi thử 4 tiêu đề mới",
+  "updatedAt": "2026-12-28T18:56:20.674Z",
+  "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)",
   "medianViews": 1177,
   "videosChecked": 14,
   "commentsPostedThisRun": 0,
-  "titlesSwappedThisRun": 4,
+  "titlesSwappedThisRun": 0,
   "trackedVideos": [
     {
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1263,
+      "views": 1282,
       "likes": 11,
       "comments": 1,
       "commentPosted": true,
@@ -23,7 +23,7 @@
       "videoId": "eExralZmCAU",
       "title": "IQ 1000 Đấu EQ 1000: Ai Mới Là Người Thắng Trong Cuộc Sống?",
       "privacyStatus": "public",
-      "views": 1133,
+      "views": 1134,
       "likes": 12,
       "comments": 1,
       "commentPosted": true,
@@ -187,6 +187,11 @@
       "videoId": "dJbE_1K8Sac",
       "action": "title_swapped",
       "summary": "Đổi tiêu đề sang bản B: \"Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện \" (Sau 430h chỉ đạt 900 view (< ngưỡng 1130) → chuyển sang tiêu đề B)"
+    },
+    {
+      "at": "2026-12-28T18:56:20.674Z",
+      "action": "stats_checked",
+      "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
     }
   ]
 }
