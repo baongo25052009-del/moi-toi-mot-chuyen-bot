@@ -195,7 +195,7 @@ function buildHookHeadline(rawTitle: string): string {
     if (cand.length > 36) break;
     out = cand;
   }
-  const DANGLING = new Set(["trên", "mặt", "dưới", "trong", "với", "của", "và", "là", "mà", "khi", "nếu", "thì", "ở", "từ", "cho", "về", "đến", "bị", "được"]);
+  const DANGLING = new Set(["trên", "mặt", "dưới", "trong", "với", "của", "và", "là", "mà", "khi", "nếu", "thì", "ở", "từ", "cho", "về", "đến", "bị", "được", "hóa", "hoá", "ra", "lại", "vẫn", "đang", "đã", "có", "không"]);
   const parts = out.split(/\s+/).filter(Boolean);
   while (parts.length > 3 && DANGLING.has(parts[parts.length - 1].toLowerCase())) {
     parts.pop();
