@@ -343,6 +343,21 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     }
+    case "wallet": {
+      const k = c ?? "#b93838";
+      return (
+        <g>
+          {/* Compact stitched leather bifold purse/wallet */}
+          <rect x={-58} y={-80} width={116} height={74} rx={10} {...s(k, 4.5)} />
+          <path d="M -56 -56 L 56 -56 L 56 -70 Q 56 -80 46 -80 L -46 -80 Q -56 -80 -56 -70 Z" fill={shade(k, -0.14)} stroke={INK} strokeWidth={3.5} />
+          {/* Dashed stitched border */}
+          <rect x={-48} y={-72} width={96} height={58} rx={6} fill="none" stroke="#f7d6a8" strokeWidth={2.2} strokeDasharray="6 5" opacity={0.8} />
+          {/* Rounded leather tongue + gold snap clasp */}
+          <rect x={-16} y={-62} width={32} height={26} rx={8} {...s(shade(k, -0.06), 3.4)} />
+          <circle cx={0} cy={-46} r={6} fill="#f6c445" stroke={INK} strokeWidth={2.8} />
+        </g>
+      );
+    }
     case "bag":
     case "moneybag": {
       const k = c ?? (type === "moneybag" ? "#c9a46a" : "#b07a4a");
@@ -2907,6 +2922,7 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   knockpole: { s: 0.85, dy: 120 }, shovel: { s: 0.7, dy: 160 },
   rauxanh: { s: 0.5, dy: 40 }, candientu: { s: 0.7, dy: 30 },
   moneybill: { s: 0.72, dy: 50 }, walkietalkie: { s: 0.58, dy: 70 }, warningnote: { s: 0.62, dy: 68 }, flashlight_prop: { s: 0.7, dy: 48, dx: 24 },
+  wallet: { s: 0.44, dy: 42, dx: 12 },
 };
 export { mix };
 

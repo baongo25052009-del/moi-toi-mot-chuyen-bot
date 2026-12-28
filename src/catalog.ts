@@ -278,6 +278,7 @@ export const PROPS = [
   "walkietalkie", // survival emergency radio with blinking red LED
   "warningnote", // handwritten cardboard sign (e.g., "ĐỪNG MỞ!")
   "flashlight_prop", // glowing survival flashlight with warm light cone
+  "wallet", // stitched red leather wallet/purse for hand-to-hand handover beats
 ] as const;
 
 export const FX = [
@@ -336,6 +337,9 @@ export const FX = [
   // v16 Visual-First Cutaway & Specular FX (+2 -> 50 total!)
   "redCross", // bold animated crimson X cutaway stamp (visual 'no racing / no fighting' without text boxes!)
   "metallicGlint", // crisp high-contrast specular metallic star-glint flash
+  // v52 Cinema Rain-Story Physical FX
+  "splash", // painted blue-white water wave burst + droplets kicked up by passing bus
+  "drips", // shimmering clear droplets dripping off hair/coat after soaking
 ] as const;
 
 export const LIGHT_PRESETS = ["day", "golden", "night", "dawn", "cyberpunk", "overcast", "dramatic", "sunset_crimson", "emerald_mystic", "horror_moon", "noir_detective", "fantasy_aurora", "diorama_warm"] as const;

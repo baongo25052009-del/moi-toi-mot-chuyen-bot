@@ -2280,15 +2280,17 @@ export const Location3D: React.FC<{
         e.use === "lantern" ||
         e.use === "lamp" ||
         e.use === "lotus_candle_3d" ||
-        e.use === "campfire_3d";
+        e.use === "campfire_3d" ||
+        e.use === "umbrella_glow_3d";
       if (!isLightProp) continue;
       if (e.state?.lit !== undefined && e.state.lit <= 0.5) continue;
-      const yOff = e.use === "magic_lantern_3d" ? 0.92 * e.scale : e.use === "lotus_candle_3d" ? 0.22 * e.scale : 0.42 * e.scale;
+      const isUmbrella = e.use === "umbrella_glow_3d";
+      const yOff = isUmbrella ? 1.98 * e.scale : e.use === "magic_lantern_3d" ? 0.92 * e.scale : e.use === "lotus_candle_3d" ? 0.22 * e.scale : 0.42 * e.scale;
       dynamicExtraLamps.push({
         at: [e.at[0], e.at[1] + yOff, e.at[2] + 0.12],
-        color: e.color ?? "#ffb840",
-        intensity: isNight ? 10.5 : isWarmMagic ? 7.2 : 5.0,
-        distance: 11.0,
+        color: e.color ?? (isUmbrella ? "#ff9f3b" : "#ffb840"),
+        intensity: isUmbrella ? 4.4 : isNight ? 10.5 : isWarmMagic ? 7.2 : 5.0,
+        distance: isUmbrella ? 6.2 : 11.0,
         isFire: true,
         rawY: e.at[1] + yOff,
       });

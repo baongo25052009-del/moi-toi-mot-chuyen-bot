@@ -43,14 +43,107 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
     case "rain":
       return svg(
         <g>
-          <rect width={W} height={H} fill="rgba(20,30,60,0.18)" />
-          {Array.from({ length: 140 }).map((_, i) => {
-            const x = ((R(i) * (W + 400) - age * 6) % (W + 400) + W + 400) % (W + 400) - 200;
-            const y = ((R(i + 300) * H + age * (48 + R(i) * 20)) % (H + 200)) - 100;
-            return <line key={i} x1={x} y1={y} x2={x - 14} y2={y + 70} stroke="rgba(200,220,255,0.55)" strokeWidth={3} strokeLinecap="round" />;
+          <rect width={W} height={H} fill="rgba(12,20,44,0.22)" />
+          {/* Distant fine wind-slanted rain sheet */}
+          {Array.from({ length: 95 }).map((_, i) => {
+            const x = ((R(i + 91) * (W + 520) - age * 11) % (W + 520) + W + 520) % (W + 520) - 260;
+            const y = ((R(i + 411) * H + age * (36 + R(i) * 14)) % (H + 220)) - 110;
+            return <line key={`f${i}`} x1={x} y1={y} x2={x - 16} y2={y + 62} stroke="rgba(165,198,245,0.28)" strokeWidth={1.7} strokeLinecap="round" />;
+          })}
+          {/* Crisp closer diagonal rain streaks */}
+          {Array.from({ length: 80 }).map((_, i) => {
+            const x = ((R(i) * (W + 560) - age * 17) % (W + 560) + W + 560) % (W + 560) - 280;
+            const y = ((R(i + 300) * H + age * (62 + R(i) * 26)) % (H + 240)) - 120;
+            return <line key={`n${i}`} x1={x} y1={y} x2={x - 26} y2={y + 98} stroke="rgba(218,236,255,0.52)" strokeWidth={2.4 + (i % 3) * 0.55} strokeLinecap="round" />;
+          })}
+          {/* Subtle sidewalk/puddle bounce rings */}
+          {Array.from({ length: 9 }).map((_, i) => {
+            const cy = H * (0.72 + R(i + 71) * 0.24);
+            const cx = 80 + R(i + 17) * (W - 160);
+            const p = ((age * (0.045 + R(i) * 0.03) + R(i + 31)) % 1);
+            return <ellipse key={`p${i}`} cx={cx} cy={cy} rx={6 + p * 34} ry={2 + p * 8} fill="none" stroke={`rgba(205,228,255,${(1 - p) * 0.34})`} strokeWidth={2.2} />;
           })}
         </g>,
       );
+    case "splash": {
+      const k = Math.min(1, age / 48);
+      if (k >= 1) return null;
+      const spread = Math.sin(k * Math.PI * 0.65);
+      const ox = focus.x;
+      const oy = Math.min(H * 0.80, focus.y + 160);
+      const fade = k < 0.72 ? 1.0 : Math.max(0, 1 - (k - 0.72) / 0.28);
+      return svg(
+        <g opacity={fade}>
+          {/* Dramatic billowing blue-white bus wave spray */}
+          {Array.from({ length: 20 }).map((_, i) => {
+            const ang = -Math.PI * (0.08 + (i / 19) * 0.88);
+            const spd = 250 + R(i + 5) * 440;
+            const px = ox + Math.cos(ang) * spd * spread * 1.15 - 110 * (1 - k);
+            const py = oy + Math.sin(ang) * spd * spread * 1.2 + 240 * k * k;
+            const rx = 24 + R(i + 29) * 38;
+            const ry = 12 + R(i + 47) * 20;
+            const rot = (ang * 180) / Math.PI + 90;
+            return (
+              <ellipse
+                key={`w${i}`}
+                cx={px}
+                cy={py}
+                rx={rx * (0.7 + k * 0.5)}
+                ry={ry * (0.7 + k * 0.35)}
+                transform={`rotate(${rot.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)})`}
+                fill={i % 3 === 0 ? "#eef7ff" : i % 2 === 0 ? "#9ec8f5" : "#6090cc"}
+                stroke="#162033"
+                strokeWidth={3.4}
+                opacity={0.94}
+              />
+            );
+          })}
+          {/* Sharp airborne cel water droplets flying across face */}
+          {Array.from({ length: 34 }).map((_, i) => {
+            const ang = -Math.PI * (0.05 + R(i + 101) * 0.92);
+            const spd = 340 + R(i + 131) * 560;
+            const px = ox + Math.cos(ang) * spd * k * 1.18 + (R(i + 211) - 0.5) * 140 * k;
+            const py = oy + Math.sin(ang) * spd * k * 1.32 + 340 * k * k;
+            const sz = 7 + R(i + 251) * 14;
+            const rot = (ang * 180) / Math.PI + 90;
+            return (
+              <path
+                key={`d${i}`}
+                d={`M 0 ${-sz * 1.6} Q ${sz * 0.95} ${sz * 0.2} 0 ${sz * 1.1} Q ${-sz * 0.95} ${sz * 0.2} 0 ${-sz * 1.6} Z`}
+                transform={`translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${rot.toFixed(1)})`}
+                fill={i % 2 === 0 ? "#d9eeff" : "#8ab8eb"}
+                stroke="#162033"
+                strokeWidth={2.5}
+              />
+            );
+          })}
+        </g>,
+      );
+    }
+    case "drips": {
+      return svg(
+        <g>
+          {Array.from({ length: 12 }).map((_, i) => {
+            const cyc = (age * (0.022 + R(i + 13) * 0.015) + R(i + 37)) % 1;
+            const dx = (R(i + 7) - 0.5) * 300;
+            const px = focus.x + dx;
+            const py = focus.y - 170 + R(i + 23) * 130 + cyc * cyc * 310;
+            const op = cyc < 0.15 ? cyc / 0.15 : cyc > 0.85 ? (1 - cyc) / 0.15 : 0.92;
+            const r = 6 + (i % 3) * 2.5;
+            return (
+              <path
+                key={`dr${i}`}
+                d={`M ${px} ${py - r * 1.6} Q ${px + r} ${py} ${px} ${py + r} Q ${px - r} ${py} ${px} ${py - r * 1.6} Z`}
+                fill="#c7e4ff"
+                stroke="#1e2a42"
+                strokeWidth={2.2}
+                opacity={op}
+              />
+            );
+          })}
+        </g>,
+      );
+    }
     case "snow":
       return svg(
         Array.from({ length: 120 }).map((_, i) => {

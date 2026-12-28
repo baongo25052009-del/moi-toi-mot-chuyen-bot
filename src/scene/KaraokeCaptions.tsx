@@ -364,12 +364,52 @@ export const KaraokeCaptions: React.FC<{
   const activePhrases = useMemo(() => (active ? groupCompoundTokens(active.words) : []), [active]);
   if (!active) return null;
 
+  const isCinema = timeline.story.cinemaMode === true;
   const isHorrorMood =
     timeline.story.music === "mystery" ||
     timeline.shots.some((s) => s.light === "horror_moon" || s.light === "noir_detective");
 
   const chunkAge = Math.max(0, t - active.start);
-  const popScale = 0.90 + 0.10 * easeOutBack(clamp(chunkAge / 0.10));
+  const popScale = isCinema
+    ? 0.96 + 0.04 * easeOutBack(clamp(chunkAge / 0.11))
+    : 0.90 + 0.10 * easeOutBack(clamp(chunkAge / 0.10));
+
+  if (isCinema) {
+    const lineText = active.words.map((w) => w.text).join(" ").trim();
+    return (
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          boxSizing: "border-box",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          paddingBottom: isWide ? 56 : 330,
+          paddingLeft: isWide ? 140 : 64,
+          paddingRight: isWide ? 140 : 64,
+        }}
+      >
+        <div
+          style={{
+            transform: `scale(${popScale.toFixed(3)})`,
+            transformOrigin: "center bottom",
+            maxWidth: isWide ? 1300 : 920,
+            textAlign: "center",
+            fontFamily: FONT,
+            fontWeight: 900,
+            fontSize: isWide ? 50 : 58,
+            letterSpacing: -0.2,
+            lineHeight: 1.18,
+            color: "#ffffff",
+            WebkitTextStroke: isWide ? "9px #0e0b12" : "10px #0e0b12",
+            paintOrder: "stroke fill",
+            textShadow: "0 4px 0 #0e0b12, 0 8px 18px rgba(0,0,0,0.72)",
+          }}
+        >
+          {lineText}
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill

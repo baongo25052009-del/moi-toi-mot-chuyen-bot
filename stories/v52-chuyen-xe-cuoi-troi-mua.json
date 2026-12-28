@@ -1,0 +1,911 @@
+{
+  "title": "Chuyến Xe Cuối Trời Mưa — Bóng Đen Dưới Tán Ô #shorts",
+  "cinemaMode": true,
+  "burnCaptions": true,
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "cast": {
+    "minhanh": {
+      "name": "Minh Anh",
+      "color": "#a82d2d",
+      "accentColor": "#f2b83e",
+      "outfit": "trenchCoat",
+      "hair": "bob",
+      "hairColor": "#262848",
+      "build": "skinny"
+    },
+    "onglao": {
+      "name": "Ông Tư",
+      "color": "#b88a28",
+      "accentColor": "#7c2a26",
+      "outfit": "cardigan",
+      "hair": "old",
+      "hairColor": "#e2e6ed",
+      "mustache": true,
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "say": "Mười một giờ đêm... lại lỡ chuyến xe cuối rồi.",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "focus": "minhanh",
+      "camera": "drift",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.44,
+          "z": 0.44,
+          "pose": "stand",
+          "expression": "bored",
+          "facing": "front",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "lỡ",
+          "pose": "think",
+          "expression": "sad"
+        }
+      ]
+    },
+    {
+      "say": "Trời mưa lạnh ghê... buồn ngủ ríu cả mắt.",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "minhanh",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.48,
+          "z": 0.48,
+          "pose": "stand",
+          "expression": "sleepy",
+          "facing": "front",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "buồn",
+          "expression": "yawn",
+          "pose": "rubEyes"
+        },
+        {
+          "at": "mắt.",
+          "expression": "surprised",
+          "pose": "stand",
+          "zoom": 1.08
+        }
+      ]
+    },
+    {
+      "say": "Ơ... đèn xe kia rồi! Xe tới rồi!",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "drift",
+      "camAngle": "low",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "engine"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.46,
+          "z": 0.44,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Xe",
+          "pose": "armsUp",
+          "expression": "grin",
+          "sfx": "horn"
+        }
+      ]
+    },
+    {
+      "say": "Á... XE ƠI! Chờ cháu với!",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "pullOut",
+      "camShake": "impact",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "splash"
+      ],
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.48,
+          "z": 0.46,
+          "pose": "dodge",
+          "expression": "shocked",
+          "facing": "left",
+          "rotate": 8,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Chờ",
+          "pose": "cower",
+          "expression": "disgusted",
+          "shake": "impact"
+        }
+      ],
+      "camAngle": "dutch",
+      "camRoll": -6
+    },
+    {
+      "say": "...cảm ơn bác tài nha. Ướt như chuột lột.",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "drips"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.5,
+          "z": 0.48,
+          "pose": "stand",
+          "expression": "dead",
+          "facing": "front",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Ướt",
+          "expression": "sad",
+          "pose": "shrug"
+        }
+      ],
+      "camAngle": "eye"
+    },
+    {
+      "say": "Ủa... sau lưng có tiếng gì vậy?",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "drips"
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.42,
+          "z": 0.46,
+          "pose": "lookR",
+          "expression": "suspicious",
+          "facing": "right",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "tiếng",
+          "pose": "lookL",
+          "expression": "worried"
+        }
+      ],
+      "camAngle": "eye"
+    },
+    {
+      "say": "Lộp... cộp... lộp... cộp... bóng ai dưới ô thế?",
+      "location": "pho_dem_mua",
+      "light": "noir_detective",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "onglao",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "footsteps",
+        "heartbeat"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.5,
+          "z": 0.44,
+          "scale": 1.0,
+          "moves": [
+            {
+              "at": 0.0,
+              "x": 0.0,
+              "z": -0.24
+            },
+            {
+              "at": 3.4,
+              "x": 0.0,
+              "z": 0.08
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "onglao",
+          "x": 0.5,
+          "z": 0.22,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "front",
+          "silhouette": 0.98,
+          "scale": 1.02,
+          "moves": [
+            {
+              "at": 0.0,
+              "x": 0.5,
+              "z": 0.2,
+              "facing": "front"
+            },
+            {
+              "at": 3.4,
+              "x": 0.5,
+              "z": 0.52,
+              "facing": "front"
+            }
+          ]
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Ai... ai vậy trời?! Đứng lại đi!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "minhanh",
+      "camera": "crashZoom",
+      "camShake": "subtle",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "sweat"
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.48,
+          "z": 0.48,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "front",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Đứng",
+          "pose": "armsUp",
+          "expression": "shocked"
+        }
+      ],
+      "camAngle": "dutch",
+      "camRoll": 5
+    },
+    {
+      "say": "Bác ơi đừng đi theo cháu mà... cháu sợ lắm!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.72,
+          "z": 0.26,
+          "scale": 0.96,
+          "moves": [
+            {
+              "at": 0.0,
+              "x": 0.0,
+              "z": 0.0
+            },
+            {
+              "at": 2.8,
+              "x": -0.14,
+              "z": 0.06
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.34,
+          "z": 0.52,
+          "moveTo": 0.16,
+          "pose": "walk",
+          "expression": "worried",
+          "facing": "left",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.72,
+          "z": 0.26,
+          "moveTo": 0.58,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "left",
+          "silhouette": 0.98,
+          "scale": 1.0
+        }
+      ],
+      "beats": [],
+      "camAngle": "high"
+    },
+    {
+      "say": "CỨU CHÁU VỚI!! CHẠY MAU!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "full",
+      "focus": "minhanh",
+      "camera": "tracking",
+      "camShake": "run",
+      "transition": "whipLeft",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "footsteps",
+        "gasp"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": -0.02,
+          "z": 0.38,
+          "scale": 0.98,
+          "moves": [
+            {
+              "at": 0.0,
+              "x": 0.0,
+              "z": 0.0
+            },
+            {
+              "at": 2.6,
+              "x": 0.58,
+              "z": 0.0
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.24,
+          "z": 0.44,
+          "moveTo": 0.88,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": -0.02,
+          "z": 0.38,
+          "moveTo": 0.56,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "right",
+          "silhouette": 0.98,
+          "scale": 1.0
+        }
+      ],
+      "beats": [],
+      "camAngle": "low"
+    },
+    {
+      "say": "Trốn vô thùng rác này chắc an toàn rồi...",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "sweat"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 1.1,
+          "z": 0.46,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left",
+          "scale": 0.92
+        }
+      ],
+      "beats": [
+        {
+          "at": "này",
+          "pose": "lookR",
+          "expression": "suspicious"
+        },
+        {
+          "at": "rồi...",
+          "pose": "lookL",
+          "expression": "worried"
+        }
+      ],
+      "camAngle": "high"
+    },
+    {
+      "say": "...yên ắng quá. Chắc đi xa rồi hả?",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "actors": [],
+      "beats": [],
+      "camAngle": "pov"
+    },
+    {
+      "say": "Phù... hết hồn! Tưởng gặp chuyện lớn rồi chứ!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.46,
+          "z": 0.48,
+          "pose": "wave",
+          "expression": "sweatSmile",
+          "facing": "front",
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "Tưởng",
+          "pose": "hero",
+          "expression": "happy"
+        }
+      ],
+      "camAngle": "eye"
+    },
+    {
+      "say": "Ơ... sao tự nhiên hết mưa rồi ta?",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.68,
+          "z": 0.4,
+          "scale": 1.05,
+          "moves": [
+            {
+              "at": 0.0,
+              "x": 0.14,
+              "z": 0.0
+            },
+            {
+              "at": 2.4,
+              "x": -0.18,
+              "z": 0.0
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.42,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "front",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.72,
+          "z": 0.36,
+          "moveTo": 0.58,
+          "pose": "walk",
+          "expression": "neutral",
+          "facing": "left",
+          "silhouette": 0.98,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "hết",
+          "actor": "minhanh",
+          "expression": "surprised",
+          "pose": "lookR"
+        }
+      ],
+      "camAngle": "ots"
+    },
+    {
+      "say": "Á Á Á!! ĐỨNG NGAY SAU LƯNG!!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "crashZoom",
+      "camShake": "impact",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "exclaim"
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.56,
+          "z": 0.4,
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.38,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "right",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.66,
+          "z": 0.4,
+          "pose": "hold",
+          "expression": "happy",
+          "facing": "left",
+          "silhouette": 0.85,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "LƯNG!!",
+          "actor": "onglao",
+          "silhouette": 0.0,
+          "pose": "hold",
+          "expression": "grin",
+          "holding": "wallet"
+        }
+      ],
+      "camAngle": "dutch",
+      "camRoll": -5
+    },
+    {
+      "say": "Cháu làm rớt cái ví ngoài quán phở nè con!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "onglao",
+      "camera": "drift",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.52,
+          "z": 0.4,
+          "scale": 1.08
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.34,
+          "z": 0.46,
+          "pose": "receive",
+          "expression": "surprised",
+          "facing": "right",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.65,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "grin",
+          "facing": "left",
+          "holding": "wallet",
+          "silhouette": 0.0,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "ví",
+          "actor": "minhanh",
+          "expression": "blush"
+        }
+      ],
+      "camAngle": "eye",
+      "silenceDrop": true
+    },
+    {
+      "say": "Ơ... cháu cảm ơn ông nhiều lắm ạ!",
+      "location": "pho_dem_mua",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "drift",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "sparkle"
+      ],
+      "sfx": [
+        "sparkle"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.52,
+          "z": 0.4,
+          "scale": 1.08
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.38,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "wallet",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.64,
+          "z": 0.46,
+          "pose": "wave",
+          "expression": "laugh",
+          "facing": "left",
+          "silhouette": 0.0,
+          "scale": 1.0
+        }
+      ],
+      "beats": [],
+      "camAngle": "low"
+    },
+    {
+      "say": "Xe buýt tới kìa cháu!",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "wide",
+      "focus": "onglao",
+      "camera": "drift",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "fx": [
+        "rain"
+      ],
+      "sfx": [
+        "engine",
+        "horn"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.52,
+          "z": 0.4,
+          "scale": 1.08
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.38,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "grin",
+          "facing": "right",
+          "holding": "wallet",
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.62,
+          "z": 0.46,
+          "pose": "point",
+          "expression": "happy",
+          "facing": "left",
+          "silhouette": 0.0,
+          "scale": 1.0
+        }
+      ],
+      "beats": [],
+      "camAngle": "eye"
+    },
+    {
+      "say": "Thôi... đi bộ luôn đi ông ơi.",
+      "location": "ben_xe_mua_dem",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "minhanh",
+      "camera": "pullOut",
+      "camShake": "impact",
+      "transition": "cut",
+      "fx": [
+        "rain",
+        "splash",
+        "drips"
+      ],
+      "sfx": [
+        "splash"
+      ],
+      "props": [
+        {
+          "type": "umbrella_glow_3d",
+          "x": 0.56,
+          "z": 0.42,
+          "scale": 1.05,
+          "tiltZ": -26
+        }
+      ],
+      "actors": [
+        {
+          "id": "minhanh",
+          "x": 0.36,
+          "z": 0.46,
+          "pose": "dodge",
+          "expression": "dead",
+          "facing": "front",
+          "holding": "wallet",
+          "rotate": 7,
+          "scale": 1.0
+        },
+        {
+          "id": "onglao",
+          "x": 0.62,
+          "z": 0.46,
+          "pose": "dodge",
+          "expression": "sweatSmile",
+          "facing": "front",
+          "rotate": -6,
+          "silhouette": 0.0,
+          "scale": 1.0
+        }
+      ],
+      "beats": [
+        {
+          "at": "ông",
+          "actor": "minhanh",
+          "expression": "bored",
+          "pose": "stand"
+        }
+      ],
+      "camAngle": "dutch",
+      "camRoll": 5
+    }
+  ],
+  "cleanMode": true
+}

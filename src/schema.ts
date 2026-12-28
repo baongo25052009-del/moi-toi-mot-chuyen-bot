@@ -77,6 +77,7 @@ export const ActorSchema = z.object({
   flip: z.boolean().default(false).describe("upside down / tumbling"),
   rotate: z.number().optional().describe("v14: base rotation in degrees (e.g. horizontal zero-G float or swim tilt)"),
   float: z.boolean().optional().describe("v14: gentle zero-gravity buoyant bob and roll drift"),
+  silhouette: z.number().min(0).max(1).optional().describe("v52: eerie backlit silhouette strength (0=lit normal, 1=charcoal shadow with warm rim)"),
   gravityMode: z.enum(["normal", "zeroG", "anchored"]).optional().describe("v15: gravity rule for this actor (prevents grounded walking in zeroG unless anchored)"),
   rideProp: z.number().int().min(0).optional().describe("v14: lock actor XYZ delta onto shot.props[rideProp] motion (riding a moving car/boat/spaceship)"),
   moves: z.array(z.object({
@@ -140,6 +141,7 @@ export const BeatSchema = z.object({
   focus: z.string().optional().describe("v9: shift camera focus target actor/prop on this beat"),
   holding: z.enum(PROPS).optional().describe("the actor is holding this from this beat on (E22 v4: the money bag changes hands mid-shot)"),
   dropHolding: z.boolean().optional().describe("the actor stops holding anything from this beat on"),
+  silhouette: z.number().min(0).max(1).optional().describe("v52: smoothly shift actor backlit silhouette strength (e.g. 0.94 -> 0 reveal)"),
   aim: z.boolean().optional().describe("this beat is a contact frame for the shot's aim target (pole tip on the glass), even with no knock SFX"),
 }).strict();
 
@@ -337,6 +339,8 @@ export const StorySchema = z.object({
   loopBack: z.boolean().optional().default(false),
   // v14: Ricks Clips-style clean visual mode — suppresses noisy floating HUD/chapter/callout boxes
   cleanMode: z.boolean().optional().default(false),
+  // v52: pure cinema short-film mode (suppresses top HookBanner & end CTA pill, clean white dialogue subtitles)
+  cinemaMode: z.boolean().optional().default(false),
   // v24: burned-in Vietnamese word-by-word karaoke subtitles placed strictly inside Shorts safe zone
   burnCaptions: z.boolean().optional().default(false),
   // v24: optional recurring series label for metadata & packaging (e.g. "Đêm Khuya #01", "Sẽ Ra Sao Nếu #04")

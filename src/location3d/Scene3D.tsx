@@ -415,6 +415,7 @@ export const Scene3D: React.FC<{
         node: charEl,
         scale: s.a.scale * s.sMul,
         opacity: s.opacity,
+        silhouette: s.silhouette,
         rotateDeg: s.rotateDeg,
       });
     }

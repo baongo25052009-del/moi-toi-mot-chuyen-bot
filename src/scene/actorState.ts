@@ -27,6 +27,7 @@ export type ActorState = {
   walkDistMetres: number; // v35: cumulative ground distance travelled in metres (locks stride to floor — zero stomping in place!)
   speedMps: number; // v35: instantaneous ground speed in m/s
   yOff: number; sMul: number; rotateDeg: number; // entrance + 3D vertical/rotation choreography
+  silhouette?: number; // v52: 0 = lit normal, 1 = eerie dark backlit silhouette
 };
 
 /** Cumulative horizontal metres travelled along sparse ActorMove[] keyframes up to time t. */
@@ -74,6 +75,7 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
     let seatedDrop = a.pose === "sitLow" ? 105 : 58;
     let expression: Expression = a.expression, exprAge = 999;
     let holding = a.holding;
+    let silhouette = a.silhouette ?? 0;
     for (const b of shot.beatsResolved) {
       const target = b.actor ?? shot.actors[0]?.id;
       if (target !== a.id || b.frame > frame) continue;
@@ -92,6 +94,9 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
       if (b.expression && b.expression !== expression) { expression = b.expression; exprAge = frame - b.frame; }
       if (b.holding) holding = b.holding;
       if (b.dropHolding) holding = undefined;
+      if (b.silhouette !== undefined) {
+        silhouette = lerp(silhouette, b.silhouette, easeOut(clamp((frame - b.frame) / 10)));
+      }
     }
     // horizontal / 3D trajectory motion
     let x = a.x;
@@ -218,6 +223,7 @@ export const resolveActors = (shot: ResolvedShot, env: Pick<Env, "horizon">, fra
       x: x * W, y: st.y(zPos) + yOff, zPos, s, opacity, walking, facing,
       walkDistMetres, speedMps,
       yOff, sMul: Math.max(0.01, sMul), rotateDeg,
+      silhouette,
       _i: idx,
     } as ActorState;
   });

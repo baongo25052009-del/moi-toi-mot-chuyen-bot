@@ -31,6 +31,7 @@ export type BakedCard = {
   node: React.ReactNode;
   scale: number; // actor/prop world scale; 1 = 362 units = 1.7 m
   opacity?: number;
+  silhouette?: number;
   rotateDeg?: number; // extra card roll in screen plane (e.g. prop.rotate or tumble)
   unlit?: boolean; // true for lettered signs ("BẾN XE") so text stays razor sharp
   vbTop?: number;
@@ -232,12 +233,13 @@ const CardMesh: React.FC<{ card: BakedCard; tex?: THREE.CanvasTexture; yaw: numb
   const cy = card.foot[1] + ((vbTop - vbBottom) / 2) * M_PER_UNIT * card.scale;
   const roll = -((card.rotateDeg ?? 0) * Math.PI) / 180;
   const opacity = card.opacity ?? 1;
+  const silhouette = card.silhouette ?? 0;
 
   // Create persistent ShaderMaterial per (tex instance, unlit mode) so shaders aren't recompiled every frame
   const { mat, depthMat } = useMemo(() => {
     if (!tex) return { mat: null, depthMat: null };
     return {
-      mat: createCardMaterial(tex, { unlit: card.unlit, opacity }),
+      mat: createCardMaterial(tex, { unlit: card.unlit, opacity, silhouette }),
       depthMat: createCardDepthMaterial(tex),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -246,12 +248,13 @@ const CardMesh: React.FC<{ card: BakedCard; tex?: THREE.CanvasTexture; yaw: numb
   useLayoutEffect(() => {
     if (!mat) return;
     mat.uniforms.uOpacity.value = opacity;
+    if (mat.uniforms.uSilhouette) mat.uniforms.uSilhouette.value = silhouette;
     const wantTransparent = opacity < 0.999;
     if (mat.transparent !== wantTransparent) {
       mat.transparent = wantTransparent;
       mat.needsUpdate = true;
     }
-  }, [mat, opacity]);
+  }, [mat, opacity, silhouette]);
 
   useEffect(() => {
     return () => {

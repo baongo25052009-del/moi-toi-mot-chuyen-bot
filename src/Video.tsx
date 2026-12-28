@@ -324,7 +324,7 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
   const dropEnv = useMemo(() => silenceDropCurve(tl, fps), [tl.shots, tl.durationInFrames, fps]);
   const music = useMemo(() => musicCurve(tl, mix, fps, dropEnv), [tl.words, tl.durationInFrames, mix, fps, dropEnv]);
   const showCaptions = tl.story.burnCaptions === true && qa !== "matte" && qa !== "lights" && qa !== "sound";
-  const showGrowthBadge = qa !== "matte" && qa !== "lights" && qa !== "sound";
+  const showGrowthBadge = !tl.story.cinemaMode && qa !== "matte" && qa !== "lights" && qa !== "sound";
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {qa !== "sound" && shots.map((s, i) => {

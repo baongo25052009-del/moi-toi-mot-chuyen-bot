@@ -34,6 +34,7 @@ uniform float uBodyGrad;
 uniform vec3 uSideTint;
 uniform vec3 uCharRimCol;
 uniform float uCharRimStr;
+uniform float uSilhouette;
 uniform vec3 uSunDirV;
 uniform int uLampCount;
 uniform vec3 uLampPos[8];
@@ -94,6 +95,16 @@ void main() {
   vec3 effRimCol = mix(uCharRimCol, max(uCharRimCol, lampBoost * 1.25), clamp(length(lampBoost) * 0.7, 0.0, 0.65));
   shaded += effRimCol * uCharRimStr * (edgeRim * 0.64 * smoothstep(0.14, 0.45, vUv.y) + 0.09 * topGlow);
 
+  // v52 Cinema silhouette mode: eerie dark indigo-charcoal figure backlit by warm streetlamp/umbrella rim
+  if (uSilhouette > 0.001) {
+    float silEdge = clamp((1.0 - smoothstep(0.25, 0.78, aUp)) * 0.95 + edgeRim * 0.85, 0.0, 1.0) * smoothstep(0.72, 0.95, tex.a);
+    vec3 silBody = mix(vec3(0.010, 0.012, 0.022), vec3(0.028, 0.028, 0.044), smoothstep(0.18, 0.92, vUv.y));
+    // Barely-there facial contour so the mystery reads cleanly without turning pale-grey
+    silBody = mix(silBody, col * 0.045, inkMask * 0.45);
+    vec3 silCol = silBody + vec3(1.0, 0.68, 0.30) * silEdge * 0.56;
+    shaded = mix(shaded, silCol, clamp(uSilhouette, 0.0, 1.0));
+  }
+
   gl_FragColor = vec4(shaded, tex.a * uOpacity);
 
   // Gentle atmospheric fog (52% strength so hero faces stay crisp & vibrant even in wide shots)
@@ -134,7 +145,7 @@ void main() {
 }
 `;
 
-export function createCardMaterial(map: THREE.Texture, opts: { unlit?: boolean; opacity?: number } = {}): THREE.ShaderMaterial {
+export function createCardMaterial(map: THREE.Texture, opts: { unlit?: boolean; opacity?: number; silhouette?: number } = {}): THREE.ShaderMaterial {
   const opacity = opts.opacity ?? 1;
   if (opts.unlit) {
     return new THREE.ShaderMaterial({
@@ -159,6 +170,7 @@ export function createCardMaterial(map: THREE.Texture, opts: { unlit?: boolean; 
       map: { value: map },
       uAlphaTest: { value: 0.45 },
       uOpacity: { value: opacity },
+      uSilhouette: { value: opts.silhouette ?? 0 },
     },
     vertexShader: VERT,
     fragmentShader: FRAG_LIT,
