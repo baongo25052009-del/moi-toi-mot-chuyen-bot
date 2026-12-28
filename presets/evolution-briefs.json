@@ -80,6 +80,12 @@
       "theme": "Đại lộ marathon đêm với vạch đích neon, khán đài lớn và hàng rào dọc đường chạy thoáng rộng",
       "genre": "rule_bent",
       "createdAt": "2026-12-27T10:36:22.417Z"
+    },
+    {
+      "name": "auto_snow_balcony_extreme",
+      "theme": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C với ánh đèn tím indigo huyền ảo",
+      "genre": "whatif",
+      "createdAt": "2026-12-28T05:06:20.690Z"
     }
   ],
   "evolvedFeatures": [
@@ -100,6 +106,18 @@
       "file": "src/extensions/custom-fx.tsx",
       "summary": "Hiệu ứng giọt mồ hôi và hạt năng lượng văng theo cung tròn xung quanh đầu, hoàn toàn không che mặt nhân vật",
       "createdAt": "2026-12-27T10:37:11.290Z"
+    },
+    {
+      "name": "streetlampVolumetricGlow",
+      "file": "src/extensions/custom-fx.tsx#streetlampVolumetricGlow",
+      "summary": "Hiệu ứng ánh sáng đèn đường volumetric 2.5D điện ảnh với hiệu ứng tỏa sáng tâm sáng sạch, hạt bụi lấp lánh có kiểm soát và gradient hình nón chân thực.",
+      "createdAt": "2026-12-28T05:06:20.689Z"
+    },
+    {
+      "name": "boiling_frost_flare",
+      "file": "src/extensions/custom-moods.ts#boiling_frost_flare",
+      "summary": "Đã tự phối bảng màu ánh sáng mới: Băng Sôi Huyền Ảo",
+      "createdAt": "2026-12-28T05:06:20.689Z"
     }
   ],
   "measuredBenchmarks": {

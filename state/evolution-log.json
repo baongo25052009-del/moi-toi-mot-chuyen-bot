@@ -116,6 +116,33 @@
       "artifact": "state/trending-topics.json",
       "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 2 xu hướng VN -> 6 ý tưởng điểm cao",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-28T05:06:20.689Z",
+      "mode": "graphics",
+      "provider": "gemini-free:gemini-flash-lite-latest",
+      "kind": "code",
+      "artifact": "src/extensions/custom-fx.tsx#streetlampVolumetricGlow",
+      "summary": "Hiệu ứng ánh sáng đèn đường volumetric 2.5D điện ảnh với hiệu ứng tỏa sáng tâm sáng sạch, hạt bụi lấp lánh có kiểm soát và gradient hình nón chân thực.",
+      "verified": true
+    },
+    {
+      "timestamp": "2026-12-28T05:06:20.689Z",
+      "mode": "graphics",
+      "provider": "gemini-free:gemini-flash-lite-latest",
+      "kind": "code",
+      "artifact": "src/extensions/custom-moods.ts#boiling_frost_flare",
+      "summary": "Đã tự phối bảng màu ánh sáng mới: Băng Sôi Huyền Ảo",
+      "verified": true
+    },
+    {
+      "timestamp": "2026-12-28T05:06:20.690Z",
+      "mode": "graphics",
+      "provider": "gemini-free:gemini-flash-lite-latest",
+      "kind": "location",
+      "artifact": "locations/auto_snow_balcony_extreme.json",
+      "summary": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C với ánh đèn tím indigo huyền ảo",
+      "verified": true
     }
   ]
 }

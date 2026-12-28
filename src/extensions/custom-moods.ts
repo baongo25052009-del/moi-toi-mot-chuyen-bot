@@ -103,6 +103,30 @@ export const CUSTOM_MOODS: Record<string, CustomMoodPreset> = {
     particleColor: "#fef9c3",
     recommendedFx: ["floatingDustMotes", "goldenSunburst"],
   },
+  // Auto-evolved v42 Mood (2026-12-28)
+  boiling_frost_flare: {
+    "id": "boiling_frost_flare",
+    "label": "Băng Sôi Huyền Ảo",
+    "sky": [
+      "#1e1b4b",
+      "#4338ca",
+      "#7c3aed"
+    ],
+    "sunColor": "#38bdf8",
+    "sunStrength": 2.3,
+    "ambient": 1.2,
+    "fill": 0.65,
+    "shade": "#2e1065",
+    "fogColor": "#4f46e5",
+    "fogDensity": 0.014,
+    "bloom": 0.38,
+    "vignette": 0.22,
+    "particleColor": "#e0f2fe",
+    "recommendedFx": [
+      "floatingDustMotes",
+      "cinemaLightLeak"
+    ]
+  },
 };
 
 export function getCustomMood(id: string): CustomMoodPreset | undefined {

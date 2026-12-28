@@ -342,4 +342,61 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
       </g>
     );
   },
+  // Auto-evolved v42 FX (2026-12-28)
+  streetlampVolumetricGlow: ({ age, fps, focus, head, sz, seed, W, H }) => {
+    const p = Math.min(1, Math.max(0, age / (fps * 2.5)));
+    const progress = easeOutCubic(p);
+    const h1 = detHash(seed + 1);
+    const h2 = detHash(seed + 2);
+    
+    // Tâm đèn đường chuẩn hóa bám sát cấu trúc streetlamp_pro.glb Bulb [0, 5.0, 0.46]
+    const cx = W / 2 + (h1 - 0.5) * 40;
+    const cy = H * 0.28 + (h2 - 0.5) * 20;
+    
+    const maxRadius = clampVal(sz * 1.8, 120, 450);
+    const currentOpacity = clampVal(1 - progress * 0.2, 0.2, 1.0);
+    
+    return (
+      <g opacity={currentOpacity}>
+        <defs>
+          <radialGradient id={`lampGlow_${seed}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fffcd1" stopOpacity="0.95" />
+            <stop offset="35%" stopColor="#ffdd75" stopOpacity="0.6" />
+            <stop offset="70%" stopColor="#ff9e3b" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#ff5210" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`coneGrad_${seed}`} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#ffecb6" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#ff9e3b" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* Volumetric Light Cone tránh che vùng mặt trung tâm thấp hơn */}
+        <polygon 
+          points={`${cx},${cy} ${cx - maxRadius * 0.7},${cy + maxRadius * 2.2} ${cx + maxRadius * 0.7},${cy + maxRadius * 2.2}`}
+          fill={`url(#coneGrad_${seed})`}
+          style={{ mixBlendMode: 'screen' }}
+        />
+        {/* Core Bulb Radial Glow */}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={maxRadius * 0.5}
+          fill={`url(#lampGlow_${seed})`}
+          style={{ mixBlendMode: 'screen' }}
+        />
+        {/* Clean Outer Halo Ring */}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={maxRadius * 0.22}
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2"
+          opacity={0.8 * (1 - progress)}
+          transform={`scale(${1 + progress * 0.5})`}
+          transform-origin={`${cx} ${cy}`}
+        />
+      </g>
+    );
+  },
 };

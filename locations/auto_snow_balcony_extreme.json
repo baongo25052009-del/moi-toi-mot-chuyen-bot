@@ -1,0 +1,321 @@
+{
+  "name": "auto_snow_balcony_extreme",
+  "sky": [
+    "#120d26",
+    "#261a45",
+    "#4a3875"
+  ],
+  "ground": {
+    "color": "#e2e8f0",
+    "pattern": "concrete",
+    "tile": 2.5
+  },
+  "haze": [
+    "#2e2154",
+    30,
+    140
+  ],
+  "sun": {
+    "dir": [
+      -4,
+      8,
+      -10
+    ],
+    "strength": 1.5,
+    "color": "#c4b5fd",
+    "range": 35
+  },
+  "ambient": 0.9,
+  "fill": 0.5,
+  "shade": "#1e1338",
+  "camera": {
+    "from": [
+      0,
+      2.2,
+      8
+    ],
+    "to": [
+      0,
+      1.8,
+      0
+    ],
+    "look": [
+      0,
+      1.5,
+      -5
+    ],
+    "fov": 50
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "night",
+  "wind": 0.6,
+  "clouds": 0.4,
+  "parts": [
+    {
+      "box": [
+        130,
+        0.4,
+        100
+      ],
+      "at": [
+        0,
+        -0.2,
+        -40
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#cbd5e1",
+      "glow": false,
+      "pattern": "concrete",
+      "tile": 4,
+      "shadow": true
+    },
+    {
+      "box": [
+        30,
+        3.5,
+        1.2
+      ],
+      "at": [
+        0,
+        1.75,
+        -12
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#33275c",
+      "glow": false,
+      "pattern": "stucco",
+      "tile": 3,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.8,
+        4.5,
+        16
+      ],
+      "at": [
+        -9,
+        2.25,
+        -4
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#4c1d95",
+      "glow": false,
+      "pattern": "metal",
+      "tile": 2,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.8,
+        4.5,
+        16
+      ],
+      "at": [
+        9,
+        2.25,
+        -4
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#4c1d95",
+      "glow": false,
+      "pattern": "metal",
+      "tile": 2,
+      "shadow": true
+    },
+    {
+      "use": "apartment_block",
+      "at": [
+        -16,
+        0,
+        -18
+      ],
+      "turn": 15,
+      "scale": 1.5,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "apartment_block",
+      "at": [
+        16,
+        0,
+        -18
+      ],
+      "turn": -15,
+      "scale": 1.5,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        -6,
+        0,
+        -2
+      ],
+      "turn": 0,
+      "scale": 1.2,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp",
+      "at": [
+        6,
+        0,
+        -2
+      ],
+      "turn": 0,
+      "scale": 1.2,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "bench",
+      "at": [
+        -3,
+        0,
+        1
+      ],
+      "turn": 12,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "plant",
+      "at": [
+        3,
+        0,
+        0.5
+      ],
+      "turn": -10,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "road_sign",
+      "at": [
+        -7,
+        4.5,
+        -5
+      ],
+      "turn": 90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "road_sign",
+      "at": [
+        7,
+        4.5,
+        -5
+      ],
+      "turn": -90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "chair",
+      "at": [
+        -2,
+        0,
+        3
+      ],
+      "turn": 25,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "desk",
+      "at": [
+        2,
+        0,
+        3
+      ],
+      "turn": -20,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "lamp",
+      "at": [
+        2,
+        1.2,
+        3
+      ],
+      "turn": 0,
+      "scale": 0.8,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "window_frame",
+      "at": [
+        0,
+        2.5,
+        -11.8
+      ],
+      "turn": 0,
+      "scale": 1.8,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "fence",
+      "at": [
+        0,
+        0.5,
+        -12.2
+      ],
+      "turn": 0,
+      "scale": 1.5,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "rubble",
+      "at": [
+        -5,
+        0,
+        -6
+      ],
+      "turn": 45,
+      "scale": 1.2,
+      "glow": false,
+      "shadow": true
+    }
+  ],
+  "scatter": [
+    {
+      "use": "pine",
+      "count": 20,
+      "area": [
+        -50,
+        -60,
+        50,
+        -20
+      ],
+      "keepOut": 15,
+      "scale": [
+        0.8,
+        1.5
+      ],
+      "seed": 101
+    }
+  ]
+}
