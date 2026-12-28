@@ -50,6 +50,16 @@
       "ok": false,
       "action": "alert",
       "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
+    },
+    {
+      "timestamp": "2026-12-28T17:43:06.644Z",
+      "runId": 52343674884,
+      "workflow": "render-v25-qa.yml",
+      "headSha": "7eb2a324b9da2b210d1c43c6489cb8a979b9d551",
+      "kind": "unknown",
+      "ok": false,
+      "action": "alert",
+      "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
     }
   ]
 }
