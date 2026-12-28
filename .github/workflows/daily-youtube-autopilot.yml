@@ -267,7 +267,7 @@ jobs:
         run: |
           git config user.name "beanmen-zero-cost-bot"
           git config user.email "bot@users.noreply.github.com"
-          for p in state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json presets/evolution-briefs.json; do
+          for p in state/published-history.json state/playlists.json state/studio-config.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json state/llm-brain-stats.json presets/evolution-briefs.json; do
             [ -e "$p" ] && git add "$p" || true
           done
           shopt -s nullglob

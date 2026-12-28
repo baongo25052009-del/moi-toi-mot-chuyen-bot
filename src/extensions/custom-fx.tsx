@@ -353,7 +353,7 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
     const cx = W / 2 + (h1 - 0.5) * 40;
     const cy = H * 0.28 + (h2 - 0.5) * 20;
     
-    const maxRadius = clampVal(sz * 1.8, 120, 450);
+    const maxRadius = clampVal(sz * 180, 120, 450);
     const currentOpacity = clampVal(1 - progress * 0.2, 0.2, 1.0);
     
     return (
@@ -374,7 +374,7 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
         <polygon 
           points={`${cx},${cy} ${cx - maxRadius * 0.7},${cy + maxRadius * 2.2} ${cx + maxRadius * 0.7},${cy + maxRadius * 2.2}`}
           fill={`url(#coneGrad_${seed})`}
-          style={{ mixBlendMode: 'screen' }}
+          style={{ mixBlendMode: "screen" }}
         />
         {/* Core Bulb Radial Glow */}
         <circle
@@ -382,7 +382,7 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
           cy={cy}
           r={maxRadius * 0.5}
           fill={`url(#lampGlow_${seed})`}
-          style={{ mixBlendMode: 'screen' }}
+          style={{ mixBlendMode: "screen" }}
         />
         {/* Clean Outer Halo Ring */}
         <circle
@@ -391,10 +391,10 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
           r={maxRadius * 0.22}
           fill="none"
           stroke="#ffffff"
-          strokeWidth="2"
+          strokeWidth={2}
           opacity={0.8 * (1 - progress)}
           transform={`scale(${1 + progress * 0.5})`}
-          transform-origin={`${cx} ${cy}`}
+          style={{ transformOrigin: `${cx}px ${cy}px` }}
         />
       </g>
     );

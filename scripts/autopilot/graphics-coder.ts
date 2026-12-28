@@ -66,6 +66,36 @@ export function validateGeneratedFxEntry(fxName: string, entryCode: string, exis
   if (!entryCode.includes("=>")) errs.push("missing_arrow_fn");
   if (!entryCode.includes("<g") && !entryCode.includes("<svg")) errs.push("missing_svg_group");
   if (FORBIDDEN_FX_RE.test(entryCode)) errs.push("forbidden_code_pattern");
+  if (/\b(transform-origin|stroke-width|stop-opacity|fill-opacity|stroke-dasharray|stroke-linecap|mix-blend-mode)\s*=/.test(entryCode)) {
+    errs.push("jsx_kebab_case_attribute");
+  }
+  return errs;
+}
+
+const GROUNDED_USE_PROPS = new Set([
+  "road_sign", "fence", "picket_fence", "bench", "desk", "chair", "plant", "streetlamp",
+  "streetlamp_pro_glb", "stone_lantern", "planter_bush_glb", "snow_pine", "pine",
+  "tree_stylized_glb", "apartment_block", "skyscraper_apt_glb", "skyscraper_glass_glb",
+]);
+
+/** Catches classic AI 3D world bugs: floating floor props/walls (PartSchema.at is bottom-center y=0) and blocking stage [0,0,1.5]. */
+export function validateWorldGrounding(parts: Array<Record<string, unknown>>): string[] {
+  const errs: string[] = [];
+  parts.forEach((p, idx) => {
+    const at = Array.isArray(p.at) && p.at.length === 3 ? (p.at as number[]) : [0, 0, 0];
+    const [x, y, z] = at;
+    if (typeof p.use === "string" && GROUNDED_USE_PROPS.has(p.use)) {
+      if (y > 0.25) errs.push(`part[${idx}] floating_${p.use}_y=${y}`);
+      if (Math.abs(x) < 4.5 && z > -1.0 && z < 3.6) errs.push(`part[${idx}] blocks_stage_${p.use}_(${x},${z})`);
+    }
+    if ((Array.isArray(p.box) || Array.isArray(p.wall)) && !p.glow) {
+      const dims = (p.box ?? p.wall) as number[];
+      const h = Number(dims?.[1]) || 0;
+      if (h >= 0.8 && h <= 8 && y > 0.35) {
+        errs.push(`part[${idx}] floating_wall_box_y=${y}_(at_is_bottom_center)`);
+      }
+    }
+  });
   return errs;
 }
 
@@ -286,7 +316,7 @@ Quy chuẩn màu bóng Ricks Clips: ${JSON.stringify(craft.ricksClips25DBenchmar
 Danh sách object hợp lệ ("use"): ${JSON.stringify(objectNames.slice(0, 120))}
 Mẫu tham chiếu: ${JSON.stringify({ ...sampleLoc, parts: sampleLoc.parts.slice(0, 10) })}
 Trả về JSON: {"theme":"Mô tả ngắn tiếng Việt","location":{"name":"auto_<slug>", ...}}
-BẮT BUỘC: giữ hành lang chạy thoáng x in [-8,8], z in [-2,4], tối thiểu 2 đèn đường, biển hiệu 100% tiếng Việt y>=4.2m.
+BẮT BUỘC: giữ hành lang chạy thoáng x in [-8,8], z in [-2,4], tối thiểu 2 đèn đường (ưu tiên streetlamp_pro_glb), biển hiệu 100% tiếng Việt y>=4.2m. QUAN TRỌNG: PartSchema.at luôn là ĐÁY GIỮA (y=0 đặt sát mặt đất cho MỌI tường box/wall, ghế, bàn, đèn, rào, cây — CẤM nâng y=height/2 gây lơ lửng!).
 ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
 
     const llm = await callFreeLlmWaterfall(sysPrompt, userPrompt);
@@ -308,6 +338,11 @@ ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
       }
       if ((parsed.data.parts?.length ?? 0) < 12) {
         lastErr = "Need at least 12 parts for a detailed world";
+        continue;
+      }
+      const groundingErrs = validateWorldGrounding(parsed.data.parts as Array<Record<string, unknown>>);
+      if (groundingErrs.length > 0) {
+        lastErr = `Grounding/stage errors (fix y=0 bottom-center & clear stage!): ${groundingErrs.slice(0, 6).join("; ")}`;
         continue;
       }
 

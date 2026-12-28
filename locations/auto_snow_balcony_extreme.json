@@ -6,45 +6,45 @@
     "#4a3875"
   ],
   "ground": {
-    "color": "#e2e8f0",
-    "pattern": "concrete",
-    "tile": 2.5
+    "color": "#cbd5e1",
+    "pattern": "tiles",
+    "tile": 2.4
   },
   "haze": [
     "#2e2154",
-    30,
-    140
+    34,
+    170
   ],
   "sun": {
     "dir": [
-      -4,
-      8,
-      -10
+      -4.5,
+      8.0,
+      -12.0
     ],
-    "strength": 1.5,
+    "strength": 1.85,
     "color": "#c4b5fd",
-    "range": 35
+    "range": 34
   },
-  "ambient": 0.9,
-  "fill": 0.5,
-  "shade": "#1e1338",
+  "ambient": 1.15,
+  "fill": 0.65,
+  "shade": "#2b204d",
   "camera": {
     "from": [
-      0,
-      2.2,
-      8
+      0.5,
+      2.1,
+      9.0
     ],
     "to": [
-      0,
+      -0.3,
       1.8,
-      0
+      6.4
     ],
     "look": [
       0,
-      1.5,
-      -5
+      1.6,
+      -6.0
     ],
-    "fov": 50
+    "fov": 52
   },
   "stage": [
     0,
@@ -53,267 +53,276 @@
   ],
   "ambience": "night",
   "wind": 0.6,
-  "clouds": 0.4,
+  "clouds": 0.35,
   "parts": [
     {
       "box": [
-        130,
-        0.4,
-        100
+        150,
+        0.35,
+        115
       ],
       "at": [
         0,
         -0.2,
-        -40
+        -44
       ],
-      "turn": 0,
-      "scale": 1,
-      "color": "#cbd5e1",
-      "glow": false,
+      "color": "#dce4f0",
       "pattern": "concrete",
-      "tile": 4,
+      "tile": 3.5,
       "shadow": true
     },
     {
       "box": [
-        30,
-        3.5,
-        1.2
+        34,
+        1.15,
+        0.65
       ],
       "at": [
         0,
-        1.75,
-        -12
+        0,
+        -12.2
       ],
-      "turn": 0,
-      "scale": 1,
-      "color": "#33275c",
-      "glow": false,
+      "color": "#4c3e75",
       "pattern": "stucco",
-      "tile": 3,
+      "tile": 2.5,
       "shadow": true
     },
     {
       "box": [
-        0.8,
-        4.5,
-        16
+        0.65,
+        1.15,
+        18
       ],
       "at": [
-        -9,
-        2.25,
-        -4
+        -16.8,
+        0,
+        -3.5
       ],
-      "turn": 0,
-      "scale": 1,
-      "color": "#4c1d95",
-      "glow": false,
-      "pattern": "metal",
-      "tile": 2,
+      "color": "#4c3e75",
+      "pattern": "stucco",
+      "tile": 2.5,
       "shadow": true
     },
     {
       "box": [
-        0.8,
-        4.5,
-        16
+        0.65,
+        1.15,
+        18
       ],
       "at": [
-        9,
-        2.25,
-        -4
+        16.8,
+        0,
+        -3.5
       ],
-      "turn": 0,
-      "scale": 1,
-      "color": "#4c1d95",
-      "glow": false,
-      "pattern": "metal",
-      "tile": 2,
+      "color": "#4c3e75",
+      "pattern": "stucco",
+      "tile": 2.5,
       "shadow": true
     },
     {
-      "use": "apartment_block",
-      "at": [
-        -16,
-        0,
-        -18
+      "box": [
+        18,
+        0.16,
+        12
       ],
-      "turn": 15,
-      "scale": 1.5,
-      "glow": false,
+      "at": [
+        0,
+        0,
+        -6.5
+      ],
+      "color": "#94a3b8",
+      "pattern": "marble",
+      "tile": 2.0,
       "shadow": true
     },
     {
-      "use": "apartment_block",
+      "use": "skyscraper_apt_glb",
       "at": [
-        16,
+        -22,
         0,
-        -18
+        -38
       ],
-      "turn": -15,
-      "scale": 1.5,
-      "glow": false,
-      "shadow": true
+      "turn": 16,
+      "scale": 1.0
     },
     {
-      "use": "streetlamp",
+      "use": "skyscraper_apt_glb",
       "at": [
-        -6,
+        22,
         0,
-        -2
+        -38
       ],
-      "turn": 0,
-      "scale": 1.2,
-      "glow": false,
-      "shadow": true
+      "turn": -16,
+      "scale": 1.0
     },
     {
-      "use": "streetlamp",
+      "use": "skyscraper_glass_glb",
       "at": [
-        6,
         0,
-        -2
+        0,
+        -68
       ],
-      "turn": 0,
-      "scale": 1.2,
-      "glow": false,
-      "shadow": true
+      "scale": 1.15
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -8.5,
+        0,
+        -2.5
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        8.5,
+        0,
+        -2.5
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -10.0,
+        0,
+        -10.8
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        10.0,
+        0,
+        -10.8
+      ],
+      "turn": -90,
+      "scale": 1.0
     },
     {
       "use": "bench",
       "at": [
-        -3,
+        -11.2,
         0,
-        1
-      ],
-      "turn": 12,
-      "scale": 1,
-      "glow": false,
-      "shadow": true
-    },
-    {
-      "use": "plant",
-      "at": [
-        3,
-        0,
-        0.5
-      ],
-      "turn": -10,
-      "scale": 1.1,
-      "glow": false,
-      "shadow": true
-    },
-    {
-      "use": "road_sign",
-      "at": [
-        -7,
-        4.5,
-        -5
+        -6.0
       ],
       "turn": 90,
-      "scale": 1,
-      "glow": false,
-      "shadow": true
+      "scale": 1.1
     },
     {
-      "use": "road_sign",
+      "use": "bench",
       "at": [
-        7,
-        4.5,
-        -5
+        11.2,
+        0,
+        -6.0
       ],
       "turn": -90,
-      "scale": 1,
-      "glow": false,
-      "shadow": true
+      "scale": 1.1
     },
     {
-      "use": "chair",
+      "use": "planter_bush_glb",
       "at": [
-        -2,
+        -13.5,
         0,
-        3
+        -9.5
       ],
-      "turn": 25,
-      "scale": 1,
-      "glow": false,
-      "shadow": true
+      "scale": 1.15
     },
     {
-      "use": "desk",
+      "use": "planter_bush_glb",
       "at": [
-        2,
+        13.5,
         0,
-        3
+        -9.5
       ],
-      "turn": -20,
-      "scale": 1,
-      "glow": false,
-      "shadow": true
+      "scale": 1.15
     },
     {
-      "use": "lamp",
+      "use": "snow_pine",
       "at": [
-        2,
-        1.2,
-        3
+        -14.5,
+        0,
+        -16.5
       ],
-      "turn": 0,
-      "scale": 0.8,
-      "glow": false,
-      "shadow": true
+      "scale": 1.35
     },
     {
-      "use": "window_frame",
+      "use": "snow_pine",
+      "at": [
+        14.5,
+        0,
+        -16.5
+      ],
+      "scale": 1.35
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        -6.5,
+        0,
+        -10.6
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        6.5,
+        0,
+        -10.6
+      ],
+      "scale": 1.2
+    },
+    {
+      "sign": [
+        7.2,
+        1.45
+      ],
       "at": [
         0,
-        2.5,
+        5.0,
+        -12.0
+      ],
+      "color": "#312e81",
+      "text": "BAN CÔNG TUYẾT -35°C",
+      "textColor": "#fef08a",
+      "glow": true
+    },
+    {
+      "sign": [
+        5.2,
+        1.05
+      ],
+      "at": [
+        -12.5,
+        4.6,
         -11.8
       ],
-      "turn": 0,
-      "scale": 1.8,
-      "glow": false,
-      "shadow": true
-    },
-    {
-      "use": "fence",
-      "at": [
-        0,
-        0.5,
-        -12.2
-      ],
-      "turn": 0,
-      "scale": 1.5,
-      "glow": false,
-      "shadow": true
-    },
-    {
-      "use": "rubble",
-      "at": [
-        -5,
-        0,
-        -6
-      ],
-      "turn": 45,
-      "scale": 1.2,
-      "glow": false,
-      "shadow": true
+      "color": "#1e3a8a",
+      "text": "CẢNH BÁO TRƠN TRƯỢT",
+      "textColor": "#e0f2fe",
+      "glow": true
     }
   ],
   "scatter": [
     {
-      "use": "pine",
-      "count": 20,
+      "use": "snow_pine",
+      "count": 26,
       "area": [
-        -50,
-        -60,
-        50,
+        -58,
+        -72,
+        58,
         -20
       ],
-      "keepOut": 15,
+      "keepOut": 20,
       "scale": [
-        0.8,
-        1.5
+        0.95,
+        1.45
       ],
       "seed": 101
     }

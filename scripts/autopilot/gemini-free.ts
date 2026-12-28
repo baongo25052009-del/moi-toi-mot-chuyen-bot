@@ -122,7 +122,7 @@ export async function callGeminiGenerateContent(
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: AbortSignal.timeout(Math.min(timeoutMs, 28_000)),
         });
         if (!resp.ok) {
           const body = (await resp.text()).replaceAll(apiKey, "[REDACTED]").slice(0, 260);

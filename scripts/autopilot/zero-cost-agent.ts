@@ -329,6 +329,8 @@ export const ALLOWED_PROPS = [
   "coin_gold_3d",
   "briefcase",
   "briefcase_3d",
+  "prize_table_3d",
+  "trophy_3d",
   "water_bottle_3d",
   "camera_tripod",
   // Crisp 2D billboard / handheld storytelling props
@@ -816,6 +818,15 @@ const PROP_TYPE_ALIASES: Record<string, string> = {
   blast_door: "blast_door_3d",
   steel_door: "blast_door_3d",
   briefcase: "briefcase_3d",
+  suitcase: "briefcase_3d",
+  vali: "briefcase_3d",
+  prize_table: "prize_table_3d",
+  award_table: "prize_table_3d",
+  trophy_prop: "trophy_3d",
+  gold_trophy: "trophy_3d",
+  safe: "safe_vault_3d",
+  vault: "safe_vault_3d",
+  chest: "iron_chest_3d",
 };
 
 const HOLDING_ALIASES: Record<string, string> = {
