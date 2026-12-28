@@ -1,0 +1,476 @@
+{
+  "name": "lang_que_mua_gat_v54",
+  "sky": [
+    "#2970cf",
+    "#7bc0f8",
+    "#ffe6b5"
+  ],
+  "ground": {
+    "color": "#6ea043",
+    "pattern": "grass",
+    "tile": 4.2
+  },
+  "haze": [
+    "#e8f0d8",
+    28,
+    110
+  ],
+  "sun": {
+    "dir": [
+      -5.2,
+      4.6,
+      -7.8
+    ],
+    "strength": 2.35,
+    "color": "#ffe2ab",
+    "range": 55
+  },
+  "ambient": 1.15,
+  "fill": 0.48,
+  "shade": "#62739e",
+  "camera": {
+    "from": [
+      0.0,
+      2.0,
+      7.2
+    ],
+    "to": [
+      0.0,
+      1.9,
+      6.2
+    ],
+    "look": [
+      0.0,
+      1.6,
+      -4.5
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.8
+  ],
+  "ambience": "field",
+  "wind": 0.6,
+  "clouds": 0.35,
+  "parts": [
+    {
+      "box": [
+        22,
+        0.14,
+        9.5
+      ],
+      "at": [
+        0,
+        -0.14,
+        1.8
+      ],
+      "color": "#a86b4c",
+      "pattern": "cobble",
+      "tile": 1.6
+    },
+    {
+      "box": [
+        24,
+        0.1,
+        20
+      ],
+      "at": [
+        -22,
+        -0.11,
+        -5
+      ],
+      "color": "#c9a638",
+      "pattern": "grass",
+      "tile": 3.4
+    },
+    {
+      "box": [
+        24,
+        0.1,
+        20
+      ],
+      "at": [
+        22,
+        -0.11,
+        -5
+      ],
+      "color": "#b89c2e",
+      "pattern": "grass",
+      "tile": 3.4
+    },
+    {
+      "box": [
+        16,
+        0.08,
+        7.6
+      ],
+      "at": [
+        -0.5,
+        -0.09,
+        -7.2
+      ],
+      "color": "#1a8a9c",
+      "pattern": "water",
+      "tile": 2.4
+    },
+    {
+      "box": [
+        16.6,
+        0.18,
+        0.55
+      ],
+      "at": [
+        -0.5,
+        -0.08,
+        -3.2
+      ],
+      "color": "#7c7066",
+      "pattern": "cobble",
+      "tile": 1.4
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        -3.6,
+        0.0,
+        -6.2
+      ],
+      "scale": 1.15
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        1.8,
+        0.0,
+        -7.4
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        4.4,
+        0.0,
+        -5.8
+      ],
+      "scale": 0.95
+    },
+    {
+      "use": "duck_pond_3d",
+      "at": [
+        -1.4,
+        0.02,
+        -5.8
+      ],
+      "turn": 25,
+      "scale": 1.25
+    },
+    {
+      "use": "duck_pond_3d",
+      "at": [
+        0.6,
+        0.02,
+        -6.6
+      ],
+      "turn": -120,
+      "scale": 1.15
+    },
+    {
+      "use": "koi_fish_3d",
+      "at": [
+        -2.8,
+        0.01,
+        -4.9
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "cottage_thatched_vn_3d",
+      "at": [
+        -8.8,
+        0.0,
+        -10.2
+      ],
+      "turn": 24,
+      "scale": 1.05
+    },
+    {
+      "use": "cottage_thatched_vn_3d",
+      "at": [
+        9.2,
+        0.0,
+        -9.8
+      ],
+      "turn": -28,
+      "scale": 1.0
+    },
+    {
+      "use": "cottage_thatched_vn_3d",
+      "at": [
+        0.2,
+        0.0,
+        -14.8
+      ],
+      "turn": 0,
+      "scale": 1.12
+    },
+    {
+      "use": "wooden_well_3d",
+      "at": [
+        -4.8,
+        0.0,
+        -1.6
+      ],
+      "scale": 1.05
+    },
+    {
+      "use": "haystack_3d",
+      "at": [
+        6.8,
+        0.0,
+        -2.4
+      ],
+      "scale": 1.15
+    },
+    {
+      "use": "haystack_3d",
+      "at": [
+        8.6,
+        0.0,
+        -1.2
+      ],
+      "scale": 0.85
+    },
+    {
+      "use": "bamboo_fence_3d",
+      "at": [
+        -6.8,
+        0.0,
+        -3.1
+      ],
+      "turn": 12,
+      "scale": 1.0
+    },
+    {
+      "use": "bamboo_fence_3d",
+      "at": [
+        6.2,
+        0.0,
+        -3.1
+      ],
+      "turn": -10,
+      "scale": 1.0
+    },
+    {
+      "use": "banyan_tree_3d",
+      "at": [
+        -6.6,
+        0.0,
+        -4.8
+      ],
+      "scale": 1.08
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        4.9,
+        0.0,
+        -1.8
+      ],
+      "scale": 1.05
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        5.8,
+        0.0,
+        -3.6
+      ],
+      "scale": 0.92
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        -9.6,
+        0.0,
+        -2.2
+      ],
+      "scale": 1.0
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        11.5,
+        0.0,
+        -5.5
+      ],
+      "scale": 1.3
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        -11.8,
+        0.0,
+        -5.8
+      ],
+      "scale": 1.25
+    },
+    {
+      "sign": [
+        3.8,
+        0.82
+      ],
+      "at": [
+        0.0,
+        4.35,
+        -11.4
+      ],
+      "color": "#8c2d23",
+      "text": "LÀNG MÙA GẶT",
+      "textColor": "#fff2c2",
+      "glow": true
+    },
+    {
+      "use": "buffalo_vn_3d",
+      "at": [
+        3.2,
+        0.0,
+        -1.6
+      ],
+      "turn": -145,
+      "scale": 1.05
+    },
+    {
+      "use": "cow_spotted_3d",
+      "at": [
+        -8.2,
+        0.0,
+        -1.2
+      ],
+      "turn": 28,
+      "scale": 1.0
+    },
+    {
+      "use": "pig_pink_3d",
+      "at": [
+        5.1,
+        0.0,
+        0.4
+      ],
+      "turn": -140,
+      "scale": 1.15
+    },
+    {
+      "use": "chicken_rooster_3d",
+      "at": [
+        -2.6,
+        0.0,
+        -0.4
+      ],
+      "turn": 35,
+      "scale": 1.25
+    },
+    {
+      "use": "chicken_rooster_3d",
+      "at": [
+        -1.8,
+        0.0,
+        -1.1
+      ],
+      "turn": -60,
+      "scale": 1.0
+    },
+    {
+      "use": "dog_shiba_vn_3d",
+      "at": [
+        -3.1,
+        0.0,
+        0.9
+      ],
+      "turn": -25,
+      "scale": 1.1
+    },
+    {
+      "use": "cat_tabby_3d",
+      "at": [
+        2.2,
+        0.0,
+        -0.1
+      ],
+      "turn": -145,
+      "scale": 1.15
+    },
+    {
+      "use": "bird_flock_3d",
+      "at": [
+        -7.0,
+        6.2,
+        -13.0
+      ],
+      "scale": 1.25
+    },
+    {
+      "ball": 18,
+      "scale": [
+        2.2,
+        0.48,
+        1.0
+      ],
+      "at": [
+        -26,
+        -1.2,
+        -32
+      ],
+      "color": "#4f8246"
+    },
+    {
+      "ball": 20,
+      "scale": [
+        2.5,
+        0.56,
+        1.0
+      ],
+      "at": [
+        4,
+        -1.4,
+        -36
+      ],
+      "color": "#43753d"
+    },
+    {
+      "ball": 17,
+      "scale": [
+        2.0,
+        0.44,
+        1.0
+      ],
+      "at": [
+        30,
+        -1.2,
+        -30
+      ],
+      "color": "#5b8e4c"
+    },
+    {
+      "use": "magic_lantern_3d",
+      "at": [
+        -4.0,
+        0.0,
+        -0.6
+      ],
+      "scale": 0.95
+    },
+    {
+      "use": "magic_lantern_3d",
+      "at": [
+        4.2,
+        0.0,
+        -0.8
+      ],
+      "scale": 0.95
+    }
+  ],
+  "scatter": []
+}

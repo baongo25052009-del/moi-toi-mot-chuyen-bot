@@ -1,0 +1,296 @@
+{
+  "name": "vuon_ao_sen_v54",
+  "sky": [
+    "#1d68c7",
+    "#73bef5",
+    "#fde6bc"
+  ],
+  "ground": {
+    "color": "#5d9640",
+    "pattern": "grass",
+    "tile": 3.8
+  },
+  "haze": [
+    "#e2efd8",
+    24,
+    96
+  ],
+  "sun": {
+    "dir": [
+      4.8,
+      4.4,
+      -7.8
+    ],
+    "strength": 2.3,
+    "color": "#ffe2ab",
+    "range": 50
+  },
+  "ambient": 1.12,
+  "fill": 0.46,
+  "shade": "#5e729e",
+  "camera": {
+    "from": [
+      0.0,
+      1.9,
+      6.8
+    ],
+    "to": [
+      0.0,
+      1.85,
+      5.8
+    ],
+    "look": [
+      0.0,
+      1.4,
+      -4.0
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.9
+  ],
+  "ambience": "field",
+  "wind": 0.55,
+  "clouds": 0.3,
+  "parts": [
+    {
+      "box": [
+        20,
+        0.14,
+        9.0
+      ],
+      "at": [
+        0,
+        -0.14,
+        1.9
+      ],
+      "color": "#94785d",
+      "pattern": "planks",
+      "tile": 1.4
+    },
+    {
+      "box": [
+        28,
+        0.08,
+        14.0
+      ],
+      "at": [
+        0,
+        -0.1,
+        -7.0
+      ],
+      "color": "#168091",
+      "pattern": "water",
+      "tile": 2.8
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        -4.2,
+        0.0,
+        -3.5
+      ],
+      "scale": 1.3
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        -1.2,
+        0.0,
+        -5.2
+      ],
+      "scale": 1.35
+    },
+    {
+      "use": "lotus_flower_cluster_3d",
+      "at": [
+        2.8,
+        0.0,
+        -4.0
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "duck_pond_3d",
+      "at": [
+        0.8,
+        0.02,
+        -3.6
+      ],
+      "turn": -40,
+      "scale": 1.3
+    },
+    {
+      "use": "koi_fish_3d",
+      "at": [
+        -2.2,
+        0.01,
+        -3.2
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "cottage_thatched_vn_3d",
+      "at": [
+        -8.2,
+        0.0,
+        -11.0
+      ],
+      "turn": 18,
+      "scale": 1.05
+    },
+    {
+      "use": "cottage_thatched_vn_3d",
+      "at": [
+        8.4,
+        0.0,
+        -10.8
+      ],
+      "turn": -20,
+      "scale": 1.05
+    },
+    {
+      "use": "banyan_tree_3d",
+      "at": [
+        5.6,
+        0.0,
+        -2.5
+      ],
+      "scale": 1.05
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        -5.2,
+        0.0,
+        -1.6
+      ],
+      "scale": 1.05
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        -9.5,
+        0.0,
+        -4.0
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        9.8,
+        0.0,
+        -4.2
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "bamboo_fence_3d",
+      "at": [
+        -5.8,
+        0.0,
+        0.4
+      ],
+      "turn": 8,
+      "scale": 0.9
+    },
+    {
+      "use": "chicken_rooster_3d",
+      "at": [
+        -3.0,
+        0.0,
+        0.7
+      ],
+      "turn": 22,
+      "scale": 1.2
+    },
+    {
+      "use": "dog_shiba_vn_3d",
+      "at": [
+        3.1,
+        0.0,
+        0.8
+      ],
+      "turn": -140,
+      "scale": 1.1
+    },
+    {
+      "use": "cat_tabby_3d",
+      "at": [
+        -1.8,
+        0.0,
+        -1.0
+      ],
+      "turn": -35,
+      "scale": 1.15
+    },
+    {
+      "use": "bird_flock_3d",
+      "at": [
+        -6.0,
+        5.8,
+        -10.5
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "wooden_well_3d",
+      "at": [
+        4.5,
+        0.0,
+        0.2
+      ],
+      "scale": 1.0
+    },
+    {
+      "use": "magic_lantern_3d",
+      "at": [
+        -3.6,
+        0.0,
+        -0.8
+      ],
+      "scale": 0.92
+    },
+    {
+      "use": "magic_lantern_3d",
+      "at": [
+        3.5,
+        0.0,
+        -0.8
+      ],
+      "scale": 0.92
+    },
+    {
+      "ball": 18,
+      "scale": [
+        2.2,
+        0.5,
+        1.0
+      ],
+      "at": [
+        -18,
+        -1.2,
+        -26
+      ],
+      "color": "#3d7a47"
+    },
+    {
+      "ball": 20,
+      "scale": [
+        2.4,
+        0.55,
+        1.0
+      ],
+      "at": [
+        12,
+        -1.2,
+        -28
+      ],
+      "color": "#4c8a4f"
+    }
+  ],
+  "scatter": []
+}

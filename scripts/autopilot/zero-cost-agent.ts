@@ -3100,17 +3100,28 @@ export function loadRecentCastSignatures(maxFiles = 8): RecentCastMemory {
   try {
     const storiesDir = path.join(REPO_ROOT, "stories");
     if (!fs.existsSync(storiesDir)) return { combos, descriptions, locations };
-    const files = fs
+    const allStoryFiles = fs
       .readdirSync(storiesDir)
       .filter((f) => /^(auto-|v\d+)/.test(f) && f.endsWith(".json"))
       .map((f) => ({ f, mtime: fs.statSync(path.join(storiesDir, f)).mtimeMs }))
-      .sort((a, b) => b.mtime - a.mtime || b.f.localeCompare(a.f))
-      .slice(0, maxFiles);
+      .sort((a, b) => b.mtime - a.mtime || b.f.localeCompare(a.f));
+    const files = allStoryFiles.slice(0, maxFiles);
+    for (const { f } of allStoryFiles) {
+      try {
+        const d = JSON.parse(fs.readFileSync(path.join(storiesDir, f), "utf8")) as {
+          shots?: Array<{ location?: string }>;
+        };
+        for (const sh of d.shots ?? []) {
+          if (sh.location) locations.add(sh.location);
+        }
+      } catch {
+        // ignore unreadable JSON
+      }
+    }
     for (const { f } of files) {
       try {
         const d = JSON.parse(fs.readFileSync(path.join(storiesDir, f), "utf8")) as {
           cast?: Record<string, Record<string, unknown>>;
-          shots?: Array<{ location?: string }>;
         };
         for (const [id, ch] of Object.entries(d.cast ?? {})) {
           const h = String(ch.hair ?? "none");
@@ -3118,9 +3129,6 @@ export function loadRecentCastSignatures(maxFiles = 8): RecentCastMemory {
           const col = String(ch.color ?? "");
           combos.add(`${h}|${o}`);
           if (descriptions.length < 16) descriptions.push(`${id}: ${h}+${o}(${col})`);
-        }
-        for (const sh of d.shots ?? []) {
-          if (sh.location) locations.add(sh.location);
         }
       } catch {
         // ignore unreadable JSON

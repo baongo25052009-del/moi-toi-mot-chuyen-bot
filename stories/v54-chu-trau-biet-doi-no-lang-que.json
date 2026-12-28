@@ -1,0 +1,269 @@
+{
+  "title": "Chú Trâu Biết Đòi Nợ Ở Làng Mùa Gặt #shorts",
+  "cleanMode": true,
+  "cinemaMode": true,
+  "burnCaptions": true,
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "cast": {
+    "ti": {
+      "name": "Cậu bé chăn trâu",
+      "color": "#4338ca",
+      "accentColor": "#fde047",
+      "outfit": "overalls",
+      "hair": "spiky",
+      "hairColor": "#3a2417",
+      "hat": "straw",
+      "build": "kid"
+    },
+    "cuBa": {
+      "name": "Bà cụ bán gà",
+      "color": "#7c3aed",
+      "accentColor": "#a7f3d0",
+      "outfit": "sweater",
+      "hair": "bun",
+      "hairColor": "#cbd5e1",
+      "glasses": "round",
+      "lashes": true,
+      "build": "normal"
+    },
+    "chuRuong": {
+      "name": "Ông chủ ruộng",
+      "color": "#a16207",
+      "accentColor": "#e0f2fe",
+      "outfit": "jacket",
+      "hair": "baldSide",
+      "hairColor": "#5c351e",
+      "mustache": true,
+      "glasses": "sunglasses",
+      "build": "big"
+    }
+  },
+  "shots": [
+    {
+      "say": "Giữa làng quê mùa gặt rộn ràng, ông chủ ruộng keo kiệt lại quỵt sạch tiền công cày của cậu bé chăn trâu!",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "vast",
+      "focus": "ti",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "petals"
+      ],
+      "sfx": [
+        "birds"
+      ],
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.3,
+          "z": 0.46,
+          "pose": "point",
+          "expression": "angry",
+          "facing": "right"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.7,
+          "z": 0.46,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "quỵt",
+          "actor": "chuRuong",
+          "pose": "shrug",
+          "expression": "smirk"
+        }
+      ]
+    },
+    {
+      "say": "Cả đàn trâu bò, heo hồng với gà trống đứng đầy sân như đang hóng chuyện!",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "ti",
+      "camera": "panRight",
+      "camAngle": "high",
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.36,
+          "z": 0.46,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right"
+        },
+        {
+          "id": "cuBa",
+          "x": 0.66,
+          "z": 0.46,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Tiền đâu mà trả? Con trâu già nhà mày đi chậm như sên!",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "chuRuong",
+      "camera": "drift",
+      "camAngle": "low",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "quote": "chuRuong",
+      "actors": [
+        {
+          "id": "chuRuong",
+          "x": 0.66,
+          "z": 0.46,
+          "pose": "point",
+          "expression": "angry",
+          "facing": "left",
+          "talking": true
+        },
+        {
+          "id": "ti",
+          "x": 0.28,
+          "z": 0.46,
+          "pose": "hips",
+          "expression": "suspicious",
+          "facing": "right"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Nghe chê mình chậm, chú trâu đồng bên gốc chuối hừ mũi một cái rồi kéo cả bầy chó mèo ra chắn cửa giếng!",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "ti",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "leaves"
+      ],
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.3,
+          "z": 0.46,
+          "pose": "pointUp",
+          "expression": "grin",
+          "facing": "right"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.72,
+          "z": 0.46,
+          "pose": "dodge",
+          "expression": "shocked",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "chắn",
+          "actor": "chuRuong",
+          "pose": "armsUp",
+          "expression": "scared"
+        }
+      ]
+    },
+    {
+      "say": "Bà cụ bên ao sen bật cười hiền, chỉ thẳng vào con dấu hợp đồng trên bàn gỗ.",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "cuBa",
+      "camera": "drift",
+      "camAngle": "ots",
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "cuBa",
+          "x": 0.32,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "wink",
+          "facing": "right",
+          "holding": "book"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.68,
+          "z": 0.46,
+          "pose": "cower",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Hết đường chối cãi, ông chủ ruộng run rẩy rút nguyên xấp tiền trả đủ gấp đôi, còn cả làng cười vang dưới tán đa!",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "ti",
+      "camera": "pullOut",
+      "camAngle": "low",
+      "transition": "cut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "laugh"
+      ],
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.24,
+          "z": 0.46,
+          "pose": "cheer",
+          "expression": "laugh",
+          "facing": "right",
+          "holding": "cashvnd"
+        },
+        {
+          "id": "cuBa",
+          "x": 0.5,
+          "z": 0.44,
+          "pose": "clap",
+          "expression": "happy",
+          "facing": "front"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.78,
+          "z": 0.46,
+          "pose": "facepalm",
+          "expression": "cry",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    }
+  ]
+}

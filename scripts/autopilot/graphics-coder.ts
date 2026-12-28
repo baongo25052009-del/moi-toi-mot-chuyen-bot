@@ -309,14 +309,15 @@ export async function generateMonumentalWorld(briefs: EvolutionBriefs): Promise<
     "Thiết kế bối cảnh ngoài trời hoành tráng (>=120x90m, >=18 parts, ánh sáng thật, biển hiệu 100% tiếng Việt có dấu). Chỉ trả về 1 JSON hợp lệ.";
 
   let lastErr = "";
+  const LIVING_ASSETS = ["buffalo_vn_3d", "cow_spotted_3d", "pig_pink_3d", "chicken_rooster_3d", "duck_pond_3d", "dog_shiba_vn_3d", "cat_tabby_3d", "koi_fish_3d", "bird_flock_3d", "banyan_tree_3d", "banana_tree_3d", "lotus_flower_cluster_3d", "cottage_thatched_vn_3d", "wooden_well_3d", "haystack_3d", "bamboo_fence_3d"];
   for (let attempt = 1; attempt <= 3; attempt++) {
     const userPrompt = `Tên bối cảnh đã có (CẤM TRÙNG): ${JSON.stringify([...existing].filter((n) => n.startsWith("auto_")).slice(0, 40))}
 Ý tưởng xu hướng: ${JSON.stringify((briefs.freshViralIdeas ?? []).slice(0, 4).map((x) => ({ genre: x.genre, setting: x.suggestedSetting })))}
 Quy chuẩn màu bóng Ricks Clips: ${JSON.stringify(craft.ricksClips25DBenchmarks?.colorLab ?? {})}
-Danh sách object hợp lệ ("use"): ${JSON.stringify(objectNames.slice(0, 120))}
+Danh sách object hợp lệ ("use"): ${JSON.stringify([...new Set([...LIVING_ASSETS, ...objectNames])].slice(0, 136))}
 Mẫu tham chiếu: ${JSON.stringify({ ...sampleLoc, parts: sampleLoc.parts.slice(0, 10) })}
 Trả về JSON: {"theme":"Mô tả ngắn tiếng Việt","location":{"name":"auto_<slug>", ...}}
-BẮT BUỘC: giữ hành lang chạy thoáng x in [-8,8], z in [-2,4], tối thiểu 2 đèn đường (ưu tiên streetlamp_pro_glb), biển hiệu 100% tiếng Việt y>=4.2m. QUAN TRỌNG: PartSchema.at luôn là ĐÁY GIỮA (y=0 đặt sát mặt đất cho MỌI tường box/wall, ghế, bàn, đèn, rào, cây — CẤM nâng y=height/2 gây lơ lửng!).
+BẮT BUỘC: giữ hành lang chạy thoáng x in [-8,8], z in [-2,4], tối thiểu 2 đèn đường/đèn lồng, biển hiệu 100% tiếng Việt y>=4.2m. QUAN TRỌNG: PartSchema.at luôn là ĐÁY GIỮA (y=0 đặt sát mặt đất cho MỌI tường box/wall, ghế, bàn, đèn, rào, cây, con vật — CẤM nâng y=height/2 gây lơ lửng!). BẮT BUỘC THẾ GIỚI SỐNG ĐỘNG ĐẸP MẮT: phải có >= 1 con vật/súc vật (buffalo_vn_3d, cow_spotted_3d, pig_pink_3d, chicken_rooster_3d, duck_pond_3d, dog_shiba_vn_3d, cat_tabby_3d, koi_fish_3d, bird_flock_3d), >= 3 cây/hoa (banyan_tree_3d, banana_tree_3d, sakura_tree, bamboo_cluster, lotus_flower_cluster_3d), và >= 2 nhà cửa/công trình chi tiết (cottage_thatched_vn_3d, wooden_well_3d, haystack_3d, bamboo_fence_3d)!
 ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
 
     const llm = await callFreeLlmWaterfall(sysPrompt, userPrompt);

@@ -1,0 +1,708 @@
+{
+  "title": "Cú Lừa Đèn Hoa Đăng Hội An #shorts",
+  "cleanMode": true,
+  "cinemaMode": true,
+  "burnCaptions": true,
+  "noTransitionSfx": true,
+  "loopBack": false,
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "curious",
+  "cast": {
+    "coUt": {
+      "name": "Cô Út",
+      "color": "#be185d",
+      "accentColor": "#fde047",
+      "outfit": "aoDai",
+      "hair": "braids",
+      "hairColor": "#2b1c14",
+      "lashes": true,
+      "build": "skinny"
+    },
+    "tayBuon": {
+      "name": "Gã buôn",
+      "color": "#0369a1",
+      "accentColor": "#fed7aa",
+      "outfit": "vest",
+      "hair": "twoBlock",
+      "hairColor": "#3a2417",
+      "hat": "bowler",
+      "hatColor": "#1e293b",
+      "glasses": "monocle",
+      "mustache": true,
+      "build": "big"
+    },
+    "ongDo": {
+      "name": "Cụ đồ",
+      "color": "#15803d",
+      "accentColor": "#f8fafc",
+      "outfit": "aoBaBa",
+      "hair": "sideSwept",
+      "hairColor": "#cbd5e1",
+      "hat": "straw",
+      "beard": true,
+      "build": "normal"
+    }
+  },
+  "shots": [
+    {
+      "say": "Đêm rằm Hội An, một gã thương lái hống hách đòi gom sạch trăm chiếc đèn hoa đăng!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "vast",
+      "focus": "tayBuon",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "fireflies"
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "props": [
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.25,
+          "z": 0.44,
+          "scale": 1.0
+        },
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.78,
+          "z": 0.38,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "coUt",
+          "x": 0.32,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "paper"
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.68,
+          "z": 0.46,
+          "pose": "hips",
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "gom",
+          "actor": "tayBuon",
+          "pose": "point",
+          "expression": "grin"
+        },
+        {
+          "at": "đăng!",
+          "actor": "coUt",
+          "pose": "shrug",
+          "expression": "worried"
+        }
+      ]
+    },
+    {
+      "say": "Tôi mua sỉ hết! Rồi bán lại giá gấp mười cho khách!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "tayBuon",
+      "camera": "drift",
+      "camAngle": "low",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "quote": "tayBuon",
+      "fx": [
+        "fireflies"
+      ],
+      "sfx": [
+        "cash"
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.66,
+          "z": 0.48,
+          "pose": "countMoney",
+          "expression": "scheming",
+          "facing": "left",
+          "holding": "cashvnd",
+          "talking": true
+        },
+        {
+          "id": "coUt",
+          "x": 0.22,
+          "z": 0.44,
+          "pose": "crossed",
+          "expression": "suspicious",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "mười",
+          "actor": "tayBuon",
+          "pose": "laughBelly",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Ngặt nỗi, gã chỉ vứt xuống bàn đúng nửa cọc tiền.",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "close",
+      "focus": "coUt",
+      "camera": "drift",
+      "camAngle": "ots",
+      "transition": "cut",
+      "props": [
+        {
+          "type": "money_pile_3d",
+          "x": 0.52,
+          "z": 0.46,
+          "scale": 0.72
+        }
+      ],
+      "actors": [
+        {
+          "id": "coUt",
+          "x": 0.36,
+          "z": 0.46,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "right"
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.7,
+          "z": 0.46,
+          "pose": "shrug",
+          "expression": "smirk",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "nửa",
+          "actor": "coUt",
+          "pose": "pointDown",
+          "expression": "angry"
+        }
+      ]
+    },
+    {
+      "say": "Nào ngờ cô bán đèn mỉm cười gật đầu ngay lập tức!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "coUt",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "transition": "cut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "ding"
+      ],
+      "actors": [
+        {
+          "id": "coUt",
+          "x": 0.34,
+          "z": 0.46,
+          "pose": "nod",
+          "expression": "wink",
+          "facing": "right"
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.66,
+          "z": 0.46,
+          "pose": "stand",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "gật",
+          "actor": "tayBuon",
+          "pose": "armsUp",
+          "expression": "starstruck"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng ông ký vào sổ lệ bến này đi đã!",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "ongDo",
+      "camera": "drift",
+      "camAngle": "eye",
+      "transition": "cut",
+      "voiceOverride": "Hải Đăng",
+      "quote": "ongDo",
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.22,
+          "z": 0.4,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "ongDo",
+          "x": 0.36,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "cool",
+          "facing": "right",
+          "holding": "book",
+          "talking": true
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.68,
+          "z": 0.46,
+          "pose": "point",
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ký",
+          "actor": "tayBuon",
+          "pose": "write",
+          "expression": "grin"
+        }
+      ]
+    },
+    {
+      "say": "Gã buôn mắt sáng rực, vội vàng ký phăng không buồn đọc chữ nào!",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "warm",
+      "framing": "close",
+      "focus": "tayBuon",
+      "camera": "crashZoom",
+      "camAngle": "dutch",
+      "camRoll": 5,
+      "transition": "cut",
+      "sfx": [
+        "stamp"
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.56,
+          "z": 0.48,
+          "pose": "write",
+          "expression": "crazy",
+          "facing": "left",
+          "holding": "pencil"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ký",
+          "actor": "tayBuon",
+          "pose": "cheer",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Rồi gã hớn hở xếp cả trăm chiếc đèn hoa đăng kín đặc bến gỗ.",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "tayBuon",
+      "camera": "panRight",
+      "camAngle": "high",
+      "transition": "cut",
+      "fx": [
+        "fireflies"
+      ],
+      "props": [
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.22,
+          "z": 0.42,
+          "scale": 0.95
+        },
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.42,
+          "z": 0.4,
+          "scale": 0.95
+        },
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.78,
+          "z": 0.42,
+          "scale": 0.95
+        }
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.58,
+          "z": 0.46,
+          "pose": "walk",
+          "moveTo": 0.36,
+          "expression": "grin",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Đúng lúc đó, một cơn gió sông thổi vù qua mặt bến!",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "cool",
+      "framing": "medium",
+      "focus": "tayBuon",
+      "camera": "drift",
+      "camAngle": "low",
+      "camShake": "subtle",
+      "transition": "cut",
+      "fx": [
+        "leaves"
+      ],
+      "sfx": [
+        "wind"
+      ],
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.76,
+          "z": 0.4,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.5,
+          "z": 0.46,
+          "pose": "dodge",
+          "expression": "shocked",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "thổi",
+          "actor": "tayBuon",
+          "pose": "armsUp",
+          "expression": "scared"
+        }
+      ]
+    },
+    {
+      "say": "Cả dãy đèn tắt phụt gần sạch trong đúng một giây!",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "cool",
+      "framing": "close",
+      "focus": "tayBuon",
+      "camera": "crashZoom",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "transition": "cut",
+      "silenceDrop": true,
+      "sfx": [
+        "gasp"
+      ],
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.25,
+          "z": 0.4,
+          "scale": 0.95
+        }
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.52,
+          "z": 0.48,
+          "pose": "cower",
+          "expression": "terrified",
+          "facing": "front"
+        }
+      ],
+      "beats": [
+        {
+          "at": "tắt",
+          "actor": "tayBuon",
+          "pose": "facepalm",
+          "expression": "dead"
+        }
+      ]
+    },
+    {
+      "say": "Cụ đồ chậm rãi lật trang sổ, chỉ thẳng vào dòng chữ đỏ.",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "ongDo",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "transition": "cut",
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.24,
+          "z": 0.42,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "ongDo",
+          "x": 0.36,
+          "z": 0.46,
+          "pose": "pointDown",
+          "expression": "smirk",
+          "facing": "right",
+          "holding": "book"
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.68,
+          "z": 0.46,
+          "pose": "stand",
+          "expression": "worried",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "chỉ",
+          "actor": "tayBuon",
+          "pose": "dodge",
+          "expression": "sweatSmile"
+        }
+      ]
+    },
+    {
+      "say": "Lệ bến ghi rõ: mua hết mà làm tắt đèn thì phải ở lại thắp tới sáng!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "ongDo",
+      "camera": "drift",
+      "camAngle": "eye",
+      "transition": "cut",
+      "voiceOverride": "Hải Đăng",
+      "quote": "ongDo",
+      "sfx": [
+        "chime"
+      ],
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.8,
+          "z": 0.38,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "ongDo",
+          "x": 0.34,
+          "z": 0.46,
+          "pose": "pointUp",
+          "expression": "happy",
+          "facing": "right",
+          "talking": true
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.68,
+          "z": 0.46,
+          "pose": "collapse",
+          "expression": "cry",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Cô Út vui vẻ dúi vào tay gã hộp diêm với xô nước lạnh.",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "coUt",
+      "camera": "drift",
+      "camAngle": "pov",
+      "transition": "cut",
+      "sfx": [
+        "pop"
+      ],
+      "props": [
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.5,
+          "z": 0.44,
+          "scale": 0.95
+        }
+      ],
+      "actors": [
+        {
+          "id": "coUt",
+          "x": 0.34,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "grin",
+          "facing": "right",
+          "holding": "bucket"
+        },
+        {
+          "id": "tayBuon",
+          "x": 0.66,
+          "z": 0.46,
+          "pose": "receive",
+          "expression": "disgusted",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "dúi",
+          "actor": "coUt",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ]
+    },
+    {
+      "say": "Thế là ông chủ giàu có đành còng lưng thắp từng chiếc hoa đăng suốt đêm!",
+      "location": "auto_lantern_night_pier",
+      "light": "night",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "tayBuon",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "transition": "cut",
+      "fx": [
+        "fireflies"
+      ],
+      "props": [
+        {
+          "type": "lotus_candle_3d",
+          "x": 0.28,
+          "z": 0.42,
+          "scale": 0.95
+        },
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.78,
+          "z": 0.38,
+          "scale": 1.0
+        },
+        {
+          "type": "bucket",
+          "x": 0.56,
+          "z": 0.42,
+          "scale": 0.8
+        }
+      ],
+      "actors": [
+        {
+          "id": "tayBuon",
+          "x": 0.5,
+          "z": 0.46,
+          "pose": "cower",
+          "expression": "cry",
+          "facing": "left"
+        },
+        {
+          "id": "coUt",
+          "x": 0.22,
+          "z": 0.44,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "right"
+        },
+        {
+          "id": "ongDo",
+          "x": 0.8,
+          "z": 0.44,
+          "pose": "wave",
+          "expression": "happy",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Còn tiền thì cô Út bỏ túi gọn ơ, vừa đủ thuê ghe về nhà ngủ ngon!",
+      "location": "open_world_hoian_lantern_river",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "coUt",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "transition": "cut",
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "laugh"
+      ],
+      "props": [
+        {
+          "type": "magic_lantern_3d",
+          "x": 0.24,
+          "z": 0.4,
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "coUt",
+          "x": 0.28,
+          "z": 0.46,
+          "pose": "countMoney",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "cashvnd"
+        },
+        {
+          "id": "ongDo",
+          "x": 0.72,
+          "z": 0.46,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "left"
+        }
+      ],
+      "beats": []
+    }
+  ]
+}
