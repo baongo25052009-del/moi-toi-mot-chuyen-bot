@@ -16,7 +16,7 @@ import type { LocationData, Objects, Part } from "./schema";
 import { aimCamera, sceneryOf, type Extra, type View } from "./stage";
 import { articulateExtras, inferRoomWallMeta } from "./articulate";
 import { CHAR, TONE, twoTone } from "./shade";
-import { inferLightPreset, LIGHTS, LOOK, type LightName } from "./lights";
+import { inferLightPreset, isNightLight, isWarmMagicLight, LIGHTS, LOOK, type LightName } from "./lights";
 import { NOINK } from "./ink";
 
 const DPR = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
@@ -2197,8 +2197,8 @@ export const Location3D: React.FC<{
   postInk?: boolean;
 }> = ({ location, objects, t = 0, view, extras = [], time = 0, shotTime = 0, worldFx, qa, layer = "main", light, postInk = false }) => {
   const activeLight = inferLightPreset(location, light);
-  const isNight = activeLight === "night" || activeLight === "cyberpunk" || activeLight === "horror_moon" || activeLight === "noir_detective";
-  const isWarmMagic = activeLight === "golden" || activeLight === "sunset_crimson" || activeLight === "dawn" || activeLight === "emerald_mystic" || activeLight === "fantasy_aurora";
+  const isNight = isNightLight(activeLight);
+  const isWarmMagic = isWarmMagicLight(activeLight);
   const near = layer === "near";
   const { name, sky, ground, terrain, haze, sun, ambient, shade, camera: cam, parts, scatter } = location;
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;

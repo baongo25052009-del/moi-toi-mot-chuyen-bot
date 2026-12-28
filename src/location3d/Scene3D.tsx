@@ -16,7 +16,7 @@ import { PostChain } from "./PostChain";
 import { Billboards, CharTextureBaker, type BakedCard, type BakedTexState } from "./BillboardProbe";
 import { Character3D } from "./Character3D";
 import { Crowd3D } from "./Crowd3D";
-import { inferLightPreset, type LightName } from "./lights";
+import { inferLightPreset, isNightLight, type LightName } from "./lights";
 import { evaluateWorldRule, RuleSeamFX } from "./RulePhysics";
 import { sampleRig, samplePoleAim } from "./rigFrame";
 import { poleLengthFor } from "./rigGeometry";
@@ -53,7 +53,7 @@ export const Scene3D: React.FC<{
 }> = ({ shot, cast, location, objects, frame, fps, before, after, locations, qa, light, format = "9:16", cleanMode = false, characterStyle = "bean2d" }) => {
   const { w: cw, h: ch } = canvasSize(format);
   const activeLight = inferLightPreset(location, light);
-  const isNight = activeLight === "night" || activeLight === "cyberpunk" || activeLight === "horror_moon" || activeLight === "noir_detective";
+  const isNight = isNightLight(activeLight);
   const mask = qa === "matte" || qa === "lights";
   const use3dFigs = characterStyle === "figurine3d" && !mask;
   const [texState, setTexState] = useState<BakedTexState>(() => ({ frame: -1, map: new Map() }));

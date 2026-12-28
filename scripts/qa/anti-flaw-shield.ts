@@ -163,6 +163,43 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
   const wired = agentSrc.includes("agent-training-memory.json");
   push(6, "agent.self_training_wired", memOk && wired, memOk && wired ? `${mem?.learnedRules?.length ?? 0} learned rules wired into zero-cost-agent.ts` : "training memory missing or not wired");
 
+  // Layer 7: Permanent FFmpeg 60fps & Autonomous CI Healer guard (blocks me_mode=epzs regression forever)
+  const chunkSrc = fs.existsSync(path.join(REPO_ROOT, "scripts", "autopilot", "chunk-render.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "chunk-render.ts"), "utf8")
+    : "";
+  const healSrc = fs.existsSync(path.join(REPO_ROOT, "scripts", "autopilot", "self-heal-video.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "self-heal-video.ts"), "utf8")
+    : "";
+  const healerWfExists = fs.existsSync(path.join(REPO_ROOT, ".github", "workflows", "autonomous-ci-healer.yml"));
+  const noEpzs = !chunkSrc.includes("me_mode=epzs") && !healSrc.includes("me_mode=epzs");
+  push(
+    7,
+    "pipeline.ffmpeg_and_ci_healer",
+    noEpzs && healerWfExists,
+    noEpzs && healerWfExists ? "No me_mode=epzs regression; autonomous-ci-healer.yml active" : "Detected me_mode=epzs regression or missing CI healer workflow",
+  );
+
+  // Layer 8: v44/v45 AI Brain & Custom FX/Moods Integrity guard
+  const fxSrc = fs.existsSync(path.join(REPO_ROOT, "src", "extensions", "custom-fx.tsx"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "src", "extensions", "custom-fx.tsx"), "utf8")
+    : "";
+  const lightsSrc = fs.existsSync(path.join(REPO_ROOT, "src", "location3d", "lights.ts"))
+    ? fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "lights.ts"), "utf8")
+    : "";
+  const brainOk =
+    !/\bMath\.random\s*\(/.test(fxSrc) &&
+    lightsSrc.includes("CUSTOM_MOODS") &&
+    lightsSrc.includes("isNightLight") &&
+    agentSrc.includes("critiqueStory") &&
+    agentSrc.includes("buildCriticRewritePrompt") &&
+    agentSrc.includes("parseOrRepairJson");
+  push(
+    8,
+    "brain.closed_loop_and_moods",
+    brainOk,
+    brainOk ? "Deterministic FX + live CUSTOM_MOODS + isNightLight + critic rewriter active" : "AI brain or custom mood live wiring incomplete",
+  );
+
   const passedCount = checks.filter((c) => c.pass).length;
   return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
 }
@@ -175,12 +212,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   if (jsonMode) {
     console.log(JSON.stringify(rep, null, 2));
   } else {
-    console.log(`\n🛡️ 6-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    console.log(`\n🛡️ 8-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
     for (const c of rep.checks) {
       const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
       console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
     }
-    console.log(rep.passed ? "✅ ALL 6 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+    console.log(rep.passed ? "✅ ALL 8 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
   }
   process.exit(rep.passed ? 0 : 2);
 }

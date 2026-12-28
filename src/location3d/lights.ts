@@ -441,3 +441,20 @@ for (const [id, mood] of Object.entries(CUSTOM_MOODS)) {
 
 export const ALL_LIGHT_NAMES = Object.keys(LIGHTS);
 
+/** True for built-in night moods AND any dark auto-evolved CUSTOM_MOOD (activates stars, lamps, night shadows). */
+export const isNightLight = (name: string): boolean => {
+  if (name === "night" || name === "cyberpunk" || name === "horror_moon" || name === "noir_detective") return true;
+  const p = LIGHTS[name];
+  if (!p) return false;
+  return luma(p.top) < 0.16 && luma(p.sky) < 0.24;
+};
+
+/** True for golden/dawn/dusk/aurora moods and warm-dusk custom moods. */
+export const isWarmMagicLight = (name: string): boolean => {
+  if (name === "golden" || name === "sunset_crimson" || name === "dawn" || name === "emerald_mystic" || name === "fantasy_aurora") return true;
+  const p = LIGHTS[name];
+  if (!p || isNightLight(name)) return false;
+  const [hr, hg, hb] = parseHexRgb(p.hor);
+  return hr > hb * 1.18 && hr > 0.55 && hg < hr * 0.96;
+};
+

@@ -33,7 +33,13 @@ import { callGeminiGenerateContent } from "./gemini-free";
 import { healStoryObject } from "./self-heal-video";
 import { critiqueStory, buildCriticRewritePrompt } from "./story-critic";
 import { recordCritiqueScore } from "./self-train";
-import { parseOrRepairJson } from "./llm-router";
+import {
+  parseOrRepairJson,
+  loadLlmBrainStats,
+  saveLlmBrainStats,
+  recordProviderOutcome,
+  rankProviders,
+} from "./llm-router";
 import {
   BUILDS,
   CAM_ANGLES,
@@ -3369,11 +3375,19 @@ async function generateVerifiedStory(
   }
   const uniqueRecentLocations = [...new Set(recentLocations)];
 
-  const providers: Array<{ name: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local"; call: (p: string) => Promise<string> }> = [];
-  if (geminiKey) providers.push({ name: "gemini-free", call: (p) => callGeminiFree(geminiKey, p) });
-  if (groqKey) providers.push({ name: "groq-free", call: (p) => callGroqFree(groqKey, p) });
-  if (openRouterKey) providers.push({ name: "openrouter-free", call: (p) => callOpenRouterFree(openRouterKey, p) });
-  if (ollamaUrl) providers.push({ name: "ollama-local", call: (p) => callOllamaLocal(ollamaUrl, p) });
+  const providers: Array<{ key: string; name: "gemini-free" | "groq-free" | "openrouter-free" | "ollama-local"; call: (p: string) => Promise<string> }> = [];
+  if (geminiKey) providers.push({ key: "gemini", name: "gemini-free", call: (p) => callGeminiFree(geminiKey, p) });
+  if (groqKey) providers.push({ key: "groq", name: "groq-free", call: (p) => callGroqFree(groqKey, p) });
+  if (openRouterKey) providers.push({ key: "openrouter", name: "openrouter-free", call: (p) => callOpenRouterFree(openRouterKey, p) });
+  if (ollamaUrl) providers.push({ key: "ollama", name: "ollama-local", call: (p) => callOllamaLocal(ollamaUrl, p) });
+
+  // v45: Rank autopilot providers with the exact same Bayesian circuit-breaker & latency memory as R&D agents!
+  const llmStats = loadLlmBrainStats();
+  const rankedKeys = rankProviders(providers.map((p) => p.key), llmStats, "creative");
+  providers.sort((a, b) => rankedKeys.indexOf(a.key) - rankedKeys.indexOf(b.key));
+  if (providers.length > 1) {
+    console.log(`🧠 [LLM-Router v45] Thứ tự ưu tiên nhà cung cấp AI: ${providers.map((p) => p.key).join(" -> ")}`);
+  }
 
   let bannedCliches: string[] = [];
   try {
@@ -3398,9 +3412,12 @@ async function generateVerifiedStory(
     const maxAttempts = 5;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       console.log(`🤖 [${provider.name}] Đang sáng tác kịch bản ${genre}${customTopic ? ` (ý tưởng: ${customTopic.slice(0, 50)})` : ""} (lần ${attempt}/${maxAttempts})...`);
+      const callStart = Date.now();
       try {
         const prompt = buildDirectorPrompt(genre, usedTitles, lastError, customTopic, uniqueRecentLocations);
         const rawText = await provider.call(prompt);
+        recordProviderOutcome(llmStats, provider.key, true, Date.now() - callStart);
+        saveLlmBrainStats(llmStats);
         const rawObj = JSON.parse(extractJsonObject(rawText));
         const customOwnerComment = extractOwnerComment(rawObj, genre);
         const normalized = normalizeRawAiStory(rawObj, genre);
@@ -3436,7 +3453,12 @@ async function generateVerifiedStory(
         lastError = audit.report.slice(0, 1800);
         console.warn(`⚠️ Lần ${attempt} chưa qua kiểm định, tự gửi lỗi để sửa...\n${lastError.slice(0, 600)}`);
       } catch (e) {
-        lastError = formatValidationError(e).slice(0, 1800);
+        const msg = formatValidationError(e).slice(0, 1800);
+        if (/(HTTP|429|503|timeout|API|fetch failed|ECONN|quota)/i.test(msg)) {
+          recordProviderOutcome(llmStats, provider.key, false, Date.now() - callStart, msg.slice(0, 160));
+          saveLlmBrainStats(llmStats);
+        }
+        lastError = msg;
         console.warn(`⚠️ Lần ${attempt} lỗi parse/API:\n${lastError.slice(0, 500)}`);
       }
     }
