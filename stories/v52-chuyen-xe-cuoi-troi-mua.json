@@ -30,7 +30,7 @@
   },
   "shots": [
     {
-      "say": "Mười một giờ đêm... lại lỡ chuyến xe cuối rồi.",
+      "say": "Mười một giờ đêm rồi... mưa tầm tã quá, lại lỡ chuyến xe cuối mất rồi.",
       "location": "ben_xe_mua_dem",
       "light": "night",
       "grade": "cool",
@@ -179,7 +179,7 @@
       "camRoll": -6
     },
     {
-      "say": "...cảm ơn bác tài nha. Ướt như chuột lột.",
+      "say": "...cảm ơn bác tài nha. Tạt một phát ướt sạch từ đầu tới chân luôn.",
       "location": "ben_xe_mua_dem",
       "light": "night",
       "grade": "cool",
@@ -432,7 +432,7 @@
       "props": [
         {
           "type": "umbrella_glow_3d",
-          "x": -0.02,
+          "x": 0.08,
           "z": 0.38,
           "scale": 0.98,
           "moves": [
@@ -443,7 +443,7 @@
             },
             {
               "at": 2.6,
-              "x": 0.58,
+              "x": 0.5,
               "z": 0.0
             }
           ]
@@ -462,9 +462,9 @@
         },
         {
           "id": "onglao",
-          "x": -0.02,
+          "x": 0.08,
           "z": 0.38,
-          "moveTo": 0.56,
+          "moveTo": 0.58,
           "pose": "walk",
           "expression": "neutral",
           "facing": "right",
@@ -517,7 +517,7 @@
       "camAngle": "high"
     },
     {
-      "say": "...yên ắng quá. Chắc đi xa rồi hả?",
+      "say": "...im phăng phắc rồi. Ngoài đường vắng tanh, chắc đi xa thật rồi hả?",
       "location": "pho_dem_mua",
       "light": "night",
       "grade": "cool",
@@ -635,9 +635,9 @@
       "location": "pho_dem_mua",
       "light": "night",
       "grade": "cool",
-      "framing": "medium",
+      "framing": "full",
       "focus": "minhanh",
-      "camera": "crashZoom",
+      "camera": "pushIn",
       "camShake": "impact",
       "transition": "cut",
       "fx": [
@@ -658,7 +658,7 @@
       "actors": [
         {
           "id": "minhanh",
-          "x": 0.38,
+          "x": 0.36,
           "z": 0.5,
           "pose": "shockJump",
           "expression": "terrified",
@@ -667,7 +667,7 @@
         },
         {
           "id": "onglao",
-          "x": 0.66,
+          "x": 0.64,
           "z": 0.4,
           "pose": "hold",
           "expression": "happy",
@@ -686,8 +686,7 @@
           "holding": "wallet"
         }
       ],
-      "camAngle": "dutch",
-      "camRoll": -5
+      "camAngle": "eye"
     },
     {
       "say": "Cháu làm rớt cái ví ngoài quán phở nè con!",
@@ -795,7 +794,7 @@
       "camAngle": "low"
     },
     {
-      "say": "Xe buýt tới kìa cháu!",
+      "say": "À kìa, đèn xe buýt mới tới kìa cháu ơi!",
       "location": "ben_xe_mua_dem",
       "light": "night",
       "grade": "cool",
@@ -845,7 +844,7 @@
       "camAngle": "eye"
     },
     {
-      "say": "Thôi... đi bộ luôn đi ông ơi.",
+      "say": "Thôi... hai ông cháu mình cuốc bộ luôn đi ông ơi, ướt hết cả rồi!",
       "location": "ben_xe_mua_dem",
       "light": "night",
       "grade": "cool",
