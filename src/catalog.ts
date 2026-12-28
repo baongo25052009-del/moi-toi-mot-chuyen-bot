@@ -279,6 +279,7 @@ export const PROPS = [
   "warningnote", // handwritten cardboard sign (e.g., "ĐỪNG MỞ!")
   "flashlight_prop", // glowing survival flashlight with warm light cone
   "wallet", // stitched red leather wallet/purse for hand-to-hand handover beats
+  "umbrella", // handheld curved-canopy umbrella locked directly to the character's wrist (never floats detached in 3D!)
 ] as const;
 
 export const FX = [

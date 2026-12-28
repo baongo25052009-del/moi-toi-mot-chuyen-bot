@@ -84,6 +84,9 @@ export function validateWorldGrounding(parts: Array<Record<string, unknown>>): s
   parts.forEach((p, idx) => {
     const at = Array.isArray(p.at) && p.at.length === 3 ? (p.at as number[]) : [0, 0, 0];
     const [x, y, z] = at;
+    if (typeof p.use === "string" && p.use === "umbrella_glow_3d") {
+      errs.push(`part[${idx}] deprecated_floating_umbrella_glow_3d_(use_handheld_holding_umbrella)`);
+    }
     if (typeof p.use === "string" && GROUNDED_USE_PROPS.has(p.use)) {
       if (y > 0.25) errs.push(`part[${idx}] floating_${p.use}_y=${y}`);
       if (Math.abs(x) < 4.5 && z > -1.0 && z < 3.6) errs.push(`part[${idx}] blocks_stage_${p.use}_(${x},${z})`);

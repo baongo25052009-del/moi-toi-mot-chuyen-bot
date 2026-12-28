@@ -44,7 +44,7 @@
   },
   "shots": [
     {
-      "say": "Giữa làng quê mùa gặt rộn ràng, ông chủ ruộng keo kiệt lại quỵt sạch tiền công cày của cậu bé chăn trâu!",
+      "say": "Giữa mùa gặt vàng ươm, ông chủ ruộng keo kiệt lại định quỵt sạch tiền công của cậu bé.",
       "location": "lang_que_mua_gat_v54",
       "light": "golden",
       "grade": "warm",
@@ -62,15 +62,15 @@
       "actors": [
         {
           "id": "ti",
-          "x": 0.3,
+          "x": 0.24,
           "z": 0.46,
-          "pose": "point",
+          "pose": "hips",
           "expression": "angry",
           "facing": "right"
         },
         {
           "id": "chuRuong",
-          "x": 0.7,
+          "x": 0.76,
           "z": 0.46,
           "pose": "crossed",
           "expression": "smug",
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "say": "Cả đàn trâu bò, heo hồng với gà trống đứng đầy sân như đang hóng chuyện!",
+      "say": "Quanh sân gạch đỏ, đàn trâu bò, heo hồng với mấy chú gà trống đều ngoái cổ hóng chuyện.",
       "location": "lang_que_mua_gat_v54",
       "light": "golden",
       "grade": "warm",
@@ -99,7 +99,7 @@
       "actors": [
         {
           "id": "ti",
-          "x": 0.36,
+          "x": 0.28,
           "z": 0.46,
           "pose": "think",
           "expression": "determined",
@@ -107,17 +107,24 @@
         },
         {
           "id": "cuBa",
-          "x": 0.66,
+          "x": 0.72,
           "z": 0.46,
-          "pose": "wave",
+          "pose": "hips",
           "expression": "happy",
           "facing": "left"
         }
       ],
-      "beats": []
+      "beats": [
+        {
+          "at": "hóng",
+          "actor": "cuBa",
+          "pose": "chinSmug",
+          "expression": "wink"
+        }
+      ]
     },
     {
-      "say": "Tiền đâu mà trả? Con trâu già nhà mày đi chậm như sên!",
+      "say": "Tiền đâu mà trả? Con trâu già nhà cậu đi chậm như rùa, cày xong hết nắng rồi!",
       "location": "lang_que_mua_gat_v54",
       "light": "golden",
       "grade": "warm",
@@ -131,33 +138,40 @@
       "actors": [
         {
           "id": "chuRuong",
-          "x": 0.66,
+          "x": 0.74,
           "z": 0.46,
-          "pose": "point",
+          "pose": "accuse",
           "expression": "angry",
           "facing": "left",
           "talking": true
         },
         {
           "id": "ti",
-          "x": 0.28,
+          "x": 0.22,
           "z": 0.46,
           "pose": "hips",
           "expression": "suspicious",
           "facing": "right"
         }
       ],
-      "beats": []
+      "beats": [
+        {
+          "at": "chậm",
+          "actor": "ti",
+          "pose": "crossed",
+          "expression": "bored"
+        }
+      ]
     },
     {
-      "say": "Nghe chê mình chậm, chú trâu đồng bên gốc chuối hừ mũi một cái rồi kéo cả bầy chó mèo ra chắn cửa giếng!",
-      "location": "vuon_ao_sen_v54",
-      "light": "day",
+      "say": "Cậu bé chỉ mỉm cười hiền, khẽ ra hiệu về phía gốc chuối xanh bên đống rơm.",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
       "grade": "warm",
-      "framing": "wide",
+      "framing": "full",
       "focus": "ti",
       "camera": "pushIn",
-      "camAngle": "eye",
+      "camAngle": "ots",
       "transition": "cut",
       "fx": [
         "leaves"
@@ -165,7 +179,7 @@
       "actors": [
         {
           "id": "ti",
-          "x": 0.3,
+          "x": 0.26,
           "z": 0.46,
           "pose": "pointUp",
           "expression": "grin",
@@ -173,9 +187,49 @@
         },
         {
           "id": "chuRuong",
-          "x": 0.72,
+          "x": 0.74,
           "z": 0.46,
-          "pose": "dodge",
+          "pose": "think",
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "ra hiệu",
+          "actor": "ti",
+          "pose": "wave",
+          "expression": "wink"
+        }
+      ]
+    },
+    {
+      "say": "Chú trâu đồng liền hừ mũi thật to, mèo vàng với chó con đứng chắn ngay lối giếng.",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "chuRuong",
+      "camera": "panLeft",
+      "camAngle": "worm",
+      "transition": "cut",
+      "sfx": [
+        "gasp"
+      ],
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.22,
+          "z": 0.46,
+          "pose": "crossed",
+          "expression": "cool",
+          "facing": "right"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.74,
+          "z": 0.46,
+          "pose": "shockJump",
           "expression": "shocked",
           "facing": "left"
         }
@@ -184,44 +238,327 @@
         {
           "at": "chắn",
           "actor": "chuRuong",
-          "pose": "armsUp",
+          "pose": "backAway",
           "expression": "scared"
         }
       ]
     },
     {
-      "say": "Bà cụ bên ao sen bật cười hiền, chỉ thẳng vào con dấu hợp đồng trên bàn gỗ.",
-      "location": "vuon_ao_sen_v54",
-      "light": "day",
+      "say": "Ái chà, ông định xù nợ giữa ban ngày à? Cậu bé cày từ sáng sớm đấy!",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
       "grade": "warm",
       "framing": "medium",
       "focus": "cuBa",
-      "camera": "drift",
-      "camAngle": "ots",
+      "camera": "pushIn",
+      "camAngle": "eye",
       "transition": "cut",
+      "quote": "cuBa",
       "actors": [
         {
           "id": "cuBa",
-          "x": 0.32,
+          "x": 0.26,
           "z": 0.46,
-          "pose": "hold",
-          "expression": "wink",
+          "pose": "point",
+          "expression": "determined",
           "facing": "right",
-          "holding": "book"
+          "talking": true
         },
         {
           "id": "chuRuong",
-          "x": 0.68,
+          "x": 0.76,
           "z": 0.46,
           "pose": "cower",
           "expression": "worried",
           "facing": "left"
         }
       ],
+      "beats": [
+        {
+          "at": "sáng",
+          "actor": "chuRuong",
+          "pose": "shrug",
+          "expression": "sweatSmile"
+        }
+      ]
+    },
+    {
+      "say": "Giấy tờ đâu mà đòi? Không có dấu đỏ thì đừng hòng lấy một xu của tôi!",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "chuRuong",
+      "camera": "drift",
+      "camAngle": "dutch",
+      "transition": "cut",
+      "voiceOverride": "Thiện Minh",
+      "quote": "chuRuong",
+      "actors": [
+        {
+          "id": "chuRuong",
+          "x": 0.74,
+          "z": 0.46,
+          "pose": "chinSmug",
+          "expression": "smirk",
+          "facing": "left",
+          "talking": true
+        },
+        {
+          "id": "cuBa",
+          "x": 0.26,
+          "z": 0.46,
+          "pose": "hips",
+          "expression": "suspicious",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "dấu đỏ",
+          "actor": "chuRuong",
+          "pose": "point",
+          "expression": "smug"
+        }
+      ]
+    },
+    {
+      "say": "Đứng bên ao sen nở rộ, bà cụ thong thả rút quyển sổ hợp đồng dấu đỏ ra.",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "cuBa",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "transition": "cut",
+      "sfx": [
+        "paper"
+      ],
+      "actors": [
+        {
+          "id": "cuBa",
+          "x": 0.28,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "wink",
+          "facing": "right",
+          "holding": "book",
+          "holdingLabel": "HỢP ĐỒNG"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.74,
+          "z": 0.46,
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "dấu đỏ",
+          "actor": "chuRuong",
+          "pose": "armsUp",
+          "expression": "terrified"
+        }
+      ]
+    },
+    {
+      "say": "Dưới mặt ao trong vắt, đàn vịt và cá chép bơi tụ lại chờ xem màn lật kèo.",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "ti",
+      "camera": "orbit",
+      "camAngle": "bird",
+      "transition": "cut",
+      "fx": [
+        "petals"
+      ],
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.17,
+          "z": 0.46,
+          "pose": "cheer",
+          "expression": "grin",
+          "facing": "right"
+        },
+        {
+          "id": "cuBa",
+          "x": 0.5,
+          "z": 0.45,
+          "pose": "hold",
+          "expression": "happy",
+          "facing": "right",
+          "holding": "book",
+          "holdingLabel": "HỢP ĐỒNG"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.83,
+          "z": 0.46,
+          "pose": "checkPocket",
+          "expression": "sweatSmile",
+          "facing": "left"
+        }
+      ],
       "beats": []
     },
     {
-      "say": "Hết đường chối cãi, ông chủ ruộng run rẩy rút nguyên xấp tiền trả đủ gấp đôi, còn cả làng cười vang dưới tán đa!",
+      "say": "Thấy hết đường chối, ông chủ hốt hoảng cắm cổ chạy biến dọc bờ ao trốn nợ!",
+      "location": "vuon_ao_sen_v54",
+      "light": "day",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "chuRuong",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "transition": "cut",
+      "sfx": [
+        "footsteps"
+      ],
+      "actors": [
+        {
+          "id": "chuRuong",
+          "x": 0.14,
+          "z": 0.46,
+          "pose": "sprintRace",
+          "expression": "scared",
+          "facing": "right",
+          "moveTo": 1.02
+        },
+        {
+          "id": "ti",
+          "x": 0.04,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "laugh",
+          "facing": "right"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Vừa rẽ qua bụi chuối xanh, lão lại vấp phải chú heo hồng rồi ngã lăn kềnh.",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "wide",
+      "focus": "ti",
+      "camera": "drift",
+      "camAngle": "high",
+      "transition": "cut",
+      "sfx": [
+        "boing"
+      ],
+      "fx": [
+        "comicBam"
+      ],
+      "actors": [
+        {
+          "id": "chuRuong",
+          "x": 0.62,
+          "z": 0.46,
+          "pose": "fall",
+          "expression": "dead",
+          "facing": "right"
+        },
+        {
+          "id": "ti",
+          "x": 0.14,
+          "z": 0.46,
+          "pose": "hips",
+          "expression": "grin",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "at": "lăn",
+          "actor": "chuRuong",
+          "pose": "collapse",
+          "expression": "crazy"
+        }
+      ]
+    },
+    {
+      "say": "Cậu bé thong thả nhắc nhẹ khoản phạt chậm trả đã ghi rõ trong trang sổ.",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "medium",
+      "focus": "ti",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "transition": "cut",
+      "actors": [
+        {
+          "id": "ti",
+          "x": 0.26,
+          "z": 0.46,
+          "pose": "hold",
+          "expression": "cool",
+          "facing": "right",
+          "holding": "book",
+          "holdingLabel": "HỢP ĐỒNG"
+        },
+        {
+          "id": "chuRuong",
+          "x": 0.72,
+          "z": 0.46,
+          "pose": "beg",
+          "expression": "cry",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "at": "phạt",
+          "actor": "ti",
+          "pose": "pointBrain",
+          "expression": "smirk"
+        }
+      ]
+    },
+    {
+      "say": "Bị cả làng nhìn chằm chằm, lão run rẩy rút nguyên xấp tiền trả đủ gấp đôi.",
+      "location": "lang_que_mua_gat_v54",
+      "light": "golden",
+      "grade": "warm",
+      "framing": "full",
+      "focus": "chuRuong",
+      "camera": "drift",
+      "camAngle": "eye",
+      "transition": "cut",
+      "sfx": [
+        "cash"
+      ],
+      "actors": [
+        {
+          "id": "chuRuong",
+          "x": 0.74,
+          "z": 0.46,
+          "pose": "handOver",
+          "expression": "sad",
+          "facing": "left",
+          "holding": "cashvnd"
+        },
+        {
+          "id": "ti",
+          "x": 0.24,
+          "z": 0.46,
+          "pose": "receiveItem",
+          "expression": "starstruck",
+          "facing": "right"
+        }
+      ],
+      "beats": []
+    },
+    {
+      "say": "Cậu bé cười tít mắt, còn lão chủ mếu máo mất luôn chiếc dép cho đàn gà trống!",
       "location": "lang_que_mua_gat_v54",
       "light": "golden",
       "grade": "warm",
@@ -239,7 +576,7 @@
       "actors": [
         {
           "id": "ti",
-          "x": 0.24,
+          "x": 0.22,
           "z": 0.46,
           "pose": "cheer",
           "expression": "laugh",

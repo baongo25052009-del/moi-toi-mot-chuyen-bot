@@ -53,7 +53,7 @@
           "pose": "stand",
           "expression": "bored",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -85,7 +85,7 @@
           "pose": "stand",
           "expression": "sleepy",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -126,7 +126,7 @@
           "pose": "wave",
           "expression": "happy",
           "facing": "left",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -164,7 +164,7 @@
           "expression": "shocked",
           "facing": "left",
           "rotate": 8,
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -199,7 +199,7 @@
           "pose": "stand",
           "expression": "dead",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -235,7 +235,7 @@
           "pose": "lookR",
           "expression": "suspicious",
           "facing": "right",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -265,26 +265,6 @@
         "footsteps",
         "heartbeat"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.5,
-          "z": 0.44,
-          "scale": 1.0,
-          "moves": [
-            {
-              "at": 0.0,
-              "x": 0.0,
-              "z": -0.24
-            },
-            {
-              "at": 3.4,
-              "x": 0.0,
-              "z": 0.08
-            }
-          ]
-        }
-      ],
       "actors": [
         {
           "id": "onglao",
@@ -297,7 +277,7 @@
           "scale": 1.02,
           "moves": [
             {
-              "at": 0.0,
+              "at": 0,
               "x": 0.5,
               "z": 0.2,
               "facing": "front"
@@ -308,7 +288,8 @@
               "z": 0.52,
               "facing": "front"
             }
-          ]
+          ],
+          "holding": "umbrella"
         }
       ],
       "beats": []
@@ -338,7 +319,7 @@
           "pose": "cower",
           "expression": "terrified",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -366,26 +347,6 @@
       "sfx": [
         "footsteps"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.72,
-          "z": 0.26,
-          "scale": 0.96,
-          "moves": [
-            {
-              "at": 0.0,
-              "x": 0.0,
-              "z": 0.0
-            },
-            {
-              "at": 2.8,
-              "x": -0.14,
-              "z": 0.06
-            }
-          ]
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -395,7 +356,7 @@
           "pose": "walk",
           "expression": "worried",
           "facing": "left",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -406,7 +367,8 @@
           "expression": "neutral",
           "facing": "left",
           "silhouette": 0.98,
-          "scale": 1.0
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [],
@@ -429,26 +391,6 @@
         "footsteps",
         "gasp"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.08,
-          "z": 0.38,
-          "scale": 0.98,
-          "moves": [
-            {
-              "at": 0.0,
-              "x": 0.0,
-              "z": 0.0
-            },
-            {
-              "at": 2.6,
-              "x": 0.5,
-              "z": 0.0
-            }
-          ]
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -458,7 +400,7 @@
           "pose": "run",
           "expression": "terrified",
           "facing": "right",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -469,7 +411,8 @@
           "expression": "neutral",
           "facing": "right",
           "silhouette": 0.98,
-          "scale": 1.0
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [],
@@ -554,7 +497,7 @@
           "pose": "wave",
           "expression": "sweatSmile",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "beats": [
@@ -578,26 +521,6 @@
       "fx": [
         "rain"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.68,
-          "z": 0.4,
-          "scale": 1.05,
-          "moves": [
-            {
-              "at": 0.0,
-              "x": 0.14,
-              "z": 0.0
-            },
-            {
-              "at": 2.4,
-              "x": -0.18,
-              "z": 0.0
-            }
-          ]
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -606,7 +529,7 @@
           "pose": "stand",
           "expression": "happy",
           "facing": "front",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -617,7 +540,8 @@
           "expression": "neutral",
           "facing": "left",
           "silhouette": 0.98,
-          "scale": 1.0
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [
@@ -647,14 +571,6 @@
       "sfx": [
         "gasp"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.56,
-          "z": 0.4,
-          "scale": 1.05
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -663,24 +579,25 @@
           "pose": "shockJump",
           "expression": "terrified",
           "facing": "right",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
           "x": 0.64,
           "z": 0.4,
-          "pose": "hold",
+          "pose": "holdUmbrella",
           "expression": "happy",
           "facing": "left",
           "silhouette": 0.85,
-          "scale": 1.0
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [
         {
           "at": "LƯNG!!",
           "actor": "onglao",
-          "silhouette": 0.0,
+          "silhouette": 0,
           "pose": "hold",
           "expression": "grin",
           "holding": "wallet"
@@ -704,14 +621,6 @@
       "sfx": [
         "chime"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.52,
-          "z": 0.4,
-          "scale": 1.08
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -720,7 +629,7 @@
           "pose": "receive",
           "expression": "surprised",
           "facing": "right",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -730,8 +639,8 @@
           "expression": "grin",
           "facing": "left",
           "holding": "wallet",
-          "silhouette": 0.0,
-          "scale": 1.0
+          "silhouette": 0,
+          "scale": 1
         }
       ],
       "beats": [
@@ -760,14 +669,6 @@
       "sfx": [
         "sparkle"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.52,
-          "z": 0.4,
-          "scale": 1.08
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -777,7 +678,7 @@
           "expression": "happy",
           "facing": "right",
           "holding": "wallet",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -786,8 +687,9 @@
           "pose": "wave",
           "expression": "laugh",
           "facing": "left",
-          "silhouette": 0.0,
-          "scale": 1.0
+          "silhouette": 0,
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [],
@@ -810,14 +712,6 @@
         "engine",
         "horn"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.52,
-          "z": 0.4,
-          "scale": 1.08
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -827,7 +721,7 @@
           "expression": "grin",
           "facing": "right",
           "holding": "wallet",
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
@@ -836,8 +730,9 @@
           "pose": "point",
           "expression": "happy",
           "facing": "left",
-          "silhouette": 0.0,
-          "scale": 1.0
+          "silhouette": 0,
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [],
@@ -861,15 +756,6 @@
       "sfx": [
         "splash"
       ],
-      "props": [
-        {
-          "type": "umbrella_glow_3d",
-          "x": 0.56,
-          "z": 0.42,
-          "scale": 1.05,
-          "tiltZ": -26
-        }
-      ],
       "actors": [
         {
           "id": "minhanh",
@@ -880,18 +766,19 @@
           "facing": "front",
           "holding": "wallet",
           "rotate": 7,
-          "scale": 1.0
+          "scale": 1
         },
         {
           "id": "onglao",
           "x": 0.62,
           "z": 0.46,
-          "pose": "dodge",
+          "pose": "holdUmbrella",
           "expression": "sweatSmile",
           "facing": "front",
           "rotate": -6,
-          "silhouette": 0.0,
-          "scale": 1.0
+          "silhouette": 0,
+          "scale": 1,
+          "holding": "umbrella"
         }
       ],
       "beats": [

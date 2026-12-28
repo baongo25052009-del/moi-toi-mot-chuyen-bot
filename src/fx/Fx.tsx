@@ -70,50 +70,50 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       if (k >= 1) return null;
       const spread = Math.sin(k * Math.PI * 0.65);
       const ox = focus.x;
-      const oy = Math.min(H * 0.80, focus.y + 160);
-      const fade = k < 0.72 ? 1.0 : Math.max(0, 1 - (k - 0.72) / 0.28);
+      const oy = Math.min(H * 0.88, focus.y + 260);
+      const fade = k < 0.65 ? 0.9 : Math.max(0, 0.9 * (1 - (k - 0.65) / 0.35));
       return svg(
         <g opacity={fade}>
-          {/* Dramatic billowing blue-white bus wave spray */}
-          {Array.from({ length: 20 }).map((_, i) => {
-            const ang = -Math.PI * (0.08 + (i / 19) * 0.88);
-            const spd = 250 + R(i + 5) * 440;
-            const px = ox + Math.cos(ang) * spd * spread * 1.15 - 110 * (1 - k);
-            const py = oy + Math.sin(ang) * spd * spread * 1.2 + 240 * k * k;
-            const rx = 24 + R(i + 29) * 38;
-            const ry = 12 + R(i + 47) * 20;
+          {/* Ground-level wave splash fanning around ankles/shins (never stamps ovals over eyes!) */}
+          {Array.from({ length: 16 }).map((_, i) => {
+            const ang = -Math.PI * (0.06 + (i / 15) * 0.88);
+            const spd = 185 + R(i + 5) * 320;
+            const px = ox + Math.cos(ang) * spd * spread * 1.15 - 90 * (1 - k);
+            const py = oy + Math.sin(ang) * spd * spread * 0.55 + 180 * k * k;
+            const rx = 15 + R(i + 29) * 18;
+            const ry = 6 + R(i + 47) * 8;
             const rot = (ang * 180) / Math.PI + 90;
             return (
               <ellipse
                 key={`w${i}`}
                 cx={px}
                 cy={py}
-                rx={rx * (0.7 + k * 0.5)}
-                ry={ry * (0.7 + k * 0.35)}
+                rx={rx * (0.65 + k * 0.38)}
+                ry={ry * (0.65 + k * 0.25)}
                 transform={`rotate(${rot.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)})`}
-                fill={i % 3 === 0 ? "#eef7ff" : i % 2 === 0 ? "#9ec8f5" : "#6090cc"}
+                fill={i % 3 === 0 ? "#e6f4ff" : i % 2 === 0 ? "#9ec8f5" : "#6090cc"}
                 stroke="#162033"
-                strokeWidth={3.4}
-                opacity={0.94}
+                strokeWidth={2.2}
+                opacity={0.78}
               />
             );
           })}
-          {/* Sharp airborne cel water droplets flying across face */}
-          {Array.from({ length: 34 }).map((_, i) => {
-            const ang = -Math.PI * (0.05 + R(i + 101) * 0.92);
-            const spd = 340 + R(i + 131) * 560;
-            const px = ox + Math.cos(ang) * spd * k * 1.18 + (R(i + 211) - 0.5) * 140 * k;
-            const py = oy + Math.sin(ang) * spd * k * 1.32 + 340 * k * k;
-            const sz = 7 + R(i + 251) * 14;
+          {/* Fine dynamic spray droplets around lower torso/legs */}
+          {Array.from({ length: 24 }).map((_, i) => {
+            const ang = -Math.PI * (0.05 + R(i + 101) * 0.9);
+            const spd = 240 + R(i + 131) * 380;
+            const px = ox + Math.cos(ang) * spd * k * 1.1 + (R(i + 211) - 0.5) * 100 * k;
+            const py = oy + Math.sin(ang) * spd * k * 0.65 + 240 * k * k;
+            const sz = 4.5 + R(i + 251) * 7;
             const rot = (ang * 180) / Math.PI + 90;
             return (
               <path
                 key={`d${i}`}
-                d={`M 0 ${-sz * 1.6} Q ${sz * 0.95} ${sz * 0.2} 0 ${sz * 1.1} Q ${-sz * 0.95} ${sz * 0.2} 0 ${-sz * 1.6} Z`}
+                d={`M 0 ${-sz * 1.6} Q ${sz * 0.8} ${sz * 0.2} 0 ${sz} Q ${-sz * 0.8} ${sz * 0.2} 0 ${-sz * 1.6} Z`}
                 transform={`translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${rot.toFixed(1)})`}
-                fill={i % 2 === 0 ? "#d9eeff" : "#8ab8eb"}
+                fill={i % 2 === 0 ? "#e0f2fe" : "#93c5fd"}
                 stroke="#162033"
-                strokeWidth={2.5}
+                strokeWidth={1.8}
               />
             );
           })}

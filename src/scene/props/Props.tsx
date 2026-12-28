@@ -358,6 +358,56 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     }
+    case "umbrella": {
+      const k = c ?? "#d97b24";
+      return (
+        <g>
+          {/* Continuous inked steel shaft anchored strictly at wrist grip (0,0) up to ferrule tip */}
+          <line x1={0} y1={-376} x2={0} y2={38} stroke={INK} strokeWidth={13} strokeLinecap="round" />
+          <line x1={0} y1={-376} x2={0} y2={38} stroke="#475569" strokeWidth={5.5} strokeLinecap="round" />
+          {/* Wooden J-hook handle curving below grip hand */}
+          <path
+            d="M 0 36 L 0 58 Q 0 82 22 82 Q 44 82 44 58"
+            fill="none"
+            stroke={INK}
+            strokeWidth={17}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 0 36 L 0 58 Q 0 82 22 82 Q 44 82 44 58"
+            fill="none"
+            stroke="#8a522a"
+            strokeWidth={9.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Collared grip ring directly inside the gripping palm */}
+          <rect x={-9} y={-20} width={18} height={38} rx={6} fill="#6b3e1f" stroke={INK} strokeWidth={3.8} />
+          {/* Underside ribs & warm translucent lamp-lit dome interior */}
+          <path
+            d="M -196 -262 Q 0 -308 196 -262 Q 112 -224 0 -224 Q -112 -224 -196 -262 Z"
+            fill="#f5b856"
+            stroke={INK}
+            strokeWidth={4.2}
+            strokeLinejoin="round"
+          />
+          <path d="M 0 -296 L -128 -254 M 0 -296 L -54 -236 M 0 -296 L 54 -236 M 0 -296 L 128 -254" stroke="#7c4218" strokeWidth={3} strokeLinecap="round" opacity={0.65} />
+          {/* Outer scalloped amber canopy */}
+          <path
+            d="M -204 -260 C -192 -352 -96 -368 0 -368 C 96 -368 192 -352 204 -260 Q 152 -284 102 -260 Q 51 -284 0 -260 Q -51 -284 -102 -260 Q -152 -284 -204 -260 Z"
+            {...s(k, 5)}
+          />
+          {/* Painted canopy rib seams & cel highlight */}
+          <path d="M 0 -368 C -64 -356 -104 -322 -102 -260" fill="none" stroke={INK} strokeWidth={3.5} opacity={0.6} />
+          <path d="M 0 -368 C 64 -356 104 -322 102 -260" fill="none" stroke={INK} strokeWidth={3.5} opacity={0.6} />
+          <path d="M -134 -316 C -112 -342 -76 -352 -42 -354" fill="none" stroke="#ffe1a6" strokeWidth={9} strokeLinecap="round" opacity={0.55} />
+          {/* Top brass ferrule cap */}
+          <path d="M -10 -368 L 0 -400 L 10 -368 Z" {...s("#334155", 3.5)} />
+          <circle cx={0} cy={-402} r={5} fill="#fbbf24" stroke={INK} strokeWidth={2.5} />
+        </g>
+      );
+    }
     case "bag":
     case "moneybag": {
       const k = c ?? (type === "moneybag" ? "#c9a46a" : "#b07a4a");
@@ -419,14 +469,22 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
           <circle cx={0} cy={-56} r={10} fill={INK} /><rect x={-4} y={-56} width={8} height={26} fill={INK} />
         </g>
       );
-    case "book":
+    case "book": {
+      const k = c ?? "#8c2d23";
       return (
         <g>
-          <rect x={-60} y={-24} width={120} height={24} rx={3} {...s("#f4f0e4")} />
-          <rect x={-64} y={-34} width={128} height={14} rx={3} {...s(c ?? "#2a6fd6")} />
-          <Label x={0} y={-12} text={o.label} size={14} w={110} />
+          {/* Illustrated hardcover contract/ledger book with page block, spine & red wax seal */}
+          <rect x={-52} y={-78} width={104} height={74} rx={6} {...s(k, 4.2)} />
+          <rect x={-48} y={-14} width={96} height={12} rx={2} fill="#f7f1e1" stroke={INK} strokeWidth={3} />
+          <rect x={-52} y={-78} width={16} height={74} rx={4} fill={shade(k, -0.22)} stroke={INK} strokeWidth={3.8} />
+          {/* Cream title plate & red official seal stamp */}
+          <rect x={-26} y={-66} width={66} height={24} rx={3} fill="#fff7e2" stroke={INK} strokeWidth={2.5} />
+          <circle cx={24} cy={-29} r={9} fill="#dc2626" stroke={INK} strokeWidth={2.4} />
+          <path d="M -22 -29 L 8 -29 M -22 -21 L 4 -21" stroke="#f7e8c4" strokeWidth={2.6} strokeLinecap="round" opacity={0.85} />
+          <Label x={7} y={-54} text={o.label} size={13} w={58} color="#2c1810" />
         </g>
       );
+    }
     case "paper":
     case "letter": {
       // E27 v4: phase "ticks" / "pileup" draws a telegraph tape — discrete
@@ -2901,7 +2959,7 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   phone: { s: 0.55, dy: 40 }, card: { s: 0.6, dy: 50 }, prizecard: { s: 0.3, dy: 10 }, cash: { s: 0.8, dy: 30 }, balltray: { s: 0.7, dy: 50 }, photo: { s: 0.6, dy: 50 }, playcard: { s: 0.6, dy: 50 }, ticket: { s: 0.6, dy: 50 },   sheet_b06: { s: 0.6, dy: 50 }, paper: { s: 0.55, dy: 60 }, // F04 v2 (QC v1 S11/S14): prizecard was 0.6/50 — the card rendered ~180px, ~90% of a head, floating off the hand; 0.3/10 makes it ~90px, palm-sized, sitting AT the hand
   letter: { s: 0.44, dy: 58, dx: 22 }, coin: { s: 0.6, dy: 20 }, money: { s: 0.8, dy: 30 }, cup: { s: 0.6, dy: 30 },
   mug: { s: 0.6, dy: 30 }, hammer: { s: 0.75, dy: 90 }, wrench: { s: 0.7, dy: 80 }, stopwatch: { s: 0.5, dy: 40 },
-  magnifier: { s: 0.42, dy: 45 }, telescope: { s: 0.65, dy: 70 }, book: { s: 0.9, dy: 10 }, key: { s: 0.6, dy: 20 }, bottle: { s: 0.55, dy: 50 },
+  magnifier: { s: 0.42, dy: 45 }, telescope: { s: 0.65, dy: 70 }, book: { s: 0.62, dy: 28, dx: 6 }, key: { s: 0.6, dy: 20 }, bottle: { s: 0.55, dy: 50 },
   potion: { s: 0.5, dy: 50 }, flask: { s: 0.5, dy: 50 }, gun: { s: 0.7, dy: 30 }, machinegun: { s: 0.5, dy: 40 }, sword: { s: 0.7, dy: 50 },
   microphone: { s: 0.6, dy: 70 }, megaphone: { s: 0.7, dy: 10 }, box: { s: 0.7, dy: 50 }, crate: { s: 0.7, dy: 50 }, meatbox: { s: 0.34, dy: 100 }, // B04 R2 (stills R1): 0.55/40 rendered ~371px wide and covered the owner's face — 0.34 ≈ 1 head-width, dy 100 drops the rim below the chin
   phobowl: { s: 0.35, dy: 70 }, // B04 R2: held bowl was a giant trough hiding the owner's torso — 0.35 ≈ 1 head-width, dy 70 keeps it at chest height
@@ -2922,7 +2980,8 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   knockpole: { s: 0.85, dy: 120 }, shovel: { s: 0.7, dy: 160 },
   rauxanh: { s: 0.5, dy: 40 }, candientu: { s: 0.7, dy: 30 },
   moneybill: { s: 0.72, dy: 50 }, walkietalkie: { s: 0.58, dy: 70 }, warningnote: { s: 0.62, dy: 68 }, flashlight_prop: { s: 0.7, dy: 48, dx: 24 },
-  wallet: { s: 0.44, dy: 42, dx: 12 },
+  wallet: { s: 0.36, dy: 28, dx: 6 },
+  umbrella: { s: 0.68, dy: 0, dx: 0 },
 };
 export { mix };
 

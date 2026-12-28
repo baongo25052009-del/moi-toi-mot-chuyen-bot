@@ -249,6 +249,32 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
       : "v51 subtitle/truthfulness/framing/skill-pack incomplete",
   );
 
+  // Layer 11: Anti-Floating Prop Guard (forbids detached 3D world umbrellas like umbrella_glow_3d whose shaft hovers at y=1.04m!)
+  const floatingPropHits: string[] = [];
+  if (storyRelOrAbs) {
+    const absStory = path.isAbsolute(storyRelOrAbs) ? storyRelOrAbs : path.join(REPO_ROOT, storyRelOrAbs);
+    const storyData = StorySchema.parse(JSON.parse(fs.readFileSync(absStory, "utf8")));
+    storyData.shots.forEach((sh, idx) => {
+      for (const pr of sh.props ?? []) {
+        if (pr.type === "umbrella_glow_3d") {
+          floatingPropHits.push(`S${idx}:umbrella_glow_3d (use handheld holding: "umbrella"!)`);
+        }
+      }
+    });
+  }
+  const propsSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "scene", "props", "Props.tsx"), "utf8");
+  const hasHandheldUmbrella = propsSrc.includes('case "umbrella":') && propsSrc.includes("umbrella: { s:");
+  push(
+    11,
+    "rig.no_floating_umbrella",
+    floatingPropHits.length === 0 && hasHandheldUmbrella,
+    floatingPropHits.length
+      ? `FLOATING PROP BLOCKED: ${floatingPropHits.join(", ")}`
+      : hasHandheldUmbrella
+        ? "Handheld wrist-locked umbrella active; 0 detached floating umbrellas"
+        : "Missing handheld case 'umbrella' in Props.tsx",
+  );
+
   const passedCount = checks.filter((c) => c.pass).length;
   return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
 }
@@ -261,12 +287,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   if (jsonMode) {
     console.log(JSON.stringify(rep, null, 2));
   } else {
-    console.log(`\n🛡️ 10-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    console.log(`\n🛡️ 11-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
     for (const c of rep.checks) {
       const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
       console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
     }
-    console.log(rep.passed ? "✅ ALL 10 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+    console.log(rep.passed ? "✅ ALL 11 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
   }
   process.exit(rep.passed ? 0 : 2);
 }

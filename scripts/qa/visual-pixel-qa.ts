@@ -49,7 +49,7 @@ export type VisualQaReport = {
   vision?: VisionReview;
 };
 
-function runPixelAudit(mp4Path: string): VisualQaReport["metrics"] {
+function runPixelAudit(mp4Path: string, cinemaMode = false): VisualQaReport["metrics"] {
   const pyCode = `
 import json, os, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -57,6 +57,7 @@ from PIL import Image
 
 mp4 = sys.argv[1]
 ffmpeg = sys.argv[2]
+cinema_mode = sys.argv[3] == "1"
 tmp = tempfile.mkdtemp(prefix="vqa_")
 try:
     subprocess.run(
@@ -104,11 +105,22 @@ try:
         prev_arr = arr
 
         if idx >= max(0, len(files) - 3):
-            # v51 fix: match active golden-yellow (#ffe033) or horror-crimson (#ff4d5a) caption phrase (never counts white rockets/concrete!)
-            cap_zone = arr[int(h * 0.58):int(h * 0.80), int(w * 0.08):int(w * 0.92), :]
+            # Support both classic karaoke yellow/crimson AND cinemaMode crisp white outlined subtitles
+            cap_zone = arr[int(h * 0.58):int(h * 0.88), int(w * 0.08):int(w * 0.92), :]
             yellow_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] > 170) & (cap_zone[:, :, 2] < 130)
             red_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] < 110) & (cap_zone[:, :, 2] < 120)
-            last_caption_ratios.append(float((yellow_text | red_text).mean()))
+            color_ratio = float((yellow_text | red_text).mean())
+            if cinema_mode:
+                # Outlined white dialogue letters: bright neutral white adjacent to near-black ink stroke
+                white = (cap_zone[:, :, 0] > 232) & (cap_zone[:, :, 1] > 232) & (cap_zone[:, :, 2] > 232)
+                dark = (cap_zone[:, :, 0] < 48) & (cap_zone[:, :, 1] < 44) & (cap_zone[:, :, 2] < 54)
+                dark_dil = np.zeros_like(dark)
+                for dy, dx in ((-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,2),(-2,2),(2,-2)):
+                    dark_dil[max(0,dy):white.shape[0]+min(0,dy), max(0,dx):white.shape[1]+min(0,dx)] |= dark[max(0,-dy):white.shape[0]-max(0,dy), max(0,-dx):white.shape[1]-max(0,dx)]
+                white_outlined_ratio = float((white & dark_dil).mean())
+                last_caption_ratios.append(max(color_ratio, white_outlined_ratio))
+            else:
+                last_caption_ratios.append(color_ratio)
 
     print(json.dumps({
         "sampledFrames": len(files),
@@ -122,7 +134,7 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 `;
-  const out = execFileSync("python3", ["-c", pyCode, mp4Path, ffmpegPath()], {
+  const out = execFileSync("python3", ["-c", pyCode, mp4Path, ffmpegPath(), cinemaMode ? "1" : "0"], {
     encoding: "utf8",
     timeout: 120_000,
   }).trim();
@@ -248,7 +260,17 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
   const absMp4 = path.resolve(mp4Path);
   const outDir = path.dirname(absMp4);
   const slug = path.basename(absMp4).replace(/-candidate\.mp4$|\.mp4$/i, "");
-  const metrics = runPixelAudit(absMp4);
+  const timelinePath = path.join(outDir, "timeline.json");
+  let cinemaMode = false;
+  if (fs.existsSync(timelinePath)) {
+    try {
+      const tlMeta = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as { cinemaMode?: boolean; cleanMode?: boolean };
+      cinemaMode = Boolean(tlMeta.cinemaMode);
+    } catch {
+      // ignore malformed timeline
+    }
+  }
+  const metrics = runPixelAudit(absMp4, cinemaMode);
 
   const checks: VisualCheck[] = [
     {
@@ -276,8 +298,8 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
       id: "visual.final_caption_visible",
       severity: "S2",
       pass: metrics.finalCaptionPixelsRatio >= 0.0025,
-      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% yellow caption text in final 1.5s`,
-      target: ">= 0.25% yellow caption glyph area in final 1.5s",
+      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% ${cinemaMode ? "white/color" : "yellow"} caption text in final 1.5s`,
+      target: `>= 0.25% ${cinemaMode ? "outlined white or karaoke" : "yellow"} caption glyph area in final 1.5s`,
     },
     {
       id: "visual.sharpness_floor",
@@ -288,7 +310,6 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
     },
   ];
 
-  const timelinePath = path.join(outDir, "timeline.json");
   if (fs.existsSync(timelinePath)) {
     try {
       const tl = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as {

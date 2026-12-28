@@ -176,5 +176,5 @@ test("v48 Video.tsx renders seriesTag badge and subscribe pill + uploader sets c
 
   const shield = runAntiFlawShield();
   assert.equal(shield.passed, true, `Anti-flaw shield failed: ${JSON.stringify(shield.checks.filter((c) => !c.pass))}`);
-  assert.equal(shield.totalCount, 13, "Expected 13 checks across 10 shield layers");
+  assert.equal(shield.totalCount, 14, "Expected 14 checks across 11 shield layers");
 });
