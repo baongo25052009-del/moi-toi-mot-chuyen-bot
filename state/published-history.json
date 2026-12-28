@@ -197,6 +197,23 @@
       "commentPosted": true,
       "createdAt": "2026-12-24T17:34:44.499Z",
       "commentId": "UgxVh34QwZxOjUTkHEB4AaABAg"
+    },
+    {
+      "id": "auto-2026-12-28-1798418667927",
+      "slug": "b-c-nh-tr-ng-xanh-n-gi-u-chi-ti-t-k-l-n-o-shorts",
+      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào? #shorts",
+      "genre": "science_mystery",
+      "source": "gemini-free",
+      "storyPath": "stories/auto-2026-12-28-b-c-nh-tr-ng-xanh-n-gi-u-chi-ti-.json",
+      "locations": [
+        "open_world_spaceport"
+      ],
+      "videoId": "nE2Zyo83Xvw",
+      "scheduledAtUTC": "2026-12-28T04:15:00Z",
+      "scheduledAtVN": "2026-12-28T11:15:00+07:00",
+      "pendingComment": "Nhìn kĩ bức ảnh xem bạn có phát hiện ra điểm bất thường nào không? 🌕✨",
+      "commentPosted": false,
+      "createdAt": "2026-12-28T00:44:27.927Z"
     }
   ]
 }

@@ -15,6 +15,14 @@
       "ok": true,
       "summary": "0 actions (changed=false)",
       "actions": []
+    },
+    {
+      "timestamp": "2026-12-27T23:44:33.520Z",
+      "kind": "assets",
+      "target": "locations/_objects.json",
+      "ok": true,
+      "summary": "0 actions (changed=false)",
+      "actions": []
     }
   ]
 }

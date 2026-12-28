@@ -1,7 +1,11 @@
 {
-  "updatedAt": "2026-12-27T14:41:24.627Z",
-  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 2 TrendsVN)",
+  "updatedAt": "2026-12-28T00:44:28.368Z",
+  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
+    "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
+    "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
+    "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",
+    "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
     "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
     "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
     "Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi.",
@@ -11,45 +15,45 @@
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Chuyện Gì Xảy Ra Nếu Mọi Giọt Nước Mắt Đều Hóa Thành Kim Cươ",
-      "hook": "Khóc xong một trận, anh hoảng hốt thấy nhà đầy kim cương!",
-      "twist": "Khi mọi người thi nhau khóc để làm giàu, thế giới cạn nước mắt và kim cương mất giá trị hoàn toàn.",
-      "suggestedSetting": "Căn phòng khách ngập lấp lánh ánh kim cương dưới bóng đèn vàng"
-    },
-    {
-      "genre": "scifi",
-      "title": "Bức Ảnh 58 Năm Trước Chứa Một Chi Tiết Không Thể Tồn Tại",
-      "hook": "Phóng viên phóng to bức ảnh cũ và phát hiện một bóng người lạ.",
-      "twist": "Đó chính là hình ảnh phản chiếu của chính anh ta xuyên không từ tương lai về.",
-      "suggestedSetting": "Phòng làm việc tối tăm ngập tràn màn hình máy tính thập niên cũ"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Mẹo Thoát Khỏi Căn Phòng Bằng Cách Đếm Ngược Từng Con Kiến",
-      "hook": "Bị nhốt trong kho tối, anh ta nhìn chằm chằm vào bầy kiến.",
-      "twist": "Hành vi đếm kiến vô tình làm thay đổi nhịp tim, mở khóa cửa từ bằng cảm biến sinh trắc học.",
-      "suggestedSetting": "Nhà kho gỗ cũ kỹ với ánh sáng hắt qua khe cửa sổ bụi bặm"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bí Mật Về Tấm Khiên Chịu Nhiệt 1.000 Độ C Dưới Lòng Đất",
-      "hook": "Lò luyện kim bùng cháy, thứ vật liệu lạ lùng này không hề xém cạnh.",
-      "twist": "Đó không phải kim loại, mà là hợp chất bọt khí cổ xưa từng dùng trong kiến trúc lăng mộ.",
-      "suggestedSetting": "Xưởng cơ khí ngầm với những tia lửa hàn bắn tung tóe"
+      "title": "Sẽ Ra Sao Nếu Nước Sôi Hóa Băng Ngay Khi Chạm Đất?",
+      "hook": "Đổ ly nước sôi ra giữa trời, nó thành băng trước khi rơi?",
+      "twist": "Nhiệt độ quá thấp khiến phân tử nước đóng băng ngược chiều trọng lực và đông cứng chính chiếc cốc.",
+      "suggestedSetting": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C"
     },
     {
       "genre": "history_weird",
-      "title": "Lý Do Bất Ngờ Khiến Tướng Quân Phải Rải Muối Lên Cả Vùng Đất",
-      "hook": "Đội quân dừng lại bên cánh đồng và bắt đầu đổ hàng tấn muối.",
-      "twist": "Họ không làm đất cằn cỗi để trị kẻ thù, mà để hút sạch mạch nước ngầm làm sập hầm ngầm đối phương.",
-      "suggestedSetting": "Cánh đồng hoang vu dưới bầu trời xám xịt thời chiến tranh cổ đại"
+      "title": "Cách Một Chiếc Xe Kéo Đẩy Dừng Cả Đoàn Quân Sắt Cổ Đại?",
+      "hook": "Chỉ một chiếc xe đẩy thô sơ lại chặn đứng cả một đạo quân?",
+      "twist": "Họ chất đầy gương phản xạ ánh sáng để làm lóa mắt toàn bộ đội hình đối phương trong tích tắc.",
+      "suggestedSetting": "Con đường hẻm núi đá thời cổ đại với giáp sắt và khiên đồng"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bức Ảnh Apollo 8 Ẩn Giấu Chi Tiết Đã Bị Bỏ Quên 58 Năm?",
+      "hook": "Nhìn kỹ bức ảnh Mặt Trăng này, bạn thấy điểm kỳ lạ nào?",
+      "twist": "Kết hợp giữa lịch sử vũ trụ và công nghệ AI giúp kích thích mạnh trí tò mò của người xem.",
+      "suggestedSetting": "Phòng phân tích dữ liệu không gian tối om với màn hình xanh chớp nháy"
     },
     {
       "genre": "rule_bent",
-      "title": "Sẽ Ra Sao Nếu Mỗi Bước Chân Đều Phát Ra Âm Thanh Kèn Harmoni",
-      "hook": "Vừa bước ra phố, mỗi cú đặt chân của anh ta lại vang lên một nốt nhạc.",
-      "twist": "Cả thành phố biến thành một bản giao hưởng khổng lồ khiến kẻ trộm không thể trốn chạy.",
-      "suggestedSetting": "Con phố lát đá dài về đêm với đèn đường lung linh"
+      "title": "Chuyện Gì Xảy Ra Khi Cầm Khối 'Khói Đóng Băng' 1000 Độ C?",
+      "hook": "Vật liệu nhẹ hơn không khí nhưng chịu được nhiệt lửa hàn?",
+      "twist": "Nó cách nhiệt hoàn hảo đến mức đặt ngọn lửa dưới tay bạn nhưng không hề cảm thấy ấm.",
+      "suggestedSetting": "Phòng thí nghiệm vật liệu siêu nhẹ với ngọn lửa khò màu xanh"
+    },
+    {
+      "genre": "scifi",
+      "title": "Chuyện Gì Xảy Ra Nếu Kính Hiển Vi Phóng To Gấp Nghìn Lần Mặt",
+      "hook": "Tia sáng này mạnh đến mức xuyên thủng cả thời gian?",
+      "twist": "Nó làm lộ ra những cấu trúc hạ nguyên tử đang dao động như những cánh cửa không gian.",
+      "suggestedSetting": "Phòng thí nghiệm siêu tối với chùm tia X sáng rực xuyên qua màn đêm"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Mẹo Giấu Đồ Vật Độc Lạ Trong Lõi Quả Toàn Mắt Sần Sùi",
+      "hook": "Lão nông giấu tài sản quý vào trong loại quả kỳ lạ này?",
+      "twist": "Vỏ quả cứng và chi chít mắt gai bảo vệ an toàn tuyệt đối mọi thứ bên trong khỏi máy quét.",
+      "suggestedSetting": "Khu vườn đồi núi Tây Bắc dốc đứng với giàn quả lạ trĩu quả"
     }
   ],
   "evolvedLocations": [

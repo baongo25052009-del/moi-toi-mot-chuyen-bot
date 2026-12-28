@@ -1,17 +1,17 @@
 {
   "version": "v38",
-  "updatedAt": "2026-12-27T11:50:00Z",
+  "updatedAt": "2026-12-28T00:44:28.368Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
     "fps": 60,
-    "bitrateMbpsMin1080p30": 4.0,
-    "bitrateMbpsMin1080p60": 6.0,
-    "laplacianSharpnessMin": 120.0,
-    "lufs": -14.0,
-    "truePeakMax": -2.0,
-    "lraMin": 4.0,
-    "lraMax": 12.0,
+    "bitrateMbpsMin1080p30": 4,
+    "bitrateMbpsMin1080p60": 6,
+    "laplacianSharpnessMin": 120,
+    "lufs": -14,
+    "truePeakMax": -2,
+    "lraMin": 4,
+    "lraMax": 12,
     "motion1sP10": 5.27,
     "motion1sMedian": 12.23,
     "lumaL50Min": 52,
@@ -64,7 +64,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "lufs": -14.0,
+      "lufs": -14,
       "truePeak": -2.2,
       "lra": 5.7,
       "fullGatePassed": 22,
@@ -101,6 +101,20 @@
         "ASR false-positive loanwords (vali/vò ly/volle)",
         "Crowd3D 144x224 -> 216x336 sharper sprite sheet"
       ]
+    },
+    {
+      "version": "v38",
+      "date": "2026-12-28",
+      "slug": "b-c-nh-tr-ng-xanh-n-gi-u-chi-ti-t-k-l-n-o-shorts",
+      "lufs": -14,
+      "truePeak": -2.3,
+      "lra": 5.3,
+      "softFrames": 0,
+      "colorfulness": 54.6,
+      "flowMedian": 2.09,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ]
 }

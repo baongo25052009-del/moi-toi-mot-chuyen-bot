@@ -1,0 +1,689 @@
+{
+  "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "seriesTag": "Bí Ẩn Khoa Học",
+  "characterStyle": "bean2d",
+  "cast": {
+    "astronomer": {
+      "name": "Nhà thiên văn",
+      "color": "#1e3a8a",
+      "outfit": "labcoat",
+      "hair": "spiky",
+      "hairColor": "#374151",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "round",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#f59e0b"
+    },
+    "curiousGuy": {
+      "name": "Anh bạn tò mò",
+      "color": "#b91c1c",
+      "outfit": "hoodie",
+      "hair": "curly",
+      "hairColor": "#1f2937",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#fbbf24"
+    }
+  },
+  "shots": [
+    {
+      "say": "Nhìn kĩ bức ảnh mặt trăng năm xưa này xem, bạn có thấy điều gì bất thường không?",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.5,
+          "z": 0.45,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "moon_photo",
+          "type": "monitor_wall_3d",
+          "x": 0.72,
+          "z": 0.35,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "vast",
+      "focus": "astronomer",
+      "camera": "pushIn",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "kĩ",
+          "actor": "astronomer",
+          "pose": "pointUp",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Anh bạn tò mò liền phóng to góc trái và phát hiện một vật thể lạ hình trụ đứng im lìm!",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "curiousGuy",
+          "x": 0.38,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "mag_glass",
+          "type": "magnifier",
+          "x": 0.62,
+          "z": 0.48,
+          "scale": 0.8,
+          "rotate": 0,
+          "label": "VẬT THỂ LẠ",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "curiousGuy",
+      "camera": "tracking",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "phóng",
+          "actor": "curiousGuy",
+          "pose": "inspect",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "curiousGuy",
+          "action": "pickUp",
+          "target": "mag_glass",
+          "hand": "right",
+          "at": "phóng",
+          "contactAt": "trái",
+          "endAt": "lạ",
+          "sfx": "click"
+        }
+      ]
+    },
+    {
+      "say": "Nhiều người lập tức cho rằng đó là dấu vết của một nền văn minh ngoài hành tinh cổ đại.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.6,
+          "z": 0.5,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "book_ref",
+          "type": "book",
+          "x": 0.4,
+          "z": 0.48,
+          "scale": 0.9,
+          "rotate": 0,
+          "label": "TÀI LIỆU",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "astronomer",
+      "camera": "arcLeft",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "speedlines"
+      ],
+      "beats": [
+        {
+          "at": "ngoài",
+          "actor": "astronomer",
+          "pose": "shakeHead",
+          "expression": "scheming"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng nhà thiên văn học bật cười vang và khẳng định sự thật hoàn toàn khác biệt.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "talk",
+          "expression": "grin",
+          "facing": "front",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "astronomer",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "cười",
+          "actor": "astronomer",
+          "pose": "laughBelly",
+          "expression": "laugh"
+        }
+      ],
+      "sfx": [
+        "laugh"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Đó không phải phi thuyền hay căn cứ bí mật nào cả, mà là một lỗi quang học kinh điển.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "curiousGuy",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "surprised",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "curiousGuy",
+      "camera": "pullOut",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "kinh",
+          "actor": "curiousGuy",
+          "pose": "slapForehead",
+          "expression": "sweatSmile"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "whipLeft",
+      "events": []
+    },
+    {
+      "say": "Khi máy ảnh chụp không gian sâu, những hạt bụi nhỏ xíu bám trên thấu kính bị phóng đại.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "pointBook",
+          "expression": "genius",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "camera_lens",
+          "type": "camera_tripod",
+          "x": 0.7,
+          "z": 0.48,
+          "scale": 0.9,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "astronomer",
+      "camera": "panRight",
+      "camAngle": "high",
+      "lens": "wide",
+      "fx": [
+        "dust"
+      ],
+      "beats": [
+        {
+          "at": "bụi",
+          "actor": "astronomer",
+          "pose": "pointDown",
+          "expression": "happy"
+        },
+        {
+          "at": "sâu",
+          "actor": "astronomer",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "bám",
+          "actor": "astronomer",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "astronomer",
+          "action": "pressButton",
+          "target": "camera_lens",
+          "hand": "right",
+          "at": "khi",
+          "contactAt": "bụi",
+          "endAt": "đại",
+          "sfx": "click"
+        }
+      ]
+    },
+    {
+      "say": "Ánh sáng mặt trời chiếu xiên qua tạo thành cái bóng dài hệt như một công trình khổng lồ.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "curiousGuy",
+          "x": 0.55,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "shocked",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "curiousGuy",
+      "camera": "arcRight",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "fx": [
+        "godrays"
+      ],
+      "beats": [
+        {
+          "at": "bóng",
+          "actor": "curiousGuy",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        }
+      ],
+      "sfx": [
+        "rumble"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Công nghệ AI hiện đại đã quét lại tấm ảnh và xác nhận đó chỉ là một hạt bụi cách kính vài milimét.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "type",
+          "expression": "smug",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "laptop_ai",
+          "type": "laptop",
+          "x": 0.72,
+          "z": 0.45,
+          "scale": 0.85,
+          "rotate": 0,
+          "label": "AI QUÉT",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "astronomer",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "quét",
+          "actor": "astronomer",
+          "pose": "nod",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "matchCut",
+      "events": [
+        {
+          "actor": "astronomer",
+          "action": "pressButton",
+          "target": "laptop_ai",
+          "hand": "right",
+          "at": "hiện",
+          "contactAt": "quét",
+          "endAt": "nhận",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "say": "Thậm chí các nhà khoa học còn tìm thấy thêm ba vết bụi tương tự trong các cuộn phim cũ.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "curiousGuy",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "read",
+          "expression": "surprised",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "doc_stack",
+          "type": "book_stack_3d",
+          "x": 0.65,
+          "z": 0.48,
+          "scale": 0.8,
+          "rotate": 0,
+          "label": "HỒ SƠ CŨ",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "curiousGuy",
+      "camera": "panLeft",
+      "camAngle": "high",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "tìm",
+          "actor": "curiousGuy",
+          "pose": "inspect",
+          "expression": "surprised"
+        },
+        {
+          "at": "tương",
+          "actor": "curiousGuy",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "rustle"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Trò đùa của ánh sáng vũ trụ đôi khi khiến cả thế giới phải tò mò suốt nửa thế kỷ.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "sunset_crimson",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "astronomer",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "point",
+          "expression": "happy",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "astronomer",
+      "camera": "arcLeft",
+      "camAngle": "low",
+      "lens": "standard",
+      "fx": [
+        "bokeh"
+      ],
+      "beats": [
+        {
+          "at": "thế",
+          "actor": "astronomer",
+          "expression": "smug"
+        },
+        {
+          "at": "đôi",
+          "actor": "astronomer",
+          "pose": "point",
+          "expression": "surprised"
+        },
+        {
+          "at": "phải",
+          "actor": "astronomer",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Thế mới biết vũ trụ rộng lớn luôn chứa đựng vô số điều kì thú chờ ta khám phá.",
+      "bg": "void",
+      "location": "open_world_spaceport",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "curiousGuy",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "grin",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "curiousGuy",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "ultraWide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "khám",
+          "actor": "curiousGuy",
+          "pose": "cheer",
+          "expression": "happy"
+        },
+        {
+          "at": "lớn",
+          "actor": "curiousGuy",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "điều",
+          "actor": "curiousGuy",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}
