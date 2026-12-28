@@ -152,6 +152,15 @@
       "artifact": "state/agent-training-memory.json",
       "summary": "Tự huấn luyện não bộ: +0 quy tắc kỹ thuật, 0 lượt QA, cập nhật dữ liệu khán giả=true",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-28T10:00:02.642Z",
+      "mode": "trends",
+      "provider": "gemini-free:gemini-3.5-flash-lite",
+      "kind": "research",
+      "artifact": "state/trending-topics.json",
+      "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 6 xu hướng VN -> 6 ý tưởng điểm cao",
+      "verified": true
     }
   ]
 }

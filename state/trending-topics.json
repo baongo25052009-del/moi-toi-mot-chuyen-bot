@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-27T23:44:32.823Z",
-  "sourceProvider": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-28T10:00:02.641Z",
+  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 8,
+    "vnTrends": 6,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -13,8 +13,9 @@
   "winningPatterns": [
     "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
     "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (3/10 video nhiều view nhất)",
-    "Mở câu hỏi tò mò (Tại sao?) (2/10 video nhiều view nhất)",
-    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)"
+    "Mở câu hỏi tò mò (Tại sao?) (1/10 video nhiều view nhất)",
+    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)",
+    "Giả tưởng quy luật ngược (Sẽ ra sao nếu) (1/10 video nhiều view nhất)"
   ],
   "hotShorts": [
     {
@@ -34,64 +35,64 @@
     {
       "channel": "Ricks Clips",
       "title": "How Mine Salting Worked",
-      "views": 9000000,
-      "viewsText": "9 triệu lượt xem",
+      "views": 9100000,
+      "viewsText": "9,1 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Ricks Clips",
-      "title": "Why Drivers Started Filming The Road",
-      "views": 7400000,
-      "viewsText": "7,4 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
-    },
-    {
-      "channel": "Ricks Clips",
       "title": "Why These Men Can't Go Outside For a Month",
-      "views": 7100000,
-      "viewsText": "7,1 triệu lượt xem",
+      "views": 7700000,
+      "viewsText": "7,7 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Zack D. Films",
       "title": "Her Nose Ring Got Stuck In A Chair 😨",
-      "views": 3400000,
-      "viewsText": "3,4 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "He Lost His Wedding Ring Cutting A Christmas Tree 😨",
-      "views": 3200000,
-      "viewsText": "3,2 triệu lượt xem",
+      "views": 3600000,
+      "viewsText": "3,6 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "He Pushed Ice Until It Melted 🤨",
-      "views": 3000000,
-      "viewsText": "3 triệu lượt xem",
+      "views": 3300000,
+      "viewsText": "3,3 triệu lượt xem",
       "patternNote": "Thử thách / Giới hạn cực đoan"
     },
     {
       "channel": "Zack D. Films",
+      "title": "He Lost His Wedding Ring Cutting A Christmas Tree 😨",
+      "views": 3300000,
+      "viewsText": "3,3 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "How American Soldiers Tricked The British 😏",
-      "views": 2900000,
-      "viewsText": "2,9 triệu lượt xem",
+      "views": 3100000,
+      "viewsText": "3,1 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Spike Effect",
-      "views": 2700000,
-      "viewsText": "2,7 triệu lượt xem",
+      "views": 2800000,
+      "viewsText": "2,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
+      "title": "What If Every Dead Person Came Back? 😱",
+      "views": 2400000,
+      "viewsText": "2,4 triệu lượt xem",
+      "patternNote": "Giả tưởng quy luật ngược (Sẽ ra sao nếu)"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "Why Bug Zappers Could Make You Sick 😨",
-      "views": 2200000,
-      "viewsText": "2,2 triệu lượt xem",
+      "views": 2300000,
+      "viewsText": "2,3 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
@@ -103,16 +104,16 @@
     },
     {
       "channel": "Zack D. Films",
-      "title": "The Secret Card 😨 (fiction)",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+      "title": "The Thief Who Reported A Theft 😬",
+      "views": 2100000,
+      "viewsText": "2,1 triệu lượt xem",
+      "patternNote": "Cú lừa / Mánh khóe lật ngược tình thế"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Her Placenta Saved A Woman’s Sight 😮",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
+      "title": "The Secret Card 😨 (fiction)",
+      "views": 1800000,
+      "viewsText": "1,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     }
   ],
@@ -120,7 +121,13 @@
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "5,3 triệu lượt xem",
+      "meta": "5,6 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
+      "meta": "38K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -132,13 +139,13 @@
     {
       "source": "yt_popular_vn",
       "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
-      "meta": "2,5 triệu lượt xem",
+      "meta": "2,8 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,1 triệu lượt xem",
+      "meta": "1,2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -148,14 +155,8 @@
       "genreHint": "whatif"
     },
     {
-      "source": "yt_popular_vn",
-      "title": "CẢ HỘI CHỢ XÚC ĐỘNG KHI NGHE BÀ LÃO ĂN XIN HÁT CA KHÚC NÀY - NỖI ĐAU NGƯỜI SA CƠ - MỸ NHUNG AI",
-      "meta": "5,7 triệu lượt xem",
-      "genreHint": "whatif"
-    },
-    {
       "source": "sci_vn",
-      "title": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
+      "title": "Đường đưa nữ sinh Bách khoa đến các hội nghị AI top đầu thế giới",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
@@ -173,7 +174,13 @@
     },
     {
       "source": "sci_vn",
-      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "title": "Ba mẫu xe châu Á nhận 0 sao trong thử nghiệm an toàn",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
@@ -185,44 +192,38 @@
     },
     {
       "source": "sci_vn",
-      "title": "Cô gái Việt kể cuộc sống nơi -35 độ C: Mặc 7 áo, nước sôi hóa băng vài giây",
+      "title": "Trung Quốc yêu cầu ôtô phải có nút bấm vật lý cho chức năng quan trọng",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
-      "title": "Lương IT Việt giảm ở cấp quản lý, tăng với người nhiều kinh nghiệm",
+      "title": "Bi kịch của những người mất nhà, mất cả sinh mạng khi bị lừa đầu tư",
       "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Bỏ cây ngô, sắn, vay ngân hàng 2 tỉ đồng để trồng loại quả toàn mắt, lão nông ở Sơn La bỏ túi tiền tỉ/năm",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
+      "genreHint": "clever_trick"
     },
     {
       "source": "trends_vn",
-      "title": "thời tiết hải phòng",
-      "meta": "200+ lượt tìm",
+      "title": "xổ số miền nam ngày 28 tháng 12",
+      "meta": "50000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "lịch nghỉ tết dương lịch 2027",
-      "meta": "100+ lượt tìm",
-      "genreHint": "history_weird"
-    },
-    {
-      "source": "trends_vn",
-      "title": "thời tiết huế",
+      "title": "sydney fc",
       "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "thời tiết hôm nay",
-      "meta": "10000+ lượt tìm",
+      "title": "báo thanh niên",
+      "meta": "100+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "trục xuất",
+      "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -246,6 +247,13 @@
       "title": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
       "genre": "rule_bent",
       "views": 1265,
+      "likes": 11
+    },
+    {
+      "videoId": "nE2Zyo83Xvw",
+      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
+      "genre": "science_mystery",
+      "views": 1263,
       "likes": 11
     },
     {
@@ -275,75 +283,68 @@
       "genre": "clever_trick",
       "views": 1165,
       "likes": 9
-    },
-    {
-      "videoId": "eExralZmCAU",
-      "title": "IQ 1000 Đấu EQ 1000: Ai Mới Là Người Thắng Trong Cuộc Sống?",
-      "genre": "clever_trick",
-      "views": 1133,
-      "likes": 12
     }
   ],
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Nước Sôi Hóa Băng Ngay Khi Chạm Đất?",
-      "hook": "Đổ ly nước sôi ra giữa trời, nó thành băng trước khi rơi?",
-      "twist": "Nhiệt độ quá thấp khiến phân tử nước đóng băng ngược chiều trọng lực và đông cứng chính chiếc cốc.",
-      "suggestedSetting": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C",
-      "inspirationSource": "Cô gái Việt kể cuộc sống nơi -35 độ C (sci_vn)",
-      "score": 95,
-      "reason": "Khai thác trực quan hình ảnh nước sôi đóng băng cực kỳ lạ mắt và gây tò mò tức thì."
+      "title": "Ảnh Apollo 8 Ẩn Giấu Chi Tiết Nào Sau 58 Năm Bị Bỏ Quên?",
+      "hook": "Bức ảnh chụp mặt trăng có một đốm sáng nhỏ di chuyển.",
+      "twist": "Đó không phải vết xước phim mà là bóng dáng một chiếc kính lúp khổng lồ.",
+      "suggestedSetting": "Không gian vũ trụ đen thẳm với bề mặt mặt trăng gập ghềnh miệng hố",
+      "inspirationSource": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
+      "score": 96,
+      "reason": "Khai thác yếu tố vũ trụ và sự khám phá bí ẩn luôn có sức hút tự nhiên triệu view."
     },
     {
-      "genre": "history_weird",
-      "title": "Cách Một Chiếc Xe Kéo Đẩy Dừng Cả Đoàn Quân Sắt Cổ Đại?",
-      "hook": "Chỉ một chiếc xe đẩy thô sơ lại chặn đứng cả một đạo quân?",
-      "twist": "Họ chất đầy gương phản xạ ánh sáng để làm lóa mắt toàn bộ đội hình đối phương trong tích tắc.",
-      "suggestedSetting": "Con đường hẻm núi đá thời cổ đại với giáp sắt và khiên đồng",
-      "inspirationSource": "How One Cart Stopped an Entire Army (Ricks Clips 12M views)",
-      "score": 94,
-      "reason": "Khai thác tư duy chiến thuật bất ngờ từ lịch sử theo phong cách hoạt hình trực quan."
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Ô Tô Phải Dùng Nút Bấm Vật Lý Hết Cỡ?",
+      "hook": "Bấm nút nào để mở cửa khi phanh liệt hoàn toàn?",
+      "twist": "Toàn bộ bảng điều khiển biến thành hàng nghìn nút bấm cơ học khiến tài xế bấm mỏi tay đến sáng.",
+      "suggestedSetting": "Khoang lái ô tô không gian 3D chật chội nút bấm màu đỏ",
+      "inspirationSource": "Trung Quốc yêu cầu ôtô phải có nút bấm vật lý",
+      "score": 95,
+      "reason": "Kết hợp tin công nghệ nóng với nghịch lý vật lý đời thực gây tò mò cực mạnh."
     },
     {
       "genre": "science_mystery",
-      "title": "Bức Ảnh Apollo 8 Ẩn Giấu Chi Tiết Đã Bị Bỏ Quên 58 Năm?",
-      "hook": "Nhìn kỹ bức ảnh Mặt Trăng này, bạn thấy điểm kỳ lạ nào?",
-      "twist": "Kết hợp giữa lịch sử vũ trụ và công nghệ AI giúp kích thích mạnh trí tò mò của người xem.",
-      "suggestedSetting": "Phòng phân tích dữ liệu không gian tối om với màn hình xanh chớp nháy",
-      "inspirationSource": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8 (sci_vn)",
-      "score": 93,
-      "reason": "Kết hợp giữa lịch sử vũ trụ và công nghệ AI giúp kích thích mạnh trí tò mò của người xem."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Cầm Khối 'Khói Đóng Băng' 1000 Độ C?",
-      "hook": "Vật liệu nhẹ hơn không khí nhưng chịu được nhiệt lửa hàn?",
-      "twist": "Nó cách nhiệt hoàn hảo đến mức đặt ngọn lửa dưới tay bạn nhưng không hề cảm thấy ấm.",
-      "suggestedSetting": "Phòng thí nghiệm vật liệu siêu nhẹ với ngọn lửa khò màu xanh",
-      "inspirationSource": "Khói đóng băng chịu nhiệt 1.000 độ C (sci_vn)",
-      "score": 91,
-      "reason": "Nghịch lý giữa khói nhẹ xốp và sức chịu nhiệt khổng lồ tạo ấn tượng thị giác mạnh mẽ."
-    },
-    {
-      "genre": "scifi",
-      "title": "Chuyện Gì Xảy Ra Nếu Kính Hiển Vi Phóng To Gấp Nghìn Lần Mặt",
-      "hook": "Tia sáng này mạnh đến mức xuyên thủng cả thời gian?",
-      "twist": "Nó làm lộ ra những cấu trúc hạ nguyên tử đang dao động như những cánh cửa không gian.",
-      "suggestedSetting": "Phòng thí nghiệm siêu tối với chùm tia X sáng rực xuyên qua màn đêm",
-      "inspirationSource": "Kính hiển vi tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời (sci_vn)",
-      "score": 90,
-      "reason": "Mức độ khuếch đại ánh sáng cực đoan tạo tiền đề cho các hiệu ứng hình ảnh hoành tráng."
+      "title": "Tia X Sáng Ngàn Lần Mặt Trời Đã Chiết Ra Thêm Gì?",
+      "hook": "Tia sáng này có thể nhìn xuyên qua cả két sắt dày.",
+      "twist": "Nó quét ra một tờ bưu thiếp cũ bị kẹt trong lõi thép từ 58 năm trước.",
+      "suggestedSetting": "Phòng thí nghiệm hiện đại với máy gia tốc hạt phát sáng",
+      "inspirationSource": "'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời",
+      "score": 94,
+      "reason": "Khai thác công nghệ khoa học siêu tưởng nhưng có thật, tạo hình ảnh 3D cực kỳ mãn nhãn."
     },
     {
       "genre": "clever_trick",
-      "title": "Mẹo Giấu Đồ Vật Độc Lạ Trong Lõi Quả Toàn Mắt Sần Sùi",
-      "hook": "Lão nông giấu tài sản quý vào trong loại quả kỳ lạ này?",
-      "twist": "Vỏ quả cứng và chi chít mắt gai bảo vệ an toàn tuyệt đối mọi thứ bên trong khỏi máy quét.",
-      "suggestedSetting": "Khu vườn đồi núi Tây Bắc dốc đứng với giàn quả lạ trĩu quả",
-      "inspirationSource": "Lão nông ở Sơn La bỏ túi tiền tỉ nhờ trồng loại quả toàn mắt (sci_vn)",
-      "score": 89,
-      "reason": "Sử dụng hình dáng kỳ lạ của nông sản để tạo ra một mẹo sinh tồn hoặc đánh lừa thị giác."
+      "title": "Mẹo Khóa Cứng Nhẫn Cưới Vào Vỏ Cây Giáng Sinh",
+      "hook": "Cố kéo chiếc nhẫn ra khỏi cành thông nhưng càng kéo càng xiết chặt.",
+      "twist": "Dùng sợi chỉ nha khoa quấn quanh ngón tay để ép máu lưu thông ngược chiều.",
+      "suggestedSetting": "Phòng khách ấm cúng ngập tràn cây thông Noel và hộp quà",
+      "inspirationSource": "He Lost His Wedding Ring Cutting A Christmas Tree",
+      "score": 93,
+      "reason": "Giải quyết một biến cố đời thường bằng mẹo thông minh, dễ áp dụng, giữ chân người xem đến giây cuối."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
+      "hook": "Cả ba chiếc xe lao thẳng vào tường nhưng điều kỳ lạ xảy ra.",
+      "twist": "Khung xe không móp méo mà biến thành cao su dẻo nảy tung người lái lên trời.",
+      "suggestedSetting": "Đường thử va chạm ô tô tối tân với vạch kẻ vàng đen",
+      "inspirationSource": "Ba mẫu xe châu Á nhận 0 sao trong thử nghiệm an toàn",
+      "score": 92,
+      "reason": "Biến một tin tức khô khan về thử nghiệm xe thành hoạt hình hài hước, giật gân."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Cách Vị Viện Sĩ Giải Đố Khó Nhất Bằng Một Viên Phấn",
+      "hook": "Ném viên phấn vào bảng đen nhưng không có chữ nào hiện ra.",
+      "twist": "Viên phấn xuyên thủng bảng, tạo thành mô hình 3D xoay vòng giải mã toàn bộ phương trình.",
+      "suggestedSetting": "Giảng đường đại học cổ kính với bảng đen khổng lồ",
+      "inspirationSource": "Nỗi phiền lòng của 'viện sĩ đẹp trai nhất Trung Quốc'",
+      "score": 91,
+      "reason": "Nhân vật thông minh giải quyết vấn đề cực ngầu, phong cách Ricks Clips dễ viral mạnh."
     }
   ]
 }

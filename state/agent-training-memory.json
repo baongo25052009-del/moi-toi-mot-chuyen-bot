@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-28T05:45:03.008Z",
+  "updatedAt": "2026-12-28T10:00:02.650Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -274,10 +274,10 @@
       "score": 1760
     },
     "science_mystery": {
-      "count": 1,
-      "avgViews": 1243,
-      "avgLikes": 6,
-      "score": 1513
+      "count": 2,
+      "avgViews": 1253,
+      "avgLikes": 8.5,
+      "score": 1636
     },
     "horror": {
       "count": 2,
@@ -286,10 +286,10 @@
       "score": 1464
     },
     "clever_trick": {
-      "count": 2,
-      "avgViews": 1149,
-      "avgLikes": 10.5,
-      "score": 1622
+      "count": 1,
+      "avgViews": 1165,
+      "avgLikes": 9,
+      "score": 1570
     }
   },
   "winningHookPatterns": [
@@ -300,7 +300,7 @@
     },
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1285,
+      "avgViews": 1274,
       "sampleTitle": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình"
     },
     {
@@ -323,8 +323,8 @@
     "history_weird": 1.47,
     "whatif": 1.44,
     "rule_bent": 1.5,
-    "science_mystery": 1.37,
+    "science_mystery": 1.44,
     "horror": 1.35,
-    "clever_trick": 1.43
+    "clever_trick": 1.4
   }
 }
