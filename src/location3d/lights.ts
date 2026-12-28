@@ -4,6 +4,7 @@
 // Fresnel rim highlights, wet-surface specular reflections, and volumetric atmospheric
 // aerial perspective haze so foreground, midground, and horizon pop with cinema depth.
 import type { LocationData } from "./schema";
+import { CUSTOM_MOODS, type CustomMoodPreset } from "../extensions/custom-moods";
 
 type C3 = [number, number, number];
 export type LightPreset = {
@@ -19,7 +20,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;
   bias: number; normalBias: number;
 };
-export type LightName =
+export type BuiltinLightName =
   | "day"
   | "golden"
   | "night"
@@ -33,8 +34,9 @@ export type LightName =
   | "noir_detective"
   | "fantasy_aurora"
   | "diorama_warm";
+export type LightName = BuiltinLightName | (string & {});
 
-export const LIGHTS: Record<LightName, LightPreset> = {
+export const LIGHTS: Record<string, LightPreset> = {
   day: {
     // v31 Bright sunlit Pixar/cartoon daylight: crisp warm sunlight + clean cool-lavender cast shadows + real diagonal stick-leg shadows!
     az: 68, el: 44,
@@ -228,7 +230,7 @@ export type WorldLook = {
   cloud: { lit: string; mid: string; shade: string };
 };
 
-export const LOOK: Record<LightName, WorldLook> = {
+export const LOOK: Record<string, WorldLook> = {
   day: {
     sky: { c: ["#b8d0ec", "#9cbfea", "#6a9fe0", "#4f8cdb", "#3373cc"], e: [0, 3, 8, 16, 40] },
     water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
@@ -360,3 +362,82 @@ export const inferLightPreset = (loc: LocationData, explicit?: LightName): Light
   if (hr > 0.72 && hb > 0.58 && hg < hr * 0.85 && elDeg < 28) return "dawn";
   return "day";
 };
+
+function customMoodToLightPreset(m: CustomMoodPreset): LightPreset {
+  const [sr, sg, sb] = parseHexRgb(m.sunColor);
+  const [hr, hg, hb] = parseHexRgb(m.shade);
+  const [fr, fg, fb] = parseHexRgb(m.fogColor);
+  const [pr, pg, pb] = parseHexRgb(m.particleColor);
+  const isBright = luma(m.sky[2]) > 0.42;
+  const k = Math.max(0.85, Math.min(1.55, m.ambient * 1.05));
+  return {
+    az: isBright ? 46 : 32,
+    el: isBright ? 32 : 20,
+    lit: [sr * 1.38 * k, sg * 1.32 * k, sb * 1.28 * k],
+    shade: [Math.max(0.24, hr * 0.95), Math.max(0.24, hg * 0.95), Math.max(0.32, hb * 1.05)],
+    lift: [hr * 0.06, hg * 0.06, hb * 0.09],
+    lambert: 0.38,
+    sideK: 0.86,
+    term: 0.22,
+    rimCol: [pr, pg, pb],
+    rimStr: 0.34 + m.bloom * 0.35,
+    atmoCol: [fr, fg, fb],
+    atmoSunCol: [sr, sg, sb],
+    atmoNear: Math.max(14, Math.round(0.45 / Math.max(0.008, m.fogDensity))),
+    atmoFar: 165,
+    atmoStr: Math.min(0.48, 0.20 + m.fogDensity * 14),
+    wet: m.bloom >= 0.42 ? 0.26 : 0.08,
+    specBoost: 1.0 + m.bloom * 0.35,
+    charTint: [0.96 + sr * 0.05, 0.96 + sg * 0.05, 0.96 + sb * 0.05],
+    charShade: isBright ? 0.92 : 0.88,
+    charGrad: 0.06,
+    bodyGrad: 0.13,
+    sideTint: [0.90 + hr * 0.10, 0.90 + hg * 0.10, 0.94 + hb * 0.06],
+    charRimCol: [pr, pg, pb],
+    charRimStr: 0.28 + m.bloom * 0.28,
+    blob: [Math.max(0.28, hr * 0.8), Math.max(0.28, hg * 0.8), Math.max(0.38, hb * 0.9)],
+    actorShadow: true,
+    top: m.sky[0],
+    hor: m.sky[2],
+    skyCurve: [0.02, 0.5, 0.78],
+    fog: m.fogColor,
+    fogNear: 26,
+    fogFar: 220,
+    sunDisc: m.sunColor,
+    sunCol: m.sunColor,
+    sunI: Math.max(1.4, Math.min(4.6, m.sunStrength * 1.35)),
+    sky: m.sky[1],
+    ground: m.shade,
+    hemiI: Math.max(0.42, Math.min(0.85, m.fill)),
+    bias: -0.00035,
+    normalBias: 0.02,
+  };
+}
+
+function customMoodToWorldLook(m: CustomMoodPreset): WorldLook {
+  const [hr, hg, hb] = parseHexRgb(m.shade);
+  return {
+    sky: { c: [m.sky[2], m.sky[2], m.sky[1], m.sky[0], m.sky[0]], e: [0, 3, 10, 20, 40] },
+    water: {
+      near: m.sky[1],
+      mid: m.fogColor,
+      far: m.sky[0],
+      crest: m.particleColor,
+      trough: m.shade,
+      glint: m.sunColor,
+      shade: [Math.max(0.22, hr * 0.9), Math.max(0.24, hg * 0.9), Math.max(0.32, hb * 1.0)],
+    },
+    cloud: { lit: m.sunColor, mid: m.sky[2], shade: m.shade },
+    bounce: [hr * 0.06, hg * 0.06, hb * 0.08],
+    sat: 1.16,
+  };
+}
+
+// Register every auto-evolved mood from src/extensions/custom-moods.ts into live 3D rendering!
+for (const [id, mood] of Object.entries(CUSTOM_MOODS)) {
+  if (!(id in LIGHTS)) LIGHTS[id] = customMoodToLightPreset(mood);
+  if (!(id in LOOK)) LOOK[id] = customMoodToWorldLook(mood);
+}
+
+export const ALL_LIGHT_NAMES = Object.keys(LIGHTS);
+

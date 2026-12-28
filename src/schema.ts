@@ -6,11 +6,16 @@ import {
 import type { LocationData, Objects } from "./location3d/schema";
 import type { LightName } from "./location3d/lights";
 import { CUSTOM_FX_REGISTRY } from "./extensions/custom-fx";
+import { CUSTOM_MOODS } from "./extensions/custom-moods";
 
 const color = z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "hex color like #f2b632");
 const fxName = z.string().refine(
   (v) => (FX as readonly string[]).includes(v) || v in CUSTOM_FX_REGISTRY,
   (v) => ({ message: `Unknown fx "${v}" (not in FX catalog or CUSTOM_FX_REGISTRY)` }),
+);
+const lightName = z.string().refine(
+  (v) => (LIGHT_PRESETS as readonly string[]).includes(v) || v in CUSTOM_MOODS,
+  (v) => ({ message: `Unknown light "${v}" (not in LIGHT_PRESETS or CUSTOM_MOODS)` }),
 );
 
 export const CharacterSchema = z.object({
@@ -156,7 +161,7 @@ export const ShotSchema = z.object({
   bg: z.enum(BACKGROUNDS).default("void").describe("2D background; ignored when location is set"),
   location: z.string().optional().describe("a 3D location: the name of a file in locations/"),
   time: z.enum(TIMES).default("day"),
-  light: z.enum(LIGHT_PRESETS).optional().describe("override 3D lighting mood for this shot (day|golden|night|dawn|cyberpunk|overcast|dramatic|sunset_crimson|emerald_mystic|horror_moon|noir_detective|fantasy_aurora)"),
+  light: lightName.optional().describe("override 3D lighting mood (built-in LIGHT_PRESETS or auto-evolved CUSTOM_MOODS)"),
   grade: z.enum(COLOR_GRADES).optional().describe("per-shot film color grading preset (default|cinematic|warm|cool|noir|neon|vintage|dream|golden_anime|teal_orange|horror_cold|fantasy_glow)"),
   letterbox: z.boolean().optional().describe("cinematic 2.35:1 black bars for dramatic movie shots / reveals"),
   tint: color.optional().describe("overall color grade tint for the scene (e.g. #ff4fa8 for a pink room)"),
@@ -302,7 +307,7 @@ export const ThumbnailSchema = z.object({
   accentColor: z.string().optional().default("#ffe600"),
   mode: z.enum(["twist", "versus", "survival", "dilemma"]).optional().default("twist"),
   location: z.string().optional().describe("3D location name for thumbnail backdrop; defaults to shot 0 location"),
-  light: z.enum(LIGHT_PRESETS).optional(),
+  light: lightName.optional(),
   grade: z.enum(COLOR_GRADES).optional(),
   badge: z.string().optional().describe("small corner badge, e.g. 'NGÀY 90' or 'ĐẤU'"),
   callout: z.string().optional().describe("dramatic mid-frame callout sign, e.g. 'ĐỪNG MỞ!' or '+2.000đ'"),

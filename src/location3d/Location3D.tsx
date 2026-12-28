@@ -2044,7 +2044,7 @@ const clockMaterial = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrit
 type LocalLamp = { at: [number, number, number]; color: string; intensity: number; distance: number; isFire?: boolean; rawY: number };
 
 const applyLight = (name: LightName, indoor: boolean, sunDir: THREE.Vector3, camera: THREE.Camera, lamps: LocalLamp[]) => {
-  const p = LIGHTS[name], look = LOOK[name];
+  const p = LIGHTS[name] ?? LIGHTS.day, look = LOOK[name] ?? LOOK.day;
   TONE.uLitCol.value.set(p.lit[0], p.lit[1], p.lit[2]);
   TONE.uShadeCol.value.set(p.shade[0], p.shade[1], p.shade[2]);
   TONE.uShadeLift.value.set(p.lift[0], p.lift[1], p.lift[2]);
@@ -2473,7 +2473,7 @@ export const Location3D: React.FC<{
 
   const live = { time, cloud: indoor || qa === "noshadow" || isNight ? 0 : location.clouds * 0.75, wind: location.wind };
   const hullInk = !postInk;
-  const presetFog = LIGHTS[activeLight];
+  const presetFog = LIGHTS[activeLight] ?? LIGHTS.day;
   const fogArgs: [string, number, number] | null = haze
     ? [haze[0], haze[1], haze[2]]
     : !indoor
@@ -2501,7 +2501,7 @@ export const Location3D: React.FC<{
           colors={sky}
           sun={sunDir}
           sunColor={sun.color}
-          cloudPalette={LOOK[activeLight].cloud}
+          cloudPalette={(LOOK[activeLight] ?? LOOK.day).cloud}
           time={time}
           clouds={indoor ? location.clouds * 0.5 : location.clouds}
           wind={location.wind}

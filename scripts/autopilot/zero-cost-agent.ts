@@ -31,8 +31,9 @@ import { CUSTOM_FX_REGISTRY } from "../../src/extensions/custom-fx";
 import { CUSTOM_MOODS } from "../../src/extensions/custom-moods";
 import { callGeminiGenerateContent } from "./gemini-free";
 import { healStoryObject } from "./self-heal-video";
-import { critiqueStory } from "./story-critic";
+import { critiqueStory, buildCriticRewritePrompt } from "./story-critic";
 import { recordCritiqueScore } from "./self-train";
+import { parseOrRepairJson } from "./llm-router";
 import {
   BUILDS,
   CAM_ANGLES,
@@ -512,6 +513,7 @@ export function pickNextGenre(
   argGenre: string | undefined,
   history: PublishedHistory,
   allowedGenres?: readonly Genre[],
+  genreWeightsOverride?: Record<string, number>,
 ): Genre {
   if (argGenre && (GENRE_ROTATION as readonly string[]).includes(argGenre)) {
     return argGenre as Genre;
@@ -523,6 +525,7 @@ export function pickNextGenre(
   const activeRotation = rotation.length > 0 ? rotation : GENRE_ROTATION;
   const uploaded = history.entries.filter((e) => Boolean(e.videoId));
   const pool = uploaded.length > 0 ? uploaded : history.entries;
+  const lastGenre = pool.length > 0 ? pool[pool.length - 1].genre : null;
   const counts = new Map<Genre, number>();
   const lastIdx = new Map<Genre, number>();
   for (const g of activeRotation) {
@@ -535,9 +538,32 @@ export function pickNextGenre(
       lastIdx.set(e.genre, idx);
     }
   });
+
+  // Load learned audience performance weights (epsilon-greedy bandit in [0.6, 1.5])
+  let weights: Record<string, number> = genreWeightsOverride ?? {};
+  if (!genreWeightsOverride) {
+    try {
+      const memPath = path.join(STATE_DIR, "agent-training-memory.json");
+      if (fs.existsSync(memPath)) {
+        const mem = JSON.parse(fs.readFileSync(memPath, "utf8")) as { recommendedGenreWeights?: Record<string, number> };
+        weights = mem.recommendedGenreWeights ?? {};
+      }
+    } catch {
+      weights = {};
+    }
+  }
+
   return [...activeRotation].sort((a, b) => {
-    const dc = (counts.get(a) ?? 0) - (counts.get(b) ?? 0);
-    if (dc !== 0) return dc;
+    // Hard anti-repeat guard: never pick the exact same genre twice in a row when >1 genre is enabled
+    if (activeRotation.length > 1) {
+      if (a === lastGenre && b !== lastGenre) return 1;
+      if (b === lastGenre && a !== lastGenre) return -1;
+    }
+    const wa = Math.max(0.6, Math.min(1.5, Number(weights[a]) || 1.0));
+    const wb = Math.max(0.6, Math.min(1.5, Number(weights[b]) || 1.0));
+    const effA = (counts.get(a) ?? 0) / wa;
+    const effB = (counts.get(b) ?? 0) / wb;
+    if (Math.abs(effA - effB) > 0.12) return effA - effB;
     const dl = (lastIdx.get(a) ?? -1) - (lastIdx.get(b) ?? -1);
     if (dl !== 0) return dl;
     return activeRotation.indexOf(a) - activeRotation.indexOf(b);
@@ -2082,10 +2108,16 @@ function extractJsonObject(raw: string): string {
   const body = (fenced ? fenced[1] : raw).trim();
   const first = body.indexOf("{");
   const last = body.lastIndexOf("}");
-  if (first === -1 || last === -1 || last <= first) {
-    throw new Error("LLM output did not contain a JSON object");
+  if (first !== -1 && last !== -1 && last > first) {
+    const slice = body.slice(first, last + 1);
+    try {
+      JSON.parse(slice);
+      return slice;
+    } catch {
+      // fall through to smart JSON auto-repair
+    }
   }
-  return body.slice(first, last + 1);
+  return JSON.stringify(parseOrRepairJson(raw));
 }
 
 async function callGeminiFree(apiKey: string, prompt: string): Promise<string> {
@@ -2339,9 +2371,10 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
         : genre === "history_weird" || genre === "science_mystery"
           ? "curious"
           : "tense";
+  const evolvedMoodKeys = Object.keys(CUSTOM_MOODS);
   const recommendedLights = isHorror
-    ? ["horror_moon", "night", "noir_detective", "dramatic"]
-    : ["diorama_warm", "day", "golden", "dawn", "sunset_crimson", "dramatic"];
+    ? ["horror_moon", "night", "noir_detective", "dramatic", ...evolvedMoodKeys]
+    : ["diorama_warm", "day", "golden", "dawn", "sunset_crimson", "dramatic", ...evolvedMoodKeys];
   const recommendedGrades = isHorror
     ? ["horror_cold", "noir", "cinematic", "teal_orange"]
     : ["warm", "cinematic", "golden_anime", "teal_orange", "default"];
@@ -3342,8 +3375,26 @@ async function generateVerifiedStory(
   if (openRouterKey) providers.push({ name: "openrouter-free", call: (p) => callOpenRouterFree(openRouterKey, p) });
   if (ollamaUrl) providers.push({ name: "ollama-local", call: (p) => callOllamaLocal(ollamaUrl, p) });
 
+  let bannedCliches: string[] = [];
+  try {
+    const memP = path.join(STATE_DIR, "agent-training-memory.json");
+    if (fs.existsSync(memP)) {
+      const m = JSON.parse(fs.readFileSync(memP, "utf8")) as { bannedCliches?: string[] };
+      bannedCliches = m.bannedCliches ?? [];
+    }
+  } catch {
+    bannedCliches = [];
+  }
+
   for (const provider of providers) {
     let lastError: string | undefined;
+    let bestDraft: {
+      story: Story;
+      score: number;
+      grade: string;
+      ownerComment: string;
+      titleVariants: [string, string, string];
+    } | null = null;
     const maxAttempts = 5;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       console.log(`🤖 [${provider.name}] Đang sáng tác kịch bản ${genre}${customTopic ? ` (ý tưởng: ${customTopic.slice(0, 50)})` : ""} (lần ${attempt}/${maxAttempts})...`);
@@ -3361,15 +3412,26 @@ async function generateVerifiedStory(
         const cleaned = sanitizeStoryForCleanShort(parsed);
         const audit = validateStoryComplete(cleaned, { requireAiQuality: true, strictCinema: true, genre, customTopic });
         if (audit.ok) {
-          fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
-          fs.writeFileSync(outStoryPath, JSON.stringify(cleaned, null, 2) + "\n", "utf8");
-          console.log(`✅ [${provider.name}] Kịch bản đạt chuẩn 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight ở lần ${attempt}!`);
-          return {
-            story: cleaned,
-            source: provider.name,
-            ownerComment: customOwnerComment,
-            titleVariants: extractTitleVariants(rawObj, cleaned, genre),
-          };
+          const rep = critiqueStory(cleaned, { recentTitles: usedTitles.slice(-16), bannedCliches });
+          const variants = extractTitleVariants(rawObj, cleaned, genre);
+          if (!bestDraft || rep.totalScore > bestDraft.score) {
+            bestDraft = { story: cleaned, score: rep.totalScore, grade: rep.grade, ownerComment: customOwnerComment, titleVariants: variants };
+          }
+          if (rep.totalScore >= 74 || attempt >= maxAttempts) {
+            const pick = bestDraft;
+            fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
+            fs.writeFileSync(outStoryPath, JSON.stringify(pick.story, null, 2) + "\n", "utf8");
+            console.log(`✅ [${provider.name}] Kịch bản đạt chuẩn 0 lỗi + Critic ${pick.score}/100 (Hạng ${pick.grade}) ở lần ${attempt}!`);
+            return {
+              story: pick.story,
+              source: provider.name,
+              ownerComment: pick.ownerComment,
+              titleVariants: pick.titleVariants,
+            };
+          }
+          lastError = buildCriticRewritePrompt(rep).slice(0, 1800);
+          console.warn(`📝 [${provider.name}] Bản nháp đạt ${rep.totalScore}/100 (<74) -> AI tự viết lại cho cuốn hơn!`);
+          continue;
         }
         lastError = audit.report.slice(0, 1800);
         console.warn(`⚠️ Lần ${attempt} chưa qua kiểm định, tự gửi lỗi để sửa...\n${lastError.slice(0, 600)}`);
@@ -3377,6 +3439,17 @@ async function generateVerifiedStory(
         lastError = formatValidationError(e).slice(0, 1800);
         console.warn(`⚠️ Lần ${attempt} lỗi parse/API:\n${lastError.slice(0, 500)}`);
       }
+    }
+    if (bestDraft) {
+      fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
+      fs.writeFileSync(outStoryPath, JSON.stringify(bestDraft.story, null, 2) + "\n", "utf8");
+      console.log(`✅ [${provider.name}] Chọn bản nháp điểm cao nhất ${bestDraft.score}/100 (Hạng ${bestDraft.grade}) sau ${maxAttempts} lần!`);
+      return {
+        story: bestDraft.story,
+        source: provider.name,
+        ownerComment: bestDraft.ownerComment,
+        titleVariants: bestDraft.titleVariants,
+      };
     }
     console.warn(`⚠️ ${provider.name} không vượt qua kiểm định sau ${maxAttempts} lần -> thử nguồn tiếp theo!`);
   }
