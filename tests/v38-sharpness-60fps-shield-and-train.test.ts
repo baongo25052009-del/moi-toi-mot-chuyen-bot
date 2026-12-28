@@ -62,7 +62,7 @@ import { ffmpegPath } from "../scripts/qa/ff";
 
 test("v38 #3: Sharpness & 60fps master pipeline enforces native high-DPI textures, CAS sharpening, aq-mode=3, and zero double-bulb lamp", () => {
   const cr = fs.readFileSync(path.join(REPO, "scripts", "autopilot", "chunk-render.ts"), "utf8");
-  assert.match(cr, /cas=0\.38/, "must apply AMD FidelityFX CAS sharpening when upscaling");
+  assert.match(cr, /cas=0\.(?:3[8-9]|4[0-5])/, "must apply AMD FidelityFX CAS sharpening when upscaling");
   assert.match(cr, /minterpolate=fps=60.*scd=fdiff/, "must support scene-cut-safe 60fps CFR output");
   assert.match(cr, /aq-mode=3/, "must use aq-mode=3 for crisp flat gradients & dark ink outlines");
   assert.match(cr, /deblock=-1,-1/, "must use negative deblock to keep vector outlines razor-sharp");

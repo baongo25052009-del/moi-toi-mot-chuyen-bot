@@ -400,3 +400,14 @@ export const CUSTOM_FX_REGISTRY: Record<string, CustomFxRenderer> = {
     );
   },
 };
+
+export const CUSTOM_FX_BLEND: Record<string, React.CSSProperties["mixBlendMode"]> = {
+  luckyHalo: "screen",
+  violetAuraPulse: "screen",
+  goldenSunburst: "screen",
+  shockwaveBurst: "screen",
+  cinemaLightLeak: "screen",
+  floatingDustMotes: "screen",
+  emberSparksRise: "screen",
+  streetlampVolumetricGlow: "screen",
+};

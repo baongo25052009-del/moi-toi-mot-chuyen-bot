@@ -2205,7 +2205,7 @@ export const Location3D: React.FC<{
   const gl = useThree((s) => s.gl);
   const softGl = isSoftwareWebGL(gl);
   if (softGl && gl.shadowMap.type === THREE.PCFSoftShadowMap) gl.shadowMap.type = THREE.PCFShadowMap;
-  const shadowMapSize = softGl ? 1024 : SHADOW_MAP;
+  const shadowMapSize = softGl ? 2048 : SHADOW_MAP;
   if (view) aimCamera(camera, view);
   else {
     camera.position.set(...cam.from).lerp(new THREE.Vector3(...cam.to), t);

@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { INK, clamp, easeOut, easeOutBack, rand, canvasSize, type VideoFormat } from "../theme";
 import type { ResolvedShot } from "../schema";
 import type { FX } from "../catalog";
-import { CUSTOM_FX_REGISTRY } from "../extensions/custom-fx";
+import { CUSTOM_FX_REGISTRY, CUSTOM_FX_BLEND } from "../extensions/custom-fx";
 import { FONT } from "../font";
 
 type FxName = (typeof FX)[number] | (string & {});
@@ -767,7 +767,7 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
     default: {
       const custom = CUSTOM_FX_REGISTRY[name];
       if (custom) {
-        return svg(custom({ age, fps, focus, head, sz, seed, W, H }));
+        return svg(custom({ age, fps, focus, head, sz, seed, W, H }), CUSTOM_FX_BLEND[name]);
       }
       return null;
     }

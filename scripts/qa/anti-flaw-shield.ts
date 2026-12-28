@@ -148,7 +148,7 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
   // Layer 4: Native 1080p60 sharpness & encoding pipeline
   const crSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts", "autopilot", "chunk-render.ts"), "utf8");
   const postSrc = fs.readFileSync(path.join(REPO_ROOT, "src", "location3d", "PostChain.tsx"), "utf8");
-  const hasCasAnd60 = crSrc.includes("cas=0.38") && crSrc.includes("aq-mode=3") && crSrc.includes("minterpolate=fps=60") && crSrc.includes("deblock=-1,-1");
+  const hasCasAnd60 = /cas=0\.(?:3[8-9]|4[0-5])/.test(crSrc) && crSrc.includes("aq-mode=3") && crSrc.includes("minterpolate=fps=60") && crSrc.includes("deblock=-1,-1");
   const fxaaGated = postSrc.includes("softGl && gl.getPixelRatio() < 0.7");
   push(4, "encode.ultra_sharp_1080p60", hasCasAnd60 && fxaaGated, hasCasAnd60 && fxaaGated ? "CAS + aq-mode=3 + deblock=-1,-1 + 60fps + FXAA off at 1080p" : "sharpness/60fps pipeline incomplete");
 

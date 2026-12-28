@@ -252,10 +252,10 @@ async function main() {
             ? "1920:1080"
             : "1080:1920"
           : null;
-    // v38 Ultra-Sharp pipeline: Lanczos upscale (when needed) -> AMD FidelityFX CAS zero-halo sharpening -> BT.709 tv range -> optional scene-cut-safe 60fps
+    // v47 Cinema-Sharp pipeline: interpolate at 720p -> Lanczos+CAS sharpen -> gentle Pixar/Ricks-Clips color punch -> BT.709 tv range
     const scaleFilter = targetDims
-      ? `scale=${targetDims}:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.38`
-      : `cas=0.28,scale=out_range=tv:out_color_matrix=bt709`;
+      ? `scale=${targetDims}:flags=lanczos+accurate_rnd+full_chroma_int:out_range=tv:out_color_matrix=bt709,cas=0.40,eq=saturation=1.06:contrast=1.02`
+      : `cas=0.30,eq=saturation=1.06:contrast=1.02,scale=out_range=tv:out_color_matrix=bt709`;
     const fpsFilter =
       targetFps === 60 && srcFps < 60
         ? interpMode === "dup"
