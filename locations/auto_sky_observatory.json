@@ -1,0 +1,359 @@
+{
+  "name": "auto_sky_observatory",
+  "sky": [
+    "#0b132b",
+    "#1c2c54",
+    "#3b5998"
+  ],
+  "ground": {
+    "color": "#3d465a",
+    "pattern": "tiles",
+    "tile": 2.4
+  },
+  "haze": [
+    "#1f325c",
+    35,
+    185
+  ],
+  "sun": {
+    "dir": [
+      -5.5,
+      6.5,
+      -12
+    ],
+    "strength": 2.1,
+    "color": "#dbeafe",
+    "range": 28
+  },
+  "ambient": 1.15,
+  "fill": 0.66,
+  "shade": "#2b3966",
+  "camera": {
+    "from": [
+      0.8,
+      2.1,
+      9.4
+    ],
+    "to": [
+      -0.4,
+      1.8,
+      7.0
+    ],
+    "look": [
+      0,
+      1.6,
+      -6
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "night",
+  "wind": 0.35,
+  "clouds": 0.3,
+  "parts": [
+    {
+      "box": [
+        160,
+        0.35,
+        120
+      ],
+      "at": [
+        0,
+        -0.2,
+        -48
+      ],
+      "color": "#354054",
+      "pattern": "stone_temple",
+      "tile": 3.5,
+      "shadow": true
+    },
+    {
+      "box": [
+        44,
+        0.95,
+        0.48
+      ],
+      "at": [
+        0,
+        0.48,
+        -12.5
+      ],
+      "color": "#8b98b2",
+      "pattern": "concrete",
+      "tile": 2.2
+    },
+    {
+      "box": [
+        24,
+        0.16,
+        16
+      ],
+      "at": [
+        0,
+        0.02,
+        -18
+      ],
+      "color": "#4f5c78",
+      "pattern": "marble",
+      "tile": 2.0
+    },
+    {
+      "cyl": [
+        6.2,
+        6.2,
+        7.5
+      ],
+      "at": [
+        -16,
+        0,
+        -28
+      ],
+      "color": "#d5dce8",
+      "pattern": "plaster_wall",
+      "tile": 2.6,
+      "seg": 24
+    },
+    {
+      "ball": 6.2,
+      "at": [
+        -16,
+        7.2,
+        -28
+      ],
+      "color": "#bcc9e0",
+      "pattern": "brushed_metal",
+      "tile": 2.0
+    },
+    {
+      "cyl": [
+        4.4,
+        4.4,
+        5.5
+      ],
+      "at": [
+        18,
+        0,
+        -32
+      ],
+      "color": "#ced7e5",
+      "pattern": "plaster_wall",
+      "tile": 2.4,
+      "seg": 24
+    },
+    {
+      "ball": 4.4,
+      "at": [
+        18,
+        5.3,
+        -32
+      ],
+      "color": "#9db0d1",
+      "pattern": "brushed_metal",
+      "tile": 2.0
+    },
+    {
+      "ball": 12.5,
+      "at": [
+        -22,
+        36,
+        -118
+      ],
+      "color": "#dbeafe",
+      "glow": true,
+      "shadow": false
+    },
+    {
+      "use": "telescope_3d",
+      "at": [
+        -4.2,
+        0,
+        -6.8
+      ],
+      "turn": 28,
+      "scale": 1.65
+    },
+    {
+      "use": "telescope_3d",
+      "at": [
+        5.2,
+        0,
+        -8.2
+      ],
+      "turn": -32,
+      "scale": 1.35
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -8.5,
+        0,
+        -3.5
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        8.5,
+        0,
+        -3.5
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -10.5,
+        0,
+        -11.0
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        10.5,
+        0,
+        -11.0
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        -6.8,
+        0,
+        -11.2
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "stone_lantern",
+      "at": [
+        6.8,
+        0,
+        -11.2
+      ],
+      "scale": 1.25
+    },
+    {
+      "use": "skyscraper_spire_glb",
+      "at": [
+        0,
+        0,
+        -68
+      ],
+      "scale": 1.15
+    },
+    {
+      "use": "landmark_tower_3d",
+      "at": [
+        34,
+        0,
+        -82
+      ],
+      "scale": 1.0
+    },
+    {
+      "use": "skyscraper_glass_glb",
+      "at": [
+        -38,
+        0,
+        -76
+      ],
+      "scale": 0.9
+    },
+    {
+      "use": "tree_stylized_glb",
+      "at": [
+        -14.5,
+        0,
+        -8.5
+      ],
+      "scale": 1.2
+    },
+    {
+      "use": "tree_stylized_glb",
+      "at": [
+        14.8,
+        0,
+        -9.0
+      ],
+      "scale": 1.15
+    },
+    {
+      "use": "planter_bush_glb",
+      "at": [
+        -7.2,
+        0,
+        -2.2
+      ],
+      "scale": 1.1
+    },
+    {
+      "use": "planter_bush_glb",
+      "at": [
+        7.2,
+        0,
+        -2.2
+      ],
+      "scale": 1.1
+    },
+    {
+      "sign": [
+        6.8,
+        1.5
+      ],
+      "at": [
+        0,
+        5.4,
+        -12.1
+      ],
+      "color": "#1e3a8a",
+      "text": "ĐÀI THIÊN VĂN",
+      "textColor": "#fef08a",
+      "glow": true
+    },
+    {
+      "sign": [
+        5.4,
+        1.1
+      ],
+      "at": [
+        -16,
+        6.1,
+        -21.5
+      ],
+      "color": "#0f172a",
+      "text": "TRẠM QUAN SÁT",
+      "textColor": "#93c5fd",
+      "glow": true
+    }
+  ],
+  "scatter": [
+    {
+      "use": "pine",
+      "count": 28,
+      "area": [
+        -60,
+        -75,
+        60,
+        -20
+      ],
+      "keepOut": 22,
+      "scale": [
+        0.9,
+        1.45
+      ],
+      "seed": 42
+    }
+  ]
+}

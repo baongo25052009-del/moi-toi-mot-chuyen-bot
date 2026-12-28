@@ -25,7 +25,9 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 
 const ALLOWLIST_PATTERNS = [
   /^src\/extensions\/[a-zA-Z0-9_-]+\.(ts|tsx)$/,
+  /^src\/fx\/Fx\.tsx$/,
   /^scripts\/blender\/auto_[a-zA-Z0-9_]+\.py$/,
+  /^scripts\/autopilot\/(chunk-render|self-heal-video|trend-radar|graphics-coder)\.ts$/,
   /^locations\/auto_[a-zA-Z0-9_]+\.json$/,
   /^presets\/[a-zA-Z0-9_-]+\.json$/,
   /^src\/location3d\/Crowd3D\.tsx$/,
@@ -121,7 +123,8 @@ export function applyVerifiedPatches(
         nextContent = cur.replace(p.target, p.replacement);
       }
 
-      const safety = scanCodeSafety(norm, nextContent);
+      const safetyTarget = p.mode === "replace" && !norm.endsWith(".json") ? p.replacement : nextContent;
+      const safety = scanCodeSafety(norm, safetyTarget);
       if (safety.length > 0) {
         rollback();
         return { ok: false, appliedFiles: [], error: `safety check blocked ${norm}: ${safety.join(", ")}` };

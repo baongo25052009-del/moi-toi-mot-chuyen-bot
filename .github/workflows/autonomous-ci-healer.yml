@@ -1,0 +1,91 @@
+name: Autonomous GitHub CI Error Healer (0-VND)
+
+on:
+  workflow_run:
+    workflows:
+      - "Daily 0-VND YouTube 3D Shorts Autopilot"
+      - "Autonomous 2.5D R&D & Self-Evolving Code Agent (0-VND, 0 Antigravity Quota)"
+      - "Render & Full QA Showcase Story (0-VND On-Demand)"
+      - "Post-Publish Auto-Comment Engagement Bot (0-VND)"
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Tùy chọn: ID lượt chạy bị lỗi cần chẩn đoán & tự sửa (để trống = tự quét lượt lỗi mới nhất)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: beanmen-ci-auto-healer
+  cancel-in-progress: false
+
+jobs:
+  auto-heal-github:
+    name: Tự chẩn đoán & tự sửa lỗi GitHub Actions
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Web Studio autoCiHeal toggle
+        id: guard
+        run: |
+          ENABLED=$(node -e 'try{const c=JSON.parse(require("fs").readFileSync("state/studio-config.json","utf8"));console.log(c.autoCiHeal===false?"false":"true")}catch{console.log("true")}')
+          echo "enabled=$ENABLED" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$ENABLED" != "true" ]; then
+            echo "Tự sửa lỗi GitHub đang tạm tắt trên trang quản lý."
+          fi
+
+      - name: Setup Node.js 22
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.enabled == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Run v42 Autonomous GitHub CI Healer
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.enabled == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          INPUT_RUN_ID: ${{ github.event.inputs.run_id || '' }}
+          EVENT_RUN_ID: ${{ github.event.workflow_run.id || '' }}
+        run: |
+          TARGET_ID="${INPUT_RUN_ID:-$EVENT_RUN_ID}"
+          ARGS=()
+          if [ -n "$TARGET_ID" ]; then
+            ARGS+=("--run-id=${TARGET_ID}")
+          fi
+          npx tsx scripts/autopilot/github-ci-healer.ts "${ARGS[@]}"
+
+      - name: Commit & push verified CI fix & heal audit log
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.enabled == 'true'
+        run: |
+          git config user.name "beanmen-ci-healer"
+          git config user.email "bot@users.noreply.github.com"
+          for p in state/ci-heal-log.json state/self-heal-log.json scripts/ src/ locations/ presets/; do
+            [ -e "$p" ] && git add "$p" || true
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "fix(ci-healer): autonomous GitHub CI diagnosis & verified fix [skip ci]"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi

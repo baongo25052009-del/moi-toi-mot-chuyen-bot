@@ -1,0 +1,409 @@
+{
+  "name": "auto_night_market_saigon",
+  "sky": [
+    "#1a1438",
+    "#3a245e",
+    "#7a3b69"
+  ],
+  "ground": {
+    "color": "#2f2a38",
+    "pattern": "cobble",
+    "tile": 2.0
+  },
+  "haze": [
+    "#3f2b59",
+    32,
+    170
+  ],
+  "sun": {
+    "dir": [
+      -3.0,
+      4.5,
+      -9.5
+    ],
+    "strength": 1.9,
+    "color": "#ffd29d",
+    "range": 26
+  },
+  "ambient": 1.24,
+  "fill": 0.68,
+  "shade": "#382452",
+  "camera": {
+    "from": [
+      0.5,
+      1.95,
+      8.8
+    ],
+    "to": [
+      -0.3,
+      1.7,
+      6.4
+    ],
+    "look": [
+      0,
+      1.5,
+      -5.5
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "town",
+  "wind": 0.25,
+  "clouds": 0.35,
+  "parts": [
+    {
+      "box": [
+        160,
+        0.32,
+        110
+      ],
+      "at": [
+        0,
+        -0.18,
+        -42
+      ],
+      "color": "#2b2633",
+      "pattern": "asphalt",
+      "tile": 3.0,
+      "shadow": true
+    },
+    {
+      "box": [
+        5.5,
+        0.18,
+        90
+      ],
+      "at": [
+        -12.5,
+        0.04,
+        -35
+      ],
+      "color": "#645a6e",
+      "pattern": "tiles",
+      "tile": 1.4
+    },
+    {
+      "box": [
+        5.5,
+        0.18,
+        90
+      ],
+      "at": [
+        12.5,
+        0.04,
+        -35
+      ],
+      "color": "#645a6e",
+      "pattern": "tiles",
+      "tile": 1.4
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        0,
+        0,
+        -14
+      ],
+      "scale": 1.4
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        0,
+        0,
+        -34
+      ],
+      "scale": 1.35
+    },
+    {
+      "use": "shophouse_pho_glb",
+      "at": [
+        -18.5,
+        0,
+        -12
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "shophouse_cafe_glb",
+      "at": [
+        18.5,
+        0,
+        -12
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "shophouse_vn_glb",
+      "at": [
+        -18.5,
+        0,
+        -28
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "shophouse_pho_glb",
+      "at": [
+        18.5,
+        0,
+        -28
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "pho_cart",
+      "at": [
+        -10.2,
+        0,
+        -6.5
+      ],
+      "turn": 85,
+      "scale": 1.05
+    },
+    {
+      "use": "fruit_stall_vn",
+      "at": [
+        10.2,
+        0,
+        -6.8
+      ],
+      "turn": -88,
+      "scale": 1.05
+    },
+    {
+      "use": "market_umbrella_vn",
+      "at": [
+        -10.5,
+        0,
+        -18
+      ],
+      "scale": 1.1
+    },
+    {
+      "use": "market_umbrella_vn",
+      "at": [
+        10.5,
+        0,
+        -18
+      ],
+      "scale": 1.1
+    },
+    {
+      "use": "plastic_table_vn",
+      "at": [
+        -8.6,
+        0,
+        -4.2
+      ]
+    },
+    {
+      "use": "plastic_stool",
+      "at": [
+        -9.4,
+        0,
+        -4.2
+      ]
+    },
+    {
+      "use": "plastic_stool",
+      "at": [
+        -7.8,
+        0,
+        -4.2
+      ]
+    },
+    {
+      "use": "plastic_table_vn",
+      "at": [
+        8.8,
+        0,
+        -4.4
+      ]
+    },
+    {
+      "use": "plastic_stool",
+      "at": [
+        8.0,
+        0,
+        -4.4
+      ]
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -7.8,
+        0,
+        -2.0
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        7.8,
+        0,
+        -2.0
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -7.8,
+        0,
+        -20.0
+      ],
+      "turn": 90,
+      "scale": 1.0
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        7.8,
+        0,
+        -20.0
+      ],
+      "turn": -90,
+      "scale": 1.0
+    },
+    {
+      "use": "motorbike",
+      "at": [
+        -11.4,
+        0,
+        -10.5
+      ],
+      "turn": 72,
+      "scale": 1.0
+    },
+    {
+      "use": "motorbike",
+      "at": [
+        11.2,
+        0,
+        -11.8
+      ],
+      "turn": -65,
+      "scale": 1.0
+    },
+    {
+      "use": "skyscraper_glass_glb",
+      "at": [
+        -26,
+        0,
+        -72
+      ],
+      "scale": 1.0
+    },
+    {
+      "use": "skyscraper_apt_glb",
+      "at": [
+        24,
+        0,
+        -76
+      ],
+      "scale": 1.05
+    },
+    {
+      "use": "landmark_tower_3d",
+      "at": [
+        0,
+        0,
+        -88
+      ],
+      "scale": 1.1
+    },
+    {
+      "use": "planter_bush_glb",
+      "at": [
+        -6.8,
+        0,
+        -13.5
+      ]
+    },
+    {
+      "use": "planter_bush_glb",
+      "at": [
+        6.8,
+        0,
+        -13.5
+      ]
+    },
+    {
+      "sign": [
+        8.2,
+        1.7
+      ],
+      "at": [
+        0,
+        6.2,
+        -13.6
+      ],
+      "color": "#991b1b",
+      "text": "CHỢ ĐÊM SÀI GÒN",
+      "textColor": "#fef08a",
+      "glow": true
+    },
+    {
+      "sign": [
+        5.0,
+        1.15
+      ],
+      "at": [
+        -10.2,
+        4.6,
+        -5.8
+      ],
+      "turn": 70,
+      "color": "#b45309",
+      "text": "PHỞ ĐÊM NÓNG",
+      "textColor": "#fffbeb",
+      "glow": true
+    },
+    {
+      "sign": [
+        4.6,
+        1.1
+      ],
+      "at": [
+        10.2,
+        4.6,
+        -5.8
+      ],
+      "turn": -70,
+      "color": "#065f46",
+      "text": "TRÀ ĐÁ VỈA HÈ",
+      "textColor": "#fef08a",
+      "glow": true
+    }
+  ],
+  "scatter": [
+    {
+      "use": "tree_stylized_glb",
+      "count": 18,
+      "area": [
+        -58,
+        -68,
+        58,
+        -18
+      ],
+      "keepOut": 24,
+      "scale": [
+        0.95,
+        1.35
+      ],
+      "seed": 19
+    }
+  ]
+}

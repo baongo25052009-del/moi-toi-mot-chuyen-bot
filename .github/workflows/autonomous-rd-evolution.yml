@@ -8,12 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Chế độ tự tiến hóa (trends = quét xu hướng nóng, full = xu hướng + bối cảnh 3D mới + code 2.5D mới)"
+        description: "Chế độ tự tiến hóa (trends = quét xu hướng, graphics = AI viết code đồ họa mới, full = tất cả)"
         required: true
         default: "full"
         type: choice
         options:
           - trends
+          - graphics
           - full
           - heal
           - research

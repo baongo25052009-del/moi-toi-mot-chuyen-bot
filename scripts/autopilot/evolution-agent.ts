@@ -423,8 +423,40 @@ async function main() {
     briefs = JSON.parse(fs.readFileSync(BRIEFS_PATH, "utf8")) as EvolutionBriefs;
   }
 
+  if (mode === "graphics") {
+    const { runGraphicsCoder } = await import("./graphics-coder");
+    const gfxResults = await runGraphicsCoder({ target: "all", briefs });
+    for (const r of gfxResults) {
+      if (r.ok && r.target === "world") {
+        briefs.evolvedLocations = [
+          ...(briefs.evolvedLocations ?? []).filter((x) => x.name !== r.name),
+          { name: r.name, theme: r.summary, genre: "whatif", createdAt: new Date().toISOString() },
+        ].slice(-24);
+      } else if (r.ok && (r.target === "fx" || r.target === "mood")) {
+        briefs.evolvedFeatures = [
+          ...(briefs.evolvedFeatures ?? []).filter((x) => x.name !== r.name),
+          { name: r.name, file: r.file, summary: r.summary, createdAt: new Date().toISOString() },
+        ].slice(-24);
+      }
+      if (r.ok) {
+        appendEvolutionLog({
+          timestamp: new Date().toISOString(),
+          mode,
+          provider: r.provider,
+          kind: r.target === "world" ? "location" : "code",
+          artifact: r.file,
+          summary: r.summary,
+          verified: true,
+        });
+      }
+    }
+    fs.writeFileSync(BRIEFS_PATH, JSON.stringify(briefs, null, 2) + "\n", "utf8");
+  }
+
   if (mode === "full" || mode === "location") {
-    const loc = await evolveNew3DLocation(briefs);
+    const { generateMonumentalWorld } = await import("./graphics-coder");
+    const locRes = await generateMonumentalWorld(briefs);
+    const loc = locRes.ok ? { name: locRes.name, genre: "whatif", theme: locRes.summary, provider: locRes.provider } : await evolveNew3DLocation(briefs);
     if (loc) {
       briefs.evolvedLocations = [
         ...(briefs.evolvedLocations ?? []).filter((x) => x.name !== loc.name),
@@ -444,22 +476,49 @@ async function main() {
   }
 
   if (mode === "full" || mode === "code") {
-    const fx = await evolveNew25DCodeFx(briefs);
-    if (fx) {
+    const { runGraphicsCoder } = await import("./graphics-coder");
+    const fxMood = [
+      ...(await runGraphicsCoder({ target: "fx", briefs })),
+      ...(await runGraphicsCoder({ target: "mood", briefs })),
+    ];
+    let recordedAny = false;
+    for (const r of fxMood) {
+      if (!r.ok) continue;
+      recordedAny = true;
       briefs.evolvedFeatures = [
-        ...(briefs.evolvedFeatures ?? []).filter((x) => x.name !== fx.name),
-        { name: fx.name, file: "src/extensions/custom-fx.tsx", summary: fx.summary, createdAt: new Date().toISOString() },
+        ...(briefs.evolvedFeatures ?? []).filter((x) => x.name !== r.name),
+        { name: r.name, file: r.file, summary: r.summary, createdAt: new Date().toISOString() },
       ].slice(-24);
-      fs.writeFileSync(BRIEFS_PATH, JSON.stringify(briefs, null, 2) + "\n", "utf8");
       appendEvolutionLog({
         timestamp: new Date().toISOString(),
         mode,
-        provider: fx.provider,
+        provider: r.provider,
         kind: "code",
-        artifact: `src/extensions/custom-fx.tsx#${fx.name}`,
-        summary: fx.summary,
+        artifact: r.file,
+        summary: r.summary,
         verified: true,
       });
+    }
+    if (recordedAny) {
+      fs.writeFileSync(BRIEFS_PATH, JSON.stringify(briefs, null, 2) + "\n", "utf8");
+    } else if (mode === "code") {
+      const fx = await evolveNew25DCodeFx(briefs);
+      if (fx) {
+        briefs.evolvedFeatures = [
+          ...(briefs.evolvedFeatures ?? []).filter((x) => x.name !== fx.name),
+          { name: fx.name, file: "src/extensions/custom-fx.tsx", summary: fx.summary, createdAt: new Date().toISOString() },
+        ].slice(-24);
+        fs.writeFileSync(BRIEFS_PATH, JSON.stringify(briefs, null, 2) + "\n", "utf8");
+        appendEvolutionLog({
+          timestamp: new Date().toISOString(),
+          mode,
+          provider: fx.provider,
+          kind: "code",
+          artifact: `src/extensions/custom-fx.tsx#${fx.name}`,
+          summary: fx.summary,
+          verified: true,
+        });
+      }
     }
   }
 

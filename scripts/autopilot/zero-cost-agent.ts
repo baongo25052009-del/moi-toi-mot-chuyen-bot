@@ -122,6 +122,7 @@ export type StudioConfig = {
   autoSelfHeal?: boolean;
   autoSelfTrain?: boolean;
   autoResearch?: boolean;
+  autoCiHeal?: boolean;
   queue: StudioQueueItem[];
   updatedAt?: string;
 };
@@ -471,6 +472,7 @@ export function loadStudioConfig(): StudioConfig {
     autoSelfHeal: true,
     autoSelfTrain: true,
     autoResearch: true,
+    autoCiHeal: true,
     queue: [],
   };
   const raw = readJsonSafe<Partial<StudioConfig>>(STUDIO_CONFIG_PATH);
@@ -493,6 +495,7 @@ export function loadStudioConfig(): StudioConfig {
     autoSelfHeal: raw.autoSelfHeal !== false,
     autoSelfTrain: raw.autoSelfTrain !== false,
     autoResearch: raw.autoResearch !== false,
+    autoCiHeal: raw.autoCiHeal !== false,
     queue: Array.isArray(raw.queue) ? raw.queue : [],
   };
 }
