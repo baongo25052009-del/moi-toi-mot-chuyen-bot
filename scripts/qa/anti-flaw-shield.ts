@@ -275,6 +275,66 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
         : "Missing handheld case 'umbrella' in Props.tsx",
   );
 
+  // Layer 12: 3D Ground-Footprint Collision Check (blocks animals/props/trees/haystacks/fences skewering through each other!)
+  const collisionHits: string[] = [];
+  if (storyRelOrAbs) {
+    const absStory = path.isAbsolute(storyRelOrAbs) ? storyRelOrAbs : path.join(REPO_ROOT, storyRelOrAbs);
+    const storyData = StorySchema.parse(JSON.parse(fs.readFileSync(absStory, "utf8")));
+    const objDefs = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "locations", "_objects.json"), "utf8")) as Record<
+      string,
+      { parts?: Array<{ box?: number[]; cyl?: number[]; ball?: number; scale?: number[]; at?: number[] }> }
+    >;
+    const fpRadius = (use: string, scale = 1): number => {
+      const def = objDefs[use];
+      if (!def?.parts) return 0.4 * scale;
+      let r = 0;
+      for (const p of def.parts) {
+        if ((use.includes("tree") || use.includes("bamboo_cluster")) && p.at && p.at[1] > 1.2) continue;
+        const [x, , z] = p.at ?? [0, 0, 0];
+        if (p.box) r = Math.max(r, Math.hypot(x, z) + Math.hypot(p.box[0], p.box[2]) * 0.45);
+        else if (p.cyl) r = Math.max(r, Math.hypot(x, z) + Math.max(p.cyl[0], p.cyl[1]));
+        else if (typeof p.ball === "number") {
+          const sx = p.scale?.[0] ?? 1;
+          const sz = p.scale?.[2] ?? 1;
+          r = Math.max(r, Math.hypot(x, z) + p.ball * Math.max(sx, sz));
+        }
+      }
+      return Math.min(r, 2.2) * scale;
+    };
+    const skipCollision = new Set(["bird_flock_3d", "koi_fish_3d", "lotus_flower_cluster_3d", "duck_pond_3d"]);
+    const checkedLocs = new Set<string>();
+    for (const sh of storyData.shots) {
+      if (!sh.location || !/^(?:auto_)|_v(?:5[4-9]|[6-9]\d)/.test(sh.location) || checkedLocs.has(sh.location)) continue;
+      checkedLocs.add(sh.location);
+      const locPath = path.join(REPO_ROOT, "locations", `${sh.location}.json`);
+      if (!fs.existsSync(locPath)) continue;
+      const loc = JSON.parse(fs.readFileSync(locPath, "utf8")) as {
+        parts?: Array<{ use?: string; at?: [number, number, number]; scale?: number }>;
+      };
+      const items = (loc.parts ?? []).filter((p): p is { use: string; at: [number, number, number]; scale?: number } =>
+        Boolean(p.use && p.at && !skipCollision.has(p.use)),
+      );
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i];
+          const b = items[j];
+          const ra = fpRadius(a.use, a.scale ?? 1);
+          const rb = fpRadius(b.use, b.scale ?? 1);
+          const dist = Math.hypot(a.at[0] - b.at[0], a.at[2] - b.at[2]);
+          if (dist < ra + rb + 0.1) {
+            collisionHits.push(`${sh.location}: ${a.use}<->${b.use} (${dist.toFixed(2)}m < ${(ra + rb + 0.1).toFixed(2)}m)`);
+          }
+        }
+      }
+    }
+  }
+  push(
+    12,
+    "world.zero_3d_collisions",
+    collisionHits.length === 0,
+    collisionHits.length ? collisionHits.slice(0, 4).join(" | ") : "0 overlapping 3D animal/tree/prop footprints",
+  );
+
   const passedCount = checks.filter((c) => c.pass).length;
   return { passed: passedCount === checks.length, passedCount, totalCount: checks.length, checks };
 }
@@ -287,12 +347,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   if (jsonMode) {
     console.log(JSON.stringify(rep, null, 2));
   } else {
-    console.log(`\n🛡️ 11-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
+    console.log(`\n🛡️ 12-LAYER ANTI-FLAW SHIELD ("CHỐNG SẠN ĐA TẦNG"): ${rep.passedCount}/${rep.totalCount}`);
     for (const c of rep.checks) {
       const icon = c.pass ? "\x1b[32mPASS\x1b[0m" : "\x1b[31mFAIL\x1b[0m";
       console.log(`  ${icon}  [L${c.layer}] ${c.id.padEnd(32)} ${c.detail}`);
     }
-    console.log(rep.passed ? "✅ ALL 11 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
+    console.log(rep.passed ? "✅ ALL 12 ANTI-FLAW LAYERS PASSED" : "❌ ANTI-FLAW SHIELD BLOCKED DEFECTS");
   }
   process.exit(rep.passed ? 0 : 2);
 }
