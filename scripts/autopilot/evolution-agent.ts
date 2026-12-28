@@ -388,7 +388,22 @@ async function main() {
   }
 
   let briefs: EvolutionBriefs;
-  if (mode === "trends" || mode === "full" || mode === "research") {
+  if (mode === "trends" || mode === "train" || mode === "full" || mode === "research") {
+    if (mode === "train") {
+      const { trainFromOutDir } = await import("./self-train");
+      const trRes = trainFromOutDir(path.join(REPO_ROOT, "out"));
+      appendEvolutionLog({
+        timestamp: new Date().toISOString(),
+        mode,
+        provider: "self-train-v43",
+        kind: "research",
+        artifact: "state/agent-training-memory.json",
+        summary: `Tự huấn luyện não bộ: +${trRes.rulesAdded} quy tắc kỹ thuật, ${trRes.runsRecorded} lượt QA, cập nhật dữ liệu khán giả=${trRes.audienceUpdated}`,
+        verified: true,
+      });
+      console.log(`\n✅ SELF-TRAIN v43 HOÀN TẤT (+${trRes.rulesAdded} rules, audienceUpdated=${trRes.audienceUpdated})!`);
+      return;
+    }
     const trendSnap = await runTrendRadar({ maxPerChannel: 12 }).catch((err) => {
       console.warn(`⚠️ [TrendRadar] Lỗi tạm thời: ${String(err).slice(0, 140)}`);
       return null;
@@ -405,7 +420,9 @@ async function main() {
       });
     }
     if (mode === "trends") {
-      console.log(`\n✅ TREND RADAR HOÀN TẤT (đã cập nhật state/trending-topics.json & presets/evolution-briefs.json)!`);
+      const { trainFromOutDir } = await import("./self-train");
+      trainFromOutDir(path.join(REPO_ROOT, "out"));
+      console.log(`\n✅ TREND RADAR + AUDIENCE TRAIN HOÀN TẤT (đã cập nhật state/trending-topics.json & state/agent-training-memory.json)!`);
       return;
     }
     const res = await runViralResearch({ customUrl, skipDownload });

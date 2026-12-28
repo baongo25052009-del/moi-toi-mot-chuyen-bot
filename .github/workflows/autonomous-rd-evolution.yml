@@ -14,6 +14,7 @@ on:
         type: choice
         options:
           - trends
+          - train
           - graphics
           - full
           - heal
@@ -109,7 +110,7 @@ jobs:
           git config user.name "beanmen-evolution-agent"
           git config user.email "bot@users.noreply.github.com"
           shopt -s nullglob
-          for p in locations/auto_*.json locations/_objects.json presets/evolution-briefs.json references/VIRAL_RESEARCH_LATEST.md src/extensions/ scripts/blender/auto_*.py state/evolution-log.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json; do
+          for p in locations/auto_*.json locations/_objects.json presets/evolution-briefs.json references/VIRAL_RESEARCH_LATEST.md src/extensions/ scripts/blender/auto_*.py state/evolution-log.json state/agent-training-memory.json state/self-heal-log.json state/trending-topics.json state/llm-brain-stats.json; do
             [ -e "$p" ] && git add "$p" || true
           done
           if ! git diff --cached --quiet; then

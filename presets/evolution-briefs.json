@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-12-28T00:44:28.368Z",
+  "updatedAt": "2026-12-28T05:39:59.197Z",
   "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
     "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
     "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
     "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",

@@ -28,8 +28,11 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { StorySchema, type AmbienceCue, type Shot, type Story, type Timeline } from "../../src/schema";
 import { CUSTOM_FX_REGISTRY } from "../../src/extensions/custom-fx";
+import { CUSTOM_MOODS } from "../../src/extensions/custom-moods";
 import { callGeminiGenerateContent } from "./gemini-free";
 import { healStoryObject } from "./self-heal-video";
+import { critiqueStory } from "./story-critic";
+import { recordCritiqueScore } from "./self-train";
 import {
   BUILDS,
   CAM_ANGLES,
@@ -2268,12 +2271,25 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     }
     const memPath = path.join(REPO_ROOT, "state", "agent-training-memory.json");
     if (fs.existsSync(memPath)) {
-      const mem = JSON.parse(fs.readFileSync(memPath, "utf8")) as { learnedRules?: string[]; bannedCliches?: string[] };
+      const mem = JSON.parse(fs.readFileSync(memPath, "utf8")) as {
+        learnedRules?: string[];
+        bannedCliches?: string[];
+        genrePerformance?: Record<string, { avgViews: number; avgLikes: number }>;
+        winningHookPatterns?: Array<{ pattern: string; avgViews: number }>;
+      };
       const rules = (mem.learnedRules ?? []).slice(0, 6);
       const bans = (mem.bannedCliches ?? []).slice(0, 8);
-      if (rules.length || bans.length) {
+      const moodHints = Object.values(CUSTOM_MOODS)
+        .slice(0, 6)
+        .map((m) => `${m.id} (${m.label}; FX gợi ý: ${m.recommendedFx.join("/")})`);
+      const topHooks = (mem.winningHookPatterns ?? []).slice(0, 3).map((h) => `"${h.pattern}" (${h.avgViews} views TB)`);
+      const gp = mem.genrePerformance?.[genre];
+      if (rules.length || bans.length || moodHints.length) {
         evolutionSection += [
-          `\nBỘ NHỚ TỰ HUẤN LUYỆN CHỐNG SẠN (state/agent-training-memory.json):`,
+          `\nBỘ NHỚ TỰ HUẤN LUYỆN CHỐNG SẠN & KHÁN GIẢ v43 (state/agent-training-memory.json):`,
+          ...(gp ? [`- Hiệu suất thật chủ đề ${genre}: ~${gp.avgViews} views TB, ${gp.avgLikes} likes TB.`] : []),
+          ...(topHooks.length ? [`- Công thức mở đầu đang thắng trên CHÍNH kênh: ${topHooks.join(" | ")}`] : []),
+          ...(moodHints.length ? [`- Bảng màu/FX mới AI tự tiến hóa (ưu tiên phối hợp): ${moodHints.join(" · ")}`] : []),
           ...rules.map((r) => `- ${r}`),
           ...(bans.length ? [`- CẤM TUYỆT ĐỐI MÔ-TÍP CŨ: ${bans.join(" | ")}`] : []),
         ].join("\n");
@@ -3920,6 +3936,32 @@ async function main() {
   const finalStoryPath = path.join(storyDir, `auto-${runStamp}-${slug.slice(0, 32)}.json`);
   if (finalStoryPath !== tempStoryPath && fs.existsSync(tempStoryPath)) {
     fs.renameSync(tempStoryPath, finalStoryPath);
+  }
+  // v43 Showrunner Critic Brain: grade the episode across 7 dimensions & log actionable memory before rendering
+  try {
+    const memRaw = fs.existsSync(path.join(REPO_ROOT, "state", "agent-training-memory.json"))
+      ? (JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "state", "agent-training-memory.json"), "utf8")) as { bannedCliches?: string[] })
+      : {};
+    const criticReport = critiqueStory(story, {
+      recentTitles: history.entries.slice(-16).map((e) => e.title),
+      bannedCliches: memRaw.bannedCliches ?? [],
+    });
+    console.log(
+      `🧠 Showrunner Critic v43: ${criticReport.totalScore}/100 (Hạng ${criticReport.grade}) | Hook:${criticReport.dimensions.hookStrength} · AntiCliche:${criticReport.dimensions.antiCliche} · Role:${criticReport.dimensions.roleStorytelling} · Sync:${criticReport.dimensions.visualActionSync} · Cam:${criticReport.dimensions.cameraCinema} · Twist:${criticReport.dimensions.pacingTwist} · FX/Mood:${criticReport.dimensions.worldMoodFxSynergy}`,
+    );
+    if (criticReport.weaknesses.length > 0) {
+      console.log(`   Góp ý rút kinh nghiệm: ${criticReport.weaknesses.slice(0, 3).join(" | ")}`);
+    }
+    if (!dryRun) {
+      recordCritiqueScore({
+        title: story.title,
+        score: criticReport.totalScore,
+        grade: criticReport.grade,
+        weaknesses: criticReport.weaknesses,
+      });
+    }
+  } catch {
+    // non-fatal critic audit
   }
   // Self-healing board check BEFORE frame 0 (guarantees beanCutFrames=0, badSigns=0, lightless=0!)
   story = autoHealStoryBoard(story, finalStoryPath, genre, !dryRun);

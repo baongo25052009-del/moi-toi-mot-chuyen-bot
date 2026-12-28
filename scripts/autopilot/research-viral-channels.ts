@@ -23,7 +23,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ffmpegPath } from "../qa/ff";
-import { callGeminiGenerateContent } from "./gemini-free";
+import { callSmartFreeLlm, parseOrRepairJson } from "./llm-router";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CHANNELS_PATH = path.join(REPO_ROOT, "presets", "reference-channels.json");
@@ -87,121 +87,36 @@ export type EvolutionBriefs = {
   };
 };
 
-export async function callFreeLlmWaterfall(systemPrompt: string, userPrompt: string): Promise<{ provider: string; text: string } | null> {
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const groqKey = process.env.GROQ_API_KEY?.trim();
-  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
-  const ollamaUrl = process.env.OLLAMA_URL?.trim();
-
-  if (geminiKey) {
-    try {
-      const res = await callGeminiGenerateContent({
-        apiKey: geminiKey,
-        systemInstruction: systemPrompt,
-        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        responseMimeType: "application/json",
-        temperature: 0.75,
-        timeoutMs: 60_000,
-      });
-      return { provider: `gemini-free:${res.model}`, text: res.text };
-    } catch {
-      // fall through to next free provider
-    }
-  }
-
-  if (groqKey) {
-    try {
-      const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${groqKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          temperature: 0.75,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-        }),
-        signal: AbortSignal.timeout(60_000),
-      });
-      if (resp.ok) {
-        const j = (await resp.json()) as { choices?: Array<{ message?: { content?: string } }> };
-        const txt = j.choices?.[0]?.message?.content ?? "";
-        if (txt.trim()) return { provider: "groq-free:llama-3.3-70b", text: txt };
-      }
-    } catch {
-      // fall through
-    }
-  }
-
-  if (openRouterKey) {
-    for (const model of ["meta-llama/llama-3.3-70b-instruct:free", "google/gemini-2.0-flash-exp:free", "qwen/qwen3-32b:free"]) {
-      try {
-        const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${openRouterKey}`,
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/baongo25052009-del/moi-toi-mot-chuyen-bot",
-            "X-Title": "MoiToiMotChuyen-RD-Evolution",
-          },
-          body: JSON.stringify({
-            model,
-            temperature: 0.75,
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: userPrompt },
-            ],
-          }),
-          signal: AbortSignal.timeout(60_000),
-        });
-        if (!resp.ok) continue;
-        const j = (await resp.json()) as { choices?: Array<{ message?: { content?: string } }> };
-        const txt = j.choices?.[0]?.message?.content ?? "";
-        if (txt.trim()) return { provider: `openrouter-free:${model}`, text: txt };
-      } catch {
-        // try next free model
-      }
-    }
-  }
-
-  if (ollamaUrl) {
-    try {
-      const model = process.env.OLLAMA_MODEL?.trim() || "qwen2.5:7b-instruct";
-      const resp = await fetch(`${ollamaUrl.replace(/\/$/, "")}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model,
-          stream: false,
-          format: "json",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-        }),
-        signal: AbortSignal.timeout(120_000),
-      });
-      if (resp.ok) {
-        const j = (await resp.json()) as { message?: { content?: string } };
-        const txt = j.message?.content ?? "";
-        if (txt.trim()) return { provider: `ollama-local:${model}`, text: txt };
-      }
-    } catch {
-      // fall through
-    }
-  }
-
-  return null;
+export async function callFreeLlmWaterfall(
+  systemPrompt: string,
+  userPrompt: string,
+  tier?: "reasoning" | "creative" | "coding" | "fast",
+): Promise<{ provider: string; text: string } | null> {
+  const autoTier =
+    tier ??
+    (/(TypeScript|React|SVG|bpy|Blender|patch|error TS|cú pháp|sửa lỗi)/i.test(systemPrompt + " " + userPrompt)
+      ? "coding"
+      : /(phân tích|chấm điểm|tổng hợp|xếp hạng|chiến lược)/i.test(systemPrompt)
+        ? "reasoning"
+        : "creative");
+  const hit = await callSmartFreeLlm({ systemPrompt, userPrompt, tier: autoTier });
+  return hit ? { provider: hit.provider, text: hit.text } : null;
 }
 
 export function extractJsonBlock(raw: string): string {
   const stripped = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
   const a = stripped.indexOf("{");
   const b = stripped.lastIndexOf("}");
-  if (a < 0 || b <= a) throw new Error("LLM response did not contain a valid JSON object");
-  return stripped.slice(a, b + 1);
+  if (a >= 0 && b > a) {
+    const slice = stripped.slice(a, b + 1);
+    try {
+      JSON.parse(slice);
+      return slice;
+    } catch {
+      // fall through to smart JSON repair
+    }
+  }
+  return JSON.stringify(parseOrRepairJson(raw));
 }
 
 function hasYtDlp(): boolean {
