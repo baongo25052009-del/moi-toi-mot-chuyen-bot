@@ -143,6 +143,15 @@
       "artifact": "locations/auto_snow_balcony_extreme.json",
       "summary": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C với ánh đèn tím indigo huyền ảo",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-28T05:45:02.671Z",
+      "mode": "train",
+      "provider": "self-train-v43",
+      "kind": "research",
+      "artifact": "state/agent-training-memory.json",
+      "summary": "Tự huấn luyện não bộ: +0 quy tắc kỹ thuật, 0 lượt QA, cập nhật dữ liệu khán giả=true",
+      "verified": true
     }
   ]
 }
