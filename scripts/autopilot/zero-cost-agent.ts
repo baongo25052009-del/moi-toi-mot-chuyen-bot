@@ -1449,7 +1449,7 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
     }
     castOut[id] = cleanChar;
   });
-  out.cast = castOut;
+  out.cast = ensureUniqueCast(castOut, String(src.title ?? "moitoi"), loadRecentCastSignatures(8).combos);
 
   // Determine whether this story is late-night/moody so we sanitize banned cartoon SFX/FX cleanly
   const rawShots = Array.isArray(src.shots) ? src.shots : [];
@@ -2321,28 +2321,32 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
       "Thể loại: KINH DỊ BÍ ẨN ĐÊM KHUYA CÓ TWIST THÔNG MINH (câu chuyện lạ lùng ở phố cổ đêm sương, biệt thự đồi thông, rừng đêm, tàu điện ngầm cuối ngày hay ngôi đền tre — CẤM lặp tầng 13, thang máy, 3 giờ sáng hay phòng thí nghiệm khóa cửa!).",
   };
 
-  // Dynamically discover newly self-evolved 3D worlds (`locations/auto_*.json`) so videos NEVER stay stuck on old scenes!
+  // Dynamically discover ALL 3D worlds inside `locations/` (including auto_*, moon_far_side, pho_dem_mua, etc.) so videos never repeat old sets!
+  const recentCast = loadRecentCastSignatures(8);
   const evolvedLocs: string[] = [];
+  const allLibraryLocs: string[] = [];
   try {
     const locDir = path.join(REPO_ROOT, "locations");
     if (fs.existsSync(locDir)) {
       for (const fn of fs.readdirSync(locDir)) {
-        if (fn.startsWith("auto_") && fn.endsWith(".json")) {
-          evolvedLocs.push(fn.replace(/\.json$/, ""));
-        }
+        if (!fn.endsWith(".json") || fn.startsWith("_") || fn.includes(".bak")) continue;
+        const name = fn.replace(/\.json$/, "");
+        if (name.startsWith("auto_")) evolvedLocs.push(name);
+        else allLibraryLocs.push(name);
       }
     }
   } catch {
     // ignore fs error
   }
-  const recentLocSet = new Set(recentLocations);
-  const pool = [...new Set([...evolvedLocs, ...GENRE_LOCATIONS[genre]])];
-  const freshLocs = pool.filter((loc) => !recentLocSet.has(loc));
+  const recentLocSet = new Set([...recentLocations, ...recentCast.locations]);
+  const pool = [...new Set([...evolvedLocs, ...GENRE_LOCATIONS[genre], ...allLibraryLocs])];
+  const freshLocs = pool.filter((loc) => !recentLocSet.has(loc) && !DARK_HORROR_LOCATIONS.has(loc) || (isHorror && !recentLocSet.has(loc)));
   const staleLocs = pool.filter((loc) => recentLocSet.has(loc));
-  const allowedLocs = freshLocs.length >= 4 ? [...freshLocs, ...staleLocs] : pool;
+  // Strictly hide recently used sets from allowedLocs whenever >= 6 fresh worlds are available!
+  const allowedLocs = (freshLocs.length >= 6 ? freshLocs : pool).slice(0, 32);
   const avoidLocsLine = staleLocs.length
-    ? `\n   - CẤM LẶP BỐI CẢNH CŨ (ĐÃ DÙNG Ở CÁC TẬP GẦN ĐÂY): ${staleLocs.join(", ")} — HÃY CHỌN BỐI CẢNH MỚI TOANH Ở ĐẦU DANH SÁCH (như open_world_hoian_lantern_river, open_world_dalat_pine_villa, open_world_saigon_rooftop_skyline, open_world_halong_floating_village, open_world_carnival_ferris, open_world_cable_car_sky, open_world_temple_bamboo)!`
-    : `\n   - ƯU TIÊN CÁC BỐI CẢNH ĐIỆN ẢNH MỚI ĐẸP NHẤT v33: open_world_hoian_lantern_river (Phố cổ đèn lồng Hội An ven sông), open_world_dalat_pine_villa (Biệt thự rừng thông Đà Lạt), open_world_saigon_rooftop_skyline (Sân thượng tầng 88 hoàng hôn Sài Gòn), open_world_halong_floating_village (Làng chài Vịnh Ngọc Bích), tránh lặp lại mãi phố cũ/quán cà phê cũ!`;
+    ? `\n   - CẤM LẶP BỐI CẢNH CŨ (ĐÃ DÙNG Ở CÁC TẬP GẦN ĐÂY): ${staleLocs.slice(0, 18).join(", ")} — BẮT BUỘC CHỌN BỐI CẢNH MỚI TOANH Ở ĐẦU DANH SÁCH (không quay lại phòng lab/phòng khách/bệ tàu cũ)!`
+    : `\n   - ƯU TIÊN CÁC BỐI CẢNH 3D MỚI CHƯA LẶP (gồm cả auto_*, moon_far_side, pho_dem_mua, ben_xe_mua_dem, open_world_hoian_lantern_river, open_world_dalat_pine_villa, open_world_saigon_rooftop_skyline, open_world_halong_floating_village)!`;
   const evolvedFx = Object.keys(CUSTOM_FX_REGISTRY);
   const allowedFx = [...new Set([...(isHorror ? PROMPT_HORROR_FX : PROMPT_BRIGHT_FX), ...evolvedFx])];
 
@@ -2561,15 +2565,15 @@ ${recentList}
    - "light" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedLights)}.
    - "grade" CHỈ ưu tiên chọn trong: ${JSON.stringify(recommendedGrades)}.
    - CẤM hiệu ứng làm bẩn hình (scanlines, darken, spotlight, glitch, metallicGlint, comicBam, shockwave) và KHÔNG dùng godrays trong nhà/ban đêm/đáy biển!
-3. TẠO HÌNH NHÂN VẬT STICK-BEAN ĐA DẠNG (KHO TÓC & TRANG PHỤC v31) & DIỄN XUẤT KHỚP 1:1:
-   - "cast": OBJECT gồm 2–3 nhân vật CÓ NGOẠI HÌNH KHÁC BIỆT RÕ RÀNG (khác hair, hairColor, hat, glasses, outfit, màu áo, build/mustache/lashes):
-     * Kiểu tóc (hair): ${JSON.stringify(HAIR)} (nổi bật: "curlyPuff", "baldSide", "twoBlock", "sleekBob", "wolfCut", "highPuff", "braids", "pompadour", "sideSwept", "ancientTopknot")
-     * Trang phục (outfit): ${JSON.stringify(OUTFITS)} (nổi bật: "stripedTee", "cardigan", "aoDai", "aoBaBa", "streetHoodie", "chefApron", "policeVn", "zipJacket", "trenchCoat", "royalRobe")
+3. THIẾT KẾ NHÂN VẬT MỚI TOANH (KHÔNG CLONE TẬP CŨ!) & DIỄN XUẤT KHỚP 1:1:
+   - "cast": OBJECT gồm 2–3 nhân vật MỚI HOÀN TOÀN — **CẤM 2 nhân vật trùng tóc, trùng áo, trùng màu chính** và **CẤM lặp lại bất kỳ tạo hình nào từ các tập gần đây**:
+     * Tổ hợp đã dùng gần đây (CẤM LẶP): ${recentCast.descriptions.slice(0, 10).join(" | ") || "(chưa có)"}
+     * Kiểu tóc (hair — 22 kiểu): ${JSON.stringify(HAIR)}
+     * Trang phục (outfit — 26 bộ): ${JSON.stringify(OUTFITS)}
+     * Mũ (hat — 20 kiểu): ${JSON.stringify(HATS)}
      * Kính mắt (glasses): ["none", "round", "square", "sunglasses", "sportShades", "heartShades", "monocle"]
-     Ví dụ tạo hình vai diễn sinh động:
-     {"thief":{"name":"Tên trộm","color":"#dc2626","accentColor":"#facc15","outfit":"streetHoodie","hair":"wolfCut","hairColor":"#241b16","hat":"none","glasses":"sportShades","build":"normal"},
-      "officer":{"name":"Viên cảnh sát","color":"#1d4ed8","accentColor":"#facc15","outfit":"policeVn","hair":"short","hairColor":"#18181b","hat":"cap","mustache":true,"glasses":"none","build":"big"},
-      "referee":{"name":"Ông trọng tài","color":"#111827","accentColor":"#f8fafc","outfit":"stripedTee","hair":"baldSide","hairColor":"#d1d5db","hat":"none","glasses":"round","build":"normal"}}
+     * Dáng người (build): ["normal", "big", "skinny", "kid", "tall"] + phụ kiện mustache / beard / lashes / accentColor.
+     * Tự phối màu áo & tóc hài hòa, bám sát vai trò nhân vật (VD: cô thợ bánh, bác tài xế, ông thợ sửa đồng hồ, chị bán hoa...) — **KHÔNG chép lại mẫu cũ!**
    - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!), đảm bảo **>= 3 cảnh cận mặt ("close") và >= 2 cảnh cận vật chứng ("focus": "prop:...")**!
    - **QUY TẮC 12 LUẬT CỨNG (skills/moitoi-claude-shorts):**
      * **NÓI GÌ THẤY NẤY**: tắt tiếng vẫn đoán được từng câu đang kể gì (nói Mặt Trăng/ảnh/bụi/số tiền -> phải có đúng bối cảnh/đạo cụ đó, cấm bãi tên lửa lạc quẻ!).
@@ -3059,7 +3063,164 @@ const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
   panRight: "pushIn",
 };
 
-/** Infers distinct v30 story-matched cast appearance from script text (showcasing new hairstyles, outfits & sportShades!). */
+const CURATED_HERO_PALETTES: Array<{ color: string; accentColor: string }> = [
+  { color: "#2563eb", accentColor: "#facc15" },
+  { color: "#0f766e", accentColor: "#fcd34d" },
+  { color: "#b91c1c", accentColor: "#fde68a" },
+  { color: "#7c3aed", accentColor: "#a7f3d0" },
+  { color: "#c2410c", accentColor: "#fef08a" },
+  { color: "#15803d", accentColor: "#f8fafc" },
+  { color: "#be185d", accentColor: "#fde047" },
+  { color: "#0369a1", accentColor: "#fed7aa" },
+  { color: "#4338ca", accentColor: "#f9a8d4" },
+  { color: "#a16207", accentColor: "#e0f2fe" },
+  { color: "#334155", accentColor: "#38bdf8" },
+  { color: "#047857", accentColor: "#fbbf24" },
+  { color: "#9f1239", accentColor: "#cbd5e1" },
+  { color: "#6d28d9", accentColor: "#fde68a" },
+];
+
+const CURATED_HAIR_COLORS = ["#1b1d28", "#3a2417", "#5c351e", "#7a4a24", "#2e1f47", "#334155", "#6b2b23", "#cbd5e1"];
+const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress"].includes(o));
+const GENERAL_HAIRS = HAIR.filter((h) => h !== "none" && h !== "ancientTopknot");
+const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "round", "square", "sunglasses", "sportShades", "monocle"];
+const GENERAL_HATS: Array<string> = ["none", "none", "none", "none", "cap", "beanie", "beret", "bowler", "straw", "headphones", "bandana"];
+
+export interface RecentCastMemory {
+  combos: Set<string>;
+  descriptions: string[];
+  locations: Set<string>;
+}
+
+/** Scans the most recent generated stories so the agent never recycles the exact same character look or scene. */
+export function loadRecentCastSignatures(maxFiles = 8): RecentCastMemory {
+  const combos = new Set<string>();
+  const descriptions: string[] = [];
+  const locations = new Set<string>();
+  try {
+    const storiesDir = path.join(REPO_ROOT, "stories");
+    if (!fs.existsSync(storiesDir)) return { combos, descriptions, locations };
+    const files = fs
+      .readdirSync(storiesDir)
+      .filter((f) => /^(auto-|v\d+)/.test(f) && f.endsWith(".json"))
+      .map((f) => ({ f, mtime: fs.statSync(path.join(storiesDir, f)).mtimeMs }))
+      .sort((a, b) => b.mtime - a.mtime || b.f.localeCompare(a.f))
+      .slice(0, maxFiles);
+    for (const { f } of files) {
+      try {
+        const d = JSON.parse(fs.readFileSync(path.join(storiesDir, f), "utf8")) as {
+          cast?: Record<string, Record<string, unknown>>;
+          shots?: Array<{ location?: string }>;
+        };
+        for (const [id, ch] of Object.entries(d.cast ?? {})) {
+          const h = String(ch.hair ?? "none");
+          const o = String(ch.outfit ?? "shirt");
+          const col = String(ch.color ?? "");
+          combos.add(`${h}|${o}`);
+          if (descriptions.length < 16) descriptions.push(`${id}: ${h}+${o}(${col})`);
+        }
+        for (const sh of d.shots ?? []) {
+          if (sh.location) locations.add(sh.location);
+        }
+      } catch {
+        // ignore unreadable JSON
+      }
+    }
+  } catch {
+    // ignore fs errors
+  }
+  return { combos, descriptions, locations };
+}
+
+function stableHash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Guarantees every cast member has a unique hair, outfit, and primary color inside the story
+ * AND does not clone any (hair|outfit) combination from recent episodes.
+ */
+export function ensureUniqueCast(
+  cast: Record<string, Record<string, unknown>>,
+  seedText: string,
+  recentCombos: Set<string> = new Set(),
+): Record<string, Record<string, unknown>> {
+  const out: Record<string, Record<string, unknown>> = {};
+  const usedHairs = new Set<string>();
+  const usedOutfits = new Set<string>();
+  const usedColors = new Set<string>();
+  const baseHash = stableHash(seedText || "moitoi");
+
+  Object.entries(cast).forEach(([id, raw], idx) => {
+    const ch: Record<string, unknown> = { ...raw };
+    const roleHash = stableHash(`${baseHash}:${id}:${idx}`);
+    let hair = String(ch.hair ?? GENERAL_HAIRS[roleHash % GENERAL_HAIRS.length]);
+    let outfit = String(ch.outfit ?? GENERAL_OUTFITS[(roleHash >> 3) % GENERAL_OUTFITS.length]);
+    let color = String(ch.color ?? CURATED_HERO_PALETTES[(roleHash >> 5) % CURATED_HERO_PALETTES.length].color).toLowerCase();
+
+    const needsRedesign =
+      usedHairs.has(hair) ||
+      usedOutfits.has(outfit) ||
+      usedColors.has(color) ||
+      recentCombos.has(`${hair}|${outfit}`);
+
+    if (needsRedesign) {
+      // Pick fresh hair + outfit pair never used in this story OR recent episodes
+      let found = false;
+      for (let step = 0; step < GENERAL_HAIRS.length * GENERAL_OUTFITS.length; step++) {
+        const hCand = GENERAL_HAIRS[(roleHash + step * 5) % GENERAL_HAIRS.length];
+        const oCand = GENERAL_OUTFITS[(Math.floor(roleHash / 7) + step * 3) % GENERAL_OUTFITS.length];
+        if (!usedHairs.has(hCand) && !usedOutfits.has(oCand) && !recentCombos.has(`${hCand}|${oCand}`)) {
+          hair = hCand;
+          outfit = oCand;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        hair = GENERAL_HAIRS[(roleHash + idx * 7) % GENERAL_HAIRS.length];
+        outfit = GENERAL_OUTFITS[(roleHash + idx * 11) % GENERAL_OUTFITS.length];
+      }
+      // Pick harmonious color not used by co-star
+      for (let pIdx = 0; pIdx < CURATED_HERO_PALETTES.length; pIdx++) {
+        const pal = CURATED_HERO_PALETTES[(roleHash + pIdx) % CURATED_HERO_PALETTES.length];
+        if (!usedColors.has(pal.color.toLowerCase())) {
+          color = pal.color.toLowerCase();
+          ch.accentColor = pal.accentColor;
+          break;
+        }
+      }
+      ch.hair = hair;
+      ch.outfit = outfit;
+      ch.color = color;
+      if (!ch.hairColor || ch.hairColor === "#1b1d28") {
+        ch.hairColor = CURATED_HAIR_COLORS[(roleHash + idx * 3) % CURATED_HAIR_COLORS.length];
+      }
+      if (!ch.glasses || ch.glasses === "none") {
+        ch.glasses = GENERAL_GLASSES[(roleHash >> 2) % GENERAL_GLASSES.length];
+      }
+      if (!ch.hat || ch.hat === "none") {
+        ch.hat = GENERAL_HATS[(roleHash >> 4) % GENERAL_HATS.length];
+      }
+      const builds = ["normal", "big", "skinny", "tall"];
+      if (!ch.build || idx > 0) ch.build = builds[(roleHash + idx) % builds.length];
+    }
+
+    usedHairs.add(hair);
+    usedOutfits.add(outfit);
+    usedColors.add(color);
+    out[id] = ch;
+  });
+
+  return out;
+}
+
+/** Infers distinct story-matched cast appearance from script text without recycling the same 5 heroStyles or Khang clone. */
 function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Story["cast"] {
   const fullText = [
     ep.title,
@@ -3074,159 +3235,32 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
   for (const [id, c] of Object.entries(baseCast)) {
     out[id] = { ...c };
   }
-
-  // Rotate lead ("ban") across crisp v31 Stick-Bean hairstyles & outfits by episode number so videos stay fresh & vibrant!
-  if (out.ban) {
-    const epNum = parseInt(ep.id.replace(/\D+/g, ""), 10) || 0;
-    const heroStyles: Array<Partial<Story["cast"][string]>> = [
-      { outfit: "stripedTee", hair: "curlyPuff", hairColor: "#4a2c1c", color: "#2a569e" },
-      { outfit: "streetHoodie", hair: "twoBlock", hairColor: "#1b1d28", color: "#2563eb", accentColor: "#facc15" },
-      { outfit: "zipJacket", hair: "wolfCut", hairColor: "#1b1d28", color: "#0284c7" },
-      { outfit: "cardigan", hair: "pompadour", hairColor: "#2c1e16", color: "#0f766e" },
-      { outfit: "aoBaBa", hair: "sideSwept", hairColor: "#241914", color: "#4d7c4f", accentColor: "#f8f6f0" },
-    ];
-    out.ban = { ...out.ban, ...heroStyles[epNum % heroStyles.length] };
-  }
+  const recent = loadRecentCastSignatures(8);
 
   const secKey = Object.keys(out).find((k) => k !== "ban");
-  if (!secKey) return out;
-
-  if (/(cô bạn áo vàng|cô gái áo vàng)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Lan",
-      color: "#f59e0b",
-      outfit: "trenchCoat",
-      hair: "sleekBob",
-      hairColor: "#2b1c14",
-      hat: "none",
-      glasses: "none",
-      lashes: true,
-      build: "skinny",
-    };
-  } else if (/(hoàng thượng|nhà vua|đức vua|hoàng đế)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Hoàng Thượng",
-      color: "#d97706",
-      outfit: "royalRobe",
-      hair: "ancientTopknot",
-      hairColor: "#1f2937",
-      hat: "crown",
-      hatColor: "#facc15",
-      mustache: true,
-      glasses: "none",
-      build: "big",
-    };
-  } else if (/(đầu bếp|bánh mì|chủ quán phở|quán phở|tiệm bánh|bán phở)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Bác Bếp",
-      color: "#cc9e28",
-      accentColor: "#faf8f4",
-      outfit: "chefApron",
-      hair: "baldSide",
-      hairColor: "#e6e8f0",
-      hat: "chef",
-      mustache: true,
-      glasses: "none",
-      build: "big",
-    };
-  } else if (/(cảnh sát|công an|bảo vệ|tuần tra|bắt giữ)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Anh Hùng",
-      color: "#5f7a4e",
-      accentColor: "#f6c940",
-      outfit: "policeVn",
-      hair: "short",
-      hairColor: "#1e293b",
-      hat: "police",
-      hatColor: "#4b623d",
-      glasses: "none",
-      build: "normal",
-    };
-  } else if (/(nông dân|miền tây|làng quê|bà con|bác nông)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Bác Tư",
-      color: "#6b5038",
-      accentColor: "#f8f6f0",
-      outfit: "aoBaBa",
-      hair: "baldSide",
-      hairColor: "#e2e4ec",
-      hat: "straw",
-      mustache: true,
-      glasses: "none",
-      build: "normal",
-    };
-  } else if (/(áo dài|cô giáo|nữ sinh|truyền thống|ngày tết)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Ngọc",
-      color: "#e11d48",
-      outfit: "aoDai",
-      hair: "braids",
-      hairColor: "#1e1b24",
-      hat: "none",
-      glasses: "none",
-      lashes: true,
-      build: "skinny",
-    };
-  } else if (/(cô gái|cô bạn|sếp nữ|chị chủ)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Mai",
-      color: "#e11d48",
-      outfit: "trenchCoat",
-      hair: "highPuff",
-      hairColor: "#3b1d0e",
-      hat: "none",
-      lashes: true,
-      glasses: "round",
-      build: "skinny",
-    };
-  } else if (/(thám tử|điều tra|luật sư)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Thám Tử Ba",
-      color: "#b48a5a",
-      outfit: "trenchCoat",
-      hair: "sideSwept",
-      hairColor: "#334155",
-      hat: "bowler",
-      hatColor: "#334155",
-      mustache: true,
-      glasses: "monocle",
-      build: "normal",
-    };
-  } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Ông Ba",
-      color: "#cc9e28",
-      outfit: "cardigan",
-      hair: "baldSide",
-      hairColor: "#e6e8f0",
-      hat: "none",
-      mustache: true,
-      glasses: "monocle",
-      build: "big",
-    };
-  } else if (/(đối thủ|kẻ thù|tên|kẻ nói dối|thiên tài|tay đua|vận động viên)/i.test(fullText)) {
-    out[secKey] = {
-      ...out[secKey],
-      name: "Khang",
-      color: "#dc2626",
-      outfit: "streetHoodie",
-      hair: "pompadour",
-      hairColor: "#1e293b",
-      hat: "none",
-      glasses: "sportShades",
-      build: "tall",
-    };
+  if (secKey) {
+    if (/(cô bạn áo vàng|cô gái áo vàng)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Lan", color: "#f59e0b", outfit: "trenchCoat", hair: "sleekBob", hairColor: "#2b1c14", hat: "none", glasses: "none", lashes: true, build: "skinny" };
+    } else if (/(hoàng thượng|nhà vua|đức vua|hoàng đế)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Hoàng Thượng", color: "#d97706", outfit: "royalRobe", hair: "ancientTopknot", hairColor: "#1f2937", hat: "crown", hatColor: "#facc15", mustache: true, glasses: "none", build: "big" };
+    } else if (/(đầu bếp|bánh mì|chủ quán phở|quán phở|tiệm bánh|bán phở)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Bác Bếp", color: "#cc9e28", accentColor: "#faf8f4", outfit: "chefApron", hair: "baldSide", hairColor: "#e6e8f0", hat: "chef", mustache: true, glasses: "none", build: "big" };
+    } else if (/(cảnh sát|công an|bảo vệ|tuần tra|bắt giữ)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Anh Hùng", color: "#5f7a4e", accentColor: "#f6c940", outfit: "policeVn", hair: "short", hairColor: "#1e293b", hat: "police", hatColor: "#4b623d", glasses: "none", build: "normal" };
+    } else if (/(nông dân|miền tây|làng quê|bà con|bác nông)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Bác Tư", color: "#6b5038", accentColor: "#f8f6f0", outfit: "aoBaBa", hair: "baldSide", hairColor: "#e2e4ec", hat: "straw", mustache: true, glasses: "none", build: "normal" };
+    } else if (/(áo dài|cô giáo|nữ sinh|truyền thống|ngày tết)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Ngọc", color: "#e11d48", outfit: "aoDai", hair: "braids", hairColor: "#1e1b24", hat: "none", glasses: "none", lashes: true, build: "skinny" };
+    } else if (/(cô gái|cô bạn|sếp nữ|chị chủ)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Mai", color: "#e11d48", outfit: "trenchCoat", hair: "highPuff", hairColor: "#3b1d0e", hat: "none", lashes: true, glasses: "round", build: "skinny" };
+    } else if (/(thám tử|điều tra|luật sư)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Thám Tử Ba", color: "#b48a5a", outfit: "trenchCoat", hair: "sideSwept", hairColor: "#334155", hat: "bowler", hatColor: "#334155", mustache: true, glasses: "monocle", build: "normal" };
+    } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan)/i.test(fullText)) {
+      out[secKey] = { ...out[secKey], name: "Ông Ba", color: "#cc9e28", outfit: "cardigan", hair: "baldSide", hairColor: "#e6e8f0", hat: "none", mustache: true, glasses: "monocle", build: "big" };
+    }
   }
-  return out;
+
+  return ensureUniqueCast(out as Record<string, Record<string, unknown>>, `${ep.id}:${ep.title}`, recent.combos) as Story["cast"];
 }
 
 /** Suggests a concrete visible prop matching the Vietnamese narration so shots never stay empty! */
