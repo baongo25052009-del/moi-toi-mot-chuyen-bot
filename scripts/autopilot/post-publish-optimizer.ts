@@ -269,7 +269,7 @@ async function main() {
           entry.pendingComment = upgraded;
           historyDirty = true;
           commentsPosted++;
-          const msg = `Đã đăng bình luận mở màn kéo tương tác cho "${liveTitle.slice(0, 48)}"`;
+          const msg = `Đã đăng bình luận mở màn kéo tương tác cho "${liveTitle.replace(/\s*#shorts\s*$/i, "").trim().slice(0, 48)}"`;
           console.log(`✅ ${msg}`);
           newEvents.push({ at: nowIso, videoId: vid, action: "comment_posted", summary: msg });
         } catch (err) {

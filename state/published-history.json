@@ -71,7 +71,14 @@
           "likes": 7,
           "comments": 3
         }
-      ]
+      ],
+      "titleVariants": [
+        "Mật Mã Thí Nghiệm Phòng Bốn Mươi Tư",
+        "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này",
+        "Bên Trong Phòng 44 Đang Giấu Bí Mật Gì?"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a"
     },
     {
       "id": "auto-2026-12-14-1797147956815",
@@ -250,7 +257,14 @@
           "likes": 6,
           "comments": 2
         }
-      ]
+      ],
+      "titleVariants": [
+        "Sẽ Ra Sao Nếu Bạn Phải Sinh Tồn 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
+        "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
+        "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng!"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a"
     },
     {
       "id": "auto-2026-12-23-1797751512719",
@@ -275,7 +289,14 @@
           "likes": 8,
           "comments": 2
         }
-      ]
+      ],
+      "titleVariants": [
+        "Khi Đồ Càng Nhẹ Càng Nặng Ngàn Cân Còn Két Sắt Lại Bay Lơ Lửng",
+        "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời?",
+        "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay!"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a"
     },
     {
       "id": "auto-2026-12-25-1798120301408",
@@ -300,7 +321,14 @@
           "likes": 5,
           "comments": 1
         }
-      ]
+      ],
+      "titleVariants": [
+        "Vụ Mua Lại Sân Vận Động Bằng Hai Trăm Con Gà Trống",
+        "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động?",
+        "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà!"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a"
     },
     {
       "id": "auto-2026-12-25-1798133684499",
@@ -354,7 +382,14 @@
           "comments": 0
         }
       ],
-      "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg"
+      "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
+      "titleVariants": [
+        "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
+        "Thứ Kỳ Lạ Bị Giấu 58 Năm Trong Ảnh Mặt Trăng!",
+        "Phóng To Ảnh Mặt Trăng 1968: Phát Hiện Gây Sốc!"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a"
     }
   ]
 }

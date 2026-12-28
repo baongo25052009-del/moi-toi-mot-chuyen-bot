@@ -310,9 +310,10 @@ export function evaluateTitleAbTest(
     return { action: "keep", nextStatus: curStatus, reason: `Mới đăng ${ageHours.toFixed(1)}h (< 24h) — giữ nguyên để thuật toán phân phối` };
   }
 
-  const safeMedian = Math.max(400, channelMedianViews || 0);
-  const winThreshold = Math.max(850, Math.round(safeMedian * 0.72));
-  const weakThreshold = Math.max(350, Math.round(safeMedian * 0.52));
+  const safeMedian = Math.max(500, channelMedianViews || 0);
+  // v49: Only lock "winning" once a Short genuinely BREAKS OUT above the 1K seed ceiling!
+  const winThreshold = Math.max(1800, Math.round(safeMedian * 1.45));
+  const weakThreshold = Math.max(900, Math.round(safeMedian * 0.96));
 
   if (currentViews >= winThreshold) {
     return {

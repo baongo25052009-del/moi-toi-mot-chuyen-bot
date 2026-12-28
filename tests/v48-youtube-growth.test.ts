@@ -110,8 +110,8 @@ test("v48 evaluateTitleAbTest respects 24h warmup, protects winners, rotates A -
   const young = evaluateTitleAbTest(base, 120, 1200, t0 + 10 * 3_600_000);
   assert.equal(young.action, "keep");
 
-  // >= 24h & strong views: lock winning title
-  const win = evaluateTitleAbTest(base, 1100, 1200, t0 + 30 * 3_600_000);
+  // >= 24h & strong breakout views (> 1800): lock winning title
+  const win = evaluateTitleAbTest(base, 1950, 1200, t0 + 30 * 3_600_000);
   assert.equal(win.action, "mark_winning");
   assert.equal(win.nextStatus, "winning");
 

@@ -57,9 +57,12 @@ export type CriticReport = {
   rewriteAdvice: string[];
 };
 
-const BORING_INTRO_RE = /^(xin chào|hôm nay|chúng ta sẽ|mình sẽ kể|câu chuyện hôm nay|trong video này)/i;
-const HOOK_POWER_RE = /(sẽ ra sao|chuyện gì xảy ra|đừng bao giờ|tại sao|vì sao|bí ẩn|bỗng|đột nhiên|chỉ trong|một luật|không ai ngờ|bật tung|đánh cắp|biến mất|đảo ngược)/i;
-const TWIST_CUE_RE = /(hóa ra|ai ngờ|ngược lại|không phải|bất ngờ|sự thật|mới phát hiện|thật ra|lật kèo|chính là|cú ngoặt|nhầm to|bị lừa)/i;
+const BORING_INTRO_RE = /^(xin chào|hôm nay|chúng ta sẽ|mình sẽ kể|câu chuyện hôm nay|trong video này|nhìn kĩ|nhìn kỹ|thử thách tiết kiệm)/i;
+const HOOK_POWER_RE = /(sẽ ra sao|chuyện gì xảy ra|đừng bao giờ|tại sao|vì sao|bí ẩn|bỗng|đột nhiên|chỉ trong|một luật|không ai ngờ|bật tung|đánh cắp|biến mất|đảo ngược|\d+\s*(giây|phút|giờ|ngày|tỷ|triệu|nghìn|con|độ|m))/i;
+const TWIST_CUE_RE = /(hóa ra|ai ngờ|ngược lại|không phải|bất ngờ|sự thật|mới phát hiện|thật ra|lật kèo|chính là|cú ngoặt|nhầm to|bị lừa|từ đầu)/i;
+const MORAL_ENDING_RE = /(thế mới biết|ý nghĩa riêng|bài học rút ra|bài học cuộc sống|chờ ta khám phá|từ đó trở đi|mãi mãi hạnh phúc|đôi khi khiến cả thế giới|câu chuyện cho thấy)/i;
+const REHOOK_CUE_RE = /(nhưng chưa|chưa dừng lại|ai ngờ|nào ngờ|tệ hơn nữa|bất ngờ hơn|đúng lúc|ngay giây|vừa lúc|không ngờ|thế nhưng|bỗng nhiên|sự thật là|chỉ còn)/i;
+const DANGLING_TITLE_END_RE = /\b(suốt|và|của|là|trong|với|khi|để|bị|mà|cho|nhưng|từ|trên|dưới|giữa|rất|hơi|một|những|các|này|đó|nào|thời|hạnh)$/i;
 const ROLE_WORD_RE = /\b(tên trộm|lão thợ rèn|viên cảnh sát|ông trọng tài|thanh niên|chủ quán|bà bán|vị khách|thám tử|bác tài|cô giáo|cậu học trò|người gác|lão chủ|phi hành gia|nhà khoa học|kẻ lạ mặt|tên móc túi|anh shipper|ông lão)\b/gi;
 const ACTION_VERB_RE = /\b(chạy|lao|phóng|nhảy|mở|đóng|bật|tắt|ném|giật|chụp|ngã|sụp|trao|cầm|đập|trượt|đuổi|trốn|quay|đẩy|kéo|lẻn|rơi|bay)\b/i;
 const CROWD_MENTION_RE = /\b(giải chạy|marathon|đám đông|cả phố|chợ đêm|khán giả|hàng trăm người|đoàn người|đường đua)\b/i;
@@ -85,24 +88,48 @@ export function critiqueStory(
   const rewriteAdvice: string[] = [];
 
   const title = String(story.title ?? "");
+  const cleanTitleNoTag = title.replace(/\s*#shorts\s*$/i, "").replace(/[.!?…]+$/, "").trim();
   const allText = `${title} ${shots.map((s) => s.say ?? "").join(" ")}`;
   const words = shots.reduce((acc, s) => acc + String(s.say ?? "").trim().split(/\s+/).filter(Boolean).length, 0);
 
-  // 1. Hook Strength (0-100)
-  const s1Say = String(shots[0]?.say ?? "").trim();
+  // 1. Hook Strength (0-100) — strict v49 break-1k rules for frame 0-3s!
+  const s1 = shots[0];
+  const s1Say = String(s1?.say ?? "").trim();
   const s1Words = s1Say.split(/\s+/).filter(Boolean).length;
   let hookStrength = 55;
   if (BORING_INTRO_RE.test(s1Say)) {
     hookStrength -= 35;
     weaknesses.push("Mở đầu chậm/giới thiệu sáo rỗng");
-    rewriteAdvice.push("Cắt lời chào ở cảnh 1 — ném thẳng vào biến cố hoặc câu hỏi tò mò trong <= 16 từ.");
+    rewriteAdvice.push("Cắt lời chào/câu hỏi rỗng ở cảnh 1 — ném thẳng vào biến cố hoặc con số sốc trong 8–13 từ.");
   }
-  if (HOOK_POWER_RE.test(s1Say) || HOOK_POWER_RE.test(title)) hookStrength += 30;
-  if (s1Words >= 6 && s1Words <= 20) hookStrength += 15;
-  else if (s1Words > 26) {
-    hookStrength -= 15;
+  if (HOOK_POWER_RE.test(s1Say) || HOOK_POWER_RE.test(title)) hookStrength += 25;
+  if (s1Words >= 6 && s1Words <= 14) hookStrength += 15;
+  else if (s1Words >= 15 && s1Words <= 18) {
+    hookStrength -= 10;
     weaknesses.push(`Câu mở đầu hơi dài (${s1Words} từ)`);
-    rewriteAdvice.push("Rút gọn câu cảnh 1 xuống 10–18 từ để bắt người xem trong 3 giây đầu.");
+    rewriteAdvice.push("Rút gọn câu cảnh 1 xuống 8–13 từ để chốt hook trong 2.5 giây đầu.");
+  } else if (s1Words > 18) {
+    hookStrength -= 28;
+    weaknesses.push(`Câu mở đầu quá dài (${s1Words} từ — nguy cơ bị lướt qua ở giây 2)`);
+    rewriteAdvice.push("Cắt mạnh câu cảnh 1 xuống <= 13 từ, đẩy phần giải thích sang cảnh 2.");
+  }
+  if (s1?.framing === "vast") {
+    hookStrength -= 28;
+    weaknesses.push("Cảnh 1 dùng góc vast quá xa làm nhân vật nhỏ tí trên màn hình dọc");
+    rewriteAdvice.push('Đổi cảnh 1 sang framing: "medium" hoặc "close" để đập mặt & hành động vào mắt ngay giây 0; đẩy cảnh "vast" sang cảnh 2 hoặc 3.');
+  } else if (s1?.framing === "close" || s1?.framing === "medium") {
+    hookStrength += 8;
+  }
+  if ((s1?.sfx?.length ?? 0) > 0) {
+    hookStrength += 7;
+  } else {
+    weaknesses.push("Cảnh 1 thiếu âm thanh mở màn bắt tai");
+    rewriteAdvice.push("Thêm 1 SFX sắc gọn hợp cảnh ở cảnh 1 (vd: click, shutter, whoosh, thud).");
+  }
+  if (DANGLING_TITLE_END_RE.test(cleanTitleNoTag)) {
+    hookStrength -= 18;
+    weaknesses.push(`Tiêu đề bị cụt từ lơ lửng ở cuối ("${cleanTitleNoTag}")`);
+    rewriteAdvice.push("Viết lại tiêu đề gọn <= 54 ký tự, tròn nghĩa tiếng Việt.");
   }
   hookStrength = Math.max(0, Math.min(100, hookStrength));
 
@@ -209,19 +236,35 @@ export function critiqueStory(
   }
   cameraCinema = Math.max(0, Math.min(100, cameraCinema));
 
-  // 6. Pacing & Twist Payoff (0-100)
+  // 6. Pacing, Mid-Video Re-hook & Anti-Moral Twist Payoff (0-100)
   const tailText = shots.slice(-2).map((s) => s.say ?? "").join(" ");
+  const midText = shots.slice(2, Math.min(shots.length - 1, 7)).map((s) => s.say ?? "").join(" ");
   let pacingTwist = 50;
-  if (words >= 120 && words <= 215) pacingTwist += 25;
+  if (words >= 120 && words <= 220) pacingTwist += 20;
   else if (words < 105) {
     pacingTwist -= 20;
     weaknesses.push(`Kịch bản hơi ngắn (${words} từ, nguy cơ < 45 giây)`);
-    rewriteAdvice.push("Mở rộng lên 130–185 từ để video đủ 46–60 giây và câu chuyện tròn trịa.");
+    rewriteAdvice.push("Giữ 190–215 từ để video gọn chặt 45–51 giây.");
+  } else if (words > 235) {
+    pacingTwist -= 12;
+    weaknesses.push(`Kịch bản hơi dài (${words} từ) dễ tụt % xem hết`);
+    rewriteAdvice.push("Cô đọng lại 190–215 từ, cắt câu mô tả thừa.");
   }
-  if (TWIST_CUE_RE.test(tailText)) pacingTwist += 20;
+  if (REHOOK_CUE_RE.test(midText)) pacingTwist += 10;
+  else {
+    pacingTwist -= 14;
+    weaknesses.push("Thiếu cú lật giữa video (re-hook quanh giây 14–20)");
+    rewriteAdvice.push('Chèn 1 nhịp giữ chân ở cảnh 3–5 (vd: "Nhưng chưa dừng lại...", "Ai ngờ ngay giây sau...").');
+  }
+  if (TWIST_CUE_RE.test(tailText)) pacingTwist += 18;
   else {
     weaknesses.push("Đoạn kết thiếu cú ngoặt bất ngờ rõ nét");
     rewriteAdvice.push('Bổ sung cú lật kèo rõ ở 2 cảnh cuối (ví dụ: "Hóa ra...", "Ai ngờ...").');
+  }
+  if (MORAL_ENDING_RE.test(tailText)) {
+    pacingTwist -= 35;
+    weaknesses.push("Câu kết mang màu đạo lý/sách giáo khoa làm tụt like và replay");
+    rewriteAdvice.push("Xóa sạch câu đạo lý cuối video — chốt thẳng bằng cú twist ngắn <= 14 từ gây sốc hoặc bật cười.");
   }
   if (shots.some((s) => Boolean(s.silenceDrop))) pacingTwist += 5;
   pacingTwist = Math.max(0, Math.min(100, pacingTwist));
@@ -245,13 +288,13 @@ export function critiqueStory(
   worldMoodFxSynergy = Math.max(0, Math.min(100, worldMoodFxSynergy));
 
   const totalScore = Math.round(
-    hookStrength * 0.20 +
-      antiCliche * 0.18 +
-      roleStorytelling * 0.12 +
-      visualActionSync * 0.18 +
-      cameraCinema * 0.14 +
-      pacingTwist * 0.12 +
-      worldMoodFxSynergy * 0.06,
+    hookStrength * 0.24 +
+      antiCliche * 0.16 +
+      roleStorytelling * 0.11 +
+      visualActionSync * 0.16 +
+      cameraCinema * 0.12 +
+      pacingTwist * 0.16 +
+      worldMoodFxSynergy * 0.05,
   );
   const grade: CriticReport["grade"] =
     totalScore >= 90 ? "S" : totalScore >= 80 ? "A" : totalScore >= 70 ? "B" : totalScore >= 58 ? "C" : "D";

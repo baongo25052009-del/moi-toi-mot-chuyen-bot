@@ -178,27 +178,43 @@ const musicCurve = (tl: Timeline, mix: Mix, fps: number, dropEnv: Float32Array):
   return out;
 };
 
+function buildHookHeadline(rawTitle: string): string {
+  const clean = rawTitle
+    .replace(/\s*#shorts\s*$/i, "")
+    .replace(/#\S+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!clean) return "";
+  // Prefer the sharpest clause before ":" or "—" if it fits cleanly
+  const firstClause = clean.split(/[:—–]/)[0]?.trim() || clean;
+  const src = firstClause.length >= 12 && firstClause.length <= 36 ? firstClause : clean;
+  const words = src.split(/\s+/).filter(Boolean);
+  const picked = words.slice(0, 6).join(" ").replace(/[,:;–—-]+$/, "").trim();
+  return picked.length >= 8 ? picked.toUpperCase() : "";
+}
+
 const SeriesAndSubscribeOverlay: React.FC<{ tl: Timeline; frame: number; fps: number }> = ({ tl, frame, fps }) => {
   const format = tl.story.format ?? "9:16";
   const isWide = format === "16:9";
   const t = frame / fps;
   const totalSec = tl.durationInFrames / fps;
-  const topPx = isWide ? 42 : 96;
+  const topPx = isWide ? 40 : 94;
 
-  // 1) Opening series identity badge (0.0s -> 2.4s)
+  // 1) Opening visual scroll-stopper Hook Banner (0.0s -> 2.15s) + compact series kicker
   const seriesText = (tl.story.seriesTag ?? "").normalize("NFC").trim();
-  const showSeries = seriesText.length >= 2 && t <= 2.4;
-  const seriesOp = showSeries ? clamp(Math.min(t / 0.22, (2.4 - t) / 0.35)) : 0;
+  const hookHeadline = buildHookHeadline(tl.story.title ?? "");
+  const showHook = (hookHeadline.length >= 6 || seriesText.length >= 2) && t <= 2.2;
+  const hookOp = showHook ? clamp(Math.min(t / 0.14, (2.2 - t) / 0.28)) : 0;
+  const hookScale = showHook ? 0.92 + 0.08 * easeOut(clamp(t / 0.2)) : 1;
 
-  // 2) Subtle end-beat subscribe reminder (last 2.6s only for full episodes >= 15s)
-  const ctaStart = totalSec - 2.6;
+  // 2) Ultra-brief end-beat subscribe reminder (ONLY last 1.45s so viewers don't sense "video ending" early!)
+  const ctaStart = totalSec - 1.45;
   const showSub = totalSec >= 15 && t >= ctaStart;
   const subAge = Math.max(0, t - ctaStart);
-  const subOp = showSub ? clamp(Math.min(subAge / 0.28, (totalSec - t) / 0.25)) : 0;
-  const subY = showSub ? Math.round((1 - easeOut(clamp(subAge / 0.32))) * -18) : 0;
-  const subPulse = showSub ? 1 + 0.025 * Math.sin(subAge * Math.PI * 2.2) : 1;
+  const subOp = showSub ? clamp(Math.min(subAge / 0.18, (totalSec - t) / 0.16)) : 0;
+  const subY = showSub ? Math.round((1 - easeOut(clamp(subAge / 0.22))) * -14) : 0;
 
-  if (seriesOp <= 0.01 && subOp <= 0.01) return null;
+  if (hookOp <= 0.01 && subOp <= 0.01) return null;
 
   return (
     <AbsoluteFill
@@ -207,47 +223,82 @@ const SeriesAndSubscribeOverlay: React.FC<{ tl: Timeline; frame: number; fps: nu
         alignItems: isWide ? "flex-start" : "center",
         justifyContent: "flex-start",
         paddingTop: topPx,
-        paddingLeft: isWide ? 56 : 0,
+        paddingLeft: isWide ? 56 : 36,
+        paddingRight: isWide ? 56 : 36,
       }}
     >
-      {seriesOp > 0.01 && (
+      {hookOp > 0.01 && (
         <div
           style={{
-            opacity: seriesOp,
-            padding: isWide ? "8px 18px" : "9px 24px",
-            borderRadius: 999,
-            background: "rgba(15, 16, 26, 0.72)",
-            border: "2px solid rgba(255, 224, 96, 0.78)",
-            boxShadow: "0 6px 18px rgba(0, 0, 0, 0.42)",
-            color: "#ffe866",
-            fontFamily: FONT,
-            fontSize: isWide ? 22 : 28,
-            fontWeight: 900,
-            letterSpacing: 0.6,
-            textTransform: "uppercase",
+            opacity: hookOp,
+            transform: `scale(${hookScale.toFixed(3)})`,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: isWide ? "flex-start" : "center",
+            gap: 8,
+            maxWidth: isWide ? 980 : 940,
+            textAlign: isWide ? "left" : "center",
           }}
         >
-          {seriesText}
+          {seriesText.length >= 2 && (
+            <div
+              style={{
+                padding: isWide ? "4px 14px" : "5px 18px",
+                borderRadius: 999,
+                background: "rgba(220, 38, 38, 0.90)",
+                color: "#fff",
+                fontFamily: FONT,
+                fontSize: isWide ? 18 : 22,
+                fontWeight: 900,
+                letterSpacing: 0.8,
+                textTransform: "uppercase",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
+              }}
+            >
+              {seriesText}
+            </div>
+          )}
+          {hookHeadline.length >= 6 && (
+            <div
+              style={{
+                padding: isWide ? "6px 18px" : "8px 22px",
+                borderRadius: 16,
+                background: "rgba(10, 12, 22, 0.72)",
+                border: "2px solid rgba(255, 228, 72, 0.85)",
+                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.50)",
+                color: "#ffe84f",
+                fontFamily: FONT,
+                fontSize: isWide ? 34 : 44,
+                fontWeight: 900,
+                lineHeight: 1.12,
+                letterSpacing: 0.2,
+                WebkitTextStroke: isWide ? "4px #0f0c14" : "5px #0f0c14",
+                paintOrder: "stroke fill",
+              }}
+            >
+              {hookHeadline}
+            </div>
+          )}
         </div>
       )}
       {subOp > 0.01 && (
         <div
           style={{
             opacity: subOp,
-            transform: `translateY(${subY}px) scale(${subPulse.toFixed(3)})`,
-            padding: isWide ? "9px 22px" : "11px 28px",
+            transform: `translateY(${subY}px)`,
+            padding: isWide ? "8px 20px" : "10px 26px",
             borderRadius: 999,
-            background: "linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(185, 28, 28, 0.92))",
-            border: "2px solid rgba(255, 255, 255, 0.85)",
-            boxShadow: "0 8px 22px rgba(0, 0, 0, 0.48)",
+            background: "linear-gradient(135deg, rgba(220, 38, 38, 0.94), rgba(185, 28, 28, 0.94))",
+            border: "2px solid rgba(255, 255, 255, 0.88)",
+            boxShadow: "0 8px 20px rgba(0, 0, 0, 0.45)",
             color: "#fff",
             fontFamily: FONT,
-            fontSize: isWide ? 22 : 29,
+            fontSize: isWide ? 22 : 28,
             fontWeight: 900,
             letterSpacing: 0.3,
           }}
         >
-          {"🔔 ĐĂNG KÝ · Tập mới 11:15 & 20:30"}
+          {"🔔 ĐĂNG KÝ · 11:15 & 20:30"}
         </div>
       )}
     </AbsoluteFill>

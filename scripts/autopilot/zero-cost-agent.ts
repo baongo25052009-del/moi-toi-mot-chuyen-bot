@@ -2466,12 +2466,12 @@ export function buildDirectorPrompt(genre: Genre, usedTitles: string[], prevErro
     : "";
 
   return `Bạn là đạo diễn hoạt hình 2.5D Beanmen v35 (phong cách Ricks Clips: nhân vật 2D sắc nét trong thế giới 3D KHỔNG LỒ 200m đầy đủ góc quay điện ảnh worm/low/high/bird/ots/dutch & cảnh chạy tracking lướt qua thành phố thật, giọng kể hài hước cuốn hút không bao giờ nhàm chán, chữ trong khung hình 100% Tiếng Việt!) cho kênh YouTube Shorts "Mỗi Tối Một Chuyện".
-Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**46–58 giây — BẮT BUỘC TỪ 45 GIÂY TRỞ LÊN để kể đủ đầu-cuối cực cuốn!**, **12–15 cảnh liền mạch**, mỗi cảnh **3.2–4.2 giây**, tổng **195–240 từ tiếng Việt**).
+Hãy sáng tác 1 kịch bản hoạt hình 2.5D DỌC 9:16 MỚI HOÀN TOÀN bằng Tiếng Việt (**45–52 giây chặt như búa gõ để kéo % xem hết lên >= 85%!** — **13–15 cảnh nhịp nhanh**, mỗi cảnh **2.6–3.8 giây**, tổng **190–215 từ tiếng Việt** — KHÔNG lê thê!).
 ${topicDirective}
 ${genreBrief[genre]}
 ${evolutionSection}
 
-LUẬT KỂ CHUYỆN & ĐIỆN ẢNH TRIỆU VIEW v35 (QUAN TRỌNG NHẤT — VI PHẠM SẼ BỊ LOẠI NGAY LẬP TỨC!):
+LUẬT KỂ CHUYỆN & ĐIỆN ẢNH TRIỆU VIEW v49 — PHÁ TRẦN 1K VIEW (VI PHẠM SẼ BỊ LOẠI NGAY LẬP TỨC!):
 1. TUYỆT ĐỐI KHÔNG ĐỌC TÊN RIÊNG LẶP ĐI LẶP LẠI (CẤM "Minh... Mai... Minh... Cụ Hòa..."):
    - Khán giả cực kỳ ngán kiểu kể chuyện máy móc cứ lặp đi lặp lại tên riêng từng câu!
    - HÃY đặt tên nhân vật trong \`cast\` bằng **VAI TRÒ / NGHỀ NGHIỆP / BIỆT DANH SINH ĐỘNG**:
@@ -2483,34 +2483,35 @@ LUẬT KỂ CHUYỆN & ĐIỆN ẢNH TRIỆU VIEW v35 (QUAN TRỌNG NHẤT — V
      * ❌ Cấm *"tờ giấy ghi tuyệt đối cấm chạm/bấm nút đỏ/thổi đèn -> cuối cùng nhận thưởng 10 tỷ/10 triệu vì làm đúng luật"*
      * ❌ Cấm *"cụ già giả vờ thử lòng rồi tặng cả gia tài"*
      * ❌ Cấm *"hóa ra là rạp thực tế ảo / diễn viên đóng kịch / trò chơi khăm nhận tiền"*
-     * ❌ Cấm kết kiểu đạo lý nhạt nhẽo (*"Từ hôm đó cả phố hết sạch trộm cắp..."*, *"Bài học rút ra là..."*)!
-   - HÃY viết cốt truyện **ĐỈNH CAO KIỂU RICKS CLIPS**: tình huống dở khóc dở cười leo thang không ngừng (truy đuổi điên rồ, phi vụ lách luật thiên tài, hiểu lầm dây chuyền cực hài, phản đòn cười chảy nước mắt) và kết bằng **CÚ TWIST / CÂU THOẠI CHỐT SẮC LẸM** khiến người xem muốn tua lại xem ngay!
+     * ❌ Cấm kết kiểu đạo lý nhạt nhẽo (*"Từ hôm đó cả phố hết sạch trộm cắp..."*, *"Thế mới biết vũ trụ rộng lớn..."*, *"Ý nghĩa riêng của cuộc đời..."*, *"Bài học rút ra là..."*)!
+   - HÃY viết cốt truyện **ĐỈNH CAO KIỂU RICKS CLIPS**: tình huống dở khóc dở cười leo thang không ngừng (truy đuổi điên rồ, phi vụ lách luật thiên tài, hiểu lầm dây chuyền cực hài, phản đòn cười chảy nước mắt) và kết bằng **CÚ TWIST / CÂU THOẠI CHỐT <= 14 TỪ SẮC LẸM** khiến người xem muốn tua lại xem ngay!
 3. ĐẦY ĐỦ GÓC QUAY ĐIỆN ẢNH KIỂU RICKS CLIPS (CẤM QUAY MỘT GÓC PHẲNG "eye" SUỐT VIDEO!):
    - BẮT BUỘC thay đổi \`camAngle\` linh hoạt **ít nhất 5 góc máy khác nhau** trong video:
-     * \`"worm"\` (-15° góc thấp sát đất ngước lên khoe tòa nhà/núi khổng lồ, đi kèm \`lens: "ultraWide"\`)
+     * \`"worm"\` (-15° góc thấp sát đất ngước lên khoe tòa nhà/núi khổng lồ, đi kèm \`lens: "ultraWide"\` — dùng ở cảnh S01 hoặc S02, KHÔNG dùng ở cảnh S00!)
      * \`"low"\` (-9° góc anh hùng/rượt đuổi cực ngầu)
      * \`"high"\` (+25° góc cao trên cần cẩu khoe toàn cảnh phố/vịnh rộng lớn)
      * \`"bird"\` (+41° góc từ trên trời nhìn xuống cảnh truy đuổi kịch tính)
      * \`"ots"\` (góc xiên 3/4 qua vai đối mặt/đối thoại sâu 3D)
      * \`"dutch"\` (góc nghiêng ±8.5° khi sốc, hỗn loạn hoặc cao trào)
      * \`"eye"\` (góc ngang tầm mắt cận mặt phản ứng punchline)
-   - Kèm \`lens\` đa dạng (\`"ultraWide"\` cho cảnh \`vast\`/khoe thế giới rộng, \`"wide"\` cho cảnh rượt đuổi, \`"portrait"\`/\`"telephoto"\` cho cảnh cận mặt twist!).
+   - Kèm \`lens\` đa dạng (\`"ultraWide"\` cho cảnh \`vast\`/khoe thế giới rộng từ S01 trở đi, \`"wide"\` cho cảnh rượt đuổi, \`"portrait"\`/\`"telephoto"\` cho cảnh cận mặt hook S00 & twist!).
 4. CẢNH CHẠY PHẢI CHẠY THẬT QUA THẾ GIỚI 3D (CẤM DẶM CHÂN TẠI CHỖ!):
    - Khi nhân vật CHẠY (\`pose: "run"\` hoặc \`"sprintRace"\`): **TUYỆT ĐỐI KHÔNG** để \`moveTo\` đứng yên hay dịch 0.05m!
    - BẮT BUỘC cho nhân vật chạy **12–18 mét thật** trên đại lộ/bến tàu/sân thượng rộng (VD: \`"x": -1.5, "moveTo": 2.1, "facing": "right"\`) kết hợp \`"camera": "tracking"\` + \`"lens": "wide"\` (hoặc \`"ultraWide"\`) để máy quay lia đuổi theo sát sườn nhân vật trong khi nhà cửa, đèn lồng, cây cối, núi non lướt vùn vụt phía sau!
-5. CÔNG THỨC GIỮ CHÂN 0–3 GIÂY & THAO TÁC VẬT THỂ THẬT 100%:
-   - HỒI 1 — SCROLL-STOPPER HOOK (Cảnh S00: <= 16 từ, \`framing: "vast"\` hoặc \`"wide"\` + \`camAngle: "worm"\` khoe ngay thế giới khổng lồ và tình huống sốc ngay giây 0!). CẤM mở bài sách giáo khoa ("Tưởng tượng...", "Xin chào...", "Hôm nay...").
-   - HỒI 2 — LEO THANG & ĐẠO CỤ THẬT (Cảnh S01–S07): CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 32).join(", ")}) — **GIỮ LIÊN KẾT KHÔNG GIAN LOGIC TUYỆT ĐỐI** (1 đại bối cảnh 240m liền mạch như \`open_world_marathon_city\` hoặc 2 bối cảnh CÙNG khu vực — CẤM dịch chuyển tức thời Sài Gòn -> Hội An -> Hạ Long -> Đà Lạt!).
+5. CÔNG THỨC PHÁ TRẦN 1K VIEW (0–3s HOOK + RE-HOOK 16s + TWIST VÒNG LẶP):
+   - HỒI 1 — INSTANT SHOCK HOOK (Cảnh S00: **8–13 từ**, **BẮT BUỘC \`framing: "medium"\` hoặc \`"close"\`** + **tối đa 1 \`sfx\` sạch gọn hợp hành động** như \`click\`, \`shutter\`, \`thud\`, \`beep\` — **CẤM** \`whoosh\` gây tiếng è è đầu video!). Đập thẳng nhân vật TO RÕ + biến cố/con số sốc vào mắt ngay giây 0.0! **CẤM** \`framing: "vast"\` ở S00! **CẤM** mở bài chậm ("Nhìn kĩ...", "Thử thách...", "Tưởng tượng...", "Xin chào...", "Hôm nay...").
+   - HỒI 1B — KHOE ĐẠI CẢNH 3D (Cảnh S01 hoặc S02: lúc này mới dùng \`framing: "vast"\` + \`camAngle: "worm"\` hoặc \`"high"\` để vừa giữ được giây 0 sắc nét vừa choáng ngợp quy mô!).
+   - HỒI 2 — RE-HOOK GIỮA VIDEO (Cảnh S03–S05 quanh giây 14–20 — **chặn đứng tụt view!**): BẮT BUỘC chèn 1 cú lật leo thang (*"Nhưng chưa dừng lại ở đó..."*, *"Ai ngờ ngay giây sau..."*, *"Đúng lúc cả phố tưởng xong thì..."*). CHỈ dùng vật thể CÓ THẬT trong kho 3D (${ALLOWED_PROPS.slice(0, 32).join(", ")}) — **GIỮ LIÊN KẾT KHÔNG GIAN LOGIC TUYỆT ĐỐI** (1 đại bối cảnh 240m liền mạch như \`open_world_marathon_city\` hoặc 2 bối cảnh CÙNG khu vực!).
    - **ĐÁM ĐÔNG SỐNG ĐỘNG (\`shot.crowd\`)**: Mọi cảnh giải chạy marathon, cuộc đua, cổ động viên, sân vận động hoặc chợ đông **BẮT BUỘC** gắn \`"crowd": {"kind": "runners"|"spectators"|"market"|"students", "count": 18, "area": "both"}\`! CẤM làm giải chạy chỉ có 1-2 người trên đường hoang vắng!
    - **SỐ ÁO GẮN NGỰC THẬT (\`actor.bibNumber\`)**: Vận động viên/người chạy đua đặt \`"bibNumber": "099"\` thẳng trên nhân vật (gắn chắc vào ngực áo — CẤM thả tờ giấy lơ lửng trước bụng!).
    - **NHẤT QUÁN ĐẠO CỤ 1:1**: Nếu lời kể nói **"chiếc vali"** thì **MỌI** cảnh phải dùng \`"holding": "briefcase"\` (khớp \`briefcase_3d\`) — CẤM biến vali thành \`"moneybag"\` hay bao tải!
-   - HỒI 3–4 — CAO TRÀO, IM LẶNG 0.72s & CÚ LẬT CƯỜI BỂ BỤNG (Cảnh S08–S14): Đặt \`"silenceDrop": true\` ngay trước cú chốt! CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
+   - HỒI 3–4 — CAO TRÀO, IM LẶNG 0.72s & CÚ LẬT CƯỜI/SỐC (Cảnh S09–S14): Đặt \`"silenceDrop": true\` ngay trước cú chốt thật! **CẤM** đặt \`silenceDrop\` trước câu đạo lý/văn mẫu! Câu cuối ngắn gọn **<= 14 từ** nối tự nhiên về mở đầu (seamless loop) để người xem vô thức xem lặp vòng 2! CẤM spoken CTA ("Comment bên dưới...", "Bạn chọn A hay B?").
    - Tắt/bật đèn thật dùng \`"action": "toggleLight"\` (\`"triggerState": "off"|"on"\`); mở rương/két thật dùng \`"initialState": "closed"\` + \`"action": "openDoor"\`; bấm nút dùng \`"action": "pressButton"\`; đọc giấy tờ dùng \`insert: {"type":"document",...}\` tiếng Việt!
 6. GIỌNG ĐỌC & ÂM THANH KHỚP 1:1:
    - GIỮ 100% GIỌNG **"Ngọc Huyền" với \`"rate": "+0%"\`** (KHÔNG đặt \`voiceOverride\`!).
-   - CHỈ đặt 1–2 \`sfx\` đúng hành động mỗi cảnh (CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!).
-- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): 3 tiêu đề tiếng Việt gây tò mò/hài hước <= 60 ký tự (KHÔNG nhồi hashtag!).
-- BÌNH LUẬN CHỦ KÊNH ("ownerComment"): 1 câu hỏi vui/tranh luận (45–180 ký tự có emoji) bám sát cú twist.
+   - CHỈ đặt 1–2 \`sfx\` đúng hành động mỗi cảnh (bắt buộc có 1 âm gọn hợp cảnh ở S00; CẤM spam \`gasp\`, \`crowd\`, \`laugh\`, \`pop\`, \`boing\` vô nghĩa!).
+- 3 PHƯƠNG ÁN TIÊU ĐỀ A/B ("titleVariants"): 3 tiêu đề tiếng Việt gây tò mò/hài hước **<= 52 ký tự, TRÒN NGHĨA KHÔNG CỤT CHỮ** (KHÔNG nhồi hashtag!).
+- BÌNH LUẬN CHỦ KÊNH ("ownerComment"): 1 câu hỏi chọn 2 phe A/B hoặc soi chi tiết ở giây 0:01–0:03 (45–180 ký tự có emoji, không chứa link).
 
 LUẬT KỸ THUẬT & CHẤT LƯỢNG BẮT BUỘC:
 1. CHỐNG LẶP CHỦ ĐỀ & 100% TIẾNG VIỆT TRONG VIDEO:
@@ -2540,11 +2541,11 @@ ${recentList}
    - Ít nhất 9–12 cảnh có "beats" đổi "pose" VÀ "expression", và ít nhất 3–4 sự kiện thật trong "events" (không dùng event "walk" đứng yên tại chỗ!).
 4. CẤU TRÚC JSON BEANMEN v35 CHUẨN 100%:
    - Các trường gốc được phép: title, titleVariants, ownerComment, seriesTag, format, cleanMode, burnCaptions, loopBack, noTransitionSfx, voice, rate, music, cast, shots.
-   - "title": tiêu đề tiếng Việt hài hước/gây tò mò <= 60 ký tự.
-   - "titleVariants": mảng 3 phương án tiêu đề <= 60 ký tự.
+   - "title": tiêu đề tiếng Việt hài hước/gây tò mò <= 52 ký tự, tròn nghĩa không cụt chữ.
+   - "titleVariants": mảng 3 phương án tiêu đề <= 52 ký tự, tròn nghĩa.
    - "ownerComment": bình luận chủ kênh bám sát cú twist (45–180 ký tự).
    - "format": "9:16", "cleanMode": true, "burnCaptions": true, "loopBack": true, "noTransitionSfx": true, "voice": "Ngọc Huyền", "rate": "+0%", "music": "${recommendedMusic}".
-   - "shots": **12 đến 15 cảnh** (tổng **195–240 từ tiếng Việt**, mỗi cảnh 13–20 từ rõ nghĩa để video đạt **46–58 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper, insert.
+   - "shots": **13 đến 15 cảnh nhịp nhanh** (tổng **190–215 từ tiếng Việt**, S00 ngắn 8–13 từ, các cảnh sau 12–16 từ để video chặt **45–51 giây**!). Các trường cho phép: say, location, light, grade, framing, focus, camera, camAngle, lens, camShake, transition, fx, sfx, quote, actors, props, beats, events, worldFx, worldRule, silenceDrop, whisper, insert.
    - KHÔNG dùng chapter, callout, ctaOverlay, choice, splitLabel, hud, letterbox, thoughtBubble, dof, motionBlur, sub.
    - Enum HỢP LỆ 100%:
      music: ${JSON.stringify(MUSIC)}
@@ -2738,6 +2739,18 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
 
   const music = isMoody && raw.music === "upbeat" ? "tense" : raw.music;
 
+  // v49: Hard-protect Frame 0-3s! Never allow ultra-far vast shot[0] (keep v27 zero-buzz opening — never inject whoosh at 0s!).
+  if (cleanShots.length >= 2 && cleanShots[0].framing === "vast") {
+    const movedVast = cleanShots.some((sh, idx) => idx >= 1 && sh.framing === "vast");
+    cleanShots[0].framing = "medium";
+    if (cleanShots[0].lens === "ultraWide") cleanShots[0].lens = "standard";
+    if (!movedVast && (cleanShots[1].events?.length ?? 0) === 0) {
+      cleanShots[1].framing = "vast";
+      cleanShots[1].camAngle = cleanShots[1].camAngle || "worm";
+      cleanShots[1].lens = "ultraWide";
+    }
+  }
+
   const storyObj: Record<string, unknown> = {
     ...raw,
     title,
@@ -2759,16 +2772,32 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
   return StorySchema.parse(storyObj);
 }
 
-function clampTitle60(s: string): string {
+const DANGLING_VI_END_RE = /\b(suốt|và|của|là|trong|với|khi|để|bị|mà|cho|nhưng|từ|trên|dưới|giữa|rất|hơi|một|những|các|này|đó|nào|thời|hạnh|chỉ|vì|do|hay|hoặc|cùng|đang|đã|sẽ|vẫn|lại|theo|về|ra|vào|lên|xuống|đến|tới)$/i;
+
+export function clampTitle60(s: string): string {
   const clean = s
     .replace(/#shorts\b/gi, "")
     .replace(/#\S+/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (clean.length <= 60) return clean;
-  const cut = clean.slice(0, 59);
-  const lastSpace = cut.lastIndexOf(" ");
-  return (lastSpace > 36 ? cut.slice(0, lastSpace) : cut).replace(/[,:;–—-]+$/, "").trim();
+  if (clean.length <= 58) return clean;
+  // First try breaking cleanly at a natural clause boundary (: — – , ? !)
+  const head = clean.slice(0, 58);
+  const clauseMatch = /^(.{24,56}?)(?::|—|–|,|\?|!)\s*/.exec(head);
+  if (clauseMatch && clauseMatch[1].trim().length >= 24 && !DANGLING_VI_END_RE.test(clauseMatch[1].trim())) {
+    const sep = head.charAt(clauseMatch[1].length);
+    return `${clauseMatch[1].trim()}${sep === "?" || sep === "!" ? sep : ""}`;
+  }
+  const lastSpace = head.lastIndexOf(" ");
+  let out = (lastSpace > 28 ? head.slice(0, lastSpace) : head).replace(/[,:;–—-]+$/, "").trim();
+  // Strip any dangling trailing Vietnamese connector/half-compound word (up to 3 words back)
+  for (let i = 0; i < 3; i++) {
+    if (!DANGLING_VI_END_RE.test(out)) break;
+    const prevSpace = out.lastIndexOf(" ");
+    if (prevSpace < 18) break;
+    out = out.slice(0, prevSpace).replace(/[,:;–—-]+$/, "").trim();
+  }
+  return out;
 }
 
 export function extractTitleVariants(raw: unknown, story: Story, genre: Genre): [string, string, string] {
@@ -3464,7 +3493,7 @@ async function generateVerifiedStory(
           if (!bestDraft || rep.totalScore > bestDraft.score) {
             bestDraft = { story: cleaned, score: rep.totalScore, grade: rep.grade, ownerComment: customOwnerComment, titleVariants: variants };
           }
-          if (rep.totalScore >= 74 || attempt >= maxAttempts) {
+          if (rep.totalScore >= 80 || attempt >= maxAttempts) {
             const pick = bestDraft;
             fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
             fs.writeFileSync(outStoryPath, JSON.stringify(pick.story, null, 2) + "\n", "utf8");
@@ -3477,7 +3506,7 @@ async function generateVerifiedStory(
             };
           }
           lastError = buildCriticRewritePrompt(rep).slice(0, 1800);
-          console.warn(`📝 [${provider.name}] Bản nháp đạt ${rep.totalScore}/100 (<74) -> AI tự viết lại cho cuốn hơn!`);
+          console.warn(`📝 [${provider.name}] Bản nháp đạt ${rep.totalScore}/100 (<80) -> AI tự viết lại cho cuốn hơn!`);
           continue;
         }
         lastError = audit.report.slice(0, 1800);
@@ -3860,10 +3889,18 @@ export function autoHealStoryBoard(initialStory: Story, storyPath: string, genre
           const existing = new Set((s.beats ?? []).map((b) => String(b.at ?? "").toLowerCase()));
           const targetIdxs = words.length >= 12 ? [Math.floor(words.length * 0.36), Math.floor(words.length * 0.68)] : [Math.floor(words.length * 0.5)];
           s.beats = s.beats ? [...s.beats] : [];
+          const leadActor = s.actors.find((a) => a.id === leadId) ?? s.actors[0];
+          const isFinalShot = i === cur.shots.length - 1;
           for (const wi of targetIdxs) {
             const tok = words[Math.min(words.length - 1, Math.max(1, wi))];
             if (tok && !existing.has(tok.toLowerCase())) {
-              s.beats.push({ at: tok, actor: leadId, pose: wi % 2 === 0 ? "think" : "point", expression: "surprised" });
+              // v49: Never overwrite closing twist/punchline emotions with random "think + surprised"!
+              s.beats.push({
+                at: tok,
+                actor: leadId,
+                pose: isFinalShot ? (leadActor?.pose ?? "point") : wi % 2 === 0 ? "talk" : "point",
+                expression: isFinalShot ? (leadActor?.expression ?? "grin") : (leadActor?.expression ?? "determined"),
+              });
               existing.add(tok.toLowerCase());
             }
           }
