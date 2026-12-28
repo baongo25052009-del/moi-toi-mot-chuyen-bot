@@ -1,0 +1,988 @@
+{
+  "title": "Căn Chòi Bí Ẩn Trên Mặt Trăng Hóa Ra Là Gì? #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "burnCaptions": true,
+  "seriesTag": "Chuyện Thật Có Cú Lật",
+  "characterStyle": "bean2d",
+  "cast": {
+    "netizen": {
+      "name": "Anh dân mạng",
+      "color": "#dc2626",
+      "outfit": "streetHoodie",
+      "hair": "curlyPuff",
+      "hairColor": "#1f2937",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#facc15"
+    },
+    "engineer": {
+      "name": "Anh kỹ sư",
+      "color": "#1e3a8a",
+      "outfit": "labcoat",
+      "hair": "twoBlock",
+      "hairColor": "#27272a",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "round",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#38bdf8"
+    }
+  },
+  "shots": [
+    {
+      "say": "Trên Mặt Trăng, từng có một căn chòi bí ẩn!",
+      "bg": "void",
+      "location": "controlroom",
+      "time": "night",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.3,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.72,
+          "z": 0.56,
+          "pose": "point",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "engineer",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chòi",
+          "actor": "netizen",
+          "pose": "jawDrop",
+          "expression": "mindBlown"
+        },
+        {
+          "at": "ẩn",
+          "actor": "engineer",
+          "pose": "pointUp",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "shutter"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cuối năm 2021, xe tự hành Thỏ Ngọc hai của Trung Quốc đang lăn bánh ở mặt sau Mặt Trăng.",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [],
+      "props": [
+        {
+          "id": "rover",
+          "type": "yutu_rover_3d",
+          "x": 0.24,
+          "z": 0.52,
+          "scale": 0.9,
+          "rotate": 78,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1,
+          "moves": [
+            {
+              "at": 0
+            },
+            {
+              "at": 3.5
+            }
+          ]
+        },
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.78,
+          "z": 0.28,
+          "scale": 0.75,
+          "rotate": -15,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "vast",
+      "focus": "prop:rover",
+      "camera": "panRight",
+      "camAngle": "low",
+      "lens": "ultraWide",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "wind"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Camera bỗng chụp được một khối vuông vức, cách chừng tám chục mét.",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [],
+      "props": [
+        {
+          "id": "rover",
+          "type": "yutu_rover_3d",
+          "x": 0.24,
+          "z": 0.52,
+          "scale": 0.85,
+          "rotate": 68,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.76,
+          "z": 0.34,
+          "scale": 1.05,
+          "rotate": -12,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "prop:cube",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Cả mạng rần rần đoán: nhà người ngoài hành tinh chứ đâu!",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.38,
+          "z": 0.56,
+          "pose": "phoneLook",
+          "expression": "crazy",
+          "facing": "right",
+          "holding": "phone",
+          "holdingLabel": "80 MÉT!",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.66,
+          "z": 0.38,
+          "scale": 0.58,
+          "rotate": -18,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "netizen",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "rần",
+          "actor": "netizen",
+          "pose": "armsUp",
+          "expression": "shocked"
+        },
+        {
+          "at": "ngoài",
+          "actor": "netizen",
+          "pose": "point",
+          "expression": "grin"
+        },
+        {
+          "at": "đoán",
+          "actor": "netizen",
+          "pose": "talk",
+          "expression": "crazy"
+        },
+        {
+          "at": "hành",
+          "actor": "netizen",
+          "pose": "talk",
+          "expression": "crazy"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "quote": "netizen",
+      "events": []
+    },
+    {
+      "say": "Đội điều khiển liền quyết định lái xe lại gần kiểm tra.",
+      "bg": "void",
+      "location": "controlroom",
+      "time": "night",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.3,
+          "z": 0.56,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "point",
+          "expression": "determined",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "engineer",
+      "camera": "arcRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "lái",
+          "actor": "engineer",
+          "pose": "nod",
+          "expression": "determined"
+        },
+        {
+          "at": "tra",
+          "actor": "netizen",
+          "pose": "shrug",
+          "expression": "smug"
+        },
+        {
+          "at": "quyết",
+          "actor": "engineer",
+          "pose": "talk",
+          "expression": "determined"
+        },
+        {
+          "at": "lại",
+          "actor": "engineer",
+          "pose": "talk",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng xe đi rất chậm, lại phải nghỉ đêm Mặt Trăng suốt hai tuần.",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cool",
+      "actors": [],
+      "props": [
+        {
+          "id": "rover",
+          "type": "yutu_rover_3d",
+          "x": 0.22,
+          "z": 0.54,
+          "scale": 0.88,
+          "rotate": 84,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1,
+          "moves": [
+            {
+              "at": 0
+            },
+            {
+              "at": 4.2
+            }
+          ]
+        },
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.78,
+          "z": 0.34,
+          "scale": 0.9,
+          "rotate": -15,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "wide",
+      "focus": "prop:rover",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "clock"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Trong phòng điều khiển, anh kỹ sư soi kỹ từng ô ảnh mờ, còn anh dân mạng vẫn khăng khăng đó là nhà.",
+      "bg": "void",
+      "location": "open_world_cyber_lab",
+      "time": "night",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.28,
+          "z": 0.56,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.72,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "lab_desk",
+          "type": "desk",
+          "x": 0.5,
+          "z": 0.44,
+          "scale": 0.95,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        },
+        {
+          "id": "lab_laptop",
+          "type": "laptop",
+          "x": 0.5,
+          "z": 0.44,
+          "scale": 0.92,
+          "rotate": 0,
+          "label": "QUÉT ẢNH",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "engineer",
+      "camera": "pushIn",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "soi",
+          "actor": "engineer",
+          "pose": "pointDown",
+          "expression": "determined"
+        },
+        {
+          "at": "điều",
+          "actor": "netizen",
+          "pose": "point",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "type"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Suốt mấy tuần chờ đợi, anh dân mạng cứ chắc mẩm đó phải là công trình khổng lồ.",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.32,
+          "z": 0.56,
+          "pose": "armsUp",
+          "expression": "starstruck",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 0.72,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "netizen",
+      "camera": "arcRight",
+      "camAngle": "low",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chắc",
+          "actor": "netizen",
+          "pose": "hero",
+          "expression": "smug"
+        },
+        {
+          "at": "lồ",
+          "actor": "engineer",
+          "pose": "shakeHead",
+          "expression": "suspicious"
+        }
+      ],
+      "sfx": [
+        "sparkle"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhìn từ xa qua tấm ảnh mờ, có báo còn ví nó cao như Khải Hoàn Môn!",
+      "bg": "void",
+      "location": "controlroom",
+      "time": "night",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.36,
+          "z": 0.56,
+          "pose": "pointUp",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.64,
+          "z": 0.56,
+          "pose": "crossed",
+          "expression": "smug",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "netizen",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "cao",
+          "actor": "netizen",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        },
+        {
+          "at": "Môn",
+          "actor": "engineer",
+          "pose": "shrug",
+          "expression": "wink"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Tới tháng một năm 2022, xe mới bò sát tới nơi…",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [],
+      "props": [
+        {
+          "id": "rover",
+          "type": "yutu_rover_3d",
+          "x": 0.24,
+          "z": 0.54,
+          "scale": 0.88,
+          "rotate": 76,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1,
+          "moves": [
+            {
+              "at": 0
+            },
+            {
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.74,
+          "z": 0.44,
+          "scale": 1.15,
+          "rotate": -18,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "prop:rover",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "suspense"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    },
+    {
+      "say": "Và đó chỉ là… một cục đá nhỏ!",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [],
+      "props": [
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.5,
+          "z": 0.5,
+          "scale": 0.95,
+          "rotate": -12,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "prop:cube",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Ở xa ảnh mờ chỉ còn vài chấm, giống hệt khi bạn phóng to ảnh chụp đêm!",
+      "bg": "void",
+      "location": "open_world_livingroom",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.3,
+          "z": 0.56,
+          "pose": "phoneLook",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "holding": "phone",
+          "holdingLabel": "ẢNH MỜ",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "point",
+          "expression": "grin",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "engineer",
+      "camera": "arcLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "phóng",
+          "actor": "netizen",
+          "pose": "facepalm",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "đêm",
+          "actor": "engineer",
+          "pose": "nod",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Người lái xe còn trêu cục đá giống con thỏ, bên cạnh có viên cà rốt.",
+      "bg": "void",
+      "location": "moon_far_side",
+      "time": "night",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.28,
+          "z": 0.56,
+          "pose": "facepalm",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.74,
+          "z": 0.56,
+          "pose": "pointDown",
+          "expression": "laugh",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "cube",
+          "type": "moon_rock_cube_3d",
+          "x": 0.5,
+          "z": 0.48,
+          "scale": 0.88,
+          "rotate": -8,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "engineer",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "thỏ",
+          "actor": "engineer",
+          "pose": "laughBelly",
+          "expression": "laugh"
+        },
+        {
+          "at": "rốt",
+          "actor": "netizen",
+          "pose": "shrug",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "laugh"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Hóa ra Thỏ Ngọc đi hơn một tháng trời… chỉ để gặp một con thỏ đá.",
+      "bg": "void",
+      "location": "controlroom",
+      "time": "night",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "netizen",
+          "x": 0.3,
+          "z": 0.56,
+          "pose": "shrug",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "engineer",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "wave",
+          "expression": "grin",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "photo_board",
+          "type": "moon_photo_board_3d",
+          "x": 0.5,
+          "z": 0.34,
+          "scale": 0.85,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "netizen",
+      "camera": "pullOut",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "tháng",
+          "actor": "netizen",
+          "pose": "facepalm",
+          "expression": "laugh"
+        },
+        {
+          "at": "đá",
+          "actor": "engineer",
+          "pose": "laughBelly",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "ding"
+      ],
+      "transition": "cut",
+      "events": []
+    }
+  ]
+}

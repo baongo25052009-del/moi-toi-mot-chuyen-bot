@@ -392,7 +392,7 @@ export const KaraokeCaptions: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "baseline",
-          columnGap: isWide ? 22 : 18,
+          columnGap: isWide ? 28 : 26,
           rowGap: isWide ? 10 : 8,
           maxWidth: isWide ? 1380 : 900,
           textAlign: "center",

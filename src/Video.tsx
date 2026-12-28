@@ -185,11 +185,22 @@ function buildHookHeadline(rawTitle: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (!clean) return "";
-  // Prefer the sharpest clause before ":" or "—" if it fits cleanly
   const firstClause = clean.split(/[:—–]/)[0]?.trim() || clean;
-  const src = firstClause.length >= 12 && firstClause.length <= 36 ? firstClause : clean;
+  const src = firstClause.length >= 12 && firstClause.length <= 40 ? firstClause : clean;
+  if (src.length <= 36) return src.toUpperCase();
   const words = src.split(/\s+/).filter(Boolean);
-  const picked = words.slice(0, 6).join(" ").replace(/[,:;–—-]+$/, "").trim();
+  let out = "";
+  for (const w of words.slice(0, 8)) {
+    const cand = out ? `${out} ${w}` : w;
+    if (cand.length > 36) break;
+    out = cand;
+  }
+  const DANGLING = new Set(["trên", "mặt", "dưới", "trong", "với", "của", "và", "là", "mà", "khi", "nếu", "thì", "ở", "từ", "cho", "về", "đến", "bị", "được"]);
+  const parts = out.split(/\s+/).filter(Boolean);
+  while (parts.length > 3 && DANGLING.has(parts[parts.length - 1].toLowerCase())) {
+    parts.pop();
+  }
+  const picked = parts.join(" ").replace(/[,:;–—-]+$/, "").trim();
   return picked.length >= 8 ? picked.toUpperCase() : "";
 }
 
