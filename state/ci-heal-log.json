@@ -19,6 +19,16 @@
       "ok": true,
       "action": "clean",
       "summary": "Mọi quy trình GitHub Actions mới nhất đều chạy xanh, sẵn sàng tự phát hiện & tự sửa lỗi."
+    },
+    {
+      "timestamp": "2026-12-28T12:49:39.017Z",
+      "runId": 52292267179,
+      "workflow": "render-v25-qa.yml",
+      "headSha": "220e4cf509a4078f6e36044e5cb7c23f868407f6",
+      "kind": "unknown",
+      "ok": false,
+      "action": "alert",
+      "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
     }
   ]
 }
