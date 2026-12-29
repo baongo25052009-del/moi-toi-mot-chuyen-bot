@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T10:00:02.650Z",
-  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
+  "updatedAt": "2026-12-29T09:46:44.469Z",
+  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 7 TrendsVN)",
   "styleDirectives": [
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
     "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
@@ -16,45 +16,45 @@
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Ảnh Apollo 8 Ẩn Giấu Chi Tiết Nào Sau 58 Năm Bị Bỏ Quên?",
-      "hook": "Bức ảnh chụp mặt trăng có một đốm sáng nhỏ di chuyển.",
-      "twist": "Đó không phải vết xước phim mà là bóng dáng một chiếc kính lúp khổng lồ.",
-      "suggestedSetting": "Không gian vũ trụ đen thẳm với bề mặt mặt trăng gập ghềnh miệng hố"
-    },
-    {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Ô Tô Phải Dùng Nút Bấm Vật Lý Hết Cỡ?",
-      "hook": "Bấm nút nào để mở cửa khi phanh liệt hoàn toàn?",
-      "twist": "Toàn bộ bảng điều khiển biến thành hàng nghìn nút bấm cơ học khiến tài xế bấm mỏi tay đến sáng.",
-      "suggestedSetting": "Khoang lái ô tô không gian 3D chật chội nút bấm màu đỏ"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tia X Sáng Ngàn Lần Mặt Trời Đã Chiết Ra Thêm Gì?",
-      "hook": "Tia sáng này có thể nhìn xuyên qua cả két sắt dày.",
-      "twist": "Nó quét ra một tờ bưu thiếp cũ bị kẹt trong lõi thép từ 58 năm trước.",
-      "suggestedSetting": "Phòng thí nghiệm hiện đại với máy gia tốc hạt phát sáng"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Mẹo Khóa Cứng Nhẫn Cưới Vào Vỏ Cây Giáng Sinh",
-      "hook": "Cố kéo chiếc nhẫn ra khỏi cành thông nhưng càng kéo càng xiết chặt.",
-      "twist": "Dùng sợi chỉ nha khoa quấn quanh ngón tay để ép máu lưu thông ngược chiều.",
-      "suggestedSetting": "Phòng khách ấm cúng ngập tràn cây thông Noel và hộp quà"
+      "title": "Sẽ Ra Sao Nếu Trọng Lực Đảo Ngược Đúng 10 Giây?",
+      "hook": "Mọi thứ trong phòng đột nhiên rơi thẳng lên trần nhà!",
+      "twist": "Khi trọng lực quay lại, bạn kẹt trên trần và nhận ra sàn nhà mới là nơi an toàn.",
+      "suggestedSetting": "Căn phòng khách bừa bộn với đồ đạc bay lơ lửng"
     },
     {
       "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
-      "hook": "Cả ba chiếc xe lao thẳng vào tường nhưng điều kỳ lạ xảy ra.",
-      "twist": "Khung xe không móp méo mà biến thành cao su dẻo nảy tung người lái lên trời.",
-      "suggestedSetting": "Đường thử va chạm ô tô tối tân với vạch kẻ vàng đen"
+      "title": "Sẽ Ra Sao Nếu Bóng Của Bạn Bắt Đầu Đi Chậm Hơn 5 Giây?",
+      "hook": "Bạn bước đi nhưng cái bóng vẫn đứng yên tại chỗ nhìn bạn cười!",
+      "twist": "Đến khi bạn dừng lại, cái bóng mới thực hiện cú nhảy mà bạn vừa làm 5 giây trước.",
+      "suggestedSetting": "Con hẻm nhỏ hắt bóng đèn vàng vào ban đêm"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Ẩn Lớp 'Khói Đóng Băng' Chịu Được Nhiệt 1000 Độ C",
+      "hook": "Thứ vật liệu nhẹ hơn không khí nhưng chặn được ngọn lửa cực đại!",
+      "twist": "Nó mỏng đến mức bạn tưởng không có gì, nhưng bảo vệ hoàn hảo bông hoa bên dưới.",
+      "suggestedSetting": "Phòng thí nghiệm tối với ngọn lửa khổng lồ và một khối aerogel nhỏ"
     },
     {
       "genre": "history_weird",
-      "title": "Cách Vị Viện Sĩ Giải Đố Khó Nhất Bằng Một Viên Phấn",
-      "hook": "Ném viên phấn vào bảng đen nhưng không có chữ nào hiện ra.",
-      "twist": "Viên phấn xuyên thủng bảng, tạo thành mô hình 3D xoay vòng giải mã toàn bộ phương trình.",
-      "suggestedSetting": "Giảng đường đại học cổ kính với bảng đen khổng lồ"
+      "title": "Loại 'Sâu Cát' Robot Thám Hiểm Lòng Đất Bạn Chưa Từng Biết",
+      "hook": "Con robot hình con sâu chui lủi qua những lớp đá cứng như bơ!",
+      "twist": "Nó không khoan đục, nó tan chảy đất đá bằng nhiệt độ cao để tạo đường hầm bí mật.",
+      "suggestedSetting": "Lòng đất sâu thẳm với lớp đất đá cắt lát 3D sinh động"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Mánh Khóe Của Tên Trộm Giao Nộp Tang Vật Cho Cảnh Sát",
+      "hook": "Hắn tự đem chiếc két sắt bị cắp đến đồn công an khai báo!",
+      "twist": "Hắn không mang đi trộm, hắn chỉ đổi chỗ để che giấu một bí mật lớn hơn trong két.",
+      "suggestedSetting": "Phòng trực ban cảnh sát với chiếc két sắt lớn bằng kim loại sáng bóng"
+    },
+    {
+      "genre": "scifi",
+      "title": "Chuyện Gì Xảy Ra Khi Mọi Âm Thanh Đột Ngột Bị Đóng Băng?",
+      "hook": "Tiếng hét của bạn biến thành những khối băng rơi lộp độp xuống sàn!",
+      "twist": "Bạn nhặt một khối băng lời nói lên và vô tình phát lại câu nói cũ của người lạ.",
+      "suggestedSetting": "Phòng thu âm trống trải với các khối băng âm thanh nhiều màu sắc"
     }
   ],
   "evolvedLocations": [

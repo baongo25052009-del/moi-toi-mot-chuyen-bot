@@ -1,21 +1,22 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-28T10:00:02.641Z",
-  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
+  "updatedAt": "2026-12-29T09:46:44.460Z",
+  "sourceProvider": "gemini-free:gemini-flash-lite-latest",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 6,
+    "vnTrends": 7,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
   },
   "winningPatterns": [
-    "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
-    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (3/10 video nhiều view nhất)",
-    "Mở câu hỏi tò mò (Tại sao?) (1/10 video nhiều view nhất)",
-    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)",
-    "Giả tưởng quy luật ngược (Sẽ ra sao nếu) (1/10 video nhiều view nhất)"
+    "Chuyện kể 1 biến cố bất ngờ (3/10 video nhiều view nhất)",
+    "Mở câu hỏi tò mò (Tại sao?) (2/10 video nhiều view nhất)",
+    "Thử thách / Giới hạn cực đoan (2/10 video nhiều view nhất)",
+    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (1/10 video nhiều view nhất)",
+    "Giả tưởng quy luật ngược (Sẽ ra sao nếu) (1/10 video nhiều view nhất)",
+    "Cú lừa / Mánh khóe lật ngược tình thế (1/10 video nhiều view nhất)"
   ],
   "hotShorts": [
     {
@@ -27,52 +28,45 @@
     },
     {
       "channel": "Ricks Clips",
-      "title": "How One Cart Stopped an Entire Army",
-      "views": 12000000,
-      "viewsText": "12 triệu lượt xem",
-      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+      "title": "Why These Men Can't Go Outside For a Month",
+      "views": 9200000,
+      "viewsText": "9,2 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
       "title": "How Mine Salting Worked",
-      "views": 9100000,
-      "viewsText": "9,1 triệu lượt xem",
+      "views": 9200000,
+      "viewsText": "9,2 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Ricks Clips",
-      "title": "Why These Men Can't Go Outside For a Month",
-      "views": 7700000,
-      "viewsText": "7,7 triệu lượt xem",
+      "title": "The Emperor's Biggest Fear",
+      "views": 7900000,
+      "viewsText": "7,9 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Why He Cheered For Every Graduate ☺️",
+      "views": 4100000,
+      "viewsText": "4,1 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Her Nose Ring Got Stuck In A Chair 😨",
-      "views": 3600000,
-      "viewsText": "3,6 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
       "title": "He Pushed Ice Until It Melted 🤨",
-      "views": 3300000,
-      "viewsText": "3,3 triệu lượt xem",
+      "views": 3800000,
+      "viewsText": "3,8 triệu lượt xem",
       "patternNote": "Thử thách / Giới hạn cực đoan"
     },
     {
       "channel": "Zack D. Films",
-      "title": "He Lost His Wedding Ring Cutting A Christmas Tree 😨",
-      "views": 3300000,
-      "viewsText": "3,3 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "How American Soldiers Tricked The British 😏",
-      "views": 3100000,
-      "viewsText": "3,1 triệu lượt xem",
-      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+      "title": "What If Every Dead Person Came Back? 😱",
+      "views": 3000000,
+      "viewsText": "3 triệu lượt xem",
+      "patternNote": "Giả tưởng quy luật ngược (Sẽ ra sao nếu)"
     },
     {
       "channel": "Ricks Clips",
@@ -83,16 +77,37 @@
     },
     {
       "channel": "Zack D. Films",
-      "title": "What If Every Dead Person Came Back? 😱",
+      "title": "The Thief Who Reported A Theft 😬",
+      "views": 2700000,
+      "viewsText": "2,7 triệu lượt xem",
+      "patternNote": "Cú lừa / Mánh khóe lật ngược tình thế"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "The Deadliest Sword Move",
+      "views": 2600000,
+      "viewsText": "2,6 triệu lượt xem",
+      "patternNote": "Thử thách / Giới hạn cực đoan"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "The World's Narrowest Drivable Car 😮",
+      "views": 2500000,
+      "viewsText": "2,5 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How This Hidden Magnetic Lock Works 🤨",
       "views": 2400000,
       "viewsText": "2,4 triệu lượt xem",
-      "patternNote": "Giả tưởng quy luật ngược (Sẽ ra sao nếu)"
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "Why Bug Zappers Could Make You Sick 😨",
-      "views": 2300000,
-      "viewsText": "2,3 triệu lượt xem",
+      "views": 2400000,
+      "viewsText": "2,4 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
@@ -101,74 +116,54 @@
       "views": 2100000,
       "viewsText": "2,1 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "The Thief Who Reported A Theft 😬",
-      "views": 2100000,
-      "viewsText": "2,1 triệu lượt xem",
-      "patternNote": "Cú lừa / Mánh khóe lật ngược tình thế"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "The Secret Card 😨 (fiction)",
-      "views": 1800000,
-      "viewsText": "1,8 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "5,6 triệu lượt xem",
+      "meta": "6,3 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "38K lượt xem",
+      "meta": "99K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "BI HUỲNH MỞ KHÓA TẤT TẦN TẬT SKIN MỚI TRONG BLOX FRUITS",
-      "meta": "2,5 triệu lượt xem",
+      "meta": "2,6 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
-      "meta": "2,8 triệu lượt xem",
+      "meta": "3,2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,2 triệu lượt xem",
+      "meta": "1,4 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 34): Sư Tử Đột Biến 🦁",
-      "meta": "1,5 triệu lượt xem",
+      "meta": "1,6 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Đường đưa nữ sinh Bách khoa đến các hội nghị AI top đầu thế giới",
+      "title": "Tuấn Thần đèn được vợ nộp 25 tỉ đồng khắc phục toàn bộ hậu quả hành vi cưỡng đoạt tài sản",
       "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
+      "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Nỗi phiền lòng của 'viện sĩ đẹp trai nhất Trung Quốc'",
-      "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
-      "title": "'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời",
+      "title": "Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
@@ -180,50 +175,56 @@
     },
     {
       "source": "sci_vn",
-      "title": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
+      "title": "Cuộc đua chế tạo máy tính lượng tử hữu dụng",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
-      "title": "Cặp song sinh 'chớp' học bổng tiến sĩ Mỹ trước ngày tốt nghiệp",
+      "title": "Đừng cắt cúp lời cố GS.TS Võ Tòng Xuân",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Trung Quốc yêu cầu ôtô phải có nút bấm vật lý cho chức năng quan trọng",
+      "title": "Hiện tượng xuất hiện đúng mùng 1 Tết 2027",
+      "meta": "Tin khoa học VN",
+      "genreHint": "history_weird"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Đại học Phenikaa khắc phục số tiền lớn trong thời gian bị thanh tra",
+      "meta": "Tin khoa học VN",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
     {
-      "source": "sci_vn",
-      "title": "Bi kịch của những người mất nhà, mất cả sinh mạng khi bị lừa đầu tư",
-      "meta": "Tin khoa học VN",
-      "genreHint": "clever_trick"
-    },
-    {
       "source": "trends_vn",
-      "title": "xổ số miền nam ngày 28 tháng 12",
-      "meta": "50000+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "sydney fc",
+      "title": "dự báo thời tiết tphcm",
       "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "báo thanh niên",
-      "meta": "100+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "trục xuất",
+      "title": "song hye-kyo",
       "meta": "500+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "quang lê",
+      "meta": "1000+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "trần tiến",
+      "meta": "200+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -243,17 +244,17 @@
       "likes": 8
     },
     {
+      "videoId": "nE2Zyo83Xvw",
+      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
+      "genre": "science_mystery",
+      "views": 1284,
+      "likes": 11
+    },
+    {
       "videoId": "4ltdSF2SyIw",
       "title": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
       "genre": "rule_bent",
       "views": 1265,
-      "likes": 11
-    },
-    {
-      "videoId": "nE2Zyo83Xvw",
-      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
-      "genre": "science_mystery",
-      "views": 1263,
       "likes": 11
     },
     {
@@ -288,63 +289,63 @@
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Ảnh Apollo 8 Ẩn Giấu Chi Tiết Nào Sau 58 Năm Bị Bỏ Quên?",
-      "hook": "Bức ảnh chụp mặt trăng có một đốm sáng nhỏ di chuyển.",
-      "twist": "Đó không phải vết xước phim mà là bóng dáng một chiếc kính lúp khổng lồ.",
-      "suggestedSetting": "Không gian vũ trụ đen thẳm với bề mặt mặt trăng gập ghềnh miệng hố",
-      "inspirationSource": "AI phát hiện chi tiết bị bỏ qua 58 năm trong ảnh Apollo 8",
-      "score": 96,
-      "reason": "Khai thác yếu tố vũ trụ và sự khám phá bí ẩn luôn có sức hút tự nhiên triệu view."
-    },
-    {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Ô Tô Phải Dùng Nút Bấm Vật Lý Hết Cỡ?",
-      "hook": "Bấm nút nào để mở cửa khi phanh liệt hoàn toàn?",
-      "twist": "Toàn bộ bảng điều khiển biến thành hàng nghìn nút bấm cơ học khiến tài xế bấm mỏi tay đến sáng.",
-      "suggestedSetting": "Khoang lái ô tô không gian 3D chật chội nút bấm màu đỏ",
-      "inspirationSource": "Trung Quốc yêu cầu ôtô phải có nút bấm vật lý",
+      "title": "Sẽ Ra Sao Nếu Trọng Lực Đảo Ngược Đúng 10 Giây?",
+      "hook": "Mọi thứ trong phòng đột nhiên rơi thẳng lên trần nhà!",
+      "twist": "Khi trọng lực quay lại, bạn kẹt trên trần và nhận ra sàn nhà mới là nơi an toàn.",
+      "suggestedSetting": "Căn phòng khách bừa bộn với đồ đạc bay lơ lửng",
+      "inspirationSource": "Zack D. Films - What If Every Dead Person Came Back?",
       "score": 95,
-      "reason": "Kết hợp tin công nghệ nóng với nghịch lý vật lý đời thực gây tò mò cực mạnh."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tia X Sáng Ngàn Lần Mặt Trời Đã Chiết Ra Thêm Gì?",
-      "hook": "Tia sáng này có thể nhìn xuyên qua cả két sắt dày.",
-      "twist": "Nó quét ra một tờ bưu thiếp cũ bị kẹt trong lõi thép từ 58 năm trước.",
-      "suggestedSetting": "Phòng thí nghiệm hiện đại với máy gia tốc hạt phát sáng",
-      "inspirationSource": "'Kính hiển vi' tạo tia X sáng gấp 1.000 tỷ lần Mặt Trời",
-      "score": 94,
-      "reason": "Khai thác công nghệ khoa học siêu tưởng nhưng có thật, tạo hình ảnh 3D cực kỳ mãn nhãn."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Mẹo Khóa Cứng Nhẫn Cưới Vào Vỏ Cây Giáng Sinh",
-      "hook": "Cố kéo chiếc nhẫn ra khỏi cành thông nhưng càng kéo càng xiết chặt.",
-      "twist": "Dùng sợi chỉ nha khoa quấn quanh ngón tay để ép máu lưu thông ngược chiều.",
-      "suggestedSetting": "Phòng khách ấm cúng ngập tràn cây thông Noel và hộp quà",
-      "inspirationSource": "He Lost His Wedding Ring Cutting A Christmas Tree",
-      "score": 93,
-      "reason": "Giải quyết một biến cố đời thường bằng mẹo thông minh, dễ áp dụng, giữ chân người xem đến giây cuối."
+      "reason": "Khai thác giả tưởng vật lý cực đoan, hình ảnh 3D đồ đạc rơi ngược tạo thị giác cực mạnh."
     },
     {
       "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
-      "hook": "Cả ba chiếc xe lao thẳng vào tường nhưng điều kỳ lạ xảy ra.",
-      "twist": "Khung xe không móp méo mà biến thành cao su dẻo nảy tung người lái lên trời.",
-      "suggestedSetting": "Đường thử va chạm ô tô tối tân với vạch kẻ vàng đen",
-      "inspirationSource": "Ba mẫu xe châu Á nhận 0 sao trong thử nghiệm an toàn",
-      "score": 92,
-      "reason": "Biến một tin tức khô khan về thử nghiệm xe thành hoạt hình hài hước, giật gân."
+      "title": "Sẽ Ra Sao Nếu Bóng Của Bạn Bắt Đầu Đi Chậm Hơn 5 Giây?",
+      "hook": "Bạn bước đi nhưng cái bóng vẫn đứng yên tại chỗ nhìn bạn cười!",
+      "twist": "Đến khi bạn dừng lại, cái bóng mới thực hiện cú nhảy mà bạn vừa làm 5 giây trước.",
+      "suggestedSetting": "Con hẻm nhỏ hắt bóng đèn vàng vào ban đêm",
+      "inspirationSource": "Ricks Clips - The Instinct That Makes You Crash",
+      "score": 94,
+      "reason": "Yếu tố giật gân tâm lý kết hợp chuyển động hình bóng 3D kỳ lạ dễ gây ám ảnh."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Ẩn Lớp 'Khói Đóng Băng' Chịu Được Nhiệt 1000 Độ C",
+      "hook": "Thứ vật liệu nhẹ hơn không khí nhưng chặn được ngọn lửa cực đại!",
+      "twist": "Nó mỏng đến mức bạn tưởng không có gì, nhưng bảo vệ hoàn hảo bông hoa bên dưới.",
+      "suggestedSetting": "Phòng thí nghiệm tối với ngọn lửa khổng lồ và một khối aerogel nhỏ",
+      "inspirationSource": "sci_vn - 'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "score": 93,
+      "reason": "Kết hợp tin khoa học nóng hổi với hình ảnh tương phản nhiệt độ cao kỳ thú."
     },
     {
       "genre": "history_weird",
-      "title": "Cách Vị Viện Sĩ Giải Đố Khó Nhất Bằng Một Viên Phấn",
-      "hook": "Ném viên phấn vào bảng đen nhưng không có chữ nào hiện ra.",
-      "twist": "Viên phấn xuyên thủng bảng, tạo thành mô hình 3D xoay vòng giải mã toàn bộ phương trình.",
-      "suggestedSetting": "Giảng đường đại học cổ kính với bảng đen khổng lồ",
-      "inspirationSource": "Nỗi phiền lòng của 'viện sĩ đẹp trai nhất Trung Quốc'",
+      "title": "Loại 'Sâu Cát' Robot Thám Hiểm Lòng Đất Bạn Chưa Từng Biết",
+      "hook": "Con robot hình con sâu chui lủi qua những lớp đá cứng như bơ!",
+      "twist": "Nó không khoan đục, nó tan chảy đất đá bằng nhiệt độ cao để tạo đường hầm bí mật.",
+      "suggestedSetting": "Lòng đất sâu thẳm với lớp đất đá cắt lát 3D sinh động",
+      "inspirationSource": "sci_vn - Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
+      "score": 92,
+      "reason": "Mô phỏng công nghệ tương lai kết hợp thế giới ngầm tò mò, hợp gu khán giả thích khám phá."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Mánh Khóe Của Tên Trộm Giao Nộp Tang Vật Cho Cảnh Sát",
+      "hook": "Hắn tự đem chiếc két sắt bị cắp đến đồn công an khai báo!",
+      "twist": "Hắn không mang đi trộm, hắn chỉ đổi chỗ để che giấu một bí mật lớn hơn trong két.",
+      "suggestedSetting": "Phòng trực ban cảnh sát với chiếc két sắt lớn bằng kim loại sáng bóng",
+      "inspirationSource": "Zack D. Films - The Thief Who Reported A Theft",
       "score": 91,
-      "reason": "Nhân vật thông minh giải quyết vấn đề cực ngầu, phong cách Ricks Clips dễ viral mạnh."
+      "reason": "Tâm lý tội phạm ngược đời kết hợp cú lật cốt truyện thông minh kích thích người xem xem đến cuối."
+    },
+    {
+      "genre": "scifi",
+      "title": "Chuyện Gì Xảy Ra Khi Mọi Âm Thanh Đột Ngột Bị Đóng Băng?",
+      "hook": "Tiếng hét của bạn biến thành những khối băng rơi lộp độp xuống sàn!",
+      "twist": "Bạn nhặt một khối băng lời nói lên và vô tình phát lại câu nói cũ của người lạ.",
+      "suggestedSetting": "Phòng thu âm trống trải với các khối băng âm thanh nhiều màu sắc",
+      "inspirationSource": "Ricks Clips - How Mine Salting Worked",
+      "score": 90,
+      "reason": "Biến khái niệm trừu tượng (âm thanh) thành vật thể 3D hữu hình cực kỳ sáng tạo và trực quan."
     }
   ]
 }

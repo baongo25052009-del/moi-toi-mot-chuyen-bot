@@ -161,6 +161,15 @@
       "artifact": "state/trending-topics.json",
       "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 6 xu hướng VN -> 6 ý tưởng điểm cao",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-29T09:46:44.461Z",
+      "mode": "trends",
+      "provider": "gemini-free:gemini-flash-lite-latest",
+      "kind": "research",
+      "artifact": "state/trending-topics.json",
+      "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 7 xu hướng VN -> 6 ý tưởng điểm cao",
+      "verified": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-28T10:00:02.650Z",
+  "updatedAt": "2026-12-29T09:46:44.469Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -267,17 +267,17 @@
       "avgLikes": 8,
       "score": 1645
     },
+    "science_mystery": {
+      "count": 2,
+      "avgViews": 1264,
+      "avgLikes": 8.5,
+      "score": 1647
+    },
     "rule_bent": {
       "count": 1,
       "avgViews": 1265,
       "avgLikes": 11,
       "score": 1760
-    },
-    "science_mystery": {
-      "count": 2,
-      "avgViews": 1253,
-      "avgLikes": 8.5,
-      "score": 1636
     },
     "horror": {
       "count": 2,
@@ -300,7 +300,7 @@
     },
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1274,
+      "avgViews": 1285,
       "sampleTitle": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình"
     },
     {
@@ -322,8 +322,8 @@
   "recommendedGenreWeights": {
     "history_weird": 1.47,
     "whatif": 1.44,
-    "rule_bent": 1.5,
     "science_mystery": 1.44,
+    "rule_bent": 1.5,
     "horror": 1.35,
     "clever_trick": 1.4
   }
