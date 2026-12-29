@@ -254,36 +254,35 @@ export const ALLOWED_LOCATIONS = [
 
 export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
   rule_bent: [
-    "open_world_marathon_city", "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
-    "open_world_carnival_ferris", "open_world_cable_car_sky", "open_world_temple_bamboo", "open_world_livingroom",
+    "lang_que_mua_gat_v54", "open_world_hoian_lantern_river", "open_world_marathon_city", "open_world_dalat_pine_villa", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
+    "open_world_carnival_ferris", "open_world_temple_bamboo", "open_world_livingroom",
     "open_world_comedy_market", "open_world_workshop", "open_world_classroom", "open_world_village",
     "open_world_harbor", "open_world_park", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   history_weird: [
-    "open_world_marathon_city", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
+    "lang_que_mua_gat_v54", "open_world_hoian_lantern_river", "open_world_marathon_city", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
     "open_world_school_track", "racetrack", "harbor", "deck", "railway", "plains",
     "gallery", "palace132", "temple", "open_world_snow_mountain", "open_world_courtroom",
     "open_world_comedy_market", "open_world_village", "open_world_vietnam_street",
   ],
   clever_trick: [
-    "open_world_marathon_city", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
+    "lang_que_mua_gat_v54", "open_world_hoian_lantern_river", "open_world_marathon_city", "vuon_ao_sen_v54", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
     "open_world_penthouse_office", "open_world_courtroom", "open_world_comedy_market", "bankvault",
     "gameshow", "gallery", "open_world_carnival_ferris", "open_world_livingroom",
     "open_world_classroom", "office", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   science_mystery: [
-    "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_underwater_ocean", "open_world_snow_mountain",
-    "open_world_desert_island", "open_world_tropical_beach", "open_world_prehistoric_wild", "open_world_cable_car_sky",
-    "open_world_camp_forest", "open_world_spaceport", "cockpit", "desert", "deck", "railway", "open_world_workshop",
+    "open_world_halong_floating_village", "open_world_dalat_pine_villa", "lang_que_mua_gat_v54", "open_world_underwater_ocean", "open_world_snow_mountain",
+    "open_world_tropical_beach", "open_world_camp_forest", "open_world_spaceport", "cockpit", "deck", "railway", "open_world_workshop", "open_world_park",
   ],
   whatif: [
-    "open_world_marathon_city", "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
-    "open_world_cable_car_sky", "open_world_carnival_ferris", "open_world_tropical_beach", "open_world_snow_mountain",
-    "open_world_desert_island", "open_world_penthouse_office", "open_world_temple_bamboo", "open_world_school_track",
-    "open_world_comedy_market", "open_world_livingroom", "open_world_village", "open_world_city", "open_world_vietnam_street",
+    "lang_que_mua_gat_v54", "open_world_hoian_lantern_river", "open_world_marathon_city", "open_world_saigon_rooftop_skyline", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
+    "open_world_carnival_ferris", "open_world_tropical_beach", "open_world_snow_mountain",
+    "open_world_penthouse_office", "open_world_temple_bamboo", "open_world_school_track",
+    "open_world_comedy_market", "open_world_livingroom", "open_world_village", "open_world_park", "open_world_cafe", "open_world_vietnam_street",
   ],
   scifi: [
-    "open_world_saigon_rooftop_skyline", "open_world_spaceport", "open_world_cable_car_sky", "open_world_penthouse_office",
+    "open_world_saigon_rooftop_skyline", "open_world_spaceport", "open_world_penthouse_office",
     "open_world_white_room_billion", "open_world_underwater_ocean", "open_world_carnival_ferris",
     "open_world_workshop", "cockpit", "open_world_night_neon", "open_world_rooftop_sunset", "open_world_city",
   ],
@@ -430,7 +429,7 @@ const VALID_ACTIONS = new Set<string>(ACTION_VERBS);
 const VALID_DIRECTIONS = new Set<string>(ACTION_DIRECTIONS);
 const VALID_LOCATIONS_SET = new Set<string>(ALLOWED_LOCATIONS);
 const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
-const DEFAULT_CAST_COLORS = ["#3b82f6", "#e2e8f0", "#111827", "#ef4444"];
+const DEFAULT_CAST_COLORS = ["#2d5ea8", "#a35e22", "#3f7a52", "#b84a42"];
 
 const STORY_ALLOWED_KEYS = new Set([
   "title", "format", "voice", "rate", "music", "noTransitionSfx", "loopBack", "cleanMode", "burnCaptions", "seriesTag", "characterStyle", "cast", "shots",
@@ -1523,8 +1522,13 @@ export function normalizeRawAiStory(
         }
       }
       const defaultBrightLight = genre === "rule_bent" ? "diorama_warm" : "day";
+      const darkLights = new Set(["night", "horror_moon", "noir_detective", "cyberpunk", "dramatic"]);
       if (s.light !== undefined) {
-        s.light = mapAlias(s.light, VALID_LIGHTS, { dark: "horror_moon", neon: "cyberpunk", cold: "horror_moon", sunny: "day", bright: defaultBrightLight, warm: "diorama_warm", diorama: "diorama_warm", sunset: "sunset_crimson" }, isBrightGenre ? defaultBrightLight : "dramatic");
+        let mappedLight = mapAlias(s.light, VALID_LIGHTS, { dark: "horror_moon", neon: "cyberpunk", cold: "horror_moon", sunny: "day", bright: defaultBrightLight, warm: "diorama_warm", diorama: "diorama_warm", sunset: "sunset_crimson" }, isBrightGenre ? defaultBrightLight : "dramatic");
+        if (isBrightGenre && genre !== "scifi" && mappedLight && darkLights.has(mappedLight)) {
+          mappedLight = defaultBrightLight;
+        }
+        s.light = mappedLight;
       } else if (isBrightGenre) {
         s.light = defaultBrightLight;
       }
@@ -1564,18 +1568,24 @@ export function normalizeRawAiStory(
         }
       }
 
-      // SFX & FX
-      if (Array.isArray(s.sfx)) {
+      // SFX & FX (coerce single string from lightweight LLMs -> array cleanly!)
+      const rawSfxList = typeof s.sfx === "string" ? [s.sfx] : Array.isArray(s.sfx) ? s.sfx : undefined;
+      if (rawSfxList) {
         const sayText = String(s.say ?? "");
-        const sfxList = [...new Set(s.sfx.map(cleanSfxToken).filter((x): x is string => Boolean(x)))];
+        const sfxList = [...new Set(rawSfxList.map(cleanSfxToken).filter((x): x is string => Boolean(x)))];
         if (/gõ cửa/i.test(sayText) && sfxList.includes("thud") && !sfxList.includes("knock")) {
           s.sfx = sfxList.map((x) => (x === "thud" ? "knock" : x));
         } else {
           s.sfx = sfxList;
         }
+      } else if (s.sfx !== undefined) {
+        delete s.sfx;
       }
-      if (Array.isArray(s.fx)) {
-        s.fx = [...new Set(s.fx.map(cleanFxToken).filter((x): x is string => Boolean(x)))];
+      const rawFxList = typeof s.fx === "string" ? [s.fx] : Array.isArray(s.fx) ? s.fx : undefined;
+      if (rawFxList) {
+        s.fx = [...new Set(rawFxList.map(cleanFxToken).filter((x): x is string => Boolean(x)))];
+      } else if (s.fx !== undefined) {
+        delete s.fx;
       }
 
       // Actors
@@ -1666,8 +1676,17 @@ export function normalizeRawAiStory(
           });
       }
 
-      // Events
+      // Events (sanitize invalid at/contactAt/endAt/action/actor from lightweight LLMs before Zod parse!)
       if (Array.isArray(s.events)) {
+        const shotActorIds = new Set(
+          (Array.isArray(s.actors) ? (s.actors as Array<Record<string, unknown>>) : [])
+            .map((a) => String(a.id ?? ""))
+            .filter(Boolean),
+        );
+        const firstActorId = [...shotActorIds][0];
+        const isValidCue = (v: unknown): boolean =>
+          (typeof v === "number" && Number.isFinite(v) && v >= 0) ||
+          (typeof v === "string" && v.trim().length > 0);
         s.events = s.events
           .filter((e): e is Record<string, unknown> => Boolean(e && typeof e === "object"))
           .map((eRaw) => {
@@ -1695,6 +1714,12 @@ export function normalizeRawAiStory(
               });
               if (act) e.action = act;
             }
+            if (!isValidCue(e.at)) e.at = 0.35;
+            if (e.contactAt !== undefined && !isValidCue(e.contactAt)) delete e.contactAt;
+            if (e.endAt !== undefined && !isValidCue(e.endAt)) delete e.endAt;
+            if (firstActorId && (!e.actor || typeof e.actor !== "string" || !shotActorIds.has(e.actor))) {
+              e.actor = firstActorId;
+            }
             if (e.direction !== undefined) {
               const d = mapAlias(e.direction, VALID_DIRECTIONS, { backward: "back", backwards: "back", ahead: "forward" });
               if (d) e.direction = d;
@@ -1718,6 +1743,11 @@ export function normalizeRawAiStory(
             if (typeof e.targetX === "number") e.targetX = Math.max(-0.5, Math.min(1.5, e.targetX));
             if (typeof e.targetZ === "number") e.targetZ = Math.max(0, Math.min(1, e.targetZ));
             return e;
+          })
+          .filter((e) => {
+            const act = typeof e.action === "string" ? e.action : "";
+            const convertible = act === "snatch" || act === "take" || act === "steal" || act === "sweep" || act === "clap" || act === "cheer" || act === "run" || act === "jump";
+            return (VALID_ACTIONS.has(act) || convertible) && typeof e.actor === "string" && e.actor.length > 0;
           });
       }
 
@@ -1920,6 +1950,66 @@ export function normalizeRawAiStory(
           count: isSpecOnly ? 20 : 22,
           area: isSpecOnly ? "sidelines" : "both",
         };
+      }
+    }
+
+    // Deterministic auto-repair #8d (v56): guarantee >= 7 shots have expressive acting beats and >= 3 causal events across the story
+    // so fresh AI-directed scripts never get discarded over 1-2 missing beats/events and collapse back to old bank stories!
+    const countBeatShots = () =>
+      shotsOut.filter((sh) =>
+        Array.isArray(sh.beats) &&
+        (sh.beats as Array<Record<string, unknown>>).some((b) => Boolean(b.pose || b.expression)),
+      ).length;
+    if (countBeatShots() < Math.min(7, shotsOut.length)) {
+      for (let si = 0; si < shotsOut.length && countBeatShots() < Math.min(7, shotsOut.length); si++) {
+        const sh = shotsOut[si];
+        const shBeats = Array.isArray(sh.beats) ? (sh.beats as Array<Record<string, unknown>>) : [];
+        if (shBeats.some((b) => Boolean(b.pose || b.expression))) continue;
+        const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
+        const leadId = String(shActors[0]?.id ?? "");
+        const sayText = String(sh.say ?? "");
+        const toks = tokenize(sayText);
+        if (!leadId || toks.length < 3) continue;
+        const cueWord = toks[Math.min(toks.length - 1, Math.floor(toks.length * 0.45))];
+        const sayL = sayText.toLowerCase();
+        const isTense = /(sốc|hoảng|sợ|bất ngờ|sững|khóa|nguy|vỡ|còi|đừng|chặn|lật)/i.test(sayL);
+        const isWin = /(cười|thắng|vui|mở|vàng|thành công|thông minh|rực rỡ|viên mãn)/i.test(sayL);
+        shBeats.push({
+          at: cueWord,
+          actor: leadId,
+          pose: isTense ? "shockJump" : isWin ? "cheer" : "point",
+          expression: isTense ? "shocked" : isWin ? "grin" : "determined",
+        });
+        sh.beats = shBeats;
+      }
+    }
+
+    const countEvents = () =>
+      shotsOut.reduce((acc, sh) => acc + (Array.isArray(sh.events) ? (sh.events as unknown[]).length : 0), 0);
+    if (shotsOut.length >= 8 && countEvents() < 3) {
+      for (let si = 0; si < shotsOut.length && countEvents() < 3; si++) {
+        const sh = shotsOut[si];
+        const shEvents = Array.isArray(sh.events) ? (sh.events as Array<Record<string, unknown>>) : [];
+        if (shEvents.length > 0) continue;
+        const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
+        const lead = shActors[0];
+        const leadId = String(lead?.id ?? "");
+        const leadPose = String(lead?.pose ?? "stand");
+        if (!leadId || (SEATED_POSES as ReadonlySet<string>).has(leadPose) || leadPose === "lie" || leadPose === "liePull" || leadPose === "run" || leadPose === "sprintRace") continue;
+        const toks = tokenize(String(sh.say ?? ""));
+        const cue = toks.length >= 4 ? toks[Math.floor(toks.length * 0.35)] : 0.35;
+        const curX = typeof lead.x === "number" ? lead.x : 0.5;
+        const dir = curX <= 0.5 ? "right" : "left";
+        const targetX = Number((dir === "right" ? Math.min(0.76, curX + 0.12) : Math.max(0.24, curX - 0.12)).toFixed(2));
+        shEvents.push({
+          at: cue,
+          actor: leadId,
+          action: "step",
+          direction: dir,
+          targetX,
+          distance: 0.12,
+        });
+        sh.events = shEvents;
       }
     }
 
@@ -2576,9 +2666,9 @@ ${recentList}
      * Kiểu tóc (hair — 22 kiểu): ${JSON.stringify(HAIR)}
      * Trang phục (outfit — 26 bộ): ${JSON.stringify(OUTFITS)}
      * Mũ (hat — 20 kiểu): ${JSON.stringify(HATS)}
-     * Kính mắt (glasses): ["none", "round", "square", "monocle"] (ƯU TIÊN "none"/gọng trong suốt để thấy rõ mắt & lông mày; CHỈ dùng "sunglasses"/"sportShades"/"heartShades" khi kịch bản thật sự cần!)
+     * Kính mắt (glasses): ["none", "round", "square"] (BẮT BUỘC ưu tiên "none" để thấy rõ mắt & lông mày biểu cảm; CẤM đeo "monocle", "sunglasses" hay "sportShades" che mắt trừ cảnh cần đặc biệt, và CẤM biểu cảm "starstruck" mắt hình ngôi sao!)
      * Dáng người (build): ["normal", "big", "skinny", "kid", "tall"] + phụ kiện mustache / beard / lashes / accentColor.
-     * Tự phối màu áo & tóc hài hòa, bám sát vai trò nhân vật (VD: cô thợ bánh, bác tài xế, ông thợ sửa đồng hồ, chị bán hoa...) — **KHÔNG chép lại mẫu cũ!**
+     * Tự phối màu áo & tóc tông truyện tranh vẽ tay ấm áp, hài hòa (VD xanh coban #2d5ea8, nâu đất #a35e22, xanh rêu #3f7a52, đỏ gạch #b84a42, tím mận #7d4ca8 — CẤM màu neon chói gắt!), bám sát vai trò nhân vật — **KHÔNG chép lại mẫu cũ!**
    - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", cảnh toàn "vast" giữ <= 2 giây!), đảm bảo **>= 3 cảnh cận mặt ("close") và >= 2 cảnh cận vật chứng ("focus": "prop:...")**, nhân vật ở cảnh trung chiếm **55–65% chiều cao khung** và tắt hoàn toàn làm mờ hậu cảnh (0-DOF nét mọi khuôn mặt)!
    - **QUY TẮC 12 LUẬT CỨNG (skills/moitoi-claude-shorts):**
      * **NÓI GÌ THẤY NẤY**: tắt tiếng vẫn đoán được từng câu đang kể gì (nói Mặt Trăng/ảnh/bụi/số tiền -> phải có đúng bối cảnh/đạo cụ đó, cấm bãi tên lửa lạc quẻ!).
@@ -3134,27 +3224,27 @@ const NEXT_CAMERA_MAP: Record<string, Shot["camera"]> = {
 };
 
 const CURATED_HERO_PALETTES: Array<{ color: string; accentColor: string }> = [
-  { color: "#2563eb", accentColor: "#facc15" },
-  { color: "#0f766e", accentColor: "#fcd34d" },
-  { color: "#b91c1c", accentColor: "#fde68a" },
-  { color: "#7c3aed", accentColor: "#a7f3d0" },
-  { color: "#c2410c", accentColor: "#fef08a" },
-  { color: "#15803d", accentColor: "#f8fafc" },
-  { color: "#be185d", accentColor: "#fde047" },
-  { color: "#0369a1", accentColor: "#fed7aa" },
-  { color: "#4338ca", accentColor: "#f9a8d4" },
-  { color: "#a16207", accentColor: "#e0f2fe" },
-  { color: "#334155", accentColor: "#38bdf8" },
-  { color: "#047857", accentColor: "#fbbf24" },
-  { color: "#9f1239", accentColor: "#cbd5e1" },
-  { color: "#6d28d9", accentColor: "#fde68a" },
+  { color: "#2d5ea8", accentColor: "#f4cd56" },
+  { color: "#a35e22", accentColor: "#f6ecd6" },
+  { color: "#3f7a52", accentColor: "#f5e6b8" },
+  { color: "#b84a42", accentColor: "#f6e5c0" },
+  { color: "#7d4ca8", accentColor: "#e6d8f5" },
+  { color: "#2e7f85", accentColor: "#f4dca0" },
+  { color: "#8c5a32", accentColor: "#f3e3c3" },
+  { color: "#4a6b4e", accentColor: "#f2d88f" },
+  { color: "#b26e2d", accentColor: "#faf2df" },
+  { color: "#3a557c", accentColor: "#f0c869" },
+  { color: "#9c4b5b", accentColor: "#f7e6d4" },
+  { color: "#5e6c38", accentColor: "#f5df9c" },
+  { color: "#6e4c3a", accentColor: "#f2e2c8" },
+  { color: "#35687a", accentColor: "#f5d47a" },
 ];
 
-const CURATED_HAIR_COLORS = ["#1b1d28", "#3a2417", "#5c351e", "#7a4a24", "#2e1f47", "#334155", "#6b2b23", "#cbd5e1"];
-const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress"].includes(o));
+const CURATED_HAIR_COLORS = ["#241726", "#3a2417", "#5c351e", "#7a4a24", "#2e1f47", "#334155", "#6b2b23", "#cbd5e1"];
+const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress", "chefApron"].includes(o));
 const GENERAL_HAIRS = HAIR.filter((h) => h !== "none" && h !== "ancientTopknot");
-const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "none", "round", "square", "monocle"];
-const GENERAL_HATS: Array<string> = ["none", "none", "none", "none", "cap", "beanie", "beret", "bowler", "straw", "headphones", "bandana"];
+const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "none", "none", "none", "none", "round"];
+const GENERAL_HATS: Array<string> = ["none", "none", "none", "none", "none", "none", "straw", "beret", "beanie", "cap"];
 
 export interface RecentCastMemory {
   combos: Set<string>;
@@ -3332,10 +3422,14 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
     } else if (/(cô gái|cô bạn|sếp nữ|chị chủ)/i.test(fullText)) {
       out[secKey] = { ...out[secKey], name: "Mai", color: "#e11d48", outfit: "trenchCoat", hair: "highPuff", hairColor: "#3b1d0e", hat: "none", lashes: true, glasses: "round", build: "skinny" };
     } else if (/(thám tử|điều tra|luật sư)/i.test(fullText)) {
-      out[secKey] = { ...out[secKey], name: "Thám Tử Ba", color: "#b48a5a", outfit: "trenchCoat", hair: "sideSwept", hairColor: "#334155", hat: "bowler", hatColor: "#334155", mustache: true, glasses: "monocle", build: "normal" };
+      out[secKey] = { ...out[secKey], name: "Thám Tử Ba", color: "#9c7248", outfit: "trenchCoat", hair: "sideSwept", hairColor: "#334155", hat: "bowler", hatColor: "#334155", mustache: true, glasses: "none", build: "normal" };
     } else if (/(sếp|ông chủ|tỷ phú|chủ tiệm|quan)/i.test(fullText)) {
-      out[secKey] = { ...out[secKey], name: "Ông Ba", color: "#cc9e28", outfit: "cardigan", hair: "baldSide", hairColor: "#e6e8f0", hat: "none", mustache: true, glasses: "monocle", build: "big" };
+      out[secKey] = { ...out[secKey], name: "Ông Ba", color: "#a35e22", outfit: "cardigan", hair: "baldSide", hairColor: "#e6e8f0", hat: "none", mustache: true, glasses: "none", build: "big" };
     }
+  }
+  if (out.ban) {
+    // Warm cobalt illustrated jacket matching v55 toon.ts (replaces harsh neon #0284c7!)
+    out.ban = { ...out.ban, color: out.ban.color === "#0284c7" || out.ban.color === "#3b82f6" ? "#2d5ea8" : out.ban.color, glasses: "none" };
   }
 
   return ensureUniqueCast(out as Record<string, Record<string, unknown>>, `${ep.id}:${ep.title}`, recent.combos) as Story["cast"];
@@ -3351,12 +3445,19 @@ function inferPropForShotText(say: string): { type: string; scale: number } | nu
   if (/(két sắt|mở két|cửa két)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
   if (/(kính lúp|soi kỹ|soi kĩ|phóng to)/i.test(s)) return { type: "magnifier", scale: 0.65 };
   if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92 };
-  if (/(công thức|cuốn sách|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
+  if (/(hộp gỗ|chiếc hộp|rương|vali|cặp táp)/i.test(s)) return { type: "briefcase_3d", scale: 0.85 };
+  if (/(công thức|cuốn sách|cuốn sổ|sổ ảnh|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
   if (/(máy tính|laptop|siêu máy|hệ thống|quét ai)/i.test(s)) return { type: "laptop", scale: 0.85 };
   if (/(cánh cửa|bật mở|đóng sầm)/i.test(s)) return { type: "door", scale: 0.92 };
   if (/(phong bì|lá thư|vé|thiệp)/i.test(s)) return { type: "envelope_3d", scale: 0.85 };
   return null;
 }
+
+const LEGACY_UGLY_LOCATION_UPGRADE: Record<string, string> = {
+  open_world_prehistoric_wild: "lang_que_mua_gat_v54",
+  open_world_desert_island: "open_world_tropical_beach",
+  open_world_cable_car_sky: "open_world_dalat_pine_villa",
+};
 
 export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   const base = episodeToStory(ep);
@@ -3364,7 +3465,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
   const isDarkCat = ep.cat === 5 || ep.cat === 7;
   const matchedCast = inferStoryMatchedCast(ep, base.cast);
   const expandedShots: Shot[] = [];
-  const framingRhythm: Array<Shot["framing"]> = ["medium", "full", "close", "medium", "close", "full"];
+  const framingRhythm: Array<Shot["framing"]> = ["medium", "close", "medium", "medium", "close", "full"];
 
   base.shots.forEach((s, shotIdx) => {
     let rawSay = s.say.replace(/\s+/g, " ").trim();
@@ -3386,7 +3487,10 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
           ...a,
           x: s.actors.length >= 2 ? (aIdx === 0 ? 0.31 : 0.69) : 0.50,
           pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
-          expression: a.expression === "love" || a.expression === "blush" ? ("starstruck" as const) : a.expression,
+          expression:
+            a.expression === "love" || a.expression === "blush" || a.expression === "starstruck"
+              ? ("happy" as const)
+              : a.expression,
           // Ricks Clips mouth rule: don't flap mouths nonstop during 3rd-person narration unless quoted!
           talking: s.quote === a.id,
         };
@@ -3405,7 +3509,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
           const cleanBeat = {
             ...b,
             ...(b.pose === "blushShy" ? { pose: "cheer" as const } : {}),
-            ...(b.expression === "love" || b.expression === "blush" ? { expression: "starstruck" as const } : {}),
+            ...(b.expression === "love" || b.expression === "blush" || b.expression === "starstruck" ? { expression: "grin" as const } : {}),
           };
           if (typeof cleanBeat.at !== "string") {
             return partIdx === 0 ? cleanBeat : null;
@@ -3447,7 +3551,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
                 at: w2,
                 actor: sec.id,
                 pose: isTense ? "jawDrop" : isWin ? "hero" : "think",
-                expression: isTense ? "shocked" : isWin ? "starstruck" : "surprised",
+                expression: isTense ? "shocked" : isWin ? "grin" : "surprised",
               });
             }
           }
@@ -3470,9 +3574,10 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
       const camera: Shot["camera"] =
         partIdx === 0 ? (s.camera === "static" || s.camera === "locked" ? "pushIn" : s.camera) : NEXT_CAMERA_MAP[s.camera] ?? "pushIn";
 
-      // v29 Replace garish cyberpunk/neon wash on non-dark stories with warm Ricks Clips cinema lighting!
-      const cleanLight: Shot["light"] = !isDarkCat && s.light === "cyberpunk"
-        ? (globalIdx % 2 === 0 ? "diorama_warm" : "golden")
+      // v56 Upgrade legacy ugly locations & warm sunlit v55 cinema lighting (ZERO murky low-poly volcanoes or purple wash!)
+      const upgradedLoc = (s.location && LEGACY_UGLY_LOCATION_UPGRADE[s.location]) ? LEGACY_UGLY_LOCATION_UPGRADE[s.location] : s.location;
+      const cleanLight: Shot["light"] = !isDarkCat && (s.light === "cyberpunk" || s.light === "golden")
+        ? (globalIdx % 2 === 0 ? "diorama_warm" : "day")
         : s.light;
       const cleanGrade: Shot["grade"] = !isDarkCat && s.grade === "neon"
         ? (globalIdx % 2 === 0 ? "golden_anime" : "cinematic")
@@ -3500,6 +3605,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
 
       const shotObj: Record<string, unknown> = {
         ...s,
+        location: upgradedLoc,
         say: partSay,
         light: cleanLight,
         grade: cleanGrade,

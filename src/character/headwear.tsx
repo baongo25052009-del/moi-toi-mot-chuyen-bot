@@ -5,7 +5,7 @@ import type { HAIR, HATS } from "../catalog";
 export type Hair = (typeof HAIR)[number];
 export type Hat = (typeof HATS)[number];
 
-const SW = 4.2; // v31 Crisp cartoon hair outline matching the 4.6px bean head contour
+const SW = 5.6; // v56 Bold hand-inked hair/hat outline matching the 6.2px illustrated bean head contour
 
 // v31 Hair fits snugly onto the plump 116x109 rounded cream bean head (crown -54, bottom +55, sides ±58).
 const BEAN_HAIR_FIT = "translate(0 5) scale(1.05 0.88)";

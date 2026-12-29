@@ -61,10 +61,10 @@ test("v31 #1: Stick-Bean proportions, slender stick limbs, rounded cream bean he
     ),
   );
   assert.ok(!svg.includes("NaN"), "v31 Character SVG must contain zero NaN");
-  assert.ok(svg.includes('stroke-width="10"') && svg.includes('stroke-width="7.2"'), "Character must draw sleek dual-tone capsule arms (10px ink / 7.2px fill)");
-  assert.match(svg, /stroke-width="11\.6\d*"/, "Character must draw 2-bone capsule leg outline (~11.6px)");
-  assert.match(svg, /stroke-width="7\.8\d*"/, "Character must draw 2-bone capsule leg fill (~7.8px)");
-  assert.ok(svg.includes("#f8fafc"), "Character must draw chunky white-soled sneakers");
+  assert.ok(svg.includes('stroke-width="11"') && /stroke-width="7\.6/.test(svg), "Character must draw bold illustrated dual-tone arms (11px ink / 7.6px fill)");
+  assert.match(svg, /stroke-width="12\.6\d*"/, "Character must draw bold 2-bone capsule leg outline (~12.6px)");
+  assert.match(svg, /stroke-width="8(?:\.0*)?"/, "Character must draw bold 2-bone capsule leg fill (8px)");
+  assert.ok(svg.includes("#875935"), "Standing character must wear clean illustrated warm boots (#875935)");
   assert.ok(svg.includes("#f5a64a"), "v31 sportShades must include sunset-horizon metallic visor reflection");
   assert.ok(!svg.includes('stroke-width="20"'), "Old bulky 20px sausage sleeves must be completely removed");
 });

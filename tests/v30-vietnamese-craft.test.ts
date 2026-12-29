@@ -73,7 +73,7 @@ test("v30 #1: All 6 new hairstyles, 6 new outfits, and sportShades render cleanl
       ),
     );
     assert.ok(!svg.includes("NaN"), `Character with ${outfit} + ${hair} must contain zero NaN`);
-    assert.ok(svg.includes("M -28 49 Q 0 68 28 49 L 34 70 L -34 70 Z"), "v30 Character head must render cool violet-lavender jawline depth rim");
+    assert.ok(svg.includes("M -62 28 C -34 52 34 52 62 28"), "Character head must render painted cel-art jawline shadow rim");
   }
 });
 

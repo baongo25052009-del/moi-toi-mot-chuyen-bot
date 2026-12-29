@@ -66,8 +66,8 @@ test("v29 #2: Character renders luminous face with Ricks Clips fixed specular sh
     ),
   );
   assert.ok(!svg.includes("NaN"), "Character SVG must have zero NaN");
-  assert.ok(svg.includes('opacity="0.78"'), "Character forehead must render Ricks Clips fixed glossy shine");
-  assert.ok(svg.includes("#fff0e0"), "Default #ffffff skin must render luminous warm ivory-peach #fff0e0");
+  assert.ok(svg.includes('opacity="0.28"'), "Character head must render soft painted cel shadow crescent");
+  assert.ok(svg.includes("#f5c99c") || svg.includes("#ffe4c4") || svg.includes("#ffdeb8"), "Default #ffffff skin must render warm illustrated peach-cream skin");
   // Balanced cyberpunk lighting must never wash walls magenta (green must stay strong relative to red rim)
   assert.ok(LIGHTS.cyberpunk.lit[1] >= 1.0, "cyberpunk green channel must stay balanced to avoid purple wall wash");
 });

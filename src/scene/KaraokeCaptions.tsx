@@ -412,7 +412,7 @@ export const KaraokeCaptions: React.FC<{
     : 0.90 + 0.10 * easeOutBack(clamp(chunkAge / 0.10));
 
   if (isCinema) {
-    const lineText = active.words.map((w) => w.text).join(" ").trim();
+    const lineText = active.words.map((w) => w.text.replace(/['"‘’“”«»]/g, "")).join(" ").replace(/\s+/g, " ").trim();
     return (
       <AbsoluteFill
         style={{
@@ -455,10 +455,10 @@ export const KaraokeCaptions: React.FC<{
         boxSizing: "border-box",
         justifyContent: "flex-end",
         alignItems: "center",
-        // v55: Positioned symmetrically around ~70% height on 9:16 (clears YouTube Shorts bottom UI & stays centered!)
-        paddingBottom: isWide ? 64 : 495,
-        paddingLeft: isWide ? 140 : 60,
-        paddingRight: isWide ? 140 : 60,
+        // v56: Clean single-line v55 placement (~72% height on 9:16, clear of YouTube Shorts bottom chrome & knees!)
+        paddingBottom: isWide ? 64 : 465,
+        paddingLeft: isWide ? 140 : 56,
+        paddingRight: isWide ? 140 : 56,
       }}
     >
       <div
@@ -469,25 +469,27 @@ export const KaraokeCaptions: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "baseline",
-          columnGap: isWide ? 28 : 24,
-          rowGap: isWide ? 10 : 8,
-          maxWidth: isWide ? 1380 : 940,
+          columnGap: isWide ? 28 : 26,
+          rowGap: isWide ? 8 : 6,
+          maxWidth: isWide ? 1380 : 960,
           textAlign: "center",
-          lineHeight: 1.16,
+          lineHeight: 1.15,
           padding: "4px 10px",
           background: "transparent",
         }}
       >
         {activePhrases.map((tk, idx) => {
+          const displayText = tk.text.replace(/['"‘’“”«»]/g, "").trim();
+          if (!displayText) return null;
           const isSpoken = t >= tk.start - 0.02 && t <= tk.end + 0.08;
-          const cleanPhrase = tk.text.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "").toLowerCase();
+          const cleanPhrase = displayText.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "").toLowerCase();
           const isShock = SHOCK_KEYWORD_RE.test(cleanPhrase);
-          // Whole-phrase highlight (matches chia_phu_de.py: crisp white resting text + bright golden-yellow active phrase!)
-          const activeColor = isShock && isHorrorMood ? "#ff4d5a" : "#ffe033";
+          // Whole-phrase highlight (matches v55 chia_phu_de.py: crisp white resting text + bright warm gold #ffd23f active phrase!)
+          const activeColor = isShock && isHorrorMood ? "#ff4d5a" : "#ffd23f";
           const color = isSpoken ? activeColor : "#ffffff";
           const phraseAge = Math.max(0, t - tk.start);
-          const phraseScale = isSpoken ? 1 + 0.09 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 1;
-          const phraseLift = isSpoken ? -5 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 0;
+          const phraseScale = isSpoken ? 1 + 0.045 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 1;
+          const phraseLift = isSpoken ? -4 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 0;
 
           return (
             <span
@@ -497,18 +499,18 @@ export const KaraokeCaptions: React.FC<{
                 whiteSpace: "nowrap",
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isWide ? 62 : 78,
-                letterSpacing: -0.4,
+                fontSize: isWide ? 58 : 68,
+                letterSpacing: -0.3,
                 color,
                 transform: isSpoken ? `translateY(${phraseLift.toFixed(1)}px) scale(${phraseScale.toFixed(3)})` : undefined,
-                WebkitTextStroke: isWide ? "10px #0f0c14" : "12px #0f0c14",
+                WebkitTextStroke: isWide ? "9px #140f1a" : "11px #140f1a",
                 paintOrder: "stroke fill",
                 textShadow: isSpoken
-                  ? `0 6px 0 #0f0c14, 0 11px 22px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.72)"}`
-                  : "0 5px 0 #0f0c14, 0 9px 16px rgba(0,0,0,0.68)",
+                  ? `0 5px 0 #140f1a, 0 9px 18px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.68)"}`
+                  : "0 4px 0 #140f1a, 0 8px 14px rgba(0,0,0,0.62)",
               }}
             >
-              {tk.text}
+              {displayText}
             </span>
           );
         })}

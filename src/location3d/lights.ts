@@ -52,18 +52,18 @@ export const LIGHTS: Record<string, LightPreset> = {
     bias: -0.0003, normalBias: 0.018,
   },
   golden: {
-    // Rich Makoto Shinkai golden hour: warm honey-amber sunbeams vs clean slate-violet shadows (no heavy purple floor wash!)
-    az: 18, el: 16,
-    lit: [1.48, 1.06, 0.68], shade: [0.36, 0.36, 0.48], lift: [0.028, 0.026, 0.058], lambert: 0.36, sideK: 0.84, term: 0.18,
-    rimCol: [1.0, 0.80, 0.48], rimStr: 0.48,
-    atmoCol: [0.90, 0.68, 0.56], atmoSunCol: [1.0, 0.86, 0.56], atmoNear: 18, atmoFar: 125, atmoStr: 0.42,
-    wet: 0.18, specBoost: 1.18,
-    charTint: [1.0, 0.95, 0.88], charShade: 0.90, charGrad: 0.07, bodyGrad: 0.15, sideTint: [0.90, 0.88, 0.97],
-    charRimCol: [1.0, 0.82, 0.50], charRimStr: 0.42,
-    blob: [0.64, 0.62, 0.74], actorShadow: true,
-    top: "#5c4388", hor: "#ffc97c", skyCurve: [0.05, 0.6, 1.0], fog: "#f0ad7e", fogNear: 42, fogFar: 320, sunDisc: "#ffd69e",
-    sunCol: "#ffab58", sunI: 5.0, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
-    bias: -0.0006, normalBias: 0.03,
+    // v56 Warm luminous late-afternoon golden sun (#769ED2 -> #FFD89B sky, warm honey key + clean violet-slate shadows — ZERO murky dark purple wash!)
+    az: 42, el: 24,
+    lit: [1.52, 1.30, 0.98], shade: [0.45, 0.42, 0.60], lift: [0.042, 0.032, 0.074], lambert: 0.30, sideK: 0.86, term: 0.14,
+    rimCol: [1.0, 0.88, 0.62], rimStr: 0.38,
+    atmoCol: [0.84, 0.79, 0.86], atmoSunCol: [1.0, 0.90, 0.68], atmoNear: 26, atmoFar: 158, atmoStr: 0.26,
+    wet: 0.05, specBoost: 0.82,
+    charTint: [1.0, 0.97, 0.92], charShade: 0.92, charGrad: 0.06, bodyGrad: 0.13, sideTint: [0.90, 0.88, 0.97],
+    charRimCol: [1.0, 0.88, 0.60], charRimStr: 0.34,
+    blob: [0.46, 0.42, 0.60], actorShadow: true,
+    top: "#769ed2", hor: "#ffd89b", skyCurve: [0.02, 0.48, 0.78], fog: "#f0d6b2", fogNear: 34, fogFar: 240, sunDisc: "#ffebc2",
+    sunCol: "#ffd896", sunI: 3.4, sky: "#e6edf7", ground: "#987478", hemiI: 0.56,
+    bias: -0.0004, normalBias: 0.02,
   },
   night: {
     // Cinematic indigo moonlight + rain-kissed gleaming streets + warm amber streetlamp contrast
@@ -239,11 +239,11 @@ export const LOOK: Record<string, WorldLook> = {
     sat: 0.92,
   },
   golden: {
-    sky: { c: ["#ffc47c", "#f7ae78", "#e8967c", "#c4848e", "#8a6f8a"], e: [0, 4, 10, 20, 40] },
-    water: { near: "#1e3a6e", mid: "#355f96", far: "#d4a48e", crest: "#d9a088", trough: "#16294f", glint: "#ffe2b0", shade: [0.42, 0.46, 0.72] },
-    cloud: { lit: "#ffdca8", mid: "#f4a48e", shade: "#9e82be" },
-    bounce: [0.075, 0.042, 0.015],
-    sat: 1.04,
+    sky: { c: ["#ffd89b", "#f4d2a4", "#cad4e2", "#9bbbe0", "#769ed2"], e: [0, 3, 9, 18, 38] },
+    water: { near: "#2490a6", mid: "#28769c", far: "#5086aa", crest: "#c8e8ec", trough: "#185674", glint: "#fff0cf", shade: [0.44, 0.44, 0.68] },
+    cloud: { lit: "#fff6e4", mid: "#f0dcc0", shade: "#c6bdd4" },
+    bounce: [0.055, 0.036, 0.022],
+    sat: 0.94,
   },
   night: {
     sky: { c: ["#1f305c", "#17254c", "#101b3b", "#0a122c", "#060b1d"], e: [0, 3, 8, 16, 40] },

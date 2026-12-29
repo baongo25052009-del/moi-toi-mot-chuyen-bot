@@ -1,0 +1,112 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { LIGHTS, LOOK } from "../src/location3d/lights";
+import { ALL_100_EPISODES } from "../scripts/script-bank-100";
+import {
+  GENRE_LOCATIONS,
+  buildFallbackShortFromBank,
+  normalizeRawAiStory,
+} from "../scripts/autopilot/zero-cost-agent";
+
+const REPO = path.resolve(import.meta.dirname, "..");
+
+test("v56 #1: 3D InkPass & golden lighting enforce bold #241726 cel outlines and luminous afternoon sky", () => {
+  const inkSrc = fs.readFileSync(path.join(REPO, "src/location3d/ink.ts"), "utf8");
+  assert.ok(inkSrc.includes('color: "#241726"'), "InkPass must use plum-black #241726 ink matching v55");
+  const strMatch = inkSrc.match(/strength:\s*([0-9.]+)/);
+  const wMatch = inkSrc.match(/widthNear:\s*([0-9.]+)/);
+  assert.ok(strMatch && Number(strMatch[1]) >= 0.80, `InkPass strength (${strMatch?.[1]}) must be >= 0.80`);
+  assert.ok(wMatch && Number(wMatch[1]) >= 3.0, `InkPass widthNear (${wMatch?.[1]}) must be >= 3.0`);
+
+  assert.equal(LIGHTS.golden.top, "#769ed2");
+  assert.equal(LIGHTS.golden.hor, "#ffd89b");
+  assert.notEqual(LIGHTS.golden.top.toLowerCase(), "#5c4388", "Must not revert to murky purple golden sky");
+  assert.ok(LOOK.golden.sat <= 0.98, `LOOK.golden.sat (${LOOK.golden.sat}) must stay balanced`);
+});
+
+test("v56 #2: 2D Character, Headwear, Faces, Props, and Captions match v55 illustrated cel-art standards", () => {
+  const charSrc = fs.readFileSync(path.join(REPO, "src/character/Character.tsx"), "utf8");
+  assert.ok(charSrc.includes('"#ffdeb8"'), "Character.tsx must default to warm peach-cream illustrated skin");
+  const swMatch = charSrc.match(/const SW = ([0-9.]+);/);
+  assert.ok(swMatch && Number(swMatch[1]) >= 6.0, `Character contour SW (${swMatch?.[1]}) must be >= 6.0`);
+  assert.ok(charSrc.includes('"#875935"'), "Standing/walking characters must wear clean illustrated warm boots");
+
+  const hwSrc = fs.readFileSync(path.join(REPO, "src/character/headwear.tsx"), "utf8");
+  const hwSw = hwSrc.match(/const SW = ([0-9.]+);/);
+  assert.ok(hwSw && Number(hwSw[1]) >= 5.2, `headwear.tsx SW (${hwSw?.[1]}) must match bold character ink`);
+
+  const facesSrc = fs.readFileSync(path.join(REPO, "src/character/faces.tsx"), "utf8");
+  const starBlock = facesSrc.slice(facesSrc.indexOf('case "starstruck":'), facesSrc.indexOf('case "love":'));
+  assert.ok(!starBlock.includes("<Star "), "starstruck expression must not draw tacky yellow 5-point clipart stars");
+
+  const propsSrc = fs.readFileSync(path.join(REPO, "src/scene/props/Props.tsx"), "utf8");
+  assert.ok(propsSrc.includes('"#f4cf62"') && propsSrc.includes('"#b63a2a"'), "moneybag must use illustrated v55 golden pouch & crimson tie");
+  assert.ok(propsSrc.includes("moneybag: { s: 0.42"), "held moneybag scale must stay compact (0.42)");
+
+  const capSrc = fs.readFileSync(path.join(REPO, "src/scene/KaraokeCaptions.tsx"), "utf8");
+  assert.ok(capSrc.includes("replace(/['\"‘’“”«»]/g, \"\")"), "KaraokeCaptions must strip stray quote marks from burned text");
+  assert.ok(capSrc.includes('"#ffd23f"'), "KaraokeCaptions must highlight active words in warm v55 gold #ffd23f");
+});
+
+test("v56 #3: GENRE_LOCATIONS bans ugly legacy low-poly worlds across every daily Shorts genre", () => {
+  const banned = new Set(["open_world_prehistoric_wild", "open_world_desert_island", "open_world_cable_car_sky"]);
+  for (const [genre, locs] of Object.entries(GENRE_LOCATIONS)) {
+    for (const loc of locs) {
+      assert.ok(!banned.has(loc), `GENRE_LOCATIONS.${genre} must not include banned legacy world "${loc}"`);
+    }
+  }
+});
+
+test("v56 #4: buildFallbackShortFromBank upgrades E057 off legacy volcano, removes monocle & starstruck, and brightens golden wash", () => {
+  const ep057 = ALL_100_EPISODES.find((e) => e.id === "E057");
+  assert.ok(ep057, "E057 must exist in bank");
+  const story = buildFallbackShortFromBank(ep057);
+  for (const sh of story.shots) {
+    assert.notEqual(sh.location, "open_world_prehistoric_wild", "E057 must upgrade off open_world_prehistoric_wild");
+    assert.notEqual(sh.light, "golden", "Bright fallback shots must not use legacy golden wash");
+    for (const a of sh.actors) {
+      assert.notEqual(a.expression, "starstruck", "Must not emit starstruck expression");
+    }
+    for (const b of sh.beats ?? []) {
+      assert.notEqual(b.expression, "starstruck", "Beats must not emit starstruck expression");
+    }
+  }
+  for (const ch of Object.values(story.cast)) {
+    assert.notEqual(ch.glasses, "monocle", "Fallback cast must never wear monocle");
+  }
+});
+
+test("v56 #5: normalizeRawAiStory repairs string sfx/fx, invalid event timing, dark lights on bright genres, and auto-enriches beats & events", () => {
+  const raw = {
+    title: "Cú Lật Ở Tiệm Bánh Cũ",
+    cast: {
+      a: { name: "Anh thợ", color: "#2d5ea8", outfit: "shirt", hair: "short" },
+      b: { name: "Ông chủ", color: "#a35e22", outfit: "vest", hair: "baldSide" },
+    },
+    shots: Array.from({ length: 9 }, (_, i) => ({
+      say: `Cảnh số ${i + 1} anh thợ bất ngờ phát hiện manh mối lạ trước cửa tiệm cũ hôm nay.`,
+      location: "lang_que_mua_gat_v54",
+      light: "night",
+      framing: "medium",
+      actors: [{ id: "a", x: 0.35, z: 0.55, pose: "stand", expression: "neutral", facing: "right" }],
+      sfx: i === 0 ? "click" : "whoosh", // malformed string instead of array
+      fx: "dust", // malformed string instead of array
+      events: i === 0 ? [{ actor: "a", action: "step", at: { bad: true }, direction: "right" }] : [],
+    })),
+  };
+
+  const out = normalizeRawAiStory(raw, "clever_trick");
+  const shots = out.shots as Array<Record<string, unknown>>;
+  assert.equal(shots.length, 9);
+  for (const sh of shots) {
+    assert.ok(Array.isArray(sh.sfx), "String sfx must be coerced to array");
+    assert.ok(Array.isArray(sh.fx), "String fx must be coerced to array");
+    assert.ok(sh.light === "day" || sh.light === "diorama_warm", `Dark light on bright genre must clamp to bright, got ${String(sh.light)}`);
+  }
+  const beatShots = shots.filter((sh) => Array.isArray(sh.beats) && (sh.beats as unknown[]).length > 0).length;
+  const totalEvents = shots.reduce((n, sh) => n + (Array.isArray(sh.events) ? (sh.events as unknown[]).length : 0), 0);
+  assert.ok(beatShots >= 7, `Expected >= 7 beat shots after auto-enrichment, got ${beatShots}`);
+  assert.ok(totalEvents >= 3, `Expected >= 3 safe causal events after auto-enrichment, got ${totalEvents}`);
+});

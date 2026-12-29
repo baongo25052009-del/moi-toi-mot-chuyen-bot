@@ -77,14 +77,14 @@ const TWO_TONE = /* glsl */ `
   vec3 upV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
   float rawNdl = dot( geometryNormal, sunV );
   float ndl = max( rawNdl, 0.0 );
-  // Smooth physical-filmic shading curve (no harsh cardboard 2-tone step) while preserving crisp cast shadows
-  float softTerm = smoothstep( 0.0, max( uTerm * 1.45, 0.28 ), ndl );
-  float physDiff = mix( softTerm, pow( ndl, 0.78 ), 0.42 );
+  // v56 Crisp two-tone painted cel terminator (matches v55-village/shade.ts — clean sunlit planes vs velvety shaded faces!)
+  float softTerm = smoothstep( 0.0, max( uTerm * 0.62, 0.095 ), ndl );
+  float physDiff = mix( softTerm, pow( ndl, 0.82 ), 0.16 );
   float sunTerm = mix( sunVis, 0.40 + 0.60 * sunVis, uIndoor * 0.52 ) * physDiff;
   float upDot = dot( geometryNormal, upV );
   float hemiT = clamp( upDot * 0.5 + 0.5, 0.0, 1.0 );
   float skyK = mix( uSideK, 1.04, hemiT );
-  vec3 lit = uLitCol * mix( 0.94, 0.76 + 0.36 * ndl, uLambert );
+  vec3 lit = uLitCol * mix( 0.96, 0.84 + 0.24 * ndl, uLambert );
   float facing = max( dot( geometryNormal, geometryViewDir ), 0.0 );
   float lumAlb = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
   vec3 alb = max( mix( vec3( lumAlb ), diffuseColor.rgb, uSat ), 0.0 );
@@ -101,15 +101,15 @@ const TWO_TONE = /* glsl */ `
     alb *= ( 1.0 - puddle * 0.34 );
   }
 
-  // Physically inspired Schlick Fresnel + material roughness/gloss + puddle mirror clearcoat
-  float f0 = mix( 0.04, 0.58, METAL_K );
+  // Matte illustrated cel sheen (only metals & puddles gleam strongly — wood/stone/walls stay painterly matte!)
+  float f0 = mix( 0.03, 0.52, METAL_K );
   float schlick = f0 + ( 1.0 - f0 ) * pow( 1.0 - facing, 3.8 );
-  float effSpec = ( SPEC_K + puddle * 0.95 + wetUp * 0.18 ) * uSpecBoost;
+  float effSpec = ( SPEC_K * 0.55 + puddle * 0.90 + wetUp * 0.15 ) * uSpecBoost;
   float effPow = mix( SPEC_POW, 84.0, clamp( puddle * 1.2, 0.0, 1.0 ) );
   // Metallic surfaces tint specular highlights toward their own albedo; dielectrics stay clean light-colored
   vec3 specTint = mix( vec3( 1.0 ), clamp( alb * 1.35 + vec3( 0.18 ), vec3( 0.35 ), vec3( 1.25 ) ), METAL_K );
 
-  // Smooth Blinn-Phong / GGX-inspired sun specular highlight
+  // Subtle illustrated sun specular highlight
   vec3 sunHalf = normalize( sunV + geometryViewDir );
   float ndh = max( dot( geometryNormal, sunHalf ), 0.0 );
   float sunSpec = pow( ndh, effPow ) * ( 0.68 + 0.32 * smoothstep( 0.25, 0.72, pow( ndh, effPow * 0.55 ) ) );

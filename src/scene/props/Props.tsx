@@ -410,13 +410,27 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
     }
     case "bag":
     case "moneybag": {
-      const k = c ?? (type === "moneybag" ? "#c9a46a" : "#b07a4a");
+      const k = c ?? (type === "moneybag" ? "#f4cf62" : "#b07a4a");
+      const sh = shade(k, -0.22);
       return (
         <g>
-          <path d="M -30 -150 Q -100 -110 -80 -30 Q -70 0 0 0 Q 70 0 80 -30 Q 100 -110 30 -150 Z" {...s(k)} />
-          <path d="M -36 -150 L -50 -176 L 50 -176 L 36 -150 Z" {...s(k)} />
-          <path d="M -34 -150 L 34 -150" {...ln(8, shade(k, -0.4))} />
-          {type === "moneybag" ? <Label x={0} y={-70} text={o.label ?? "đ"} size={70} color="#5a8a3a" /> : <Label x={0} y={-70} text={o.label} size={26} w={110} />}
+          <path d="M -28 -144 Q -92 -106 -76 -26 Q -66 2 0 2 Q 66 2 76 -26 Q 92 -106 28 -144 Z" {...s(k, 8)} />
+          <path d="M 16 -138 Q 66 -102 58 -28 Q 48 -4 -10 -4 Q 44 -14 48 -40 Q 52 -96 16 -138 Z" fill={sh} opacity={0.55} />
+          <path d="M -34 -144 L -48 -174 Q 0 -164 48 -174 L 34 -144 Z" {...s(k, 8)} />
+          <path d="M -36 -144 L 36 -144" stroke={type === "moneybag" ? "#b63a2a" : shade(k, -0.4)} strokeWidth={12} strokeLinecap="round" />
+          <path d="M -36 -144 L 36 -144" stroke={INK} strokeWidth={3.5} strokeLinecap="round" opacity={0.45} />
+          {type === "moneybag" ? (
+            o.label ? (
+              <Label x={0} y={-68} text={o.label} size={46} color={INK} />
+            ) : (
+              <g transform="translate(0 -68)">
+                <circle cx={0} cy={0} r={34} fill="#f8d85c" stroke={INK} strokeWidth={7} />
+                <rect x={-11} y={-11} width={22} height={22} rx={2} fill={k} stroke={INK} strokeWidth={6} />
+              </g>
+            )
+          ) : (
+            <Label x={0} y={-70} text={o.label} size={26} w={110} />
+          )}
         </g>
       );
     }
@@ -2966,7 +2980,7 @@ export const HELD: Partial<Record<PropType, { s: number; dy: number; dx?: number
   chopsticks: { s: 0.55, dy: 60 }, // B04 R2: student eats with these (shots 4/9/10/11)
   cashvnd: { s: 0.45, dy: 30 }, // B04 R2: VND bills the student pays with (shot 6)
   map: { s: 0.28, dy: 270, dx: -140 }, // E27 v4 (QC v3 S11): the red X sits at the map's top-right corner (local +140,-270); dx/dy put the X exactly at the hand so the hand grips the map's top corner ON the X, and the smaller scale keeps the map off the face
-  bag: { s: 0.6, dy: 60 }, briefcase: { s: 0.50, dy: 142 }, moneybag: { s: 0.6, dy: 60 }, lightbulb: { s: 0.5, dy: 60 }, pencil: { s: 0.55, dy: 60 }, pencil_b07: { s: 0.32, dy: 40 },
+  bag: { s: 0.56, dy: 58 }, briefcase: { s: 0.50, dy: 142 }, moneybag: { s: 0.42, dy: 52 }, lightbulb: { s: 0.5, dy: 60 }, pencil: { s: 0.55, dy: 60 }, pencil_b07: { s: 0.32, dy: 40 },
   flag: { s: 0.6, dy: 120 }, sign: { s: 0.5, dy: 150 }, bucket: { s: 0.6, dy: 40 }, paintcan: { s: 0.6, dy: 40 },
   trophy: { s: 0.6, dy: 50 }, camera: { s: 0.55, dy: 30 }, pizza: { s: 0.6, dy: 20 }, cake: { s: 0.6, dy: 40 }, guitar: { s: 0.5, dy: 60 }, // B03 R3 (stills R1 F1): 0.75 hid ongcu's head; 500u guitar at 0.5 = 250u, head shows above the body
   bomb: { s: 0.45, dy: 50 }, dynamite: { s: 0.5, dy: 60 }, syringe: { s: 0.5, dy: 60 }, pill: { s: 0.5, dy: 20 },

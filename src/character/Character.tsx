@@ -617,15 +617,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const light = p.light ?? { side: -0.6, color: "#fff4dc", strength: 0.5 };
   const lightSide = light.side * mirror;
   const litDir = lightSide < 0 ? -1 : 1;
-  const hi = shade(base, 0.18), lo = shade(base, -0.22);
-  // v31 Luminous warm cream-ivory bean head (clean comic readability on mobile Shorts!)
-  const skin = ch.skin === "#ffffff" ? "#fffdf4" : ch.skin;
-  const skinWarmMid = ch.skin === "#ffffff" ? "#fff0e0" : ch.skin;
-  const headShadow = mix(skin, "#9a95b2", 0.34);
+  const hi = shade(base, 0.14), lo = shade(base, -0.24);
+  // v56 Illustrated warm peach-cream skin (tuned to stay rich & warm under daylight ACES tone mapping, matching v55_fix17!)
+  const isDefaultSkin = ch.skin === "#ffffff" || ch.skin === "#fffdf4" || ch.skin === "#ffe4c6";
+  const skin = isDefaultSkin ? "#ffdeb8" : ch.skin;
+  const skinWarmMid = isDefaultSkin ? "#f5c99c" : ch.skin;
+  const headShadow = mix(skin, "#8e6c96", 0.38);
   const red = p.expression === "furious" ? 0.45 : p.expression === "angry" ? 0.12 : 0;
-  const irisHex = "#18151f";
+  const irisHex = "#1d1422";
 
-  const SW = 4.6; // v31 crisp bold uniform charcoal cartoon ink contour
+  const SW = 6.2; // v56 bold hand-inked plum-charcoal cartoon contour (matches v55 toon.ts!)
   const flare =
     ch.outfit === "dress" || ch.outfit === "robe" || ch.outfit === "aoDai" || ch.outfit === "royalRobe"
       ? 0.16
@@ -634,7 +635,7 @@ export const Character: React.FC<CharacterProps> = (p) => {
         : 0;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
-  // ---------------- v31 Sleek Fluid Stick Arms + Cute Cartoon Dot / Gesture Hands ----------------
+  // ---------------- v56 Bold Illustrated Ink Arms + Expressive Hands ----------------
   const armLen = b.bh * 0.52;
   const drawClothedArm = (s: Vec, h: Vec, bend: number, side: number, shape: HandShape2D, elbowOverride?: number) => {
     const elbow = elbowOverride !== undefined
@@ -644,36 +645,36 @@ export const Character: React.FC<CharacterProps> = (p) => {
       ? jointedLimbPath(s, elbow, h)
       : `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${elbow[0].toFixed(1)} ${elbow[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`;
     const ang = (Math.atan2(h[1] - elbow[1], h[0] - elbow[0]) * 180) / Math.PI;
-    const armW = isSprint ? 9.6 : 7.8;
+    const armW = isSprint ? 9.8 : 8.4;
     return (
       <g>
-        {/* Clean sleek charcoal capsule arm */}
-        <path d={d} stroke={INK} strokeWidth={armW + 2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d} stroke={side < 0 ? "#181320" : "#261e30"} strokeWidth={armW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Clean sleek plum-ink cartoon arm */}
+        <path d={d} stroke={INK} strokeWidth={armW + 2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={side < 0 ? "#1b1423" : "#2b1f33"} strokeWidth={armW - 0.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {/* Expressive minimalist cartoon stick hand (cute round nub default, clean pointer when pointing) */}
         {shape === "point" ? (
           <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
-            <circle cx={0} cy={0} r={6.2} fill={INK} />
-            <line x1={3} y1={0} x2={16} y2={0} stroke={INK} strokeWidth={5.2} strokeLinecap="round" />
+            <circle cx={0} cy={0} r={6.4} fill={INK} />
+            <line x1={3} y1={0} x2={16} y2={0} stroke={INK} strokeWidth={5.4} strokeLinecap="round" />
           </g>
         ) : shape === "open" || shape === "splay" ? (
           <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
-            <circle cx={0} cy={0} r={6.4} fill={INK} />
-            <line x1={2} y1={-3} x2={11} y2={-7} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
-            <line x1={3} y1={0} x2={13} y2={0} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
-            <line x1={2} y1={3} x2={11} y2={7} stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+            <circle cx={0} cy={0} r={6.6} fill={INK} />
+            <line x1={2} y1={-3} x2={11} y2={-7} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
+            <line x1={3} y1={0} x2={13} y2={0} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
+            <line x1={2} y1={3} x2={11} y2={7} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
           </g>
         ) : (
-          <circle cx={h[0]} cy={h[1]} r={6.6} fill={INK} />
+          <circle cx={h[0]} cy={h[1]} r={6.8} fill={INK} />
         )}
       </g>
     );
   };
 
-  // ---------------- v37 Tapered Athletic Running Legs + Shorts Cuffs + White Socks + Smear Arcs ----------------
+  // ---------------- v56 Sleek Illustrated Stick Legs + Warm Grounded Boots (athletic legs only on sprint!) ----------------
   const shoeAngleL = p.customLegs?.shoeAngleL ?? lfObj.shoePitch;
   const shoeAngleR = p.customLegs?.shoeAngleR ?? rfObj.shoePitch;
-  const legStrokeW = isSprint ? 11.2 : walking > 0.1 ? 9.6 : 8.4;
+  const legStrokeW = isSprint ? 11.2 : walking > 0.1 ? 9.6 : 9.0;
   const sneakerAccent = ch.accentColor ?? (ch.outfit === "policeVn" ? "#1e3a8a" : ch.color);
   const segPoly = (ax: number, ay: number, bx: number, by: number, wa: number, wb: number): string => {
     const dx = bx - ax, dy = by - ay;
@@ -682,11 +683,11 @@ export const Character: React.FC<CharacterProps> = (p) => {
     return `${(ax + nx * wa).toFixed(1)},${(ay + ny * wa).toFixed(1)} ${(bx + nx * wb).toFixed(1)},${(by + ny * wb).toFixed(1)} ${(bx - nx * wb).toFixed(1)},${(by - ny * wb).toFixed(1)} ${(ax - nx * wa).toFixed(1)},${(ay - ny * wa).toFixed(1)}`;
   };
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
-    const legCol = darker ? "#191423" : "#2b2238";
+    const legCol = darker ? "#1b1423" : "#2d2136";
     const hiCol = darker ? "#261f34" : "#3f3352";
     const dir = look > 0 ? 1 : side;
     const fx = legData.foot[0];
-    const fy = legData.foot[1] - 4.0;
+    const fy = legData.foot[1] - 3.5;
     const hx = side * (b.bw * 0.22);
     const hy = hipY;
     const kx = legData.knee[0];
@@ -695,8 +696,9 @@ export const Character: React.FC<CharacterProps> = (p) => {
     const ay = legData.ankle[1];
     const upperCol = darker ? shade(sneakerAccent, -0.32) : shade(sneakerAccent, -0.02);
     const soleCol = darker ? "#cbd5e1" : "#f8fafc";
-    const shoeScale = isSprint ? 1.38 : walking > 0.1 ? 1.24 : 1.15;
-    const activeRun = walking > 0.1 || isSprint;
+    const bootCol = darker ? "#5b3b24" : "#875935";
+    const bootSole = "#3a2722";
+    const shoeScale = isSprint ? 1.38 : walking > 0.1 ? 1.12 : 1.05;
     const thighPts = segPoly(hx, hy, kx, ky, isSprint ? 12.2 : 10.5, isSprint ? 8.6 : 7.6);
     const shinPts = segPoly(kx, ky, ax, ay, isSprint ? 8.4 : 7.4, isSprint ? 5.6 : 5.2);
     const sockTopX = lerp(kx, ax, 0.72);
@@ -708,10 +710,10 @@ export const Character: React.FC<CharacterProps> = (p) => {
     const shortCol = darker ? shade(ch.color, -0.45) : "#1e293b";
     return (
       <g>
-        {activeRun ? (
+        {isSprint ? (
           <g>
             {/* Dynamic sprint smear arc behind fast-recovering airborne shoe */}
-            {isSprint && fy < -12 && (
+            {fy < -12 && (
               <path
                 d={`M ${(fx - 46).toFixed(1)} ${(fy - 6).toFixed(1)} Q ${(fx - 20).toFixed(1)} ${(fy + 10).toFixed(1)} ${(fx + 2).toFixed(1)} ${(fy - 2).toFixed(1)}`}
                 stroke={darker ? "rgba(255,255,255,0.28)" : "rgba(255,252,235,0.48)"}
@@ -720,46 +722,54 @@ export const Character: React.FC<CharacterProps> = (p) => {
                 strokeLinecap="round"
               />
             )}
-            {/* Outer ink silhouette for cohesive tapered athletic thigh -> knee -> calf */}
-            <polygon points={thighPts} fill={legCol} stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
-            <polygon points={shinPts} fill={legCol} stroke={INK} strokeWidth={4.0} strokeLinejoin="round" />
-            <circle cx={kx} cy={ky} r={isSprint ? 8.6 : 7.6} fill={legCol} stroke={INK} strokeWidth={3.6} />
-            {/* Subtle knee highlight separating front/back leg */}
+            <polygon points={thighPts} fill={legCol} stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
+            <polygon points={shinPts} fill={legCol} stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
+            <circle cx={kx} cy={ky} r={8.6} fill={legCol} stroke={INK} strokeWidth={3.8} />
             {!darker && <circle cx={kx + 2.2} cy={ky - 1.5} r={3.2} fill={hiCol} opacity={0.85} />}
-            {/* Running shorts cuff seamlessly bridging torso to swinging thigh */}
             <polygon points={shortPts} fill={shortCol} stroke={INK} strokeWidth={3.8} strokeLinejoin="round" />
-            {/* Crisp white athletic ankle sock */}
             <polygon points={sockPts} fill={darker ? "#cbd5e1" : "#f8fafc"} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
           </g>
         ) : (
           <g>
-            <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 0.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 1.0} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
-        {/* Chunky stylized running sneaker with contrast heel tab & bright midsole */}
-        <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
-          <path
-            d="M -9 -10 L 6 -10 Q 17 -10 22 -2 L 22 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
-            fill={upperCol}
-            stroke={INK}
-            strokeWidth={3.5}
-            strokeLinejoin="round"
-          />
-          <rect x={-12} y={-8} width={6.5} height={7} rx={2} fill={darker ? "#94a3b8" : "#facc15"} stroke={INK} strokeWidth={1.8} />
-          <rect x={-11} y={-1} width={34} height={6.5} rx={3.2} fill={soleCol} stroke={INK} strokeWidth={2.8} />
-          <path d="M -2 -5.5 L 10 -3" stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.9} />
-        </g>
+        {isSprint ? (
+          <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
+            <path
+              d="M -9 -10 L 6 -10 Q 17 -10 22 -2 L 22 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
+              fill={upperCol}
+              stroke={INK}
+              strokeWidth={3.8}
+              strokeLinejoin="round"
+            />
+            <rect x={-12} y={-8} width={6.5} height={7} rx={2} fill={darker ? "#94a3b8" : "#facc15"} stroke={INK} strokeWidth={1.8} />
+            <rect x={-11} y={-1} width={34} height={6.5} rx={3.2} fill={soleCol} stroke={INK} strokeWidth={2.8} />
+            <path d="M -2 -5.5 L 10 -3" stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.9} />
+          </g>
+        ) : (
+          /* v56 Clean warm illustrated leather boot (matches v55-village/toon.ts — zero clunky neon sneakers!) */
+          <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
+            <path
+              d="M -10 -9 L 4 -9 Q 16 -9 21 -1 L 21 4 L -11 4 Q -12 4 -12 -1 L -12 -6 Q -12 -9 -10 -9 Z"
+              fill={bootCol}
+              stroke={INK}
+              strokeWidth={4.4}
+              strokeLinejoin="round"
+            />
+            <path d="M -11 1.5 L 21 1.5" stroke={bootSole} strokeWidth={3.2} strokeLinecap="round" />
+          </g>
+        )}
       </g>
     );
   };
 
-  // ---------------- v31/v36 Rounded Cream Bean Head (with dynamic 3/4 forward sprint lean!) ----------------
+  // ---------------- v56 Illustrated Warm Peach-Cream Bean Head (matching v55-village/toon.ts) ----------------
   const headPathD = headContourPath(look);
   const headClipId = `hc${uid}`;
   const headShiftX = isSprint ? 9 : walking > 0.1 ? 3.5 : 0;
   const headTilt = p.headTiltOverride ?? (pd.headTilt + idleSway + drowsyNod + talkNod - (isSprint ? 4.5 : 0));
-  // No bulky floating neck column — bean head sits naturally right onto the rounded pill shoulders
   const neck = null;
 
   // Head pivots directly on its lower base joint (0, 44)
@@ -769,22 +779,27 @@ export const Character: React.FC<CharacterProps> = (p) => {
         <clipPath id={headClipId}>
           <path d={headPathD} />
         </clipPath>
-        <linearGradient id={`hg${uid}`} x1={litDir > 0 ? 0.85 : 0.15} y1={0.05} x2={litDir > 0 ? 0.15 : 0.85} y2={0.98}>
-          <stop offset="0" stopColor={mix(skin, "#ffffff", 0.35)} />
-          <stop offset="0.62" stopColor={mix(skinWarmMid, "#ff4b3e", red)} />
+        <radialGradient id={`hg${uid}`} cx={litDir > 0 ? "68%" : "32%"} cy="30%" r="76%">
+          <stop offset="0" stopColor={mix(skin, "#fff7ec", 0.24)} />
+          <stop offset="0.68" stopColor={mix(skinWarmMid, "#ff4b3e", red)} />
           <stop offset="1" stopColor={mix(headShadow, "#c8241e", red)} />
-        </linearGradient>
+        </radialGradient>
       </defs>
 
-      {/* Smooth rounded cream bean head with crisp soft lavender lower-dome rim shading */}
+      {/* Painted matte cream-peach bean head with soft cel shadow crescent (ZERO shiny plastic ping-pong highlight!) */}
       <path d={headPathD} fill={`url(#hg${uid})`} />
       <g clipPath={`url(#${headClipId})`}>
-        {/* Clean sunlit upper highlight */}
-        <ellipse cx={-litDir * 24} cy={-26} rx={22} ry={16} fill="#ffffff" opacity={0.34} />
-        <ellipse cx={-litDir * 26} cy={-34} rx={11.5} ry={4.6} transform={`rotate(${-litDir * 22} ${-litDir * 26} -34)`} fill="#ffffff" opacity={0.78} />
-        {/* Soft cool lavender-slate lower crescent shadow for crisp 3D dome depth */}
-        <path d="M -62 24 C -36 52 36 52 62 24 L 64 62 L -64 62 Z" fill={mix(headShadow, "#76709e", 0.42)} opacity={0.34} />
-        <path d="M -28 49 Q 0 68 28 49 L 34 70 L -34 70 Z" fill={mix(headShadow, "#645ea0", 0.34)} opacity={0.28} />
+        {/* Soft painted right/bottom cel shadow crescent (matches v55 toon.ts shadedFill) */}
+        <path
+          d={
+            litDir < 0
+              ? "M 22 -58 C 44 -18 40 24 -10 54 L 64 62 L 64 -62 Z"
+              : "M -22 -58 C -44 -18 -40 24 10 54 L -64 62 L -64 -62 Z"
+          }
+          fill={mix(headShadow, "#7d5e88", 0.36)}
+          opacity={0.28}
+        />
+        <path d="M -62 28 C -34 52 34 52 62 28 L 64 62 L -64 62 Z" fill={mix(headShadow, "#705682", 0.34)} opacity={0.24} />
       </g>
       <path d={headPathD} fill="none" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 

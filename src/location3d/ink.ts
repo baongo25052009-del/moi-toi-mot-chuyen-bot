@@ -55,12 +55,12 @@ export type InkOptions = {
 };
 
 const DEF: Required<InkOptions> = {
-  // v31 Crisp Sunlit Cartoon-Cinema 2.5D Ink + SSAO: clean architectural charcoal lines without muddy corners
-  color: "#1a1624", strength: 0.56,
-  widthNear: 2.02, widthFar: 0.90, distNear: 5, distFar: 85, creaseScale: 0.54,
-  depthLo: 0.016, depthHi: 0.046, angleLo: 50, angleHi: 70, concaveGain: 0.36,
-  farOpacity: 0.64, fadeNear: 85, fadeFar: 280,
-  aoStrength: 0.70,
+  // v56 Bold Hand-Inked #241726 Cel Outlines + Crevice Grounding (matches v55-village illustrated 2D-on-3D look!)
+  color: "#241726", strength: 0.86,
+  widthNear: 3.35, widthFar: 1.45, distNear: 5, distFar: 85, creaseScale: 0.60,
+  depthLo: 0.012, depthHi: 0.036, angleLo: 44, angleHi: 64, concaveGain: 0.48,
+  farOpacity: 0.74, fadeNear: 90, fadeFar: 290,
+  aoStrength: 0.72,
 };
 
 const FS_VERT = /* glsl */ `
