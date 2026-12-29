@@ -1,6 +1,6 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-29T12:22:51.943Z",
+  "updatedAt": "2026-12-29T21:10:35.235Z",
   "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)",
   "medianViews": 1177,
   "videosChecked": 14,
@@ -11,7 +11,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1285,
+      "views": 1287,
       "likes": 11,
       "comments": 1,
       "commentPosted": true,
@@ -23,7 +23,7 @@
       "videoId": "eExralZmCAU",
       "title": "IQ 1000 Đấu EQ 1000: Ai Mới Là Người Thắng Trong Cuộc Sống?",
       "privacyStatus": "public",
-      "views": 1134,
+      "views": 1136,
       "likes": 12,
       "comments": 1,
       "commentPosted": true,
@@ -200,6 +200,11 @@
     },
     {
       "at": "2026-12-29T12:22:51.943Z",
+      "action": "stats_checked",
+      "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
+    },
+    {
+      "at": "2026-12-29T21:10:35.235Z",
       "action": "stats_checked",
       "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
     }
