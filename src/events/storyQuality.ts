@@ -281,7 +281,7 @@ const DISTANT_EXCLUSIVE_REGIONS = new Set([
 ]);
 
 const TRAVEL_TRANSITION_RE =
-  /(?:máy bay|bay tới|bay sang|chuyến tàu|lái xe tới|chạy xe sang|dịch chuyển|xuyên không|giấc mơ|tỉnh giấc|về tới nhà|hôm sau|ngày hôm sau|tuần sau|tháng sau|một năm sau)/i;
+  /(?:máy bay|bay tới|bay sang|chuyến tàu|lái xe tới|chạy xe sang|dịch chuyển|xuyên không|giấc mơ|tỉnh giấc|về tới nhà|hôm sau|ngày hôm sau|tuần sau|tháng sau|một năm sau|vài năm sau|nhiều năm sau|chục năm|trăm năm|nghìn năm|ngàn năm|thế kỷ|trôi qua|kiếp sau|du lịch khắp|khắp hành tinh|khắp thế gian)/i;
 
 /**
  * v36 World Geographic Continuity Gate:

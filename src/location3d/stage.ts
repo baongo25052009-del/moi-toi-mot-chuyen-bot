@@ -433,7 +433,7 @@ const targetOf = (shot: ResolvedShot, axes: Axes, framing: Framing, who: string 
   if (shot.actors.length > 1 && group) {
     const xs = shot.actors.map(midX);
     x = lerp(x, (Math.min(...xs) + Math.max(...xs)) / 2, who ? 0.25 : 0.85); // keep the pair in frame, unless this set-up is one person's reaction
-  } else if (shot.actors.length === 1 && !who && !shot.aim && framing !== "extreme" && framing !== "vast" && shot.props.length > 0) {
+  } else if (!lying && shot.actors.length === 1 && !who && !shot.aim && framing !== "extreme" && framing !== "vast" && shot.props.length > 0) {
     // v32: frame 1-actor + nearby focal story prop (button, note, table, money, door) together instead of cropping the prop off the 9:16 edge!
     const nearProps = shot.props.filter(
       (p) =>
@@ -721,8 +721,11 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       const reach = beanBox(pose), hold = a.holding ? 45 : 0;
       const all: Box = [q.x + (reach[0] - hold) * k, q.y + reach[1] * k, q.x + (reach[2] + hold) * k, q.y + reach[3] * k];
       if (all[2] <= -m || all[0] >= FW + m || all[3] <= -m || all[1] >= FH + m) return "out";
-      // head and trunk together, and the head alone
-      const body: Box = lying ? [q.x - UNITS * 1.05 * k, q.y - 170 * k, q.x + 40 * k, q.y] : [q.x - 92 * k, q.y - UNITS * 1.08 * k, q.x + 92 * k, q.y - UNITS * 0.3 * k];
+      // head and trunk together, and the head alone (include carried knocker pole tip so sweep-pole keeps the tip inside the frame)
+      const hasPole = a.holding === "knockpole" && pose === "carryPole";
+      const body: Box = lying
+        ? [q.x - UNITS * 1.05 * k, q.y - 170 * k, q.x + 40 * k, q.y]
+        : [q.x - (hasPole ? 118 : 92) * k, q.y - UNITS * (hasPole ? 1.46 : 1.08) * k, q.x + (hasPole ? 118 : 92) * k, q.y - UNITS * 0.3 * k];
       const chin = lying ? body[3] : q.y - UNITS * 0.6 * k;
       if (body[0] < m || body[2] > FW - m) return "cut";            // a side edge runs through it
       if (body[1] < m) return "cut";                                // the top edge runs through the head, or the head is gone and a trunk is left
@@ -937,12 +940,18 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const vastHere = (shot.framing === "vast" || !!shot.establish) && (shot.camera === "pullOut" && starts.length > 1 ? k === starts.length - 1 : k === 0);
     let framing: Framing = vastHere ? "vast" : shot.framing === "vast" ? "full" : LADDER[clamp(fi + step, 1, step === 0 ? 5 : 4)];
     if (insertShare > 0 && framing !== "vast") framing = "wide";
-    const size = framing === "vast" ? SIZE.vast : Math.min(SIZE[framing], cap);
-    const tight = size >= 0.4;
+    const rawSize = framing === "vast" ? SIZE.vast : Math.min(SIZE[framing], cap);
+    const tight = rawSize >= 0.4;
     // Never abandon an explicitly quoted/focused speaker off-screen on odd setups; only cut to reaction when focus is open
     const lockFocus = Boolean(shot.quote || shot.focus);
     const who = !noReaction && !lockFocus && k % 2 === 1 && tight && others.length ? others[(k >> 1) % others.length] : undefined;
     const target = targetOf(shot, axes, framing, who, to - 1, location, objects), aimedId = who ?? shot.focus ?? shot.actors[0]?.id;
+    // Portrait 9:16 lying body spans 1.05*HEIGHT horizontally (~1080px width cap); empty-stage scenery shots (0 actors, 0 props, no part focus) also need full-stage room
+    const size = target.lying && !wide
+      ? Math.min(rawSize, 0.46)
+      : shot.actors.length === 0 && !target.isPart && shot.props.length === 0
+        ? Math.min(rawSize, 0.40)
+        : rawSize;
     const under = cardFace ? (cardFace[3] + 30) / FH : 0; // under an insert card the head starts below the card
     const liftAt = (z: number) => liftFor(z, target.lying ? 0.5 : target.aim, under, wide);
     const lift = target.lift ?? liftAt(size);
@@ -1106,7 +1115,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       }
       return ys.length < 2 ? 0 : Math.max(...ys) - Math.min(...ys);
     };
-    type Pick = { c: Comp; score: number; light: string | null; signs: SignState[]; cut: number; world: number; propErr: number };
+    type Pick = { c: Comp; score: number; light: string | null; signs: SignState[]; cut: number; world: number; propErr: number; animErr: number };
     let best = null as Pick | null;
     const dbgAim: { az: number; el: number; dist: number; score: number; aimErr: number; light: string | null; flaws: number }[] = [];
     // ---- aim viewpoint (E22 v4): when the story names a knock target, the camera's
@@ -1223,7 +1232,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     const establish = k === (shot.index === 0 && starts.length > 1 ? 1 : 0);
     const clean = (x: Pick) => !x.signs.some(badSign) && x.cut === 0;
     /** Nothing wrong with it. */
-    const fine = (x: Pick) => clean(x) && x.propErr < 100 && x.signs.every((st, i) => st === "safe" || shown[i] || signs[i].prop === undefined) && (anyLit || !!x.light || !last) && (!mustLight || !!x.light);
+    const fine = (x: Pick) => clean(x) && x.propErr < 100 && x.animErr < 100 && x.signs.every((st, i) => st === "safe" || shown[i] || signs[i].prop === undefined) && (anyLit || !!x.light || !last) && (!mustLight || !!x.light);
     for (const strict of [true, false]) {
       for (const [ri, round] of rounds.entries()) {
         if (ri > 0 && best && fine(best)) break;
@@ -1231,7 +1240,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
         const azs = ri === 3 ? azWide : azGrid, els = ri === 3 ? elWide : elGrid;
         for (const aimed of round) for (const az of azs) for (const el of els) {
           const want = aimed.dist, sizeHere = HEIGHT / (2 * tan * want);
-          const c = settle({ at: aimed.at, dist: want, az, el, roll: 0, lift: aimed.lift ?? (want === dist ? lift : liftAt(sizeHere)) }, target.chest, strict, ri === 3 ? 60 : undefined);
+          const c = settle({ at: aimed.at, dist: want, az, el, roll: 0, lift: aimed.lift ?? target.lift ?? (want === dist ? lift : liftAt(sizeHere)) }, target.chest, strict, ri === 3 ? 60 : undefined);
           if (!c || (strict && c.dist < want * 0.92)) continue; // pushed in by something in the way: the bean would be drawn bigger than the world can afford
           if (!aimed.lead || want !== dist) { if (shot.actors.length && !leadSeen(c)) continue; }
           const light = lightFrom(c, still ? [from] : [from, to - 1]);
@@ -1244,6 +1253,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
           // stays (the shot is dark, a planner-internal cost, not a broken contact). A passing candidate has err <= ~31 (tip <=6px,
           // lenF near 1); a failing contact contributes >=500 via the steep miss penalty, so 100 separates them.
           if (mustLight && aimContacts.length && aimErrDbg >= 100) continue;
+          if (mustLight && animSamples.length && animErrDbg >= 100) continue;
           if (mustLight && focalProps.length && propErrDbg >= 100) continue;
           let score = rand(seed * 977 + k * 7.3 + az * 1.31 + el * 3.7 + want * 0.37 + (aimed.lead ? 0 : 0.73)) * 0.9;
           if (light) score += anyLit ? 0.3 : last ? 30 : 6; // every shot shows a light source: by its last set-up at the latest. Once it has, the camera is free to look elsewhere
@@ -1282,7 +1292,7 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
             for (const g of [-4, -2, 0, 2, 4]) { const fl = mixComp(track(prevSetup, from + g), c, inOut((g + MOVE / 2) / MOVE)); if (probe(viewOf(dress(shot, fl, from + g), from + g), from + g, SL).some(badSign)) { dirty = true; break; } }
             if (dirty) score -= 1.7;
           }
-          if (!best || score > best.score) best = { c, score, light, signs: f.signs, cut: f.cut, world: f.world, propErr: propErrDbg };
+          if (!best || score > best.score) best = { c, score, light, signs: f.signs, cut: f.cut, world: f.world, propErr: propErrDbg, animErr: animErrDbg };
         }
       }
       if (best) break;

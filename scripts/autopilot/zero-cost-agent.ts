@@ -75,6 +75,7 @@ import { runZeroDumbChecks } from "../story-doctor";
 import { preflight } from "../qa/preflight";
 import { signFacts } from "../qa/signs";
 import { evaluate, verdict } from "../qa/gates";
+import { runAntiFlawShield } from "../qa/anti-flaw-shield";
 import { ffmpegPath } from "../qa/ff";
 import {
   auditStoryAudio,
@@ -1334,7 +1335,11 @@ export function localizeInWorldTextToVietnamese(text: string): string {
  * Normalizes harmless LLM formatting quirks (e.g. cast-as-array, "pullBack"->"pullOut",
  * "footstep"->"footsteps", "idle"->"stand", unknown extra fields) BEFORE strict StorySchema validation.
  */
-export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string, unknown> {
+export function normalizeRawAiStory(
+  raw: unknown,
+  genre?: Genre,
+  opts?: { recentCastCombos?: Set<string> },
+): Record<string, unknown> {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     throw new Error("LLM output must be a JSON object");
   }
@@ -1449,7 +1454,7 @@ export function normalizeRawAiStory(raw: unknown, genre?: Genre): Record<string,
     }
     castOut[id] = cleanChar;
   });
-  out.cast = ensureUniqueCast(castOut, String(src.title ?? "moitoi"), loadRecentCastSignatures(8).combos);
+  out.cast = ensureUniqueCast(castOut, String(src.title ?? "moitoi"), opts?.recentCastCombos ?? loadRecentCastSignatures(8).combos);
 
   // Determine whether this story is late-night/moody so we sanitize banned cartoon SFX/FX cleanly
   const rawShots = Array.isArray(src.shots) ? src.shots : [];
@@ -3693,21 +3698,38 @@ async function generateVerifiedStory(
   const candidates = listFallbackCandidates(genre, history, rotateSeed);
   const failures: string[] = [];
   for (const ep of candidates) {
-    const story = buildFallbackShortFromBank(ep);
+    const rawFallback = buildFallbackShortFromBank(ep);
+    const story = healStoryObject(rawFallback).story;
     const audit = validateStoryComplete(story, { requireAiQuality: false });
-    if (audit.ok) {
-      fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
-      fs.writeFileSync(outStoryPath, JSON.stringify(story, null, 2) + "\n", "utf8");
-      console.log(`✅ Đã xuất kịch bản sạch 0 lỗi từ kho [${ep.id}]: ${story.title} (${story.shots.length} cảnh)`);
-      return {
-        story,
-        source: "script-bank-100",
-        episodeId: ep.id,
-        ownerComment: ep.pinnedComment || defaultOwnerCommentForGenre(genre),
-        titleVariants: extractTitleVariants(null, story, genre),
-      };
+    if (!audit.ok) {
+      failures.push(`${ep.id}: ${audit.report.split("\n")[0]}`);
+      continue;
     }
-    failures.push(`${ep.id}: ${audit.report.split("\n")[0]}`);
+    const craftErrs = auditStoryCraft(story);
+    const cineErrs = auditCinemaAndMotion(story);
+    const logicErrs = auditFullLogicAndContinuity(story);
+    const fullTextLower = story.shots.map((s) => s.say).join(" ").toLowerCase();
+    const hitCliche = bannedCliches.filter((c) => fullTextLower.includes(c.toLowerCase()));
+    if (craftErrs.length > 0 || cineErrs.length > 0 || logicErrs.length > 0 || hitCliche.length > 0) {
+      const why = [
+        ...craftErrs.map((e) => e.code),
+        ...cineErrs.map((e) => e.code),
+        ...logicErrs.map((e) => e.code),
+        ...hitCliche.map((c) => `CLICHE:${c}`),
+      ].join(", ");
+      failures.push(`${ep.id}: L1(${why})`);
+      continue;
+    }
+    fs.mkdirSync(path.dirname(outStoryPath), { recursive: true });
+    fs.writeFileSync(outStoryPath, JSON.stringify(story, null, 2) + "\n", "utf8");
+    console.log(`✅ Đã xuất kịch bản sạch 0 lỗi (qua L1 Anti-Flaw) từ kho [${ep.id}]: ${story.title} (${story.shots.length} cảnh)`);
+    return {
+      story,
+      source: "script-bank-100",
+      episodeId: ep.id,
+      ownerComment: ep.pinnedComment || defaultOwnerCommentForGenre(genre),
+      titleVariants: extractTitleVariants(null, story, genre),
+    };
   }
   throw new Error(`No fallback episode passed audit! Tried ${candidates.length}. First failures:\n${failures.slice(0, 5).join("\n")}`);
 }
@@ -4218,8 +4240,7 @@ async function main() {
   } catch {
     // non-fatal critic audit
   }
-  // Self-healing board check BEFORE frame 0 (guarantees beanCutFrames=0, badSigns=0, lightless=0!)
-  story = autoHealStoryBoard(story, finalStoryPath, genre, !dryRun);
+  // Self-healing story + board check BEFORE frame 0 (guarantees L1 continuity/motion + beanCutFrames=0, badSigns=0, lightless=0!)
   if (studioCfg.autoSelfHeal !== false) {
     const healed = healStoryObject(story);
     if (healed.actions.length > 0) {
@@ -4228,17 +4249,27 @@ async function main() {
       writeJsonAtomic(finalStoryPath, story);
     }
   }
+  story = autoHealStoryBoard(story, finalStoryPath, genre, !dryRun);
   if (studioCfg.burnCaptions === false && story.burnCaptions !== false) {
     story = { ...story, burnCaptions: false };
     writeJsonAtomic(finalStoryPath, story);
   }
+  const shieldBeforeRender = runAntiFlawShield(finalStoryPath);
+  if (!shieldBeforeRender.passed) {
+    const failedList = shieldBeforeRender.checks
+      .filter((c) => !c.pass)
+      .map((c) => `L${c.layer}:${c.id}(${c.detail.slice(0, 80)})`)
+      .join(" | ");
+    throw new Error(`Pre-render 12-layer Anti-Flaw Shield blocked before frame 0: ${failedList}`);
+  }
+  console.log(`🛡️ Pre-render Anti-Flaw Shield: ${shieldBeforeRender.passedCount}/${shieldBeforeRender.totalCount} PASS (0 lỗi trước khi dựng)`);
   const relStoryPath = path.relative(REPO_ROOT, finalStoryPath);
   console.log(`📝 Kịch bản đã lưu & tự kiểm bố cục: ${relStoryPath}`);
   console.log(`🏷️ 3 phương án tiêu đề A/B (<=60 ký tự):`);
   titleVariants.forEach((t, i) => console.log(`   [${String.fromCharCode(65 + i)}] ${t} (${t.length} ký tự)`));
 
   if (dryRun) {
-    console.log(`\n✅ DRY-RUN THÀNH CÔNG! Kịch bản hợp lệ, 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight + Auto-Heal Board, lịch hẹn: ${slot.labelVN}`);
+    console.log(`\n✅ DRY-RUN THÀNH CÔNG! Kịch bản hợp lệ, 0 lỗi Schema + Diversity + Zero-Dumb + Sound-Audit + Preflight + 12-Layer Shield, lịch hẹn: ${slot.labelVN}`);
     return;
   }
 

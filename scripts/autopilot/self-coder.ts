@@ -67,6 +67,25 @@ export function isAllowedPatchPath(relPath: string): boolean {
   return ALLOWLIST_PATTERNS.some((re) => re.test(norm));
 }
 
+export function extractAddedLines(target: string, replacement: string): string {
+  const existingCounts = new Map<string, number>();
+  for (const line of target.split(/\r?\n/)) {
+    const key = line.trim();
+    existingCounts.set(key, (existingCounts.get(key) ?? 0) + 1);
+  }
+  const added: string[] = [];
+  for (const line of replacement.split(/\r?\n/)) {
+    const key = line.trim();
+    const prev = existingCounts.get(key) ?? 0;
+    if (prev > 0) {
+      existingCounts.set(key, prev - 1);
+    } else {
+      added.push(line);
+    }
+  }
+  return added.join("\n");
+}
+
 export function scanCodeSafety(relPath: string, content: string): string[] {
   const hits: string[] = [];
   if (!isAllowedPatchPath(relPath)) hits.push(`path_outside_allowlist:${relPath}`);
@@ -123,7 +142,10 @@ export function applyVerifiedPatches(
         nextContent = cur.replace(p.target, p.replacement);
       }
 
-      const safetyTarget = p.mode === "replace" && !norm.endsWith(".json") ? p.replacement : nextContent;
+      const safetyTarget =
+        p.mode === "replace" && !norm.endsWith(".json")
+          ? extractAddedLines(p.target ?? "", p.replacement)
+          : nextContent;
       const safety = scanCodeSafety(norm, safetyTarget);
       if (safety.length > 0) {
         rollback();

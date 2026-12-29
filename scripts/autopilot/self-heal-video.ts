@@ -28,6 +28,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { StorySchema, type Story } from "../../src/schema";
+import { auditCrowdPresence, auditWorldContinuity } from "../../src/events/storyQuality";
 import { localizeInWorldTextToVietnamese } from "./zero-cost-agent";
 import { ff, ffmpegPath } from "../qa/ff";
 
@@ -137,6 +138,14 @@ export function healStoryObject(input: Story): { story: Story; actions: HealActi
           a.holding = "briefcase";
         }
       }
+      // Layer 11 Anti-Floating Umbrella Guard: replace detached umbrella_glow_3d prop with wrist-locked handheld umbrella
+      const floatUmbrellaIdx = shot.props.findIndex((p) => p.type === "umbrella_glow_3d");
+      if (floatUmbrellaIdx >= 0) {
+        shot.props = shot.props.filter((p) => p.type !== "umbrella_glow_3d");
+        const lead = shot.actors[0];
+        if (lead && !lead.holding) lead.holding = "umbrella";
+        log(pass, `S${i}`, "prop.no_floating_umbrella", "replaced detached umbrella_glow_3d with handheld umbrella");
+      }
       for (const p of shot.props) {
         if (p.label) {
           const vn = localizeInWorldTextToVietnamese(p.label);
@@ -154,6 +163,38 @@ export function healStoryObject(input: Story): { story: Story; actions: HealActi
         if (isValiStory && (b.holding === "moneybag" || b.holding === "bag")) {
           log(pass, `S${i}@${b.at}`, "prop.continuity", `beat holding ${b.holding} -> briefcase`);
           b.holding = "briefcase";
+        }
+      }
+
+      // Zero running-in-place repair (matches Layer 1 auditCinemaAndMotion >= 1.2m real ground displacement)
+      for (let ai = 0; ai < shot.actors.length; ai++) {
+        const a = shot.actors[ai];
+        const hasRunBeat = (shot.beats ?? []).some(
+          (b) => (b.actor ?? shot.actors[0]?.id) === a.id && (b.pose === "run" || b.pose === "sprintRace"),
+        );
+        if (a.pose !== "run" && a.pose !== "sprintRace" && !hasRunBeat) continue;
+        let travelM = 0;
+        if (typeof a.moveTo === "number") travelM = Math.max(travelM, Math.abs(a.moveTo - a.x) * 4.2);
+        if (a.moves && a.moves.length >= 2) {
+          let px = a.x, pz = a.z, acc = 0;
+          for (const m of a.moves) {
+            const nx = m.x ?? px, nz = m.z ?? pz;
+            acc += Math.hypot((nx - px) * 4.2, (nz - pz) * 3.0);
+            px = nx; pz = nz;
+          }
+          travelM = Math.max(travelM, acc);
+        }
+        if (a.enter === "left" || a.enter === "right" || a.exit === "left" || a.exit === "right") {
+          travelM = Math.max(travelM, 3.2);
+        }
+        if (travelM < 1.2) {
+          const startX = shot.actors.length >= 2 ? (ai === 0 ? 0.14 : 0.44) : 0.16;
+          const endX = shot.actors.length >= 2 ? (ai === 0 ? 0.56 : 0.86) : 0.84;
+          a.x = startX;
+          a.moveTo = endX;
+          a.facing = "right";
+          if (shot.camera !== "tracking") shot.camera = "tracking";
+          log(pass, `S${i}:${a.id}`, "motion.real_run", `added real sprint travel ${startX} -> ${endX} (${((endX - startX) * 4.2).toFixed(2)}m) + tracking camera`);
         }
       }
 
@@ -204,6 +245,31 @@ export function healStoryObject(input: Story): { story: Story; actions: HealActi
         shot.location = dominantLoc;
       }
     });
+
+    // Guarantee Layer 1 auditCrowdPresence passes (e.g. marathon story with run pose in non-marathon location)
+    const crowdIssues = auditCrowdPresence(story);
+    for (const ci of crowdIssues) {
+      const m = /^Shot (\d+):/.exec(ci.message);
+      const idx = m ? Number(m[1]) : -1;
+      const sh = idx >= 0 ? story.shots[idx] : undefined;
+      if (sh && (!sh.crowd || sh.crowd.count < 8)) {
+        const hasRunners = sh.actors.some((a) => a.pose === "sprintRace" || a.pose === "run");
+        sh.crowd = hasRunners
+          ? { kind: "runners", count: 22, area: "both", speed: 4.5, spreadX: 26 }
+          : { kind: "spectators", count: 18, area: "sidelines", spreadX: 20 };
+        log(pass, `S${idx}`, "crowd.audit_repair", `repaired missing crowd (${sh.crowd.count} ${sh.crowd.kind})`);
+      }
+    }
+
+    // Guarantee Layer 1 auditWorldContinuity passes (heals multi-shot incompatible region jumps without travel narration)
+    if (dominantLoc && auditWorldContinuity(story).length > 0) {
+      story.shots.forEach((sh, idx) => {
+        if (sh.location && sh.location !== dominantLoc) {
+          log(pass, `S${idx}`, "world.continuity_unify", `unified distant teleport ${sh.location} -> ${dominantLoc}`);
+          sh.location = dominantLoc;
+        }
+      });
+    }
 
     // Ensure cinematic angle variety (>= 4 distinct, >= 3 dramatic) matching Layer 1 storyQuality gate
     if (story.shots.length >= 6) {

@@ -167,6 +167,7 @@ test("v30 #3: 100% Vietnamese in-world text localizer & static 3D location signa
       ],
     },
     "clever_trick",
+    { recentCastCombos: new Set() },
   );
   const parsed = StorySchema.parse(raw);
   const clean = sanitizeStoryForCleanShort(parsed);

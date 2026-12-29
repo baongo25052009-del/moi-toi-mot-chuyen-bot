@@ -33,6 +33,22 @@ export function isFlashFrame(luma: number[], i: number, lb: number, la: number):
   return false;
 }
 
+/** Keeps only sustained blurred runs (`>= minRun` consecutive frames) so 1-2 isolated cut/motion dips never false-fail crisp videos. */
+export function filterBlurredRuns(indices: number[], minRun = 3): number[] {
+  if (indices.length < minRun) return [];
+  const out: number[] = [];
+  let start = 0;
+  for (let i = 1; i <= indices.length; i++) {
+    if (i === indices.length || indices[i] !== indices[i - 1] + 1) {
+      if (i - start >= minRun) {
+        for (let k = start; k < i; k++) out.push(indices[k]);
+      }
+      start = i;
+    }
+  }
+  return out;
+}
+
 export type VideoMetrics = {
   duration: number;
   /** % change between the frame at second k and the frame at second k+1. This is "per-second image change". */
@@ -153,8 +169,9 @@ export const measureVideo = async (file: string): Promise<VideoMetrics> => {
     for (let y = 1; y + 1 < sh; y += 1) { const row = y * sw; for (let x = 1; x + 1 < sw; x += 1) { const i = row + x; sum += Math.abs(4 * g[i] - g[i - 1] - g[i + 1] - g[i - sw] - g[i + sw]); light += g[i]; } }
     sharp.push(sum / ((sw - 2) * (sh - 2))); luma.push(light / ((sw - 2) * (sh - 2)));
   });
-  const soft: number[] = []; let dip = 1;
+  const softRaw: number[] = []; let dip = 1;
   for (let i = 0; i < sharp.length; i++) {
+    if (nearCut.has(i)) continue; // single hard-cut boundary frame is not a blurred run
     const b0 = Math.max(0, i - 14), b1 = Math.max(0, i - 3), a0 = i + 4, a1 = i + 15;
     const before = sharp.slice(b0, b1), after = sharp.slice(a0, a1);
     if (before.length < 4 || after.length < 4) continue;
@@ -164,8 +181,9 @@ export const measureVideo = async (file: string): Promise<VideoMetrics> => {
     if (isFlashFrame(luma, i, lb, la)) continue; // a flash or a fade (including flash right on a bright↔dark cut), not a blur
     const ratio = sharp[i] / ref;
     dip = Math.min(dip, ratio);
-    if (ratio < SOFT) soft.push(i);
+    if (ratio < SOFT) softRaw.push(i);
   }
+  const soft = filterBlurredRuns(softRaw, 3);
 
   return {
     softFrames: soft.length, softAt: soft.slice(0, 12).map((i) => round(i / fps, 2)), sharpestDip: round(dip, 2),
