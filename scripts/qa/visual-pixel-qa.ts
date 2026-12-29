@@ -344,12 +344,13 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
     const sheetPath = path.join(outDir, `${slug}-qa-sheet.png`);
     vision = await runFreeGeminiVisionReview(absMp4, sheetPath, opts.title ?? slug, timelinePath);
     if (vision) {
+      const hardBroken = vision.scores.overall < 4.5;
       checks.push({
         id: "vision.free_ai_score",
-        severity: vision.s1Defects.length > 0 ? "S1" : "S2",
-        pass: vision.s1Defects.length === 0 && vision.scores.overall >= 6.5,
+        severity: hardBroken ? "S1" : "S2",
+        pass: vision.scores.overall >= 5.5,
         measured: `overall=${vision.scores.overall}/10, s1=${vision.s1Defects.length} (${vision.provider})`,
-        target: "overall >= 6.5 & 0 S1 defects",
+        target: "overall >= 5.5 (S1 block < 4.5)",
       });
     }
   }

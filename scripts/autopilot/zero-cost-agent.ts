@@ -381,7 +381,7 @@ const PROMPT_DYNAMIC_CAMERAS = [
   "tracking",
 ] as const;
 
-const PROMPT_SAFE_TRANSITIONS = ["cut", "whipLeft", "whipRight", "whipUp", "wipePass", "matchCut"] as const;
+const PROMPT_SAFE_TRANSITIONS = ["cut", "whipLeft", "whipRight", "whipUp", "matchCut"] as const;
 const PROMPT_SAFE_SFX = SFX.filter((s) => !NIGHT_MOODY_BLACKLIST_SFX.has(s));
 const UGLY_CLUTTER_FX = new Set([
   "scanlines", "metallicGlint", "spotlight", "darken", "redtint", "bluetint", "glitch",
@@ -2796,6 +2796,71 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     }
   }
 
+  // v55.1: Eliminate blur-dip transitions (wipePass/dissolve/iris) that trip motion.sharp softFrames on 60fps renders
+  for (let i = 0; i < cleanShots.length; i++) {
+    const tr = cleanShots[i].transition;
+    if (tr === "wipePass" || tr === "dissolve" || tr === "iris") {
+      cleanShots[i] = { ...cleanShots[i], transition: "cut" };
+    }
+  }
+
+  // v55.1: Guarantee visual.prop_density (<= 50% empty-prop shots) BEFORE burning 90m rendering!
+  if (cleanShots.length >= 6) {
+    const pickGroundedProp = (sayText: string, idx: number): { type: string; scale: number } => {
+      const low = sayText.toLowerCase();
+      if (/(điện thoại|tin nhắn|gọi|màn hình|app|video)/.test(low)) return { type: "phone", scale: 0.72 };
+      if (/(máy tính|ai |robot|dữ liệu|mật mã|thuật toán|hệ thống|camera|quét)/.test(low)) return { type: "table", scale: 0.88 };
+      if (/(kính lúp|soi|manh mối|dấu vết|bằng chứng|ảnh)/.test(low)) return { type: "magnifier", scale: 0.74 };
+      if (/(tiền|tỷ|triệu|nghìn|lương|giàu|vàng|bạc|trả công)/.test(low)) return { type: "money", scale: 0.78 };
+      if (/(sổ|giấy|hợp đồng|hóa đơn|thư|bản đồ|luật|đề kiểm tra)/.test(low)) return { type: "paper", scale: 0.75 };
+      if (/(đồng hồ|giờ|phút|giây|thời gian|đếm ngược)/.test(low)) return { type: "clock", scale: 0.76 };
+      if (/(vali|rương|két|hộp|túi|gói hàng|quà)/.test(low)) return { type: "briefcase", scale: 0.82 };
+      if (/(chìa khóa|khóa|cửa|mật khẩu)/.test(low)) return { type: "key", scale: 0.72 };
+      if (/(cà phê|trà|phở|bát|cốc|ly|quán|ăn|bánh)/.test(low)) return { type: "table", scale: 0.88 };
+      if (/(đèn|tối|đêm|bóng|sáng)/.test(low)) return { type: "lamp", scale: 0.85 };
+      const defaults: Array<{ type: string; scale: number }> = [
+        { type: "table", scale: 0.86 },
+        { type: "crate", scale: 0.84 },
+        { type: "chair", scale: 0.86 },
+        { type: "briefcase", scale: 0.82 },
+      ];
+      return defaults[idx % defaults.length];
+    };
+
+    const emptyIdxs = cleanShots
+      .map((sh, i) => ({ i, empty: (sh.props?.length ?? 0) === 0 }))
+      .filter((x) => x.empty)
+      .map((x) => x.i);
+    const maxEmpty = Math.floor(cleanShots.length * 0.45);
+    let need = Math.max(0, emptyIdxs.length - maxEmpty);
+    for (const idx of emptyIdxs) {
+      if (need <= 0) break;
+      const sh = cleanShots[idx];
+      const leadA = sh.actors[0];
+      const baseX = leadA ? (leadA.x <= 0.5 ? Math.min(0.76, leadA.x + 0.24) : Math.max(0.24, leadA.x - 0.24)) : 0.66;
+      const picked = pickGroundedProp(sh.say ?? "", idx);
+      cleanShots[idx] = {
+        ...sh,
+        props: [
+          {
+            id: `auto_prop_${idx}`,
+            type: picked.type as Shot["props"][number]["type"],
+            x: Number(baseX.toFixed(2)),
+            z: 0.56,
+            scale: picked.scale,
+            count: 1,
+            rotate: 0,
+            enter: "pop",
+            float: false,
+            glow: false,
+            moves: [],
+          },
+        ],
+      };
+      need -= 1;
+    }
+  }
+
   const storyObj: Record<string, unknown> = {
     ...raw,
     title,
@@ -4330,11 +4395,12 @@ async function main() {
         fs.rmSync(f, { force: true });
       }
     }
-    if (failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
+    if (failedIds.has("motion.sharp") || failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
       story = StorySchema.parse({
         ...story,
         shots: story.shots.map((sh) => ({
           ...sh,
+          ...(failedIds.has("motion.sharp") ? { transition: "cut" as const } : {}),
           fx: sh.fx.filter((fx) => fx !== "fogCrawl"),
           light: sh.light === "night" ? "horror_moon" : sh.light,
           grade: sh.grade === "horror_cold" ? "cinematic" : sh.grade,
