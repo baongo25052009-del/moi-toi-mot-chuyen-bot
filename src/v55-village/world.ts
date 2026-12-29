@@ -525,180 +525,203 @@ export class VillageWorld {
 
     switch (id) {
       case 1: { // Giữa mùa gặt vàng ươm, ông chủ ruộng keo kiệt lại định quỵt sạch tiền công của cậu bé.
-        const shrug = uShot > 0.42;
+        const shrug = uShot > 0.38;
         addChar("ti", TI, -0.46, 0, 1.8, {
-          expr: "stern", gesture: "hips", facing: 1, headTilt: Math.sin(t * 2.5) * 2.5,
+          expr: "stern", gesture: uShot > 0.68 ? "pointRight" : "hips", facing: 1,
+          phase: t * 1.4, tilt: Math.sin(t * 2.2) * 1.8, headTilt: Math.sin(t * 3.1) * 3.5,
         });
         addChar("ong", ONG_CHU, 0.54, 0, 1.8, {
-          expr: "smug", gesture: shrug ? "shrug" : "crossed", facing: -1, headTilt: shrug ? -5 : 2,
+          expr: "smug", gesture: shrug ? "shrug" : "crossed", facing: -1,
+          tilt: (shrug ? -3.5 : 1.5) + Math.sin(t * 2.6) * 2.2,
+          headTilt: (shrug ? -6 : 2) + Math.sin(t * 3.6) * 3.5,
         });
         break;
       }
       case 2: { // Quanh sân gạch đỏ, đàn trâu bò, heo hồng với mấy chú gà trống đều ngoái cổ hóng chuyện.
-        // ALL 4 animal groups clearly framed turning heads toward the courtyard argument!
+        // ALL 4 animal groups actively turn heads & bob/wag continuously (zero freeze!)
         const turnK = smooth(uShot * 2.4);
         this.cow.root.position.set(-0.92, 0, -1.55);
         this.cow.root.rotation.y = -0.58;
-        this.cow.head.rotation.y = -0.42 * turnK;
+        this.cow.head.rotation.y = -0.42 * turnK + Math.sin(t * 3.2) * 0.12;
+        this.cow.head.rotation.z = Math.sin(t * 2.4) * 0.06;
         this.buffalo.root.position.set(0.95, 0, -1.65);
         this.buffalo.root.rotation.y = -2.25;
-        this.buffalo.head.rotation.y = 0.45 * turnK;
+        this.buffalo.head.rotation.y = 0.45 * turnK + Math.sin(t * 2.8) * 0.10;
+        this.buffalo.head.rotation.z = Math.sin(t * 2.1) * 0.05;
         this.pig.root.position.set(0.58, 0, 0.38);
         this.pig.root.rotation.y = -2.25;
         this.pig.root.scale.setScalar(1.18);
-        this.pig.head.rotation.y = 0.42 * turnK;
+        this.pig.head.rotation.y = 0.42 * turnK + Math.sin(t * 4.5) * 0.14;
+        this.pig.head.rotation.z = Math.sin(t * 3.4) * 0.08;
         this.roosters[0].root.position.set(-0.78, 0, 0.52);
         this.roosters[0].root.rotation.y = -0.95;
-        this.roosters[0].head.rotation.y = 0.4 * turnK;
+        this.roosters[0].head.rotation.y = 0.4 * turnK + Math.sin(t * 5.2) * 0.16;
+        this.roosters[0].head.rotation.z = Math.sin(t * 6.0) * 0.15;
         this.roosters[1].root.position.set(-0.15, 0, 0.16);
         this.roosters[1].root.rotation.y = -1.75;
-        this.roosters[1].head.rotation.y = 0.45 * turnK;
+        this.roosters[1].head.rotation.y = 0.45 * turnK + Math.cos(t * 4.8) * 0.16;
+        this.roosters[1].head.rotation.z = Math.cos(t * 5.5) * 0.15;
         this.roosters[2].root.position.set(1.5, 0, -0.8);
         break;
       }
-      case 3: { // "Tiền đâu mà trả? Con trâu già nhà cậu" — CLOSE-UP ông chủ arguing (lowered glasses + angry eyes!)
+      case 3: { // "Tiền đâu mà trả? Con trâu già nhà cậu" — CLOSE-UP ông chủ arguing (bent elbow inside frame!)
         addChar("ong", ONG_CHU, 0.78, 0, 1.8, {
-          expr: "angry", gesture: "pointLeft", facing: -1, talkOpen: talkWave(0.65), headTilt: -4 + Math.sin(t * 7) * 3,
+          expr: "angry", gesture: "pointLeft", facing: -1, phase: t * 2.2,
+          talkOpen: talkWave(0.65), tilt: -2 + Math.sin(t * 4.2) * 2.8, headTilt: -4 + Math.sin(t * 7.2) * 4,
         });
-        addChar("ti", TI, -0.55, 0, 1.9, { expr: "suspicious", gesture: "crossed", facing: 1 });
+        addChar("ti", TI, -0.55, 0, 1.9, { expr: "suspicious", gesture: "crossed", facing: 1, headTilt: Math.sin(t * 3) * 3 });
         break;
       }
       case 4: { // "đi chậm như rùa, cày xong hết nắng rồi!" — FULL old water buffalo plodding slowly beside golden haystack!
-        this.pig.root.position.set(1.2, 0, -0.8); // keep pig out of buffalo shot
+        this.pig.root.position.set(1.2, 0, -0.8);
         const walkX = 4.10 + uShot * 0.85;
         this.buffalo.root.position.set(walkX, 0, -1.15);
         this.buffalo.root.rotation.y = -0.25;
-        this.buffalo.head.rotation.z = -0.14 + Math.sin(t * 2.2) * 0.06;
-        const ph = t * 2.2;
-        this.buffalo.legs[0].rotation.z = Math.sin(ph) * 0.28;
-        this.buffalo.legs[1].rotation.z = -Math.sin(ph) * 0.28;
-        this.buffalo.legs[2].rotation.z = -Math.sin(ph) * 0.28;
-        this.buffalo.legs[3].rotation.z = Math.sin(ph) * 0.28;
+        this.buffalo.head.rotation.z = -0.14 + Math.sin(t * 2.6) * 0.08;
+        this.buffalo.head.rotation.y = Math.sin(t * 1.9) * 0.09;
+        const ph = t * 2.4;
+        this.buffalo.legs[0].rotation.z = Math.sin(ph) * 0.30;
+        this.buffalo.legs[1].rotation.z = -Math.sin(ph) * 0.30;
+        this.buffalo.legs[2].rotation.z = -Math.sin(ph) * 0.30;
+        this.buffalo.legs[3].rotation.z = Math.sin(ph) * 0.30;
         break;
       }
       case 5: { // Cậu bé chỉ mỉm cười hiền, khẽ ra hiệu về phía gốc chuối xanh bên đống rơm.
-        // STRICT Req #3: gentle warm smile (gentleSmile) + calm gentle hand signal (gentleSignal) — NO whistling or smirk!
-        // Banana tree (5.35, -2.15) + golden haystack (6.85, -2.25) stand clearly visible right behind & right!
-        this.pig.root.position.set(-4.5, 0, -0.5); // keep foreground clean toward banana tree & haystack
+        // STRICT Req #3: gentle warm smile (gentleSmile) + calm raising hand signal (hips -> gentleSignal) + continuous nod/sway!
+        this.pig.root.position.set(-4.5, 0, -0.5);
         this.buffalo.root.position.set(4.15, 0, -1.45);
         this.buffalo.root.rotation.y = -1.75;
+        this.buffalo.head.rotation.z = Math.sin(t * 2.6) * 0.08;
+        this.buffalo.head.rotation.y = 0.15 * Math.sin(t * 2.0);
         addChar("ti", TI, 3.45, 0, 1.75, {
-          expr: "gentleSmile", gesture: "gentleSignal", facing: 1, headTilt: 3,
+          expr: "gentleSmile",
+          gesture: uShot < 0.22 ? "hips" : "gentleSignal",
+          facing: 1,
+          phase: t * 1.3,
+          tilt: Math.sin(t * 2.4) * 2.0,
+          headTilt: 3 + Math.sin(t * 3.2) * 4.2,
         });
         break;
       }
-      case 6: { // "Chú trâu đồng liền hừ mũi thật to," — CLOSE-UP buffalo head blasting 2 white steam clouds at shocked ông chủ!
+      case 6: { // "Chú trâu đồng liền hừ mũi thật to," — CLOSE-UP buffalo head blasting soft round white steam clouds at shocked ông chủ!
         this.buffalo.root.position.set(0.95, 0, -1.15);
-        this.buffalo.root.rotation.y = 0.04; // facing directly RIGHT toward ông chủ!
+        this.buffalo.root.rotation.y = 0.04;
         const snortK = smooth(clamp01((f - 548) / 14));
-        this.buffalo.head.rotation.z = -0.20 * snortK + 0.08 * smooth(clamp01((f - 564) / 16));
+        this.buffalo.head.rotation.z = -0.22 * snortK + 0.08 * smooth(clamp01((f - 564) / 16)) + Math.sin(t * 10) * 0.03;
         this.buffalo.head.rotation.y = 0.08;
-        addChar("ong", ONG_CHU, 3.24, 0, -1.15, {
+        const recoil = f >= 554 ? 9 + Math.sin(t * 22) * 2.2 : Math.sin(t * 4) * 1.5;
+        addChar("ong", ONG_CHU, 3.16, 0, -1.15, {
           expr: f >= 554 ? "shock" : "suspicious",
           gesture: f >= 554 ? "shockBack" : "hips",
           facing: -1,
-          tilt: f >= 554 ? 10 : 0,
+          tilt: recoil,
+          headTilt: f >= 554 ? -6 + Math.sin(t * 18) * 3 : 0,
         });
-        // Twin white nostril steam plumes erupting cleanly RIGHT FROM THE NOSTRIL TIPS (never covering buffalo cheek/eye!)
+        // Soft round cartoon cloud puffs shooting cleanly from nostrils (depthWrite via soft:false -> ZERO background ink bleed!)
         const stT = clamp01((f - 550) / 36);
         if (f >= 550) {
           fxs.push({
             key: `snort|${Math.round(stT * 24)}`, cw: 640, ch: 420,
             draw: (p) => fxSnortSteam(p, stT),
-            x: 2.66, y: 0.85, z: -0.92, w: 1.24, h: 0.78, soft: true,
+            x: 2.70, y: 0.86, z: -0.92, w: 1.24, h: 0.78, soft: false,
           });
         }
         break;
       }
       case 7: { // "mèo vàng với chó con đứng chắn ngay lối giếng." — LOW MEDIUM-CLOSE ABOVE subtitle y=1340!
-        // Both cat & dog face 3/4 toward camera+right blocking the stone well (-2.95, -0.85) against braking ông chủ!
         this.cat.root.position.set(-3.08, 0, 1.32);
         this.cat.root.rotation.y = -1.08;
         this.cat.root.scale.setScalar(1.32);
+        this.cat.head.rotation.z = Math.sin(t * 5) * 0.09;
         this.dog.root.position.set(-2.48, 0, 1.38);
         this.dog.root.rotation.y = -1.12;
         this.dog.root.scale.setScalar(1.16);
-        addChar("ong", ONG_CHU, -1.72, 0, 1.44, {
+        this.dog.head.rotation.z = Math.cos(t * 6) * 0.10;
+        const skidX = -1.48 - 0.24 * smooth(clamp01(uShot * 2.2));
+        addChar("ong", ONG_CHU, skidX, 0, 1.44, {
           mode: "brake", expr: "shock", gesture: "shockBack", facing: -1,
+          tilt: Math.sin(t * 16) * 2.2, headTilt: -4 + Math.sin(t * 14) * 3.5,
         });
         break;
       }
       case 8: { // "Ái chà, ông định xù nợ giữa ban ngày à? Cậu bé cày từ sáng sớm đấy!" — bà cụ scolding ông chủ
         addChar("cuba", CU_BA, -0.48, 0, 1.8, {
-          expr: "stern", gesture: "pointRight", facing: 1, talkOpen: talkWave(0.55), headTilt: 3 + Math.sin(t * 6) * 2.5,
+          expr: "stern", gesture: "pointRight", facing: 1, phase: t * 2.0,
+          talkOpen: talkWave(0.55), tilt: 2 + Math.sin(t * 3.4) * 2.2, headTilt: 3 + Math.sin(t * 6.4) * 3.8,
         });
         addChar("ong", ONG_CHU, 0.56, 0, 1.85, {
-          expr: "nervous", gesture: "shrug", facing: -1, look: -0.8, tilt: 5,
+          expr: "nervous", gesture: uShot > 0.5 ? "shrug" : "crossed", facing: -1,
+          look: Math.sin(t * 3.5) * 0.85, tilt: 4.5 + Math.sin(t * 14) * 1.8, headTilt: -3 + Math.sin(t * 5) * 2.5,
         });
         break;
       }
       case 9: { // "Giấy tờ đâu mà đòi? Không có dấu đỏ thì đừng hòng lấy một xu của tôi!" — OTS close-up on wooden pond deck
-        addChar("cuba", CU_BA, 15.05, 0, 2.35, { expr: "suspicious", gesture: "hips", facing: 1 });
+        addChar("cuba", CU_BA, 15.05, 0, 2.35, { expr: "suspicious", gesture: "hips", facing: 1, headTilt: Math.sin(t * 3) * 3 });
         addChar("ong", ONG_CHU, 16.45, 0, 1.55, {
-          expr: "smug", gesture: "pointLeft", facing: -1, talkOpen: talkWave(0.68), headTilt: -5 + Math.sin(t * 6.5) * 3,
+          expr: "smug", gesture: "pointLeft", facing: -1, phase: t * 2.2,
+          talkOpen: talkWave(0.68), tilt: -2.5 + Math.sin(t * 3.8) * 2.5, headTilt: -5 + Math.sin(t * 6.8) * 4,
         });
         break;
       }
       case 10: { // "Đứng bên ao sen nở rộ, bà cụ thong thả rút quyển sổ hợp đồng dấu đỏ ra."
-        const revealed = uShot > 0.30;
+        const revealed = uShot > 0.28;
         addChar("cuba", CU_BA, 15.62, 0, 1.6, {
           expr: revealed ? "wink" : "smile",
           gesture: revealed ? "handOverRight" : "hips",
           prop: revealed ? "contract" : null,
           facing: 1,
+          tilt: Math.sin(t * 2.6) * 2.2,
+          headTilt: (revealed ? 4 : -2) + Math.sin(t * 3.8) * 3.5,
         });
         addChar("ong", ONG_CHU, 16.65, 0, 1.65, {
           expr: revealed ? "shock" : "smug",
           gesture: revealed ? "shockBack" : "crossed",
           facing: -1,
-          tilt: revealed ? 8 : 0,
+          tilt: revealed ? 8 + Math.sin(t * 18) * 2.0 : Math.sin(t * 2.5) * 2.0,
+          headTilt: revealed ? -5 + Math.sin(t * 15) * 3 : Math.sin(t * 3) * 2.5,
         });
         break;
       }
       case 11: { // "Dưới mặt ao trong vắt, đàn vịt và cá chép bơi tụ lại chờ xem màn lật kèo."
         const g = smooth(uShot);
-        // Ducks & bright orange koi visibly swim inward gathering in the sparkling turquoise pond ABOVE subtitle!
-        this.ducks[0].position.set(14.3 + 1.15 * g, 0.02, -5.8 + 1.15 * g);
-        this.ducks[0].rotation.y = -0.7;
-        this.ducks[1].position.set(17.9 - 1.15 * g, 0.02, -6.0 + 1.3 * g);
-        this.ducks[1].rotation.y = -2.4;
-        this.kois[0].position.set(15.0 + 0.65 * g, 0.02, -5.0 + 0.9 * g); this.kois[0].rotation.y = -0.8;
-        this.kois[1].position.set(16.1, 0.02, -5.8 + 1.45 * g); this.kois[1].rotation.y = -1.55;
-        this.kois[2].position.set(17.2 - 0.65 * g, 0.02, -4.9 + 0.85 * g); this.kois[2].rotation.y = -2.3;
-        // Expanding water ripple rings around ducks
+        this.ducks[0].position.set(14.3 + 1.15 * g, 0.02 + Math.sin(t * 5) * 0.025, -5.8 + 1.15 * g);
+        this.ducks[0].rotation.y = -0.7 + Math.sin(t * 3) * 0.12;
+        this.ducks[1].position.set(17.9 - 1.15 * g, 0.02 + Math.cos(t * 5) * 0.025, -6.0 + 1.3 * g);
+        this.ducks[1].rotation.y = -2.4 + Math.cos(t * 3) * 0.12;
+        this.kois[0].position.set(15.0 + 0.65 * g, 0.02, -5.0 + 0.9 * g); this.kois[0].rotation.y = -0.8 + Math.sin(t * 7) * 0.2;
+        this.kois[1].position.set(16.1 + Math.sin(t * 4) * 0.1, 0.02, -5.8 + 1.45 * g); this.kois[1].rotation.y = -1.55 + Math.sin(t * 8) * 0.22;
+        this.kois[2].position.set(17.2 - 0.65 * g, 0.02, -4.9 + 0.85 * g); this.kois[2].rotation.y = -2.3 + Math.cos(t * 7) * 0.2;
         for (const [rx, rz, off] of [[15.45, -4.65, 0], [16.75, -4.70, 0.45]] as const) {
-          const rt = (t * 0.7 + off) % 1;
+          const rt = (t * 0.75 + off) % 1;
           fxs.push({ key: `ring|${Math.round(rt * 20)}`, cw: 600, ch: 600, draw: (p) => fxRing(p, rt), x: rx, y: 0.015, z: rz, w: 1.5, h: 1.5, flat: true, soft: true });
         }
         break;
       }
-      case 12: { // [10s Test Pt 1] "Thấy hết đường chối, ông chủ hốt hoảng cắm cổ chạy biến dọc bờ ao trốn nợ!"
+      case 12: { // "Thấy hết đường chối, ông chủ hốt hoảng cắm cổ chạy biến dọc bờ ao trốn nợ!"
         const rx = run10X(f);
-        // True side-profile planted cycloid sprint (bodySide mode="run" mirror=true running left from deck to bricks!)
         addSideChar("ong", ONG_CHU, rx, 0, 1.85, true, {
           mode: "run", expr: "shock", phase: t * 2.6, stride: 1.08,
         });
-        addChar("ti", TI, 15.85, 0, 1.95, { expr: "laugh", gesture: "pointLeft", facing: -1 });
-        addChar("cuba", CU_BA, 16.65, 0, 1.85, { expr: "smile", prop: "contract", facing: -1 });
+        addChar("ti", TI, 15.85, 0, 1.95, { expr: "laugh", gesture: "pointLeft", facing: -1, phase: t * 2.2, headTilt: Math.sin(t * 6) * 4 });
+        addChar("cuba", CU_BA, 16.65, 0, 1.85, { expr: "smile", prop: "contract", facing: -1, tilt: Math.sin(t * 3) * 2 });
         break;
       }
-      case 13: { // [10s Test Pt 2] "Vừa rẽ qua bụi chuối xanh, lão lại vấp phải chú heo hồng rồi ngã lăn kềnh."
+      case 13: { // "Vừa rẽ qua bụi chuối xanh, lão lại vấp phải chú heo hồng rồi ngã lăn kềnh."
         const st = trip11State(f);
-        // Articulated pink pig actively trotting across ông chủ's feet & reacting!
         const px = st.phase === "splat" ? 5.65 : st.pigX;
         const pz = st.phase === "splat" ? 1.38 : st.pigZ;
         const pyaw = st.phase === "splat" ? -2.35 : st.pigYaw;
         this.pig.root.position.set(px, 0, pz);
         this.pig.root.rotation.y = pyaw;
         this.pig.root.scale.setScalar(1.20);
-        const trot = st.phase === "run" ? t * 14 : 0;
+        this.pig.head.rotation.z = st.phase === "splat" ? Math.sin(t * 8) * 0.14 : Math.sin(t * 10) * 0.08;
+        const trot = st.phase === "run" ? t * 14 : st.phase === "tumble" ? t * 18 : 0;
         if (this.pig.legs) {
           this.pig.legs[0].rotation.z = Math.sin(trot) * 0.45;
           this.pig.legs[1].rotation.z = -Math.sin(trot) * 0.45;
           this.pig.legs[2].rotation.z = -Math.sin(trot) * 0.45;
           this.pig.legs[3].rotation.z = Math.sin(trot) * 0.45;
         }
-        // Detached left sandal pops flying off at trip & lands visibly on brick yard ABOVE subtitles!
         this.sandal.visible = st.sandalVisible;
         this.sandal.position.set(...(st.phase === "splat" ? [5.15, 0.02, 2.30] as V3 : st.sandalPos));
         this.sandal.rotation.set(0, 0.55, st.sandalRotZ);
@@ -706,21 +729,21 @@ export class VillageWorld {
 
         const bare = st.phase !== "run";
         if (st.phase === "splat") {
+          const shiver = Math.sin(t * 20) * 2.2;
           addChar("ong", ONG_CHU, st.x + 0.62, st.y, 1.9, {
-            mode: "splat", expr: "dazed", barefootLeft: true,
+            mode: "splat", expr: "dazed", barefootLeft: true, headTilt: 8 + shiver,
           }, { shadowY: 0, shadowScale: 1.55 });
-          // Ground dust burst behind impact torso (z=1.72 so ông chủ's face stays 100% readable!)
+          // Big dramatic warm billowing dust burst peaking 5-14 frames AFTER brick impact (soft:false -> ZERO background ink bleed!)
           if (st.dustT >= 0 && st.dustT < 1) {
             fxs.push({
-              key: `dust|${Math.round(st.dustT * 24)}`, cw: 700, ch: 420,
+              key: `dust|${Math.round(st.dustT * 28)}`, cw: 760, ch: 460,
               draw: (p) => fxDustBurst(p, st.dustT),
-              x: st.x + 0.55, y: 0.38, z: 1.72, w: 2.1, h: 1.26, soft: true,
+              x: st.x + 0.55, y: 0.52, z: 1.76, w: 2.85, h: 1.72, soft: false,
             });
           }
-          // Circling yellow dizzy stars right above his bumped head!
-          const stRot = (t * 1.4) % 1;
+          const stRot = (t * 1.6) % 1;
           fxs.push({
-            key: `stars|${Math.round(stRot * 20)}`, cw: 420, ch: 210,
+            key: `stars|${Math.round(stRot * 24)}`, cw: 420, ch: 210,
             draw: (p) => fxStars(p, stRot),
             x: st.x + 0.12, y: 0.62, z: 2.02, w: 0.88, h: 0.44,
           });
@@ -737,63 +760,75 @@ export class VillageWorld {
         break;
       }
       case 14: { // Shot 12a: Bà cụ hands red-stamped "HỢP ĐỒNG" ledger directly to cậu bé (Req #7 continuity!)
-        const handed = uShot > 0.55;
+        const handed = uShot > 0.52;
         this.pig.root.position.set(5.6, 0, -0.5);
         this.sandal.visible = true;
         this.sandal.position.set(4.56, 0.02, 2.42);
-        // Spaced cleanly so the red-stamped "HỢP ĐỒNG" sits 100% visible in the gap between bà cụ & cậu bé's hands!
         addChar("cuba", CU_BA, 2.58, 0, 1.94, {
           expr: "smile", gesture: "handOverRight", prop: handed ? null : "contract", facing: 1,
+          tilt: 2 * Math.sin(uShot * Math.PI), headTilt: 3 * Math.sin(t * 4),
         });
         addChar("ti", TI, 3.68, 0, 1.9, {
           expr: "gentleSmile", gesture: "receiveLeft", prop: handed ? "contract" : null, facing: -1,
+          tilt: -2 * Math.sin(uShot * Math.PI), headTilt: -2 + Math.sin(t * 4.5) * 3,
         });
         addChar("ong", ONG_CHU, 4.62, 0, 1.95, {
           mode: "sitDazed", expr: "dazed", barefootLeft: true, facing: -1,
+          tilt: Math.sin(t * 8) * 3.2, headTilt: Math.sin(t * 9) * 5,
         });
         break;
       }
-      case 15: { // Shot 12b: Cậu bé holds unclipped "HỢP ĐỒNG" at chest level pointing calmly; crying ông chủ sits rubbing bump
+      case 15: { // Shot 12b: Cậu bé holds unclipped "HỢP ĐỒNG" talking calmly; crying ông chủ sits trembling rubbing bump
         this.pig.root.position.set(5.7, 0, -0.55);
         this.sandal.visible = true;
         this.sandal.position.set(4.35, 0.02, 2.42);
         addChar("ti", TI, 3.36, 0, 1.9, {
           expr: "smile", gesture: "handOverRight", prop: "contract", facing: 1,
+          talkOpen: talkWave(0.62), tilt: Math.sin(t * 3.2) * 2.2, headTilt: 2 + Math.sin(t * 5) * 3.5,
         });
         addChar("ong", ONG_CHU, 4.38, 0, 1.9, {
           mode: "sitDazed", expr: "cry", barefootLeft: true, facing: -1,
+          tilt: Math.sin(t * 16) * 2.4, headTilt: -4 + Math.sin(t * 12) * 3.5,
         });
         break;
       }
-      case 16: { // Shot 13a: "Bị cả làng nhìn chằm chằm," — bà cụ + 2 NEW villagers + buffalo, pig & rooster ALL staring straight!
-        this.buffalo.root.position.set(-0.62, 0, -0.55);
-        this.buffalo.root.rotation.y = -1.55; // facing straight at camera!
-        this.pig.root.position.set(1.22, 0, -0.35);
+      case 16: { // Shot 13a: "Bị cả làng nhìn chằm chằm," — spaced so FULL buffalo head is 100% uncovered (Req #4!)
+        this.buffalo.root.position.set(-0.08, 0, -0.55); // square inside open gap between bác nón lá (-0.64) & bà cụ (+0.44)!
+        this.buffalo.root.rotation.y = -1.55;
+        this.buffalo.root.scale.setScalar(1.08);
+        this.buffalo.head.rotation.z = Math.sin(t * 3.5) * 0.06;
+        this.pig.root.position.set(0.88, 0, -0.25); // peeking cleanly between bà cụ (+0.44) & cô áo bà ba (+1.28)!
         this.pig.root.rotation.y = -1.62;
-        this.roosters[0].root.position.set(-0.02, 0, 2.15);
+        this.pig.head.rotation.z = Math.cos(t * 4.5) * 0.08;
+        this.roosters[0].root.position.set(-0.08, 0, 2.15);
         this.roosters[0].root.rotation.y = -1.55;
+        this.roosters[0].head.rotation.z = Math.sin(t * 6) * 0.12;
 
-        addChar("v1", VILLAGER_1, -0.34, 0, 1.48, { expr: "stern", gesture: "crossed", facing: 0, blink: 0 });
-        addChar("cuba", CU_BA, 0.40, 0, 1.42, { expr: "stern", gesture: "hips", facing: 0, blink: 0 });
-        addChar("v2", VILLAGER_2, 1.14, 0, 1.48, { expr: "stern", gesture: "crossed", facing: 0, blink: 0 });
+        const lean = smooth(uShot) * 2.5;
+        addChar("v1", VILLAGER_1, -0.64, 0, 1.54, { expr: "stern", gesture: "crossed", facing: 0, blink: 0, tilt: lean, headTilt: Math.sin(t * 3.2) * 2.5 });
+        addChar("cuba", CU_BA, 0.44, 0, 1.46, { expr: "stern", gesture: "hips", facing: 0, blink: 0, tilt: Math.sin(t * 2.8) * 1.8, headTilt: Math.cos(t * 3.4) * 2.5 });
+        addChar("v2", VILLAGER_2, 1.28, 0, 1.54, { expr: "stern", gesture: "crossed", facing: 0, blink: 0, tilt: -lean, headTilt: Math.sin(t * 3.6) * 2.5 });
         break;
       }
       case 17: { // Shot 13b: "lão run rẩy rút nguyên xấp tiền trả đủ gấp đôi."
         this.pig.root.position.set(5.6, 0, -0.6);
         this.sandal.visible = true;
         this.sandal.position.set(4.32, 0.02, 2.42);
-        addChar("ti", TI, 3.16, 0, 1.9, { expr: "grin", gesture: "receiveRight", facing: 1 });
+        addChar("ti", TI, 3.16, 0, 1.9, { expr: "grin", gesture: "receiveRight", facing: 1, tilt: 2 + Math.sin(t * 3.5) * 2, headTilt: Math.sin(t * 4.2) * 3 });
         addChar("ong", ONG_CHU, 4.18, 0, 1.9, {
-          expr: "cry", gesture: "handOverLeft", prop: "cash", barefootLeft: true, facing: -1, tilt: -4 + Math.sin(t * 28) * 1.6,
+          expr: "cry", gesture: "handOverLeft", prop: "cash", barefootLeft: true, facing: -1,
+          tilt: -4 + Math.sin(t * 28) * 2.4, headTilt: -3 + Math.sin(t * 22) * 3,
         });
         break;
       }
       case 18: { // Shot 14a: "Cậu bé cười tít mắt," — holds cash cleanly to side (ZERO face overlap!), bà cụ claps!
         addChar("ti", TI, 2.26, 0, 1.9, {
           expr: "laugh", gesture: "cheerSide", prop: "cash", facing: 1,
+          tilt: Math.sin(t * 6.5) * 3.5, headTilt: Math.sin(t * 7.5) * 5,
         });
         addChar("cuba", CU_BA, 3.22, 0, 1.85, {
-          expr: "smile_closed", gesture: "clap", phase: t * 2, facing: -1,
+          expr: "smile_closed", gesture: "clap", phase: t * 2.8, facing: -1,
+          tilt: Math.sin(t * 4.5) * 2.2, headTilt: Math.cos(t * 5.2) * 3.5,
         });
         break;
       }
@@ -805,13 +840,11 @@ export class VillageWorld {
         this.sandal.position.set(4.95, 0.02, 2.25);
         this.sandal.scale.setScalar(1.32);
 
-        // Lead rooster clamps sandal firmly in beak and sprints right!
         this.roosters[0].root.position.set(runX, 0, 2.22);
         this.roosters[0].root.rotation.y = 0.06;
         this.roosters[0].root.scale.setScalar(1.32);
         this.roosters[0].head.rotation.z = -peckPitch;
         this.roosters[0].beakSandal.visible = uShot >= 0.25;
-        // Two buddy roosters chasing behind excitedly!
         this.roosters[1].root.position.set(runX - 0.58, 0, 2.02);
         this.roosters[1].root.rotation.y = 0.12;
         this.roosters[1].root.scale.setScalar(1.20);
@@ -826,23 +859,25 @@ export class VillageWorld {
         }
         break;
       }
-      case 20: { // Shot 14c: "cho đàn gà trống!" — 2.46s PUNCHLINE HOLD: ông chủ hopping on 1 foot crying reaching after fleeing rooster!
+      case 20: { // Shot 14c: "cho đàn gà trống!" — 2.46s PUNCHLINE HOLD: ông chủ hopping on 1 foot crying; roosters placed cleanly ABOVE subtitle (Req #5!)
         this.pig.root.position.set(2.9, 0, -0.5);
-        const fleeX = 5.18 + uShot * 0.42;
-        this.roosters[0].root.position.set(fleeX, 0, 1.55);
-        this.roosters[0].root.rotation.y = 0.10;
-        this.roosters[0].root.scale.setScalar(1.30);
+        const fleeX = 5.10 + uShot * 0.65;
+        // Placed at z = 0.25 / -0.08 on the brick yard so BOTH roosters + ALL feet sit completely ABOVE y=1340 subtitle!
+        this.roosters[0].root.position.set(fleeX, 0, 0.25);
+        this.roosters[0].root.rotation.y = 0.08;
+        this.roosters[0].root.scale.setScalar(1.34);
         this.roosters[0].beakSandal.visible = true;
-        this.roosters[1].root.position.set(fleeX - 0.52, 0, 1.25);
+        this.roosters[1].root.position.set(fleeX - 0.58, 0, -0.08);
         this.roosters[1].root.rotation.y = 0.14;
-        this.roosters[1].root.scale.setScalar(1.14);
+        this.roosters[1].root.scale.setScalar(1.18);
         for (let i = 0; i < 2; i++) {
-          const ph = t * 18 + i * 1.3;
-          this.roosters[i].legs[0].rotation.z = Math.sin(ph) * 0.55;
-          this.roosters[i].legs[1].rotation.z = -Math.sin(ph) * 0.55;
+          const ph = t * 20 + i * 1.3;
+          this.roosters[i].legs[0].rotation.z = Math.sin(ph) * 0.58;
+          this.roosters[i].legs[1].rotation.z = -Math.sin(ph) * 0.58;
         }
-        addChar("ong", ONG_CHU, 4.44, 0, 1.92, {
-          mode: "hopOneFoot", expr: "cry", gesture: "reachRight", phase: t * 2.4, barefootLeft: true, facing: 1,
+        addChar("ong", ONG_CHU, 4.44, 0, 1.85, {
+          mode: "hopOneFoot", expr: "cry", gesture: "reachRight", phase: t * 2.8, barefootLeft: true, facing: 1,
+          headTilt: -4 + Math.sin(t * 10) * 4,
         });
         break;
       }

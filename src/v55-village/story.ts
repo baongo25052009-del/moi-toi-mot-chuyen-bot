@@ -217,7 +217,8 @@ export function trip11State(f: number) {
     // Crisp micro-bounce on brick impact then dead flat on bricks!
     y = k < 0.14 ? 0.09 * Math.sin((k / 0.14) * Math.PI) : 0;
     phase = "splat";
-    dustT = clamp01((u - 0.56) / 0.34);
+    // Dust billows biggest 5-14 frames AFTER brick slam (f=1348..1358), then clears!
+    dustT = clamp01((f - 1343) / 40);
     pigX = 6.2; pigZ = 1.35; pigYaw = Math.PI * 0.85;
     sandalVisible = true;
     sandalPos = [4.80, 0.02, 2.32]; // rests right on bricks clearly above subtitle!
@@ -238,7 +239,7 @@ const CAMS: Record<number, Key[]> = {
     { f: 142, s: (f) => dolly([-0.25, 1.62, 6.7], [0.0, 0.72, -0.45], pushK(f, 142, 0.0016), { fov: 43 }) },
     { f: 185, dur: 44, s: (f) => dolly([0.15, 1.50, 6.15], [0.05, 0.68, -0.55], pushK(f, 185, 0.0018), { fov: 42 }) },
   ],
-  // Shot 3a (279..348): CLOSE-UP on ông chủ arguing (~64% height, lowered glasses + angry eyes + full pointing arm!)
+  // Shot 3a (279..348): CLOSE-UP on ông chủ arguing (~64% height, lowered glasses + angry eyes + bent elbow pointing inside frame!)
   3: [
     { f: 279, s: (f) => dolly([0.62, 1.36, 5.45], [0.76, 1.22, 1.8], pushK(f, 279, 0.0026), { fov: 36, roll: -0.025 }) },
   ],
@@ -250,9 +251,9 @@ const CAMS: Record<number, Key[]> = {
   5: [
     { f: 414, s: (f) => dolly([3.25, 1.26, 6.45], [4.15, 0.96, 0.85], pushK(f, 414, 0.002), { fov: 41 }) },
   ],
-  // Shot 5a (541..594): CLOSE-UP on full buffalo head blasting 2 white steam clouds right at shocked ông chủ (both 100% in frame!)
+  // Shot 5a (541..594): CLOSE-UP pulled slightly back so buffalo head + soft twin steam clouds + ông chủ (with margin past right ear!) all fit cleanly!
   6: [
-    { f: 541, s: (f) => dolly([2.25, 1.32, 5.15], [2.25, 0.96, -1.15], pushK(f, 541, 0.0026), { fov: 42, roll: 0.03 }) },
+    { f: 541, s: (f) => dolly([2.32, 1.32, 5.75], [2.32, 0.96, -1.15], pushK(f, 541, 0.0022), { fov: 42, roll: 0.025 }) },
   ],
   // Shot 5b (594..664): LOW MEDIUM-CLOSE showing stone well behind + cat & dog facing front-right blocking path + braking ông chủ (ALL ABOVE y=1340!)
   7: [
@@ -275,11 +276,11 @@ const CAMS: Record<number, Key[]> = {
   11: [
     { f: 1029, s: (f) => dolly([16.1, 3.85, 1.25], [16.1, 0.02, -5.2], pushK(f, 1029, 0.002), { fov: 42 }) },
   ],
-  // Shot 10 (1149..1269): [10s Test Pt 1] Lateral tracking medium following ông chủ sprinting left from wooden deck!
+  // Shot 10 (1149..1269): Lateral tracking medium following ông chủ sprinting left from wooden deck!
   12: [
     { f: 1149, s: (f) => { const rx = run10X(f); return dolly([rx + 0.35, 1.32, 6.35], [rx + 0.05, 0.96, 1.8], pushK(f, 1149, 0.0012), { fov: 39, roll: -0.02 }); } },
   ],
-  // Shot 11 (1269..1402): [10s Test Pt 2] Beside banana tree: pig runs across, trip, sandal pops, FULL sprawled crash + shadow + dust (ALL ABOVE y=1340!)
+  // Shot 11 (1269..1402): Beside banana tree: pig runs across, trip, sandal pops, FULL sprawled crash + shadow + giant dust burst (ALL ABOVE y=1340!)
   13: [
     { f: 1269, s: (f) => { const st = trip11State(f); return dolly([st.x + 0.4, 1.32, 7.1], [st.x + 0.1, 0.54, 1.8], pushK(f, 1269, 0.0016), { fov: 41, roll: -0.04 }); } },
     { f: 1320, dur: 26, s: (f) => dolly([4.82, 1.28, 7.55], [4.82, 0.52, 1.75], pushK(f, 1320, 0.0018), { fov: 42, roll: -0.045 }) },
@@ -292,9 +293,9 @@ const CAMS: Record<number, Key[]> = {
   15: [
     { f: 1445, s: (f) => dolly([3.86, 1.25, 6.75], [3.86, 0.88, 1.9], pushK(f, 1445, 0.002), { fov: 40 }) },
   ],
-  // Shot 13a (1508..1562): Tight glare reaction: bà cụ + 2 villagers + buffalo, pig & rooster ALL 100% inside frame staring straight!
+  // Shot 13a (1508..1562): Tight glare reaction: bà cụ + 2 villagers spaced so FULL buffalo head, pig & rooster are 100% uncovered!
   16: [
-    { f: 1508, s: (f) => dolly([0.40, 1.38, 7.65], [0.40, 1.02, 1.4], pushK(f, 1508, 0.0024), { fov: 42 }) },
+    { f: 1508, s: (f) => dolly([0.30, 1.38, 8.35], [0.30, 1.00, 1.4], pushK(f, 1508, 0.002), { fov: 42 }) },
   ],
   // Shot 13b (1562..1632): Clean medium: trembling crying ông chủ handing green cash bundle at chest height to cậu bé (+ dropped sandal on bricks!)
   17: [
@@ -308,9 +309,9 @@ const CAMS: Record<number, Key[]> = {
   19: [
     { f: 1672, s: (f) => { const u = clamp01((f - 1672) / 60); const rx = 4.9 + 1.55 * u; return dolly([rx - 0.12, 0.98, 6.15], [rx - 0.12, 0.30, 2.25], pushK(f, 1672, 0.0018), { fov: 40 }); } },
   ],
-  // Shot 14c (1732..1806, 2.46s PUNCHLINE HOLD!): Ông chủ hopping on 1 foot crying reaching right as rooster escapes with sandal in frame!
+  // Shot 14c (1732..1806, 2.46s PUNCHLINE HOLD!): Ông chủ hopping on 1 foot crying; ALL fleeing roosters + feet cleanly ABOVE subtitle y=1340!
   20: [
-    { f: 1732, s: (f) => dolly([5.02, 1.26, 7.25], [5.02, 0.90, 1.85], pushK(f, 1732, 0.0018), { fov: 41, roll: 0.02 }) },
+    { f: 1732, s: (f) => dolly([5.02, 1.22, 7.40], [5.02, 0.68, 1.65], pushK(f, 1732, 0.0016), { fov: 41, roll: 0.02 }) },
   ],
 };
 
@@ -342,8 +343,8 @@ export const camAt = (id: number, f: number): Cam => {
   };
 };
 
-// Per-shot optical DOF (sharp on establishing/wide, subtle silky background blur on close-ups!)
-export const dofForShot = (id: number): { dofStrength: number; focusRange: number } => {
-  if ([3, 6, 7, 8, 9, 10, 15, 16, 18, 19, 20].includes(id)) return { dofStrength: 0.0045, focusRange: 1.8 };
-  return { dofStrength: 0, focusRange: 4.0 };
-};
+// DOF completely disabled across the ENTIRE film (Req #1: every character face razor-sharp in every shot!)
+export const dofForShot = (_id: number): { dofStrength: number; focusRange: number } => ({
+  dofStrength: 0,
+  focusRange: 4.0,
+});

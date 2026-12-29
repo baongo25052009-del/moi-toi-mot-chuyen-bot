@@ -727,14 +727,17 @@ function drawStandingBody(
     arms.push({ pts: [sh(-1), [tcx - 1.2 * T.a, chin + 0.54 * HH], [tcx + 0.52 * T.a, chin + 0.56 * HH]], front: true });
     arms.push({ pts: [sh(1), [tcx + 1.2 * T.a, chin + 0.58 * HH], [tcx - 0.52 * T.a, chin + 0.52 * HH]], front: true });
   } else if (gesture === "pointLeft") {
+    // Bent elbow pointing diagonally forward-left so hand stays 100% INSIDE tight close-up frames (Req #3!)
     const S = sh(-1);
-    arms.push({ pts: [S, [S[0] - 0.52 * HH, S[1] + 0.05 * HH], [S[0] - 1.02 * HH, S[1] - 0.06 * HH]], front: true, holds: !!prop });
+    const jab = Math.sin(phase * two) * 6 * u;
+    arms.push({ pts: [S, [S[0] - 0.34 * HH, S[1] + 0.24 * HH], [S[0] - 0.54 * HH - jab, S[1] - 0.02 * HH + jab * 0.4]], front: true, holds: !!prop });
     arms.push({ pts: [sh(1), [tcx + 1.35 * T.a + 10 * u, sh(1)[1] + 0.36 * HH], [tcx + 0.88 * T.a, torsoBot - 0.14 * HH]], front: true });
   } else if (gesture === "pointRight" || gesture === "gentleSignal") {
     const S = sh(1);
-    const liftY = gesture === "gentleSignal" ? 0.16 * HH : -0.04 * HH;
+    const jab = Math.sin(phase * two) * (gesture === "gentleSignal" ? 3 : 6) * u;
+    const liftY = gesture === "gentleSignal" ? 0.14 * HH : -0.04 * HH;
     arms.push({ pts: hang(-1, 0), front: false });
-    arms.push({ pts: [S, [S[0] + 0.48 * HH, S[1] + 0.2 * HH], [S[0] + 0.96 * HH, S[1] + liftY]], front: true, holds: !!prop });
+    arms.push({ pts: [S, [S[0] + 0.44 * HH, S[1] + 0.22 * HH], [S[0] + 0.84 * HH + jab, S[1] + liftY - jab * 0.4]], front: true, holds: !!prop });
   } else if (gesture === "shrug") {
     for (const side of [-1, 1]) {
       const S = sh(side);
@@ -1013,71 +1016,83 @@ export const fxContact = (p: Pen, col: string) => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 };
 
-/** Dramatic dual cartoon white steam clouds blasting cleanly out of the buffalo's two nostrils! (640 x 420 canvas; t in 0..1) */
+/** Dramatic dual smooth round cartoon white steam clouds blasting from the buffalo's nostrils — ZERO stripes/lines! (640 x 420) */
 export const fxSnortSteam = (p: Pen, t: number) => {
   const e = Math.sin(clamp(t, 0, 1) * Math.PI);
-  const grow = 0.45 + 0.60 * clamp(t * 1.4, 0, 1);
-  const alpha = t < 0.80 ? 0.96 : Math.max(0, 0.96 * (1 - (t - 0.80) / 0.20));
+  const grow = 0.48 + 0.56 * clamp(t * 1.45, 0, 1);
+  const shrink = t < 0.74 ? 1.0 : Math.max(0, 1.0 - (t - 0.74) / 0.26);
+  if (shrink <= 0.02) return;
   const g = p.g;
   g.save();
-  g.globalAlpha = alpha;
-  // Two puffy billowing cartoon steam jets (upper + lower nostril!) — draw dark outlines first, then clean white cloud fills so they merge cleanly!
-  const puffs: [number, number, number, number][] = [];
-  for (const [oy, angDeg] of [[-46, -11], [44, 12]] as const) {
+  const drawCircle = (cx: number, cy: number, r: number, fill: string) => {
+    g.beginPath();
+    g.arc(cx, cy, Math.max(1, r), 0, Math.PI * 2);
+    g.fillStyle = fill;
+    g.fill();
+  };
+  // Two fluffy billowing round cloud clusters (upper & lower nostril!) — 100% opaque crisp clouds, ZERO bleed-through lines!
+  const puffs: [number, number, number][] = [];
+  for (const [oy, angDeg] of [[-44, -12], [44, 12]] as const) {
     const a = rad(angDeg);
     const dx = Math.cos(a), dy = Math.sin(a);
-    const x0 = 62, y0 = 210 + oy * 0.42;
-    const len = 370 * grow;
+    const x0 = 66, y0 = 210 + oy * 0.45;
+    const len = 365 * grow;
     const steps: [number, number, number][] = [
-      [0.06, 0, 22], [0.22, -4, 34], [0.40, 6, 46], [0.60, -8, 56], [0.78, 10, 62], [0.94, -4, 54],
+      [0.06, 0, 22], [0.20, -6, 36], [0.36, 8, 48], [0.54, -10, 58], [0.72, 12, 66], [0.88, -6, 60], [0.96, 8, 46],
     ];
     for (const [u, perp, r0] of steps) {
       const cx = x0 + dx * len * u - dy * perp;
       const cy = y0 + dy * len * u + dx * perp;
-      const r = r0 * (0.72 + 0.35 * e);
-      puffs.push([cx, cy, r * 1.15, r * 0.92]);
+      const r = r0 * (0.72 + 0.34 * e) * shrink;
+      puffs.push([cx, cy, r]);
     }
   }
-  // Pass 1: thick plum ink silhouettes
-  for (const [cx, cy, rx, ry] of puffs) p.ell(cx, cy, rx + 7, ry + 7, INK, 0);
-  // Pass 2: soft cool sky-tint lower shade
-  for (const [cx, cy, rx, ry] of puffs) p.ell(cx, cy, rx, ry, "#dbe9f6", 0);
-  // Pass 3: bright pure white upper billows
-  for (const [cx, cy, rx, ry] of puffs) p.ell(cx - rx * 0.08, cy - ry * 0.14, rx * 0.88, ry * 0.82, "#ffffff", 0);
-  // Crisp curved anime air-whoosh streaks
-  for (const [oy, angDeg] of [[-46, -11], [44, 12]] as const) {
-    const a = rad(angDeg);
-    const dx = Math.cos(a), dy = Math.sin(a);
-    const x0 = 70, y0 = 210 + oy * 0.42;
-    p.stroke([[x0, y0], [x0 + dx * 210 * grow, y0 + dy * 210 * grow]], 6, "#9ab6d4");
-  }
+  for (const [cx, cy, r] of puffs) drawCircle(cx, cy, r + 6.5 * shrink, INK);
+  for (const [cx, cy, r] of puffs) drawCircle(cx, cy, r, "#ddebf7");
+  for (const [cx, cy, r] of puffs) drawCircle(cx - r * 0.08, cy - r * 0.14, r * 0.86, "#ffffff");
   g.restore();
 };
 
-/** Ground-impact warm dust burst when ông chủ hits the red brick yard! (700 x 420 canvas; t in 0..1) */
+/** Big dramatic billowing ground-impact warm dust burst peaking 5-14 frames AFTER ông chủ hits the bricks! (760 x 460) */
 export const fxDustBurst = (p: Pen, t: number) => {
-  const e = 1 - (1 - clamp(t, 0, 1)) ** 3;
-  const fade = t < 0.65 ? 0.95 : Math.max(0, 0.95 * (1 - (t - 0.65) / 0.35));
+  const bloom = Math.sin(clamp(t * 2.1, 0, 1) * (Math.PI / 2));
+  const spread = 1 - (1 - clamp(t, 0, 1)) ** 2.4;
+  const shrink = t < 0.62 ? 1.0 : Math.max(0, 1.0 - (t - 0.62) / 0.38);
+  if (shrink <= 0.02) return;
   const g = p.g;
   g.save();
-  g.globalAlpha = fade;
-  const puffs: [number, number, number, string][] = [
-    [-210, -40, 74, "#f4e6d0"], [-130, -95, 86, "#ecd5b4"], [0, -110, 96, "#f7ecda"],
-    [130, -92, 84, "#e8cba5"], [215, -36, 72, "#f4e6d0"], [-85, -35, 68, "#dfbc92"], [95, -30, 68, "#dfbc92"],
+  const drawBall = (cx: number, cy: number, rx: number, ry: number, fill: string) => {
+    g.beginPath();
+    g.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+    g.fillStyle = fill;
+    g.fill();
+  };
+  const puffs: [number, number, number, string, string][] = [
+    [-250, -35, 84, "#dcc39f", "#f7ecda"],
+    [-165, -115, 102, "#d8bc94", "#f5e7d0"],
+    [-45, -155, 114, "#e2caa6", "#fbf3e4"],
+    [75, -148, 108, "#dabf96", "#f8eedc"],
+    [185, -108, 98, "#d4b488", "#f3e2c6"],
+    [255, -32, 82, "#dcc39f", "#f7ecda"],
+    [-110, -45, 86, "#cfa87c", "#eed9b8"],
+    [15, -62, 96, "#d7b48a", "#f5e5cb"],
+    [125, -42, 84, "#cfa87c", "#eed9b8"],
   ];
-  for (const [dx, dy, r0, col] of puffs) {
-    const cx = 350 + dx * (0.45 + 0.75 * e);
-    const cy = 340 + dy * (0.35 + 0.85 * e);
-    const r = r0 * (0.55 + 0.55 * e) * (1 - 0.25 * t);
-    p.ell(cx, cy, r * 1.12, r * 0.85, col, 7);
-  }
-  // Small flying brick/pebble chips
-  for (let i = 0; i < 8; i++) {
-    const a = rad(195 + i * 21);
-    const d = 90 + 230 * e;
-    const px = 350 + Math.cos(a) * d;
-    const py = 320 + Math.sin(a) * d * 0.75 + 95 * t * t;
-    p.ell(px, py, 10, 7, "#b66c54", 4);
+  const computed = puffs.map(([dx, dy, r0, sh, hi]) => {
+    const cx = 380 + dx * (0.38 + 0.72 * spread);
+    const cy = 375 + dy * (0.32 + 0.78 * spread);
+    const r = r0 * (0.45 + 0.75 * bloom) * shrink;
+    return { cx, cy, rx: r * 1.14, ry: r * 0.90, sh, hi };
+  });
+  for (const c of computed) drawBall(c.cx, c.cy, c.rx + 6.5 * shrink, c.ry + 6.5 * shrink, INK);
+  for (const c of computed) drawBall(c.cx, c.cy, c.rx, c.ry, c.sh);
+  for (const c of computed) drawBall(c.cx - c.rx * 0.06, c.cy - c.ry * 0.14, c.rx * 0.85, c.ry * 0.78, c.hi);
+  for (let i = 0; i < 10; i++) {
+    const a = rad(190 + i * 18);
+    const d = 115 + 245 * spread;
+    const px = 380 + Math.cos(a) * d;
+    const py = 355 + Math.sin(a) * d * 0.85 + 110 * t * t;
+    p.ell(px, py, 11 * shrink, 8 * shrink, "#b66c54", 4 * shrink);
   }
   g.restore();
 };
