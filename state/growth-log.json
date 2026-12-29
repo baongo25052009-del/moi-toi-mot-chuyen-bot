@@ -1,6 +1,6 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-28T18:56:20.674Z",
+  "updatedAt": "2026-12-29T02:55:16.541Z",
   "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)",
   "medianViews": 1177,
   "videosChecked": 14,
@@ -11,7 +11,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1282,
+      "views": 1284,
       "likes": 11,
       "comments": 1,
       "commentPosted": true,
@@ -190,6 +190,11 @@
     },
     {
       "at": "2026-12-28T18:56:20.674Z",
+      "action": "stats_checked",
+      "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
+    },
+    {
+      "at": "2026-12-29T02:55:16.541Z",
       "action": "stats_checked",
       "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
     }
