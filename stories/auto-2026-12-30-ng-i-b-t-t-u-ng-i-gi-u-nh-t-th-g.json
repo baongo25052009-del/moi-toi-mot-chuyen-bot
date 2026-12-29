@@ -1,5 +1,5 @@
 {
-  "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới: Ai Sống Hạnh #shorts",
+  "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới #shorts",
   "format": "9:16",
   "voice": "Ngọc Huyền",
   "rate": "+0%",
@@ -7,15 +7,16 @@
   "noTransitionSfx": true,
   "loopBack": true,
   "cleanMode": true,
+  "cinemaMode": false,
   "burnCaptions": true,
   "characterStyle": "bean2d",
   "cast": {
     "ban": {
       "name": "Bạn",
-      "color": "#0284c7",
-      "outfit": "zipJacket",
-      "hair": "wolfCut",
-      "hairColor": "#1b1d28",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
       "hat": "none",
       "skin": "#ffffff",
       "badge": false,
@@ -77,7 +78,21 @@
           "flip": false
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "auto_prop_0",
+          "type": "table",
+          "x": 0.55,
+          "z": 0.56,
+          "scale": 0.88,
+          "rotate": 0,
+          "glow": false,
+          "enter": "pop",
+          "float": false,
+          "count": 1,
+          "moves": []
+        }
+      ],
       "framing": "medium",
       "focus": "ban",
       "camera": "crashZoom",
@@ -106,13 +121,13 @@
           "at": "gian",
           "actor": "ban",
           "pose": "point",
-          "expression": "surprised"
+          "expression": "sad"
         },
         {
           "at": "nhau",
           "actor": "ban",
-          "pose": "think",
-          "expression": "surprised"
+          "pose": "talk",
+          "expression": "sad"
         }
       ],
       "sfx": [
@@ -160,21 +175,23 @@
       ],
       "props": [
         {
-          "id": "story_prop_1",
-          "type": "money_pile_3d",
-          "x": 0.5,
-          "z": 0.42,
-          "scale": 0.85,
+          "id": "auto_prop_1",
+          "type": "money",
+          "x": 0.59,
+          "z": 0.56,
+          "scale": 0.78,
           "rotate": 0,
           "glow": false,
-          "enter": "none",
+          "enter": "pop",
           "float": false,
-          "count": 1
+          "count": 1,
+          "moves": []
         }
       ],
       "framing": "full",
       "focus": "ban",
       "camera": "pushIn",
+      "camAngle": "ots",
       "lens": "wide",
       "camSpeed": 1.35,
       "fx": [
@@ -198,13 +215,13 @@
           "at": "thành",
           "actor": "ban",
           "pose": "point",
-          "expression": "surprised"
+          "expression": "sad"
         },
         {
           "at": "sử",
           "actor": "ban",
           "pose": "point",
-          "expression": "surprised"
+          "expression": "sad"
         }
       ],
       "sfx": [
@@ -249,10 +266,25 @@
           "flip": false
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "auto_prop_2",
+          "type": "chair",
+          "x": 0.55,
+          "z": 0.56,
+          "scale": 0.86,
+          "rotate": 0,
+          "glow": false,
+          "enter": "pop",
+          "float": false,
+          "count": 1,
+          "moves": []
+        }
+      ],
       "framing": "close",
       "focus": "ban",
       "camera": "orbit",
+      "camAngle": "high",
       "lens": "standard",
       "camSpeed": 1.25,
       "fx": [
@@ -314,7 +346,21 @@
           "flip": false
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "auto_prop_3",
+          "type": "briefcase",
+          "x": 0.58,
+          "z": 0.56,
+          "scale": 0.82,
+          "rotate": 0,
+          "glow": false,
+          "enter": "pop",
+          "float": false,
+          "count": 1,
+          "moves": []
+        }
+      ],
       "framing": "medium",
       "focus": "ban",
       "camera": "pushIn",
@@ -381,16 +427,17 @@
       ],
       "props": [
         {
-          "id": "story_prop_4",
-          "type": "money_pile_3d",
-          "x": 0.5,
-          "z": 0.42,
-          "scale": 0.85,
+          "id": "auto_prop_4",
+          "type": "money",
+          "x": 0.55,
+          "z": 0.56,
+          "scale": 0.78,
           "rotate": 0,
           "glow": false,
-          "enter": "none",
+          "enter": "pop",
           "float": false,
-          "count": 1
+          "count": 1,
+          "moves": []
         }
       ],
       "framing": "close",
@@ -422,14 +469,14 @@
         {
           "at": "nụ",
           "actor": "ban",
-          "pose": "think",
-          "expression": "surprised"
+          "pose": "talk",
+          "expression": "worried"
         },
         {
           "at": "gỗ",
           "actor": "ban",
-          "pose": "think",
-          "expression": "surprised"
+          "pose": "talk",
+          "expression": "worried"
         }
       ],
       "sfx": [
@@ -512,14 +559,14 @@
         {
           "at": "trăm",
           "actor": "ban",
-          "pose": "think",
-          "expression": "surprised"
+          "pose": "talk",
+          "expression": "determined"
         },
         {
           "at": "kèm",
           "actor": "ban",
           "pose": "point",
-          "expression": "surprised"
+          "expression": "determined"
         }
       ],
       "sfx": [

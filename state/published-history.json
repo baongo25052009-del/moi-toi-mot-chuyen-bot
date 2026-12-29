@@ -762,6 +762,35 @@
       ],
       "activeTitleIndex": 0,
       "abStatus": "testing_a"
+    },
+    {
+      "id": "auto-2026-12-30-1798549732472",
+      "slug": "ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts",
+      "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới #shorts",
+      "titleVariants": [
+        "Người Bất Tử Đấu Người Giàu Nhất Thế Giới",
+        "Sẽ ra sao nếu người bất tử đấu người giàu nhất thế?",
+        "Điều điên rồ khi người bất tử đấu người giàu nhất thế"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "whatif",
+      "source": "script-bank-100",
+      "episodeId": "E057",
+      "storyPath": "stories/auto-2026-12-30-ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-g.json",
+      "locations": [
+        "open_world_penthouse_office",
+        "open_world_prehistoric_wild",
+        "open_world_park"
+      ],
+      "videoId": "2wfD7AFrwNo",
+      "scheduledAtUTC": "2026-12-30T04:15:00Z",
+      "scheduledAtVN": "2026-12-30T11:15:00+07:00",
+      "pendingComment": "Nếu thần thời gian cho chọn: Sống BẤT TỬ mãi mãi (A) hay Sống 80 năm nhưng GIÀU NHẤT THẾ GIỚI (B)? 👇",
+      "commentPosted": false,
+      "thumbBPath": "out/ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts/ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2026-12-29T13:08:52.472Z"
     }
   ]
 }

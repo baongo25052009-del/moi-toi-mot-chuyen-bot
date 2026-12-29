@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-12-29T09:46:44.469Z",
-  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 7 TrendsVN)",
+  "updatedAt": "2026-12-29T13:08:53.013Z",
+  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
+    "AUTO-TRAIN VISION-S1: SUBTITLE COLLISION: Yellow subtitles slightly overlap character feet and bottom scene elements.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
     "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
     "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
@@ -9,52 +11,50 @@
     "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
     "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
     "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
-    "Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi.",
-    "Cơ chế chạy bộ vật lý 8 pha: Chân tiếp đất nén sâu, đầu gối gập tự nhiên, người ngả 3/4 về trước, bóng chi sau đổ màu tím chàm đậm.",
-    "Ánh sáng ấm & bóng tím: Nguồn sáng chính từ đèn vàng ấm (5500K-3000K), bóng đổ sâu màu tím chàm đậm đặc trưng Ricks Clips."
+    "Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Trọng Lực Đảo Ngược Đúng 10 Giây?",
-      "hook": "Mọi thứ trong phòng đột nhiên rơi thẳng lên trần nhà!",
-      "twist": "Khi trọng lực quay lại, bạn kẹt trên trần và nhận ra sàn nhà mới là nơi an toàn.",
-      "suggestedSetting": "Căn phòng khách bừa bộn với đồ đạc bay lơ lửng"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Sẽ Ra Sao Nếu Bóng Của Bạn Bắt Đầu Đi Chậm Hơn 5 Giây?",
-      "hook": "Bạn bước đi nhưng cái bóng vẫn đứng yên tại chỗ nhìn bạn cười!",
-      "twist": "Đến khi bạn dừng lại, cái bóng mới thực hiện cú nhảy mà bạn vừa làm 5 giây trước.",
-      "suggestedSetting": "Con hẻm nhỏ hắt bóng đèn vàng vào ban đêm"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Lớp 'Khói Đóng Băng' Chịu Được Nhiệt 1000 Độ C",
-      "hook": "Thứ vật liệu nhẹ hơn không khí nhưng chặn được ngọn lửa cực đại!",
-      "twist": "Nó mỏng đến mức bạn tưởng không có gì, nhưng bảo vệ hoàn hảo bông hoa bên dưới.",
-      "suggestedSetting": "Phòng thí nghiệm tối với ngọn lửa khổng lồ và một khối aerogel nhỏ"
-    },
-    {
-      "genre": "history_weird",
-      "title": "Loại 'Sâu Cát' Robot Thám Hiểm Lòng Đất Bạn Chưa Từng Biết",
-      "hook": "Con robot hình con sâu chui lủi qua những lớp đá cứng như bơ!",
-      "twist": "Nó không khoan đục, nó tan chảy đất đá bằng nhiệt độ cao để tạo đường hầm bí mật.",
-      "suggestedSetting": "Lòng đất sâu thẳm với lớp đất đá cắt lát 3D sinh động"
+      "title": "Sẽ Ra Sao Nếu Bạn Uống Phải 'Khói Đóng Băng' Chịu Nhiệt 1.00",
+      "hook": "Cốc nước hóa đá lập tức biến bạn thành lò luyện thép!",
+      "twist": "Bên trong cơ thể không hề cháy rụi, mà hóa đá vĩnh viễn không thể nhúc nhích.",
+      "suggestedSetting": "Quầy bar tối tăm với ánh đèn neon xanh đỏ"
     },
     {
       "genre": "clever_trick",
-      "title": "Mánh Khóe Của Tên Trộm Giao Nộp Tang Vật Cho Cảnh Sát",
-      "hook": "Hắn tự đem chiếc két sắt bị cắp đến đồn công an khai báo!",
-      "twist": "Hắn không mang đi trộm, hắn chỉ đổi chỗ để che giấu một bí mật lớn hơn trong két.",
-      "suggestedSetting": "Phòng trực ban cảnh sát với chiếc két sắt lớn bằng kim loại sáng bóng"
+      "title": "Tên Trộm Đột Nhập Két Sắt Khổng Lộ 25 Tỷ Bằng Một Chiếc Thìa",
+      "hook": "Gã chỉ gõ nhẹ ba cái vào bản lề thép của chiếc két!",
+      "twist": "Cánh cửa 25 tấn không mở ra, mà chủ nhà tự chui vào trong trốn.",
+      "suggestedSetting": "Căn phòng ngập ánh vàng kim của kho báu ngầm"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Robot Sâu Cát Đào Xuyên Lòng Đất Phát Hiện Gì Dưới 5.000 Mét",
+      "hook": "Mũi khoan robot vừa chạm lớp móng nhà bạn thì vỡ nát!",
+      "twist": "Thứ bên dưới không phải magma, mà là một thành phố ngược chiều đang ngủ.",
+      "suggestedSetting": "Lớp đất cắt lớp 3D sáng rực ánh đèn dò tìm"
     },
     {
       "genre": "scifi",
-      "title": "Chuyện Gì Xảy Ra Khi Mọi Âm Thanh Đột Ngột Bị Đóng Băng?",
-      "hook": "Tiếng hét của bạn biến thành những khối băng rơi lộp độp xuống sàn!",
-      "twist": "Bạn nhặt một khối băng lời nói lên và vô tình phát lại câu nói cũ của người lạ.",
-      "suggestedSetting": "Phòng thu âm trống trải với các khối băng âm thanh nhiều màu sắc"
+      "title": "Cuộc Đua Chế Tạo Máy Tính Lượng Tử Gây Nổ Toàn Bộ Thành Phố",
+      "hook": "Màn hình máy tính vừa hiện kết quả thì không gian vỡ vụn!",
+      "twist": "Thế giới chúng ta đang ở chỉ là một file excel chưa được lưu.",
+      "suggestedSetting": "Phòng thí nghiệm ngập tràn các bo mạch điện tử phát sáng"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
+      "hook": "Cú đâm nhẹ biến chiếc siêu xe thành đống giấy vụn!",
+      "twist": "Người lái không hề hấn gì vì chiếc xe bỗng tan biến thành bóng nước.",
+      "suggestedSetting": "Phòng thử nghiệm va chạm ô tô hiện đại tối tân"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Hiện Tượng Kỳ Lạ: Đồng Hồ Đột Ngột Quay Ngược 1 Tiếng Vào Đê",
+      "hook": "Bạn vừa chúc mừng năm mới xong thì tuổi thanh xuân biến mất!",
+      "twist": "Mọi người phải sống lại đúng khoảnh khắc tồi tệ nhất năm cũ.",
+      "suggestedSetting": "Phòng khách rực rỡ hoa đào mùa xuân ngập tràn ánh đèn"
     }
   ],
   "evolvedLocations": [

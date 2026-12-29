@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-29T09:46:44.460Z",
-  "sourceProvider": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-29T11:43:00.088Z",
+  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 7,
+    "vnTrends": 6,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -43,15 +43,15 @@
     {
       "channel": "Ricks Clips",
       "title": "The Emperor's Biggest Fear",
-      "views": 7900000,
-      "viewsText": "7,9 triệu lượt xem",
+      "views": 8500000,
+      "viewsText": "8,5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "Why He Cheered For Every Graduate ☺️",
-      "views": 4100000,
-      "viewsText": "4,1 triệu lượt xem",
+      "views": 4600000,
+      "viewsText": "4,6 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
@@ -98,17 +98,17 @@
     },
     {
       "channel": "Zack D. Films",
+      "title": "Why Bug Zappers Could Make You Sick 😨",
+      "views": 2500000,
+      "viewsText": "2,5 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "How This Hidden Magnetic Lock Works 🤨",
       "views": 2400000,
       "viewsText": "2,4 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "Why Bug Zappers Could Make You Sick 😨",
-      "views": 2400000,
-      "viewsText": "2,4 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
@@ -122,13 +122,13 @@
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "6,3 triệu lượt xem",
+      "meta": "6,4 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "99K lượt xem",
+      "meta": "103K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -146,7 +146,7 @@
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,4 triệu lượt xem",
+      "meta": "1,5 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -175,15 +175,15 @@
     },
     {
       "source": "sci_vn",
-      "title": "Cuộc đua chế tạo máy tính lượng tử hữu dụng",
-      "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
       "title": "Đừng cắt cúp lời cố GS.TS Võ Tòng Xuân",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Cuộc đua chế tạo máy tính lượng tử hữu dụng",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
@@ -205,26 +205,26 @@
     },
     {
       "source": "trends_vn",
-      "title": "dự báo thời tiết tphcm",
+      "title": "thứ hạng của melbourne victory gặp wellington phoenix fc",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "đà nẵng",
       "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "song hye-kyo",
+      "title": "michael carrick",
       "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "quang lê",
-      "meta": "1000+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "trần tiến",
-      "meta": "200+ lượt tìm",
+      "title": "giá vàng sjc",
+      "meta": "2000+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -289,63 +289,63 @@
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Trọng Lực Đảo Ngược Đúng 10 Giây?",
-      "hook": "Mọi thứ trong phòng đột nhiên rơi thẳng lên trần nhà!",
-      "twist": "Khi trọng lực quay lại, bạn kẹt trên trần và nhận ra sàn nhà mới là nơi an toàn.",
-      "suggestedSetting": "Căn phòng khách bừa bộn với đồ đạc bay lơ lửng",
-      "inspirationSource": "Zack D. Films - What If Every Dead Person Came Back?",
-      "score": 95,
-      "reason": "Khai thác giả tưởng vật lý cực đoan, hình ảnh 3D đồ đạc rơi ngược tạo thị giác cực mạnh."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Sẽ Ra Sao Nếu Bóng Của Bạn Bắt Đầu Đi Chậm Hơn 5 Giây?",
-      "hook": "Bạn bước đi nhưng cái bóng vẫn đứng yên tại chỗ nhìn bạn cười!",
-      "twist": "Đến khi bạn dừng lại, cái bóng mới thực hiện cú nhảy mà bạn vừa làm 5 giây trước.",
-      "suggestedSetting": "Con hẻm nhỏ hắt bóng đèn vàng vào ban đêm",
-      "inspirationSource": "Ricks Clips - The Instinct That Makes You Crash",
-      "score": 94,
-      "reason": "Yếu tố giật gân tâm lý kết hợp chuyển động hình bóng 3D kỳ lạ dễ gây ám ảnh."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Lớp 'Khói Đóng Băng' Chịu Được Nhiệt 1000 Độ C",
-      "hook": "Thứ vật liệu nhẹ hơn không khí nhưng chặn được ngọn lửa cực đại!",
-      "twist": "Nó mỏng đến mức bạn tưởng không có gì, nhưng bảo vệ hoàn hảo bông hoa bên dưới.",
-      "suggestedSetting": "Phòng thí nghiệm tối với ngọn lửa khổng lồ và một khối aerogel nhỏ",
-      "inspirationSource": "sci_vn - 'Khói đóng băng' chịu nhiệt 1.000 độ C",
-      "score": 93,
-      "reason": "Kết hợp tin khoa học nóng hổi với hình ảnh tương phản nhiệt độ cao kỳ thú."
-    },
-    {
-      "genre": "history_weird",
-      "title": "Loại 'Sâu Cát' Robot Thám Hiểm Lòng Đất Bạn Chưa Từng Biết",
-      "hook": "Con robot hình con sâu chui lủi qua những lớp đá cứng như bơ!",
-      "twist": "Nó không khoan đục, nó tan chảy đất đá bằng nhiệt độ cao để tạo đường hầm bí mật.",
-      "suggestedSetting": "Lòng đất sâu thẳm với lớp đất đá cắt lát 3D sinh động",
-      "inspirationSource": "sci_vn - Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
-      "score": 92,
-      "reason": "Mô phỏng công nghệ tương lai kết hợp thế giới ngầm tò mò, hợp gu khán giả thích khám phá."
+      "title": "Sẽ Ra Sao Nếu Bạn Uống Phải 'Khói Đóng Băng' Chịu Nhiệt 1.00",
+      "hook": "Cốc nước hóa đá lập tức biến bạn thành lò luyện thép!",
+      "twist": "Bên trong cơ thể không hề cháy rụi, mà hóa đá vĩnh viễn không thể nhúc nhích.",
+      "suggestedSetting": "Quầy bar tối tăm với ánh đèn neon xanh đỏ",
+      "inspirationSource": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "score": 96,
+      "reason": "Kết hợp vật liệu khoa học cực lạ với hiệu ứng biến đổi cơ thể gây sốc trực giác."
     },
     {
       "genre": "clever_trick",
-      "title": "Mánh Khóe Của Tên Trộm Giao Nộp Tang Vật Cho Cảnh Sát",
-      "hook": "Hắn tự đem chiếc két sắt bị cắp đến đồn công an khai báo!",
-      "twist": "Hắn không mang đi trộm, hắn chỉ đổi chỗ để che giấu một bí mật lớn hơn trong két.",
-      "suggestedSetting": "Phòng trực ban cảnh sát với chiếc két sắt lớn bằng kim loại sáng bóng",
-      "inspirationSource": "Zack D. Films - The Thief Who Reported A Theft",
-      "score": 91,
-      "reason": "Tâm lý tội phạm ngược đời kết hợp cú lật cốt truyện thông minh kích thích người xem xem đến cuối."
+      "title": "Tên Trộm Đột Nhập Két Sắt Khổng Lộ 25 Tỷ Bằng Một Chiếc Thìa",
+      "hook": "Gã chỉ gõ nhẹ ba cái vào bản lề thép của chiếc két!",
+      "twist": "Cánh cửa 25 tấn không mở ra, mà chủ nhà tự chui vào trong trốn.",
+      "suggestedSetting": "Căn phòng ngập ánh vàng kim của kho báu ngầm",
+      "inspirationSource": "Tuấn Thần đèn được vợ nộp 25 tỉ đồng khắc phục hậu quả",
+      "score": 95,
+      "reason": "Khai thác yếu tố con số lớn và mẹo vật lý bất ngờ để tạo cú lật tâm lý thú vị."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Robot Sâu Cát Đào Xuyên Lòng Đất Phát Hiện Gì Dưới 5.000 Mét",
+      "hook": "Mũi khoan robot vừa chạm lớp móng nhà bạn thì vỡ nát!",
+      "twist": "Thứ bên dưới không phải magma, mà là một thành phố ngược chiều đang ngủ.",
+      "suggestedSetting": "Lớp đất cắt lớp 3D sáng rực ánh đèn dò tìm",
+      "inspirationSource": "Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
+      "score": 94,
+      "reason": "Mô típ thám hiểm lòng đất kết hợp góc nhìn cắt lớp trực diện rất hợp phong cách Zack D. Films."
     },
     {
       "genre": "scifi",
-      "title": "Chuyện Gì Xảy Ra Khi Mọi Âm Thanh Đột Ngột Bị Đóng Băng?",
-      "hook": "Tiếng hét của bạn biến thành những khối băng rơi lộp độp xuống sàn!",
-      "twist": "Bạn nhặt một khối băng lời nói lên và vô tình phát lại câu nói cũ của người lạ.",
-      "suggestedSetting": "Phòng thu âm trống trải với các khối băng âm thanh nhiều màu sắc",
-      "inspirationSource": "Ricks Clips - How Mine Salting Worked",
-      "score": 90,
-      "reason": "Biến khái niệm trừu tượng (âm thanh) thành vật thể 3D hữu hình cực kỳ sáng tạo và trực quan."
+      "title": "Cuộc Đua Chế Tạo Máy Tính Lượng Tử Gây Nổ Toàn Bộ Thành Phố",
+      "hook": "Màn hình máy tính vừa hiện kết quả thì không gian vỡ vụn!",
+      "twist": "Thế giới chúng ta đang ở chỉ là một file excel chưa được lưu.",
+      "suggestedSetting": "Phòng thí nghiệm ngập tràn các bo mạch điện tử phát sáng",
+      "inspirationSource": "Cuộc đua chế tạo máy tính lượng tử hữu dụng",
+      "score": 93,
+      "reason": "Ý tưởng khoa học viễn tưởng quy mô lớn đánh trúng tâm lý thích khám phá vũ trụ giả lập."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
+      "hook": "Cú đâm nhẹ biến chiếc siêu xe thành đống giấy vụn!",
+      "twist": "Người lái không hề hấn gì vì chiếc xe bỗng tan biến thành bóng nước.",
+      "suggestedSetting": "Phòng thử nghiệm va chạm ô tô hiện đại tối tân",
+      "inspirationSource": "Ba mẫu xe châu Á nhận 0 sao trong thử nghiệm an toàn",
+      "score": 92,
+      "reason": "Bắt trend thử nghiệm an toàn xe hơi nhưng bẻ lái sang kết quả siêu thực, hài hước."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Hiện Tượng Kỳ Lạ: Đồng Hồ Đột Ngột Quay Ngược 1 Tiếng Vào Đê",
+      "hook": "Bạn vừa chúc mừng năm mới xong thì tuổi thanh xuân biến mất!",
+      "twist": "Mọi người phải sống lại đúng khoảnh khắc tồi tệ nhất năm cũ.",
+      "suggestedSetting": "Phòng khách rực rỡ hoa đào mùa xuân ngập tràn ánh đèn",
+      "inspirationSource": "Hiện tượng xuất hiện đúng mùng 1 Tết 2027",
+      "score": 91,
+      "reason": "Khai thác chủ đề thời gian và mốc thời gian tương lai gần tạo cảm giác tò mò nổi da gà."
     }
   ]
 }

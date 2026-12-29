@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-29T09:46:44.469Z",
+  "updatedAt": "2026-12-29T13:08:53.013Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,8 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN VISION-S1: SUBTITLE COLLISION: Yellow subtitles slightly overlap character feet and bottom scene elements.",
+    "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
     "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
     "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",
@@ -252,6 +254,20 @@
       "failedIds": [
         "asr.wer"
       ]
+    },
+    {
+      "version": "v43",
+      "date": "2026-12-29",
+      "slug": "ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts",
+      "lufs": -14,
+      "truePeak": -2.3,
+      "lra": 5.1,
+      "softFrames": 0,
+      "colorfulness": 50.2,
+      "flowMedian": 1.19,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ],
   "genrePerformance": {
@@ -326,5 +342,19 @@
     "rule_bent": 1.5,
     "horror": 1.35,
     "clever_trick": 1.4
-  }
+  },
+  "critiqueHistory": [
+    {
+      "date": "2026-12-29",
+      "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới #shorts",
+      "score": 63,
+      "grade": "C",
+      "weaknesses": [
+        "Câu mở đầu quá dài (22 từ — nguy cơ bị lướt qua ở giây 2)",
+        "Ít dùng danh xưng vai trò sinh động",
+        "Thiếu cú lật giữa video (re-hook quanh giây 14–20)",
+        "Đoạn kết thiếu cú ngoặt bất ngờ rõ nét"
+      ]
+    }
+  ]
 }
