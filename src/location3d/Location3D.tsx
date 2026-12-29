@@ -146,37 +146,37 @@ const patternTexture = (pattern: string, tile: number) =>
         g.fillRect(r() * S, r() * S, 6 + r() * 14, 1.2);
       }
     } else if (pattern === "bricks") {
-      const rows = 8, h = S / rows, w = S / 4;
+      // v55 Calm 2x larger muted terracotta courtyard pavers (low contrast, gentle warm-clay variation, soft recessed grout!)
+      const rows = 4, cols = 2, h = S / rows, w = S / cols;
+      g.fillStyle = "#f2ede7";
+      g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h;
-        for (let i = -1; i < 5; i++) {
+        for (let i = -1; i <= cols; i++) {
           const x = i * w + (j % 2 ? w / 2 : 0);
-          // Natural warm-to-weathered clay hue variation per brick
-          const tint = r();
-          if (tint < 0.33) g.fillStyle = `rgba(255,232,208,${(0.10 + r() * 0.14).toFixed(3)})`;
-          else if (tint < 0.66) g.fillStyle = `rgba(54,28,24,${(0.08 + r() * 0.18).toFixed(3)})`;
-          else g.fillStyle = `rgba(110,64,34,${(0.06 + r() * 0.14).toFixed(3)})`;
+          const v = (r() - 0.5) * 0.11;
+          g.fillStyle = v > 0 ? `rgba(255,242,226,${v.toFixed(3)})` : `rgba(68,44,36,${(-v).toFixed(3)})`;
           g.fillRect(x, y0, w, h);
-          // Crisp 3D top catch-light & underside shadow lip
-          g.fillStyle = "rgba(255,248,238,0.18)";
-          g.fillRect(x + 6, y0 + 7, w - 10, 4);
-          g.fillStyle = "rgba(26,16,20,0.22)";
-          g.fillRect(x + 6, y0 + h - 6, w - 10, 5);
-          // Weathered porous clay pitting & soot speckles
-          for (let d = 0; d < 10; d++) {
-            g.fillStyle = r() > 0.35 ? "rgba(38,24,20,0.13)" : "rgba(255,245,234,0.10)";
-            g.fillRect(x + 8 + r() * (w - 16), y0 + 8 + r() * (h - 16), 2.5 + r() * 5, 2 + r() * 3.5);
+          // Subtle soft bevel highlight & calm underside lip
+          g.fillStyle = "rgba(255,248,238,0.10)";
+          g.fillRect(x + 7, y0 + 7, w - 14, 5);
+          g.fillStyle = "rgba(42,26,28,0.10)";
+          g.fillRect(x + 7, y0 + h - 8, w - 14, 5);
+          // Light weathered clay speckles (subtle, never noisy)
+          for (let d = 0; d < 7; d++) {
+            g.fillStyle = r() > 0.45 ? "rgba(56,36,30,0.06)" : "rgba(255,246,236,0.06)";
+            g.fillRect(x + 12 + r() * (w - 24), y0 + 12 + r() * (h - 24), 4 + r() * 8, 3 + r() * 5);
           }
-          // Recessed sandy-gray mortar line
-          g.fillStyle = "rgba(218,210,198,0.52)";
-          g.fillRect(x + 1, y0, 4, h);
-          g.fillStyle = "rgba(30,22,26,0.44)";
-          g.fillRect(x, y0, 2, h);
+          // Soft muted clay-plum mortar joint
+          g.fillStyle = "rgba(90,62,56,0.34)";
+          g.fillRect(x, y0, 4, h);
+          g.fillStyle = "rgba(220,206,192,0.22)";
+          g.fillRect(x + 4, y0, 2, h);
         }
-        g.fillStyle = "rgba(216,208,196,0.50)";
-        g.fillRect(0, y0 + 2, S, 4);
-        g.fillStyle = "rgba(30,22,26,0.48)";
-        g.fillRect(0, y0, S, 2.5);
+        g.fillStyle = "rgba(90,62,56,0.36)";
+        g.fillRect(0, y0, S, 4.5);
+        g.fillStyle = "rgba(220,206,192,0.22)";
+        g.fillRect(0, y0 + 4.5, S, 2);
       }
     } else if (pattern === "tiles") {
       const n = 2, sz = S / n;
@@ -816,9 +816,19 @@ const patternBumpTexture = (pattern: string, tile: number) =>
         g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill();
         g.restore();
       }
-    } else if (pattern === "bricks" || pattern === "shingles") {
-      const rows = pattern === "bricks" ? 8 : 6, cols = pattern === "bricks" ? 4 : 6;
-      const h = S / rows, w = S / cols;
+    } else if (pattern === "bricks") {
+      const rows = 4, cols = 2, h = S / rows, w = S / cols;
+      g.fillStyle = "#6c6c6c"; g.fillRect(0, 0, S, S);
+      for (let j = 0; j < rows; j++) {
+        const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
+        for (let i = -1; i <= cols; i++) {
+          const v = 195 + Math.floor(r() * 34);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(i * w + off + 3, y0 + 3, w - 5, h - 5);
+        }
+      }
+    } else if (pattern === "shingles") {
+      const rows = 6, cols = 6, h = S / rows, w = S / cols;
       g.fillStyle = "#181818"; g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h, off = j % 2 ? w * 0.5 : 0;
@@ -1563,7 +1573,23 @@ const GltfBatch: React.FC<{ items: DrawnGltf[] }> = ({ items }) => {
 };
 
 // ---------------------------------------------------------------- flatten the JSON tree into meshes
-type Drawn = { geometry: THREE.BufferGeometry; material: THREE.Material; matrix: THREE.Matrix4; ink: boolean; cast: boolean; color: string; isGlass?: boolean };
+const ANIMAL_3D_RE = /(buffalo|cow|pig|chicken|rooster|duck|dog|cat|koi|horse|bird|rabbit|bear|fox|deer|fish)/i;
+const animalInkMaterial = once("animalInkMat55", () => new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: { c: { value: new THREE.Color("#241726") }, w: { value: 4.0 }, res: { value: new THREE.Vector2(1080, 1920) } },
+  vertexShader: `uniform float w; uniform vec2 res;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vec4 clip = projectionMatrix * mv;
+      vec3 nv = normalize(normalMatrix * normal);
+      vec2 dir = normalize((projectionMatrix * vec4(nv.xy, 0.0, 0.0)).xy + vec2(1e-5));
+      clip.xy += dir * (w * clamp(16.0 / max(-mv.z, 1.0), 0.55, 1.15)) * 2.0 / res * clip.w;
+      gl_Position = clip;
+    }`,
+  fragmentShader: "uniform vec3 c; void main(){ gl_FragColor = vec4(c, 1.0);\n#include <colorspace_fragment>\n}",
+}));
+
+type Drawn = { geometry: THREE.BufferGeometry; material: THREE.Material; matrix: THREE.Matrix4; ink: boolean; forceHullInk?: boolean; cast: boolean; color: string; isGlass?: boolean };
 
 const flatten = (
   parts: Part[],
@@ -1575,6 +1601,7 @@ const flatten = (
   gltfs: DrawnGltf[],
   land = false,
   time = 0,
+  forceAnimalInk = false,
 ) => {
   for (const p of parts) {
     const count = p.repeat?.count ?? 1;
@@ -1582,7 +1609,8 @@ const flatten = (
       const m = parent.clone().multiply(partMatrix(p, i, time));
       if (p.use) {
         const obj = objects[p.use];
-        if (obj) flatten(obj.parts, objects, m, p.color && p.color !== "main" ? p.color : obj.main, true, out, gltfs, false, time);
+        const isAnimal = forceAnimalInk || ANIMAL_3D_RE.test(p.use);
+        if (obj) flatten(obj.parts, objects, m, p.color && p.color !== "main" ? p.color : obj.main, true, out, gltfs, false, time, isAnimal);
         continue;
       }
       if (p.gltf) {
@@ -1598,6 +1626,7 @@ const flatten = (
         matrix: m,
         color,
         ink: p.ink ?? (inObject && !p.glow && !thin && p.opacity === undefined),
+        forceHullInk: forceAnimalInk && !p.glow && !thin && p.opacity === undefined,
         cast: p.shadow && !p.glow && p.opacity === undefined,
         isGlass: p.opacity !== undefined,
       });
@@ -1605,7 +1634,7 @@ const flatten = (
   }
 };
 
-const Mesh: React.FC<{ d: Drawn; hullInk: boolean }> = ({ d, hullInk }) => (
+const Mesh: React.FC<{ d: Drawn; hullInk: boolean; allowAnimalInk?: boolean }> = ({ d, hullInk, allowAnimalInk = true }) => (
   <>
     <mesh
       geometry={d.geometry}
@@ -1615,7 +1644,14 @@ const Mesh: React.FC<{ d: Drawn; hullInk: boolean }> = ({ d, hullInk }) => (
       castShadow={d.cast}
       receiveShadow={d.material.type === "MeshLambertMaterial" || d.material.type === "MeshPhongMaterial"}
     />
-    {hullInk && d.ink && <mesh geometry={inkGeometryOf(d.geometry)} material={inkMaterial} matrix={d.matrix} matrixAutoUpdate={false} />}
+    {d.ink && (hullInk || (allowAnimalInk && d.forceHullInk)) && (
+      <mesh
+        geometry={inkGeometryOf(d.geometry)}
+        material={d.forceHullInk ? animalInkMaterial : inkMaterial}
+        matrix={d.matrix}
+        matrixAutoUpdate={false}
+      />
+    )}
   </>
 );
 
@@ -1725,9 +1761,9 @@ const SkyDome: React.FC<{
             float h = clamp(n.y, -0.2, 1.0);
             float az = atan(n.x, n.z);
 
-            // Rich multi-stop Rayleigh/Mie atmospheric sky gradient
-            vec3 k = mix(c, b, smoothstep(-0.02, 0.24, h));
-            k = mix(k, a, smoothstep(0.18, 0.72, h));
+            // v55 Portrait-tuned Rayleigh/Mie sky gradient (shows warm #FFD9A0 horizon -> #7FA9D6 upper sky clearly in 9:16 FOV!)
+            vec3 k = mix(c, b, smoothstep(-0.02, 0.16, h));
+            k = mix(k, a, smoothstep(0.12, 0.46, h));
             float horBand = exp(-max(h, 0.0) * 11.5);
             k += mix(sunCol * 0.14, vec3(0.08, 0.11, 0.24), isNight) * horBand;
 
@@ -2564,10 +2600,10 @@ export const Location3D: React.FC<{
       {!dark && !near && <Atmosphere3D stage={location.stage} seed={locSeed} lightName={activeLight} indoor={indoor} time={time} />}
       {terrain && !near && <mesh geometry={terrainGeometry(terrain)} material={terrainMaterial(marksFor(terrain.colors[Math.floor(terrain.colors.length / 2)]))} receiveShadow />}
       {drawn.map((d, i) => (
-        <Mesh key={i} d={d} hullInk={hullInk} />
+        <Mesh key={i} d={d} hullInk={hullInk} allowAnimalInk={!dark && qa !== "matte"} />
       ))}
       {extraDrawn.map((d, i) => (
-        <Mesh key={`x${i}`} d={d} hullInk={hullInk} />
+        <Mesh key={`x${i}`} d={d} hullInk={hullInk} allowAnimalInk={!dark && qa !== "matte"} />
       ))}
       {(gltfs.length > 0 || extraGltfs.length > 0) && <GltfBatch items={[...gltfs, ...extraGltfs]} />}
       {!near && scatter.map((s, i) => <Scattered key={i} s={s} objects={objects} terrain={terrain} id={`${name}${i}`} />)}

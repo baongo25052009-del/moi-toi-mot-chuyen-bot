@@ -477,72 +477,36 @@ export const Scene3D: React.FC<{
     ? { x: thoughtTarget.screen.x, y: thoughtTarget.screen.y - (345 - (thoughtTarget.state.seated ? (thoughtTarget.state.seatedDrop ?? 52) : 0)) * scaleOf(thoughtTarget) }
     : head;
 
-  // ------------------------------------------------ v24 Cinema Optics (Auto Close-Up Optical DoF + Rack Focus + Motion Blur)
+  // ------------------------------------------------ v55 Sharp-Frame Cinema Optics (0-DOF everywhere so every face & background stays razor-sharp!)
   const cinemaOpts = (() => {
-    // v29: keep inked 3D architecture tack-sharp by default (no blurry close-up backgrounds unless explicitly requested)
-    const dofMode = shot.dof ?? "off";
-    const beatRack = [...shot.beatsResolved].reverse().find((b) => b.rackFocus && frame >= b.frame);
     const mbAmt = shot.motionBlur ?? 0;
-    if (dofMode === "off" && !beatRack && mbAmt <= 0) return undefined;
+    if (mbAmt <= 0) return undefined;
 
-    // 1) Optical Depth-of-Field & Rack Focus plane
     const heroDepth = lead ? lead.screen.depth : 6.0;
-    let dofStrength = dofMode === "subtle" ? 0.0042 : dofMode === "off" ? 0 : 0.0090;
-    let focusDepth = heroDepth;
-    if (dofMode === "rackIn") {
-      const q = easeOut(clamp(frame / 20));
-      focusDepth = q < 0.2 ? 0.05 : lerp(heroDepth * 2.6, heroDepth, q);
-      dofStrength = lerp(0.013, 0.0065, q);
-    } else if (dofMode === "rackOut") {
-      const rem = shot.duration - frame;
-      const q = easeOut(clamp(1 - rem / 22));
-      focusDepth = q > 0.55 ? 0.05 : lerp(heroDepth, heroDepth * 0.25, q);
-      dofStrength = lerp(0.0055, 0.014, q);
-    }
-    if (beatRack) {
-      const age = clamp((frame - beatRack.frame) / 14);
-      if (beatRack.rackFocus === "in") {
-        dofStrength = lerp(0.013, 0.0065, easeOut(age));
-        focusDepth = age < 0.2 ? 0.05 : heroDepth;
-      } else if (beatRack.rackFocus === "out") {
-        dofStrength = lerp(0.005, 0.014, easeOut(age));
-        focusDepth = age > 0.4 ? 0.05 : heroDepth;
-      } else {
-        // "snap": crisp pulse defocus then snap sharp onto hero
-        const pulse = Math.sin(age * Math.PI);
-        dofStrength = 0.006 + pulse * 0.010;
-        focusDepth = pulse > 0.65 ? 0.05 : heroDepth;
-      }
-    }
-
-    // Screen UV capsule around focus hero so character billboard stays tack-sharp
     const fcX = clamp(focus.x / cw, 0.05, 0.95);
     const fcY = clamp(1 - focus.y / ch, 0.05, 0.95);
     const rx = clamp((135 * charScale) / cw, 0.10, 0.34);
     const ry = clamp((230 * charScale) / ch, 0.14, 0.42);
 
-    // 2) GPU Directional Motion Blur along real frame-to-frame camera velocity
+    // GPU Directional Motion Blur along real frame-to-frame camera velocity (when explicitly requested)
     let blurVec: [number, number] = [0, 0];
-    if (mbAmt > 0) {
-      const prevView = shotView(shot, plan, Math.max(0, frame - 1), nb, na);
-      const prevProj = projector(prevView, cw, ch);
-      const targetW = lead ? worldOf(axes, lead.state.x / W, lead.state.a.z, 1.0) : view.look;
-      const pNow = project(targetW);
-      const pPrev = prevProj(targetW);
-      const dx = clamp(((pNow.x - pPrev.x) / cw) * 1.8 * mbAmt, -0.025, 0.025);
-      const dy = clamp(-((pNow.y - pPrev.y) / ch) * 1.8 * mbAmt, -0.025, 0.025);
-      // Add subtle horizontal streak if velocity is tiny but explicit motionBlur requested during fast moves
-      const mag = Math.hypot(dx, dy);
-      if (mag < 0.002 && (shot.camera === "crashZoom" || shot.camera === "flyThrough" || shot.camera === "arcLeft" || shot.camera === "arcRight" || shot.camera === "panLeft" || shot.camera === "panRight")) {
-        blurVec = [0.009 * mbAmt, 0];
-      } else {
-        blurVec = [dx, dy];
-      }
+    const prevView = shotView(shot, plan, Math.max(0, frame - 1), nb, na);
+    const prevProj = projector(prevView, cw, ch);
+    const targetW = lead ? worldOf(axes, lead.state.x / W, lead.state.a.z, 1.0) : view.look;
+    const pNow = project(targetW);
+    const pPrev = prevProj(targetW);
+    const dx = clamp(((pNow.x - pPrev.x) / cw) * 1.8 * mbAmt, -0.025, 0.025);
+    const dy = clamp(-((pNow.y - pPrev.y) / ch) * 1.8 * mbAmt, -0.025, 0.025);
+    const mag = Math.hypot(dx, dy);
+    if (mag < 0.002 && (shot.camera === "crashZoom" || shot.camera === "flyThrough" || shot.camera === "arcLeft" || shot.camera === "arcRight" || shot.camera === "panLeft" || shot.camera === "panRight")) {
+      blurVec = [0.009 * mbAmt, 0];
+    } else {
+      blurVec = [dx, dy];
     }
 
     return {
-      dofStrength,
-      focusDepth,
+      dofStrength: 0,
+      focusDepth: heroDepth,
       focusRange: Math.max(1.4, heroDepth * 0.22),
       focusCenter: [fcX, fcY] as [number, number],
       focusRadius: [rx, ry] as [number, number],
@@ -628,6 +592,15 @@ export const Scene3D: React.FC<{
           </AbsoluteFill>
         )}
         {shot.tint && !mask && <AbsoluteFill style={{ backgroundColor: shot.tint, opacity: 0.22, mixBlendMode: "soft-light" }} />}
+        {!mask && !isNight && (
+          <AbsoluteFill
+            style={{
+              pointerEvents: "none",
+              background:
+                "linear-gradient(180deg, rgba(24,18,34,0.06) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 64%, rgba(36,20,30,0.22) 100%)",
+            }}
+          />
+        )}
         {!lightsOnly && !matte && (() => {
           const CALM_POSES = new Set(["stand", "think", "talk", "read", "inspect", "point", "pointBook", "pointUp", "pointDown", "nod", "shakeHead", "smile", "shrug", "sit", "type", "phoneLook", "laugh", "laughBelly"]);
           const ACTION_FX = new Set(["explosion", "lightning", "shake", "rage", "cracks", "shockwave"]);

@@ -58,8 +58,8 @@ export const worldOf = ({ stage, right, back }: Axes, x: number, z: number, y = 
 // ---------------------------------------------------------------- framing
 export const LADDER = ["vast", "wide", "full", "medium", "close", "extreme"] as const;
 export type Framing = (typeof LADDER)[number];
-/** Stickman height as a share of the frame height. "vast" is the bean small inside a big world. v51: bring wide/full/medium closer per 02_PHAN_CANH.md so floor never eats half the frame. */
-export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.29, full: 0.42, medium: 0.54, close: 0.68, extreme: 0.8 };
+/** Stickman height as a share of the frame height. "vast" is the bean small inside a big world. v55: medium=0.55 (55-65% target) for bold portrait framing while preserving dutch/ots camera clearances. */
+export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.29, full: 0.42, medium: 0.55, close: 0.68, extreme: 0.8 };
 const AIM: Record<Framing, number> = { vast: 0.5, wide: 0.5, full: 0.54, medium: 0.64, close: 0.84, extreme: 0.87 }; // which part of the body the camera frames
 
 /** Share of the frame one bean covers when it stands `size` tall (0.44 = its drawn area over its height squared, for a 9:16 frame). */

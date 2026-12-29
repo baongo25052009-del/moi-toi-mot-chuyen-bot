@@ -14,12 +14,13 @@ export type LightPreset = {
 };
 export const LIGHTS: Record<"day" | "golden", LightPreset> = {
   day: {
-    az: 75, el: 48,
-    lit: [1.58, 1.5, 1.33], shade: [0.3, 0.29, 0.36], lift: [0.05, 0.06, 0.11], lambert: 0.35, sideK: 0.84, term: 0.2,
-    charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
-    blob: [0.62, 0.58, 0.58], actorShadow: false,
-    top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 300, sunDisc: "#000000",
-    sunCol: "#fff3e0", sunI: 2.8, sky: "#dcecff", ground: "#b49a78", hemiI: 0.55,
+    // Warm raking front-3/4 late-afternoon harvest sun (nắng xiên ấm chiếu vào ruộng lúa & mặt trước, bóng ngả tím chéo lên sân!)
+    az: 122, el: 28,
+    lit: [1.34, 1.22, 1.04], shade: [0.44, 0.36, 0.58], lift: [0.05, 0.03, 0.10], lambert: 0.12, sideK: 0.88, term: 0.06,
+    charTint: [1.0, 0.94, 0.88], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.18, sideTint: [0.90, 0.86, 0.96],
+    blob: [0.56, 0.46, 0.72], actorShadow: false,
+    top: "#7fa9d6", hor: "#ffd9a0", skyCurve: [0.0, 0.45, 0.75], fog: "#f3d8b4", fogNear: 34, fogFar: 165, sunDisc: "#ffe6b8",
+    sunCol: "#ffdfa8", sunI: 2.8, sky: "#f3dec4", ground: "#8f6f76", hemiI: 0.52,
     bias: -0.00025, normalBias: 0.015,
   },
   golden: {
@@ -44,12 +45,12 @@ export type WorldLook = {
 };
 export const LOOK: Record<"day" | "golden", WorldLook> = {
   day: {
-    // depth.md 2.2: horizon #9fb6e6 just above the skyline, upper sky #5e93d9 at ~20 deg (grade: frame top #5997e2)
-    sky: { c: ["#b8d0ec", "#9cbfea", "#6a9fe0", "#4f8cdb", "#3373cc"], e: [0, 3, 8, 16, 40] },
-    water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
-    cloud: { lit: "#fbf8f1", mid: "#e1e5f3", shade: "#c3cbe9" },
-    bounce: [0, 0, 0],
-    sat: 1.08,
+    // Late-afternoon harvest sky tuned for 9:16 portrait FOV (18-21° top elevation): #FFD9A0 horizon smoothly to #7FA9D6 sky!
+    sky: { c: ["#ffd9a0", "#f6d7ac", "#c8d6e4", "#9bbce0", "#7fa9d6"], e: [0, 3.5, 8.5, 14, 21] },
+    water: { near: "#2e9ea6", mid: "#247e94", far: "#3e7d99", crest: "#a5e1e4", trough: "#1c5e74", glint: "#fff0cf", shade: [0.46, 0.44, 0.68] },
+    cloud: { lit: "#fff5e2", mid: "#f0ddc2", shade: "#cfc0d4" },
+    bounce: [0.03, 0.015, 0.0],
+    sat: 0.92,
   },
   golden: {
     // sunset, not dusk: #ffd08a horizon, peach/orange through ~10 deg, warm rose at 20, muted warm mauve only near the top

@@ -12,7 +12,7 @@ TU_GHEP = [
     'công trình', 'thấu kính', 'nhỏ xíu', 'bí ẩn', 'mặt trăng', 'trái đất', 'người ngoài hành tinh', 'hành tinh', 'tự hành',
     'thỏ ngọc', 'khải hoàn môn', 'dân mạng', 'giả thuyết', 'điều khiển', 'cà rốt', 'quang học', 'kinh điển', 'căn cứ',
     # Cụm từ ghép tiếng Việt đời sống & làng quê (v55)
-    'ông chủ ruộng', 'sân gạch đỏ', 'gốc chuối xanh', 'bụi chuối xanh', 'đàn gà trống', 'hết đường chối', 'bơi tụ lại', 'cười tít mắt', 'mỉm cười hiền', 'con trâu già', 'chú trâu đồng',
+    'ông chủ ruộng', 'sân gạch đỏ', 'gốc chuối xanh', 'bụi chuối xanh', 'đàn gà trống', 'hết đường chối', 'bơi tụ lại', 'cười tít mắt', 'mỉm cười hiền', 'con trâu già', 'chú trâu đồng', 'chú heo hồng', 'ngã lăn kềnh',
     'mùa gặt', 'vàng ươm', 'ông chủ', 'keo kiệt', 'quỵt sạch', 'tiền công', 'cậu bé',
     'sân gạch', 'trâu bò', 'heo hồng', 'gà trống', 'ngoái cổ', 'hóng chuyện',
     'con trâu', 'trâu già', 'hết nắng', 'mỉm cười', 'ra hiệu', 'gốc chuối', 'đống rơm',

@@ -719,45 +719,51 @@ export const chainHD = () => ctex("chainHD", 256, 1024, (g) => {
 });
 
 
-/** Warm sunlit Vietnamese terracotta courtyard bricks (staggered bond, natural per-brick hue/value jitter, subtle mortar). */
+/** Calm muted warm terracotta-clay Vietnamese courtyard pavers (#B07A5A, larger tiles, low contrast, dusty mortar). */
 export const yardBrickHD = () => {
-  const t = ctex("yardBrickHD", 1024, 1024, (g, r) => {
-    g.fillStyle = "#6c483d";
+  const t = ctex("yardBrickHD_v2", 1024, 1024, (g, r) => {
+    g.fillStyle = "#8a614c";
     g.fillRect(0, 0, 1024, 1024);
-    const cols = 8, rows = 16;
+    const cols = 4, rows = 8; // 2x bigger, calmer rustic pavers!
     const bw = 1024 / cols, bh = 1024 / rows;
-    const basePalette = ["#b66c54", "#a95f4a", "#c2785c", "#9e5745", "#b97057"];
+    const basePalette = ["#b07a5a", "#aa7557", "#b58060", "#a67154", "#ae7859"];
     for (let row = 0; row < rows; row++) {
       const off = (row % 2) * (bw * 0.5);
       for (let col = -1; col <= cols; col++) {
-        const x = col * bw + off + 3;
-        const y = row * bh + 3;
-        const w = bw - 6, h = bh - 6;
-        const c = jit(r, basePalette[Math.floor(r() * basePalette.length) % basePalette.length], 0.09, 4, 0.12);
+        const x = col * bw + off + 4;
+        const y = row * bh + 4;
+        const w = bw - 8, h = bh - 8;
+        const c = jit(r, basePalette[Math.floor(r() * basePalette.length) % basePalette.length], 0.03, 2, 0.04);
         g.fillStyle = c;
         g.beginPath();
-        g.roundRect(x, y, w, h, 7);
+        g.roundRect(x, y, w, h, 8);
         g.fill();
-        g.fillStyle = "rgba(255,232,208,0.12)";
-        g.fillRect(x + 4, y + 3, w - 8, 7);
-        g.fillStyle = "rgba(45,22,18,0.14)";
-        g.fillRect(x + 4, y + h - 7, w - 8, 5);
+        // Gentle warm highlight along top lip + soft muted bottom bevel
+        g.fillStyle = "rgba(255,236,214,0.08)";
+        g.fillRect(x + 5, y + 3, w - 10, 6);
+        g.fillStyle = "rgba(62,38,34,0.10)";
+        g.fillRect(x + 5, y + h - 7, w - 10, 5);
       }
+    }
+    // Soft dusty weathering patina so tiles feel unified & never busy
+    for (let i = 0; i < 22; i++) {
+      const x = r() * 1024, y = r() * 1024, rad = 50 + r() * 110;
+      blotch(g, x, y, rad, 1.3, i % 2 ? "148,108,84" : "195,152,120", 0.07);
     }
   });
   return t;
 };
 
-/** Golden harvest straw texture for Vietnamese haystacks (cây rơm) and thatched eaves. */
+/** Golden harvest straw texture for Vietnamese haystacks (cây rơm) and thatched cottage roofs (mái rạ). */
 export const strawHD = () => ctex("strawHD", 512, 512, (g, r) => {
-  g.fillStyle = "#d9a93b";
+  g.fillStyle = "#cfa03b";
   g.fillRect(0, 0, 512, 512);
   g.lineCap = "round";
   for (let i = 0; i < 900; i++) {
     const x = r() * 512, y = r() * 512;
     const len = 26 + r() * 56;
     const ang = Math.PI * 0.5 + (r() - 0.5) * 0.22;
-    g.strokeStyle = ["#ecc352", "#c89428", "#e5b742", "#b88220", "#f2d26d"][Math.floor(r() * 5)];
+    g.strokeStyle = ["#e6be56", "#be8c2c", "#deb246", "#ad7c24", "#edd074"][Math.floor(r() * 5)];
     g.lineWidth = 2 + r() * 2.5;
     g.beginPath();
     g.moveTo(x, y);
@@ -766,24 +772,145 @@ export const strawHD = () => ctex("strawHD", 512, 512, (g, r) => {
   }
 });
 
-/** Bright sunlit turquoise Vietnamese village lotus pond water (no dark navy tint). */
-export const pondWaterHD = () => ctex("pondWaterHD", 512, 512, (g, r) => {
-  g.fillStyle = "#36b8c9";
+/** Rippling golden harvest rice paddy ground texture ("ruộng lúa chín vàng ươm"). */
+export const riceFieldHD = () => ctex("riceFieldHD", 512, 512, (g, r) => {
+  g.fillStyle = "#c89634";
   g.fillRect(0, 0, 512, 512);
-  // Gentle sunlit caustic bands
+  // Subtle warm harvest ripples
+  for (let i = 0; i < 36; i++) {
+    const x = r() * 512, y = r() * 512;
+    blotch(g, x, y, 42 + r() * 68, 2.2, i % 2 ? "236,194,86" : "168,118,36", 0.22);
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 1100; i++) {
+    const x = r() * 512, y = r() * 512, len = 18 + r() * 34;
+    const ang = -Math.PI * 0.5 + (r() - 0.5) * 0.32;
+    g.strokeStyle = ["#f3cf68", "#e5b848", "#d2a034", "#f8df88", "#b98626"][Math.floor(r() * 5)];
+    g.lineWidth = 2 + r() * 2.4;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    g.stroke();
+  }
+});
+
+/** Alpha-cutout 3D golden harvest rice-stalk wall strip ("ruộng lúa chín vàng ươm" — dense golden stalks + heavy drooping ears!). */
+export const riceWallHD = () => ctex("riceWallHD_v2", 512, 256, (g, r) => {
+  g.clearRect(0, 0, 512, 256);
+  // Warm golden harvest stalk backdrop across lower 72%
+  const bg = g.createLinearGradient(0, 256, 0, 54);
+  bg.addColorStop(0, "#b8821d");
+  bg.addColorStop(0.45, "#e0ae32");
+  bg.addColorStop(1, "#f4ca4d");
+  g.fillStyle = bg;
+  g.fillRect(0, 74, 512, 182);
+  // Crisp individual golden rice stalks & sunlit drooping grain heads
+  g.lineCap = "round";
+  for (let i = 0; i < 260; i++) {
+    const x = (i / 260) * 512 + (r() - 0.5) * 4;
+    const h = 152 + r() * 94;
+    const lean = (r() - 0.5) * 20;
+    const topY = 256 - h;
+    g.strokeStyle = ["#c99322", "#e4b338", "#d29d28", "#efc348"][Math.floor(r() * 4)];
+    g.lineWidth = 3 + r() * 2.2;
+    g.beginPath();
+    g.moveTo(x, 256);
+    g.quadraticCurveTo(x + lean * 0.4, 256 - h * 0.55, x + lean, topY);
+    g.stroke();
+    // Plump sunlit golden rice grain ear bending gracefully at top
+    const gx = x + lean, gy = topY;
+    const bend = (r() < 0.5 ? -1 : 1) * (10 + r() * 14);
+    g.strokeStyle = ["#fce07a", "#f5ce54", "#ffea94", "#e8bc42"][Math.floor(r() * 4)];
+    g.lineWidth = 5.5 + r() * 3.2;
+    g.beginPath();
+    g.moveTo(gx, gy + 4);
+    g.quadraticCurveTo(gx + bend * 0.6, gy - 7, gx + bend, gy + 11);
+    g.stroke();
+  }
+});
+
+/** Hand-painted tropical Vietnamese banana frond ("lá chuối") with graceful arch, side slits, midrib & plum-ink contour. */
+export const bananaLeafHD = () => ctex("bananaLeafHD", 512, 256, (g) => {
+  g.clearRect(0, 0, 512, 256);
+  // Sweeping graceful arched banana leaf blade from stem (x=14, y=148) to pointed tip (x=496, y=184)
+  const leafPath = () => {
+    g.beginPath();
+    g.moveTo(16, 148);
+    g.bezierCurveTo(115, 44, 330, 32, 496, 178);
+    g.bezierCurveTo(356, 206, 155, 224, 16, 156);
+    g.closePath();
+  };
+  // Plum-ink hand-drawn outline (#241726)
+  leafPath();
+  g.lineWidth = 11;
+  g.lineJoin = "round";
+  g.strokeStyle = "#241726";
+  g.stroke();
+  // Rich 2-tone sunlit deep tropical green fill
+  const lg = g.createLinearGradient(0, 40, 0, 220);
+  lg.addColorStop(0, "#5ea63e");
+  lg.addColorStop(0.48, "#478a31");
+  lg.addColorStop(1, "#2f6823");
+  leafPath();
+  g.fillStyle = lg;
+  g.fill();
+  // Subtle lateral parallel banana leaf veins
+  g.save();
+  leafPath();
+  g.clip();
+  g.strokeStyle = "rgba(182, 232, 118, 0.28)";
+  g.lineWidth = 2.5;
+  for (let x = 75; x < 455; x += 22) {
+    g.beginPath();
+    g.moveTo(x, 128);
+    g.lineTo(x + 28, 45);
+    g.moveTo(x, 134);
+    g.lineTo(x + 24, 215);
+    g.stroke();
+  }
+  g.restore();
+  // Crisp sunlit golden-green central midrib spine
+  g.strokeStyle = "#95cc58";
+  g.lineWidth = 7;
+  g.lineCap = "round";
+  g.beginPath();
+  g.moveTo(14, 152);
+  g.bezierCurveTo(155, 112, 335, 118, 488, 176);
+  g.stroke();
+  // Natural wind-slit notches cut into the blade (signature banana-leaf silhouette!)
+  g.globalCompositeOperation = "destination-out";
+  for (const [nx, ny, tx, ty] of [
+    [168, 60, 152, 118],
+    [295, 58, 282, 118],
+    [225, 212, 214, 150],
+    [365, 202, 355, 156],
+  ]) {
+    g.beginPath();
+    g.moveTo(nx - 6, ny);
+    g.lineTo(tx, ty);
+    g.lineTo(nx + 7, ny + 4);
+    g.closePath();
+    g.fill();
+  }
+  g.globalCompositeOperation = "source-over";
+});
+
+/** Warm sunlit turquoise Vietnamese village lotus pond water (ONLY used in pond scenes!). */
+export const pondWaterHD = () => ctex("pondWaterHD", 512, 512, (g, r) => {
+  g.fillStyle = "#36a9b6";
+  g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 48; i++) {
     const x = r() * 512, y = r() * 512;
     const rx = 26 + r() * 68, ry = 7 + r() * 14;
-    g.fillStyle = i % 3 === 0 ? "rgba(130,238,246,0.28)" : "rgba(32,148,166,0.24)";
+    g.fillStyle = i % 3 === 0 ? "rgba(182,238,236,0.26)" : "rgba(32,132,148,0.24)";
     g.beginPath();
     g.ellipse(x, y, rx, ry, 0, 0, TAU);
     g.fill();
   }
-  // Crisp horizontal cartoon water sparkles
   g.lineCap = "round";
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 54; i++) {
     const x = r() * 512, y = r() * 512, len = 14 + r() * 34;
-    g.strokeStyle = i % 4 === 0 ? "rgba(255,255,255,0.58)" : "rgba(175,248,255,0.38)";
+    g.strokeStyle = i % 4 === 0 ? "rgba(255,244,214,0.58)" : "rgba(188,242,245,0.34)";
     g.lineWidth = 2 + r() * 2.2;
     g.beginPath();
     g.moveTo(x, y);

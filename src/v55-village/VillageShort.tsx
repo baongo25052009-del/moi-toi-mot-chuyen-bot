@@ -42,7 +42,7 @@ const VillageInner: React.FC = () => {
 };
 
 export const VillageV55Short: React.FC = () => (
-  <AbsoluteFill style={{ background: "#b8d0ec" }}>
+  <AbsoluteFill style={{ background: "#ffd9a0" }}>
     <ThreeCanvas
       width={1080}
       height={1920}
@@ -52,5 +52,13 @@ export const VillageV55Short: React.FC = () => (
     >
       <VillageInner />
     </ThreeCanvas>
+    {/* Subtle warm-violet bottom floor darkening & soft 4-corner cinematic vignette (Req #2 & #3!) */}
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        background:
+          "linear-gradient(to bottom, rgba(38,24,42,0) 62%, rgba(40,24,38,0.30) 100%), radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 56%, rgba(36,22,42,0.26) 100%)",
+      }}
+    />
   </AbsoluteFill>
 );

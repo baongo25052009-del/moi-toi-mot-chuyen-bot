@@ -227,91 +227,91 @@ export function trip11State(f: number) {
   return { u, x, y, phase, dustT, pigX, pigZ, pigYaw, sandalPos, sandalVisible, sandalRotZ };
 }
 
-// Per-shot director camera curves (measured 9:16 portrait framing: medium ~48-58% height, CU ~65-75%, zero edge cropping, low shots sit ABOVE y=1340px!)
+// Per-shot director camera curves (measured 9:16 portrait framing: medium 55-65% height, CU 65-78%, zero edge cropping, low shots ABOVE y=1340px!)
 const CAMS: Record<number, Key[]> = {
-  // Shot 1 (0..142): short establishing wide (<=1.5s) gliding into clean 2-shot (~50% height, full breathing room both sides)
+  // Shot 1 (0..142): Pure single-person CU on ông chủ clutching money pouch (f=0..38, ZERO stray hat/rooster & hands cleanly ABOVE y=1340!), then smooth pullback to roomy 2-shot with full hat & hand margins! (Fixes C3, D1, D3)
   1: [
-    { f: 0, s: (f) => dolly([0.05, 2.05, 9.2], [0.05, 1.08, 1.8], pushK(f, 0, 0.002), { fov: 42 }) },
-    { f: 34, dur: 38, s: (f) => dolly([0.04, 1.32, 7.25], [0.04, 0.96, 1.8], pushK(f, 34, 0.0018), { fov: 40 }) },
+    { f: 0, s: (f) => dolly([0.46, 1.24, 4.42], [0.46, 1.00, 1.8], pushK(f, 0, 0.0014), { fov: 36 }) },
+    { f: 38, dur: 44, s: (f) => dolly([0.04, 1.18, 6.52], [0.04, 0.96, 1.8], pushK(f, 38, 0.0016), { fov: 38 }) },
   ],
-  // Shot 2 (142..279): clean group medium showing ALL 4 animal groups (cow, buffalo, pink pig, 2 roosters) turning heads!
+  // Shot 2 (142..279): closer group medium showing ALL 4 bold-outlined animal groups turning heads!
   2: [
-    { f: 142, s: (f) => dolly([-0.25, 1.62, 6.7], [0.0, 0.72, -0.45], pushK(f, 142, 0.0016), { fov: 43 }) },
-    { f: 185, dur: 44, s: (f) => dolly([0.15, 1.50, 6.15], [0.05, 0.68, -0.55], pushK(f, 185, 0.0018), { fov: 42 }) },
+    { f: 142, s: (f) => dolly([-0.22, 1.50, 5.95], [0.0, 0.72, -0.45], pushK(f, 142, 0.0016), { fov: 41 }) },
+    { f: 185, dur: 44, s: (f) => dolly([0.12, 1.40, 5.45], [0.04, 0.68, -0.55], pushK(f, 185, 0.0018), { fov: 40 }) },
   ],
-  // Shot 3a (279..348): CLOSE-UP on ông chủ arguing (~64% height, lowered glasses + angry eyes + bent elbow pointing inside frame!)
+  // Shot 3a (279..348): tight CLOSE-UP on glassless ông chủ arguing (~68% height, bent elbow inside frame!)
   3: [
-    { f: 279, s: (f) => dolly([0.62, 1.36, 5.45], [0.76, 1.22, 1.8], pushK(f, 279, 0.0026), { fov: 36, roll: -0.025 }) },
+    { f: 279, s: (f) => dolly([0.64, 1.34, 4.95], [0.76, 1.20, 1.8], pushK(f, 279, 0.0024), { fov: 36, roll: -0.025 }) },
   ],
-  // Shot 3b (348..414): Full medium on old water buffalo plodding slowly beside golden haystack!
+  // Shot 3b (348..414): Closer medium on bold-outlined water buffalo plodding slowly beside golden haystack & rice paddy!
   4: [
-    { f: 348, s: (f) => dolly([5.25, 1.45, 4.45], [5.45, 0.88, -1.65], pushK(f, 348, 0.002), { fov: 42 }) },
+    { f: 348, s: (f) => dolly([5.20, 1.36, 3.85], [5.40, 0.86, -1.55], pushK(f, 348, 0.002), { fov: 40 }) },
   ],
-  // Shot 4 (414..541): Medium close-up on cậu bé smiling gently & signaling right toward banana tree + golden haystack clearly visible behind!
+  // Shot 4 (414..541): Closer medium on cậu bé (~58% height) smiling gently & signaling toward banana tree + haystack!
   5: [
-    { f: 414, s: (f) => dolly([3.25, 1.26, 6.45], [4.15, 0.96, 0.85], pushK(f, 414, 0.002), { fov: 41 }) },
+    { f: 414, s: (f) => dolly([3.42, 1.20, 5.75], [4.10, 0.94, 0.85], pushK(f, 414, 0.002), { fov: 39 }) },
   ],
-  // Shot 5a (541..594): CLOSE-UP pulled slightly back so buffalo head + soft twin steam clouds + ông chủ (with margin past right ear!) all fit cleanly!
+  // Shot 5a (541..594): Buffalo head with tapered horns + nostril-anchored steam + FULL recoiling ông chủ inside right margin! (Fixes B1, B2, B4)
   6: [
-    { f: 541, s: (f) => dolly([2.32, 1.32, 5.75], [2.32, 0.96, -1.15], pushK(f, 541, 0.0022), { fov: 42, roll: 0.025 }) },
+    { f: 541, s: (f) => dolly([2.40, 1.18, 5.56], [2.40, 0.92, -1.15], pushK(f, 541, 0.002), { fov: 39, roll: 0.015 }) },
   ],
-  // Shot 5b (594..664): LOW MEDIUM-CLOSE showing stone well behind + cat & dog facing front-right blocking path + braking ông chủ (ALL ABOVE y=1340!)
+  // Shot 5b (594..664): Closer LOW MEDIUM-CLOSE showing stone well + bold-outlined cat & dog + braking ông chủ (ALL ABOVE y=1340!)
   7: [
-    { f: 594, s: (f) => dolly([-2.28, 1.18, 6.65], [-2.28, 0.56, 1.15], pushK(f, 594, 0.002), { fov: 42 }) },
+    { f: 594, s: (f) => dolly([-2.28, 1.12, 5.95], [-2.28, 0.56, 1.15], pushK(f, 594, 0.002), { fov: 40 }) },
   ],
-  // Shot 6 (664..790): Clean two-shot medium-close: bà cụ scolding & pointing right at nervous ông chủ (~54% height, both 100% inside!)
+  // Shot 6 (664..790): Closer 58% two-shot: bà cụ scolding & pointing right at nervous glassless ông chủ!
   8: [
-    { f: 664, s: (f) => dolly([0.04, 1.32, 6.75], [0.04, 1.02, 1.8], pushK(f, 664, 0.002), { fov: 39 }) },
+    { f: 664, s: (f) => dolly([0.02, 1.24, 5.98], [0.02, 0.98, 1.8], pushK(f, 664, 0.0018), { fov: 38 }) },
   ],
-  // Shot 7 (790..907): OTS CLOSE-UP on ông chủ on wooden deck arguing smugly (~65% height, full arm inside!)
+  // Shot 7 (790..907): Tight OTS CLOSE-UP on glassless ông chủ on wooden deck arguing smugly (~68% height!)
   9: [
-    { f: 790, s: (f) => dolly([15.25, 1.38, 5.45], [16.38, 1.20, 1.55], pushK(f, 790, 0.0022), { fov: 36, roll: 0.025 }) },
+    { f: 790, s: (f) => dolly([15.32, 1.34, 4.95], [16.38, 1.18, 1.55], pushK(f, 790, 0.0022), { fov: 36, roll: 0.025 }) },
   ],
-  // Shot 8 (907..1029): Clean two-shot beside bright turquoise lotus pond: bà cụ reveals red-stamped "HỢP ĐỒNG" & ông chủ recoils!
+  // Shot 8 (907..1029): Closer 58% two-shot beside turquoise lotus pond: bà cụ reveals red-stamped "HỢP ĐỒNG" & ông chủ recoils!
   10: [
-    { f: 907, s: (f) => dolly([16.12, 1.36, 6.95], [16.12, 1.02, 1.6], pushK(f, 907, 0.0018), { fov: 40 }) },
-    { f: 960, dur: 28, s: (f) => dolly([16.12, 1.32, 6.45], [16.12, 1.02, 1.6], pushK(f, 960, 0.002), { fov: 39 }) },
+    { f: 907, s: (f) => dolly([16.14, 1.26, 6.15], [16.14, 0.98, 1.6], pushK(f, 907, 0.0018), { fov: 39 }) },
+    { f: 960, dur: 28, s: (f) => dolly([16.14, 1.24, 5.75], [16.14, 0.98, 1.6], pushK(f, 960, 0.002), { fov: 38 }) },
   ],
-  // Shot 9 (1029..1149): High-angle into bright sparkling turquoise lotus pond (2 ducks + 3 orange koi swimming together ABOVE subtitle!)
+  // Shot 9 (1029..1149): High-angle into bright sunlit turquoise lotus pond (2 ducks + 3 orange koi swimming together ABOVE subtitle!)
   11: [
-    { f: 1029, s: (f) => dolly([16.1, 3.85, 1.25], [16.1, 0.02, -5.2], pushK(f, 1029, 0.002), { fov: 42 }) },
+    { f: 1029, s: (f) => dolly([16.1, 3.65, 1.05], [16.1, 0.02, -5.2], pushK(f, 1029, 0.002), { fov: 41 }) },
   ],
-  // Shot 10 (1149..1269): Lateral tracking medium following ông chủ sprinting left from wooden deck!
+  // Shot 10 (1149..1269): Closer 60% lateral tracking following glassless ông chủ sprinting left from wooden deck!
   12: [
-    { f: 1149, s: (f) => { const rx = run10X(f); return dolly([rx + 0.35, 1.32, 6.35], [rx + 0.05, 0.96, 1.8], pushK(f, 1149, 0.0012), { fov: 39, roll: -0.02 }); } },
+    { f: 1149, s: (f) => { const rx = run10X(f); return dolly([rx + 0.30, 1.22, 5.75], [rx + 0.04, 0.94, 1.8], pushK(f, 1149, 0.0012), { fov: 38, roll: -0.02 }); } },
   ],
-  // Shot 11 (1269..1402): Beside banana tree: pig runs across, trip, sandal pops, FULL sprawled crash + shadow + giant dust burst (ALL ABOVE y=1340!)
+  // Shot 11 (1269..1402): Clean lower dynamic crash framing — FULL sprawled ông chủ + clear bent legs + pig + separate curved sandal + hip dust ALL cleanly composed! (Fixes A1-A4)
   13: [
-    { f: 1269, s: (f) => { const st = trip11State(f); return dolly([st.x + 0.4, 1.32, 7.1], [st.x + 0.1, 0.54, 1.8], pushK(f, 1269, 0.0016), { fov: 41, roll: -0.04 }); } },
-    { f: 1320, dur: 26, s: (f) => dolly([4.82, 1.28, 7.55], [4.82, 0.52, 1.75], pushK(f, 1320, 0.0018), { fov: 42, roll: -0.045 }) },
+    { f: 1269, s: (f) => { const st = trip11State(f); return dolly([st.x + 0.30, 1.15, 6.30], [st.x + 0.05, 0.44, 1.8], pushK(f, 1269, 0.0016), { fov: 40, roll: -0.025 }); } },
+    { f: 1320, dur: 26, s: (f) => dolly([4.62, 1.06, 6.26], [4.62, 0.32, 1.72], pushK(f, 1320, 0.0018), { fov: 40, roll: -0.02 }) },
   ],
-  // Shot 12a (1402..1445): Clean 3-shot contract pass (bà cụ -> cậu bé) with dazed seated ông chủ + dropped sandal all 100% in frame!
+  // Shot 12a (1402..1445): Closer 3-shot contract pass (bà cụ -> cậu bé) with seated dazed ông chủ + dropped sandal!
   14: [
-    { f: 1402, s: (f) => dolly([3.64, 1.32, 8.20], [3.64, 0.92, 1.9], pushK(f, 1402, 0.0018), { fov: 42 }) },
+    { f: 1402, s: (f) => dolly([3.62, 1.24, 7.35], [3.62, 0.90, 1.9], pushK(f, 1402, 0.0018), { fov: 40 }) },
   ],
-  // Shot 12b (1445..1508): Clean medium: cậu bé holds unclipped "HỢP ĐỒNG" at chest pointing calmly; crying ông chủ sits rubbing bump + sandal!
+  // Shot 12b (1445..1508): Closer 58% medium: cậu bé holds unclipped "HỢP ĐỒNG" pointing calmly; crying ông chủ sits rubbing bump + sandal!
   15: [
-    { f: 1445, s: (f) => dolly([3.86, 1.25, 6.75], [3.86, 0.88, 1.9], pushK(f, 1445, 0.002), { fov: 40 }) },
+    { f: 1445, s: (f) => dolly([3.86, 1.20, 6.00], [3.86, 0.88, 1.9], pushK(f, 1445, 0.002), { fov: 39 }) },
   ],
-  // Shot 13a (1508..1562): Tight glare reaction: bà cụ + 2 villagers spaced so FULL buffalo head, pig & rooster are 100% uncovered!
+  // Shot 13a (1508..1562): Closer villager glare reaction: bà cụ + 2 villagers + FULL uncovered buffalo head + pig + rooster!
   16: [
-    { f: 1508, s: (f) => dolly([0.30, 1.38, 8.35], [0.30, 1.00, 1.4], pushK(f, 1508, 0.002), { fov: 42 }) },
+    { f: 1508, s: (f) => dolly([0.30, 1.30, 7.65], [0.30, 0.98, 1.4], pushK(f, 1508, 0.002), { fov: 40 }) },
   ],
-  // Shot 13b (1562..1632): Clean medium: trembling crying ông chủ handing green cash bundle at chest height to cậu bé (+ dropped sandal on bricks!)
+  // Shot 13b (1562..1632): Closer 58% medium: trembling crying ông chủ handing green cash bundle to cậu bé (+ dropped sandal!)
   17: [
-    { f: 1562, s: (f) => dolly([3.68, 1.26, 6.95], [3.68, 0.88, 1.9], pushK(f, 1562, 0.0018), { fov: 40 }) },
+    { f: 1562, s: (f) => dolly([3.66, 1.20, 6.15], [3.66, 0.88, 1.9], pushK(f, 1562, 0.0018), { fov: 39 }) },
   ],
-  // Shot 14a (1632..1672): Clean medium-close: cậu bé laughs holding cash to side (ZERO face overlap!), bà cụ clapping!
+  // Shot 14a (1632..1672): Closer 60% medium: cậu bé laughs holding cash to side, bà cụ clapping!
   18: [
-    { f: 1632, s: (f) => dolly([2.75, 1.26, 6.55], [2.75, 0.96, 1.9], pushK(f, 1632, 0.0022), { fov: 40 }) },
+    { f: 1632, s: (f) => dolly([2.76, 1.20, 5.88], [2.76, 0.94, 1.9], pushK(f, 1632, 0.0022), { fov: 39 }) },
   ],
-  // Shot 14b (1672..1732): LOW MEDIUM-CLOSE on ALL 3 roosters + FULL sandal clamped in lead rooster's beak sprinting right (well ABOVE y=1340!)
+  // Shot 14b (1672..1732): LOW CLOSE-UP on 3 bold-outlined roosters + sandal in beak sprinting right (well ABOVE y=1340!)
   19: [
-    { f: 1672, s: (f) => { const u = clamp01((f - 1672) / 60); const rx = 4.9 + 1.55 * u; return dolly([rx - 0.12, 0.98, 6.15], [rx - 0.12, 0.30, 2.25], pushK(f, 1672, 0.0018), { fov: 40 }); } },
+    { f: 1672, s: (f) => { const u = clamp01((f - 1672) / 60); const rx = 4.9 + 1.55 * u; return dolly([rx - 0.12, 0.94, 5.65], [rx - 0.12, 0.30, 2.25], pushK(f, 1672, 0.0018), { fov: 39 }); } },
   ],
-  // Shot 14c (1732..1806, 2.46s PUNCHLINE HOLD!): Ông chủ hopping on 1 foot crying; ALL fleeing roosters + feet cleanly ABOVE subtitle y=1340!
+  // Shot 14c (1732..1806, 2.46s PUNCHLINE HOLD!): Closer 56% punchline: ông chủ hopping on 1 foot crying; ALL fleeing roosters cleanly ABOVE subtitle!
   20: [
-    { f: 1732, s: (f) => dolly([5.02, 1.22, 7.40], [5.02, 0.68, 1.65], pushK(f, 1732, 0.0016), { fov: 41, roll: 0.02 }) },
+    { f: 1732, s: (f) => dolly([4.98, 1.18, 6.65], [4.98, 0.68, 1.65], pushK(f, 1732, 0.0016), { fov: 40, roll: 0.02 }) },
   ],
 };
 

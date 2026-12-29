@@ -1,50 +1,50 @@
 {
   "name": "lang_que_mua_gat_v54",
   "sky": [
-    "#2970cf",
-    "#7bc0f8",
-    "#ffe6b5"
+    "#7fa9d6",
+    "#c8d6e4",
+    "#ffd9a0"
   ],
   "ground": {
-    "color": "#6ea043",
+    "color": "#7b9358",
     "pattern": "grass",
-    "tile": 4.2
+    "tile": 4.4
   },
   "haze": [
-    "#e8f0d8",
-    28,
-    110
+    "#efd6b4",
+    30,
+    145
   ],
   "sun": {
     "dir": [
-      -2.42,
-      3.44,
-      -9.7
+      -5.4,
+      3.8,
+      -7.8
     ],
     "strength": 2.35,
-    "color": "#ffe2ab",
+    "color": "#ffdfa8",
     "range": 55
   },
-  "ambient": 1.15,
-  "fill": 0.48,
-  "shade": "#62739e",
+  "ambient": 1.12,
+  "fill": 0.46,
+  "shade": "#6d5f80",
   "camera": {
     "from": [
       0,
-      2,
-      7.2
+      1.85,
+      6.8
     ],
     "to": [
       0,
-      1.9,
-      6.2
+      1.75,
+      5.9
     ],
     "look": [
       0,
-      1.6,
+      1.45,
       -4.5
     ],
-    "fov": 52
+    "fov": 48
   },
   "stage": [
     0,
@@ -53,269 +53,233 @@
   ],
   "ambience": "field",
   "wind": 0.6,
-  "clouds": 0.35,
+  "clouds": 0.36,
   "parts": [
     {
       "box": [
-        22,
+        24,
         0.14,
-        9.5
+        10.2
       ],
       "at": [
         0,
         -0.14,
-        1.8
+        2.0
       ],
-      "color": "#a86b4c",
+      "color": "#b07a5a",
+      "pattern": "bricks",
+      "tile": 2.2
+    },
+    {
+      "box": [
+        48,
+        0.1,
+        22
+      ],
+      "at": [
+        0,
+        -0.11,
+        -13.8
+      ],
+      "color": "#d6aa3c",
+      "pattern": "grass",
+      "tile": 3.2
+    },
+    {
+      "box": [
+        26,
+        0.1,
+        22
+      ],
+      "at": [
+        -28,
+        -0.11,
+        -11.5
+      ],
+      "color": "#caa034",
+      "pattern": "grass",
+      "tile": 3.2
+    },
+    {
+      "box": [
+        26,
+        0.1,
+        22
+      ],
+      "at": [
+        28,
+        -0.11,
+        -11.5
+      ],
+      "color": "#caa034",
+      "pattern": "grass",
+      "tile": 3.2
+    },
+    {
+      "box": [
+        26,
+        0.2,
+        0.48
+      ],
+      "at": [
+        0,
+        -0.12,
+        -3.1
+      ],
+      "color": "#947864",
       "pattern": "cobble",
       "tile": 1.6
     },
     {
-      "box": [
-        24,
-        0.1,
-        20
-      ],
+      "use": "bamboo_fence_3d",
       "at": [
-        -22,
-        -0.11,
-        -5
+        -8.6,
+        0,
+        -3.25
       ],
-      "color": "#c9a638",
-      "pattern": "grass",
-      "tile": 3.4
+      "turn": 4,
+      "scale": 0.98
     },
     {
-      "box": [
-        24,
-        0.1,
-        20
-      ],
+      "use": "bamboo_fence_3d",
       "at": [
-        22,
-        -0.11,
-        -5
+        -1.9,
+        0,
+        -3.25
       ],
-      "color": "#b89c2e",
-      "pattern": "grass",
-      "tile": 3.4
+      "turn": 2,
+      "scale": 0.98
     },
     {
-      "box": [
-        16,
-        0.14,
-        7.6
-      ],
+      "use": "bamboo_fence_3d",
       "at": [
-        -0.5,
-        -0.11,
-        -7.2
+        4.6,
+        0,
+        -3.25
       ],
-      "color": "#1a8a9c",
-      "pattern": "water",
-      "tile": 2.4
+      "turn": -3,
+      "scale": 0.98
     },
     {
-      "box": [
-        16.6,
-        0.22,
-        0.55
-      ],
+      "use": "bamboo_fence_3d",
       "at": [
-        -0.5,
-        -0.12,
-        -3.2
+        10.2,
+        0,
+        -3.25
       ],
-      "color": "#7c7066",
-      "pattern": "cobble",
-      "tile": 1.4
-    },
-    {
-      "use": "lotus_flower_cluster_3d",
-      "at": [
-        -3.6,
-        0.025,
-        -6.2
-      ],
-      "scale": 1.15
-    },
-    {
-      "use": "lotus_flower_cluster_3d",
-      "at": [
-        1.8,
-        0.025,
-        -7.4
-      ],
-      "scale": 1.25
-    },
-    {
-      "use": "lotus_flower_cluster_3d",
-      "at": [
-        4.4,
-        0.025,
-        -5.8
-      ],
-      "scale": 0.95
-    },
-    {
-      "use": "duck_pond_3d",
-      "at": [
-        -1.4,
-        0.035,
-        -5.8
-      ],
-      "turn": 25,
-      "scale": 1.25
-    },
-    {
-      "use": "duck_pond_3d",
-      "at": [
-        0.6,
-        0.035,
-        -6.6
-      ],
-      "turn": -120,
-      "scale": 1.15
-    },
-    {
-      "use": "koi_fish_3d",
-      "at": [
-        -2.8,
-        0.02,
-        -4.9
-      ],
-      "scale": 1.2
+      "turn": -6,
+      "scale": 0.98
     },
     {
       "use": "cottage_thatched_vn_3d",
       "at": [
-        -8.8,
+        -9.4,
         0,
-        -10.2
+        -13.5
       ],
-      "turn": 24,
-      "scale": 1.05
+      "turn": 20,
+      "scale": 1.08
     },
     {
       "use": "cottage_thatched_vn_3d",
       "at": [
-        9.2,
+        10.2,
         0,
-        -9.8
+        -13.2
       ],
-      "turn": -28,
-      "scale": 1
+      "turn": -22,
+      "scale": 1.06
     },
     {
       "use": "cottage_thatched_vn_3d",
       "at": [
-        0.2,
+        3.2,
         0,
-        -14.8
+        -17.8
       ],
-      "turn": 0,
-      "scale": 1.12
+      "turn": -6,
+      "scale": 1.08
     },
     {
       "use": "wooden_well_3d",
       "at": [
-        -4.6,
+        -4.9,
         0,
-        -1.6
+        -1.5
       ],
       "scale": 1.04
     },
     {
       "use": "haystack_3d",
       "at": [
-        9.2,
+        8.6,
         0,
-        -1.65
+        -1.9
       ],
-      "scale": 1.12
+      "scale": 1.14
     },
     {
       "use": "haystack_3d",
       "at": [
         10.4,
         0,
-        1.35
+        1.1
       ],
-      "scale": 0.85
-    },
-    {
-      "use": "bamboo_fence_3d",
-      "at": [
-        -8.9,
-        0,
-        -4.1
-      ],
-      "turn": 14,
-      "scale": 0.96
-    },
-    {
-      "use": "bamboo_fence_3d",
-      "at": [
-        6.1,
-        0,
-        -5.2
-      ],
-      "turn": -10,
-      "scale": 0.96
+      "scale": 0.88
     },
     {
       "use": "banyan_tree_3d",
       "at": [
-        -13.4,
+        -14.2,
         0,
-        -8.2
+        -9.5
       ],
-      "scale": 1.05
+      "scale": 1.08
     },
     {
       "use": "banana_tree_3d",
       "at": [
-        6.6,
+        6.8,
         0,
-        -1.85
+        -2.0
+      ],
+      "scale": 1.04
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        8.4,
+        0,
+        -4.6
+      ],
+      "scale": 0.96
+    },
+    {
+      "use": "banana_tree_3d",
+      "at": [
+        -11.2,
+        0,
+        -1.4
       ],
       "scale": 1.02
     },
     {
-      "use": "banana_tree_3d",
-      "at": [
-        8.1,
-        0,
-        -4.1
-      ],
-      "scale": 0.94
-    },
-    {
-      "use": "banana_tree_3d",
-      "at": [
-        -11.3,
-        0,
-        -1.2
-      ],
-      "scale": 1
-    },
-    {
       "use": "bamboo_cluster",
       "at": [
-        11.5,
+        12.4,
         0,
-        -5.5
-      ],
-      "scale": 1.3
-    },
-    {
-      "use": "bamboo_cluster",
-      "at": [
-        -11.8,
-        0,
-        -4.6
+        -6.8
       ],
       "scale": 1.25
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        -12.5,
+        0,
+        -5.8
+      ],
+      "scale": 1.22
     },
     {
       "sign": [
@@ -323,9 +287,9 @@
         0.82
       ],
       "at": [
-        0,
+        -2.2,
         4.35,
-        -11.4
+        -15.4
       ],
       "color": "#8c2d23",
       "text": "LÀNG MÙA GẶT",
@@ -335,39 +299,39 @@
     {
       "use": "buffalo_vn_3d",
       "at": [
-        2.25,
+        2.5,
         0,
-        -1.85
+        -1.75
       ],
       "turn": -142,
-      "scale": 1.06
+      "scale": 1.08
     },
     {
       "use": "cow_spotted_3d",
       "at": [
-        -8.8,
+        -8.6,
         0,
-        -1
+        -1.1
       ],
       "turn": 30,
-      "scale": 1
+      "scale": 1.02
     },
     {
       "use": "pig_pink_3d",
       "at": [
-        4.85,
+        5.0,
         0,
-        0.45
+        0.5
       ],
       "turn": -142,
-      "scale": 1.15
+      "scale": 1.16
     },
     {
       "use": "chicken_rooster_3d",
       "at": [
-        -2.7,
+        -2.8,
         0,
-        -0.95
+        -1.1
       ],
       "turn": 35,
       "scale": 1.22
@@ -375,88 +339,116 @@
     {
       "use": "chicken_rooster_3d",
       "at": [
-        -1.75,
+        -1.85,
         0,
-        -1.85
+        -2.0
       ],
       "turn": -60,
-      "scale": 1
+      "scale": 1.04
     },
     {
       "use": "dog_shiba_vn_3d",
       "at": [
-        -3.4,
+        -3.55,
         0,
         0.95
       ],
       "turn": -25,
-      "scale": 1.1
+      "scale": 1.12
     },
     {
       "use": "cat_tabby_3d",
       "at": [
-        0.65,
+        -2.6,
         0,
-        -0.45
+        1.15
       ],
-      "turn": -135,
-      "scale": 1.25
+      "turn": -40,
+      "scale": 1.22
     },
     {
       "use": "bird_flock_3d",
       "at": [
         -7,
-        6.2,
-        -13
+        6.6,
+        -15
       ],
-      "scale": 1.25
+      "scale": 1.22
     },
     {
-      "ball": 18,
+      "ball": 24,
       "scale": [
         2.2,
-        0.48,
-        1
+        0.34,
+        0.75
       ],
       "at": [
-        -26,
+        -34,
         -1.2,
-        -32
+        -56
       ],
-      "color": "#4f8246"
+      "color": "#93a88a"
     },
     {
-      "ball": 20,
+      "ball": 28,
       "scale": [
-        2.5,
-        0.56,
-        1
+        2.4,
+        0.36,
+        0.75
       ],
       "at": [
         4,
         -1.4,
-        -36
+        -62
       ],
-      "color": "#43753d"
+      "color": "#8da386"
     },
     {
-      "ball": 17,
+      "ball": 24,
       "scale": [
-        2,
-        0.44,
-        1
+        2.1,
+        0.32,
+        0.75
       ],
       "at": [
-        30,
+        36,
         -1.2,
-        -30
+        -56
       ],
-      "color": "#5b8e4c"
+      "color": "#95aa8d"
+    },
+    {
+      "ball": 34,
+      "scale": [
+        2.0,
+        0.54,
+        0.65
+      ],
+      "at": [
+        -16,
+        -2.5,
+        -88
+      ],
+      "color": "#7f98b8"
+    },
+    {
+      "ball": 32,
+      "scale": [
+        1.9,
+        0.48,
+        0.65
+      ],
+      "at": [
+        22,
+        -2.5,
+        -84
+      ],
+      "color": "#839cbb"
     },
     {
       "use": "magic_lantern_3d",
       "at": [
-        -6.5,
+        -6.8,
         0,
         -0.25
       ],
@@ -465,7 +457,7 @@
     {
       "use": "magic_lantern_3d",
       "at": [
-        6.8,
+        6.9,
         0,
         0.75
       ],

@@ -86,7 +86,7 @@ export const ONG_CHU: Outfit = {
   hat: "baldSide",
   buttons: "#e8be4a",
   moustache: "#462b1c",
-  glassesLow: true, // KEPT perched low on nose bridge throughout EVERY shot so eyes are always visible!
+  glassesLow: false, // Bỏ hẳn kính theo chỉ đạo bệ hạ để mày, mắt, ria thoáng rõ, không chồng thành cục đen!
   skin: "#fce0c0",
   build: "stout",
 };
@@ -472,9 +472,10 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     p.inkRing(bp, ow * 0.82, thick);
   }
   if (o.hat === "straw") {
-    // Back half of wide woven straw brim (perched cleanly above eyebrows!)
-    const brim = ellPts(cx, hc - H.b * 0.72, 82 * u, 13 * u);
-    p.shadedFill(brim, "#f2cf72", "#d4a948", light, 82 * u);
+    // Back half of wide woven straw brim perched cleanly above forehead/eyebrows (C2)
+    const yb = hc - H.b * 0.78;
+    const brim = ellPts(cx, yb, 78 * u, 13 * u);
+    p.shadedFill(brim, "#efd074", "#c99b3d", light, 78 * u);
     p.inkRing(brim, ow * 0.85, thick);
   }
   if (o.hat === "conical") {
@@ -495,15 +496,25 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b;
   if (o.hat === "straw") {
-    const yb = hc - H.b * 0.72;
-    const dom = rrect(cx - 46 * u, yb - 36 * u, cx + 46 * u, yb + 2 * u, 18 * u, 6);
+    // Fixes C2: solid filled front brim crescent seamlessly welded to straw crown (ZERO skin gap across forehead!)
+    const yb = hc - H.b * 0.78;
+    const frontBrim: P2[] = [];
+    const rx = 78 * u, ry = 13 * u;
+    for (let i = 0; i <= 24; i++) {
+      const a = (i / 24) * Math.PI; // 0..PI = bottom front arc sweeping left-to-right
+      frontBrim.push([cx + Math.cos(a) * rx, yb + Math.sin(a) * ry]);
+    }
+    // Close top edge cleanly under the crown base so zero skin peeks between brim & crown!
+    frontBrim.push([cx - rx * 0.94, yb - 4 * u], [cx, yb - 7 * u], [cx + rx * 0.94, yb - 4 * u]);
+    p.shadedFill(frontBrim, "#f4d57a", "#d6a947", light, rx);
+    // Crisp dark ink outline along front brim rim + subtle top crease where crown meets brim
+    p.arc(cx, yb, rx, ry, 0, 180, ow * 0.85, INK);
+    const dom = rrect(cx - 46 * u, yb - 36 * u, cx + 46 * u, yb + 3 * u, 18 * u, 6);
     p.shadedFill(dom, "#f6d87e", "#d4aa48", light, 48 * u);
     p.clip(dom, () => {
-      p.band([[cx - 52 * u, yb - 7 * u], [cx + 52 * u, yb - 7 * u]], "#2563eb", 11 * u, 2 * u);
+      p.band([[cx - 52 * u, yb - 6 * u], [cx + 52 * u, yb - 6 * u]], "#2563eb", 11 * u, 2 * u);
     });
     p.poly(dom, null, ow * 0.88);
-    // Front rim curve cleanly above eyebrows
-    p.arc(cx, yb, 82 * u, 13 * u, 0, 180, ow * 0.85, INK);
   } else if (o.hat === "conical") {
     const by = hc - H.b * 0.66;
     const cone: P2[] = [[cx - 88 * u, by + 6 * u], [cx, by - 58 * u], [cx + 88 * u, by + 6 * u]];
@@ -529,11 +540,35 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 };
 
 // ---------------- Handheld Props Attached Strictly to Wrist (hx, hy) ----------------
-export type Prop = null | "contract" | "cash";
+export type Prop = null | "contract" | "cash" | "pouch";
 
 const drawHeldProp = (p: Pen, prop: Prop, hx: number, hy: number, u: number) => {
   if (!prop) return;
-  if (prop === "contract") {
+  if (prop === "pouch") {
+    // Plump golden-ochre cinched money pouch ("túi tiền") held tight by stingy landlord — unmistakable at 360x640! (C1/D1)
+    const cx = hx + 4 * u, cy = hy + 19 * u;
+    // Gathered pouch top ruffle sticking cleanly above wrist grip
+    const ruff: P2[] = [
+      [cx - 11 * u, hy - 11 * u], [cx - 4 * u, hy - 14 * u], [cx + 4 * u, hy - 13 * u], [cx + 12 * u, hy - 10 * u],
+      [cx + 7 * u, hy - 1 * u], [cx - 7 * u, hy - 1 * u],
+    ];
+    p.poly(ruff, "#e6b85c", 3.2 * u);
+    // Fat rounded coin belly hanging under grip
+    const sack: P2[] = [];
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const rx = (22 + 3 * Math.sin(a)) * u;
+      const ry = 21 * u;
+      sack.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+    }
+    p.shadedFill(sack, "#e9bd5e", "#b9842c", rad(-120), 24 * u);
+    p.poly(sack, null, 3.6 * u);
+    // Cinched crimson cord knot at neck
+    p.poly(rrect(cx - 10 * u, hy - 3 * u, cx + 10 * u, hy + 4 * u, 2.5 * u, 2), "#b83227", 2.6 * u);
+    // Bold stamped gold coin emblem on front of pouch so "MONEY" reads instantly without captions!
+    p.ell(cx, cy + 2 * u, 9.5 * u, 9.5 * u, "#ffe67a", 2.6 * u);
+    p.poly(rrect(cx - 2.6 * u, cy - 0.6 * u, cx + 2.6 * u, cy + 4.6 * u, 0.8 * u, 1), "#b87a1a", 1.5 * u);
+  } else if (prop === "contract") {
     // Crimson hardcover "HỢP ĐỒNG" ledger with cream plate & red official seal stamp (compact, NEVER covers face!)
     const w = 44 * u, h = 54 * u;
     const x0 = hx - w * 0.5, y0 = hy - h * 0.55;
@@ -571,13 +606,13 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 
 export type Gesture =
   | "none" | "hips" | "crossed" | "pointLeft" | "pointRight" | "gentleSignal"
-  | "shrug" | "clap" | "wave" | "shockBack" | "handOverRight" | "handOverLeft"
-  | "receiveLeft" | "receiveRight" | "cheerSide" | "rubHead" | "reachRight";
+  | "shrug" | "clap" | "wave" | "shockBack" | "recoil" | "demandPay" | "clutchPouch"
+  | "handOverRight" | "handOverLeft" | "receiveLeft" | "receiveRight" | "cheerSide" | "rubHead" | "reachRight";
 
 export type FrontOpts = {
   phase?: number;
   expr?: Expr;
-  mode?: "march" | "stroll" | "stand" | "sit" | "sitDazed" | "splat" | "hopOneFoot" | "brake" | "fall";
+  mode?: "march" | "stroll" | "stand" | "sit" | "sitDazed" | "splat" | "hopOneFoot" | "brake" | "recoil" | "fall";
   gesture?: Gesture;
   look?: number;
   blink?: boolean | number;
@@ -597,6 +632,95 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   p.stroke([a, b], w, col);
 };
 
+/** Bespoke comic sprawled fall pose on brick ground — independently angled head, bent torso, braced ground arm,
+ *  and sharply bent knees with BOTH feet cleanly visible & separated from the pig (fixes A1, A2, A3!). */
+function drawSplatBody(
+  p: Pen, o: Outfit, opts: FrontOpts,
+  Bd: { a: number; torso: number; legs: number; tw: number },
+  skin: string, lid: number, H: Blob, W: number, HH: number, u: number,
+  barefootLeft: boolean, light: number, seed: number,
+) {
+  const { expr = "dazed", headTilt = 8 } = opts;
+  const thick = thickAngle(light), ow = 5 * u;
+  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legW = 6.0 * u, footW = 8.0 * u;
+  const groundY = 918; // keeps sprawled cheek, braced front hand, belly & lower knee 100% unclipped above sole=975 floor line!
+
+  // Key sprawled anatomy landmarks in 600x1000 card space (head on left, bent legs on right, compact width so zero overlap with pig!)
+  const hipPt: P2 = [370, groundY - 56];
+  const shPt: P2  = [230, groundY - 72];
+  const hcPt: P2  = [148, groundY - 98];
+
+  // 1. Far back arm flung slightly upward-back behind shoulders (clearly visible, never confused with dust!)
+  const backSh: P2 = [shPt[0] + 10 * u, shPt[1] - 32 * u];
+  const backEl: P2 = [backSh[0] + 24 * u, backSh[1] - 42 * u];
+  const backHd: P2 = [backEl[0] + 22 * u, backEl[1] - 26 * u];
+  p.stroke(curve(backSh, backEl, backHd), 5.2 * u, armCol);
+  p.ell(backHd[0], backHd[1], 7.4 * u, 7.4 * u, skin, 3.2 * u);
+
+  // 2. Bent comic legs with CLEAR knee bend & intact shoes/barefoot (ZERO line connecting to pig chin! — Fixes A1 & A2)
+  // Upper (right, still wearing brown sandal) leg kicked UP in bent triangle, foot tucked cleanly inward-up!
+  const uHip: P2  = [hipPt[0] + 8 * u, hipPt[1] - 12 * u];
+  const uKnee: P2 = [uHip[0] + 46 * u, uHip[1] - 58 * u];
+  const uAnk: P2  = [uKnee[0] + 22 * u, uKnee[1] + 20 * u];
+  p.stroke(curve(uHip, uKnee, uAnk), legW, legCol);
+  // Intact brown sandal clearly angled at ankle (matches standing shoe shape!)
+  footStroke(p, [uAnk[0] - 4 * u, uAnk[1] + 2 * u], [uAnk[0] + 14 * u, uAnk[1] - 10 * u], footW, footCol);
+
+  // Lower (left, BAREFOOT after sandal popped off!) leg bent downward-back, bare foot clearly resting cleanly above floor!
+  const lHip: P2  = [hipPt[0] + 10 * u, hipPt[1] + 14 * u];
+  const lKnee: P2 = [lHip[0] + 42 * u, groundY - 16];
+  const lAnk: P2  = [lKnee[0] + 32 * u, groundY - 12];
+  p.stroke(curve(lHip, lKnee, lAnk), legW, legCol);
+  footStroke(p, [lAnk[0] - 3 * u, lAnk[1]], [lAnk[0] + 13 * u, lAnk[1] - 7 * u], footW, barefootLeft ? skin : footCol);
+
+  // 3. Independently pitched torso blob (angled shoulders slightly higher than hips for readable sprawled posture — Fixes A3!)
+  const torsoAngle = rad(-80);
+  const tcx = (shPt[0] + hipPt[0]) * 0.5, tcy = (shPt[1] + hipPt[1]) * 0.5;
+  const T: Blob = {
+    a: ((Bd.tw / 2) * W) / 1.08,
+    b: 0.44 * Bd.torso * HH,
+    nTop: 2.2, nBot: 2.6,
+    egg: o.build === "stout" ? 0.16 : 0.12,
+    asym: 0.03, rot: 0, noise: 0.006, seed: seed + 7,
+  };
+  p.rot = [torsoAngle, tcx, tcy];
+  const tp = blobPts(tcx, tcy, T);
+  p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+  p.clip(tp, () => {
+    if (o.vest) {
+      p.poly([[tcx - 0.34 * T.a, tcy - T.b - 10], [tcx + 0.34 * T.a, tcy - T.b - 10], [tcx + 0.36 * T.a, tcy + T.b + 10], [tcx - 0.36 * T.a, tcy + T.b + 10]], o.vest, 2.6 * u);
+      for (let i = -1; i <= 1; i++) {
+        const by = tcy + i * 0.24 * HH;
+        p.dot(tcx, by, 2.8 * u, INK);
+        p.dot(tcx, by, 2.0 * u, o.buttons ?? "#e8be4a");
+      }
+    }
+    p.poly([[tcx - 1.3 * T.a, tcy + T.b - 0.14 * HH], [tcx + 1.3 * T.a, tcy + T.b - 0.14 * HH], [tcx + 1.3 * T.a, tcy + T.b + 20], [tcx - 1.3 * T.a, tcy + T.b + 20]], o.pants, 2 * u);
+  });
+  p.inkRing(tp, ow, thick);
+  p.rot = null;
+
+  // 4. Front arm propping/slapped down onto the brick ground under chest (100% readable hand bracing floor — Fixes A3!)
+  const fSh: P2 = [shPt[0] + 12 * u, shPt[1] + 22 * u];
+  const fEl: P2 = [fSh[0] + 34 * u, groundY - 22];
+  const fHd: P2 = [fEl[0] + 26 * u, groundY - 8];
+  p.stroke(curve(fSh, fEl, fHd), 5.2 * u, armCol);
+  p.ell(fHd[0], fHd[1], 7.4 * u, 7.4 * u, skin, 3.2 * u);
+
+  // 5. Independently tilted head resting bruised on ground (spiral dazed eyes clearly readable!)
+  p.rot = [rad(-72 + headTilt), hcPt[0], hcPt[1]];
+  hatBehind(p, o, H, hcPt[0], hcPt[1], light, thick, ow);
+  const hp = blobPts(hcPt[0], hcPt[1], H);
+  p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+  p.inkRing(hp, ow, thick);
+  hatOn(p, o, hp, H, hcPt[0], hcPt[1], light, thick, ow, false);
+  faceFront(p, hcPt[0], hcPt[1], W, expr, 0, 0, lid, false, skin, o, 0);
+  // Comic red bump pulsing on crown after impact!
+  p.ell(hcPt[0] + 18 * u, hcPt[1] - H.b - 5 * u, 14 * u, 11 * u, "#ef6b6b", 3.0 * u);
+  p.rot = null;
+}
+
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const {
     phase = 0, expr = "neutral", mode = "stand", gesture = "none", look = 0, blink = false, lift = 55,
@@ -607,13 +731,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
 
-  // Special sprawled flat on brick ground ("ngã lăn kềnh" impact/settle — 100% ON TOP of bricks, zero clipping!)
+  // Dedicated expressive sprawled-on-bricks comic pose (fixes A1, A2, A3!)
   if (mode === "splat") {
-    // Rotate -86° around body center (300, 640) and drop cleanly to y=905 so head lies left (x~30), feet right (x~605), belly on bricks!
-    p.rot = [rad(-86), 300, 640, 20, 255];
-    const innerOpts: FrontOpts = { ...opts, mode: "fall", tilt: 0, headTilt: 8, gesture: "shockBack" };
-    drawStandingBody(p, o, innerOpts, Bd, skin, lid, H, W, HH, u, sole, 0, talkOpen, barefootLeft, light, facing, seed);
-    p.rot = null;
+    drawSplatBody(p, o, opts, Bd, skin, lid, H, W, HH, u, barefootLeft, light, seed);
     return;
   }
 
@@ -659,6 +779,14 @@ function drawStandingBody(
     const lf: P2 = [300 - 24 * u, hipY + 0.72 * HH - hopBob];
     p.stroke(curve(lh, lk, lf), legW, legCol);
     footStroke(p, [lf[0] + 2 * u, lf[1]], [lf[0] - 13 * u, lf[1] + 4 * u], footW, skin);
+  } else if (mode === "recoil") {
+    // Fixes B4: startled weight shift back onto rear right leg, front left foot lifted off the bricks!
+    const lLeg: [P2, P2, P2] = [[300 - 14 * u, hipY], [300 - 24 * u, hipY + 0.54 * HH], [300 - 16 * u, sole - 26 * u]];
+    const rLeg: [P2, P2, P2] = [[300 + 16 * u, hipY], [300 + 30 * u, hipY + 0.52 * HH], [300 + 44 * u, sole - 4 * u]];
+    p.stroke(curve(lLeg[0], lLeg[1], lLeg[2]), legW, legCol);
+    footStroke(p, [lLeg[2][0] + 4 * u, lLeg[2][1]], [lLeg[2][0] - 13 * u, lLeg[2][1] - 8 * u], footW, leftFootCol);
+    p.stroke(curve(rLeg[0], rLeg[1], rLeg[2]), legW, legCol);
+    footStroke(p, [rLeg[2][0] - 4 * u, rLeg[2][1]], [rLeg[2][0] + 14 * u, rLeg[2][1] + 1 * u], footW, footCol);
   } else if (mode === "brake") {
     // Heels dug forward firmly stopping abruptly before cat & dog!
     const legs: [P2, P2, P2, number][] = [
@@ -691,7 +819,7 @@ function drawStandingBody(
 
   // ---- upper body ----
   const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : mode === "hopOneFoot" ? 4.5 * Math.sin(two * phase) : 0;
-  const A = tilt + sway + (mode === "brake" ? 13 : 0);
+  const A = tilt + sway + (mode === "brake" ? 13 : mode === "recoil" ? 11 : 0);
   if (!prevRot) p.rot = A ? [rad(A), 300, hipY] : null;
 
   const T: Blob = {
@@ -709,11 +837,28 @@ function drawStandingBody(
     return [S, [ex, S[1] + 0.48 * HH], [hx, chin + 1.04 * HH - Math.abs(fwd) * 8 * u]];
   };
 
-  type Arm = { pts: [P2, P2, P2]; front: boolean; holds?: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; holds?: boolean; openPalm?: boolean };
   const arms: Arm[] = [];
   const sw = mode === "march" || mode === "stroll" ? Math.sin(two * phase) : 0;
 
-  if (mode === "fall" || gesture === "shockBack") {
+  if (mode === "recoil" || gesture === "recoil") {
+    // Fixes B4: startled defensive hands pulled INWARD/UPWARD beside upper chest — stays 100% inside right frame edge!
+    const SL = sh(-1), SR = sh(1);
+    arms.push({ pts: [SL, [tcx - 1.18 * T.a - 4 * u, SL[1] + 0.12 * HH], [tcx - 0.96 * T.a - 14 * u, SL[1] - 0.24 * HH]], front: true });
+    arms.push({ pts: [SR, [tcx + 1.14 * T.a + 2 * u, SR[1] + 0.10 * HH], [tcx + 0.82 * T.a + 4 * u, SR[1] - 0.26 * HH]], front: true });
+  } else if (gesture === "demandPay") {
+    // Fixes C1: cậu bé leaning forward with right hand extended OPEN PALM UP toward ông chủ demanding wages!
+    const SL = sh(-1), SR = sh(1);
+    const nudge = Math.sin(phase * two) * 4 * u;
+    arms.push({ pts: [SL, [tcx - 1.24 * T.a - 6 * u, SL[1] + 0.34 * HH], [tcx - 0.82 * T.a, torsoBot - 0.14 * HH]], front: true });
+    arms.push({ pts: [SR, [SR[0] + 0.38 * HH, SR[1] + 0.24 * HH], [SR[0] + 0.72 * HH + nudge, SR[1] + 0.04 * HH]], front: true, openPalm: true });
+  } else if (gesture === "clutchPouch") {
+    // Fixes C1 + D1 + D4: left hand raised chest-high over light vest waving "NO!", right hand clutching money pouch cleanly above y=1340 subtitle & inside right frame!
+    const SL = sh(-1), SR = sh(1);
+    const wave = Math.sin(phase * two) * 4.5 * u;
+    arms.push({ pts: [SL, [tcx - 1.14 * T.a - 6 * u, SL[1] + 0.24 * HH], [tcx - 0.16 * T.a + wave, SL[1] + 0.10 * HH]], front: true, openPalm: true });
+    arms.push({ pts: [SR, [tcx + 1.18 * T.a + 6 * u, SR[1] + 0.28 * HH], [tcx + 0.86 * T.a + 12 * u, SR[1] + 0.06 * HH]], front: true, holds: !!prop });
+  } else if (mode === "fall" || gesture === "shockBack") {
     for (const side of [-1, 1]) {
       const S = sh(side);
       arms.push({ pts: [S, [tcx + side * (1.2 * T.a + 12 * u), S[1] - 0.18 * HH], [tcx + side * (1.32 * T.a + 24 * u), S[1] - 0.58 * HH]], front: false });
@@ -785,9 +930,18 @@ function drawStandingBody(
     arms.push({ pts: hang(1, sw), front: false });
   }
 
+  // Fixes D4: crisp skin-toned outlined hands with clean thumb silhouette so hands read effortlessly even at 360x640!
+  const drawHand = (hx: number, hy: number, openPalm = false) => {
+    if (openPalm) {
+      p.ell(hx - 2.6 * u, hy - 5.2 * u, 4.0 * u, 3.2 * u, skin, 2.8 * u);
+      p.ell(hx, hy, 8.8 * u, 6.2 * u, skin, 3.2 * u);
+    } else {
+      p.ell(hx, hy, 7.2 * u, 7.2 * u, skin, 3.2 * u);
+    }
+  };
   const drawArm = (a: Arm) => {
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
-    p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
+    drawHand(a.pts[2][0], a.pts[2][1], Boolean(a.openPalm));
   };
   for (const a of arms) if (!a.front) drawArm(a);
 
@@ -830,7 +984,7 @@ function drawStandingBody(
     drawArm(a);
     if (a.holds && prop) {
       drawHeldProp(p, prop, a.pts[2][0], a.pts[2][1], u);
-      p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
+      drawHand(a.pts[2][0], a.pts[2][1], false);
     }
   }
 
@@ -968,7 +1122,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     farA = mode === "march" ? swingArm(rad(30) * nearFwd) : null;
   }
 
-  if (farA) { p.stroke(curve(farA[0], farA[1], farA[2]), 5.2 * u, farArm); p.dot(farA[2][0], farA[2][1], 5.5 * u); }
+  if (farA) { p.stroke(curve(farA[0], farA[1], farA[2]), 5.2 * u, farArm); p.ell(farA[2][0], farA[2][1], 7.0 * u, 7.0 * u, skin, 3.0 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
     if (o.vest) p.poly([[tcx + 0.25 * T.a, chin - 0.1 * HH], [tcx + 1.2 * T.a, chin - 0.1 * HH], [tcx + 1.2 * T.a, torsoBot], [tcx + 0.25 * T.a, torsoBot]], o.vest, 2.2 * u);
@@ -981,7 +1135,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   });
   p.inkRing(tp, ow, thick);
   p.stroke(curve(nearA[0], nearA[1], nearA[2]), 5.2 * u, armCol);
-  p.dot(nearA[2][0], nearA[2][1], 5.5 * u);
+  p.ell(nearA[2][0], nearA[2][1], 7.2 * u, 7.2 * u, skin, 3.2 * u);
 
   // ---- head ----
   const hx = 300 + 4 * u;
@@ -1016,83 +1170,120 @@ export const fxContact = (p: Pen, col: string) => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 };
 
-/** Dramatic dual smooth round cartoon white steam clouds blasting from the buffalo's nostrils — ZERO stripes/lines! (640 x 420) */
+/** Fixes B1: Single crisp side-profile tapered cartoon steam jet anchored strictly at the visible nostril (x=22, y=210),
+ *  narrow at origin -> expanding fluffy billowing puffs -> softer translucent trailing puffs at tip! (640 x 420) */
 export const fxSnortSteam = (p: Pen, t: number) => {
   const e = Math.sin(clamp(t, 0, 1) * Math.PI);
-  const grow = 0.48 + 0.56 * clamp(t * 1.45, 0, 1);
-  const shrink = t < 0.74 ? 1.0 : Math.max(0, 1.0 - (t - 0.74) / 0.26);
-  if (shrink <= 0.02) return;
+  const grow = 0.42 + 0.58 * clamp(t * 1.55, 0, 1);
+  const fadeOut = t < 0.72 ? 1.0 : Math.max(0, 1.0 - (t - 0.72) / 0.28);
+  if (fadeOut <= 0.02) return;
   const g = p.g;
   g.save();
+  const drawCircle = (cx: number, cy: number, r: number, fill: string, alpha = 1) => {
+    g.globalAlpha = alpha;
+    g.beginPath();
+    g.arc(cx, cy, Math.max(1, r), 0, Math.PI * 2);
+    g.fillStyle = fill;
+    g.fill();
+  };
+
+  // Narrow nozzle origin strictly at (x=22, y=210) sloping slightly downward (+7 deg) matching buffalo head angle!
+  const a = rad(7);
+  const dx = Math.cos(a), dy = Math.sin(a);
+  const x0 = 22, y0 = 210;
+  const len = 465 * grow;
+
+  // Main dense billowing core cone (tight & narrow at nostril, expanding outward)
+  const core: [number, number, number][] = [
+    [0.02,  0, 12],
+    [0.10, -3, 21],
+    [0.21,  6, 33],
+    [0.35, -9, 45],
+    [0.50, 11, 54],
+    [0.65, -8, 52],
+    [0.77,  9, 42],
+  ];
+  const corePuffs = core.map(([u, perp, r0]) => [
+    x0 + dx * len * u - dy * perp,
+    y0 + dy * len * u + dx * perp,
+    r0 * (0.76 + 0.28 * e) * fadeOut,
+  ] as [number, number, number]);
+
+  // Soft dissipating translucent wisp puffs beyond the main plume tip
+  const wisps: [number, number, number, number][] = [
+    [0.86, -14, 30, 0.72],
+    [0.92,  16, 25, 0.56],
+    [0.98,  -6, 18, 0.38],
+  ];
+  for (const [u, perp, r0, al] of wisps) {
+    const cx = x0 + dx * len * u - dy * perp;
+    const cy = y0 + dy * len * u + dx * perp;
+    const r = r0 * (0.75 + 0.30 * e) * fadeOut;
+    drawCircle(cx, cy, r + 4 * fadeOut, INK, al * 0.55);
+    drawCircle(cx, cy, r, "#eef6fc", al);
+  }
+
+  for (const [cx, cy, r] of corePuffs) drawCircle(cx, cy, r + 5.5 * fadeOut, INK, 1);
+  for (const [cx, cy, r] of corePuffs) drawCircle(cx, cy, r, "#ddebf7", 1);
+  for (const [cx, cy, r] of corePuffs) drawCircle(cx - r * 0.08, cy - r * 0.14, r * 0.86, "#ffffff", 1);
+  g.restore();
+};
+
+/** Fixes A2 & A3: Small separate warm-terracotta impact pufflets strictly around hip/torso crash zone —
+ *  ZERO puff near ông chủ's cheek/head and ZERO puff covering feet or detached sandal! (760 x 460) */
+export const fxDustBurst = (p: Pen, t: number) => {
+  const u = clamp(t, 0, 1);
+  const grow = Math.sin(clamp(u / 0.34, 0, 1) * (Math.PI / 2));
+  const shrink = u < 0.48 ? 1.0 : Math.max(0, 1.0 - (u - 0.48) / 0.52);
+  const scale = (0.36 + 0.64 * grow) * (shrink ** 1.15);
+  if (scale <= 0.04) return;
+  const spread = 1 - (1 - u) ** 2.2;
+  const g = p.g;
+  g.save();
+
   const drawCircle = (cx: number, cy: number, r: number, fill: string) => {
     g.beginPath();
     g.arc(cx, cy, Math.max(1, r), 0, Math.PI * 2);
     g.fillStyle = fill;
     g.fill();
   };
-  // Two fluffy billowing round cloud clusters (upper & lower nostril!) — 100% opaque crisp clouds, ZERO bleed-through lines!
-  const puffs: [number, number, number][] = [];
-  for (const [oy, angDeg] of [[-44, -12], [44, 12]] as const) {
-    const a = rad(angDeg);
-    const dx = Math.cos(a), dy = Math.sin(a);
-    const x0 = 66, y0 = 210 + oy * 0.45;
-    const len = 365 * grow;
-    const steps: [number, number, number][] = [
-      [0.06, 0, 22], [0.20, -6, 36], [0.36, 8, 48], [0.54, -10, 58], [0.72, 12, 66], [0.88, -6, 60], [0.96, 8, 46],
-    ];
-    for (const [u, perp, r0] of steps) {
-      const cx = x0 + dx * len * u - dy * perp;
-      const cy = y0 + dy * len * u + dx * perp;
-      const r = r0 * (0.72 + 0.34 * e) * shrink;
-      puffs.push([cx, cy, r]);
-    }
-  }
-  for (const [cx, cy, r] of puffs) drawCircle(cx, cy, r + 6.5 * shrink, INK);
-  for (const [cx, cy, r] of puffs) drawCircle(cx, cy, r, "#ddebf7");
-  for (const [cx, cy, r] of puffs) drawCircle(cx - r * 0.08, cy - r * 0.14, r * 0.86, "#ffffff");
-  g.restore();
-};
 
-/** Big dramatic billowing ground-impact warm dust burst peaking 5-14 frames AFTER ông chủ hits the bricks! (760 x 460) */
-export const fxDustBurst = (p: Pen, t: number) => {
-  const bloom = Math.sin(clamp(t * 2.1, 0, 1) * (Math.PI / 2));
-  const spread = 1 - (1 - clamp(t, 0, 1)) ** 2.4;
-  const shrink = t < 0.62 ? 1.0 : Math.max(0, 1.0 - (t - 0.62) / 0.38);
-  if (shrink <= 0.02) return;
-  const g = p.g;
-  g.save();
-  const drawBall = (cx: number, cy: number, rx: number, ry: number, fill: string) => {
-    g.beginPath();
-    g.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
-    g.fillStyle = fill;
-    g.fill();
-  };
-  const puffs: [number, number, number, string, string][] = [
-    [-250, -35, 84, "#dcc39f", "#f7ecda"],
-    [-165, -115, 102, "#d8bc94", "#f5e7d0"],
-    [-45, -155, 114, "#e2caa6", "#fbf3e4"],
-    [75, -148, 108, "#dabf96", "#f8eedc"],
-    [185, -108, 98, "#d4b488", "#f3e2c6"],
-    [255, -32, 82, "#dcc39f", "#f7ecda"],
-    [-110, -45, 86, "#cfa87c", "#eed9b8"],
-    [15, -62, 96, "#d7b48a", "#f5e5cb"],
-    [125, -42, 84, "#cfa87c", "#eed9b8"],
+  // 5 compact, clearly separated clay-dust pufflets blooming UPWARD from torso/hip ground slam (never touching head/left or sandal/right!)
+  const clusters: [number, number, number, number, number, number][] = [
+    // [startDx, endDx, startDy, endDy, rMain, rSub]
+    [-55, -108, -32, -105, 25, 17],
+    [10,   18,  -48, -138, 28, 19],
+    [82,  136,  -38, -112, 26, 18],
+    [-18, -42,  -12,  -44, 21, 14],
+    [124, 182,  -14,  -48, 22, 15],
   ];
-  const computed = puffs.map(([dx, dy, r0, sh, hi]) => {
-    const cx = 380 + dx * (0.38 + 0.72 * spread);
-    const cy = 375 + dy * (0.32 + 0.78 * spread);
-    const r = r0 * (0.45 + 0.75 * bloom) * shrink;
-    return { cx, cy, rx: r * 1.14, ry: r * 0.90, sh, hi };
-  });
-  for (const c of computed) drawBall(c.cx, c.cy, c.rx + 6.5 * shrink, c.ry + 6.5 * shrink, INK);
-  for (const c of computed) drawBall(c.cx, c.cy, c.rx, c.ry, c.sh);
-  for (const c of computed) drawBall(c.cx - c.rx * 0.06, c.cy - c.ry * 0.14, c.rx * 0.85, c.ry * 0.78, c.hi);
-  for (let i = 0; i < 10; i++) {
-    const a = rad(190 + i * 18);
-    const d = 115 + 245 * spread;
+
+  const rim = Math.max(2.0, 3.8 * shrink);
+  for (let i = 0; i < clusters.length; i++) {
+    const [x0, x1, y0, y1, rA, rB] = clusters[i];
+    const life = clamp(1 - Math.max(0, u - (0.44 + (i % 3) * 0.07)) / 0.44, 0, 1);
+    const s = (0.40 + 0.60 * grow) * (life ** 1.1);
+    if (s <= 0.05) continue;
+    const cx = 380 + x0 + (x1 - x0) * spread;
+    const cy = 382 + y0 + (y1 - y0) * spread;
+    const ra = rA * s, rb = rB * s;
+    const sx = cx + (x1 >= 0 ? ra * 0.70 : -ra * 0.70);
+    const sy = cy - ra * 0.22;
+    drawCircle(cx, cy, ra + rim, INK);
+    drawCircle(sx, sy, rb + rim, INK);
+    drawCircle(cx, cy, ra, "#c79b76");
+    drawCircle(sx, sy, rb, "#c79b76");
+    drawCircle(cx - ra * 0.12, cy - ra * 0.16, ra * 0.80, "#e3c4a4");
+    drawCircle(sx - rb * 0.12, sy - rb * 0.16, rb * 0.78, "#e3c4a4");
+  }
+
+  // Tiny terracotta pebbles arcing strictly upward above impact
+  for (let i = 0; i < 5; i++) {
+    const a = rad(225 + i * 22);
+    const d = 70 + 165 * spread;
     const px = 380 + Math.cos(a) * d;
-    const py = 355 + Math.sin(a) * d * 0.85 + 110 * t * t;
-    p.ell(px, py, 11 * shrink, 8 * shrink, "#b66c54", 4 * shrink);
+    const py = 365 + Math.sin(a) * d * 0.85 + 95 * u * u;
+    p.ell(px, py, 6.2 * shrink, 4.6 * shrink, "#a3684c", 2.4 * shrink);
   }
   g.restore();
 };

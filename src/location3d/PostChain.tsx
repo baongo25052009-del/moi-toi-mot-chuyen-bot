@@ -133,11 +133,11 @@ void main() {
   col *= mix(vec3(1.0), vec3(1.048, 1.020, 0.964), hiMask * 0.62);
   col += vec3(0.008, 0.010, 0.022) * shMask * 0.48;
 
-  // 3) Jewel-tone painted-world chroma lift for crisp mobile pop without neon clipping
+  // 3) Balanced painted-world chroma lift (calm warm colors without neon terracotta clipping)
   float maxC = max(col.r, max(col.g, col.b));
   float minC = min(col.r, min(col.g, col.b));
   float sat = (maxC - minC) / max(maxC, 0.001);
-  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.28;
+  float vib = (1.0 - clamp(sat, 0.0, 1.0)) * 0.14;
   float l2 = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(l2), col, 1.0 + vib);
 
@@ -146,9 +146,9 @@ void main() {
   float midMask = smoothstep(0.04, 0.25, l2) * (1.0 - smoothstep(0.75, 1.05, l2));
   col += vec3(gHash * 0.002 * midMask);
 
-  // 5) Subtle cinematic optical framing vignette (keeps sunlit edges airy while anchoring twilight corners)
-  vec2 centered = (vUv - 0.5) * vec2(1.04, 0.95);
-  float vig = 1.0 - smoothstep(0.54, 0.98, length(centered)) * 0.085;
+  // 5) Subtle cinematic 4-corner optical framing vignette
+  vec2 centered = (vUv - 0.5) * vec2(1.06, 0.96);
+  float vig = 1.0 - smoothstep(0.50, 0.96, length(centered)) * 0.13;
   col *= vig;
 
   gl_FragColor = vec4(max(col, vec3(0.0)), src.a);

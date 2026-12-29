@@ -253,19 +253,19 @@ export const ALLOWED_LOCATIONS = [
 
 export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
   rule_bent: [
-    "open_world_marathon_city", "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
+    "open_world_marathon_city", "open_world_dalat_pine_villa", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_saigon_rooftop_skyline",
     "open_world_carnival_ferris", "open_world_cable_car_sky", "open_world_temple_bamboo", "open_world_livingroom",
     "open_world_comedy_market", "open_world_workshop", "open_world_classroom", "open_world_village",
     "open_world_harbor", "open_world_park", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
   ],
   history_weird: [
-    "open_world_marathon_city", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
+    "open_world_marathon_city", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_halong_floating_village", "open_world_dalat_pine_villa", "open_world_temple_bamboo",
     "open_world_school_track", "racetrack", "harbor", "deck", "railway", "plains",
     "gallery", "palace132", "temple", "open_world_snow_mountain", "open_world_courtroom",
     "open_world_comedy_market", "open_world_village", "open_world_vietnam_street",
   ],
   clever_trick: [
-    "open_world_marathon_city", "open_world_hoian_lantern_river", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
+    "open_world_marathon_city", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "vuon_ao_sen_v54", "open_world_saigon_rooftop_skyline", "open_world_dalat_pine_villa", "open_world_halong_floating_village",
     "open_world_penthouse_office", "open_world_courtroom", "open_world_comedy_market", "bankvault",
     "gameshow", "gallery", "open_world_carnival_ferris", "open_world_livingroom",
     "open_world_classroom", "office", "open_world_cafe", "open_world_vietnam_street", "open_world_vietnam_bakery_inside",
@@ -276,7 +276,7 @@ export const GENRE_LOCATIONS: Record<Genre, readonly string[]> = {
     "open_world_camp_forest", "open_world_spaceport", "cockpit", "desert", "deck", "railway", "open_world_workshop",
   ],
   whatif: [
-    "open_world_marathon_city", "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
+    "open_world_marathon_city", "open_world_saigon_rooftop_skyline", "open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "open_world_halong_floating_village", "open_world_dalat_pine_villa",
     "open_world_cable_car_sky", "open_world_carnival_ferris", "open_world_tropical_beach", "open_world_snow_mountain",
     "open_world_desert_island", "open_world_penthouse_office", "open_world_temple_bamboo", "open_world_school_track",
     "open_world_comedy_market", "open_world_livingroom", "open_world_village", "open_world_city", "open_world_vietnam_street",
@@ -2571,10 +2571,10 @@ ${recentList}
      * Kiểu tóc (hair — 22 kiểu): ${JSON.stringify(HAIR)}
      * Trang phục (outfit — 26 bộ): ${JSON.stringify(OUTFITS)}
      * Mũ (hat — 20 kiểu): ${JSON.stringify(HATS)}
-     * Kính mắt (glasses): ["none", "round", "square", "sunglasses", "sportShades", "heartShades", "monocle"]
+     * Kính mắt (glasses): ["none", "round", "square", "monocle"] (ƯU TIÊN "none"/gọng trong suốt để thấy rõ mắt & lông mày; CHỈ dùng "sunglasses"/"sportShades"/"heartShades" khi kịch bản thật sự cần!)
      * Dáng người (build): ["normal", "big", "skinny", "kid", "tall"] + phụ kiện mustache / beard / lashes / accentColor.
      * Tự phối màu áo & tóc hài hòa, bám sát vai trò nhân vật (VD: cô thợ bánh, bác tài xế, ông thợ sửa đồng hồ, chị bán hoa...) — **KHÔNG chép lại mẫu cũ!**
-   - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", có ít nhất 1 cảnh "vast" cho cảnh toàn rộng!), đảm bảo **>= 3 cảnh cận mặt ("close") và >= 2 cảnh cận vật chứng ("focus": "prop:...")**!
+   - ĐẶT "focus": "<actorId>" trên MỌI cảnh! Đổi cỡ cảnh "framing" linh hoạt >= 3 cỡ ("close", "medium", "full", "wide", cảnh toàn "vast" giữ <= 2 giây!), đảm bảo **>= 3 cảnh cận mặt ("close") và >= 2 cảnh cận vật chứng ("focus": "prop:...")**, nhân vật ở cảnh trung chiếm **55–65% chiều cao khung** và tắt hoàn toàn làm mờ hậu cảnh (0-DOF nét mọi khuôn mặt)!
    - **QUY TẮC 12 LUẬT CỨNG (skills/moitoi-claude-shorts):**
      * **NÓI GÌ THẤY NẤY**: tắt tiếng vẫn đoán được từng câu đang kể gì (nói Mặt Trăng/ảnh/bụi/số tiền -> phải có đúng bối cảnh/đạo cụ đó, cấm bãi tên lửa lạc quẻ!).
      * **KHÔNG BỊA**: CẤM tự bịa "AI đã xác nhận", "ba vết bụi tương tự", "suốt nửa thế kỷ" hay "bức ảnh năm xưa" không rõ tên tàu/năm! Chuyện thật phải nêu rõ mốc/nguồn; chuyện giả tưởng nói rõ "Nếu...".
@@ -3083,7 +3083,7 @@ const CURATED_HERO_PALETTES: Array<{ color: string; accentColor: string }> = [
 const CURATED_HAIR_COLORS = ["#1b1d28", "#3a2417", "#5c351e", "#7a4a24", "#2e1f47", "#334155", "#6b2b23", "#cbd5e1"];
 const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress"].includes(o));
 const GENERAL_HAIRS = HAIR.filter((h) => h !== "none" && h !== "ancientTopknot");
-const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "round", "square", "sunglasses", "sportShades", "monocle"];
+const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "none", "round", "square", "monocle"];
 const GENERAL_HATS: Array<string> = ["none", "none", "none", "none", "cap", "beanie", "beret", "bowler", "straw", "headphones", "bandana"];
 
 export interface RecentCastMemory {
@@ -4268,6 +4268,21 @@ async function main() {
       execFileSync("npx", vqaArgs, { cwd: REPO_ROOT, stdio: "inherit" });
     } catch {
       visualFailed = true;
+    }
+
+    // v55 0.5s contact-sheet & freeze/black-frame/loudness audit via tools/kiem_tra_video.py (best-effort diagnostic sheet)
+    const kiemTraPy = path.join(REPO_ROOT, "tools", "kiem_tra_video.py");
+    if (fs.existsSync(kiemTraPy)) {
+      try {
+        console.log(`\n🎞️ Xuất lưới khung 0.5s & đo âm lượng/đứng hình (tools/kiem_tra_video.py)...`);
+        execFileSync("python3", [kiemTraPy, mp4Path, "--out", path.join(outDir, "qa-05s")], {
+          cwd: REPO_ROOT,
+          stdio: "inherit",
+          timeout: 60_000,
+        });
+      } catch (e) {
+        console.warn(`⚠️ tools/kiem_tra_video.py cảnh báo (không chặn render): ${String(e).slice(0, 200)}`);
+      }
     }
 
     if (!gateFailed && !fullGateFailed && !visualFailed) {
