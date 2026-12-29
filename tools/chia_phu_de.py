@@ -7,9 +7,23 @@ import argparse, json, pathlib, re, sys, unicodedata
 from difflib import SequenceMatcher
 
 # Cụm hay bị tách nhầm. Thấy lỗi nào thì thêm vào đây.
-TU_GHEP = ['nhà thiên văn học', 'thiên văn học', 'phi thuyền', 'vũ trụ', 'ánh sáng', 'đôi khi', 'thế giới', 'hiện đại', 'xác nhận',
-           'công trình', 'thấu kính', 'nhỏ xíu', 'bí ẩn', 'mặt trăng', 'trái đất', 'người ngoài hành tinh', 'hành tinh', 'tự hành',
-           'thỏ ngọc', 'khải hoàn môn', 'dân mạng', 'giả thuyết', 'điều khiển', 'cà rốt', 'quang học', 'kinh điển', 'căn cứ']
+TU_GHEP = [
+    'nhà thiên văn học', 'thiên văn học', 'phi thuyền', 'vũ trụ', 'ánh sáng', 'đôi khi', 'thế giới', 'hiện đại', 'xác nhận',
+    'công trình', 'thấu kính', 'nhỏ xíu', 'bí ẩn', 'mặt trăng', 'trái đất', 'người ngoài hành tinh', 'hành tinh', 'tự hành',
+    'thỏ ngọc', 'khải hoàn môn', 'dân mạng', 'giả thuyết', 'điều khiển', 'cà rốt', 'quang học', 'kinh điển', 'căn cứ',
+    # Cụm từ ghép tiếng Việt đời sống & làng quê (v55)
+    'ông chủ ruộng', 'sân gạch đỏ', 'gốc chuối xanh', 'bụi chuối xanh', 'đàn gà trống', 'hết đường chối', 'bơi tụ lại', 'cười tít mắt', 'mỉm cười hiền', 'con trâu già', 'chú trâu đồng',
+    'mùa gặt', 'vàng ươm', 'ông chủ', 'keo kiệt', 'quỵt sạch', 'tiền công', 'cậu bé',
+    'sân gạch', 'trâu bò', 'heo hồng', 'gà trống', 'ngoái cổ', 'hóng chuyện',
+    'con trâu', 'trâu già', 'hết nắng', 'mỉm cười', 'ra hiệu', 'gốc chuối', 'đống rơm',
+    'trâu đồng', 'hừ mũi', 'thật to', 'mèo vàng', 'chó con', 'đứng chắn', 'lối giếng',
+    'ái chà', 'xù nợ', 'ban ngày', 'sáng sớm', 'giấy tờ', 'nói chuyện', 'dấu đỏ', 'đừng hòng', 'một xu',
+    'ao sen', 'nở rộ', 'bà cụ', 'thong thả', 'quyển sổ', 'hợp đồng', 'mặt ao', 'trong vắt',
+    'đàn vịt', 'cá chép', 'chờ xem', 'lật kèo', 'hết đường', 'hốt hoảng', 'cắm cổ',
+    'chạy biến', 'bờ ao', 'trốn nợ', 'bụi chuối', 'vấp phải', 'lăn kềnh', 'nhắc nhẹ', 'khoản phạt',
+    'chậm trả', 'ghi rõ', 'trang sổ', 'cả làng', 'chằm chằm', 'run rẩy', 'xấp tiền', 'trả đủ', 'gấp đôi',
+    'tít mắt', 'lão chủ', 'mếu máo', 'chiếc dép',
+]
 NGAT = '.,;:!?…'
 BO = '"“”\'()[]'
 
