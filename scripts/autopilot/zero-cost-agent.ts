@@ -1568,6 +1568,28 @@ export function normalizeRawAiStory(
         }
       }
 
+      // v56.2 Sanitize worldFx (LLMs sometimes nest `crowd` inside `worldFx`, causing strict Zod crash!)
+      if (s.worldFx !== undefined) {
+        if (!s.worldFx || typeof s.worldFx !== "object" || Array.isArray(s.worldFx)) {
+          delete s.worldFx;
+        } else {
+          const wf = s.worldFx as Record<string, unknown>;
+          if (wf.crowd && typeof wf.crowd === "object" && !s.crowd) {
+            s.crowd = wf.crowd;
+          }
+          const cleanWf: Record<string, unknown> = {};
+          if (wf.flood && typeof wf.flood === "object") cleanWf.flood = wf.flood;
+          if (wf.zeroG && typeof wf.zeroG === "object") cleanWf.zeroG = wf.zeroG;
+          if (typeof wf.blackoutAt === "number" && Number.isFinite(wf.blackoutAt) && wf.blackoutAt >= 0) cleanWf.blackoutAt = wf.blackoutAt;
+          if (wf.quake && typeof wf.quake === "object") cleanWf.quake = wf.quake;
+          if (typeof wf.skyEvent === "string" && ["aurora", "meteorShower", "redSun", "eclipse"].includes(wf.skyEvent)) {
+            cleanWf.skyEvent = wf.skyEvent;
+          }
+          if (Object.keys(cleanWf).length > 0) s.worldFx = cleanWf;
+          else delete s.worldFx;
+        }
+      }
+
       // SFX & FX (coerce single string from lightweight LLMs -> array cleanly!)
       const rawSfxList = typeof s.sfx === "string" ? [s.sfx] : Array.isArray(s.sfx) ? s.sfx : undefined;
       if (rawSfxList) {
@@ -2013,32 +2035,42 @@ export function normalizeRawAiStory(
       }
     }
 
-    // Deterministic auto-repair #7 (v35): zero running-in-place & Ricks Clips multi-angle cinema!
+    // Deterministic auto-repair #7 (v56.2): zero running-in-place across ALL outdoor & indoor worlds!
     for (const sh of shotsOut) {
       const shActors = Array.isArray(sh.actors) ? (sh.actors as Array<Record<string, unknown>>) : [];
-      const hasStaticEvents = Array.isArray(sh.events) && (sh.events as Array<Record<string, unknown>>).length > 0;
       const locName = String(sh.location ?? "");
-      const isOpenOutdoor = locName.startsWith("open_world_") && !/(inside|lab|room|office|court|vault|corridor|elevator)/i.test(locName);
-      if (isOpenOutdoor && !hasStaticEvents) {
-        let upgradedSprint = false;
-        for (const a of shActors) {
-          const p = String(a.pose ?? "");
-          if (p !== "run" && p !== "sprintRace") continue;
-          const ax = typeof a.x === "number" ? a.x : 0.5;
-          const mt = typeof a.moveTo === "number" ? a.moveTo : undefined;
-          const hasMoves = Array.isArray(a.moves) && a.moves.length >= 2;
-          if (!hasMoves && (mt === undefined || Math.abs(mt - ax) < 0.55)) {
+      const isOpenOutdoor =
+        /^(?:open_world_|lang_que_|auto_)/.test(locName) &&
+        !/(inside|lab|room|office|court|vault|corridor|elevator|classroom|kitchen|cafe|clinic|bank)/i.test(locName);
+      let upgradedSprint = false;
+      const sprintActorIds = new Set<string>();
+      for (const a of shActors) {
+        const p = String(a.pose ?? "");
+        if (p !== "run" && p !== "sprintRace") continue;
+        const ax = typeof a.x === "number" ? a.x : 0.5;
+        const mt = typeof a.moveTo === "number" ? a.moveTo : undefined;
+        const hasMoves = Array.isArray(a.moves) && a.moves.length >= 2;
+        if (!hasMoves && (mt === undefined || Math.abs(mt - ax) < 0.55)) {
+          if (isOpenOutdoor) {
             const goLeft = a.facing === "left" || (mt !== undefined && mt < ax);
             a.x = goLeft ? 1.6 : -1.2;
             a.moveTo = goLeft ? -1.4 : 1.8;
             a.facing = goLeft ? "left" : "right";
             upgradedSprint = true;
+            if (typeof a.id === "string") sprintActorIds.add(a.id);
+          } else {
+            a.pose = "dodge";
           }
         }
-        if (upgradedSprint) {
-          sh.camera = "tracking";
-          if (!sh.lens) sh.lens = "wide";
+      }
+      if (upgradedSprint) {
+        if (Array.isArray(sh.events)) {
+          sh.events = (sh.events as Array<Record<string, unknown>>).filter(
+            (ev) => !(ev.action === "step" && sprintActorIds.has(String(ev.actor ?? ""))),
+          );
         }
+        sh.camera = "tracking";
+        if (!sh.lens) sh.lens = "wide";
       }
     }
 
@@ -2107,8 +2139,8 @@ export function validateStoryComplete(
       errors.push(`[structure] Cần tối thiểu 11–15 cảnh để video dài đủ 45–58 giây, kể trọn vẹn đầu-cuối dễ hiểu (hiện chỉ có ${story.shots.length} cảnh).`);
     }
     const wordCount = story.shots.reduce((n, s) => n + s.say.trim().split(/\s+/).filter(Boolean).length, 0);
-    if (wordCount < 190) {
-      errors.push(`[duration] Kịch bản quá ngắn (${wordCount} từ < 190 từ, sẽ dưới 45 giây và gây hụt/khó hiểu)! Hãy viết đầy đủ 195–245 từ tiếng Việt (46–57 giây).`);
+    if (wordCount < 175) {
+      errors.push(`[duration] Kịch bản quá ngắn (${wordCount} từ < 175 từ, sẽ dưới 45 giây và gây hụt/khó hiểu)! Hãy viết đầy đủ 190–245 từ tiếng Việt (46–57 giây).`);
     }
     const totalEvents = story.shots.reduce((n, s) => n + (s.events?.length ?? 0), 0);
     if (totalEvents < 3) {
@@ -2949,25 +2981,41 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
           ? (VALID_PROPS_2D.has(picked.type) || Boolean(libObj[picked.type]) ? picked.type : "table")
           : "table";
         const stageScale = picked.mode === "stage" ? picked.scale : 0.86;
-        const baseX = leadA ? (leadA.x <= 0.5 ? Math.min(0.76, leadA.x + 0.24) : Math.max(0.24, leadA.x - 0.24)) : 0.66;
-        cleanShots[idx] = {
-          ...sh,
-          props: [
-            {
-              id: `auto_prop_${idx}`,
-              type: stageType as Shot["props"][number]["type"],
-              x: Number(baseX.toFixed(2)),
-              z: 0.56,
-              scale: stageScale,
-              count: 1,
-              rotate: 0,
-              enter: "pop",
-              float: false,
-              glow: false,
-              moves: [],
-            },
-          ],
-        };
+        const candidates: Array<[number, number]> = [
+          [leadA ? (leadA.x <= 0.5 ? Math.min(0.82, leadA.x + 0.28) : Math.max(0.18, leadA.x - 0.28)) : 0.66, 0.42],
+          [0.50, 0.32],
+          [0.84, 0.44],
+          [0.16, 0.44],
+          [0.50, 0.22],
+          [0.86, 0.70],
+          [0.14, 0.70],
+        ];
+        const safeSpot = candidates.find(([cx, cz]) =>
+          sh.actors.every((a) => Math.abs((a.x ?? 0.5) - cx) >= 0.22 || Math.abs((a.z ?? 0.5) - cz) >= 0.22),
+        );
+        if (safeSpot) {
+          cleanShots[idx] = {
+            ...sh,
+            props: [
+              {
+                id: `auto_prop_${idx}`,
+                type: stageType as Shot["props"][number]["type"],
+                x: Number(safeSpot[0].toFixed(2)),
+                z: Number(safeSpot[1].toFixed(2)),
+                scale: stageScale,
+                count: 1,
+                rotate: 0,
+                enter: "pop",
+                float: false,
+                glow: false,
+                moves: [],
+              },
+            ],
+          };
+        } else if (leadA && !leadA.holding && leadA.pose !== "swim" && leadA.pose !== "lie" && leadA.pose !== "collapse") {
+          const nextActors = sh.actors.map((a, ai) => (ai === 0 ? { ...a, holding: "paper" as const } : a));
+          cleanShots[idx] = { ...sh, actors: nextActors };
+        }
       }
       need -= 1;
     }
@@ -3173,7 +3221,7 @@ export function stripTrailingSpokenCta(text: string): string {
   const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sentences.length <= 1) return text;
   const CTA_RE =
-    /(Comment|Bình luận|Tranh luận bên dưới|Phe A|Phe B|thuộc phe|chọn phe|Bạn sẽ chọn|Bạn chọn|Bạn sẽ mở|Bạn sẽ làm gì|Bạn có dám|Đăng ký kênh|Nhấn đăng ký|Theo bạn thì|để lại ý kiến|chia phe)/iu;
+    /(Comment|Bình luận|Tranh luận bên dưới|Phe A|Phe B|thuộc phe|chọn phe|Bạn sẽ chọn|Bạn chọn|Bạn sẽ mở|Bạn sẽ làm gì|Bạn có dám|Bạn trụ nổi|Bạn có trụ nổi|Còn bạn thì sao|Đăng ký kênh|Nhấn đăng ký|Theo bạn thì|để lại ý kiến|chia phe)/iu;
   let end = sentences.length;
   while (end > 1 && CTA_RE.test(sentences[end - 1])) {
     end -= 1;

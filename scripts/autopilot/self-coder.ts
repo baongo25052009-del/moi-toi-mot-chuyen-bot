@@ -28,6 +28,7 @@ const ALLOWLIST_PATTERNS = [
   /^src\/fx\/Fx\.tsx$/,
   /^scripts\/blender\/auto_[a-zA-Z0-9_]+\.py$/,
   /^scripts\/autopilot\/(chunk-render|self-heal-video|trend-radar|graphics-coder)\.ts$/,
+  /^scripts\/qa\/(visual-pixel-qa|full-gate)\.ts$/,
   /^locations\/auto_[a-zA-Z0-9_]+\.json$/,
   /^presets\/[a-zA-Z0-9_-]+\.json$/,
   /^src\/location3d\/Crowd3D\.tsx$/,

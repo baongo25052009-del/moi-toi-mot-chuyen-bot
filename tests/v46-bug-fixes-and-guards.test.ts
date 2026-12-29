@@ -67,7 +67,7 @@ test("v46 all 3 new monumental 3D worlds pass both loadLibrary() and validateWor
 test("v46 Gemini fast-timeout cap, workflow LLM-stats persistence & prop aliases are locked in", () => {
   assert.equal(PRIORITY_GEMINI_MODELS[0], "gemini-4-hydrogen");
   const gemSrc = fs.readFileSync(path.join(REPO_ROOT, "scripts/autopilot/gemini-free.ts"), "utf8");
-  assert.ok(gemSrc.includes("28_000"));
+  assert.ok(gemSrc.includes("52_000"));
 
   const wf = fs.readFileSync(path.join(REPO_ROOT, ".github/workflows/daily-youtube-autopilot.yml"), "utf8");
   assert.ok(wf.includes("state/llm-brain-stats.json"));

@@ -7,6 +7,7 @@ export const PRIORITY_GEMINI_MODELS = [
   "gemini-4-hydrogen",
   "gemini-2.5-flash",
   "gemini-flash-latest",
+  "gemini-3-flash-preview",
   "gemini-3.8-flash",
   "gemini-2.5-pro",
   "gemini-flash-lite-latest",
@@ -87,7 +88,7 @@ export async function callGeminiGenerateContent(
     systemInstruction,
     responseMimeType = "application/json",
     temperature = 0.85,
-    timeoutMs = 30_000,
+    timeoutMs = 45_000,
     log = () => {},
   } = opts;
 
@@ -122,7 +123,7 @@ export async function callGeminiGenerateContent(
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(Math.min(timeoutMs, 28_000)),
+          signal: AbortSignal.timeout(Math.min(timeoutMs, 52_000)),
         });
         if (!resp.ok) {
           const body = (await resp.text()).replaceAll(apiKey, "[REDACTED]").slice(0, 260);

@@ -137,3 +137,39 @@ test("v56.1 #6: visual-pixel-qa always measures white outlined + gold captions, 
     }
   }
 });
+
+test("v56.2 #7: Vision S2 is advisory (only S1 <4.5 or CPU checks block), worldFx.crowd is hoisted cleanly, and run-in-place repairs on lang_que_*", async () => {
+  const vqaSrc = fs.readFileSync(path.join(REPO, "scripts/qa/visual-pixel-qa.ts"), "utf8");
+  assert.ok(vqaSrc.includes("failedS1 === 0 && failedDeterministic === 0"), "visual-pixel-qa must only fail on S1 blockers or deterministic CPU checks");
+  assert.ok(vqaSrc.includes("pass: !hardBroken"), "Vision overall >= 4.5 must not block upload as S2");
+
+  const gemSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/gemini-free.ts"), "utf8");
+  assert.ok(gemSrc.includes("52_000"), "Gemini request timeout cap must be >= 50s so full JSON scripts do not timeout at 28s");
+
+  const { stripTrailingSpokenCta } = await import("../scripts/autopilot/zero-cost-agent");
+  assert.equal(
+    stripTrailingSpokenCta("Mười tỷ là phần thưởng, nhưng tự do mới là chiến thắng lớn nhất! Bạn trụ nổi 100 ngày không Wi-Fi không?"),
+    "Mười tỷ là phần thưởng, nhưng tự do mới là chiến thắng lớn nhất!",
+  );
+
+  const rawWithCrowdInWorldFx = {
+    title: "Cú Chạy Khó Tin Giữa Làng Quê",
+    cast: { a: { name: "Thanh niên", color: "#2d5ea8", outfit: "shirt", hair: "short" } },
+    shots: Array.from({ length: 8 }, (_, i) => ({
+      say: `Cảnh ${i + 1} thanh niên phóng vụt qua con đường làng trước ánh mắt ngỡ ngàng của mọi người.`,
+      location: "lang_que_mua_gat_v54",
+      framing: "medium",
+      actors: [{ id: "a", x: 0.4, z: 0.55, pose: i === 1 ? "sprintRace" : "stand", expression: "determined", facing: "right" }],
+      worldFx: i === 1 ? { crowd: { kind: "runners", count: 16, area: "both" }, badKey: 123 } : undefined,
+    })),
+  };
+  const repaired = normalizeRawAiStory(rawWithCrowdInWorldFx, "whatif");
+  const shots = repaired.shots as Array<Record<string, unknown>>;
+  assert.equal(shots[1].worldFx, undefined, "Unknown worldFx keys must be stripped cleanly");
+  assert.ok(shots[1].crowd, "Misplaced worldFx.crowd must be hoisted to shot.crowd");
+  const runner = (shots[1].actors as Array<Record<string, unknown>>)[0];
+  assert.ok(
+    typeof runner.moveTo === "number" && Math.abs((runner.moveTo as number) - (runner.x as number)) >= 1.5,
+    "Static sprintRace on lang_que_* must auto-upgrade to full tracking sprint",
+  );
+});
