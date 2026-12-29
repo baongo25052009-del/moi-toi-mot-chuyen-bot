@@ -80,6 +80,17 @@
       "ok": false,
       "action": "alert",
       "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
+    },
+    {
+      "timestamp": "2026-12-29T08:43:26.956Z",
+      "runId": 52482730644,
+      "workflow": "daily-youtube-autopilot.yml",
+      "headSha": "dd63af40b6364356583037bae0f0d78922a865ce",
+      "kind": "code_error",
+      "ok": false,
+      "action": "alert",
+      "summary": "AI chưa tự vá được sau 3 lần (đã khôi phục nguyên trạng an toàn).",
+      "files": []
     }
   ]
 }

@@ -53,6 +53,27 @@
       "target": "scripts/autopilot/chunk-render.ts",
       "ok": false,
       "summary": "[attempt 2/3 ROLLED BACK] safety check blocked scripts/autopilot/chunk-render.ts: forbidden_pattern:rmSync/unlinkSync"
+    },
+    {
+      "timestamp": "2026-12-29T08:43:16.010Z",
+      "kind": "self-code",
+      "target": "scripts/autopilot/chunk-render.ts",
+      "ok": false,
+      "summary": "[attempt 1/3 ROLLED BACK]  enabled, indoor fogCrawl stripped, NFC, pure +0% rate & consistent narrator enforced\nok 231 - v26 lighting & zero-cost sanitizer: night/horror shadows enabled, indoor fogCrawl stripped, NFC, pure +0%"
+    },
+    {
+      "timestamp": "2026-12-29T08:43:18.963Z",
+      "kind": "self-code",
+      "target": "scripts/autopilot/chunk-render.ts",
+      "ok": false,
+      "summary": "[attempt 2/3 ROLLED BACK] safety check blocked scripts/autopilot/chunk-render.ts: forbidden_pattern:rmSync/unlinkSync"
+    },
+    {
+      "timestamp": "2026-12-29T08:43:26.955Z",
+      "kind": "self-code",
+      "target": "scripts/autopilot/chunk-render.ts",
+      "ok": false,
+      "summary": "[attempt 3/3 ROLLED BACK] safety check blocked scripts/autopilot/chunk-render.ts: forbidden_pattern:rmSync/unlinkSync"
     }
   ]
 }
