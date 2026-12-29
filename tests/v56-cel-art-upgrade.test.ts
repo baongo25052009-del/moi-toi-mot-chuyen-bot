@@ -110,3 +110,30 @@ test("v56 #5: normalizeRawAiStory repairs string sfx/fx, invalid event timing, d
   assert.ok(beatShots >= 7, `Expected >= 7 beat shots after auto-enrichment, got ${beatShots}`);
   assert.ok(totalEvents >= 3, `Expected >= 3 safe causal events after auto-enrichment, got ${totalEvents}`);
 });
+
+test("v56.1 #6: visual-pixel-qa always measures white outlined + gold captions, counts actor.holding in prop_density, and CI healer diagnoses QA failures", async () => {
+  const vqaSrc = fs.readFileSync(path.join(REPO, "scripts/qa/visual-pixel-qa.ts"), "utf8");
+  assert.ok(!vqaSrc.includes("if cinema_mode:"), "visual-pixel-qa must always check white outlined subtitles regardless of cinema_mode");
+  assert.ok(vqaSrc.includes("a.holding") && vqaSrc.includes("hasCohesiveOpenWorld"), "visual-pixel-qa must count actor.holding and cohesive open-world views");
+
+  const optSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/post-publish-optimizer.ts"), "utf8");
+  assert.ok(optSrc.includes("if (!dryRun) {\n      writeJsonAtomic(GROWTH_LOG_PATH"), "post-publish-optimizer --dry-run must not mutate state/growth-log.json");
+
+  const { diagnoseCiFailure } = await import("../scripts/autopilot/github-ci-healer");
+  const diag = diagnoseCiFailure("❌ VISUAL PIXEL QA FAILED (0 S1 blockers)\n  FAIL [S2] visual.final_caption_visible");
+  assert.equal(diag.kind, "code_error");
+  assert.ok(diag.targetFiles.includes("scripts/qa/visual-pixel-qa.ts"));
+
+  // Handheld items in fallback bank must attach to actor.holding, NEVER dropped as bare floor stickers
+  const epWithPhone = ALL_100_EPISODES.find((e) => e.id === "E057");
+  assert.ok(epWithPhone);
+  const built = buildFallbackShortFromBank(epWithPhone);
+  for (const sh of built.shots) {
+    for (const p of sh.props) {
+      assert.ok(
+        !["magnifier", "phone", "laptop", "cup"].includes(p.type),
+        `Must not drop handheld/tabletop "${p.type}" onto bare floor in shot "${sh.say.slice(0, 40)}"`,
+      );
+    }
+  }
+});

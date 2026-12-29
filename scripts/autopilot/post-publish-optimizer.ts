@@ -194,17 +194,19 @@ async function main() {
   if (!auth.ok) {
     const msg = `Chưa có quyền YouTube OAuth (${auth.code}) — bỏ qua kiểm tra sau khi đăng.`;
     console.warn(`⚠️ ${msg}`);
-    writeJsonAtomic(GROWTH_LOG_PATH, {
-      version: "v48",
-      updatedAt: nowIso,
-      lastRunSummary: msg,
-      medianViews: prevLog?.medianViews ?? 0,
-      videosChecked: 0,
-      commentsPostedThisRun: 0,
-      titlesSwappedThisRun: 0,
-      trackedVideos: prevLog?.trackedVideos ?? [],
-      entries: [...(prevLog?.entries ?? []), { at: nowIso, action: "skipped" as const, summary: msg }].slice(-24),
-    } satisfies GrowthLog);
+    if (!dryRun) {
+      writeJsonAtomic(GROWTH_LOG_PATH, {
+        version: "v48",
+        updatedAt: nowIso,
+        lastRunSummary: msg,
+        medianViews: prevLog?.medianViews ?? 0,
+        videosChecked: 0,
+        commentsPostedThisRun: 0,
+        titlesSwappedThisRun: 0,
+        trackedVideos: prevLog?.trackedVideos ?? [],
+        entries: [...(prevLog?.entries ?? []), { at: nowIso, action: "skipped" as const, summary: msg }].slice(-24),
+      } satisfies GrowthLog);
+    }
     return;
   }
 

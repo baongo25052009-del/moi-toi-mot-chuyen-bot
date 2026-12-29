@@ -2899,31 +2899,39 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     }
   }
 
-  // v55.1: Guarantee visual.prop_density (<= 50% empty-prop shots) BEFORE burning 90m rendering!
+  // v56.1: Guarantee rich visual prop staging WITHOUT dropping flat 2D handheld stickers onto bare concrete!
   if (cleanShots.length >= 6) {
-    const pickGroundedProp = (sayText: string, idx: number): { type: string; scale: number } => {
+    type PropSuggestion =
+      | { mode: "holding"; holding: Shot["actors"][number]["holding"] }
+      | { mode: "stage"; type: string; scale: number };
+
+    const pickStoryProp = (sayText: string, idx: number): PropSuggestion => {
       const low = sayText.toLowerCase();
-      if (/(điện thoại|tin nhắn|gọi|màn hình|app|video)/.test(low)) return { type: "phone", scale: 0.72 };
-      if (/(máy tính|ai |robot|dữ liệu|mật mã|thuật toán|hệ thống|camera|quét)/.test(low)) return { type: "table", scale: 0.88 };
-      if (/(kính lúp|soi|manh mối|dấu vết|bằng chứng|ảnh)/.test(low)) return { type: "magnifier", scale: 0.74 };
-      if (/(tiền|tỷ|triệu|nghìn|lương|giàu|vàng|bạc|trả công)/.test(low)) return { type: "money", scale: 0.78 };
-      if (/(sổ|giấy|hợp đồng|hóa đơn|thư|bản đồ|luật|đề kiểm tra)/.test(low)) return { type: "paper", scale: 0.75 };
-      if (/(đồng hồ|giờ|phút|giây|thời gian|đếm ngược)/.test(low)) return { type: "clock", scale: 0.76 };
-      if (/(vali|rương|két|hộp|túi|gói hàng|quà)/.test(low)) return { type: "briefcase", scale: 0.82 };
-      if (/(chìa khóa|khóa|cửa|mật khẩu)/.test(low)) return { type: "key", scale: 0.72 };
-      if (/(cà phê|trà|phở|bát|cốc|ly|quán|ăn|bánh)/.test(low)) return { type: "table", scale: 0.88 };
-      if (/(đèn|tối|đêm|bóng|sáng)/.test(low)) return { type: "lamp", scale: 0.85 };
-      const defaults: Array<{ type: string; scale: number }> = [
-        { type: "table", scale: 0.86 },
-        { type: "crate", scale: 0.84 },
-        { type: "chair", scale: 0.86 },
-        { type: "briefcase", scale: 0.82 },
+      if (/(điện thoại|tin nhắn|gọi|màn hình|app|video)/.test(low)) return { mode: "holding", holding: "phone" };
+      if (/(kính lúp|soi|manh mối|dấu vết|bằng chứng|ảnh)/.test(low)) return { mode: "holding", holding: "magnifier" };
+      if (/(tiền|tỷ|triệu|nghìn|lương|giàu|vàng|bạc|trả công)/.test(low)) return { mode: "holding", holding: "moneybag" };
+      if (/(sổ|giấy|hợp đồng|hóa đơn|thư|bản đồ|luật|đề kiểm tra)/.test(low)) return { mode: "holding", holding: "paper" };
+      if (/(chìa khóa|khóa|mật khẩu)/.test(low)) return { mode: "holding", holding: "key" };
+      if (/(cà phê|trà|phở|bát|cốc|ly|quán|ăn|bánh)/.test(low)) return { mode: "stage", type: "table", scale: 0.88 };
+      if (/(máy tính|ai |robot|dữ liệu|mật mã|thuật toán|hệ thống|camera|quét)/.test(low)) return { mode: "stage", type: "table", scale: 0.88 };
+      if (/(vali|rương|két|hộp|túi|gói hàng|quà)/.test(low)) return { mode: "stage", type: "briefcase_3d", scale: 0.84 };
+      const defaults: Array<{ mode: "stage"; type: string; scale: number }> = [
+        { mode: "stage", type: "table", scale: 0.86 },
+        { mode: "stage", type: "crate", scale: 0.84 },
+        { mode: "stage", type: "chair", scale: 0.86 },
+        { mode: "stage", type: "briefcase_3d", scale: 0.84 },
       ];
       return defaults[idx % defaults.length];
     };
 
+    const libObj = getLibrary().objects;
+    const hasVisualProp = (sh: Shot) =>
+      (sh.props?.length ?? 0) > 0 ||
+      sh.actors.some((a) => Boolean(a.holding)) ||
+      Boolean(sh.insert) ||
+      Boolean(sh.crowd);
     const emptyIdxs = cleanShots
-      .map((sh, i) => ({ i, empty: (sh.props?.length ?? 0) === 0 }))
+      .map((sh, i) => ({ i, empty: !hasVisualProp(sh) }))
       .filter((x) => x.empty)
       .map((x) => x.i);
     const maxEmpty = Math.floor(cleanShots.length * 0.45);
@@ -2932,26 +2940,35 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       if (need <= 0) break;
       const sh = cleanShots[idx];
       const leadA = sh.actors[0];
-      const baseX = leadA ? (leadA.x <= 0.5 ? Math.min(0.76, leadA.x + 0.24) : Math.max(0.24, leadA.x - 0.24)) : 0.66;
-      const picked = pickGroundedProp(sh.say ?? "", idx);
-      cleanShots[idx] = {
-        ...sh,
-        props: [
-          {
-            id: `auto_prop_${idx}`,
-            type: picked.type as Shot["props"][number]["type"],
-            x: Number(baseX.toFixed(2)),
-            z: 0.56,
-            scale: picked.scale,
-            count: 1,
-            rotate: 0,
-            enter: "pop",
-            float: false,
-            glow: false,
-            moves: [],
-          },
-        ],
-      };
+      const picked = pickStoryProp(sh.say ?? "", idx);
+      if (picked.mode === "holding" && leadA && !leadA.holding && leadA.pose !== "swim" && leadA.pose !== "lie" && leadA.pose !== "collapse") {
+        const nextActors = sh.actors.map((a, ai) => (ai === 0 ? { ...a, holding: picked.holding } : a));
+        cleanShots[idx] = { ...sh, actors: nextActors };
+      } else {
+        const stageType = picked.mode === "stage"
+          ? (VALID_PROPS_2D.has(picked.type) || Boolean(libObj[picked.type]) ? picked.type : "table")
+          : "table";
+        const stageScale = picked.mode === "stage" ? picked.scale : 0.86;
+        const baseX = leadA ? (leadA.x <= 0.5 ? Math.min(0.76, leadA.x + 0.24) : Math.max(0.24, leadA.x - 0.24)) : 0.66;
+        cleanShots[idx] = {
+          ...sh,
+          props: [
+            {
+              id: `auto_prop_${idx}`,
+              type: stageType as Shot["props"][number]["type"],
+              x: Number(baseX.toFixed(2)),
+              z: 0.56,
+              scale: stageScale,
+              count: 1,
+              rotate: 0,
+              enter: "pop",
+              float: false,
+              glow: false,
+              moves: [],
+            },
+          ],
+        };
+      }
       need -= 1;
     }
   }
@@ -3435,21 +3452,21 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
   return ensureUniqueCast(out as Record<string, Record<string, unknown>>, `${ep.id}:${ep.title}`, recent.combos) as Story["cast"];
 }
 
-/** Suggests a concrete visible prop matching the Vietnamese narration so shots never stay empty! */
-function inferPropForShotText(say: string): { type: string; scale: number } | null {
+/** Suggests a concrete visible prop matching the Vietnamese narration — handheld items attach to actor.holding, stage props stay grounded! */
+function inferPropForShotText(say: string): { type: string; scale: number; handheld?: boolean } | null {
   const s = say.toLowerCase();
-  if (/(trà sữa|ly trà|tách trà|cà phê|cốc nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9 };
-  if (/(chìa khóa|ổ khóa|mở khóa|vặn khóa)/i.test(s)) return { type: "key_3d", scale: 0.72 };
-  if (/(tài khoản|số dư|ngân hàng|chuyển khoản|điện thoại|tin nhắn|nhắn tin)/i.test(s)) return { type: "phone", scale: 0.85 };
+  if (/(trà sữa|ly trà|tách trà|cà phê|cốc nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9, handheld: true };
+  if (/(chìa khóa|ổ khóa|mở khóa|vặn khóa)/i.test(s)) return { type: "key", scale: 0.72, handheld: true };
+  if (/(tài khoản|số dư|ngân hàng|chuyển khoản|điện thoại|tin nhắn|nhắn tin)/i.test(s)) return { type: "phone", scale: 0.85, handheld: true };
   if (/(thỏi vàng|tập tiền|cọc tiền|tiền mặt|vali tiền|xấp tiền|đồng bạc)/i.test(s)) return { type: "money_pile_3d", scale: 0.85 };
   if (/(két sắt|mở két|cửa két)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
-  if (/(kính lúp|soi kỹ|soi kĩ|phóng to)/i.test(s)) return { type: "magnifier", scale: 0.65 };
-  if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92 };
+  if (/(kính lúp|soi kỹ|soi kĩ|phóng to)/i.test(s)) return { type: "magnifier", scale: 0.65, handheld: true };
+  if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92, handheld: true };
   if (/(hộp gỗ|chiếc hộp|rương|vali|cặp táp)/i.test(s)) return { type: "briefcase_3d", scale: 0.85 };
-  if (/(công thức|cuốn sách|cuốn sổ|sổ ảnh|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88 };
-  if (/(máy tính|laptop|siêu máy|hệ thống|quét ai)/i.test(s)) return { type: "laptop", scale: 0.85 };
+  if (/(công thức|cuốn sách|cuốn sổ|sổ ảnh|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88, handheld: true };
+  if (/(máy tính|laptop|siêu máy|hệ thống|quét ai)/i.test(s)) return { type: "table", scale: 0.88 };
   if (/(cánh cửa|bật mở|đóng sầm)/i.test(s)) return { type: "door", scale: 0.92 };
-  if (/(phong bì|lá thư|vé|thiệp)/i.test(s)) return { type: "envelope_3d", scale: 0.85 };
+  if (/(phong bì|lá thư|vé|thiệp)/i.test(s)) return { type: "paper", scale: 0.85, handheld: true };
   return null;
 }
 
@@ -3583,23 +3600,36 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
         ? (globalIdx % 2 === 0 ? "golden_anime" : "cinematic")
         : s.grade;
 
-      // v29 Auto-stage real story-matched prop if shot has no props yet
+      // v56.1 Auto-stage story-matched prop cleanly: handheld items go in actor.holding, stage props stay grounded!
       const shotProps = [...(s.props ?? [])];
-      if (shotProps.length === 0) {
+      if (shotProps.length === 0 && !fixedActors.some((a) => Boolean(a.holding))) {
         const inferred = inferPropForShotText(partSay);
-        if (inferred && (VALID_PROPS_2D.has(inferred.type) || Boolean(lib.objects[inferred.type]))) {
-          shotProps.push({
-            id: `story_prop_${globalIdx}`,
-            type: inferred.type,
-            x: 0.50,
-            z: 0.42,
-            scale: inferred.scale,
-            rotate: 0,
-            glow: false,
-            enter: "none",
-            float: false,
-            count: 1,
-          });
+        if (inferred) {
+          const lead = fixedActors[0];
+          if (
+            inferred.handheld &&
+            lead &&
+            !lead.holding &&
+            VALID_PROPS_2D.has(inferred.type) &&
+            lead.pose !== "swim" &&
+            lead.pose !== "lie" &&
+            lead.pose !== "collapse"
+          ) {
+            lead.holding = inferred.type as Shot["actors"][number]["holding"];
+          } else if (!inferred.handheld && (VALID_PROPS_2D.has(inferred.type) || Boolean(lib.objects[inferred.type]))) {
+            shotProps.push({
+              id: `story_prop_${globalIdx}`,
+              type: inferred.type,
+              x: 0.50,
+              z: 0.42,
+              scale: inferred.scale,
+              rotate: 0,
+              glow: false,
+              enter: "none",
+              float: false,
+              count: 1,
+            });
+          }
         }
       }
 

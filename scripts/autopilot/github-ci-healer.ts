@@ -30,6 +30,7 @@ const MONITORED_WORKFLOWS = [
   "autonomous-rd-evolution.yml",
   "render-v25-qa.yml",
   "post-publish-engagement.yml",
+  "post-publish-growth.yml",
 ];
 
 export type CiFailureKind = "transient" | "auth" | "known_pattern" | "code_error" | "unknown";
@@ -74,7 +75,7 @@ export function extractErrorSnippet(rawLog: string): string {
   const lines = rawLog.split(/\r?\n/);
   const hitIndices: number[] = [];
   for (let i = 0; i < lines.length; i++) {
-    if (/(?:##\[error\]|\[chunk-render ERROR\]|ERROR:|TypeError:|SyntaxError:|ReferenceError:|AssertionError|Unable to parse|Invalid argument|error TS\d+|not ok \d+|\bFAIL\s+\[|ANTI-FLAW SHIELD BLOCKED|OAuth đã hết hạn|failed with exit code)/i.test(lines[i])) {
+    if (/(?:##\[error\]|\[chunk-render ERROR\]|ERROR:|TypeError:|SyntaxError:|ReferenceError:|AssertionError|Unable to parse|Invalid argument|error TS\d+|not ok \d+|\bFAIL\s+\[|ANTI-FLAW SHIELD BLOCKED|FULL QA GATE FAILED|VISUAL PIXEL QA FAILED|QA failed after self-healing|ZERO-COST AGENT FAILED|OAuth đã hết hạn|failed with exit code)/i.test(lines[i])) {
       hitIndices.push(i);
     }
   }
@@ -159,9 +160,14 @@ export function diagnoseCiFailure(rawLog: string): CiDiagnosis {
     };
   }
 
-  // 5. General code / TS / test / FFmpeg / shader bug -> hand to self-coder 3-attempt loop
-  if (/(?:error TS\d+|AssertionError|TypeError:|SyntaxError:|ReferenceError:|\[chunk-render ERROR\]|not ok \d+|ANTI-FLAW SHIELD BLOCKED)/i.test(snippet)) {
-    const safeCandidates = mentionedFiles.length > 0 ? mentionedFiles : ["scripts/autopilot/chunk-render.ts", "src/extensions/custom-fx.tsx"];
+  // 5. General code / TS / test / QA / FFmpeg / shader bug -> hand to self-coder 3-attempt loop
+  if (/(?:error TS\d+|AssertionError|TypeError:|SyntaxError:|ReferenceError:|\[chunk-render ERROR\]|not ok \d+|ANTI-FLAW SHIELD BLOCKED|FULL QA GATE FAILED|VISUAL PIXEL QA FAILED|QA failed after self-healing|ZERO-COST AGENT FAILED)/i.test(snippet)) {
+    const qaFallback = /(?:VISUAL PIXEL QA|visual\.)/i.test(snippet)
+      ? ["scripts/qa/visual-pixel-qa.ts", "scripts/autopilot/zero-cost-agent.ts"]
+      : /(?:FULL QA GATE|asr\.wer|motion\.sharp)/i.test(snippet)
+        ? ["scripts/qa/full-gate.ts", "scripts/autopilot/zero-cost-agent.ts"]
+        : ["scripts/autopilot/chunk-render.ts", "src/extensions/custom-fx.tsx"];
+    const safeCandidates = mentionedFiles.length > 0 ? mentionedFiles : qaFallback;
     return {
       kind: "code_error",
       summary: `Phát hiện lỗi mã nguồn (${safeCandidates.join(", ")}) -> giao AI tự vá phẫu thuật + kiểm thử.`,

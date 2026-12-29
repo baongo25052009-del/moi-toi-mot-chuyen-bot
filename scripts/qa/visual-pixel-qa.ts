@@ -105,22 +105,19 @@ try:
         prev_arr = arr
 
         if idx >= max(0, len(files) - 3):
-            # Support both classic karaoke yellow/crimson AND cinemaMode crisp white outlined subtitles
+            # v56.1: Always detect BOTH karaoke gold/crimson AND crisp white outlined subtitles (v55/v56 standard mode uses white + active gold phrase!)
             cap_zone = arr[int(h * 0.58):int(h * 0.88), int(w * 0.08):int(w * 0.92), :]
             yellow_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] > 170) & (cap_zone[:, :, 2] < 130)
             red_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] < 110) & (cap_zone[:, :, 2] < 120)
             color_ratio = float((yellow_text | red_text).mean())
-            if cinema_mode:
-                # Outlined white dialogue letters: bright neutral white adjacent to near-black ink stroke
-                white = (cap_zone[:, :, 0] > 232) & (cap_zone[:, :, 1] > 232) & (cap_zone[:, :, 2] > 232)
-                dark = (cap_zone[:, :, 0] < 48) & (cap_zone[:, :, 1] < 44) & (cap_zone[:, :, 2] < 54)
-                dark_dil = np.zeros_like(dark)
-                for dy, dx in ((-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,2),(-2,2),(2,-2)):
-                    dark_dil[max(0,dy):white.shape[0]+min(0,dy), max(0,dx):white.shape[1]+min(0,dx)] |= dark[max(0,-dy):white.shape[0]-max(0,dy), max(0,-dx):white.shape[1]-max(0,dx)]
-                white_outlined_ratio = float((white & dark_dil).mean())
-                last_caption_ratios.append(max(color_ratio, white_outlined_ratio))
-            else:
-                last_caption_ratios.append(color_ratio)
+            # Outlined white dialogue letters: bright neutral white adjacent to near-black ink stroke
+            white = (cap_zone[:, :, 0] > 232) & (cap_zone[:, :, 1] > 232) & (cap_zone[:, :, 2] > 232)
+            dark = (cap_zone[:, :, 0] < 48) & (cap_zone[:, :, 1] < 44) & (cap_zone[:, :, 2] < 54)
+            dark_dil = np.zeros_like(dark)
+            for dy, dx in ((-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,2),(-2,2),(2,-2)):
+                dark_dil[max(0,dy):white.shape[0]+min(0,dy), max(0,dx):white.shape[1]+min(0,dx)] |= dark[max(0,-dy):white.shape[0]-max(0,dy), max(0,-dx):white.shape[1]-max(0,dx)]
+            white_outlined_ratio = float((white & dark_dil).mean())
+            last_caption_ratios.append(max(color_ratio, white_outlined_ratio))
 
     print(json.dumps({
         "sampledFrames": len(files),
@@ -298,8 +295,8 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
       id: "visual.final_caption_visible",
       severity: "S2",
       pass: metrics.finalCaptionPixelsRatio >= 0.0025,
-      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% ${cinemaMode ? "white/color" : "yellow"} caption text in final 1.5s`,
-      target: `>= 0.25% ${cinemaMode ? "outlined white or karaoke" : "yellow"} caption glyph area in final 1.5s`,
+      measured: `${(metrics.finalCaptionPixelsRatio * 100).toFixed(2)}% white/gold caption text in final 1.5s`,
+      target: ">= 0.25% outlined white or karaoke caption glyph area in final 1.5s",
     },
     {
       id: "visual.sharpness_floor",
@@ -313,18 +310,34 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
   if (fs.existsSync(timelinePath)) {
     try {
       const tl = JSON.parse(fs.readFileSync(timelinePath, "utf8")) as {
-        shots?: Array<{ location?: string; props?: unknown[] }>;
+        shots?: Array<{
+          location?: string;
+          framing?: string;
+          camAngle?: string;
+          props?: unknown[];
+          actors?: Array<{ holding?: string }>;
+          insert?: unknown;
+          crowd?: unknown;
+        }>;
       };
       const shs = tl.shots ?? [];
       if (shs.length >= 6) {
         const uniqLocs = new Set(shs.map((s) => s.location || "").filter(Boolean));
-        const emptyProps = shs.filter((s) => (s.props?.length ?? 0) === 0).length;
+        const hasCohesiveOpenWorld = [...uniqLocs].some((l) => /^(?:open_world_|lang_que_)/.test(l));
+        const distinctViews = new Set(shs.map((s) => `${s.framing ?? "medium"}:${s.camAngle ?? "eye"}`)).size;
+        const emptyProps = shs.filter(
+          (s) =>
+            (s.props?.length ?? 0) === 0 &&
+            !(s.actors ?? []).some((a) => Boolean(a.holding)) &&
+            !s.insert &&
+            !s.crowd,
+        ).length;
         checks.push({
           id: "visual.scene_variety",
           severity: "S2",
-          pass: uniqLocs.size >= 2,
-          measured: `${uniqLocs.size} unique location(s) across ${shs.length} shots`,
-          target: ">= 2 locations",
+          pass: uniqLocs.size >= 2 || (hasCohesiveOpenWorld && distinctViews >= 3),
+          measured: `${uniqLocs.size} unique location(s), ${distinctViews} camera view(s) across ${shs.length} shots`,
+          target: ">= 2 locations (or cohesive open_world with >= 3 views)",
         });
         checks.push({
           id: "visual.prop_density",

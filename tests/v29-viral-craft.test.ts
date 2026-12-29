@@ -112,6 +112,6 @@ test("v29 #4: Fallback bank director builds role-matched cast, clean cinema pale
   const sec79 = Object.entries(st79.cast).find(([k]) => k !== "ban")?.[1];
   assert.equal(sec79?.hat, "crown", "E079 'Hoàng Thượng' must wear a crown");
   assert.ok(st79.shots.every((s) => !s.fx.includes("comicBam")), "E079 must strip comicBam sticker clutter");
-  assert.ok(st79.shots.some((s) => s.props.some((p) => p.type === "cup")), "E079 must stage real cup prop for milk tea shots");
+  assert.ok(st79.shots.some((s) => s.props.some((p) => p.type === "cup") || s.actors.some((a) => a.holding === "cup")), "E079 must stage real cup prop (held or on table) for milk tea shots");
   assert.ok(!/mở quán món gì/i.test(st79.shots[st79.shots.length - 1].say), "E079 final shot must strip spoken CTA");
 });

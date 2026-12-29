@@ -7,6 +7,7 @@ on:
       - "Autonomous 2.5D R&D & Self-Evolving Code Agent (0-VND, 0 Antigravity Quota)"
       - "Render & Full QA Showcase Story (0-VND On-Demand)"
       - "Post-Publish Auto-Comment Engagement Bot (0-VND)"
+      - "Post-Publish YouTube Growth Optimizer"
     types: [completed]
   workflow_dispatch:
     inputs:
