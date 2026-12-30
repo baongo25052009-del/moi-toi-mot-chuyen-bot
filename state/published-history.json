@@ -58,6 +58,12 @@
           "views": 1242,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1242,
+          "likes": 6,
+          "comments": 1
         }
       ]
     },
@@ -114,6 +120,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 25,
+          "likes": 1,
+          "comments": 0
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 25,
           "likes": 1,
           "comments": 0
@@ -175,6 +187,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 900,
+          "likes": 7,
+          "comments": 3
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 900,
           "likes": 7,
           "comments": 3
@@ -262,6 +280,12 @@
           "views": 1265,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1265,
+          "likes": 11,
+          "comments": 1
         }
       ]
     },
@@ -321,6 +345,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 1389,
           "likes": 7,
           "comments": 1
@@ -386,6 +416,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -444,6 +480,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -509,6 +551,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -567,6 +615,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -629,6 +683,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 994,
           "likes": 6,
           "comments": 2
@@ -716,6 +776,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -797,6 +863,12 @@
         },
         {
           "at": "2026-12-30T02:39:22.634Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
           "views": 1033,
           "likes": 5,
           "comments": 1
@@ -885,6 +957,12 @@
           "views": 1136,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1136,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -948,6 +1026,12 @@
           "views": 1289,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1299,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -985,10 +1069,18 @@
       "pendingComment": "100 ngày KHÔNG điện thoại, KHÔNG internet để nhận 10 tỷ — bạn nhận kèo ngay (A) hay chịu thua từ ngày thứ 3 (B)? 👇",
       "commentPosted": true,
       "thumbBPath": "out/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts-thumb-b-1280x720.jpg",
-      "statsHistory": [],
+      "statsHistory": [
+        {
+          "at": "2026-12-30T11:47:41.995Z",
+          "views": 1011,
+          "likes": 4,
+          "comments": 3
+        }
+      ],
       "createdAt": "2026-12-30T00:03:32.064Z",
-      "privacyStatus": "private",
-      "commentId": "Ugx10x1x9lpe7dWgYvp4AaABAg"
+      "privacyStatus": "public",
+      "commentId": "Ugx10x1x9lpe7dWgYvp4AaABAg",
+      "publishedAt": "2026-12-30T04:15:37Z"
     },
     {
       "id": "auto-2026-12-30-1798620225368",
@@ -1017,7 +1109,8 @@
       "commentPosted": false,
       "thumbBPath": "out/t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh-shorts/t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh-shorts-thumb-b-1280x720.jpg",
       "statsHistory": [],
-      "createdAt": "2026-12-30T08:43:45.368Z"
+      "createdAt": "2026-12-30T08:43:45.368Z",
+      "privacyStatus": "private"
     }
   ]
 }
