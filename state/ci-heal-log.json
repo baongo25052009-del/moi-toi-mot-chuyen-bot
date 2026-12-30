@@ -203,6 +203,17 @@
         "scripts/qa/visual-pixel-qa.ts",
         "src/location3d/stage.ts"
       ]
+    },
+    {
+      "timestamp": "2026-12-30T21:55:17.028Z",
+      "runId": 52797375658,
+      "workflow": "daily-youtube-autopilot.yml",
+      "headSha": "69e8c1a86aeca34cf40e7fef89d15ac0374ddc3b",
+      "kind": "code_error",
+      "ok": false,
+      "action": "alert",
+      "summary": "AI chưa tự vá được sau 3 lần (đã khôi phục nguyên trạng an toàn).",
+      "files": []
     }
   ]
 }
