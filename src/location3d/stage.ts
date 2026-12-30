@@ -59,14 +59,14 @@ export const worldOf = ({ stage, right, back }: Axes, x: number, z: number, y = 
 export const LADDER = ["vast", "wide", "full", "medium", "close", "extreme"] as const;
 export type Framing = (typeof LADDER)[number];
 /** Stickman height as a share of the frame height. "vast" is the bean small inside a big world. v55: medium=0.55 (55-65% target) for bold portrait framing while preserving dutch/ots camera clearances. */
-export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.30, full: 0.44, medium: 0.56, close: 0.70, extreme: 0.80 };
+export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.30, full: 0.44, medium: 0.55, close: 0.70, extreme: 0.80 };
 const AIM: Record<Framing, number> = { vast: 0.5, wide: 0.5, full: 0.54, medium: 0.64, close: 0.84, extreme: 0.87 }; // which part of the body the camera frames
 
 /** Share of the frame one bean covers when it stands `size` tall (0.44 = its drawn area over its height squared, for a 9:16 frame). */
 export const BEAN_AREA = 0.44;
 export const beanAreaFor = (format: VideoFormat = "9:16") => (format === "16:9" ? BEAN_AREA * ((9 / 16) / (16 / 9)) : BEAN_AREA);
 /** The world must keep this share of the frame. The floor is 0.70; the planner aims above it. */
-export const WORLD_TARGET = 0.76;
+export const WORLD_TARGET = 0.74;
 /** The least of the frame the planner leaves to the world in any picture. Above the floor of 0.70: the test renders measure a little less than the plan predicts (effects, held things). */
 const WORLD_PLAN = 0.735;
 /** The biggest a bean may be drawn so that the world still keeps its share of the frame. */

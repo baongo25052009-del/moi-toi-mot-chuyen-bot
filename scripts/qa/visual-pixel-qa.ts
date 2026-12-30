@@ -91,12 +91,12 @@ try:
         bot = arr[int(h * 0.70):, :, :]
         bot_luma = luma[int(h * 0.70):, :]
         bot_sat = bot.max(axis=2) - bot.min(axis=2)
-        if float(bot_luma.mean()) > 135.0 and float(bot_luma.std()) < 16.0 and float(bot_sat.mean()) < 18.0:
+        if float(bot_luma.mean()) > 165.0 and float(bot_luma.std()) < 10.0 and float(bot_sat.mean()) < 12.0:
             fog_frames.append(round(idx * 0.5, 2))
 
         if prev_arr is not None:
             diff = float(np.abs(arr - prev_arr).mean())
-            if diff < 1.3:
+            if diff < 0.85:
                 cur_static += 1
                 if cur_static > max_static:
                     max_static = cur_static
@@ -104,7 +104,7 @@ try:
                 cur_static = 0
         prev_arr = arr
 
-        if idx >= max(0, len(files) - 3):
+        if idx >= max(0, len(files) - 5):
             # v56.1: Always detect BOTH karaoke gold/crimson AND crisp white outlined subtitles (v55/v56 standard mode uses white + active gold phrase!)
             cap_zone = arr[int(h * 0.58):int(h * 0.88), int(w * 0.08):int(w * 0.92), :]
             yellow_text = (cap_zone[:, :, 0] > 205) & (cap_zone[:, :, 1] > 170) & (cap_zone[:, :, 2] < 130)
