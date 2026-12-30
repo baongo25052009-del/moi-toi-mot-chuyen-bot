@@ -350,6 +350,13 @@ ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
         continue;
       }
 
+      const { findLocation3DCollisions } = await import("../qa/anti-flaw-shield");
+      const collisionErrs = findLocation3DCollisions(finalName, parsed.data.parts as Array<{ use?: string; at?: [number, number, number]; turn?: number; rot?: number[]; scale?: number }>);
+      if (collisionErrs.length > 0) {
+        lastErr = `3D AABB collisions (space objects further apart!): ${collisionErrs.slice(0, 6).join("; ")}`;
+        continue;
+      }
+
       const { localizeInWorldTextToVietnamese } = await import("./zero-cost-agent");
       const parts = parsed.data.parts.map((pt) =>
         pt && typeof pt === "object" && "sign" in pt && typeof pt.text === "string"
@@ -379,11 +386,13 @@ ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
   }
 
   // Deterministic 0-API fallback
+  const { findLocation3DCollisions } = await import("../qa/anti-flaw-shield");
   for (const seed of DETERMINISTIC_EXTRA_WORLDS) {
     if (existing.has(seed.name)) continue;
     const parsed = LocationSchema.safeParse(seed.json);
     if (!parsed.success) continue;
     if (validateWorldGrounding(parsed.data.parts as Array<Record<string, unknown>>).length > 0) continue;
+    if (findLocation3DCollisions(seed.name, parsed.data.parts as Array<{ use?: string; at?: [number, number, number]; turn?: number; rot?: number[]; scale?: number }>).length > 0) continue;
     const outPath = path.join(LOCATIONS_DIR, `${seed.name}.json`);
     fs.writeFileSync(outPath, JSON.stringify(parsed.data, null, 2) + "\n", "utf8");
     const check = loadLibrary();

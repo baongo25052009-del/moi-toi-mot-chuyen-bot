@@ -365,6 +365,16 @@ test("v59 #11: All R&D world seeds pass validateWorldGrounding, co-stars never t
   );
   assert.equal(d.kind, "code_error");
   assert.ok(d.targetFiles.length > 0 && d.targetFiles.every((f) => isAllowedPatchPath(f)), `All targetFiles must be allowlisted, got: ${JSON.stringify(d.targetFiles)}`);
+
+  // 6) v59.1: R&D world builders must enforce L12 findLocation3DCollisions before saving auto_*.json
+  const { findLocation3DCollisions } = await import("../scripts/qa/anti-flaw-shield");
+  const overlapHits = findLocation3DCollisions("auto_test_overlap", [
+    { use: "streetlamp", at: [0, 0, -5] },
+    { use: "lantern", at: [0, 2.2, -5] },
+  ]);
+  assert.ok(overlapHits.length > 0, "findLocation3DCollisions must detect overlapping streetlamp<->lantern");
+  assert.ok(gcSrc.includes("findLocation3DCollisions"), "graphics-coder.ts must gate worlds with findLocation3DCollisions");
+  assert.ok(evoSrc.includes("findLocation3DCollisions"), "evolution-agent.ts must gate worlds with findLocation3DCollisions");
 });
 
 

@@ -252,6 +252,12 @@ ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`
         lastErr = `Grounding errors (PartSchema.at is bottom-center y=0!): ${groundErrs.slice(0, 6).join("; ")}`;
         continue;
       }
+      const { findLocation3DCollisions } = await import("../qa/anti-flaw-shield");
+      const colErrs = findLocation3DCollisions(finalName, localizedParts as Array<{ use?: string; at?: [number, number, number]; turn?: number; rot?: number[]; scale?: number }>);
+      if (colErrs.length > 0) {
+        lastErr = `3D AABB collisions (space objects further apart!): ${colErrs.slice(0, 6).join("; ")}`;
+        continue;
+      }
       const finalLocData = { ...parsed.data, parts: localizedParts };
 
       const filePath = path.join(LOCATIONS_DIR, `${finalName}.json`);
@@ -273,11 +279,13 @@ ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`
 
   // Zero-API deterministic fallback: materialize the next uncreated handcrafted 3D world seed!
   const { validateWorldGrounding } = await import("./graphics-coder");
+  const { findLocation3DCollisions } = await import("../qa/anti-flaw-shield");
   for (const seed of BUILTIN_NEW_WORLD_SEEDS) {
     if (existingNames.has(seed.name)) continue;
     const parsed = LocationSchema.safeParse(seed.json);
     if (!parsed.success) continue;
     if (validateWorldGrounding(parsed.data.parts as Array<Record<string, unknown>>).length > 0) continue;
+    if (findLocation3DCollisions(seed.name, parsed.data.parts as Array<{ use?: string; at?: [number, number, number]; turn?: number; rot?: number[]; scale?: number }>).length > 0) continue;
     const filePath = path.join(LOCATIONS_DIR, `${seed.name}.json`);
     fs.writeFileSync(filePath, JSON.stringify(parsed.data, null, 2) + "\n", "utf8");
     const recheck = loadLibrary();
@@ -403,6 +411,10 @@ async function main() {
       return;
     }
   }
+
+  const preExistingAutoLocs = new Set(
+    fs.readdirSync(LOCATIONS_DIR).filter((f) => f.startsWith("auto_") && f.endsWith(".json")),
+  );
 
   let briefs: EvolutionBriefs;
   if (mode === "trends" || mode === "train" || mode === "full" || mode === "research") {
@@ -556,9 +568,21 @@ async function main() {
     }
   }
 
-  // Final safety check before finishing
+  // Final safety check before finishing (with auto-rollback of any newly added auto_*.json if a hidden test catches an issue)
   const finalGate = runVerificationGate();
   if (!finalGate.ok) {
+    const newLocs = fs.readdirSync(LOCATIONS_DIR).filter((f) => f.startsWith("auto_") && f.endsWith(".json") && !preExistingAutoLocs.has(f));
+    if (newLocs.length > 0) {
+      for (const f of newLocs) {
+        console.warn(`↩️ [Evolution] Thu hồi bản đồ mới ${f} do không qua finalGate...`);
+        fs.rmSync(path.join(LOCATIONS_DIR, f), { force: true });
+      }
+      const retryGate = runVerificationGate();
+      if (retryGate.ok) {
+        console.log(`\n✅ EVOLUTION AGENT HOÀN TẤT (đã thu hồi ${newLocs.join(", ")} chưa đạt, tsc + 100% unit tests PASS)!`);
+        return;
+      }
+    }
     throw new Error(`Final evolution verification gate failed:\n${finalGate.error}`);
   }
   console.log(`\n✅ EVOLUTION AGENT HOÀN TẤT (tsc + 100% unit tests PASS)!`);
