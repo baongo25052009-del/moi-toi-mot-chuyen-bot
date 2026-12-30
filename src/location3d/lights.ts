@@ -38,31 +38,31 @@ export type LightName = BuiltinLightName | (string & {});
 
 export const LIGHTS: Record<string, LightPreset> = {
   day: {
-    // v55 Warm late-afternoon cinema daylight: #7FA9D6 -> #FFD9A0 sky, warm oblique sun + velvety purple-tinted cel shadows!
-    az: 64, el: 34,
-    lit: [1.50, 1.38, 1.16], shade: [0.46, 0.44, 0.62], lift: [0.036, 0.030, 0.072], lambert: 0.36, sideK: 0.87, term: 0.19,
-    rimCol: [1.0, 0.93, 0.78], rimStr: 0.36,
-    atmoCol: [0.76, 0.80, 0.90], atmoSunCol: [1.0, 0.91, 0.72], atmoNear: 28, atmoFar: 168, atmoStr: 0.28,
-    wet: 0.05, specBoost: 0.94,
-    charTint: [1.0, 0.985, 0.955], charShade: 0.93, charGrad: 0.06, bodyGrad: 0.12, sideTint: [0.91, 0.90, 0.99],
-    charRimCol: [1.0, 0.92, 0.74], charRimStr: 0.32,
-    blob: [0.46, 0.42, 0.58], actorShadow: true,
-    top: "#7fa9d6", hor: "#ffd9a0", skyCurve: [0.02, 0.48, 0.78], fog: "#eed9be", fogNear: 32, fogFar: 245, sunDisc: "#fff4d2",
-    sunCol: "#ffdfa8", sunI: 3.25, sky: "#e6eef8", ground: "#98757a", hemiI: 0.58,
+    // v57 Warm late-afternoon storybook daylight calibrated for NeutralToneMapping (matches v55_fix17 & Claude warmth!)
+    az: 66, el: 30,
+    lit: [1.34, 1.22, 1.04], shade: [0.44, 0.39, 0.58], lift: [0.044, 0.032, 0.082], lambert: 0.22, sideK: 0.86, term: 0.12,
+    rimCol: [1.0, 0.92, 0.74], rimStr: 0.32,
+    atmoCol: [0.80, 0.82, 0.90], atmoSunCol: [1.0, 0.90, 0.70], atmoNear: 30, atmoFar: 175, atmoStr: 0.26,
+    wet: 0.04, specBoost: 0.68,
+    charTint: [1.0, 0.97, 0.92], charShade: 0.92, charGrad: 0.07, bodyGrad: 0.15, sideTint: [0.89, 0.86, 0.97],
+    charRimCol: [1.0, 0.90, 0.70], charRimStr: 0.30,
+    blob: [0.50, 0.44, 0.64], actorShadow: true,
+    top: "#7fa9d6", hor: "#ffd9a0", skyCurve: [0.02, 0.46, 0.76], fog: "#f0d7b6", fogNear: 34, fogFar: 235, sunDisc: "#fff0c8",
+    sunCol: "#ffdfa8", sunI: 3.25, sky: "#eddcc8", ground: "#947076", hemiI: 0.54,
     bias: -0.0003, normalBias: 0.018,
   },
   golden: {
-    // v56 Warm luminous late-afternoon golden sun (#769ED2 -> #FFD89B sky, warm honey key + clean violet-slate shadows — ZERO murky dark purple wash!)
-    az: 42, el: 24,
-    lit: [1.52, 1.30, 0.98], shade: [0.45, 0.42, 0.60], lift: [0.042, 0.032, 0.074], lambert: 0.30, sideK: 0.86, term: 0.14,
-    rimCol: [1.0, 0.88, 0.62], rimStr: 0.38,
-    atmoCol: [0.84, 0.79, 0.86], atmoSunCol: [1.0, 0.90, 0.68], atmoNear: 26, atmoFar: 158, atmoStr: 0.26,
-    wet: 0.05, specBoost: 0.82,
-    charTint: [1.0, 0.97, 0.92], charShade: 0.92, charGrad: 0.06, bodyGrad: 0.13, sideTint: [0.90, 0.88, 0.97],
-    charRimCol: [1.0, 0.88, 0.60], charRimStr: 0.34,
-    blob: [0.46, 0.42, 0.60], actorShadow: true,
-    top: "#769ed2", hor: "#ffd89b", skyCurve: [0.02, 0.48, 0.78], fog: "#f0d6b2", fogNear: 34, fogFar: 240, sunDisc: "#ffebc2",
-    sunCol: "#ffd896", sunI: 3.4, sky: "#e6edf7", ground: "#987478", hemiI: 0.56,
+    // v57 Luminous late-afternoon golden sun (#769ED2 -> #FFD89B sky, warm honey key + clean violet-slate shadows!)
+    az: 44, el: 22,
+    lit: [1.38, 1.18, 0.92], shade: [0.42, 0.37, 0.56], lift: [0.048, 0.034, 0.086], lambert: 0.22, sideK: 0.85, term: 0.11,
+    rimCol: [1.0, 0.86, 0.60], rimStr: 0.36,
+    atmoCol: [0.84, 0.78, 0.86], atmoSunCol: [1.0, 0.88, 0.66], atmoNear: 28, atmoFar: 165, atmoStr: 0.25,
+    wet: 0.04, specBoost: 0.64,
+    charTint: [1.0, 0.95, 0.89], charShade: 0.91, charGrad: 0.07, bodyGrad: 0.16, sideTint: [0.88, 0.85, 0.96],
+    charRimCol: [1.0, 0.86, 0.58], charRimStr: 0.32,
+    blob: [0.50, 0.44, 0.64], actorShadow: true,
+    top: "#769ed2", hor: "#ffd89b", skyCurve: [0.02, 0.46, 0.76], fog: "#f0d4b0", fogNear: 34, fogFar: 235, sunDisc: "#ffe8b8",
+    sunCol: "#ffd692", sunI: 3.1, sky: "#ebd9c6", ground: "#947076", hemiI: 0.52,
     bias: -0.0004, normalBias: 0.02,
   },
   night: {

@@ -2874,14 +2874,16 @@ export const drawProp = (type: PropType, o: PropOpts): React.ReactNode => {
         </g>
       );
     case "moneybill": {
-      const pulse = 0.78 + 0.22 * Math.sin(t * 7);
+      // v57 Sleek illustrated cel-art VND banknote bundle (matches v55 toon.ts `cash` — ZERO giant glowing clipart card!)
       return (
-        <g transform={`rotate(${Math.sin(t * 4) * 5})`}>
-          <rect x={-78} y={-92} width={156} height={82} rx={8} fill="#4ade80" opacity={0.35 * pulse} />
-          <rect x={-70} y={-84} width={140} height={66} rx={6} {...s(c ?? "#d9ead3", 4.5)} />
-          <rect x={-60} y={-74} width={120} height={46} rx={3} fill="none" stroke="#3b7a57" strokeWidth={3} />
-          <circle cx={0} cy={-51} r={16} fill="#b6d7a8" stroke="#3b7a57" strokeWidth={2.5} />
-          <Label x={0} y={-50} text={o.label ?? "2.000đ"} size={24} color="#165b33" w={116} />
+        <g transform={`translate(0 -14) rotate(${(Math.sin(t * 2.4) * 2.5).toFixed(1)})`}>
+          <g transform="translate(-4 -8) rotate(-8)">
+            <rect x={-48} y={-42} width={96} height={46} rx={7} fill="#1f8c50" stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
+          </g>
+          <rect x={-48} y={-46} width={96} height={46} rx={7} fill={c ?? "#2db366"} stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
+          <rect x={-40} y={-39} width={80} height={32} rx={4} fill="none" stroke="#186b3c" strokeWidth={2.4} />
+          <rect x={-13} y={-47} width={26} height={48} rx={2.5} fill="#f7ebd2" stroke={INK} strokeWidth={3.0} />
+          <circle cx={0} cy={-23} r={7} fill="#187842" />
         </g>
       );
     }

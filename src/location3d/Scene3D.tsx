@@ -249,7 +249,23 @@ export const Scene3D: React.FC<{
     };
   });
   const placed = actors.map((s) => {
-    const foot = worldOf(axes, s.x / W, s.zPos, -s.yOff / METRE);
+    const rawFoot = worldOf(axes, s.x / W, s.zPos, -s.yOff / METRE);
+    // v57 Snap grounded feet + contact shadows onto raised thin road/plaza slabs (fixes sunk boots across 30+ worlds!)
+    let footY = rawFoot[1];
+    const baseStageY = axes.stage[1];
+    for (const part of location.parts) {
+      if (!part.box || !part.at || part.near) continue;
+      const [bx, by, bz] = part.box;
+      if (by <= 0 || by > 0.25) continue;
+      const [ax, ay, az] = part.at;
+      if (Math.abs(rawFoot[0] - ax) <= bx * 0.5 && Math.abs(rawFoot[2] - az) <= bz * 0.5) {
+        const top = ay + by * 0.5;
+        if (top > baseStageY + 0.002 && top <= baseStageY + 0.12) {
+          footY = Math.max(footY, top + 0.002 + Math.max(0, -s.yOff / METRE));
+        }
+      }
+    }
+    const foot: V3 = [rawFoot[0], footY, rawFoot[2]];
     return { state: s, foot, screen: project(foot) };
   });
   const shadows = qa === "noshadow"
@@ -592,12 +608,13 @@ export const Scene3D: React.FC<{
           </AbsoluteFill>
         )}
         {shot.tint && !mask && <AbsoluteFill style={{ backgroundColor: shot.tint, opacity: 0.22, mixBlendMode: "soft-light" }} />}
-        {!mask && !isNight && (
+        {!mask && (
           <AbsoluteFill
             style={{
               pointerEvents: "none",
-              background:
-                "linear-gradient(180deg, rgba(24,18,34,0.06) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 64%, rgba(36,20,30,0.22) 100%)",
+              background: isNight
+                ? "linear-gradient(to bottom, rgba(16,12,28,0) 64%, rgba(16,12,28,0.28) 100%), radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 56%, rgba(14,10,26,0.28) 100%)"
+                : "linear-gradient(to bottom, rgba(38,24,42,0) 60%, rgba(40,24,38,0.34) 100%), radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 55%, rgba(36,22,42,0.26) 100%)",
             }}
           />
         )}

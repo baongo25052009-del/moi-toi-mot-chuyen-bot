@@ -5,10 +5,10 @@ import type { HAIR, HATS } from "../catalog";
 export type Hair = (typeof HAIR)[number];
 export type Hat = (typeof HATS)[number];
 
-const SW = 5.6; // v56 Bold hand-inked hair/hat outline matching the 6.2px illustrated bean head contour
+const SW = 4.4; // v57 Refined hand-inked plum hair/hat contour matching Claude & v55 toon.ts!
 
-// v31 Hair fits snugly onto the plump 116x109 rounded cream bean head (crown -54, bottom +55, sides ±58).
-const BEAN_HAIR_FIT = "translate(0 5) scale(1.05 0.88)";
+// v57 Snug fit calibrated to the sleek 114x109 rounded cream bean head (crown -55, bottom +54, sides ±57).
+const BEAN_HAIR_FIT = "translate(0 4) scale(1.02 0.87)";
 
 export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behind?: boolean; flatten?: number }> = ({
   hair, color, look, behind, flatten = 0,
@@ -34,10 +34,11 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
         </g>
       );
     } else if (hair === "bob" || hair === "sleekBob") {
+      // v57 Smooth hugging bell-bob back silhouette matching Claude reference video (zero boxy sticking-out wings!)
       behindNode = (
         <g>
-          <path d={`M -58 -14 C -76 22 -70 60 -50 78 L -24 70 L 24 70 L 50 78 C 70 60 76 22 58 -14 Z`} {...sBack} />
-          <path d="M -44 18 Q -48 48 -38 70 M 44 18 Q 48 48 38 70" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.6} />
+          <path d={`M -56 -16 C -66 16 -64 52 -52 68 Q 0 74 52 68 C 64 52 66 16 56 -16 Z`} {...sBack} />
+          <path d="M -42 18 Q -44 44 -36 62 M 42 18 Q 44 44 36 62" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.5} />
         </g>
       );
     } else if (hair === "wolfCut") {
@@ -50,7 +51,7 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
     } else if (hair === "messy" || hair === "spiky" || hair === "curly" || hair === "curlyPuff" || hair === "sideSwept") {
       behindNode = (
         <path
-          d={`M -56 -14 C -64 6 -60 28 -44 42 C -34 48 -18 48 0 46 C 22 46 42 42 50 28 C 60 14 60 -4 54 -16 Z`}
+          d={`M -54 -16 C -58 2 -54 22 -42 34 C -30 40 -16 40 0 38 C 18 38 36 36 44 24 C 54 12 56 -4 52 -16 Z`}
           {...sBack}
         />
       );
@@ -253,25 +254,20 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
       );
       break;
     case "messy":
+      // v57 Sleek sculpted casual bangs hugging the bean head smoothly (zero oversized puffy helmet!)
       frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          <path d="M -56 -24 C -60 -10 -56 0 -49 -5 C -46 -12 -46 -18 -45 -24 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
-          <path d="M 56 -24 C 60 -10 56 0 49 -5 C 46 -12 46 -18 45 -24 Z" fill={dark} stroke={INK} strokeWidth={3.0} strokeLinejoin="round" />
-          <g transform={`translate(0 -66) scale(1 ${flatScaleY}) translate(0 66)`}>
+          <g transform={`translate(0 -60) scale(1 ${flatScaleY}) translate(0 60)`}>
             <path
-              d="M -56 -24 C -66 -40 -58 -62 -38 -68 C -36 -84 -16 -92 2 -82 C 18 -96 42 -86 48 -64 C 66 -60 66 -38 56 -24 Z"
+              d="M -56 -16 C -60 -52 -32 -76 2 -76 C 34 -76 60 -52 56 -16 C 46 -28 34 -32 22 -24 C 12 -34 2 -36 -8 -24 C -20 -34 -32 -32 -42 -22 C -49 -20 -53 -18 -56 -16 Z"
               {...s}
             />
+            <path d="M -28 -58 Q 2 -69 32 -56" stroke={sheen} strokeWidth={4.6} fill="none" strokeLinecap="round" opacity={0.52} />
+            <path d="M -16 -63 Q 2 -68 18 -61" stroke="#ffffff" strokeWidth={1.7} fill="none" strokeLinecap="round" opacity={0.26} />
+            <path d="M -20 -44 Q -12 -34 -6 -28 M 14 -44 Q 20 -34 26 -28" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.48} />
           </g>
-          <path
-            d="M -57 -20 C -60 -56 -28 -74 4 -74 C 36 -74 60 -56 56 -20 C 46 -32 34 -34 24 -25 C 16 -36 4 -38 -8 -26 C -18 -36 -30 -36 -40 -26 C -48 -30 -53 -26 -57 -20 Z"
-            {...s}
-          />
-          <path d="M -32 -56 Q 2 -68 36 -54" stroke={sheen} strokeWidth={5.0} fill="none" strokeLinecap="round" opacity={0.56} />
-          <path d="M -18 -62 Q 0 -67 20 -60" stroke="#ffffff" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.25} />
-          <path d="M -20 -46 Q -10 -36 -2 -30 M 18 -48 Q 28 -38 34 -30" stroke={deep} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.58} />
         </g>
       );
       break;
@@ -393,20 +389,29 @@ export const HairShape: React.FC<{ hair: Hair; color: string; look: number; behi
       );
       break;
     case "sleekBob":
+      // v57 Seamless Claude-style bell-bob (single unified smooth contour framing cheeks cleanly + delicate gold stud earrings!)
       frontNode = (
         <g>
           {gradDef}
           {foreheadShadow}
-          <path d="M -62 -24 C -68 8 -66 44 -56 64 L -40 58 C -46 34 -48 4 -44 -26 Z" {...s} />
-          <path d="M 62 -24 C 68 8 66 44 56 64 L 40 58 C 46 34 48 4 44 -26 Z" {...s} />
           <path
-            d="M -62 -20 C -66 -62 -30 -84 0 -84 C 30 -84 66 -62 62 -20 C 44 -32 18 -36 0 -36 C -18 -36 -44 -32 -62 -20 Z"
+            d="M -62 46
+               C -66 12 -64 -26 -54 -52
+               C -40 -76 -16 -84 0 -84
+               C 16 -84 40 -76 54 -52
+               C 64 -26 66 12 62 46
+               C 56 54 46 56 42 46
+               C 48 18 48 -14 42 -32
+               C 26 -38 10 -40 0 -40
+               C -10 -40 -26 -38 -42 -32
+               C -48 -14 -48 18 -42 46
+               C -46 56 -56 54 -62 46 Z"
             {...s}
           />
-          <path d="M -30 -59 Q 0 -72 30 -58" stroke={sheen} strokeWidth={5.6} fill="none" strokeLinecap="round" opacity={0.55} />
-          <path d="M -22 -48 Q 0 -55 22 -48" stroke={sheen} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.34} />
-          <circle cx={-52} cy={42} r={4.6} fill="#f4be36" stroke={INK} strokeWidth={2.2} />
-          <circle cx={52} cy={42} r={4.6} fill="#f4be36" stroke={INK} strokeWidth={2.2} />
+          <path d="M -28 -60 Q 0 -72 28 -60" stroke={sheen} strokeWidth={5.0} fill="none" strokeLinecap="round" opacity={0.54} />
+          <path d="M -20 -46 L -14 -38 M 20 -46 L 14 -38" stroke={deep} strokeWidth={2.0} fill="none" strokeLinecap="round" opacity={0.44} />
+          <circle cx={-50} cy={38} r={4.4} fill="#f4be36" stroke={INK} strokeWidth={2.0} />
+          <circle cx={50} cy={38} r={4.4} fill="#f4be36" stroke={INK} strokeWidth={2.0} />
         </g>
       );
       break;

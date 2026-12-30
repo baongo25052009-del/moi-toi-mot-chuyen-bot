@@ -403,45 +403,9 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
         "screen",
       );
     case "petals":
-      return svg(
-        Array.from({ length: 58 }).map((_, i) => {
-          const x = ((R(i) * (W + 240) - age * (2.6 + R(i + 1) * 2.2) + Math.sin(t * 2.2 + i) * 44) % (W + 240) + (W + 240)) % (W + 240) - 120;
-          const y = ((R(i + 80) * (H + 200) + age * (3.2 + R(i + 4) * 2.8)) % (H + 200)) - 100;
-          const rot = t * (70 + R(i + 9) * 80) * (i % 2 ? 1 : -1) + i * 33;
-          const s = (0.65 + R(i + 12) * 0.85) * (0.6 + 0.4 * Math.abs(Math.cos(t * 2.6 + i)));
-          const fill = ["#ffc2d8", "#ffa6c8", "#ffe0ec", "#ff8fb8"][i % 4];
-          return (
-            <path
-              key={i}
-              transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}
-              d="M 0 -14 C 10 -8 10 8 0 14 C -10 8 -10 -8 0 -14 Z"
-              fill={fill}
-              opacity={0.86}
-            />
-          );
-        }),
-      );
     case "leaves":
-      return svg(
-        Array.from({ length: 42 }).map((_, i) => {
-          const x = ((R(i) * (W + 260) - age * (3.4 + R(i + 2) * 2.5) + Math.sin(t * 2.0 + i) * 58) % (W + 260) + (W + 260)) % (W + 260) - 130;
-          const y = ((R(i + 90) * (H + 220) + age * (4.0 + R(i + 5) * 3.0)) % (H + 220)) - 110;
-          const rot = t * (90 + R(i + 8) * 90) * (i % 2 ? 1 : -1) + i * 47;
-          const s = 0.75 + R(i + 15) * 0.8;
-          const fill = ["#e87028", "#f0a42e", "#c83c2a", "#d98824"][i % 4];
-          return (
-            <path
-              key={i}
-              transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}
-              d="M 0 -18 C 14 -6 12 10 0 18 C -12 10 -14 -6 0 -18 Z"
-              fill={fill}
-              stroke={INK}
-              strokeWidth={2.5}
-              opacity={0.9}
-            />
-          );
-        }),
-      );
+      // v57 Deprecated 2D clipart leaf/petal overlays (zero stickers or stray white dots over faces/sky!)
+      return null;
     case "embers":
       return svg(
         Array.from({ length: 48 }).map((_, i) => {

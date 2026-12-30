@@ -4610,13 +4610,19 @@ async function main() {
         fs.rmSync(f, { force: true });
       }
     }
-    if (failedIds.has("motion.sharp") || failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
+    if (failedIds.has("motion.dead") || failedIds.has("motion.sharp") || failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
       story = StorySchema.parse({
         ...story,
         shots: story.shots.map((sh) => ({
           ...sh,
           ...(failedIds.has("motion.sharp") ? { transition: "cut" as const } : {}),
-          fx: sh.fx.filter((fx) => fx !== "fogCrawl"),
+          ...(failedIds.has("motion.dead")
+            ? {
+                camera: sh.camera === "static" || sh.camera === "locked" ? ("pushIn" as const) : sh.camera,
+                camSpeed: Math.min(1.65, Math.max(1.32, (sh.camSpeed ?? 1.0) * 1.25)),
+              }
+            : {}),
+          fx: sh.fx.filter((fx) => fx !== "fogCrawl" && fx !== "leaves" && fx !== "petals"),
           light: sh.light === "night" ? "horror_moon" : sh.light,
           grade: sh.grade === "horror_cold" ? "cinematic" : sh.grade,
         })),

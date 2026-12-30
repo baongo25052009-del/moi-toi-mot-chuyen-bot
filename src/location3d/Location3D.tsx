@@ -26,7 +26,7 @@ export const CANVAS = {
   shadows: "soft" as const,
   flat: false,
   dpr: DPR,
-  gl: { antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.04 },
+  gl: { antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 },
   camera: { near: 0.1, far: 3000 },
 };
 const SHADOW_MAP = DPR < 0.6 ? 2048 : 4096;
@@ -245,21 +245,22 @@ const patternTexture = (pattern: string, tile: number) =>
         g.fillRect(0, y, S, 5);
       }
     } else if (pattern === "shingles") {
-      const rows = 6, h = S / rows, w = S / 6;
+      // v57 Calm hand-painted cel roof tiles (lower contrast, warm painted rhythm matching v55/Claude)
+      const rows = 5, h = S / rows, w = S / 5;
       for (let j = 0; j < rows; j++) {
         const y = j * h;
-        for (let i = -1; i < 7; i++) {
+        for (let i = -1; i < 6; i++) {
           const x = i * w + (j % 2 ? w / 2 : 0);
-          shadeRect(x, y, w, h, 0.26);
-          g.fillStyle = "rgba(255,250,242,0.16)";
-          g.fillRect(x + 4, y + 5, w - 8, 4);
-          g.fillStyle = "rgba(28,18,24,0.26)";
-          g.fillRect(x + 4, y + h - 8, w - 8, 7);
-          g.fillStyle = inkLine;
-          g.fillRect(x, y, 3.5, h);
+          shadeRect(x, y, w, h, 0.12);
+          g.fillStyle = "rgba(255,248,236,0.12)";
+          g.fillRect(x + 5, y + 6, w - 10, 4);
+          g.fillStyle = "rgba(32,20,28,0.14)";
+          g.fillRect(x + 5, y + h - 8, w - 10, 6);
+          g.fillStyle = "rgba(36,22,32,0.34)";
+          g.fillRect(x, y, 3, h);
         }
-        g.fillStyle = inkLine;
-        g.fillRect(0, y, S, 5.5);
+        g.fillStyle = "rgba(36,22,32,0.38)";
+        g.fillRect(0, y, S, 4);
       }
     } else if (pattern === "stucco" || pattern === "plaster_wall") {
       // Realistic weathered architectural plaster/stucco with soft ambient clouds, rainwater streaks & mineral grain
@@ -512,8 +513,9 @@ const patternTexture = (pattern: string, tile: number) =>
         });
       }
     } else if (pattern === "cobble") {
-      const rows = 8, h = S / rows, cols = 6, w = S / cols;
-      g.fillStyle = "rgba(32,24,34,0.48)";
+      // v57 Calm 2x larger hand-painted storybook courtyard pavers (low contrast, warm sandstone/terracotta clay harmony — ZERO noisy tiny grey pebbles!)
+      const rows = 4, h = S / rows, cols = 3, w = S / cols;
+      g.fillStyle = "#ece5dc";
       g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h;
@@ -522,13 +524,16 @@ const patternTexture = (pattern: string, tile: number) =>
           const x0 = i * w + off;
           const pad = 4;
           const rw = w - pad * 2, rh = h - pad * 2;
-          const v = (r() - 0.5) * 0.28;
-          g.fillStyle = v > 0 ? `rgba(255,252,245,${(0.78 + v * 0.5).toFixed(2)})` : `rgba(212,208,220,${(0.86 + v * 0.4).toFixed(2)})`;
-          g.beginPath(); g.roundRect(x0 + pad, y0 + pad, rw, rh, 11); g.fill();
-          g.fillStyle = "rgba(255,255,255,0.24)";
-          g.beginPath(); g.roundRect(x0 + pad + 4, y0 + pad + 3, rw - 8, 6, 4); g.fill();
-          g.fillStyle = "rgba(24,18,30,0.20)";
-          g.beginPath(); g.roundRect(x0 + pad + 4, y0 + pad + rh - 8, rw - 8, 5, 3); g.fill();
+          const v = (r() - 0.5) * 0.09;
+          g.fillStyle = v > 0 ? `rgba(255,246,234,${(0.76 + v).toFixed(2)})` : `rgba(232,222,214,${(0.80 + v).toFixed(2)})`;
+          g.beginPath(); g.roundRect(x0 + pad, y0 + pad, rw, rh, 10); g.fill();
+          g.fillStyle = "rgba(255,250,242,0.12)";
+          g.beginPath(); g.roundRect(x0 + pad + 6, y0 + pad + 5, rw - 12, 6, 4); g.fill();
+          g.fillStyle = "rgba(62,42,46,0.10)";
+          g.beginPath(); g.roundRect(x0 + pad + 6, y0 + pad + rh - 9, rw - 12, 5, 3); g.fill();
+          g.strokeStyle = "rgba(86,62,60,0.28)";
+          g.lineWidth = 3.2;
+          g.beginPath(); g.roundRect(x0 + pad, y0 + pad, rw, rh, 10); g.stroke();
         }
       }
     } else if (pattern === "marble") {
@@ -588,40 +593,33 @@ const patternTexture = (pattern: string, tile: number) =>
       g.fillStyle = "rgba(32,26,38,0.38)";
       g.fillRect(0, 0, S, 4); g.fillRect(0, S / 2, S, 4); g.fillRect(0, 0, 4, S); g.fillRect(S / 2, 0, 4, S);
     } else if (pattern === "terracotta_roof") {
-      // Authentic curved Vietnamese / Hoi An yin-yang terracotta roof tiles (ngoi am duong) with sunlit ridges & moss flecks
-      const cols = 8, rows = 6, w = S / cols, h = S / rows;
-      g.fillStyle = "#d8c8bc";
+      // v57 Painterly cel Vietnamese terracotta roof tiles (calm low-noise rhythm, clean sunlit ridges matching v55 paint.ts!)
+      const cols = 6, rows = 5, w = S / cols, h = S / rows;
+      g.fillStyle = "#ebd8ca";
       g.fillRect(0, 0, S, S);
       for (let j = 0; j < rows; j++) {
         const y0 = j * h;
         for (let i = 0; i < cols; i++) {
           const x0 = i * w;
           const gr = g.createLinearGradient(x0, y0, x0 + w, y0);
-          gr.addColorStop(0, "rgba(38,18,14,0.42)");
-          gr.addColorStop(0.22, "rgba(255,236,214,0.22)");
-          gr.addColorStop(0.52, "rgba(255,250,242,0.34)");
-          gr.addColorStop(0.84, "rgba(56,24,18,0.22)");
-          gr.addColorStop(1, "rgba(28,12,10,0.48)");
+          gr.addColorStop(0, "rgba(52,24,20,0.22)");
+          gr.addColorStop(0.28, "rgba(255,240,224,0.16)");
+          gr.addColorStop(0.54, "rgba(255,250,242,0.22)");
+          gr.addColorStop(0.84, "rgba(62,28,22,0.14)");
+          gr.addColorStop(1, "rgba(44,20,18,0.26)");
           g.fillStyle = gr;
           g.fillRect(x0, y0, w, h);
-          // Warm kiln clay variation per tile
-          const tint = (r() - 0.5) * 0.24;
-          g.fillStyle = tint > 0 ? `rgba(255,220,188,${tint.toFixed(3)})` : `rgba(48,22,16,${(-tint).toFixed(3)})`;
+          const tint = (r() - 0.5) * 0.12;
+          g.fillStyle = tint > 0 ? `rgba(255,228,200,${tint.toFixed(3)})` : `rgba(56,28,22,${(-tint).toFixed(3)})`;
           g.fillRect(x0 + 2, y0 + 2, w - 4, h - 6);
-          // Curved overlapping lip shadow at bottom of each terracotta barrel tile
-          g.fillStyle = "rgba(26,12,10,0.52)";
+          g.fillStyle = "rgba(44,22,22,0.28)";
           g.beginPath();
-          g.arc(x0 + w * 0.5, y0 + h - 4, w * 0.46, 0, Math.PI);
+          g.arc(x0 + w * 0.5, y0 + h - 4, w * 0.44, 0, Math.PI);
           g.fill();
-          g.fillStyle = "rgba(255,244,228,0.28)";
-          g.fillRect(x0 + 4, y0 + 3, w - 8, 4);
-          // Subtle aged moss & kiln patina dots
-          if (r() > 0.62) {
-            g.fillStyle = "rgba(54,88,42,0.22)";
-            g.beginPath(); g.ellipse(x0 + w * (0.25 + r() * 0.5), y0 + h * (0.3 + r() * 0.45), 6 + r() * 8, 3 + r() * 4, r() * 2, 0, Math.PI * 2); g.fill();
-          }
+          g.fillStyle = "rgba(255,246,232,0.20)";
+          g.fillRect(x0 + 5, y0 + 4, w - 10, 4);
         }
-        g.fillStyle = "rgba(26,14,12,0.46)";
+        g.fillStyle = "rgba(42,22,22,0.32)";
         g.fillRect(0, y0 + h - 4, S, 4);
       }
     } else if (pattern === "lantern_silk") {

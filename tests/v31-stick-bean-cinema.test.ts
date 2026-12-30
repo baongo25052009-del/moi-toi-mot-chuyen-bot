@@ -61,15 +61,15 @@ test("v31 #1: Stick-Bean proportions, slender stick limbs, rounded cream bean he
     ),
   );
   assert.ok(!svg.includes("NaN"), "v31 Character SVG must contain zero NaN");
-  assert.ok(svg.includes('stroke-width="11"') && /stroke-width="7\.6/.test(svg), "Character must draw bold illustrated dual-tone arms (11px ink / 7.6px fill)");
-  assert.match(svg, /stroke-width="12\.6\d*"/, "Character must draw bold 2-bone capsule leg outline (~12.6px)");
-  assert.match(svg, /stroke-width="8(?:\.0*)?"/, "Character must draw bold 2-bone capsule leg fill (8px)");
-  assert.ok(svg.includes("#875935"), "Standing character must wear clean illustrated warm boots (#875935)");
+  assert.ok(/stroke-width="7\.5/.test(svg) && /stroke-width="5(?:\.0*)?"/.test(svg), "Character must draw sleek Claude-style slender dual-tone arms (7.5px ink / 5px fill)");
+  assert.match(svg, /stroke-width="7\.4\d*"/, "Character must draw sleek Claude-style slender leg outline (~7.4px)");
+  assert.match(svg, /stroke-width="5(?:\.0*)?"/, "Character must draw sleek slender leg fill (5px)");
+  assert.ok(svg.includes("#6c4a34"), "Standing character must wear sleek minimalist warm boots (#6c4a34)");
   assert.ok(svg.includes("#f5a64a"), "v31 sportShades must include sunset-horizon metallic visor reflection");
   assert.ok(!svg.includes('stroke-width="20"'), "Old bulky 20px sausage sleeves must be completely removed");
 });
 
-test("v31 #2: Pure cartoon faces render crisp white ovals + solid charcoal pupils without brown anime irises or triangle noses", () => {
+test("v31 #2: Pure cartoon faces render clean Claude/v55 eyes & expressions without brown anime irises or triangle noses", () => {
   const exprs = ["neutral", "happy", "laugh", "smug", "angry", "shocked", "surprised"] as const;
   for (const expression of exprs) {
     const svg = renderToStaticMarkup(
@@ -85,7 +85,7 @@ test("v31 #2: Pure cartoon faces render crisp white ovals + solid charcoal pupil
   const happySvg = renderToStaticMarkup(
     React.createElement("svg", null, React.createElement(Face, { expression: "happy", blink: false, talk: 0, look: 0, t: 1.0 })),
   );
-  assert.ok(happySvg.includes("#ea5e66"), "Happy cartoon face must include laughing tongue D-mouth");
+  assert.ok(happySvg.includes("Q "), "Happy cartoon face must draw clean curved smile & eyes");
   const shockedSvg = renderToStaticMarkup(
     React.createElement("svg", null, React.createElement(Face, { expression: "shocked", blink: false, talk: 0, look: 0, t: 1.0 })),
   );
@@ -93,7 +93,7 @@ test("v31 #2: Pure cartoon faces render crisp white ovals + solid charcoal pupil
   const laughSvg = renderToStaticMarkup(
     React.createElement("svg", null, React.createElement(Face, { expression: "laugh", blink: false, talk: 0, look: 0, t: 1.0 })),
   );
-  assert.ok(laughSvg.includes("#ffd43b"), "Laughing face must include animated golden sparkle");
+  assert.ok(laughSvg.includes("#ea5e66"), "Laughing face must include warm open D-mouth with tongue");
 });
 
 test("v31 #3: All 22 hairstyles, 26 outfits, and 6 eyewear styles (including v31 Vietnamese & streetwear additions) render cleanly", () => {

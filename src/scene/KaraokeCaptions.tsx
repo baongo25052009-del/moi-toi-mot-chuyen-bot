@@ -342,18 +342,38 @@ export function buildCaptionChunks(words: Word[]): CaptionChunk[] {
     curChars = 0;
   };
 
+  const CLAUSE_LEADERS = new Set(["rồi", "nhưng", "mà", "thì", "nên", "vì", "khi", "nếu", "để", "còn"]);
+  const BREAK_BEFORE = new Set(["rồi", "nhưng", "mà"]);
+  const DANGLING_END = new Set(["chiếc", "cái", "con", "bức", "tờ", "căn", "người", "vào", "của", "với", "cho", "từ", "ở", "trong", "trên", "dưới", "một", "những", "các"]);
+
   for (let i = 0; i < tokens.length; i++) {
     const tk = tokens[i];
     const prev = curToks[curToks.length - 1];
     const gap = prev ? tk.start - prev.end : 0;
+    const firstClean = cleanSyllable(tk.words[0]?.text ?? "");
+    const nextTk = tokens[i + 1];
+    // Never strand a Vietnamese classifier/preposition (e.g. "chiếc", "vào") at the end of a chunk
+    // when its following noun ("điện thoại", "tủ") would overflow into the next chunk.
+    const wouldStrandClassifier =
+      curToks.length >= 1 &&
+      tk.words.length === 1 &&
+      DANGLING_END.has(firstClean) &&
+      !tk.hardStop &&
+      !tk.softStop &&
+      !!nextTk &&
+      nextTk.start - tk.end < 0.34 &&
+      (curSyls + 1 + nextTk.words.length > 4 || curChars + tk.text.length + 1 + nextTk.text.length + 1 > 19);
+
     const wantsFlush =
       curToks.length > 0 &&
       (prev.hardStop ||
         gap >= 0.34 ||
         prev.softStop ||
-        curToks.length >= 2 && curSyls + tk.words.length > 5 ||
-        curSyls + tk.words.length > 6 ||
-        curChars + tk.text.length + 1 > 25);
+        wouldStrandClassifier ||
+        (curSyls >= 2 && BREAK_BEFORE.has(firstClean)) ||
+        (curToks.length >= 2 && curSyls + tk.words.length > 4) ||
+        curSyls + tk.words.length > 4 ||
+        curChars + tk.text.length + 1 > 19);
 
     if (wantsFlush) flush();
     curToks.push(tk);
@@ -362,17 +382,41 @@ export function buildCaptionChunks(words: Word[]): CaptionChunk[] {
   }
   flush();
 
-  // Post-pass: absorb awkward 1-syllable orphan chunk into previous chunk when clause stays short (<= 6 syllables)
+  // Post-pass: absorb awkward 1-syllable orphan chunk into previous chunk (NEVER dragging a clause starter like "rồi" backwards!)
   for (let i = chunks.length - 1; i >= 1; i--) {
     const c = chunks[i];
     const p = chunks[i - 1];
-    if (c.words.length === 1 && p.words.length <= 5) {
+    const wClean = cleanSyllable(c.words[0]?.text ?? "");
+    if (c.words.length === 1 && !CLAUSE_LEADERS.has(wClean) && p.words.length <= 4) {
       const lastPrev = p.words[p.words.length - 1];
       const gap = c.start - lastPrev.end;
       if (!/[.!?…:]$/.test(lastPrev.text) && gap < 0.35) {
         p.words.push(c.words[0]);
         p.end = c.end;
         chunks.splice(i, 1);
+      }
+    } else if (c.words.length === 1 && CLAUSE_LEADERS.has(wClean) && i + 1 < chunks.length) {
+      const next = chunks[i + 1];
+      if (next.words.length <= 4) {
+        next.words.unshift(c.words[0]);
+        next.start = c.start;
+        chunks.splice(i, 1);
+      }
+    }
+  }
+
+  // Post-pass 2: fallback guard so no classifier/preposition ever strands at the end of a chunk
+  for (let i = 0; i < chunks.length - 1; i++) {
+    const c = chunks[i];
+    const next = chunks[i + 1];
+    if (c.words.length >= 2 && next.words.length <= 3) {
+      const lastW = c.words[c.words.length - 1];
+      const gap = next.start - lastW.end;
+      if (!/[.!?…:,;—–]$/.test(lastW.text) && gap < 0.30 && DANGLING_END.has(cleanSyllable(lastW.text))) {
+        c.words.pop();
+        c.end = c.words[c.words.length - 1].end;
+        next.words.unshift(lastW);
+        next.start = lastW.start;
       }
     }
   }
@@ -409,7 +453,7 @@ export const KaraokeCaptions: React.FC<{
   const chunkAge = Math.max(0, t - active.start);
   const popScale = isCinema
     ? 0.96 + 0.04 * easeOutBack(clamp(chunkAge / 0.11))
-    : 0.90 + 0.10 * easeOutBack(clamp(chunkAge / 0.10));
+    : 0.93 + 0.07 * easeOutBack(clamp(chunkAge / 0.10));
 
   if (isCinema) {
     const lineText = active.words.map((w) => w.text.replace(/['"‘’“”«»]/g, "")).join(" ").replace(/\s+/g, " ").trim();
@@ -421,15 +465,15 @@ export const KaraokeCaptions: React.FC<{
           justifyContent: "flex-end",
           alignItems: "center",
           paddingBottom: isWide ? 56 : 330,
-          paddingLeft: isWide ? 140 : 64,
-          paddingRight: isWide ? 140 : 64,
+          paddingLeft: isWide ? 140 : 84,
+          paddingRight: isWide ? 140 : 148,
         }}
       >
         <div
           style={{
             transform: `scale(${popScale.toFixed(3)})`,
             transformOrigin: "center bottom",
-            maxWidth: isWide ? 1300 : 920,
+            maxWidth: isWide ? 1300 : 760,
             textAlign: "center",
             fontFamily: FONT,
             fontWeight: 900,
@@ -455,10 +499,10 @@ export const KaraokeCaptions: React.FC<{
         boxSizing: "border-box",
         justifyContent: "flex-end",
         alignItems: "center",
-        // v56: Clean single-line v55 placement (~72% height on 9:16, clear of YouTube Shorts bottom chrome & knees!)
-        paddingBottom: isWide ? 64 : 465,
-        paddingLeft: isWide ? 140 : 56,
-        paddingRight: isWide ? 140 : 56,
+        // v57 YouTube Shorts safe-zone placement (~69% height, generous right clearance for Like/Save/Share icons — matches Claude!)
+        paddingBottom: isWide ? 64 : 495,
+        paddingLeft: isWide ? 140 : 88,
+        paddingRight: isWide ? 140 : 158,
       }}
     >
       <div
@@ -469,12 +513,12 @@ export const KaraokeCaptions: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "baseline",
-          columnGap: isWide ? 28 : 26,
+          columnGap: isWide ? 24 : 20,
           rowGap: isWide ? 8 : 6,
-          maxWidth: isWide ? 1380 : 960,
+          maxWidth: isWide ? 1380 : 760,
           textAlign: "center",
-          lineHeight: 1.15,
-          padding: "4px 10px",
+          lineHeight: 1.16,
+          padding: "4px 8px",
           background: "transparent",
         }}
       >
@@ -484,12 +528,12 @@ export const KaraokeCaptions: React.FC<{
           const isSpoken = t >= tk.start - 0.02 && t <= tk.end + 0.08;
           const cleanPhrase = displayText.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "").toLowerCase();
           const isShock = SHOCK_KEYWORD_RE.test(cleanPhrase);
-          // Whole-phrase highlight (matches v55 chia_phu_de.py: crisp white resting text + bright warm gold #ffd23f active phrase!)
+          // Clean Claude/v55 caption palette: crisp white resting text + bright warm gold #ffd23f active phrase!
           const activeColor = isShock && isHorrorMood ? "#ff4d5a" : "#ffd23f";
           const color = isSpoken ? activeColor : "#ffffff";
           const phraseAge = Math.max(0, t - tk.start);
-          const phraseScale = isSpoken ? 1 + 0.045 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 1;
-          const phraseLift = isSpoken ? -4 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 0;
+          const phraseScale = isSpoken ? 1 + 0.04 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 1;
+          const phraseLift = isSpoken ? -3 * Math.sin(clamp(phraseAge / 0.12) * Math.PI * 0.5) : 0;
 
           return (
             <span
@@ -499,15 +543,15 @@ export const KaraokeCaptions: React.FC<{
                 whiteSpace: "nowrap",
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isWide ? 58 : 68,
-                letterSpacing: -0.3,
+                fontSize: isWide ? 56 : 64,
+                letterSpacing: -0.2,
                 color,
                 transform: isSpoken ? `translateY(${phraseLift.toFixed(1)}px) scale(${phraseScale.toFixed(3)})` : undefined,
-                WebkitTextStroke: isWide ? "9px #140f1a" : "11px #140f1a",
+                WebkitTextStroke: isWide ? "9px #140f1a" : "10px #140f1a",
                 paintOrder: "stroke fill",
                 textShadow: isSpoken
-                  ? `0 5px 0 #140f1a, 0 9px 18px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.68)"}`
-                  : "0 4px 0 #140f1a, 0 8px 14px rgba(0,0,0,0.62)",
+                  ? `0 4px 0 #140f1a, 0 8px 16px ${isShock && isHorrorMood ? "rgba(255,55,75,0.68)" : "rgba(0,0,0,0.68)"}`
+                  : "0 4px 0 #140f1a, 0 7px 14px rgba(0,0,0,0.62)",
               }}
             >
               {displayText}

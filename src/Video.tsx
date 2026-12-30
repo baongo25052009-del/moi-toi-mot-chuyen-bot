@@ -211,10 +211,10 @@ const SeriesAndSubscribeOverlay: React.FC<{ tl: Timeline; frame: number; fps: nu
   const totalSec = tl.durationInFrames / fps;
   const topPx = isWide ? 40 : 94;
 
-  // 1) Opening visual scroll-stopper Hook Banner (0.0s -> 2.15s) + compact series kicker
+  // 1) Opening Hook Banner (disabled in cleanMode Shorts for 100% clean full-bleed Claude/v55 cinema!)
   const seriesText = (tl.story.seriesTag ?? "").normalize("NFC").trim();
   const hookHeadline = buildHookHeadline(tl.story.title ?? "");
-  const showHook = (hookHeadline.length >= 6 || seriesText.length >= 2) && t <= 2.2;
+  const showHook = tl.story.cleanMode === false && (hookHeadline.length >= 6 || seriesText.length >= 2) && t <= 2.2;
   const hookOp = showHook ? clamp(Math.min(t / 0.14, (2.2 - t) / 0.28)) : 0;
   const hookScale = showHook ? 0.92 + 0.08 * easeOut(clamp(t / 0.2)) : 1;
 

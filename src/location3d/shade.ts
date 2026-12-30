@@ -77,14 +77,14 @@ const TWO_TONE = /* glsl */ `
   vec3 upV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
   float rawNdl = dot( geometryNormal, sunV );
   float ndl = max( rawNdl, 0.0 );
-  // v56 Crisp two-tone painted cel terminator (matches v55-village/shade.ts — clean sunlit planes vs velvety shaded faces!)
-  float softTerm = smoothstep( 0.0, max( uTerm * 0.62, 0.095 ), ndl );
-  float physDiff = mix( softTerm, pow( ndl, 0.82 ), 0.16 );
-  float sunTerm = mix( sunVis, 0.40 + 0.60 * sunVis, uIndoor * 0.52 ) * physDiff;
+  // v57 Crisp two-tone storybook cel terminator (matches Claude & v55-village/shade.ts — clean sunlit planes vs velvety violet shadows!)
+  float softTerm = smoothstep( 0.0, max( uTerm * 0.56, 0.08 ), ndl );
+  float physDiff = mix( softTerm, pow( ndl, 0.85 ), 0.10 );
+  float sunTerm = mix( sunVis, 0.42 + 0.58 * sunVis, uIndoor * 0.52 ) * physDiff;
   float upDot = dot( geometryNormal, upV );
   float hemiT = clamp( upDot * 0.5 + 0.5, 0.0, 1.0 );
-  float skyK = mix( uSideK, 1.04, hemiT );
-  vec3 lit = uLitCol * mix( 0.96, 0.84 + 0.24 * ndl, uLambert );
+  float skyK = mix( uSideK, 1.02, hemiT );
+  vec3 lit = uLitCol * mix( 0.98, 0.86 + 0.20 * ndl, uLambert );
   float facing = max( dot( geometryNormal, geometryViewDir ), 0.0 );
   float lumAlb = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
   vec3 alb = max( mix( vec3( lumAlb ), diffuseColor.rgb, uSat ), 0.0 );
@@ -101,24 +101,21 @@ const TWO_TONE = /* glsl */ `
     alb *= ( 1.0 - puddle * 0.34 );
   }
 
-  // Matte illustrated cel sheen (only metals & puddles gleam strongly — wood/stone/walls stay painterly matte!)
-  float f0 = mix( 0.03, 0.52, METAL_K );
-  float schlick = f0 + ( 1.0 - f0 ) * pow( 1.0 - facing, 3.8 );
-  float effSpec = ( SPEC_K * 0.55 + puddle * 0.90 + wetUp * 0.15 ) * uSpecBoost;
+  // Painterly matte cel sheen (walls/cobble/wood stay lush matte; only wet puddles & brushed metal gleam!)
+  float f0 = mix( 0.02, 0.48, METAL_K );
+  float schlick = f0 + ( 1.0 - f0 ) * pow( 1.0 - facing, 4.0 );
+  float effSpec = ( SPEC_K * 0.26 + puddle * 0.85 + wetUp * 0.12 ) * uSpecBoost;
   float effPow = mix( SPEC_POW, 84.0, clamp( puddle * 1.2, 0.0, 1.0 ) );
-  // Metallic surfaces tint specular highlights toward their own albedo; dielectrics stay clean light-colored
   vec3 specTint = mix( vec3( 1.0 ), clamp( alb * 1.35 + vec3( 0.18 ), vec3( 0.35 ), vec3( 1.25 ) ), METAL_K );
 
-  // Subtle illustrated sun specular highlight
   vec3 sunHalf = normalize( sunV + geometryViewDir );
   float ndh = max( dot( geometryNormal, sunHalf ), 0.0 );
   float sunSpec = pow( ndh, effPow ) * ( 0.68 + 0.32 * smoothstep( 0.25, 0.72, pow( ndh, effPow * 0.55 ) ) );
   vec3 specLight = uRimCol * specTint * effSpec * sunSpec * ( 0.18 + 0.82 * sunTerm ) * ( 0.45 + 0.55 * schlick );
 
-  // Sky dome & horizon Fresnel reflection on wet puddles, glass, polished marble, wood & brushed metal
-  vec3 envSkyCol = mix( uAtmoCol * 1.42, uLitCol * 0.72, 0.42 ) * mix( 0.88, 1.42, hemiT );
-  float envMask = clamp( puddle * 1.12 + METAL_K * 0.48 + max( SPEC_K - 0.32, 0.0 ) * 0.55, 0.0, 1.0 );
-  vec3 envRefl = envSkyCol * specTint * ( schlick * 0.82 + puddle * 0.22 ) * envMask * ( 0.40 + 0.60 * smoothstep( -0.1, 0.8, upDot ) );
+  vec3 envSkyCol = mix( uAtmoCol * 1.35, uLitCol * 0.68, 0.42 ) * mix( 0.88, 1.35, hemiT );
+  float envMask = clamp( puddle * 1.05 + METAL_K * 0.44 + max( SPEC_K - 0.38, 0.0 ) * 0.35, 0.0, 1.0 );
+  vec3 envRefl = envSkyCol * specTint * ( schlick * 0.72 + puddle * 0.20 ) * envMask * ( 0.40 + 0.60 * smoothstep( -0.1, 0.8, upDot ) );
 
   // Real local point lights (streetlamps, neon signs, chandeliers, pendant lamps, firelight)
   vec3 ptLight = vec3( 0.0 );
@@ -148,39 +145,30 @@ const TWO_TONE = /* glsl */ `
   }
   #endif
 
-  // Graceful specular highlight roll-off (gleaming wet reflections without blowing into harsh white blobs)
-  specLight = specLight / ( vec3( 1.0 ) + specLight * 1.08 );
+  specLight = specLight / ( vec3( 1.0 ) + specLight * 1.15 );
 
-  // Fine world-locked micro-tooth variation (stable across camera moves — zero screen swimming!)
-  vec3 gp = floor( vTwoToneWp * 42.0 + geometryNormal * 3.0 );
-  float craftTooth = fract( sin( dot( gp, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ) - 0.5;
-  alb *= ( 1.0 + craftTooth * 0.024 );
-
-  // Soft warm terminator scatter + realistic translucent leaf backlighting for foliage!
-  float termBand = smoothstep( 0.0, 0.52, sunTerm ) * ( 1.0 - smoothstep( 0.52, 1.0, sunTerm ) );
-  vec3 sssWarmth = mix( vec3( 1.0, 0.66, 0.42 ), uRimCol, 0.45 ) * termBand * 0.13 * ( 1.0 - uIndoor * 0.42 );
+  // Soft warm terminator scatter + translucent backlit leaf glow for lush painted foliage
+  float termBand = smoothstep( 0.0, 0.50, sunTerm ) * ( 1.0 - smoothstep( 0.50, 1.0, sunTerm ) );
+  vec3 sssWarmth = mix( vec3( 1.0, 0.68, 0.42 ), uRimCol, 0.45 ) * termBand * 0.11 * ( 1.0 - uIndoor * 0.42 );
   vec3 leafTrans = vec3( 0.0 );
   if ( FOLIAGE_K > 0.05 ) {
     float backLit = pow( clamp( dot( -sunV, geometryViewDir ) * 0.5 + 0.5, 0.0, 1.0 ), 2.2 );
-    float canopyTop = smoothstep( -0.25, 0.85, upDot );
-    leafTrans = alb * mix( uLitCol, vec3( 1.25, 1.32, 0.55 ), 0.35 ) * FOLIAGE_K * ( 0.20 * backLit + 0.16 * canopyTop ) * ( 0.35 + 0.65 * sunVis );
+    float canopyTop = smoothstep( -0.20, 0.85, upDot );
+    leafTrans = alb * mix( uLitCol, vec3( 1.22, 1.30, 0.55 ), 0.35 ) * FOLIAGE_K * ( 0.22 * backLit + 0.18 * canopyTop ) * ( 0.35 + 0.65 * sunVis );
   }
 
-  // Subtle sculptural Fresnel rim light + v33 Pixar/Blender edge-bevel catch-light on architectural corners!
-  float fresnel = pow( 1.0 - facing, 2.85 );
-  float rimMask = ( 0.40 + 0.60 * smoothstep( -0.35, 0.75, rawNdl ) ) * ( 0.35 + 0.65 * sunVis );
-  vec3 rim = uRimCol * ( uRimStr * 0.96 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.72, 0.98, abs( upDot ) ) * 0.62 );
-  vec3 skySheen = mix( uShadeCol, uLitCol, 0.58 ) * pow( 1.0 - facing, 3.2 ) * smoothstep( 0.18, 0.88, upDot ) * 0.18;
-  // Screen-space normal curvature catches sunlit specular along roof eaves, window trim, stone blocks & counters
-  float edgeCurv = clamp( length( fwidth( geometryNormal ) ) * 1.45, 0.0, 1.0 );
-  float edgeBevel = smoothstep( 0.14, 0.72, edgeCurv ) * ( 1.0 - FOLIAGE_K * 0.85 );
-  vec3 bevelGlow = mix( uLitCol * 0.65, uRimCol, 0.55 ) * edgeBevel * ( 0.075 + 0.115 * sunTerm + 0.06 * METAL_K ) * ( 0.45 + 0.55 * facing );
+  // Clean subtle Fresnel rim light (ZERO harsh chalky bevel lines on stone/walls!)
+  float fresnel = pow( 1.0 - facing, 3.1 );
+  float rimMask = ( 0.38 + 0.62 * smoothstep( -0.30, 0.72, rawNdl ) ) * ( 0.35 + 0.65 * sunVis );
+  vec3 rim = uRimCol * ( uRimStr * 0.78 ) * fresnel * rimMask * ( 1.0 - smoothstep( 0.72, 0.98, abs( upDot ) ) * 0.68 );
+  vec3 skySheen = mix( uShadeCol, uLitCol, 0.54 ) * pow( 1.0 - facing, 3.4 ) * smoothstep( 0.20, 0.88, upDot ) * 0.12;
+  float edgeCurv = clamp( length( fwidth( geometryNormal ) ) * 1.15, 0.0, 1.0 );
+  float edgeBevel = smoothstep( 0.22, 0.78, edgeCurv ) * ( 1.0 - FOLIAGE_K * 0.9 );
+  vec3 bevelGlow = mix( uLitCol * 0.55, uRimCol, 0.5 ) * edgeBevel * ( 0.035 + 0.055 * sunTerm + 0.05 * METAL_K ) * ( 0.45 + 0.55 * facing );
 
-  // Hemisphere ground bounce into underside shadow crevices + gentle vertical sunlit lift on tall facades
   vec3 bounceFill = uBounce * ( 0.52 + 0.48 * facing ) * clamp( 1.0 - upDot, 0.0, 1.0 ) * ( 1.0 - sunTerm * 0.58 );
-  float heightLift = mix( 0.95, 1.06, smoothstep( 0.2, 7.5, max( vTwoToneWp.y, 0.0 ) ) ) * ( 1.0 - uIndoor * 0.55 ) + uIndoor * 0.55;
-  // Soft cool-to-warm sky hemisphere fill so shadow sides have dimensional depth instead of flat mud
-  vec3 hemiShade = uShadeCol * mix( 0.82, 1.15, hemiT );
+  float heightLift = mix( 0.96, 1.05, smoothstep( 0.2, 7.5, max( vTwoToneWp.y, 0.0 ) ) ) * ( 1.0 - uIndoor * 0.55 ) + uIndoor * 0.55;
+  vec3 hemiShade = uShadeCol * mix( 0.84, 1.12, hemiT );
 
   vec3 baseLight = ( mix( hemiShade, lit, sunTerm ) * skyK * heightLift ) + bounceFill + ptLight + sssWarmth;
   vec3 shaded = alb * baseLight + leafTrans + uShadeLift * LIFT_K * ( 1.0 - sunTerm ) + rim + skySheen + bevelGlow + specLight + envRefl;

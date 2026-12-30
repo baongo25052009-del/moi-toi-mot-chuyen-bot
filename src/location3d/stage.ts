@@ -59,7 +59,7 @@ export const worldOf = ({ stage, right, back }: Axes, x: number, z: number, y = 
 export const LADDER = ["vast", "wide", "full", "medium", "close", "extreme"] as const;
 export type Framing = (typeof LADDER)[number];
 /** Stickman height as a share of the frame height. "vast" is the bean small inside a big world. v55: medium=0.55 (55-65% target) for bold portrait framing while preserving dutch/ots camera clearances. */
-export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.29, full: 0.42, medium: 0.55, close: 0.68, extreme: 0.8 };
+export const SIZE: Record<Framing, number> = { vast: 0.088, wide: 0.30, full: 0.44, medium: 0.56, close: 0.70, extreme: 0.80 };
 const AIM: Record<Framing, number> = { vast: 0.5, wide: 0.5, full: 0.54, medium: 0.64, close: 0.84, extreme: 0.87 }; // which part of the body the camera frames
 
 /** Share of the frame one bean covers when it stands `size` tall (0.44 = its drawn area over its height squared, for a 9:16 frame). */
@@ -471,7 +471,7 @@ export const effectiveFov = (shot: Pick<ResolvedShot, "camFov" | "lens">, locati
 const DRIFT: Record<ResolvedShot["camera"], [number, number, number]> = {
   // v10 KINETIC CINEMA: strong lateral parallax & smooth sweeps targeting motion.median 12–18% without clipping tall props
   pushIn: [18, 3.2, -0.25], pullOut: [18, 4.2, 0.27], panLeft: [-36, 0, -0.06], panRight: [36, 0, -0.06], panUp: [9, 16, -0.06], panDown: [9, -16, -0.06],
-  drift: [26, 4.0, -0.12], static: [11, 1.6, -0.06], crashZoom: [18, 0, -0.18], orbit: [44, 2.0, -0.06],
+  drift: [26, 4.0, -0.12], static: [16, 2.2, -0.09], crashZoom: [18, 0, -0.18], orbit: [44, 2.0, -0.06],
   // v9/v10 Hollywood Cinematography Moves
   locked: [0, 0, 0],
   arcLeft: [-44, 1.4, -0.04],
@@ -480,7 +480,7 @@ const DRIFT: Record<ResolvedShot["camera"], [number, number, number]> = {
   craneDown: [11, -19, -0.16],
   dollyZoom: [5, 0.6, 0.38],
   flyThrough: [6, -1.8, -0.36],
-  tracking: [10, 0.8, -0.04],
+  tracking: [14, 1.2, -0.06],
 };
 
 const PLANS = new Map<string, Plan>();

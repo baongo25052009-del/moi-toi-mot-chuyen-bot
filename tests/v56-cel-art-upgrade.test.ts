@@ -26,28 +26,45 @@ test("v56 #1: 3D InkPass & golden lighting enforce bold #241726 cel outlines and
   assert.ok(LOOK.golden.sat <= 0.98, `LOOK.golden.sat (${LOOK.golden.sat}) must stay balanced`);
 });
 
-test("v56 #2: 2D Character, Headwear, Faces, Props, and Captions match v55 illustrated cel-art standards", () => {
+test("v56/v57 #2: 2D Character, Headwear, Faces, Props, World, and Captions match Claude & v55 illustrated cel-art standards", () => {
   const charSrc = fs.readFileSync(path.join(REPO, "src/character/Character.tsx"), "utf8");
-  assert.ok(charSrc.includes('"#ffdeb8"'), "Character.tsx must default to warm peach-cream illustrated skin");
+  assert.ok(charSrc.includes('"#ffe6c8"'), "Character.tsx must default to warm luminous cream-peach illustrated skin");
   const swMatch = charSrc.match(/const SW = ([0-9.]+);/);
-  assert.ok(swMatch && Number(swMatch[1]) >= 6.0, `Character contour SW (${swMatch?.[1]}) must be >= 6.0`);
-  assert.ok(charSrc.includes('"#875935"'), "Standing/walking characters must wear clean illustrated warm boots");
+  assert.ok(swMatch && Number(swMatch[1]) >= 4.4 && Number(swMatch[1]) <= 6.2, `Character contour SW (${swMatch?.[1]}) must be refined 4.4-6.2px`);
+  assert.ok(charSrc.includes("if (!bentKneePose)"), "Standing characters must render sleek straight Claude-style stick legs without sideways knee kinks");
+  assert.ok(charSrc.includes('"#6c4a34"'), "Standing/walking characters must wear sleek minimalist warm boots");
 
   const hwSrc = fs.readFileSync(path.join(REPO, "src/character/headwear.tsx"), "utf8");
   const hwSw = hwSrc.match(/const SW = ([0-9.]+);/);
-  assert.ok(hwSw && Number(hwSw[1]) >= 5.2, `headwear.tsx SW (${hwSw?.[1]}) must match bold character ink`);
+  assert.ok(hwSw && Number(hwSw[1]) >= 4.2, `headwear.tsx SW (${hwSw?.[1]}) must match refined character ink`);
 
   const facesSrc = fs.readFileSync(path.join(REPO, "src/character/faces.tsx"), "utf8");
   const starBlock = facesSrc.slice(facesSrc.indexOf('case "starstruck":'), facesSrc.indexOf('case "love":'));
   assert.ok(!starBlock.includes("<Star "), "starstruck expression must not draw tacky yellow 5-point clipart stars");
+  const shockedBlock = facesSrc.slice(facesSrc.indexOf('case "shocked":'), facesSrc.indexOf('case "angry":'));
+  assert.ok(!shockedBlock.includes("<Teeth "), "shocked expression must use clean oval O mouth instead of ugly grid teeth");
+
+  const locSrc = fs.readFileSync(path.join(REPO, "src/location3d/Location3D.tsx"), "utf8");
+  assert.ok(locSrc.includes("THREE.NeutralToneMapping"), "Location3D must use NeutralToneMapping matching v55/Claude palette fidelity");
+
+  const fxSrc = fs.readFileSync(path.join(REPO, "src/fx/Fx.tsx"), "utf8");
+  assert.ok(!fxSrc.includes('"#e87028", "#f0a42e", "#c83c2a"'), "Fx.tsx must not spam giant orange/red clipart leaves across faces");
+
+  const vidSrc = fs.readFileSync(path.join(REPO, "src/Video.tsx"), "utf8");
+  assert.ok(vidSrc.includes("tl.story.cleanMode === false"), "Clean Shorts must suppress dark top hook banner box");
 
   const propsSrc = fs.readFileSync(path.join(REPO, "src/scene/props/Props.tsx"), "utf8");
   assert.ok(propsSrc.includes('"#f4cf62"') && propsSrc.includes('"#b63a2a"'), "moneybag must use illustrated v55 golden pouch & crimson tie");
   assert.ok(propsSrc.includes("moneybag: { s: 0.42"), "held moneybag scale must stay compact (0.42)");
+  assert.ok(propsSrc.includes('"#2db366"') && propsSrc.includes('"#f7ebd2"'), "moneybill must use illustrated cel-art banknote bundle");
 
   const capSrc = fs.readFileSync(path.join(REPO, "src/scene/KaraokeCaptions.tsx"), "utf8");
   assert.ok(capSrc.includes("replace(/['\"‘’“”«»]/g, \"\")"), "KaraokeCaptions must strip stray quote marks from burned text");
   assert.ok(capSrc.includes('"#ffd23f"'), "KaraokeCaptions must highlight active words in warm v55 gold #ffd23f");
+  assert.ok(capSrc.includes("paddingRight: isWide ? 140 : 158"), "KaraokeCaptions must reserve right-side clearance for YouTube Shorts buttons");
+
+  const agentSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/zero-cost-agent.ts"), "utf8");
+  assert.ok(agentSrc.includes('failedIds.has("motion.dead")'), "zero-cost-agent Round 2 healer must boost motion on motion.dead");
 });
 
 test("v56 #3: GENRE_LOCATIONS bans ugly legacy low-poly worlds across every daily Shorts genre", () => {
@@ -173,3 +190,28 @@ test("v56.2 #7: Vision S2 is advisory (only S1 <4.5 or CPU checks block), worldF
     "Static sprintRace on lang_que_* must auto-upgrade to full tracking sprint",
   );
 });
+
+test("v57 #8: Caption chunking keeps Vietnamese classifiers attached to nouns and Scene3D snaps boots onto raised ground slabs", async () => {
+  const { buildCaptionChunks } = await import("../src/scene/KaraokeCaptions");
+  const sample = "Bạn nộp chiếc điện thoại vào tủ khóa niêm phong".split(" ").map((text, idx) => ({
+    text,
+    start: idx * 0.25,
+    end: idx * 0.25 + 0.22,
+  }));
+  const chunks = buildCaptionChunks(sample).map((c) => c.words.map((w) => w.text).join(" "));
+  assert.ok(
+    chunks.includes("chiếc điện thoại"),
+    `Expected 'chiếc điện thoại' to stay together, got: ${JSON.stringify(chunks)}`,
+  );
+  assert.ok(
+    !chunks.some((c) => /\b(chiếc|vào)$/.test(c)),
+    `No chunk should end with a dangling classifier/preposition, got: ${JSON.stringify(chunks)}`,
+  );
+
+  const sceneSrc = fs.readFileSync(path.join(REPO, "src/location3d/Scene3D.tsx"), "utf8");
+  assert.ok(
+    sceneSrc.includes("baseStageY") && sceneSrc.includes("footY"),
+    "Scene3D must auto-snap standing boots onto raised courtyard/road ground slabs",
+  );
+});
+

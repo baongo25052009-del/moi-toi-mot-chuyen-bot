@@ -117,28 +117,28 @@ function proceduralSquashY(pose: Pose, poseT: number | undefined, expression: Ex
   return clamp(sq, 0.84, 1.18);
 }
 
-/** v31 Iconic compact rounded capsule/pill bean torso (sleek, friendly viral cartoon silhouette!) */
+/** v57 Iconic Claude / Ricks-Clips tapered bell-coat bean torso (slim shoulders, graceful rounded hem!) */
 const bodyPath = (w: number, yT: number, yB: number, flare = 0) => {
   const h = yB - yT;
-  const sw = w * 0.48;
-  const cw = w * (0.49 + flare * 0.45);
-  const ww = w * (0.46 + flare);
+  const sw = w * 0.41;
+  const cw = w * (0.48 + flare * 0.35);
+  const ww = w * (0.52 + flare * 0.65);
   return `M 0 ${yT}
-    C ${sw * 0.65} ${yT} ${sw} ${yT + h * 0.14} ${sw} ${yT + h * 0.34}
-    C ${cw} ${yT + h * 0.58} ${ww} ${yT + h * 0.78} ${ww} ${yB - h * 0.10}
-    C ${ww} ${yB + 5} ${ww * 0.52} ${yB + 10} 0 ${yB + 10}
-    C ${-ww * 0.52} ${yB + 10} ${-ww} ${yB + 5} ${-ww} ${yB - h * 0.10}
-    C ${-ww} ${yT + h * 0.78} ${-cw} ${yT + h * 0.58} ${-sw} ${yT + h * 0.34}
-    C ${-sw} ${yT + h * 0.14} ${-sw * 0.65} ${yT} 0 ${yT} Z`;
+    C ${sw * 0.72} ${yT} ${sw} ${yT + h * 0.14} ${sw} ${yT + h * 0.32}
+    C ${cw} ${yT + h * 0.60} ${ww} ${yT + h * 0.80} ${ww} ${yB - h * 0.08}
+    C ${ww} ${yB + 6} ${ww * 0.54} ${yB + 10} 0 ${yB + 10}
+    C ${-ww * 0.54} ${yB + 10} ${-ww} ${yB + 6} ${-ww} ${yB - h * 0.08}
+    C ${-ww} ${yT + h * 0.80} ${-cw} ${yT + h * 0.60} ${-sw} ${yT + h * 0.32}
+    C ${-sw} ${yT + h * 0.14} ${-sw * 0.72} ${yT} 0 ${yT} Z`;
 };
 
-/** v31 Iconic smooth rounded cream bean/egg head (friendly plump comic silhouette — ZERO angular anime jaw!) */
+/** v57 Iconic Claude / v55 superellipse cream bean head (gently tapered crown, soft plump cheeks!) */
 const headContourPath = (_look: number): string =>
-  `M 0 -54
-    C 36 -54 58 -33 58 0
-    C 58 34 36 55 0 55
-    C -36 55 -58 34 -58 0
-    C -58 -33 -36 -54 0 -54 Z`;
+  `M 0 -55
+    C 33 -55 56 -34 57 -2
+    C 58 33 37 54 0 54
+    C -37 54 -58 33 -57 -2
+    C -56 -34 -33 -55 0 -55 Z`;
 
 /** Pure-Code Faceted Geometric Terracotta-and-Moss Stone-Golem Mascot (Nút — ZERO round balls!). */
 const CreatureCharacter: React.FC<CharacterProps> = (p) => {
@@ -531,15 +531,15 @@ export const Character: React.FC<CharacterProps> = (p) => {
       "cower", "sneak", "dodge", "collapse", "beg", "crawl",
       "buildFire", "shockJump", "run", "sprintRace", "walk", "kick", "kneel",
     ]).has(p.pose);
-  const legSegRatio = bentKneePose ? (isSprint ? 0.59 : 0.56) : 0.504;
+  const legSegRatio = bentKneePose ? (isSprint ? 0.59 : 0.528) : 0.5;
   const thighLen = leg * legSegRatio;
   const shinLen = leg * legSegRatio;
 
   const trimAnkle = (knee: Vec, footPt: Vec): Vec => {
     const dx = footPt[0] - knee[0], dy = footPt[1] - knee[1];
     const len = Math.hypot(dx, dy);
-    if (len < 16) return [footPt[0], footPt[1] - 9];
-    const pull = Math.min(11.5, len * 0.28);
+    if (len < 16) return [footPt[0], footPt[1] - 6];
+    const pull = Math.min(7.5, len * 0.22);
     return [footPt[0] - (dx / len) * pull, footPt[1] - (dy / len) * pull];
   };
 
@@ -591,10 +591,22 @@ export const Character: React.FC<CharacterProps> = (p) => {
     if (walking > 0.1) {
       const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, 1);
       if (liftNorm > 0.05) {
-        knee[0] += liftNorm * (isSprint ? 24 : 8);
-        knee[1] -= liftNorm * (isSprint ? 18 : 5);
+        knee[0] += liftNorm * (isSprint ? 24 : 7);
+        knee[1] -= liftNorm * (isSprint ? 18 : 4);
       }
       return pack(knee, baseFoot);
+    }
+    if (!bentKneePose) {
+      // v57 Sleek straight/gently-relaxed standing stick legs (Claude & v55 style — ZERO broken sideways-jutting knees!)
+      const midX = (hip[0] + baseFoot[0]) * 0.5 + side * 1.4;
+      const midY = (hip[1] + baseFoot[1]) * 0.5;
+      const a = trimAnkle([midX, midY], baseFoot);
+      return {
+        path: `M ${hip[0].toFixed(1)} ${hip[1].toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${a[0].toFixed(1)} ${a[1].toFixed(1)}`,
+        foot: baseFoot,
+        knee: [midX, midY],
+        ankle: a,
+      };
     }
     const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, look > 0 ? 1 : side);
     return pack(knee, baseFoot);
@@ -618,24 +630,24 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const lightSide = light.side * mirror;
   const litDir = lightSide < 0 ? -1 : 1;
   const hi = shade(base, 0.14), lo = shade(base, -0.24);
-  // v56 Illustrated warm peach-cream skin (tuned to stay rich & warm under daylight ACES tone mapping, matching v55_fix17!)
+  // v57 Warm luminous cream-peach skin (matching Claude reference & v55 toon.ts under NeutralToneMapping!)
   const isDefaultSkin = ch.skin === "#ffffff" || ch.skin === "#fffdf4" || ch.skin === "#ffe4c6";
-  const skin = isDefaultSkin ? "#ffdeb8" : ch.skin;
-  const skinWarmMid = isDefaultSkin ? "#f5c99c" : ch.skin;
-  const headShadow = mix(skin, "#8e6c96", 0.38);
+  const skin = isDefaultSkin ? "#ffe6c8" : ch.skin;
+  const skinWarmMid = isDefaultSkin ? "#f6cfa6" : ch.skin;
+  const headShadow = mix(skin, "#8a6892", 0.36);
   const red = p.expression === "furious" ? 0.45 : p.expression === "angry" ? 0.12 : 0;
-  const irisHex = "#1d1422";
+  const irisHex = "#1f1625";
 
-  const SW = 6.2; // v56 bold hand-inked plum-charcoal cartoon contour (matches v55 toon.ts!)
+  const SW = 4.6; // v57 Sleek illustrated plum-ink contour matching Claude reference & v55 toon.ts (zero clunky thick strokes!)
   const flare =
     ch.outfit === "dress" || ch.outfit === "robe" || ch.outfit === "aoDai" || ch.outfit === "royalRobe"
       ? 0.16
       : ch.outfit === "trenchCoat"
-        ? 0.10
-        : 0;
+        ? 0.12
+        : 0.04;
   const bp = bodyPath(b.bw, yT, yB, flare);
 
-  // ---------------- v56 Bold Illustrated Ink Arms + Expressive Hands ----------------
+  // ---------------- v57 Sleek Claude-Style Slender Plum-Ink Arms + Compact Dot Hands ----------------
   const armLen = b.bh * 0.52;
   const drawClothedArm = (s: Vec, h: Vec, bend: number, side: number, shape: HandShape2D, elbowOverride?: number) => {
     const elbow = elbowOverride !== undefined
@@ -645,36 +657,37 @@ export const Character: React.FC<CharacterProps> = (p) => {
       ? jointedLimbPath(s, elbow, h)
       : `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${elbow[0].toFixed(1)} ${elbow[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`;
     const ang = (Math.atan2(h[1] - elbow[1], h[0] - elbow[0]) * 180) / Math.PI;
-    const armW = isSprint ? 9.8 : 8.4;
+    const armW = isSprint ? 8.0 : 6.0;
+    const armCol = side < 0 ? "#241928" : "#2f2235";
     return (
       <g>
-        {/* Clean sleek plum-ink cartoon arm */}
-        <path d={d} stroke={INK} strokeWidth={armW + 2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d} stroke={side < 0 ? "#1b1423" : "#2b1f33"} strokeWidth={armW - 0.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Expressive minimalist cartoon stick hand (cute round nub default, clean pointer when pointing) */}
+        {/* Clean slender plum-ink cartoon arm (Claude / Ricks-Clips proportions!) */}
+        <path d={d} stroke={INK} strokeWidth={armW + 1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={armCol} strokeWidth={armW - 1.0} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Neat compact ink-dot hand (clean pointer when pointing) */}
         {shape === "point" ? (
           <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
-            <circle cx={0} cy={0} r={6.4} fill={INK} />
-            <line x1={3} y1={0} x2={16} y2={0} stroke={INK} strokeWidth={5.4} strokeLinecap="round" />
+            <circle cx={0} cy={0} r={5.2} fill={INK} />
+            <line x1={2} y1={0} x2={13} y2={0} stroke={INK} strokeWidth={4.4} strokeLinecap="round" />
           </g>
         ) : shape === "open" || shape === "splay" ? (
           <g transform={`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${ang.toFixed(1)})`}>
-            <circle cx={0} cy={0} r={6.6} fill={INK} />
-            <line x1={2} y1={-3} x2={11} y2={-7} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
-            <line x1={3} y1={0} x2={13} y2={0} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
-            <line x1={2} y1={3} x2={11} y2={7} stroke={INK} strokeWidth={3.8} strokeLinecap="round" />
+            <circle cx={0} cy={0} r={5.4} fill={INK} />
+            <line x1={2} y1={-2.5} x2={9} y2={-6} stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+            <line x1={2.5} y1={0} x2={11} y2={0} stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+            <line x1={2} y1={2.5} x2={9} y2={6} stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
           </g>
         ) : (
-          <circle cx={h[0]} cy={h[1]} r={6.8} fill={INK} />
+          <circle cx={h[0]} cy={h[1]} r={5.4} fill={INK} />
         )}
       </g>
     );
   };
 
-  // ---------------- v56 Sleek Illustrated Stick Legs + Warm Grounded Boots (athletic legs only on sprint!) ----------------
+  // ---------------- v57 Sleek Claude-Style Slender Stick Legs + Minimalist Boots (athletic legs only on sprint!) ----------------
   const shoeAngleL = p.customLegs?.shoeAngleL ?? lfObj.shoePitch;
   const shoeAngleR = p.customLegs?.shoeAngleR ?? rfObj.shoePitch;
-  const legStrokeW = isSprint ? 11.2 : walking > 0.1 ? 9.6 : 9.0;
+  const legStrokeW = isSprint ? 9.4 : walking > 0.1 ? 6.6 : 5.8;
   const sneakerAccent = ch.accentColor ?? (ch.outfit === "policeVn" ? "#1e3a8a" : ch.color);
   const segPoly = (ax: number, ay: number, bx: number, by: number, wa: number, wb: number): string => {
     const dx = bx - ax, dy = by - ay;
@@ -683,11 +696,11 @@ export const Character: React.FC<CharacterProps> = (p) => {
     return `${(ax + nx * wa).toFixed(1)},${(ay + ny * wa).toFixed(1)} ${(bx + nx * wb).toFixed(1)},${(by + ny * wb).toFixed(1)} ${(bx - nx * wb).toFixed(1)},${(by - ny * wb).toFixed(1)} ${(ax - nx * wa).toFixed(1)},${(ay - ny * wa).toFixed(1)}`;
   };
   const drawLeg = (legData: { path: string; foot: Vec; knee: Vec; ankle: Vec }, angle: number, side: number, darker: boolean) => {
-    const legCol = darker ? "#1b1423" : "#2d2136";
-    const hiCol = darker ? "#261f34" : "#3f3352";
+    const legCol = darker ? "#221728" : "#2f2236";
+    const hiCol = darker ? "#2b2034" : "#3f324e";
     const dir = look > 0 ? 1 : side;
     const fx = legData.foot[0];
-    const fy = legData.foot[1] - 3.5;
+    const fy = legData.foot[1] - 6.0;
     const hx = side * (b.bw * 0.22);
     const hy = hipY;
     const kx = legData.knee[0];
@@ -696,17 +709,16 @@ export const Character: React.FC<CharacterProps> = (p) => {
     const ay = legData.ankle[1];
     const upperCol = darker ? shade(sneakerAccent, -0.32) : shade(sneakerAccent, -0.02);
     const soleCol = darker ? "#cbd5e1" : "#f8fafc";
-    const bootCol = darker ? "#5b3b24" : "#875935";
-    const bootSole = "#3a2722";
-    const shoeScale = isSprint ? 1.38 : walking > 0.1 ? 1.12 : 1.05;
-    const thighPts = segPoly(hx, hy, kx, ky, isSprint ? 12.2 : 10.5, isSprint ? 8.6 : 7.6);
-    const shinPts = segPoly(kx, ky, ax, ay, isSprint ? 8.4 : 7.4, isSprint ? 5.6 : 5.2);
+    const bootCol = darker ? "#4a3226" : "#6c4a34";
+    const shoeScale = isSprint ? 1.32 : walking > 0.1 ? 0.94 : 0.90;
+    const thighPts = segPoly(hx, hy, kx, ky, isSprint ? 11.4 : 9.6, isSprint ? 8.2 : 7.0);
+    const shinPts = segPoly(kx, ky, ax, ay, isSprint ? 8.0 : 6.8, isSprint ? 5.2 : 4.8);
     const sockTopX = lerp(kx, ax, 0.72);
     const sockTopY = lerp(ky, ay, 0.72);
-    const sockPts = segPoly(sockTopX, sockTopY, ax, ay, 6.2, 5.8);
+    const sockPts = segPoly(sockTopX, sockTopY, ax, ay, 5.8, 5.4);
     const shortEndX = lerp(hx, kx, 0.42);
     const shortEndY = lerp(hy, ky, 0.42);
-    const shortPts = segPoly(hx, hy - 2, shortEndX, shortEndY, isSprint ? 14.5 : 13.0, isSprint ? 12.6 : 11.4);
+    const shortPts = segPoly(hx, hy - 2, shortEndX, shortEndY, isSprint ? 14.0 : 12.2, isSprint ? 12.0 : 10.8);
     const shortCol = darker ? shade(ch.color, -0.45) : "#1e293b";
     return (
       <g>
@@ -722,17 +734,17 @@ export const Character: React.FC<CharacterProps> = (p) => {
                 strokeLinecap="round"
               />
             )}
-            <polygon points={thighPts} fill={legCol} stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
-            <polygon points={shinPts} fill={legCol} stroke={INK} strokeWidth={4.2} strokeLinejoin="round" />
-            <circle cx={kx} cy={ky} r={8.6} fill={legCol} stroke={INK} strokeWidth={3.8} />
-            {!darker && <circle cx={kx + 2.2} cy={ky - 1.5} r={3.2} fill={hiCol} opacity={0.85} />}
-            <polygon points={shortPts} fill={shortCol} stroke={INK} strokeWidth={3.8} strokeLinejoin="round" />
-            <polygon points={sockPts} fill={darker ? "#cbd5e1" : "#f8fafc"} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
+            <polygon points={thighPts} fill={legCol} stroke={INK} strokeWidth={4.0} strokeLinejoin="round" />
+            <polygon points={shinPts} fill={legCol} stroke={INK} strokeWidth={3.8} strokeLinejoin="round" />
+            <circle cx={kx} cy={ky} r={8.0} fill={legCol} stroke={INK} strokeWidth={3.4} />
+            {!darker && <circle cx={kx + 2.0} cy={ky - 1.5} r={2.8} fill={hiCol} opacity={0.85} />}
+            <polygon points={shortPts} fill={shortCol} stroke={INK} strokeWidth={3.4} strokeLinejoin="round" />
+            <polygon points={sockPts} fill={darker ? "#cbd5e1" : "#f8fafc"} stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
           </g>
         ) : (
           <g>
-            <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 1.0} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={legData.path} stroke={INK} strokeWidth={legStrokeW + 1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={legData.path} stroke={legCol} strokeWidth={legStrokeW - 0.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
         {isSprint ? (
@@ -741,24 +753,18 @@ export const Character: React.FC<CharacterProps> = (p) => {
               d="M -9 -10 L 6 -10 Q 17 -10 22 -2 L 22 3 L -10 3 Q -12 3 -12 -2 L -12 -7 Q -12 -10 -9 -10 Z"
               fill={upperCol}
               stroke={INK}
-              strokeWidth={3.8}
+              strokeWidth={3.6}
               strokeLinejoin="round"
             />
             <rect x={-12} y={-8} width={6.5} height={7} rx={2} fill={darker ? "#94a3b8" : "#facc15"} stroke={INK} strokeWidth={1.8} />
-            <rect x={-11} y={-1} width={34} height={6.5} rx={3.2} fill={soleCol} stroke={INK} strokeWidth={2.8} />
-            <path d="M -2 -5.5 L 10 -3" stroke="#ffffff" strokeWidth={2.6} strokeLinecap="round" opacity={0.9} />
+            <rect x={-11} y={-1} width={34} height={6.5} rx={3.2} fill={soleCol} stroke={INK} strokeWidth={2.6} />
+            <path d="M -2 -5.5 L 10 -3" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" opacity={0.9} />
           </g>
         ) : (
-          /* v56 Clean warm illustrated leather boot (matches v55-village/toon.ts — zero clunky neon sneakers!) */
+          /* v57 Sleek minimalist rounded boot-stroke (matches Claude & v55 toon.ts footStroke — zero chunky clown shoes!) */
           <g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${(dir * shoeScale).toFixed(2)} ${shoeScale.toFixed(2)})`}>
-            <path
-              d="M -10 -9 L 4 -9 Q 16 -9 21 -1 L 21 4 L -11 4 Q -12 4 -12 -1 L -12 -6 Q -12 -9 -10 -9 Z"
-              fill={bootCol}
-              stroke={INK}
-              strokeWidth={4.4}
-              strokeLinejoin="round"
-            />
-            <path d="M -11 1.5 L 21 1.5" stroke={bootSole} strokeWidth={3.2} strokeLinecap="round" />
+            <line x1={-6} y1={0} x2={15} y2={0} stroke={INK} strokeWidth={11.5} strokeLinecap="round" />
+            <line x1={-5} y1={0} x2={14} y2={0} stroke={bootCol} strokeWidth={6.5} strokeLinecap="round" />
           </g>
         )}
       </g>
@@ -928,12 +934,8 @@ export const Character: React.FC<CharacterProps> = (p) => {
           }
           fill="rgba(22,14,36,0.16)"
         />
-        {/* v31 Clean dark trouser-base cap at bottom of pill torso (classic Stick-Bean silhouette) */}
-        {ch.outfit !== "dress" && ch.outfit !== "robe" && ch.outfit !== "aoDai" && ch.outfit !== "royalRobe" && ch.outfit !== "trenchCoat" && (
-          <rect x={-b.bw} y={yB - 11} width={b.bw * 2} height={24} fill="#262834" stroke={INK} strokeWidth={2.4} />
-        )}
-        {/* Subtle bottom garment hem shadow */}
-        <rect x={-b.bw} y={yB - 10} width={b.bw * 2} height={22} fill="rgba(18,12,28,0.12)" />
+        {/* Subtle warm-plum garment hem shadow so the coat/tunic rounds smoothly into 3D space (Claude style — ZERO chopped black bar!) */}
+        <rect x={-b.bw} y={yB - 10} width={b.bw * 2} height={24} fill="rgba(26,16,36,0.16)" />
         {/* Delicate soft shoulder highlight catchlight */}
         <path
           d={`M ${-litDir * b.bw * 0.18} ${yT + 8} Q ${-litDir * b.bw * 0.36} ${yT + 18} ${-litDir * b.bw * 0.42} ${yT + b.bh * 0.30}`}
@@ -1248,33 +1250,19 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
         </g>
       );
     case "hoodie":
-      // v28 Studio-tailored streetwear fleece hoodie: layered hood cowl, deep inner shadow, corded strings with metal aglets, stitched kangaroo pocket & finely ribbed waist cuff!
+      // v57 Sleek Claude-style cozy fleece jacket/pullover (clean draped cowl, gentle front placket & brass snaps — ZERO messy strings/boxy clutter!)
       return (
         <g>
-          {/* Soft drop-shadow cast by hood cowl onto upper chest */}
-          <path d={`M -44 ${yT + 4} C -32 ${yT + 34} 32 ${yT + 34} 44 ${yT + 4} L 40 ${yT - 2} L -40 ${yT - 2} Z`} fill="rgba(18,12,32,0.24)" />
-          {/* Layered draped fleece hood cowl */}
-          <path d={`M -43 ${yT - 3} C -36 ${yT + 26} 36 ${yT + 26} 43 ${yT - 3} Q 0 ${yT + 10} -43 ${yT - 3} Z`} fill={shade(c, -0.15)} {...S} />
-          <path d={`M -34 ${yT + 6} Q 0 ${yT + 22} 34 ${yT + 6}`} fill="none" stroke={cHi} strokeWidth={2.0} opacity={0.45} />
-          {/* Metallic grommets + curved natural drawstrings with silver aglet tips */}
-          <circle cx={-10} cy={yT + 18} r={2.4} fill="#c8cdd8" stroke={INK} strokeWidth={1.4} />
-          <circle cx={10} cy={yT + 18} r={2.4} fill="#c8cdd8" stroke={INK} strokeWidth={1.4} />
-          <path d={`M -10 ${yT + 19} Q -13 ${yT + 36} -11 ${yT + 51} M 10 ${yT + 19} Q 13 ${yT + 36} 11 ${yT + 51}`} stroke="rgba(16,12,26,0.28)" strokeWidth={4.2} fill="none" strokeLinecap="round" transform="translate(2 2)" />
-          <path d={`M -10 ${yT + 19} Q -13 ${yT + 36} -11 ${yT + 51} M 10 ${yT + 19} Q 13 ${yT + 36} 11 ${yT + 51}`} stroke="#faf6ee" strokeWidth={3.6} fill="none" strokeLinecap="round" />
-          <line x1={-11.2} y1={yT + 46} x2={-11} y2={yT + 52} stroke="#a6aebc" strokeWidth={3.6} strokeLinecap="round" />
-          <line x1={11.2} y1={yT + 46} x2={11} y2={yT + 52} stroke="#a6aebc" strokeWidth={3.6} strokeLinecap="round" />
-          {/* Subtle vertical center fleece seam */}
-          <line x1={0} y1={yT + 24} x2={0} y2={yT + h * 0.56} stroke={cLo} strokeWidth={1.6} opacity={0.45} />
-          {/* Tailored front kangaroo pocket with dark angled side-entry openings & topstitching */}
-          <path d={`M -${w * 0.30} ${yT + h * 0.56} L ${w * 0.30} ${yT + h * 0.56} L ${w * 0.38} ${yT + h * 0.84} L -${w * 0.38} ${yT + h * 0.84} Z`} fill={shade(c, -0.10)} {...S} strokeWidth={2.4} />
-          <line x1={-w * 0.27} y1={yT + h * 0.60} x2={w * 0.27} y2={yT + h * 0.60} stroke={cHi} strokeWidth={1.5} opacity={0.42} />
-          {/* Angled hand-pocket shadow slits */}
-          <path d={`M -${w * 0.30} ${yT + h * 0.58} L -${w * 0.36} ${yT + h * 0.78} M ${w * 0.30} ${yT + h * 0.58} L ${w * 0.36} ${yT + h * 0.78}`} stroke={cDeep} strokeWidth={3.2} strokeLinecap="round" />
-          {/* Finely ribbed knit waist band with vertical stitch ribs */}
-          <rect x={-w} y={yB - 14} width={w * 2} height={17} fill={shade(c, -0.18)} stroke={INK} strokeWidth={2.6} />
-          {[-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36].map((f) => (
-            <line key={f} x1={w * f} y1={yB - 13} x2={w * f} y2={yB + 2} stroke={cDeep} strokeWidth={1.5} opacity={0.62} />
+          {/* Soft draped collar cowl */}
+          <path d={`M -38 ${yT + 2} C -28 ${yT + 28} 28 ${yT + 28} 38 ${yT + 2} L 34 ${yT - 3} L -34 ${yT - 3} Z`} fill="rgba(22,14,34,0.18)" />
+          <path d={`M -36 ${yT - 3} C -28 ${yT + 20} 28 ${yT + 20} 36 ${yT - 3} Q 0 ${yT + 8} -36 ${yT - 3} Z`} fill={shade(c, -0.14)} {...S} strokeWidth={2.2} />
+          {/* Clean vertical coat/jacket seam + 3 refined buttons */}
+          <line x1={0} y1={yT + 18} x2={0} y2={yB + 8} stroke={INK} strokeWidth={2.0} opacity={0.78} />
+          {[0.34, 0.52, 0.70].map((f) => (
+            <circle key={f} cx={8} cy={yT + h * f} r={3.2} fill="#f4d88c" stroke={INK} strokeWidth={1.6} />
           ))}
+          {/* Subtle hand-warmer welt pockets */}
+          <path d={`M -${w * 0.34} ${yT + h * 0.62} L -${w * 0.16} ${yT + h * 0.62} M ${w * 0.16} ${yT + h * 0.62} L ${w * 0.34} ${yT + h * 0.62}`} stroke={cDeep} strokeWidth={3.0} strokeLinecap="round" opacity={0.7} />
         </g>
       );
     case "vest":
@@ -1333,20 +1321,25 @@ const Outfit: React.FC<{ ch: CharDef; w: number; yT: number; yB: number }> = ({ 
         </g>
       );
     case "stripedTee": {
-      const stripeCol = ch.accentColor ?? "#f8f6f0";
+      // v57 Refined Claude-style storybook coat/cardigan with soft draped scarf & twin brass buttons (ZERO loud zebra jail stripes!)
+      const scarfCol = ch.accentColor ?? "#e8ba4a";
       return (
         <g>
-          {/* Crisp bold horizontal Breton stripes for instant mobile-screen readability */}
-          {Array.from({ length: 7 }).map((_, i) => (
-            <rect key={i} x={-w} y={yT + 14 + i * (h / 7.2)} width={w * 2} height={h / 14.5} fill={stripeCol} opacity={0.95} />
+          {/* Subtle soft horizontal woven knit bands */}
+          {[0.32, 0.56, 0.78].map((f, i) => (
+            <rect key={i} x={-w} y={yT + h * f} width={w * 2} height={4.5} fill={scarfCol} opacity={0.26} />
           ))}
-          {/* Clean folded polo collar & stitched placket */}
-          <path d={`M -24 ${yT - 2} L -14 ${yT + 20} L 0 ${yT + 10} Z`} fill="#e9ecf2" {...S} strokeWidth={2.2} />
-          <path d={`M 24 ${yT - 2} L 14 ${yT + 20} L 0 ${yT + 10} Z`} fill="#dde2ec" {...S} strokeWidth={2.2} />
-          <rect x={-5} y={yT + 10} width={10} height={24} rx={2} fill="#e9ecf2" {...S} strokeWidth={1.8} />
-          <circle cx={0} cy={yT + 24} r={2.4} fill={INK} />
-          {/* Dark denim-style hem band */}
-          <rect x={-w} y={yB - 14} width={w * 2} height={18} fill={shade(c, -0.45)} stroke={INK} strokeWidth={2.2} />
+          {/* Clean center seam + twin vertical rows of dainty brass buttons (Claude trench-coat signature!) */}
+          <line x1={0} y1={yT + 24} x2={0} y2={yB + 8} stroke={INK} strokeWidth={2.0} opacity={0.68} />
+          {[0.38, 0.56, 0.74].map((f) => (
+            <g key={f}>
+              <circle cx={-10} cy={yT + h * f} r={3.2} fill="#f4d88c" stroke={INK} strokeWidth={1.6} />
+              <circle cx={10} cy={yT + h * f} r={3.2} fill="#f4d88c" stroke={INK} strokeWidth={1.6} />
+            </g>
+          ))}
+          {/* Cozy warm scarf draped cleanly at collar */}
+          <path d={`M -34 ${yT - 2} Q 0 ${yT + 20} 34 ${yT - 2} L 28 ${yT + 14} Q 0 ${yT + 28} -28 ${yT + 14} Z`} fill={scarfCol} {...S} strokeWidth={2.2} />
+          <path d={`M -18 ${yT + 14} L -22 ${yT + 48} L -8 ${yT + 46} L -5 ${yT + 16} Z`} fill={shade(scarfCol, -0.08)} {...S} strokeWidth={2.0} />
         </g>
       );
     }
