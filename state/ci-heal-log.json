@@ -167,6 +167,17 @@
       "action": "alert",
       "summary": "AI chưa tự vá được sau 0 lần (đã khôi phục nguyên trạng an toàn).",
       "files": []
+    },
+    {
+      "timestamp": "2026-12-30T15:01:09.260Z",
+      "runId": 52773547744,
+      "workflow": "autonomous-rd-evolution.yml",
+      "headSha": "d60936e04f3fdb512d28a1e0dbcfa145dc5fddfb",
+      "kind": "code_error",
+      "ok": false,
+      "action": "alert",
+      "summary": "AI chưa tự vá được sau 3 lần (đã khôi phục nguyên trạng an toàn).",
+      "files": []
     }
   ]
 }
