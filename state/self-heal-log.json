@@ -169,6 +169,14 @@
       "target": "scripts/qa/visual-pixel-qa.ts,src/location3d/stage.ts",
       "ok": true,
       "summary": "[attempt 1/3, gemini-free:gemini-3-flash-preview] Fixed false-positive Visual QA failures by loosening fog detection and static frame thresholds, and adjusted camera framing constants to improve headroom and safe-zone compliance for 9:16 Shorts."
+    },
+    {
+      "timestamp": "2026-12-30T22:48:58.493Z",
+      "kind": "assets",
+      "target": "locations/_objects.json",
+      "ok": true,
+      "summary": "0 actions (changed=false)",
+      "actions": []
     }
   ]
 }

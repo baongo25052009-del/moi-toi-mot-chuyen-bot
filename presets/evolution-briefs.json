@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-12-30T15:10:04.706Z",
-  "source": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-30T23:59:19.886Z",
+  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
+    "AUTO-TRAIN VISION-S1: None",
     "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
     "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
@@ -9,51 +11,50 @@
     "Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên.",
     "Mọi cảnh đông người (giải chạy, siêu thị, sân vận động) bắt buộc có từ 14-30 nhân vật nền hoạt họa sống động với bóng đổ tím chàm và tỷ lệ chính xác.",
     "Đạo cụ cốt lõi (ví dụ: vali bạc, máy đếm nhịp, ly cà phê) giữ nguyên hình dạng, chất liệu và màu sắc từ đầu tới cuối.",
-    "Chuyển động nhân vật chạy theo đúng 8 pha trọng lượng vật lý: nén chân, ngả người 3/4, số đeo ngực ghim chặt, không trượt vô lý.",
-    "Ánh sáng ấm áp kết hợp bóng râm violet-indigo đặc trưng Ricks Clips, đảm bảo không gian nổi bật rõ ràng trên màn hình điện thoại khi tắt tiếng."
+    "Chuyển động nhân vật chạy theo đúng 8 pha trọng lượng vật lý: nén chân, ngả người 3/4, số đeo ngực ghim chặt, không trượt vô lý."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Bình Nước Này Phạt 10 Triệu Nếu Uống Quá Chậm",
-      "hook": "Bình nước thông minh tự khóa chặt ngay khi bạn chần chừ nửa giây!",
-      "twist": "Hóa ra đây là bình nhắc uống nước của sếp, và người bị khóa cuối cùng chính là chiếc máy pha cà phê tự động.",
-      "suggestedSetting": "Văn phòng công nghệ mở với dãy bàn làm việc liền mạch và hành lang dài"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Tại Sao Máy Chấm Công Này Chỉ Nhận Diện Người Trễ Giờ?",
-      "hook": "Đến sớm 5 phút, máy bỗng phun mực đen đuổi thẳng bạn ra cửa!",
-      "twist": "Mục đích thực sự là để giữ nhân viên ở lại trực đêm nhận lương x3 thay cho sếp.",
-      "suggestedSetting": "Sảnh tòa nhà văn phòng cao tầng với cổng xoay an ninh và quầy lễ tân"
+      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Trợ Lương?",
+      "hook": "Đôi giày bỗng tự cắm đầu chạy thục mạng khi nhận lương!",
+      "twist": "Hóa ra giày biết trước giá đồ ăn vặt tuần tới đã tăng gấp đôi.",
+      "suggestedSetting": "Con phố mua sắm ngập tràn ánh đèn neon về đêm"
     },
     {
       "genre": "clever_trick",
-      "title": "Chiếc Ghế Văn Phòng Chạy Nhanh Nhất Thế Giới",
-      "hook": "Nhân viên vừa ngồi xuống, chiếc ghế tự động lao đi với vận tốc 40km/h!",
-      "twist": "Nó không phóng đến phòng họp, mà lao thẳng ra trạm sạc điện vì sắp hết pin.",
-      "suggestedSetting": "Hành lang văn phòng trải thảm dài 50 mét với các góc cua hẹp"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bức Thư Không Thể Gửi Đi Nếu Sai Tiền Lẻ",
-      "hook": "Thư vừa thả vào thùng, lập tức bị bắn ngược ra vì thiếu đúng 200 đồng!",
-      "twist": "Thùng thư thực chất là một máy đổi tiền tự động được cài đặt tính năng bướng bỉnh nhất thành phố.",
-      "suggestedSetting": "Góc phố cổ với bưu điện cũ, cột đèn đường ấm áp và vỉa hè lát gạch"
-    },
-    {
-      "genre": "whatif",
-      "title": "Cây Bút Chì Tự Động Viết Bài Thay Bạn Nhưng Phải Đổi Bằng...",
-      "hook": "Cây bút tự động giải xong đề thi toán trong 3 giây cực kỳ mượt mà.",
-      "twist": "Nó không lấy tóc học sinh, mà tự động rút cạn lông trên... chiếc chổi quét bảng.",
-      "suggestedSetting": "Phòng học lớn với 30 bàn ghế gỗ và bảng đen truyền thống"
+      "title": "Gã Thợ Khóa Mở Chiếc Kép Sắt Chứa 40 Tội Danh Khác Nhau!",
+      "hook": "Két sắt này không giấu tiền, nó giấu tất cả những câu nói dối bạn từng thốt ra.",
+      "twist": "Khi mở ra, thứ bay ra ngoài chính là giọng nói thật của bạn ngày hôm qua.",
+      "suggestedSetting": "Căn phòng ngập tràn các loại ổ khóa và chìa khóa cổ điển"
     },
     {
       "genre": "rule_bent",
-      "title": "Chiếc Vali Bạc Luôn Chọn Chạy Trốn Khỏi Chủ Nhân",
-      "hook": "Vali tiền thưởng tự bật bánh xe chạyn thục mạng trên đường đua!",
-      "twist": "Nó chạy trốn vì mật khẩu mở khóa chính là ngày sinh nhật của chú chó cưng đang rượt đuổi phía sau.",
-      "suggestedSetting": "Đại lộ marathon rộng lớn dài 240 mét với khán đài và đám đông cổ vũ"
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Mọi Người Cùng Nhìn Lên Trời Lúc",
+      "hook": "Đừng bao giờ ngẩng đầu nhìn trời đúng thời điểm này!",
+      "twist": "Những gì rơi xuống không phải mưa, mà là hàng triệu thông báo trễ deadline.",
+      "suggestedSetting": "Ban công chung cư cao tầng nhìn xuống thành phố tối mịt"
+    },
+    {
+      "genre": "scifi",
+      "title": "Điều Gì Xảy Ra Nếu Chiếc Ghế Làm Việc Bỗng Tự Động Từ Chức?",
+      "hook": "Sáng nay chiếc ghế văn phòng từ chối không cho bạn ngồi xuống!",
+      "twist": "Nó đã nộp đơn xin nghỉ việc vì phải chịu đựng sức nặng quá khổ của bạn cả năm.",
+      "suggestedSetting": "Văn phòng công ty trống trải giờ nghỉ trưa"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Mật Của Vật Liệu Chịu Nhiệt 1.000 Độ C Ngay Trong Bếp Nhà",
+      "hook": "Thứ mỏng như khói này có thể chặn đứng dung nham!",
+      "twist": "Nó thực chất là lớp băng thần kỳ lấy từ tủ lạnh của người ngoài hành tinh.",
+      "suggestedSetting": "Phòng thí nghiệm tối tăm với ngọn lửa khổng lồ"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Vì Sao Kỵ Sĩ Thời Xưa Sợ Hãi Tiếng Động Kỳ Lạ Này Trên Chiến",
+      "hook": "Chỉ một tiếng vỗ tay nhẹ cũng đủ làm cả đạo quân ngã quỵ!",
+      "twist": "Đó không phải phép thuật, mà là tiếng búng tay của hàng nghìn con chim bồ câu giấu mặt.",
+      "suggestedSetting": "Bãi chiến trường thời trung cổ mờ sương"
     }
   ],
   "evolvedLocations": [

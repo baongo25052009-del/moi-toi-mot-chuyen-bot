@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-30T15:10:04.706Z",
+  "updatedAt": "2026-12-30T23:59:19.886Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,8 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN VISION-S1: None",
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
@@ -301,6 +303,20 @@
       "fullGatePassed": 24,
       "fullGateTotal": 24,
       "failedIds": []
+    },
+    {
+      "version": "v43",
+      "date": "2026-12-30",
+      "slug": "h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts",
+      "lufs": -14,
+      "truePeak": -2.3,
+      "lra": 4.6,
+      "softFrames": 0,
+      "colorfulness": 63.9,
+      "flowMedian": 2.33,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ],
   "genrePerformance": {
@@ -312,9 +328,9 @@
     },
     "science_mystery": {
       "count": 2,
-      "avgViews": 1276,
+      "avgViews": 1282,
       "avgLikes": 9,
-      "score": 1681
+      "score": 1687
     },
     "whatif": {
       "count": 1,
@@ -344,7 +360,7 @@
   "winningHookPatterns": [
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1297,
+      "avgViews": 1303,
       "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
     },
     {
@@ -411,6 +427,18 @@
         "Ít dùng danh xưng vai trò sinh động",
         "Thiếu cú lật giữa video (re-hook quanh giây 14–20)",
         "Đoạn kết thiếu cú ngoặt bất ngờ rõ nét"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ #shorts",
+      "score": 75,
+      "grade": "B",
+      "weaknesses": [
+        "Câu mở đầu quá dài (20 từ — nguy cơ bị lướt qua ở giây 2)",
+        "Ít dùng danh xưng vai trò sinh động",
+        "9/10 cảnh trống đạo cụ (chỉ đứng nói suông)",
+        "Thiếu cú lật giữa video (re-hook quanh giây 14–20)"
       ]
     }
   ]

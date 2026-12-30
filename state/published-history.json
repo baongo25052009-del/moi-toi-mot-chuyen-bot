@@ -1210,6 +1210,35 @@
       "privacyStatus": "public",
       "publishedAt": "2026-12-30T13:30:39Z",
       "commentId": "UgzIsivfqzrDlcebGwJ4AaABAg"
+    },
+    {
+      "id": "auto-2026-12-31-1798675159446",
+      "slug": "h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts",
+      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ #shorts",
+      "titleVariants": [
+        "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
+        "Chuyện có thật khó tin: Học Sinh Giàu Nhất Trường Đấu Học",
+        "Sự thật lịch sử: Học Sinh Giàu Nhất Trường Đấu Học Sinh"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "history_weird",
+      "source": "script-bank-100",
+      "episodeId": "E056",
+      "storyPath": "stories/auto-2026-12-31-h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-s.json",
+      "locations": [
+        "open_world_school_corridor",
+        "open_world_penthouse_office",
+        "open_world_school_track"
+      ],
+      "videoId": "CjXW56TvnkE",
+      "scheduledAtUTC": "2026-12-31T04:15:00Z",
+      "scheduledAtVN": "2026-12-31T11:15:00+07:00",
+      "pendingComment": "Được chọn 1 lần: Có ngay 100 tỷ trong tài khoản (A) hay sở hữu Hệ Thống cày Level lên siêu nhân (B)? 👇",
+      "commentPosted": false,
+      "thumbBPath": "out/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2026-12-30T23:59:19.446Z"
     }
   ]
 }
