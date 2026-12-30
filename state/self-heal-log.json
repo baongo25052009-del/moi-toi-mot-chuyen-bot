@@ -90,6 +90,14 @@
       "ok": true,
       "summary": "0 actions (changed=false)",
       "actions": []
+    },
+    {
+      "timestamp": "2026-12-30T07:55:57.490Z",
+      "kind": "assets",
+      "target": "locations/_objects.json",
+      "ok": true,
+      "summary": "0 actions (changed=false)",
+      "actions": []
     }
   ]
 }

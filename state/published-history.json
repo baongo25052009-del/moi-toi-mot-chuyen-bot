@@ -983,11 +983,41 @@
       "scheduledAtUTC": "2026-12-30T04:15:00Z",
       "scheduledAtVN": "2026-12-30T11:15:00+07:00",
       "pendingComment": "100 ngày KHÔNG điện thoại, KHÔNG internet để nhận 10 tỷ — bạn nhận kèo ngay (A) hay chịu thua từ ngày thứ 3 (B)? 👇",
-      "commentPosted": false,
+      "commentPosted": true,
       "thumbBPath": "out/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts-thumb-b-1280x720.jpg",
       "statsHistory": [],
       "createdAt": "2026-12-30T00:03:32.064Z",
-      "privacyStatus": "private"
+      "privacyStatus": "private",
+      "commentId": "Ugx10x1x9lpe7dWgYvp4AaABAg"
+    },
+    {
+      "id": "auto-2026-12-30-1798620225368",
+      "slug": "t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh-shorts",
+      "title": "Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ #shorts",
+      "titleVariants": [
+        "Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ",
+        "Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực Đọc",
+        "Chuyện gì xảy ra khi tốc độ ánh sáng đấu năng lực đọc suy?"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "rule_bent",
+      "source": "script-bank-100",
+      "episodeId": "E058",
+      "storyPath": "stories/auto-2026-12-30-t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh.json",
+      "locations": [
+        "open_world_school_track",
+        "open_world_city",
+        "open_world_cyber_lab"
+      ],
+      "videoId": "ogsWxGGaBUk",
+      "scheduledAtUTC": "2026-12-30T13:30:00Z",
+      "scheduledAtVN": "2026-12-30T20:30:00+07:00",
+      "pendingComment": "Chiêu hát 'Một con vịt' trong đầu để phá năng lực đọc suy nghĩ — bạn chấm chiêu này mấy điểm? Chọn A hay B! 😂👇",
+      "commentPosted": false,
+      "thumbBPath": "out/t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh-shorts/t-c-nh-s-ng-u-n-ng-l-c-c-suy-ngh-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2026-12-30T08:43:45.368Z"
     }
   ]
 }

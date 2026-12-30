@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-12-30T00:03:32.681Z",
-  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 3 TrendsVN)",
+  "updatedAt": "2026-12-30T08:43:45.725Z",
+  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
+    "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
     "AUTO-TRAIN VISION-S1: Subtitles overlap slightly with ground elements",
     "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
@@ -9,52 +11,50 @@
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
     "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
     "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
-    "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",
-    "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
-    "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng."
+    "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Khỏi Chủ Nhân?",
-      "hook": "Đôi giày thể thao bỗng nhiên tự buộc dây và phóng đi bất thần!",
-      "twist": "Hóa ra chúng chỉ chạy đến vạch đích trước khi bạn kịp thở dốc.",
-      "suggestedSetting": "Con đường nhựa ven công viên lúc hoàng hôn"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Tấm Gương Phản Chiếu Quá Khứ 5 Giây Trước",
-      "hook": "Bạn giơ tay vẫy chào nhưng tấm gương vẫn đứng im không động đậy!",
-      "twist": "Nó không phản chiếu hiện tại mà đang lưu trữ khoảnh khắc hôm qua.",
-      "suggestedSetting": "Phòng tắm căn hộ chung cư về đêm"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Mọi Chiếc Ghế Trên Thế Giới Biến Mất?",
-      "hook": "Hàng triệu người ngã nhào xuống đất cùng một khoảnh khắc!",
-      "twist": "Mọi người buộc phải học cách đứng lơ lửng bằng lực hút siêu nhiên.",
-      "suggestedSetting": "Một văn phòng làm việc chật chội giờ cao điểm"
+      "title": "Sẽ Ra Sao Nếu Mỗi Bước Đi Đều In Ra Vàng Khối?",
+      "hook": "Mỗi bước chân để lại một thỏi vàng ròng nguyên khối!",
+      "twist": "Ngôi nhà chìm trong vàng đến mức đè sập trần, nhốt chủ nhân trong kho báu chết.",
+      "suggestedSetting": "Căn phòng ngủ chật hẹp ngập vàng lấp lánh"
     },
     {
       "genre": "scifi",
-      "title": "Sẽ Ra Sao Nếu Đồng Hồ Đếm Ngược 10 Giây Mỗi Khi Bạn Nói Dối?",
-      "hook": "Vừa thốt ra câu từ chối, chiếc đồng hồ trên tay bỗng phát sáng đỏ rực!",
-      "twist": "Mỗi lần nói thật, thời gian cuộc đời bạn lại được cộng thêm một phút.",
-      "suggestedSetting": "Quầy thu ngân siêu thị đông đúc khách hàng"
+      "title": "Chiếc Hộp Bí Mật Gửi Đồ Từ Tương Lai Ngày Mai Về Hôm Nay?",
+      "hook": "Mở hộp ra, bạn nhận được tờ báo của ngày mai với tin tức chấn động!",
+      "twist": "Tiêu đề trang nhất chính là cảnh bạn đang mở hộp cảnh báo sự nguy hiểm.",
+      "suggestedSetting": "Phòng khách hiện đại dưới ánh đèn bàn chập chờn"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Tín Hiệu Wifi Lại Chạy Trốn Khỏi Căn Phòng Này?",
+      "hook": "Cứ bước vào góc phòng này, điện thoại lập tức biến mất mạng!",
+      "twist": "Hóa ra bức tường quét lớp sơn kim loại vô tình tạo thành lồng Faraday giam giữ sóng.",
+      "suggestedSetting": "Góc bàn làm việc tối tăm với cột sóng điện thoại sụt về số 0"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Đồng Hồ Đồng Loạt Chạy Ngược?",
+      "hook": "Kim đồng hồ quay ngược, và bạn thấy mình trẻ lại từng phút!",
+      "twist": "Nhưng ký ức cũng biến mất theo, bạn nhận ra mình sắp quay về vạch xuất phát vô thức.",
+      "suggestedSetting": "Tiệm sửa đồng hồ cổ kính với hàng trăm chiếc nhịp đập ngược chiều"
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Mở Khoá Chiếc Két Sắt 100 Năm Không Cần Chìa Khóa",
-      "hook": "Cụ già đứng sững trước chiếc két sắt bất khả xâm phạm suốt thập kỷ.",
-      "twist": "Chỉ cần gõ đúng ba nhịp theo điệu bài hát yêu thích là cửa tự bật mở.",
-      "suggestedSetting": "Phòng chứa đồ cổ đầy bụi và ánh đèn vàng mờ ảo"
+      "title": "Mẹo Khóa Cửa Bằng Sợi Chỉ Giúp Chống Mọi Tên Trộm?",
+      "hook": "Chỉ dùng một sợi chỉ mảnh, tên trộm giỏi nhất cũng phải bỏ chạy!",
+      "twist": "Sợi chỉ kích hoạt hệ thống bẫy mực tàng hình in chặt dấu vân tay trộm lên tường.",
+      "suggestedSetting": "Hành lang chung cư tối om với cánh cửa gỗ khép hờ"
     },
     {
       "genre": "history_weird",
-      "title": "Vũ Khí Kỳ Quái Nhất Thời Cổ Đại Khiến Kẻ Thù Bỏ Chạy",
-      "hook": "Đội quân hùng mạnh bỗng vứt bỏ giáp trụ chỉ vì một tiếng động lạ!",
-      "twist": "Đó là tiếng vang phát ra từ chiếc khiên đồng khổng lồ rỗng ruột.",
-      "suggestedSetting": "Sa mạc khô cằn dưới ánh nắng chói chang"
+      "title": "Bức Thư Cổ Giấu Lời Nguyền Khiến Cả Thành Phố Mất Ngủ?",
+      "hook": "Ai đọc dòng chữ này sẽ thức trắng suốt một tháng ròng!",
+      "twist": "Đó chỉ là công thức pha chế cà phê cực mạnh bị thất lạc từ thế kỷ trước.",
+      "suggestedSetting": "Thư viện cổ với những cuốn sách dày cộp phủ đầy bụi"
     }
   ],
   "evolvedLocations": [

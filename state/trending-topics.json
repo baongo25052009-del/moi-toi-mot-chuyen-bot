@@ -1,22 +1,29 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-29T22:44:33.476Z",
-  "sourceProvider": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-30T07:55:56.907Z",
+  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 3,
+    "vnTrends": 8,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
   },
   "winningPatterns": [
     "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
-    "Mở câu hỏi tò mò (Tại sao?) (3/10 video nhiều view nhất)",
-    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (2/10 video nhiều view nhất)",
-    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)"
+    "Mở câu hỏi tò mò (Tại sao?) (4/10 video nhiều view nhất)",
+    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)",
+    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (1/10 video nhiều view nhất)"
   ],
   "hotShorts": [
+    {
+      "channel": "Ricks Clips",
+      "title": "The Emperor's Biggest Fear",
+      "views": 15000000,
+      "viewsText": "15 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
     {
       "channel": "Ricks Clips",
       "title": "The Instinct That Makes You Crash",
@@ -26,37 +33,23 @@
     },
     {
       "channel": "Ricks Clips",
-      "title": "The Emperor's Biggest Fear",
-      "views": 13000000,
-      "viewsText": "13 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Ricks Clips",
       "title": "Why These Men Can't Go Outside For a Month",
-      "views": 9800000,
-      "viewsText": "9,8 triệu lượt xem",
+      "views": 10000000,
+      "viewsText": "10 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
-    },
-    {
-      "channel": "Ricks Clips",
-      "title": "How Mine Salting Worked",
-      "views": 9200000,
-      "viewsText": "9,2 triệu lượt xem",
-      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "Why He Cheered For Every Graduate ☺️",
-      "views": 6800000,
-      "viewsText": "6,8 triệu lượt xem",
+      "views": 7500000,
+      "viewsText": "7,5 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Deadliest Sword Move",
-      "views": 3100000,
-      "viewsText": "3,1 triệu lượt xem",
+      "views": 3200000,
+      "viewsText": "3,2 triệu lượt xem",
       "patternNote": "Thử thách / Giới hạn cực đoan"
     },
     {
@@ -69,8 +62,8 @@
     {
       "channel": "Zack D. Films",
       "title": "The World's Narrowest Drivable Car 😮",
-      "views": 2600000,
-      "viewsText": "2,6 triệu lượt xem",
+      "views": 2700000,
+      "viewsText": "2,7 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -79,6 +72,13 @@
       "views": 2500000,
       "viewsText": "2,5 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Why Pigeons Bob Their Heads 🤔",
+      "views": 2300000,
+      "viewsText": "2,3 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
@@ -90,22 +90,22 @@
     {
       "channel": "Zack D. Films",
       "title": "He Thought Stars Were Holes In The Sky 😳",
-      "views": 1900000,
-      "viewsText": "1,9 triệu lượt xem",
+      "views": 2000000,
+      "viewsText": "2 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "Changing The Past With A Time Machine 🤔",
-      "views": 1500000,
-      "viewsText": "1,5 triệu lượt xem",
+      "views": 1600000,
+      "viewsText": "1,6 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Prisoner Who Tunneled Into a Bank",
-      "views": 1400000,
-      "viewsText": "1,4 triệu lượt xem",
+      "views": 1500000,
+      "viewsText": "1,5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -120,31 +120,31 @@
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "6,7 triệu lượt xem",
+      "meta": "7 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "123K lượt xem",
+      "meta": "136K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "BI HUỲNH MỞ 100 BOX SKIN TRADE THƯỢNG VỤ BẠC TỶ TRONG BLOX FRUITS",
-      "meta": "2,3 triệu lượt xem",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "yt_popular_vn",
-      "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
-      "meta": "3,4 triệu lượt xem",
+      "meta": "2,4 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,5 triệu lượt xem",
+      "meta": "1,6 triệu lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
+      "meta": "3,6 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -161,39 +161,33 @@
     },
     {
       "source": "sci_vn",
-      "title": "Tuấn Thần đèn được vợ nộp 25 tỉ đồng khắc phục toàn bộ hậu quả hành vi cưỡng đoạt tài sản",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "sci_vn",
       "title": "Hai học sinh Đồng Nai tự giác giao nộp động vật quý hiếm",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
-      "title": "Cụ bà 72 tuổi suýt mất hơn 600 triệu đồng vì bị thao túng tâm lý",
+      "title": "Tôi mất hết người thân, nhà cửa vì mảnh đất thừa kế bị bác ruột độc chiếm",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Cuộc đua chế tạo máy tính lượng tử hữu dụng",
+      "title": "Áp lực của phụ nữ độc thân tuổi 40",
+      "meta": "Tin khoa học VN",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Nam sinh Xây dựng vỡ òa nhận thưởng 150 triệu đồng",
+      "meta": "Tin khoa học VN",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Công ty của Elon Musk thưởng hàng tỷ đồng cho hai sinh viên hack Starlink",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Hiện tượng xuất hiện đúng mùng 1 Tết 2027",
-      "meta": "Tin khoa học VN",
-      "genreHint": "history_weird"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Đừng cắt cúp lời cố GS.TS Võ Tòng Xuân",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
@@ -202,27 +196,33 @@
       "genreHint": "whatif"
     },
     {
-      "source": "trends_vn",
-      "title": "bxh anh",
-      "meta": "100+ lượt tìm",
+      "source": "sci_vn",
+      "title": "Tuấn Thần đèn được vợ nộp 25 tỉ đồng khắc phục toàn bộ hậu quả hành vi cưỡng đoạt tài sản",
+      "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "benfica",
-      "meta": "100+ lượt tìm",
+      "title": "dầu thô brent",
+      "meta": "200+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "thứ hạng của hull city gặp leeds",
-      "meta": "10000+ lượt tìm",
+      "title": "cục quản lý xuất nhập cảnh, bộ công an",
+      "meta": "200+ lượt tìm",
       "genreHint": "whatif"
     },
     {
-      "source": "trends_us",
-      "title": "is wemby playing tonight",
-      "meta": "500+ lượt tìm",
+      "source": "trends_vn",
+      "title": "công lý",
+      "meta": "200+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "công an xã",
+      "meta": "2000+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -238,8 +238,8 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "genre": "science_mystery",
-      "views": 1288,
-      "likes": 11
+      "views": 1290,
+      "likes": 12
     },
     {
       "videoId": "9WNbPnt_ydI",
@@ -287,63 +287,63 @@
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Khỏi Chủ Nhân?",
-      "hook": "Đôi giày thể thao bỗng nhiên tự buộc dây và phóng đi bất thần!",
-      "twist": "Hóa ra chúng chỉ chạy đến vạch đích trước khi bạn kịp thở dốc.",
-      "suggestedSetting": "Con đường nhựa ven công viên lúc hoàng hôn",
-      "inspirationSource": "Why These Men Can't Go Outside For a Month",
-      "score": 95,
-      "reason": "Kết hợp tình huống chuyển động nhanh và yếu tố kỳ lạ đời thường rất hợp gu khán giả trẻ."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Tấm Gương Phản Chiếu Quá Khứ 5 Giây Trước",
-      "hook": "Bạn giơ tay vẫy chào nhưng tấm gương vẫn đứng im không động đậy!",
-      "twist": "Nó không phản chiếu hiện tại mà đang lưu trữ khoảnh khắc hôm qua.",
-      "suggestedSetting": "Phòng tắm căn hộ chung cư về đêm",
-      "inspirationSource": "Sẽ Ra Sao Nếu Chiếc Gương Trong Phòng Bạn Phản Chiếu Chậm Hơn 3 Giây?",
-      "score": 94,
-      "reason": "Tạo hình ám ảnh nhẹ kết hợp nghịch lý thời gian kích thích tương tác và chia sẻ mạnh."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Mọi Chiếc Ghế Trên Thế Giới Biến Mất?",
-      "hook": "Hàng triệu người ngã nhào xuống đất cùng một khoảnh khắc!",
-      "twist": "Mọi người buộc phải học cách đứng lơ lửng bằng lực hút siêu nhiên.",
-      "suggestedSetting": "Một văn phòng làm việc chật chội giờ cao điểm",
-      "inspirationSource": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
-      "score": 93,
-      "reason": "Chủ đề thay đổi quy luật vật lý quen thuộc tạo cảm giác tò mò tức thì ở giây đầu tiên."
+      "title": "Sẽ Ra Sao Nếu Mỗi Bước Đi Đều In Ra Vàng Khối?",
+      "hook": "Mỗi bước chân để lại một thỏi vàng ròng nguyên khối!",
+      "twist": "Ngôi nhà chìm trong vàng đến mức đè sập trần, nhốt chủ nhân trong kho báu chết.",
+      "suggestedSetting": "Căn phòng ngủ chật hẹp ngập vàng lấp lánh",
+      "inspirationSource": "BI HUỲNH MỞ 100 BOX SKIN TRADE THƯỢNG VỤ BẠC TỶ",
+      "score": 96,
+      "reason": "Khai thác ước mơ làm giàu cực nhanh nhưng biến thành tình huống sinh tồn trớ trêu."
     },
     {
       "genre": "scifi",
-      "title": "Sẽ Ra Sao Nếu Đồng Hồ Đếm Ngược 10 Giây Mỗi Khi Bạn Nói Dối?",
-      "hook": "Vừa thốt ra câu từ chối, chiếc đồng hồ trên tay bỗng phát sáng đỏ rực!",
-      "twist": "Mỗi lần nói thật, thời gian cuộc đời bạn lại được cộng thêm một phút.",
-      "suggestedSetting": "Quầy thu ngân siêu thị đông đúc khách hàng",
-      "inspirationSource": "Why He Cheered For Every Graduate ☺️",
-      "score": 92,
-      "reason": "Ý tưởng đạo đức pha lẫn công nghệ giả tưởng dễ tạo đồng cảm và bàn luận sôi nổi."
+      "title": "Chiếc Hộp Bí Mật Gửi Đồ Từ Tương Lai Ngày Mai Về Hôm Nay?",
+      "hook": "Mở hộp ra, bạn nhận được tờ báo của ngày mai với tin tức chấn động!",
+      "twist": "Tiêu đề trang nhất chính là cảnh bạn đang mở hộp cảnh báo sự nguy hiểm.",
+      "suggestedSetting": "Phòng khách hiện đại dưới ánh đèn bàn chập chờn",
+      "inspirationSource": "Zack D. Films - The World's Narrowest Drivable Car",
+      "score": 95,
+      "reason": "Vòng lặp nhân quả tương lai - hiện tại tạo hiệu ứng thị giác và tư duy cực mạnh."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Tín Hiệu Wifi Lại Chạy Trốn Khỏi Căn Phòng Này?",
+      "hook": "Cứ bước vào góc phòng này, điện thoại lập tức biến mất mạng!",
+      "twist": "Hóa ra bức tường quét lớp sơn kim loại vô tình tạo thành lồng Faraday giam giữ sóng.",
+      "suggestedSetting": "Góc bàn làm việc tối tăm với cột sóng điện thoại sụt về số 0",
+      "inspirationSource": "Công ty của Elon Musk thưởng hàng tỷ đồng cho sinh viên hack Starlink",
+      "score": 94,
+      "reason": "Biến một hiện tượng vật lý quen thuộc thành bí ẩn giật gân ngay trong nhà."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Đồng Hồ Đồng Loạt Chạy Ngược?",
+      "hook": "Kim đồng hồ quay ngược, và bạn thấy mình trẻ lại từng phút!",
+      "twist": "Nhưng ký ức cũng biến mất theo, bạn nhận ra mình sắp quay về vạch xuất phát vô thức.",
+      "suggestedSetting": "Tiệm sửa đồng hồ cổ kính với hàng trăm chiếc nhịp đập ngược chiều",
+      "inspirationSource": "Ricks Clips - The Emperor's Biggest Fear",
+      "score": 93,
+      "reason": "Nghịch lý thời gian luôn tạo sức hút mạnh mẽ nhờ cảm giác tò mò và tiếc nuối."
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Mở Khoá Chiếc Két Sắt 100 Năm Không Cần Chìa Khóa",
-      "hook": "Cụ già đứng sững trước chiếc két sắt bất khả xâm phạm suốt thập kỷ.",
-      "twist": "Chỉ cần gõ đúng ba nhịp theo điệu bài hát yêu thích là cửa tự bật mở.",
-      "suggestedSetting": "Phòng chứa đồ cổ đầy bụi và ánh đèn vàng mờ ảo",
-      "inspirationSource": "How This Hidden Magnetic Lock Works 🤨",
+      "title": "Mẹo Khóa Cửa Bằng Sợi Chỉ Giúp Chống Mọi Tên Trộm?",
+      "hook": "Chỉ dùng một sợi chỉ mảnh, tên trộm giỏi nhất cũng phải bỏ chạy!",
+      "twist": "Sợi chỉ kích hoạt hệ thống bẫy mực tàng hình in chặt dấu vân tay trộm lên tường.",
+      "suggestedSetting": "Hành lang chung cư tối om với cánh cửa gỗ khép hờ",
+      "inspirationSource": "Zack D. Films - How This Hidden Magnetic Lock Works",
       "score": 91,
-      "reason": "Mẹo giải đố vật lý kết hợp sự tò mò về cơ chế cơ khí luôn giữ chân người xem đến cuối."
+      "reason": "Mẹo vặt thông minh kết hợp yếu tố bất ngờ khiến người xem phải xem lại lần hai."
     },
     {
       "genre": "history_weird",
-      "title": "Vũ Khí Kỳ Quái Nhất Thời Cổ Đại Khiến Kẻ Thù Bỏ Chạy",
-      "hook": "Đội quân hùng mạnh bỗng vứt bỏ giáp trụ chỉ vì một tiếng động lạ!",
-      "twist": "Đó là tiếng vang phát ra từ chiếc khiên đồng khổng lồ rỗng ruột.",
-      "suggestedSetting": "Sa mạc khô cằn dưới ánh nắng chói chang",
-      "inspirationSource": "Why Samurai Feared The Flying Thunder",
-      "score": 90,
-      "reason": "Khai thác chi tiết lịch sử độc lạ ít ai biết theo phong cách hoạt hình nhanh gọn."
+      "title": "Bức Thư Cổ Giấu Lời Nguyền Khiến Cả Thành Phố Mất Ngủ?",
+      "hook": "Ai đọc dòng chữ này sẽ thức trắng suốt một tháng ròng!",
+      "twist": "Đó chỉ là công thức pha chế cà phê cực mạnh bị thất lạc từ thế kỷ trước.",
+      "suggestedSetting": "Thư viện cổ với những cuốn sách dày cộp phủ đầy bụi",
+      "inspirationSource": "Ricks Clips - Why These Men Can't Go Outside For a Month",
+      "score": 89,
+      "reason": "Tiêu đề giật gân đánh vào sự tò mò nhưng cú twist mang tính giải trí hài hước."
     }
   ]
 }
