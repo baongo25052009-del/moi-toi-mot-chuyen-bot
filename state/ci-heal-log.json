@@ -135,6 +135,16 @@
       "action": "alert",
       "summary": "AI chưa tự vá được sau 0 lần (đã khôi phục nguyên trạng an toàn).",
       "files": []
+    },
+    {
+      "timestamp": "2026-12-30T09:46:24.054Z",
+      "runId": 52722173566,
+      "workflow": "autonomous-rd-evolution.yml",
+      "headSha": "7a98ec85ce6ed2bd88770bec04160c3243e39a00",
+      "kind": "unknown",
+      "ok": false,
+      "action": "alert",
+      "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
     }
   ]
 }
