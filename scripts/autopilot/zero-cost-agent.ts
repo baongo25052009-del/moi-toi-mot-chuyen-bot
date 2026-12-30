@@ -1838,7 +1838,32 @@ export function normalizeRawAiStory(
         }
       }
 
-      // Deterministic auto-repair #3: Ricks Clips mouth rule — only animate mouth when quoted or explicitly talking pose
+      // Deterministic auto-repair #2b (v57.1): drop orphan event.target references that match neither shot.props nor cast
+      if (Array.isArray(s.events) && s.events.length > 0) {
+        const propIds = new Set(propsArr.map((p) => String(p.id ?? "")).filter(Boolean));
+        const castKeys = new Set(Object.keys(castOut));
+        const propReqActs = new Set(["pickUp", "putDown", "openDoor", "closeDoor", "pressButton", "toggleLight", "handOver", "liftToEye"]);
+        s.events = (s.events as Array<Record<string, unknown>>).filter((ev) => {
+          if (typeof ev.target !== "string" || !ev.target.trim()) return true;
+          const baseTarget = ev.target.split(".")[0];
+          if (propIds.has(baseTarget) || castKeys.has(baseTarget)) return true;
+          if (propReqActs.has(String(ev.action ?? ""))) return false;
+          delete ev.target;
+          return true;
+        });
+      }
+
+      // Deterministic auto-repair #3: sanitize non-cast shot.quote (Gemini sometimes puts spoken dialogue text here!) + Ricks Clips mouth rule
+      if (typeof s.quote === "string" && !castOut[s.quote]) {
+        const talker = actorsArr.find((a) => a.talking === true && typeof a.id === "string" && castOut[a.id]);
+        if (talker && typeof talker.id === "string") {
+          s.quote = talker.id;
+        } else if (typeof s.focus === "string" && castOut[s.focus]) {
+          s.quote = s.focus;
+        } else {
+          delete s.quote;
+        }
+      }
       if (actorsArr.length > 0 && !actorsArr.some((a) => a.talking === true)) {
         const speakerId = typeof s.quote === "string" ? s.quote : typeof s.focus === "string" ? s.focus : undefined;
         const speaker = speakerId ? actorsArr.find((a) => a.id === speakerId) : undefined;

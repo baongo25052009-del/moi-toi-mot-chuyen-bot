@@ -150,7 +150,7 @@ export function diagnoseCiFailure(rawLog: string): CiDiagnosis {
   }
 
   // 4. Transient runner / network / upstream outage -> safe single rerun!
-  if (/(?:ETIMEDOUT|ECONNRESET|EAI_AGAIN|502 Bad Gateway|503 Service Unavailable|504 Gateway|Read timed out|HF_TOKEN|rate limit exceeded|runner has received a shutdown signal|Could not resolve host)/i.test(snippet)) {
+  if (/(?:ETIMEDOUT|ECONNRESET|EAI_AGAIN|502 Bad Gateway|503 Service Unavailable|504 Gateway|Read timed out|rate limit exceeded|runner has received a shutdown signal|Could not resolve host)/i.test(snippet)) {
     return {
       kind: "transient",
       summary: "Lỗi mạng hoặc máy chủ tạm thời — tự động bấm chạy lại 1 lần.",

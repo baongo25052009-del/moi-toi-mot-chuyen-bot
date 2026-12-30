@@ -275,7 +275,7 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
         : "Missing handheld case 'umbrella' in Props.tsx",
   );
 
-  // Layer 12: 3D Ground-Footprint Collision Check (blocks animals/props/trees/haystacks/fences skewering through each other!)
+  // Layer 12: Exact 3D AABB Collision Check (blocks genuine 3D skewering while respecting vertical Y clearance, thin fences, & rotated furniture)
   const collisionHits: string[] = [];
   if (storyRelOrAbs) {
     const absStory = path.isAbsolute(storyRelOrAbs) ? storyRelOrAbs : path.join(REPO_ROOT, storyRelOrAbs);
@@ -284,22 +284,56 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
       string,
       { parts?: Array<{ box?: number[]; cyl?: number[]; ball?: number; scale?: number[]; at?: number[] }> }
     >;
-    const fpRadius = (use: string, scale = 1): number => {
+    type AABB3 = { minX: number; maxX: number; minY: number; maxY: number; minZ: number; maxZ: number };
+    const getWorldAABB = (
+      use: string,
+      at: [number, number, number],
+      turnDeg?: number,
+      rotRad?: number[],
+      scale = 1,
+    ): AABB3 | null => {
       const def = objDefs[use];
-      if (!def?.parts) return 0.4 * scale;
-      let r = 0;
+      if (!def?.parts?.length) return null;
+      const yaw = typeof turnDeg === "number" ? (turnDeg * Math.PI) / 180 : (rotRad?.[1] ?? 0);
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      let minX = Infinity, maxX = -Infinity;
+      let minY = Infinity, maxY = -Infinity;
+      let minZ = Infinity, maxZ = -Infinity;
+      let partsUsed = 0;
       for (const p of def.parts) {
         if ((use.includes("tree") || use.includes("bamboo_cluster")) && p.at && p.at[1] > 1.2) continue;
-        const [x, , z] = p.at ?? [0, 0, 0];
-        if (p.box) r = Math.max(r, Math.hypot(x, z) + Math.hypot(p.box[0], p.box[2]) * 0.45);
-        else if (p.cyl) r = Math.max(r, Math.hypot(x, z) + Math.max(p.cyl[0], p.cyl[1]));
-        else if (typeof p.ball === "number") {
-          const sx = p.scale?.[0] ?? 1;
-          const sz = p.scale?.[2] ?? 1;
-          r = Math.max(r, Math.hypot(x, z) + p.ball * Math.max(sx, sz));
+        const lx = (p.at?.[0] ?? 0) * scale;
+        const ly = (p.at?.[1] ?? 0) * scale;
+        const lz = (p.at?.[2] ?? 0) * scale;
+        let hx = 0, hy = 0, hz = 0;
+        if (p.box) {
+          hx = p.box[0] * 0.5 * scale;
+          hy = p.box[1] * 0.5 * scale;
+          hz = p.box[2] * 0.5 * scale;
+        } else if (p.cyl) {
+          const r = Math.max(p.cyl[0], p.cyl[1]) * scale;
+          hx = r;
+          hz = r;
+          hy = p.cyl[2] * 0.5 * scale;
+        } else if (typeof p.ball === "number") {
+          hx = p.ball * (p.scale?.[0] ?? 1) * scale;
+          hy = p.ball * (p.scale?.[1] ?? 1) * scale;
+          hz = p.ball * (p.scale?.[2] ?? 1) * scale;
+        } else {
+          continue;
         }
+        const wx = at[0] + lx * cosY + lz * sinY;
+        const wz = at[2] - lx * sinY + lz * cosY;
+        const wy = at[1] + ly;
+        const rhx = Math.abs(hx * cosY) + Math.abs(hz * sinY);
+        const rhz = Math.abs(hx * sinY) + Math.abs(hz * cosY);
+        minX = Math.min(minX, wx - rhx); maxX = Math.max(maxX, wx + rhx);
+        minY = Math.min(minY, wy - hy);  maxY = Math.max(maxY, wy + hy);
+        minZ = Math.min(minZ, wz - rhz); maxZ = Math.max(maxZ, wz + rhz);
+        partsUsed++;
       }
-      return Math.min(r, 2.2) * scale;
+      return partsUsed > 0 ? { minX, maxX, minY, maxY, minZ, maxZ } : null;
     };
     const skipCollision = new Set(["bird_flock_3d", "koi_fish_3d", "lotus_flower_cluster_3d", "duck_pond_3d"]);
     const checkedLocs = new Set<string>();
@@ -309,20 +343,26 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
       const locPath = path.join(REPO_ROOT, "locations", `${sh.location}.json`);
       if (!fs.existsSync(locPath)) continue;
       const loc = JSON.parse(fs.readFileSync(locPath, "utf8")) as {
-        parts?: Array<{ use?: string; at?: [number, number, number]; scale?: number }>;
+        parts?: Array<{ use?: string; at?: [number, number, number]; turn?: number; rot?: number[]; scale?: number }>;
       };
-      const items = (loc.parts ?? []).filter((p): p is { use: string; at: [number, number, number]; scale?: number } =>
-        Boolean(p.use && p.at && !skipCollision.has(p.use)),
+      const items = (loc.parts ?? []).filter(
+        (p): p is { use: string; at: [number, number, number]; turn?: number; rot?: number[]; scale?: number } =>
+          Boolean(p.use && p.at && !skipCollision.has(p.use)),
       );
+      const boxes = items.map((it) => getWorldAABB(it.use, it.at, it.turn, it.rot, it.scale ?? 1));
       for (let i = 0; i < items.length; i++) {
+        const ba = boxes[i];
+        if (!ba) continue;
         for (let j = i + 1; j < items.length; j++) {
-          const a = items[i];
-          const b = items[j];
-          const ra = fpRadius(a.use, a.scale ?? 1);
-          const rb = fpRadius(b.use, b.scale ?? 1);
-          const dist = Math.hypot(a.at[0] - b.at[0], a.at[2] - b.at[2]);
-          if (dist < ra + rb + 0.1) {
-            collisionHits.push(`${sh.location}: ${a.use}<->${b.use} (${dist.toFixed(2)}m < ${(ra + rb + 0.1).toFixed(2)}m)`);
+          const bb = boxes[j];
+          if (!bb) continue;
+          const ox = Math.min(ba.maxX, bb.maxX) - Math.max(ba.minX, bb.minX);
+          const oy = Math.min(ba.maxY, bb.maxY) - Math.max(ba.minY, bb.minY);
+          const oz = Math.min(ba.maxZ, bb.maxZ) - Math.max(ba.minZ, bb.minZ);
+          if (ox > 0.14 && oy > 0.14 && oz > 0.14) {
+            collisionHits.push(
+              `${sh.location}: ${items[i].use}<->${items[j].use} (3D overlap ${ox.toFixed(2)}×${oy.toFixed(2)}×${oz.toFixed(2)}m)`,
+            );
           }
         }
       }
@@ -332,7 +372,7 @@ export function runAntiFlawShield(storyRelOrAbs?: string): ShieldReport {
     12,
     "world.zero_3d_collisions",
     collisionHits.length === 0,
-    collisionHits.length ? collisionHits.slice(0, 4).join(" | ") : "0 overlapping 3D animal/tree/prop footprints",
+    collisionHits.length ? collisionHits.slice(0, 4).join(" | ") : "0 overlapping 3D animal/tree/prop bounding boxes",
   );
 
   const passedCount = checks.filter((c) => c.pass).length;

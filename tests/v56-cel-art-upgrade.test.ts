@@ -215,3 +215,67 @@ test("v57 #8: Caption chunking keeps Vietnamese classifiers attached to nouns an
   );
 });
 
+test("v57.1 #9: L12 exact 3D AABB collision shield passes every auto_* and *_v54+ world, and normalizeRawAiStory repairs dialogue quote & orphan event.target", async () => {
+  const { runAntiFlawShield } = await import("../scripts/qa/anti-flaw-shield");
+  const os = await import("node:os");
+  const autoAndV54Locs = fs
+    .readdirSync(path.join(REPO, "locations"))
+    .filter((f) => f.endsWith(".json") && /^(?:auto_)|_v(?:5[4-9]|[6-9]\d)/.test(f.replace(/\.json$/, "")))
+    .map((f) => f.replace(/\.json$/, ""));
+  assert.ok(autoAndV54Locs.includes("auto_underground_retro_cafe"));
+  assert.ok(autoAndV54Locs.includes("lang_que_mua_gat_v54"));
+
+  const tmpStory = path.join(os.tmpdir(), `v57_1_all_worlds_${Date.now()}.json`);
+  try {
+    fs.writeFileSync(
+      tmpStory,
+      JSON.stringify({
+        title: "Kiểm Định 3D Toàn Bộ Thế Giới Tự Động",
+        format: "9:16",
+        voice: "Ngọc Huyền",
+        cast: { a: { name: "Anh thợ", color: "#2d5ea8", outfit: "shirt", hair: "short" } },
+        shots: autoAndV54Locs.map((loc) => ({
+          say: `Nhân vật bước vào bối cảnh ${loc} kiểm tra không gian ba chiều.`,
+          location: loc,
+          light: "day",
+          framing: "medium",
+          actors: [{ id: "a", x: 0.45, z: 0.55, pose: "stand", expression: "neutral", facing: "right" }],
+        })),
+      }),
+    );
+    const rep = runAntiFlawShield(tmpStory);
+    const l12 = rep.checks.find((c) => c.id === "world.zero_3d_collisions");
+    assert.ok(l12?.pass, `L12 world.zero_3d_collisions failed: ${l12?.detail}`);
+  } finally {
+    if (fs.existsSync(tmpStory)) fs.unlinkSync(tmpStory);
+  }
+
+  const rawBadQuoteAndEvent = {
+    title: "Cú Lật Ở Quán Cà Phê Ngầm",
+    cast: {
+      shipper: { name: "Anh giao hàng", color: "#2d5ea8", outfit: "shirt", hair: "short" },
+      boss: { name: "Ông chủ", color: "#a35e22", outfit: "vest", hair: "baldSide" },
+    },
+    shots: Array.from({ length: 8 }, (_, i) => ({
+      say: `Cảnh số ${i + 1} anh giao hàng phát hiện bí mật đằng sau chiếc tủ khóa của quán cà phê.`,
+      location: "auto_underground_retro_cafe",
+      framing: "medium",
+      quote: i === 2 ? "Tại sao đơn hàng này lại giao trễ tận một tiếng đồng hồ?" : undefined,
+      actors: [
+        { id: "shipper", x: 0.35, z: 0.55, pose: "talk", expression: "surprised", facing: "right", talking: true },
+        { id: "boss", x: 0.65, z: 0.55, pose: "stand", expression: "smug", facing: "left" },
+      ],
+      props: [],
+      events: i === 2 ? [{ actor: "shipper", action: "openDoor", target: "vault", at: 0.4 }] : [],
+    })),
+  };
+  const norm = normalizeRawAiStory(rawBadQuoteAndEvent, "rule_bent");
+  const s2 = (norm.shots as Array<Record<string, unknown>>)[2];
+  assert.equal(s2.quote, "shipper", "Spoken text in shot.quote must auto-resolve to talking cast ID");
+  assert.ok(
+    !(s2.events as Array<Record<string, unknown>>).some((e) => e.target === "vault"),
+    "Orphan event.target missing from shot.props must be stripped cleanly",
+  );
+});
+
+
