@@ -1,0 +1,381 @@
+{
+  "name": "auto_lotus_bridge_hue",
+  "sky": [
+    "#312a5e",
+    "#9e506e",
+    "#ffbf80"
+  ],
+  "ground": {
+    "color": "#1d4b63",
+    "pattern": "water",
+    "tile": 4
+  },
+  "haze": [
+    "#8c5b74",
+    35,
+    190
+  ],
+  "sun": {
+    "dir": [
+      -4.5,
+      4.2,
+      -11
+    ],
+    "strength": 2.3,
+    "color": "#ffd59c",
+    "range": 26
+  },
+  "ambient": 1.2,
+  "fill": 0.64,
+  "shade": "#4a3b69",
+  "camera": {
+    "from": [
+      0.6,
+      2,
+      9.2
+    ],
+    "to": [
+      -0.3,
+      1.75,
+      6.8
+    ],
+    "look": [
+      0,
+      1.4,
+      -5.5
+    ],
+    "fov": 52
+  },
+  "stage": [
+    0,
+    0,
+    1.5
+  ],
+  "ambience": "town",
+  "wind": 0.35,
+  "clouds": 0.4,
+  "parts": [
+    {
+      "box": [
+        160,
+        0.35,
+        120
+      ],
+      "at": [
+        0,
+        -0.22,
+        -45
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#1c4a62",
+      "glow": false,
+      "pattern": "water",
+      "tile": 4,
+      "shadow": true
+    },
+    {
+      "box": [
+        24,
+        0.28,
+        34
+      ],
+      "at": [
+        0,
+        -0.02,
+        -12
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#8c6d53",
+      "glow": false,
+      "pattern": "planks",
+      "tile": 1.8,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.35,
+        1.05,
+        32
+      ],
+      "at": [
+        -11.8,
+        0,
+        -12
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#7a4430",
+      "glow": false,
+      "pattern": "wood_fine",
+      "tile": 1.2,
+      "shadow": true
+    },
+    {
+      "box": [
+        0.35,
+        1.05,
+        32
+      ],
+      "at": [
+        11.8,
+        0,
+        -12
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#7a4430",
+      "glow": false,
+      "pattern": "wood_fine",
+      "tile": 1.2,
+      "shadow": true
+    },
+    {
+      "use": "hoian_lantern_arch",
+      "at": [
+        0,
+        0,
+        -14
+      ],
+      "turn": 0,
+      "scale": 1.35,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "pagoda_gate",
+      "at": [
+        0,
+        0,
+        -34
+      ],
+      "turn": 0,
+      "scale": 1.25,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        -15,
+        0.05,
+        -8
+      ],
+      "turn": 0,
+      "scale": 1.3,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "lotus_candle_3d",
+      "at": [
+        15,
+        0.05,
+        -10
+      ],
+      "turn": 0,
+      "scale": 1.35,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "sampan_lantern_boat",
+      "at": [
+        -19,
+        0.05,
+        -16
+      ],
+      "turn": 28,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "sampan_lantern_boat",
+      "at": [
+        19,
+        0.05,
+        -19
+      ],
+      "turn": -32,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "floating_lantern",
+      "at": [
+        -14,
+        0.08,
+        -14
+      ],
+      "turn": 0,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "floating_lantern",
+      "at": [
+        14,
+        0.08,
+        -14
+      ],
+      "turn": 0,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -10.8,
+        0,
+        -3
+      ],
+      "turn": 90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        10.8,
+        0,
+        -3
+      ],
+      "turn": -90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        -10.8,
+        0,
+        -21
+      ],
+      "turn": 90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "streetlamp_pro_glb",
+      "at": [
+        10.8,
+        0,
+        -21
+      ],
+      "turn": -90,
+      "scale": 1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        -13.5,
+        0,
+        -28
+      ],
+      "turn": 0,
+      "scale": 1.2,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "bamboo_cluster",
+      "at": [
+        13.5,
+        0,
+        -28
+      ],
+      "turn": 0,
+      "scale": 1.2,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "pagoda_temple",
+      "at": [
+        -26,
+        0,
+        -54
+      ],
+      "turn": 0,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "use": "pagoda_temple",
+      "at": [
+        26,
+        0,
+        -54
+      ],
+      "turn": 0,
+      "scale": 1.1,
+      "glow": false,
+      "shadow": true
+    },
+    {
+      "sign": [
+        6.8,
+        1.4
+      ],
+      "text": "CẦU SEN HOÀNG HÔN",
+      "textColor": "#fef08a",
+      "at": [
+        0,
+        5.4,
+        -13.6
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#7f1d1d",
+      "glow": true,
+      "shadow": true
+    },
+    {
+      "sign": [
+        4.8,
+        1.05
+      ],
+      "text": "BẾN ĐÈN LỒNG",
+      "textColor": "#fde68a",
+      "at": [
+        0,
+        4.9,
+        -28
+      ],
+      "turn": 0,
+      "scale": 1,
+      "color": "#1e3a8a",
+      "glow": true,
+      "shadow": true
+    }
+  ],
+  "scatter": [
+    {
+      "use": "lotus_candle_3d",
+      "count": 22,
+      "area": [
+        -42,
+        -46,
+        42,
+        -8
+      ],
+      "keepOut": 14,
+      "scale": [
+        0.85,
+        1.4
+      ],
+      "seed": 31
+    }
+  ]
+}

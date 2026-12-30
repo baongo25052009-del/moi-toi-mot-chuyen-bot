@@ -1,60 +1,59 @@
 {
-  "updatedAt": "2026-12-30T08:43:45.725Z",
-  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
+  "updatedAt": "2026-12-30T15:10:04.706Z",
+  "source": "gemini-free:gemini-flash-lite-latest",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
     "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
-    "AUTO-TRAIN VISION-S1: Subtitles overlap slightly with ground elements",
-    "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
-    "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
-    "AUTO-TRAIN VISION-S1: SUBTITLE COLLISION: Yellow subtitles slightly overlap character feet and bottom scene elements.",
-    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
-    "STREETLAMP GLB (v38): Khi gắn bóng đèn glow:true đi kèm GLB, luôn lấy tâm sau khi loadGltfNormalized căn giữa hộp bao (streetlamp_pro.glb Bulb = [0, 5.14, 0.46] -> ball at [0, 5.0, 0.46], tuyệt đối tránh bóng đôi).",
-    "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
-    "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường."
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
+    "Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên.",
+    "Mọi cảnh đông người (giải chạy, siêu thị, sân vận động) bắt buộc có từ 14-30 nhân vật nền hoạt họa sống động với bóng đổ tím chàm và tỷ lệ chính xác.",
+    "Đạo cụ cốt lõi (ví dụ: vali bạc, máy đếm nhịp, ly cà phê) giữ nguyên hình dạng, chất liệu và màu sắc từ đầu tới cuối.",
+    "Chuyển động nhân vật chạy theo đúng 8 pha trọng lượng vật lý: nén chân, ngả người 3/4, số đeo ngực ghim chặt, không trượt vô lý.",
+    "Ánh sáng ấm áp kết hợp bóng râm violet-indigo đặc trưng Ricks Clips, đảm bảo không gian nổi bật rõ ràng trên màn hình điện thoại khi tắt tiếng."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Mỗi Bước Đi Đều In Ra Vàng Khối?",
-      "hook": "Mỗi bước chân để lại một thỏi vàng ròng nguyên khối!",
-      "twist": "Ngôi nhà chìm trong vàng đến mức đè sập trần, nhốt chủ nhân trong kho báu chết.",
-      "suggestedSetting": "Căn phòng ngủ chật hẹp ngập vàng lấp lánh"
-    },
-    {
-      "genre": "scifi",
-      "title": "Chiếc Hộp Bí Mật Gửi Đồ Từ Tương Lai Ngày Mai Về Hôm Nay?",
-      "hook": "Mở hộp ra, bạn nhận được tờ báo của ngày mai với tin tức chấn động!",
-      "twist": "Tiêu đề trang nhất chính là cảnh bạn đang mở hộp cảnh báo sự nguy hiểm.",
-      "suggestedSetting": "Phòng khách hiện đại dưới ánh đèn bàn chập chờn"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tại Sao Tín Hiệu Wifi Lại Chạy Trốn Khỏi Căn Phòng Này?",
-      "hook": "Cứ bước vào góc phòng này, điện thoại lập tức biến mất mạng!",
-      "twist": "Hóa ra bức tường quét lớp sơn kim loại vô tình tạo thành lồng Faraday giam giữ sóng.",
-      "suggestedSetting": "Góc bàn làm việc tối tăm với cột sóng điện thoại sụt về số 0"
+      "title": "Bình Nước Này Phạt 10 Triệu Nếu Uống Quá Chậm",
+      "hook": "Bình nước thông minh tự khóa chặt ngay khi bạn chần chừ nửa giây!",
+      "twist": "Hóa ra đây là bình nhắc uống nước của sếp, và người bị khóa cuối cùng chính là chiếc máy pha cà phê tự động.",
+      "suggestedSetting": "Văn phòng công nghệ mở với dãy bàn làm việc liền mạch và hành lang dài"
     },
     {
       "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Đồng Hồ Đồng Loạt Chạy Ngược?",
-      "hook": "Kim đồng hồ quay ngược, và bạn thấy mình trẻ lại từng phút!",
-      "twist": "Nhưng ký ức cũng biến mất theo, bạn nhận ra mình sắp quay về vạch xuất phát vô thức.",
-      "suggestedSetting": "Tiệm sửa đồng hồ cổ kính với hàng trăm chiếc nhịp đập ngược chiều"
+      "title": "Tại Sao Máy Chấm Công Này Chỉ Nhận Diện Người Trễ Giờ?",
+      "hook": "Đến sớm 5 phút, máy bỗng phun mực đen đuổi thẳng bạn ra cửa!",
+      "twist": "Mục đích thực sự là để giữ nhân viên ở lại trực đêm nhận lương x3 thay cho sếp.",
+      "suggestedSetting": "Sảnh tòa nhà văn phòng cao tầng với cổng xoay an ninh và quầy lễ tân"
     },
     {
       "genre": "clever_trick",
-      "title": "Mẹo Khóa Cửa Bằng Sợi Chỉ Giúp Chống Mọi Tên Trộm?",
-      "hook": "Chỉ dùng một sợi chỉ mảnh, tên trộm giỏi nhất cũng phải bỏ chạy!",
-      "twist": "Sợi chỉ kích hoạt hệ thống bẫy mực tàng hình in chặt dấu vân tay trộm lên tường.",
-      "suggestedSetting": "Hành lang chung cư tối om với cánh cửa gỗ khép hờ"
+      "title": "Chiếc Ghế Văn Phòng Chạy Nhanh Nhất Thế Giới",
+      "hook": "Nhân viên vừa ngồi xuống, chiếc ghế tự động lao đi với vận tốc 40km/h!",
+      "twist": "Nó không phóng đến phòng họp, mà lao thẳng ra trạm sạc điện vì sắp hết pin.",
+      "suggestedSetting": "Hành lang văn phòng trải thảm dài 50 mét với các góc cua hẹp"
     },
     {
-      "genre": "history_weird",
-      "title": "Bức Thư Cổ Giấu Lời Nguyền Khiến Cả Thành Phố Mất Ngủ?",
-      "hook": "Ai đọc dòng chữ này sẽ thức trắng suốt một tháng ròng!",
-      "twist": "Đó chỉ là công thức pha chế cà phê cực mạnh bị thất lạc từ thế kỷ trước.",
-      "suggestedSetting": "Thư viện cổ với những cuốn sách dày cộp phủ đầy bụi"
+      "genre": "science_mystery",
+      "title": "Bức Thư Không Thể Gửi Đi Nếu Sai Tiền Lẻ",
+      "hook": "Thư vừa thả vào thùng, lập tức bị bắn ngược ra vì thiếu đúng 200 đồng!",
+      "twist": "Thùng thư thực chất là một máy đổi tiền tự động được cài đặt tính năng bướng bỉnh nhất thành phố.",
+      "suggestedSetting": "Góc phố cổ với bưu điện cũ, cột đèn đường ấm áp và vỉa hè lát gạch"
+    },
+    {
+      "genre": "whatif",
+      "title": "Cây Bút Chì Tự Động Viết Bài Thay Bạn Nhưng Phải Đổi Bằng...",
+      "hook": "Cây bút tự động giải xong đề thi toán trong 3 giây cực kỳ mượt mà.",
+      "twist": "Nó không lấy tóc học sinh, mà tự động rút cạn lông trên... chiếc chổi quét bảng.",
+      "suggestedSetting": "Phòng học lớn với 30 bàn ghế gỗ và bảng đen truyền thống"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Chiếc Vali Bạc Luôn Chọn Chạy Trốn Khỏi Chủ Nhân",
+      "hook": "Vali tiền thưởng tự bật bánh xe chạyn thục mạng trên đường đua!",
+      "twist": "Nó chạy trốn vì mật khẩu mở khóa chính là ngày sinh nhật của chú chó cưng đang rượt đuổi phía sau.",
+      "suggestedSetting": "Đại lộ marathon rộng lớn dài 240 mét với khán đài và đám đông cổ vũ"
     }
   ],
   "evolvedLocations": [
@@ -87,6 +86,12 @@
       "theme": "Ban công căn hộ ngập tuyết trắng ở độ sâu -35 độ C với ánh đèn tím indigo huyền ảo",
       "genre": "whatif",
       "createdAt": "2026-12-28T05:06:20.690Z"
+    },
+    {
+      "name": "auto_lotus_bridge_hue",
+      "theme": "Cầu gỗ hồ sen Huế lúc hoàng hôn với đèn lồng ấm và bóng núi xa",
+      "genre": "whatif",
+      "createdAt": "2026-12-30T15:06:15.456Z"
     }
   ],
   "evolvedFeatures": [
@@ -119,6 +124,12 @@
       "file": "src/extensions/custom-moods.ts#boiling_frost_flare",
       "summary": "Đã tự phối bảng màu ánh sáng mới: Băng Sôi Huyền Ảo",
       "createdAt": "2026-12-28T05:06:20.689Z"
+    },
+    {
+      "name": "office_chaos_violet",
+      "file": "src/extensions/custom-moods.ts#office_chaos_violet",
+      "summary": "Đã tự phối bảng màu ánh sáng mới: Văn Phòng Tím Mộng Mơ",
+      "createdAt": "2026-12-30T15:09:15.988Z"
     }
   ],
   "measuredBenchmarks": {

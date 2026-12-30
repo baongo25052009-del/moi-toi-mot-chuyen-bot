@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-30T07:55:56.907Z",
-  "sourceProvider": "gemini-free:gemini-3.5-flash-lite",
+  "updatedAt": "2026-12-30T15:04:47.000Z",
+  "sourceProvider": "gemini-free:gemini-3-flash-preview",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 8,
+    "vnTrends": 6,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -20,8 +20,8 @@
     {
       "channel": "Ricks Clips",
       "title": "The Emperor's Biggest Fear",
-      "views": 15000000,
-      "viewsText": "15 triệu lượt xem",
+      "views": 16000000,
+      "viewsText": "16 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -41,16 +41,23 @@
     {
       "channel": "Zack D. Films",
       "title": "Why He Cheered For Every Graduate ☺️",
-      "views": 7500000,
-      "viewsText": "7,5 triệu lượt xem",
+      "views": 7900000,
+      "viewsText": "7,9 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Deadliest Sword Move",
-      "views": 3200000,
-      "viewsText": "3,2 triệu lượt xem",
+      "views": 3400000,
+      "viewsText": "3,4 triệu lượt xem",
       "patternNote": "Thử thách / Giới hạn cực đoan"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Why Pigeons Bob Their Heads 🤔",
+      "views": 3000000,
+      "viewsText": "3 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
@@ -62,23 +69,16 @@
     {
       "channel": "Zack D. Films",
       "title": "The World's Narrowest Drivable Car 😮",
-      "views": 2700000,
-      "viewsText": "2,7 triệu lượt xem",
+      "views": 2800000,
+      "viewsText": "2,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "How This Hidden Magnetic Lock Works 🤨",
-      "views": 2500000,
-      "viewsText": "2,5 triệu lượt xem",
+      "views": 2600000,
+      "viewsText": "2,6 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "Why Pigeons Bob Their Heads 🤔",
-      "views": 2300000,
-      "viewsText": "2,3 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Ricks Clips",
@@ -96,9 +96,16 @@
     },
     {
       "channel": "Zack D. Films",
+      "title": "The Factory Worker Linked To 40 Crimes 😨",
+      "views": 1700000,
+      "viewsText": "1,7 triệu lượt xem",
+      "patternNote": "Neo con số cụ thể gây tò mò"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "Changing The Past With A Time Machine 🤔",
-      "views": 1600000,
-      "viewsText": "1,6 triệu lượt xem",
+      "views": 1700000,
+      "viewsText": "1,7 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -107,55 +114,54 @@
       "views": 1500000,
       "viewsText": "1,5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Ricks Clips",
-      "title": "Why Astronauts Can't Flush in Space",
-      "views": 1300000,
-      "viewsText": "1,3 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "7 triệu lượt xem",
+      "meta": "7,3 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "136K lượt xem",
+      "meta": "153K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "BI HUỲNH MỞ 100 BOX SKIN TRADE THƯỢNG VỤ BẠC TỶ TRONG BLOX FRUITS",
-      "meta": "2,4 triệu lượt xem",
+      "meta": "2,5 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,6 triệu lượt xem",
+      "meta": "1,7 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
-      "title": "HAI GIỌNG CA NHẠC VÀNG HAY NHẤT-TÀN ĐÊM THƯƠNG NHỚ-ÁNH NHƯ-DIỄM TRANG AI",
-      "meta": "3,6 triệu lượt xem",
+      "title": "Ru Nửa Vầng Trăng - Hoài An | Nghe Đi Nghe Lại Không Chán Vì Giọng Hát Ngọt Như Mía Phối Cực Êm Tai",
+      "meta": "1,9 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
-      "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 34): Sư Tử Đột Biến 🦁",
-      "meta": "1,6 triệu lượt xem",
+      "title": "Đừng Mở Cửa Cho Sinh Tố Team Cổ Dài Lúc 3H Sáng!",
+      "meta": "661K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Bị phạt 12,5 triệu đồng vì tung tin Sa Pa có tuyết",
+      "title": "Lời giải môn Toán thi học sinh giỏi quốc gia ngày 1",
+      "meta": "Tin khoa học VN",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Văn phòng giảm nhân sự, công trường tăng lương vẫn thiếu thợ",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
@@ -164,12 +170,6 @@
       "title": "Hai học sinh Đồng Nai tự giác giao nộp động vật quý hiếm",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Tôi mất hết người thân, nhà cửa vì mảnh đất thừa kế bị bác ruột độc chiếm",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
@@ -185,44 +185,44 @@
     },
     {
       "source": "sci_vn",
-      "title": "Công ty của Elon Musk thưởng hàng tỷ đồng cho hai sinh viên hack Starlink",
-      "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
       "title": "Bảy bài toán thiên niên kỷ thách thức giới hạn hiểu biết của nhân loại",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Tuấn Thần đèn được vợ nộp 25 tỉ đồng khắc phục toàn bộ hậu quả hành vi cưỡng đoạt tài sản",
+      "title": "Khánh Linh - vợ Văn Toàn gặp rắc rối giống Chu Thanh Huyền, Doãn Hải My",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
+      "source": "sci_vn",
+      "title": "Công ty của Elon Musk thưởng hàng tỷ đồng cho hai sinh viên hack Starlink",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
       "source": "trends_vn",
-      "title": "dầu thô brent",
-      "meta": "200+ lượt tìm",
+      "title": "diogenes santos",
+      "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "cục quản lý xuất nhập cảnh, bộ công an",
-      "meta": "200+ lượt tìm",
+      "title": "lịch bắn pháo hoa tết dương lịch 2027 tphcm",
+      "meta": "100+ lượt tìm",
+      "genreHint": "history_weird"
+    },
+    {
+      "source": "trends_vn",
+      "title": "diógenes",
+      "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "công lý",
-      "meta": "200+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "công an xã",
-      "meta": "2000+ lượt tìm",
+      "title": "lê bống",
+      "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -238,7 +238,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "genre": "science_mystery",
-      "views": 1290,
+      "views": 1308,
       "likes": 12
     },
     {
@@ -286,64 +286,64 @@
   ],
   "viralIdeaQueue": [
     {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Mỗi Bước Đi Đều In Ra Vàng Khối?",
-      "hook": "Mỗi bước chân để lại một thỏi vàng ròng nguyên khối!",
-      "twist": "Ngôi nhà chìm trong vàng đến mức đè sập trần, nhốt chủ nhân trong kho báu chết.",
-      "suggestedSetting": "Căn phòng ngủ chật hẹp ngập vàng lấp lánh",
-      "inspirationSource": "BI HUỲNH MỞ 100 BOX SKIN TRADE THƯỢNG VỤ BẠC TỶ",
-      "score": 96,
-      "reason": "Khai thác ước mơ làm giàu cực nhanh nhưng biến thành tình huống sinh tồn trớ trêu."
-    },
-    {
-      "genre": "scifi",
-      "title": "Chiếc Hộp Bí Mật Gửi Đồ Từ Tương Lai Ngày Mai Về Hôm Nay?",
-      "hook": "Mở hộp ra, bạn nhận được tờ báo của ngày mai với tin tức chấn động!",
-      "twist": "Tiêu đề trang nhất chính là cảnh bạn đang mở hộp cảnh báo sự nguy hiểm.",
-      "suggestedSetting": "Phòng khách hiện đại dưới ánh đèn bàn chập chờn",
-      "inspirationSource": "Zack D. Films - The World's Narrowest Drivable Car",
-      "score": 95,
-      "reason": "Vòng lặp nhân quả tương lai - hiện tại tạo hiệu ứng thị giác và tư duy cực mạnh."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tại Sao Tín Hiệu Wifi Lại Chạy Trốn Khỏi Căn Phòng Này?",
-      "hook": "Cứ bước vào góc phòng này, điện thoại lập tức biến mất mạng!",
-      "twist": "Hóa ra bức tường quét lớp sơn kim loại vô tình tạo thành lồng Faraday giam giữ sóng.",
-      "suggestedSetting": "Góc bàn làm việc tối tăm với cột sóng điện thoại sụt về số 0",
-      "inspirationSource": "Công ty của Elon Musk thưởng hàng tỷ đồng cho sinh viên hack Starlink",
-      "score": 94,
-      "reason": "Biến một hiện tượng vật lý quen thuộc thành bí ẩn giật gân ngay trong nhà."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Đồng Hồ Đồng Loạt Chạy Ngược?",
-      "hook": "Kim đồng hồ quay ngược, và bạn thấy mình trẻ lại từng phút!",
-      "twist": "Nhưng ký ức cũng biến mất theo, bạn nhận ra mình sắp quay về vạch xuất phát vô thức.",
-      "suggestedSetting": "Tiệm sửa đồng hồ cổ kính với hàng trăm chiếc nhịp đập ngược chiều",
-      "inspirationSource": "Ricks Clips - The Emperor's Biggest Fear",
-      "score": 93,
-      "reason": "Nghịch lý thời gian luôn tạo sức hút mạnh mẽ nhờ cảm giác tò mò và tiếc nuối."
-    },
-    {
       "genre": "clever_trick",
-      "title": "Mẹo Khóa Cửa Bằng Sợi Chỉ Giúp Chống Mọi Tên Trộm?",
-      "hook": "Chỉ dùng một sợi chỉ mảnh, tên trộm giỏi nhất cũng phải bỏ chạy!",
-      "twist": "Sợi chỉ kích hoạt hệ thống bẫy mực tàng hình in chặt dấu vân tay trộm lên tường.",
-      "suggestedSetting": "Hành lang chung cư tối om với cánh cửa gỗ khép hờ",
-      "inspirationSource": "Zack D. Films - How This Hidden Magnetic Lock Works",
-      "score": 91,
-      "reason": "Mẹo vặt thông minh kết hợp yếu tố bất ngờ khiến người xem phải xem lại lần hai."
+      "title": "Tại Sao Két Sắt Này Thưởng 1 Tỷ Cho Kẻ Trộm?",
+      "hook": "Chiếc két sắt này chưa từng bị mở, nhưng lý do không nằm ở ổ khóa.",
+      "twist": "Nó không có cửa, bạn phải đóng băng toàn bộ nó để phá vỡ cấu trúc nguyên tử.",
+      "suggestedSetting": "Một căn phòng công nghệ cao với chiếc két sắt nguyên khối phát sáng",
+      "inspirationSource": "Zack D. Films - Hidden Magnetic Lock & Elon Musk Starlink Hack",
+      "score": 95,
+      "reason": "Đánh vào tâm lý tò mò về phần thưởng lớn và giải mã cơ chế vật lý bất ngờ."
     },
     {
       "genre": "history_weird",
-      "title": "Bức Thư Cổ Giấu Lời Nguyền Khiến Cả Thành Phố Mất Ngủ?",
-      "hook": "Ai đọc dòng chữ này sẽ thức trắng suốt một tháng ròng!",
-      "twist": "Đó chỉ là công thức pha chế cà phê cực mạnh bị thất lạc từ thế kỷ trước.",
-      "suggestedSetting": "Thư viện cổ với những cuốn sách dày cộp phủ đầy bụi",
-      "inspirationSource": "Ricks Clips - Why These Men Can't Go Outside For a Month",
-      "score": 89,
-      "reason": "Tiêu đề giật gân đánh vào sự tò mò nhưng cú twist mang tính giải trí hài hước."
+      "title": "Vũ Khí Đáng Sợ Nhất Mà Chim Bồ Câu Từng Mang Theo",
+      "hook": "Không phải đưa thư, những con chim này từng mang theo 'lửa tử thần'.",
+      "twist": "Chúng được huấn luyện để quay về tổ của kẻ thù và kích hỏa từ bên trong.",
+      "suggestedSetting": "Một thành trì cổ đại đang bốc cháy với hàng đàn chim bay lượn",
+      "inspirationSource": "Zack D. Films - Why Pigeons Bob Their Heads & Ricks Clips - Samurai Fear",
+      "score": 94,
+      "reason": "Giải mã một sự thật lịch sử kỳ lạ về loài vật quen thuộc, thu hút người xem tò mò."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Bí Ẩn Nam Sinh Luôn Biết Đáp Án Trước Khi Đọc Đề",
+      "hook": "Anh ta không cần tính toán, chỉ cần chạm vào đề bài là kết quả hiện ra.",
+      "twist": "Thực ra anh ta nhìn thấy ký ức của chính mình từ 10 năm sau khi đã giải xong.",
+      "suggestedSetting": "Phòng thi học sinh giỏi quốc gia với hàng ngàn tờ giấy bay lơ lửng",
+      "inspirationSource": "Tin khoa học VN - Lời giải môn Toán quốc gia & 7 bài toán thiên niên kỷ",
+      "score": 92,
+      "reason": "Kết hợp yếu tố học đường đang hot tại VN với cú lật về nghịch lý thời gian."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Tại Sao Bạn Không Thể Chạm Vào Bất Cứ Thứ Gì?",
+      "hook": "Khoa học chứng minh bạn chưa bao giờ thực sự chạm vào người mình yêu.",
+      "twist": "Lực đẩy điện từ giữa các nguyên tử khiến chúng ta luôn lơ lửng cách nhau 1 nano-mét.",
+      "suggestedSetting": "Cảnh quay siêu hiển vi giữa ngón tay và một bề mặt kim loại",
+      "inspirationSource": "Zack D. Films - The World's Narrowest Car & Kiến thức vật lý cơ bản",
+      "score": 91,
+      "reason": "Tiêu đề gây sốc phủ định một hành động hiển nhiên, buộc người xem phải ở lại xem giải thích."
+    },
+    {
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Bạn Phải Chạy Để Có Sóng Wi-Fi?",
+      "hook": "Trong thế giới này, bạn càng đứng yên, mạng internet càng biến mất.",
+      "twist": "Mọi người đều trở thành vận động viên điền kinh chỉ để xem xong một video ngắn.",
+      "suggestedSetting": "Thành phố hiện đại nơi ai cũng chạy trên băng chuyền khi dùng điện thoại",
+      "inspirationSource": "Ricks Clips - Why These Men Can't Go Outside & Xu hướng làm việc văn phòng",
+      "score": 90,
+      "reason": "Nghịch lý hài hước đánh đúng vào thói quen nghiện internet và lười vận động của giới trẻ."
+    },
+    {
+      "genre": "horror",
+      "title": "Đừng Nhìn Vào Những Bức Tượng Lúc 3 Giờ Sáng",
+      "hook": "Bạn có bao giờ thắc mắc tại sao các bức tượng luôn đổi tư thế nhẹ?",
+      "twist": "Chúng không chuyển động, chúng chỉ đang 'đổi ca' trực để quan sát con người ngủ.",
+      "suggestedSetting": "Một bảo tàng vắng vẻ với những bức tượng đá khổng lồ có mắt cử động",
+      "inspirationSource": "yt_popular_vn - Đừng Mở Cửa Lúc 3H Sáng & Ricks Clips - The Spike Effect",
+      "score": 88,
+      "reason": "Sử dụng nỗi sợ vô hình và các vật thể tĩnh để tạo sự ám ảnh, cực dễ dựng 3D."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Báo Cáo Nghiên Cứu Kênh Hoạt Hình 2.5D Triệu View (Tự Động 0-VND)
 
-- **Cập nhật:** 2026-12-27T10:36:10.397Z
+- **Cập nhật:** 2026-12-30T15:05:47.338Z
 - **Nguồn tổng hợp:** `gemini-free:gemini-flash-lite-latest`
 - **Số video triệu view đã đo số liệu trực tiếp:** 0 *(clip tạm đã tự xóa sau khi đo số liệu)*
 
@@ -8,40 +8,40 @@
 > Chưa tải mẫu video trực tiếp trong lượt này — áp dụng bộ chuẩn đo thực tế từ `ricksclips-style-shorts/reference/STYLE_NUMBERS.md` & `presets/master-animation-craft.json`.
 
 ## 2. Chỉ Dẫn Phong Cách 2.5D Mới Nhất (Tự Động Nạp Vào Agent Đạo Diễn)
-1. Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.
-2. Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.
-3. Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi.
-4. Cơ chế chạy bộ vật lý 8 pha: Chân tiếp đất nén sâu, đầu gối gập tự nhiên, người ngả 3/4 về trước, bóng chi sau đổ màu tím chàm đậm.
-5. Ánh sáng ấm & bóng tím: Nguồn sáng chính từ đèn vàng ấm (5500K-3000K), bóng đổ sâu màu tím chàm đậm đặc trưng Ricks Clips.
+1. Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên.
+2. Mọi cảnh đông người (giải chạy, siêu thị, sân vận động) bắt buộc có từ 14-30 nhân vật nền hoạt họa sống động với bóng đổ tím chàm và tỷ lệ chính xác.
+3. Đạo cụ cốt lõi (ví dụ: vali bạc, máy đếm nhịp, ly cà phê) giữ nguyên hình dạng, chất liệu và màu sắc từ đầu tới cuối.
+4. Chuyển động nhân vật chạy theo đúng 8 pha trọng lượng vật lý: nén chân, ngả người 3/4, số đeo ngực ghim chặt, không trượt vô lý.
+5. Ánh sáng ấm áp kết hợp bóng râm violet-indigo đặc trưng Ricks Clips, đảm bảo không gian nổi bật rõ ràng trên màn hình điện thoại khi tắt tiếng.
 
 ## 3. Ý Tưởng Kịch Bản & Bối Cảnh Mới Đã Sáng Tạo
-### 1. [RULE_BENT] Chạy Nước Rút Về Đích Đội Lùi Để Nhận Cúp Vàng Gấp Đôi!
-- **Hook 0–2s:** Tại sao nhà vô địch marathon toàn thế giới lại chọn chạy giật lùi về đích?
-- **Twist:** Hóa ra chạy giật lùi giúp quét mã QR phía sau áo đấu đối thủ để nhận thưởng trước khi họ cán đích!
-- **Bối cảnh 3D đề xuất:** Đại lộ marathon chính rộng 240m với vạch đích neon, khán đài và 20 vận động viên nền.
+### 1. [WHATIF] Bình Nước Này Phạt 10 Triệu Nếu Uống Quá Chậm
+- **Hook 0–2s:** Bình nước thông minh tự khóa chặt ngay khi bạn chần chừ nửa giây!
+- **Twist:** Hóa ra đây là bình nhắc uống nước của sếp, và người bị khóa cuối cùng chính là chiếc máy pha cà phê tự động.
+- **Bối cảnh 3D đề xuất:** Văn phòng công nghệ mở với dãy bàn làm việc liền mạch và hành lang dài
 
-### 2. [WHATIF] Chiếc Đồng Hồ Bấm Giờ Quay Ngược Khiến Toàn Bộ Vận Động Viên
-- **Hook 0–2s:** Đồng hồ đếm ngược bỗng đảo chiều khiến các vận động viên đang chạy phải lùi lại!
-- **Twist:** Khi đồng hồ về 0, ai chạy lùi nhanh nhất lại chính là người vừa phá kỷ lục thế giới năm ngoái.
-- **Bối cảnh 3D đề xuất:** Đường chạy điền kinh trong nhà có mái vòm kính và bảng điện tử LED đếm ngược.
+### 2. [RULE_BENT] Tại Sao Máy Chấm Công Này Chỉ Nhận Diện Người Trễ Giờ?
+- **Hook 0–2s:** Đến sớm 5 phút, máy bỗng phun mực đen đuổi thẳng bạn ra cửa!
+- **Twist:** Mục đích thực sự là để giữ nhân viên ở lại trực đêm nhận lương x3 thay cho sếp.
+- **Bối cảnh 3D đề xuất:** Sảnh tòa nhà văn phòng cao tầng với cổng xoay an ninh và quầy lễ tân
 
-### 3. [CLEVER_TRICK] Bình Nước Thể Thao Phát Sáng Báo Động Đỏ Khi Chạy Quá Tốc Độ
-- **Hook 0–2s:** Cứ chạy nhanh qua 25km/h là bình nước trên tay vận động viên lại phun bọt xà phòng!
-- **Twist:** Đó là thiết bị chống gian lận trọng lượng tự động kích hoạt bọt để đo lực đạp chân xuống mặt đường.
-- **Bối cảnh 3D đề xuất:** Cung đường đua ven bờ hồ trung tâm thành phố có vạch kẻ đường chia làn rõ nét.
+### 3. [CLEVER_TRICK] Chiếc Ghế Văn Phòng Chạy Nhanh Nhất Thế Giới
+- **Hook 0–2s:** Nhân viên vừa ngồi xuống, chiếc ghế tự động lao đi với vận tốc 40km/h!
+- **Twist:** Nó không phóng đến phòng họp, mà lao thẳng ra trạm sạc điện vì sắp hết pin.
+- **Bối cảnh 3D đề xuất:** Hành lang văn phòng trải thảm dài 50 mét với các góc cua hẹp
 
-### 4. [SCIENCE_MYSTERY] Giày Thể Thao Tự Động Buộc Dây Khi Phát Hiện Kẻ Đuổi Theo Sa
-- **Hook 0–2s:** Đôi giày tự động thắt chặt dây ngay khoảnh khắc đối thủ bứt tốc vượt lên!
-- **Twist:** Cơ chế lò xo bên trong gót giày tự kích hoạt nhờ áp lực bàn chân của người chạy sát phía sau.
-- **Bối cảnh 3D đề xuất:** Đoạn đường dốc thoai thoải lát đá cuội với hàng rào sắt và đèn đường chiếu bóng tím.
+### 4. [SCIENCE_MYSTERY] Bức Thư Không Thể Gửi Đi Nếu Sai Tiền Lẻ
+- **Hook 0–2s:** Thư vừa thả vào thùng, lập tức bị bắn ngược ra vì thiếu đúng 200 đồng!
+- **Twist:** Thùng thư thực chất là một máy đổi tiền tự động được cài đặt tính năng bướng bỉnh nhất thành phố.
+- **Bối cảnh 3D đề xuất:** Góc phố cổ với bưu điện cũ, cột đèn đường ấm áp và vỉa hè lát gạch
 
-### 5. [WHATIF] Bảng Số Đeo Ngực Đổi Màu Đỏ Chót Khi Vận Động Viên Nói Dối T
-- **Hook 0–2s:** Biển số trên ngực bỗng chuyển từ trắng sang đỏ rực ngay khi anh ta khoe chạy nhanh!
-- **Twist:** Đó là cảm biến nhịp tim tích hợp giấy quỳ đổi màu theo lượng mồ hôi tiết ra khi phét lác.
-- **Bối cảnh 3D đề xuất:** Khu vực xuất phát giải marathon với giàn khung truss kim loại và hàng rào chắn di động.
+### 5. [WHATIF] Cây Bút Chì Tự Động Viết Bài Thay Bạn Nhưng Phải Đổi Bằng...
+- **Hook 0–2s:** Cây bút tự động giải xong đề thi toán trong 3 giây cực kỳ mượt mà.
+- **Twist:** Nó không lấy tóc học sinh, mà tự động rút cạn lông trên... chiếc chổi quét bảng.
+- **Bối cảnh 3D đề xuất:** Phòng học lớn với 30 bàn ghế gỗ và bảng đen truyền thống
 
-### 6. [RULE_BENT] Vạch Đích Bỗng Tự Động Rút Ngay Khi Có Người Sắp Cán Mốc!
-- **Hook 0–2s:** Vạch đích trắng trên đường bỗng trượt dài về phía sau khiến vận động viên hụt chân!
-- **Twist:** Hóa ra vạch đích được gắn bánh xe cảm biến để tự động né người chạy về đích sai làn.
-- **Bối cảnh 3D đề xuất:** Đường đua thẳng tắp dài 150m có thảm cao su đen và vạch sơn phản quang vàng rực.
+### 6. [RULE_BENT] Chiếc Vali Bạc Luôn Chọn Chạy Trốn Khỏi Chủ Nhân
+- **Hook 0–2s:** Vali tiền thưởng tự bật bánh xe chạyn thục mạng trên đường đua!
+- **Twist:** Nó chạy trốn vì mật khẩu mở khóa chính là ngày sinh nhật của chú chó cưng đang rượt đuổi phía sau.
+- **Bối cảnh 3D đề xuất:** Đại lộ marathon rộng lớn dài 240 mét với khán đài và đám đông cổ vũ
 

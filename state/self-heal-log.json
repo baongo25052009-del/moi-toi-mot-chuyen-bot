@@ -133,6 +133,14 @@
       "target": "scripts/autopilot/evolution-agent.ts",
       "ok": false,
       "summary": "[attempt 3/3 ROLLED BACK] scripts/autopilot/evolution-agent.ts(306,2): error TS1434: Unexpected keyword or identifier.\nscripts/autopilot/evolution-agent.ts(306,10): error TS1434: Unexpected keyword or identifier.\nscripts/autop"
+    },
+    {
+      "timestamp": "2026-12-30T15:03:41.897Z",
+      "kind": "assets",
+      "target": "locations/_objects.json",
+      "ok": true,
+      "summary": "0 actions (changed=false)",
+      "actions": []
     }
   ]
 }

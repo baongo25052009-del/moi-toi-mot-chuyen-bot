@@ -127,6 +127,30 @@ export const CUSTOM_MOODS: Record<string, CustomMoodPreset> = {
       "cinemaLightLeak"
     ]
   },
+  // Auto-evolved v42 Mood (2026-12-30)
+  office_chaos_violet: {
+    "id": "office_chaos_violet",
+    "label": "Văn Phòng Tím Mộng Mơ",
+    "sky": [
+      "#4a2c7a",
+      "#6b4a9e",
+      "#9d82c4"
+    ],
+    "sunColor": "#f8e1ff",
+    "sunStrength": 2.2,
+    "ambient": 1.15,
+    "fill": 0.62,
+    "shade": "#2e1a47",
+    "fogColor": "#3d2a5e",
+    "fogDensity": 0.013,
+    "bloom": 0.35,
+    "vignette": 0.2,
+    "particleColor": "#c8a2ff",
+    "recommendedFx": [
+      "floatingDustMotes",
+      "cinemaLightLeak"
+    ]
+  },
 };
 
 export function getCustomMood(id: string): CustomMoodPreset | undefined {

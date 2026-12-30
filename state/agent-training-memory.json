@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-30T08:43:45.725Z",
+  "updatedAt": "2026-12-30T15:10:04.706Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,7 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
     "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
@@ -311,9 +312,9 @@
     },
     "science_mystery": {
       "count": 2,
-      "avgViews": 1267,
+      "avgViews": 1276,
       "avgLikes": 9,
-      "score": 1672
+      "score": 1681
     },
     "whatif": {
       "count": 1,
@@ -342,14 +343,14 @@
   },
   "winningHookPatterns": [
     {
+      "pattern": "Khác / Kể trực diện",
+      "avgViews": 1297,
+      "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
+    },
+    {
       "pattern": "Sẽ Ra Sao Nếu ...?",
       "avgViews": 1289,
       "sampleTitle": "Sẽ Ra Sao Nếu Bạn Có Thể Thở Dưới Nước Mãi Mãi?"
-    },
-    {
-      "pattern": "Khác / Kể trực diện",
-      "avgViews": 1288,
-      "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
     },
     {
       "pattern": "Chuyện Gì Xảy Ra Khi ...?",

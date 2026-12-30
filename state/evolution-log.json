@@ -170,6 +170,42 @@
       "artifact": "state/trending-topics.json",
       "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 7 xu hướng VN -> 6 ý tưởng điểm cao",
       "verified": true
+    },
+    {
+      "timestamp": "2026-12-30T15:04:47.001Z",
+      "mode": "full",
+      "provider": "gemini-free:gemini-3-flash-preview",
+      "kind": "research",
+      "artifact": "state/trending-topics.json",
+      "summary": "Quét trực tiếp 14 Shorts triệu view, 8 tin khoa học VN, 6 xu hướng VN -> 6 ý tưởng điểm cao",
+      "verified": true
+    },
+    {
+      "timestamp": "2026-12-30T15:05:47.339Z",
+      "mode": "full",
+      "provider": "gemini-free:gemini-flash-lite-latest",
+      "kind": "research",
+      "artifact": "presets/evolution-briefs.json",
+      "summary": "Analyzed 0 viral samples, generated 6 fresh ideas",
+      "verified": true
+    },
+    {
+      "timestamp": "2026-12-30T15:06:15.456Z",
+      "mode": "full",
+      "provider": "deterministic-3d-seed",
+      "kind": "location",
+      "artifact": "locations/auto_lotus_bridge_hue.json",
+      "summary": "Cầu gỗ hồ sen Huế lúc hoàng hôn với đèn lồng ấm và bóng núi xa",
+      "verified": true
+    },
+    {
+      "timestamp": "2026-12-30T15:09:15.988Z",
+      "mode": "full",
+      "provider": "gemini-free:gemini-3.1-flash-lite-preview",
+      "kind": "code",
+      "artifact": "src/extensions/custom-moods.ts#office_chaos_violet",
+      "summary": "Đã tự phối bảng màu ánh sáng mới: Văn Phòng Tím Mộng Mơ",
+      "verified": true
     }
   ]
 }
