@@ -98,6 +98,20 @@
       "ok": true,
       "summary": "0 actions (changed=false)",
       "actions": []
+    },
+    {
+      "timestamp": "2026-12-30T11:11:54.847Z",
+      "kind": "self-code",
+      "target": "scripts/autopilot/evolution-agent.ts",
+      "ok": false,
+      "summary": "[attempt 1/3 ROLLED BACK] ender CAS+eq cinema filter executes cleanly in real FFmpeg without syntax errors\nnot ok 192 - v47 chunk-render CAS+eq cinema filter executes cleanly in real FFmpeg without syntax errors\n  ---\n  durati"
+    },
+    {
+      "timestamp": "2026-12-30T11:13:42.584Z",
+      "kind": "self-code",
+      "target": "scripts/autopilot/evolution-agent.ts",
+      "ok": false,
+      "summary": "[attempt 2/3 ROLLED BACK] scripts/autopilot/evolution-agent.ts(273,2): error TS1434: Unexpected keyword or identifier.\nscripts/autopilot/evolution-agent.ts(273,8): error TS1434: Unexpected keyword or identifier.\nscripts/autopi"
     }
   ]
 }

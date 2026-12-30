@@ -145,6 +145,17 @@
       "ok": false,
       "action": "alert",
       "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
+    },
+    {
+      "timestamp": "2026-12-30T11:13:44.133Z",
+      "runId": 52735343500,
+      "workflow": "autonomous-rd-evolution.yml",
+      "headSha": "fa015cbc5f5789e72ba4e4305c54a3813e8501f3",
+      "kind": "code_error",
+      "ok": false,
+      "action": "alert",
+      "summary": "AI chưa tự vá được sau 3 lần (đã khôi phục nguyên trạng an toàn).",
+      "files": []
     }
   ]
 }
