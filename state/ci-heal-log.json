@@ -102,6 +102,17 @@
       "action": "alert",
       "summary": "AI chưa tự vá được sau 0 lần (đã khôi phục nguyên trạng an toàn).",
       "files": []
+    },
+    {
+      "timestamp": "2026-12-30T02:31:45.037Z",
+      "runId": 52641401009,
+      "workflow": "daily-youtube-autopilot.yml",
+      "headSha": "2ed01b5a0da78787d18c98129a37ed7f3c74647a",
+      "kind": "code_error",
+      "ok": false,
+      "action": "alert",
+      "summary": "AI chưa tự vá được sau 0 lần (đã khôi phục nguyên trạng an toàn).",
+      "files": []
     }
   ]
 }
