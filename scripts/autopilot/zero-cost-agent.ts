@@ -3343,7 +3343,7 @@ const CURATED_HERO_PALETTES: Array<{ color: string; accentColor: string }> = [
 ];
 
 const CURATED_HAIR_COLORS = ["#241726", "#3a2417", "#5c351e", "#7a4a24", "#2e1f47", "#334155", "#6b2b23", "#cbd5e1"];
-const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress", "chefApron"].includes(o));
+const GENERAL_OUTFITS = OUTFITS.filter((o) => !["prisoner", "spacesuit", "royalRobe", "policeVn", "aoDai", "dress", "chefApron", "apron"].includes(o));
 const GENERAL_HAIRS = HAIR.filter((h) => h !== "none" && h !== "ancientTopknot");
 const GENERAL_GLASSES: Array<string> = ["none", "none", "none", "none", "none", "none", "none", "round"];
 const GENERAL_HATS: Array<string> = ["none", "none", "none", "none", "none", "none", "straw", "beret", "beanie", "cap"];
@@ -3423,8 +3423,32 @@ export function ensureUniqueCast(
   const out: Record<string, Record<string, unknown>> = {};
   const usedHairs = new Set<string>();
   const usedOutfits = new Set<string>();
-  const usedColors = new Set<string>();
+  const usedColors: string[] = [];
   const baseHash = stableHash(seedText || "moitoi");
+
+  const parseHexRgb = (hex: string): [number, number, number] | null => {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const isSimilarColor = (a: string, b: string): boolean => {
+    if (a.toLowerCase() === b.toLowerCase()) return true;
+    const ra = parseHexRgb(a), rb = parseHexRgb(b);
+    if (!ra || !rb) return false;
+    const dist = Math.hypot(ra[0] - rb[0], ra[1] - rb[1], ra[2] - rb[2]);
+    // Reject visually twinning shades like #2d7ce6 vs #2d5ea8 (dist ~62) or #3f7a52 vs #4a6b4e
+    return dist < 105;
+  };
+  const isWashedOutColor = (hex: string): boolean => {
+    const rgb = parseHexRgb(hex);
+    if (!rgb) return false;
+    const maxC = Math.max(rgb[0], rgb[1], rgb[2]);
+    const minC = Math.min(rgb[0], rgb[1], rgb[2]);
+    const luma = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+    return luma > 212 && (maxC - minC) < 42;
+  };
+  const colorTaken = (c: string) => usedColors.some((u) => isSimilarColor(u, c));
 
   Object.entries(cast).forEach(([id, raw], idx) => {
     const ch: Record<string, unknown> = { ...raw };
@@ -3436,7 +3460,8 @@ export function ensureUniqueCast(
     const needsRedesign =
       usedHairs.has(hair) ||
       usedOutfits.has(outfit) ||
-      usedColors.has(color) ||
+      colorTaken(color) ||
+      isWashedOutColor(color) ||
       recentCombos.has(`${hair}|${outfit}`);
 
     if (needsRedesign) {
@@ -3456,10 +3481,10 @@ export function ensureUniqueCast(
         hair = GENERAL_HAIRS[(roleHash + idx * 7) % GENERAL_HAIRS.length];
         outfit = GENERAL_OUTFITS[(roleHash + idx * 11) % GENERAL_OUTFITS.length];
       }
-      // Pick harmonious color not used by co-star
+      // Pick high-contrast harmonious color distinct from co-star hues (never blue+blue!)
       for (let pIdx = 0; pIdx < CURATED_HERO_PALETTES.length; pIdx++) {
         const pal = CURATED_HERO_PALETTES[(roleHash + pIdx) % CURATED_HERO_PALETTES.length];
-        if (!usedColors.has(pal.color.toLowerCase())) {
+        if (!colorTaken(pal.color)) {
           color = pal.color.toLowerCase();
           ch.accentColor = pal.accentColor;
           break;
@@ -3483,7 +3508,7 @@ export function ensureUniqueCast(
 
     usedHairs.add(hair);
     usedOutfits.add(outfit);
-    usedColors.add(color);
+    usedColors.push(color);
     out[id] = ch;
   });
 
@@ -4655,17 +4680,20 @@ async function main() {
     if (failedIds.has("motion.dead") || failedIds.has("motion.sharp") || failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
       story = StorySchema.parse({
         ...story,
-        shots: story.shots.map((sh) => ({
+        shots: story.shots.map((sh, sIdx) => ({
           ...sh,
           ...(failedIds.has("motion.sharp") ? { transition: "cut" as const } : {}),
           ...(failedIds.has("motion.dead")
             ? {
                 framing: sh.framing === "vast" ? ("wide" as const) : sh.framing,
                 camera:
-                  sh.camera === "static" || sh.camera === "locked" || (sh.camera === "tracking" && !sh.actors.some((a) => typeof a.moveTo === "number"))
-                    ? ("pushIn" as const)
+                  sh.camera === "static" ||
+                  sh.camera === "locked" ||
+                  sh.camera === "crashZoom" ||
+                  (sh.camera === "tracking" && !sh.actors.some((a) => typeof a.moveTo === "number"))
+                    ? ((sIdx % 3 === 0 ? "orbit" : sIdx % 3 === 1 ? "arcRight" : "pushIn") as Shot["camera"])
                     : sh.camera,
-                camSpeed: Math.min(1.65, Math.max(1.45, (sh.camSpeed ?? 1.0) * 1.35)),
+                camSpeed: Math.min(1.65, Math.max(1.55, (sh.camSpeed ?? 1.0) * 1.4)),
               }
             : {}),
           fx: sh.fx.filter((fx) => fx !== "fogCrawl" && fx !== "leaves" && fx !== "petals"),

@@ -98,12 +98,12 @@ const BUILTIN_NEW_WORLD_SEEDS = [
       wind: 0.35,
       clouds: 0.45,
       parts: [
-        { box: [12.0, 1.05, 0.32], at: [0, 0.52, -4.4], color: "#b69c82" },
-        { box: [0.32, 1.05, 10.0], at: [-5.8, 0.52, 0.5], color: "#a88f77" },
-        { box: [0.32, 1.05, 10.0], at: [5.8, 0.52, 0.5], color: "#a88f77" },
-        { box: [3.2, 5.2, 2.8], at: [-6.6, 2.6, -9.2], color: "#68627a" },
-        { box: [4.0, 7.2, 3.2], at: [0.6, 3.6, -11.4], color: "#76667c" },
-        { box: [3.5, 6.0, 2.8], at: [6.8, 3.0, -9.6], color: "#5e5a74" },
+        { box: [12.0, 1.05, 0.32], at: [0, 0, -4.4], color: "#b69c82" },
+        { box: [0.32, 1.05, 10.0], at: [-5.8, 0, 0.5], color: "#a88f77" },
+        { box: [0.32, 1.05, 10.0], at: [5.8, 0, 0.5], color: "#a88f77" },
+        { box: [3.2, 5.2, 2.8], at: [-6.6, 0, -9.2], color: "#68627a" },
+        { box: [4.0, 7.2, 3.2], at: [0.6, 0, -11.4], color: "#76667c" },
+        { box: [3.5, 6.0, 2.8], at: [6.8, 0, -9.6], color: "#5e5a74" },
         { use: "streetlamp", at: [-3.8, 0, -3.5], turn: 25, scale: 0.9 },
         { use: "streetlamp", at: [3.8, 0, -3.5], turn: -25, scale: 0.9 },
         { use: "plant", at: [-2.6, 0, -3.6], scale: 1.1 },
@@ -133,9 +133,9 @@ const BUILTIN_NEW_WORLD_SEEDS = [
       clouds: 0.35,
       parts: [
         { box: [11.0, 0.28, 12.0], at: [0, -0.14, -1.0], color: "#524034" },
-        { box: [0.24, 1.15, 0.24], at: [-4.6, 0.58, -4.2], color: "#3d2e24" },
-        { box: [0.24, 1.15, 0.24], at: [0.0, 0.58, -4.2], color: "#3d2e24" },
-        { box: [0.24, 1.15, 0.24], at: [4.6, 0.58, -4.2], color: "#3d2e24" },
+        { box: [0.24, 1.15, 0.24], at: [-4.6, 0, -4.2], color: "#3d2e24" },
+        { box: [0.24, 1.15, 0.24], at: [0.0, 0, -4.2], color: "#3d2e24" },
+        { box: [0.24, 1.15, 0.24], at: [4.6, 0, -4.2], color: "#3d2e24" },
         { box: [9.6, 0.14, 0.14], at: [0, 1.0, -4.2], color: "#4a382b" },
         { use: "streetlamp", at: [-3.4, 0, -3.5], turn: 15 },
         { use: "streetlamp", at: [3.5, 0, -3.5], turn: -15 },
@@ -238,14 +238,20 @@ ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`
         continue;
       }
 
-      // v30: enforce 100% Vietnamese in-world signage on auto-evolved 3D worlds
+      // v30/v59: enforce 100% Vietnamese signage AND v47 validateWorldGrounding before saving auto_*.json
       const { localizeInWorldTextToVietnamese } = await import("./zero-cost-agent");
+      const { validateWorldGrounding } = await import("./graphics-coder");
       const localizedParts = (parsed.data.parts ?? []).map((pt) => {
         if (pt && typeof pt === "object" && "sign" in pt && typeof pt.sign === "string") {
           return { ...pt, sign: localizeInWorldTextToVietnamese(pt.sign) };
         }
         return pt;
       });
+      const groundErrs = validateWorldGrounding(localizedParts as Array<Record<string, unknown>>);
+      if (groundErrs.length > 0) {
+        lastErr = `Grounding errors (PartSchema.at is bottom-center y=0!): ${groundErrs.slice(0, 6).join("; ")}`;
+        continue;
+      }
       const finalLocData = { ...parsed.data, parts: localizedParts };
 
       const filePath = path.join(LOCATIONS_DIR, `${finalName}.json`);
@@ -266,10 +272,12 @@ ${lastErr ? `\n⚠️ LỖI LẦN TRƯỚC — SỬA SẠCH:\n${lastErr}` : ""}`
   }
 
   // Zero-API deterministic fallback: materialize the next uncreated handcrafted 3D world seed!
+  const { validateWorldGrounding } = await import("./graphics-coder");
   for (const seed of BUILTIN_NEW_WORLD_SEEDS) {
     if (existingNames.has(seed.name)) continue;
     const parsed = LocationSchema.safeParse(seed.json);
     if (!parsed.success) continue;
+    if (validateWorldGrounding(parsed.data.parts as Array<Record<string, unknown>>).length > 0) continue;
     const filePath = path.join(LOCATIONS_DIR, `${seed.name}.json`);
     fs.writeFileSync(filePath, JSON.stringify(parsed.data, null, 2) + "\n", "utf8");
     const recheck = loadLibrary();

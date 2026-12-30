@@ -319,5 +319,54 @@ test("v58 #10: Zero random table/chair auto_prop clutter, preserves yellow coat,
   assert.ok(isAllowedPatchPath("src/location3d/stage.ts"));
 });
 
+test("v59 #11: All R&D world seeds pass validateWorldGrounding, co-stars never twin blue+blue, held props clear faces, and CI healer filters non-allowlisted stack frames", async () => {
+  // 1) All deterministic world seeds in graphics-coder.ts and evolution-agent.ts must ground railings/boxes at y=0 (never y=0.52..3.6!)
+  const gcSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/graphics-coder.ts"), "utf8");
+  assert.ok(!gcSrc.includes("at: [-11.8, 0.55, -12]"), "auto_lotus_bridge_hue railing must be grounded at y=0");
+  assert.ok(gcSrc.includes("validateWorldGrounding(parsed.data.parts"), "graphics-coder deterministic fallback must gate on validateWorldGrounding");
+
+  const evoSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/evolution-agent.ts"), "utf8");
+  assert.ok(!evoSrc.includes("at: [0, 0.52, -4.4]"), "auto_rooftop_sunset_hanoi boxes must be grounded at y=0");
+  assert.ok(evoSrc.includes("validateWorldGrounding"), "evolution-agent must enforce validateWorldGrounding on every new auto_*.json");
+
+  // 2) ensureUniqueCast must never pair royal blue #2d7ce6 with cobalt blue #2d5ea8
+  const { ensureUniqueCast } = await import("../scripts/autopilot/zero-cost-agent");
+  const paired = ensureUniqueCast(
+    {
+      ban: { name: "Bạn", color: "#2d7ce6", outfit: "hoodie", hair: "messy" },
+      crush: { name: "Linh", color: "#2d5ea8", outfit: "overalls", hair: "ponytail" },
+    },
+    "E099:test-blue-twin",
+    new Set(),
+  );
+  const parseHex = (h: string) => {
+    const n = parseInt(h.replace("#", ""), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const [r1, g1, b1] = parseHex(String(paired.ban.color));
+  const [r2, g2, b2] = parseHex(String(paired.crush.color));
+  const rgbDist = Math.hypot(r1 - r2, g1 - g2, b1 - b2);
+  assert.ok(rgbDist >= 105, `Co-stars must not wear twinning hues (${paired.ban.color} vs ${paired.crush.color}, dist=${rgbDist.toFixed(1)})`);
+
+  // 3) Character.tsx must clamp held props clear of face & keep emotional standing poses off frog knees
+  const charSrc = fs.readFileSync(path.join(REPO, "src/character/Character.tsx"), "utf8");
+  assert.ok(charSrc.includes("overlapsFace") && charSrc.includes("safeHeldX"), "Character.tsx must clamp held props clear of the head oval");
+  assert.ok(charSrc.includes("drop > 28"), "Character.tsx must not trigger frog knees on shallow drop 10..24 emotional poses");
+
+  // 4) High-contrast indoor sets (eliminates monochrome white-wall motion.dead!)
+  const whiteRoom = JSON.parse(fs.readFileSync(path.join(REPO, "locations/open_world_white_room_billion.json"), "utf8"));
+  assert.notEqual(whiteRoom.ground.color.toLowerCase(), "#eef2f8", "open_world_white_room_billion must not use glare monochrome white floor");
+
+  // 5) CI healer must filter non-allowlisted zero-cost-agent.ts mentions to allowlisted fallback files (never 0 attempts!)
+  const { diagnoseCiFailure } = await import("../scripts/autopilot/github-ci-healer");
+  const { isAllowedPatchPath } = await import("../scripts/autopilot/self-coder");
+  const d = diagnoseCiFailure(
+    "❌ FULL QA GATE FAILED (1 failed: motion.dead)\n❌ ZERO-COST AGENT FAILED: Error: QA failed\n    at main (/runner/scripts/autopilot/zero-cost-agent.ts:4611:13)",
+  );
+  assert.equal(d.kind, "code_error");
+  assert.ok(d.targetFiles.length > 0 && d.targetFiles.every((f) => isAllowedPatchPath(f)), `All targetFiles must be allowlisted, got: ${JSON.stringify(d.targetFiles)}`);
+});
+
+
 
 

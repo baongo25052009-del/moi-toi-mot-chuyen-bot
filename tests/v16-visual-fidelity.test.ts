@@ -35,7 +35,8 @@ test("v16 #1: Auto wall-mounts indoor door & blast_door_3d flush to room ceiling
   const roomMeta = inferRoomWallMeta(whiteRoom.parts, false);
   assert.equal(roomMeta.hasWalls, true);
   assert.ok(roomMeta.ceilH >= 4.2);
-  assert.equal(roomMeta.wallColor, "#f4f7fc");
+  const expectedWallColor = whiteRoom.parts[0].color;
+  assert.equal(roomMeta.wallColor, expectedWallColor);
 
   const { objs: artObjs, mapped } = articulateExtras(
     objs,
@@ -49,9 +50,9 @@ test("v16 #1: Auto wall-mounts indoor door & blast_door_3d flush to room ceiling
 
   const doorParts = artObjs[mapped[0].use].parts;
   const blastParts = artObjs[mapped[1].use].parts;
-  assert.ok(doorParts.some((p) => p.box && p.box[1] >= 4.2 && p.color === "#f4f7fc"), "door must have floor-to-ceiling matching wall wing");
+  assert.ok(doorParts.some((p) => p.box && p.box[1] >= 4.2 && p.color === expectedWallColor), "door must have floor-to-ceiling matching wall wing");
   assert.ok(doorParts.some((p) => p.box && p.at[2] < -0.8 && p.color === "#0b1019"), "door must have dark recessed corridor behind it");
-  assert.ok(blastParts.some((p) => p.box && p.box[1] >= 4.2 && p.color === "#f4f7fc"), "blast_door_3d must have floor-to-ceiling matching wall wing");
+  assert.ok(blastParts.some((p) => p.box && p.box[1] >= 4.2 && p.color === expectedWallColor), "blast_door_3d must have floor-to-ceiling matching wall wing");
   assert.ok(blastParts.some((p) => p.box && p.at[2] < -0.8 && p.color === "#0b1019"), "blast_door_3d must have dark recessed corridor");
   assert.equal(
     blastParts.some((p) => p.box && Math.abs(p.box[0] - 2.75) < 0.05 && p.box[1] > 2.8),

@@ -139,8 +139,8 @@ const DETERMINISTIC_EXTRA_WORLDS = [
       parts: [
         { box: [160, 0.35, 120], at: [0, -0.22, -45], color: "#1c4a62", pattern: "water", tile: 4.0, shadow: true },
         { box: [24, 0.28, 34], at: [0, -0.02, -12], color: "#8c6d53", pattern: "planks", tile: 1.8, shadow: true },
-        { box: [0.35, 1.05, 32], at: [-11.8, 0.55, -12], color: "#7a4430", pattern: "wood_fine", tile: 1.2 },
-        { box: [0.35, 1.05, 32], at: [11.8, 0.55, -12], color: "#7a4430", pattern: "wood_fine", tile: 1.2 },
+        { box: [0.35, 1.05, 32], at: [-11.8, 0, -12], color: "#7a4430", pattern: "wood_fine", tile: 1.2 },
+        { box: [0.35, 1.05, 32], at: [11.8, 0, -12], color: "#7a4430", pattern: "wood_fine", tile: 1.2 },
         { use: "hoian_lantern_arch", at: [0, 0, -14], scale: 1.35 },
         { use: "pagoda_gate", at: [0, 0, -34], scale: 1.25 },
         { use: "lotus_candle_3d", at: [-15, 0.05, -8], scale: 1.3 },
@@ -383,6 +383,7 @@ ${lastErr ? `\nLỖI LẦN TRƯỚC:\n${lastErr}` : ""}`;
     if (existing.has(seed.name)) continue;
     const parsed = LocationSchema.safeParse(seed.json);
     if (!parsed.success) continue;
+    if (validateWorldGrounding(parsed.data.parts as Array<Record<string, unknown>>).length > 0) continue;
     const outPath = path.join(LOCATIONS_DIR, `${seed.name}.json`);
     fs.writeFileSync(outPath, JSON.stringify(parsed.data, null, 2) + "\n", "utf8");
     const check = loadLibrary();

@@ -6,9 +6,9 @@
   "#ffd48c"
  ],
  "ground": {
-  "color": "#e6d8be",
-  "pattern": "tiles",
-  "tile": 1
+  "color": "#8f6b4e",
+  "pattern": "planks",
+  "tile": 1.15
  },
  "haze": [
   "#f0c29e",
@@ -25,9 +25,9 @@
   "color": "#ffcf84",
   "range": 20
  },
- "ambient": 1.42,
- "fill": 0.66,
- "shade": "#887ca8",
+ "ambient": 1.28,
+ "fill": 0.62,
+ "shade": "#6f648e",
  "camera": {
   "from": [
    0.2,
@@ -74,9 +74,9 @@
     0,
     -4.2
    ],
-   "color": "#f2eadc",
-   "pattern": "stucco",
-   "tile": 1.6
+   "color": "#c9a37c",
+   "pattern": "bricks",
+   "tile": 1.45
   },
   {
    "box": [
@@ -89,9 +89,9 @@
     0,
     3
    ],
-   "color": "#ece2d0",
-   "pattern": "stucco",
-   "tile": 1.6
+   "color": "#b8906b",
+   "pattern": "bricks",
+   "tile": 1.45
   },
   {
    "box": [
@@ -104,9 +104,9 @@
     0,
     3
    ],
-   "color": "#ece2d0",
-   "pattern": "stucco",
-   "tile": 1.6
+   "color": "#b8906b",
+   "pattern": "bricks",
+   "tile": 1.45
   },
   {
    "box": [

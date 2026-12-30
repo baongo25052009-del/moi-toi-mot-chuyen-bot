@@ -19,7 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runSelfCoderLoop, applyVerifiedPatches, type SurgicalPatch } from "./self-coder";
+import { runSelfCoderLoop, applyVerifiedPatches, isAllowedPatchPath, type SurgicalPatch } from "./self-coder";
 import { healObjectsGlbBulbs } from "./self-heal-video";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -163,13 +163,14 @@ export function diagnoseCiFailure(rawLog: string): CiDiagnosis {
   // 5. General code / TS / test / QA / FFmpeg / shader bug -> hand to self-coder 3-attempt loop
   if (/(?:error TS\d+|AssertionError|TypeError:|SyntaxError:|ReferenceError:|\[chunk-render ERROR\]|not ok \d+|# fail [1-9]|Command failed: npm test|EVOLUTION AGENT FAILED|Final evolution verification gate failed|ANTI-FLAW SHIELD BLOCKED|FULL QA GATE FAILED|VISUAL PIXEL QA FAILED|QA failed after self-healing|ZERO-COST AGENT FAILED)/i.test(snippet)) {
     const qaFallback = /(?:EVOLUTION AGENT|evolution-agent)/i.test(snippet)
-      ? ["scripts/autopilot/evolution-agent.ts", "src/extensions/custom-fx.tsx"]
+      ? ["scripts/autopilot/evolution-agent.ts", "scripts/autopilot/graphics-coder.ts", "src/extensions/custom-fx.tsx"]
       : /(?:VISUAL PIXEL QA|visual\.)/i.test(snippet)
-        ? ["scripts/qa/visual-pixel-qa.ts", "scripts/autopilot/zero-cost-agent.ts"]
+        ? ["scripts/qa/visual-pixel-qa.ts", "src/location3d/stage.ts"]
         : /(?:FULL QA GATE|asr\.wer|motion\.sharp|motion\.dead)/i.test(snippet)
           ? ["scripts/qa/full-gate.ts", "src/location3d/stage.ts"]
           : ["scripts/autopilot/chunk-render.ts", "src/extensions/custom-fx.tsx"];
-    const safeCandidates = mentionedFiles.length > 0 ? mentionedFiles : qaFallback;
+    const allowlistedMentions = mentionedFiles.filter((f) => isAllowedPatchPath(f));
+    const safeCandidates = allowlistedMentions.length > 0 ? allowlistedMentions : qaFallback;
     return {
       kind: "code_error",
       summary: `Phát hiện lỗi mã nguồn (${safeCandidates.join(", ")}) -> giao AI tự vá phẫu thuật + kiểm thử.`,

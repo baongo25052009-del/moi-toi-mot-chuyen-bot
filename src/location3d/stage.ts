@@ -470,8 +470,8 @@ export const effectiveFov = (shot: Pick<ResolvedShot, "camFov" | "lens">, locati
 /** How fast the camera drifts inside a set-up, per second: [degrees around, degrees up, distance factor]. */
 const DRIFT: Record<ResolvedShot["camera"], [number, number, number]> = {
   // v10 KINETIC CINEMA: strong lateral parallax & smooth sweeps targeting motion.median 12–18% without clipping tall props
-  pushIn: [18, 3.2, -0.25], pullOut: [18, 4.2, 0.27], panLeft: [-36, 0, -0.06], panRight: [36, 0, -0.06], panUp: [9, 16, -0.06], panDown: [9, -16, -0.06],
-  drift: [26, 4.0, -0.12], static: [16, 2.2, -0.09], crashZoom: [18, 0, -0.18], orbit: [44, 2.0, -0.06],
+  pushIn: [22, 3.2, -0.25], pullOut: [18, 4.2, 0.27], panLeft: [-36, 0, -0.06], panRight: [36, 0, -0.06], panUp: [9, 16, -0.06], panDown: [9, -16, -0.06],
+  drift: [26, 4.0, -0.12], static: [16, 2.2, -0.09], crashZoom: [28, 2.2, -0.18], orbit: [44, 2.2, -0.06],
   // v9/v10 Hollywood Cinematography Moves
   locked: [0, 0, 0],
   arcLeft: [-44, 1.4, -0.04],

@@ -525,13 +525,13 @@ export const Character: React.FC<CharacterProps> = (p) => {
   const rhip: Vec = rotHip([b.bw * 0.22, hipY]);
 
   const seated = drop > 30 && p.pose !== "meditate" && p.pose !== "rideBike" && p.pose !== "crawl" && p.pose !== "beg" && p.pose !== "collapse" && p.pose !== "buildFire" && p.pose !== "crouchPick" && p.pose !== "examineFloor";
-  const bentKneePose = seated || walking > 0.1 || drop > 8 ||
+  const bentKneePose = seated || walking > 0.1 || drop > 28 ||
     new Set<string>([
       "crouchPick", "examineFloor", "meditate", "rideBike",
       "cower", "sneak", "dodge", "collapse", "beg", "crawl",
-      "buildFire", "shockJump", "run", "sprintRace", "walk", "kick", "kneel",
+      "buildFire", "run", "sprintRace", "walk", "kick", "kneel",
     ]).has(p.pose);
-  const legSegRatio = bentKneePose ? (isSprint ? 0.59 : 0.528) : 0.5;
+  const legSegRatio = isSprint ? 0.57 : (walking > 0.1 && drop <= 20) ? 0.506 : bentKneePose ? 0.522 : 0.5;
   const thighLen = leg * legSegRatio;
   const shinLen = leg * legSegRatio;
 
@@ -1051,10 +1051,32 @@ export const Character: React.FC<CharacterProps> = (p) => {
       </g>
       {p.held && (() => {
         const isLowPose = !lieRot && !actionRot && (p.pose === "collapse" || p.pose === "beg" || p.pose === "crouchPick" || p.pose === "examineFloor" || p.pose === "crawl");
-        const safeHeldY = isLowPose ? Math.min(heldPos[1], -84) : heldPos[1];
+        let safeHeldX = heldPos[0] * mirror;
+        let safeHeldY = isLowPose ? Math.min(heldPos[1], -84) : heldPos[1];
+        // v59: Never slap a held prop (moneybag/bill/paper) onto own face or wave it over a co-star's head during facepalm/pointUp/shockJump/think/cry!
+        if (p.heldAngle === undefined && !lieRot && !actionRot) {
+          const headCx = headShiftX * mirror;
+          const overlapsFace =
+            Math.abs(safeHeldX - headCx) < 82 &&
+            safeHeldY < headY + 68 &&
+            safeHeldY > headY - 140;
+          const raisedOverheadGesture =
+            safeHeldY < yT - 26 &&
+            new Set<string>(["pointUp", "facepalm", "salute", "cheer", "handsUp", "jawDrop", "cry", "think", "shockJump"]).has(p.pose);
+          if (overlapsFace || raisedOverheadGesture) {
+            const lhClear = lh[1] >= yT - 8 && (Math.abs(lh[0] - headShiftX) >= 48 || lh[1] >= yT + 26);
+            if (lhClear) {
+              safeHeldX = lh[0] * mirror;
+              safeHeldY = Math.max(lh[1], yT + 24);
+            } else {
+              safeHeldX = headCx + mirror * Math.max(72, b.bw * 0.65);
+              safeHeldY = Math.max(safeHeldY, yT + 46);
+            }
+          }
+        }
         const safeRot = p.heldAngle ?? (isLowPose ? 0 : (tilt + (p.pose === "hammer" ? hammerSwing * 50 : 0)) * mirror);
         return (
-          <g transform={`translate(${heldPos[0] * mirror} ${safeHeldY}) rotate(${safeRot})`}>
+          <g transform={`translate(${safeHeldX} ${safeHeldY}) rotate(${safeRot})`}>
             {p.held}
           </g>
         );
