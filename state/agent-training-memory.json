@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-29T13:08:53.013Z",
+  "updatedAt": "2026-12-30T00:03:32.681Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,8 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
+    "AUTO-TRAIN VISION-S1: Subtitles overlap slightly with ground elements",
     "AUTO-TRAIN VISION-S1: SUBTITLE COLLISION: Yellow subtitles slightly overlap character feet and bottom scene elements.",
     "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
@@ -268,6 +270,20 @@
       "fullGatePassed": 24,
       "fullGateTotal": 24,
       "failedIds": []
+    },
+    {
+      "version": "v43",
+      "date": "2026-12-30",
+      "slug": "s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts",
+      "lufs": -14,
+      "truePeak": -2.2,
+      "lra": 4.9,
+      "softFrames": 0,
+      "colorfulness": 55.2,
+      "flowMedian": 1.46,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ],
   "genrePerformance": {
@@ -277,17 +293,17 @@
       "avgLikes": 7,
       "score": 1704
     },
+    "science_mystery": {
+      "count": 2,
+      "avgViews": 1266,
+      "avgLikes": 8.5,
+      "score": 1649
+    },
     "whatif": {
       "count": 1,
       "avgViews": 1285,
       "avgLikes": 8,
       "score": 1645
-    },
-    "science_mystery": {
-      "count": 2,
-      "avgViews": 1264,
-      "avgLikes": 8.5,
-      "score": 1647
     },
     "rule_bent": {
       "count": 1,
@@ -316,8 +332,8 @@
     },
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1285,
-      "sampleTitle": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình"
+      "avgViews": 1287,
+      "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
     },
     {
       "pattern": "Chuyện Gì Xảy Ra Khi ...?",
@@ -337,8 +353,8 @@
   ],
   "recommendedGenreWeights": {
     "history_weird": 1.47,
-    "whatif": 1.44,
     "science_mystery": 1.44,
+    "whatif": 1.44,
     "rule_bent": 1.5,
     "horror": 1.35,
     "clever_trick": 1.4
@@ -354,6 +370,18 @@
         "Ít dùng danh xưng vai trò sinh động",
         "Thiếu cú lật giữa video (re-hook quanh giây 14–20)",
         "Đoạn kết thiếu cú ngoặt bất ngờ rõ nét"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại #shorts",
+      "score": 78,
+      "grade": "B",
+      "weaknesses": [
+        "Câu mở đầu quá dài (22 từ — nguy cơ bị lướt qua ở giây 2)",
+        "Ít dùng danh xưng vai trò sinh động",
+        "12/12 cảnh trống đạo cụ (chỉ đứng nói suông)",
+        "Thiếu cú lật giữa video (re-hook quanh giây 14–20)"
       ]
     }
   ]

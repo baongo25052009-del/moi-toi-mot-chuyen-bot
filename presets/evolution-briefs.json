@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-12-29T13:08:53.013Z",
-  "source": "gemini-free:gemini-3.5-flash-lite + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
+  "updatedAt": "2026-12-30T00:03:32.681Z",
+  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 3 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Subtitles overlap slightly with ground elements",
+    "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: PROP CLIPPING / FLOATING: Stacks of money float unnaturally near the character's feet.",
     "AUTO-TRAIN VISION-S1: SUBTITLE COLLISION: Yellow subtitles slightly overlap character feet and bottom scene elements.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1289 views TB) đang hút người xem nhất trên kênh.",
@@ -9,52 +11,50 @@
     "BLENDER ARCHITECTURE (v37): Cấm nhà cao ốc hình hộp trơn >= 10m ở open_world_*. Mọi mặt kính cao ốc trong Blender phải đặt nhô ra ngoài tường +0.16m tránh chìm trong khối đặc.",
     "PROPS & GROUNDING (v37): PartSchema.at luôn là ĐÁY GIỮA (bottom-center). Mọi bàn trao thưởng dùng prize_table.glb (cao 0.800m), vali dùng briefcase_silver.glb (đáy y=0). Khi handOver vali nặng giữ độ cao 0.38m/0.32m; ở tư thế collapse/crouch kẹp safeHeldY <= -84 để KHÔNG BAO GIỜ lún xuyên mặt đường.",
     "SHARPNESS (v38): Luôn ưu tiên scale>=720p (hoặc native 1080p) + Lanczos + AMD CAS sharpening + aq-mode=3 + deblock=-1,-1 + tắt FXAA mờ ở DPR>=0.7 + Billboard PX_CHAR>=2.65 + Crowd3D cell 216x336; xuất CFR 60fps mượt với minterpolate chống xé cảnh (scd=fdiff).",
-    "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng.",
-    "Liên kết địa lý khép kín: Toàn bộ diễn biến gói gọn trong 1 đại bối cảnh liền mạch (vd: một đại lộ marathon duy nhất), không nhảy cóc thành phố.",
-    "Nhất quán đạo cụ 100%: Vali, đồng hồ bấm giờ, biển số áo, tách trà giữ nguyên hình dáng từ đầu đến cuối không bị biến đổi."
+    "Đám đông sống động: Mọi cảnh giải chạy, chợ, đường đua phải có 14-30 diễn viên nền chuyển động với contact shadow, áo bib rõ ràng."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Bạn Uống Phải 'Khói Đóng Băng' Chịu Nhiệt 1.00",
-      "hook": "Cốc nước hóa đá lập tức biến bạn thành lò luyện thép!",
-      "twist": "Bên trong cơ thể không hề cháy rụi, mà hóa đá vĩnh viễn không thể nhúc nhích.",
-      "suggestedSetting": "Quầy bar tối tăm với ánh đèn neon xanh đỏ"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Tên Trộm Đột Nhập Két Sắt Khổng Lộ 25 Tỷ Bằng Một Chiếc Thìa",
-      "hook": "Gã chỉ gõ nhẹ ba cái vào bản lề thép của chiếc két!",
-      "twist": "Cánh cửa 25 tấn không mở ra, mà chủ nhà tự chui vào trong trốn.",
-      "suggestedSetting": "Căn phòng ngập ánh vàng kim của kho báu ngầm"
+      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Khỏi Chủ Nhân?",
+      "hook": "Đôi giày thể thao bỗng nhiên tự buộc dây và phóng đi bất thần!",
+      "twist": "Hóa ra chúng chỉ chạy đến vạch đích trước khi bạn kịp thở dốc.",
+      "suggestedSetting": "Con đường nhựa ven công viên lúc hoàng hôn"
     },
     {
       "genre": "science_mystery",
-      "title": "Robot Sâu Cát Đào Xuyên Lòng Đất Phát Hiện Gì Dưới 5.000 Mét",
-      "hook": "Mũi khoan robot vừa chạm lớp móng nhà bạn thì vỡ nát!",
-      "twist": "Thứ bên dưới không phải magma, mà là một thành phố ngược chiều đang ngủ.",
-      "suggestedSetting": "Lớp đất cắt lớp 3D sáng rực ánh đèn dò tìm"
-    },
-    {
-      "genre": "scifi",
-      "title": "Cuộc Đua Chế Tạo Máy Tính Lượng Tử Gây Nổ Toàn Bộ Thành Phố",
-      "hook": "Màn hình máy tính vừa hiện kết quả thì không gian vỡ vụn!",
-      "twist": "Thế giới chúng ta đang ở chỉ là một file excel chưa được lưu.",
-      "suggestedSetting": "Phòng thí nghiệm ngập tràn các bo mạch điện tử phát sáng"
+      "title": "Bí Ẩn Tấm Gương Phản Chiếu Quá Khứ 5 Giây Trước",
+      "hook": "Bạn giơ tay vẫy chào nhưng tấm gương vẫn đứng im không động đậy!",
+      "twist": "Nó không phản chiếu hiện tại mà đang lưu trữ khoảnh khắc hôm qua.",
+      "suggestedSetting": "Phòng tắm căn hộ chung cư về đêm"
     },
     {
       "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Xe Hơi Đều Nhận 0 Điểm An Toàn?",
-      "hook": "Cú đâm nhẹ biến chiếc siêu xe thành đống giấy vụn!",
-      "twist": "Người lái không hề hấn gì vì chiếc xe bỗng tan biến thành bóng nước.",
-      "suggestedSetting": "Phòng thử nghiệm va chạm ô tô hiện đại tối tân"
+      "title": "Chuyện Gì Xảy Ra Khi Mọi Chiếc Ghế Trên Thế Giới Biến Mất?",
+      "hook": "Hàng triệu người ngã nhào xuống đất cùng một khoảnh khắc!",
+      "twist": "Mọi người buộc phải học cách đứng lơ lửng bằng lực hút siêu nhiên.",
+      "suggestedSetting": "Một văn phòng làm việc chật chội giờ cao điểm"
+    },
+    {
+      "genre": "scifi",
+      "title": "Sẽ Ra Sao Nếu Đồng Hồ Đếm Ngược 10 Giây Mỗi Khi Bạn Nói Dối?",
+      "hook": "Vừa thốt ra câu từ chối, chiếc đồng hồ trên tay bỗng phát sáng đỏ rực!",
+      "twist": "Mỗi lần nói thật, thời gian cuộc đời bạn lại được cộng thêm một phút.",
+      "suggestedSetting": "Quầy thu ngân siêu thị đông đúc khách hàng"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Cách Mở Khoá Chiếc Két Sắt 100 Năm Không Cần Chìa Khóa",
+      "hook": "Cụ già đứng sững trước chiếc két sắt bất khả xâm phạm suốt thập kỷ.",
+      "twist": "Chỉ cần gõ đúng ba nhịp theo điệu bài hát yêu thích là cửa tự bật mở.",
+      "suggestedSetting": "Phòng chứa đồ cổ đầy bụi và ánh đèn vàng mờ ảo"
     },
     {
       "genre": "history_weird",
-      "title": "Hiện Tượng Kỳ Lạ: Đồng Hồ Đột Ngột Quay Ngược 1 Tiếng Vào Đê",
-      "hook": "Bạn vừa chúc mừng năm mới xong thì tuổi thanh xuân biến mất!",
-      "twist": "Mọi người phải sống lại đúng khoảnh khắc tồi tệ nhất năm cũ.",
-      "suggestedSetting": "Phòng khách rực rỡ hoa đào mùa xuân ngập tràn ánh đèn"
+      "title": "Vũ Khí Kỳ Quái Nhất Thời Cổ Đại Khiến Kẻ Thù Bỏ Chạy",
+      "hook": "Đội quân hùng mạnh bỗng vứt bỏ giáp trụ chỉ vì một tiếng động lạ!",
+      "twist": "Đó là tiếng vang phát ra từ chiếc khiên đồng khổng lồ rỗng ruột.",
+      "suggestedSetting": "Sa mạc khô cằn dưới ánh nắng chói chang"
     }
   ],
   "evolvedLocations": [

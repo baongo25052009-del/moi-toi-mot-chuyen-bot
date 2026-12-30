@@ -846,6 +846,35 @@
       ],
       "activeTitleIndex": 0,
       "abStatus": "testing_a"
+    },
+    {
+      "id": "auto-2026-12-30-1798589012064",
+      "slug": "s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts",
+      "title": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại #shorts",
+      "titleVariants": [
+        "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại",
+        "Sẽ ra sao nếu bạn sống 100 ngày không?",
+        "Điều điên rồ khi bạn sống 100 ngày không"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "whatif",
+      "source": "script-bank-100",
+      "episodeId": "E094",
+      "storyPath": "stories/auto-2026-12-30-s-ra-sao-n-u-b-n-s-ng-100-ng-y-k.json",
+      "locations": [
+        "open_world_village",
+        "open_world_camp_forest",
+        "open_world_white_room_billion"
+      ],
+      "videoId": "Dc6xIxsuc50",
+      "scheduledAtUTC": "2026-12-30T04:15:00Z",
+      "scheduledAtVN": "2026-12-30T11:15:00+07:00",
+      "pendingComment": "100 ngày KHÔNG điện thoại, KHÔNG internet để nhận 10 tỷ — bạn nhận kèo ngay (A) hay chịu thua từ ngày thứ 3 (B)? 👇",
+      "commentPosted": false,
+      "thumbBPath": "out/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2026-12-30T00:03:32.064Z"
     }
   ]
 }
