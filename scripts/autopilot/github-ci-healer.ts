@@ -161,12 +161,14 @@ export function diagnoseCiFailure(rawLog: string): CiDiagnosis {
   }
 
   // 5. General code / TS / test / QA / FFmpeg / shader bug -> hand to self-coder 3-attempt loop
-  if (/(?:error TS\d+|AssertionError|TypeError:|SyntaxError:|ReferenceError:|\[chunk-render ERROR\]|not ok \d+|ANTI-FLAW SHIELD BLOCKED|FULL QA GATE FAILED|VISUAL PIXEL QA FAILED|QA failed after self-healing|ZERO-COST AGENT FAILED)/i.test(snippet)) {
-    const qaFallback = /(?:VISUAL PIXEL QA|visual\.)/i.test(snippet)
-      ? ["scripts/qa/visual-pixel-qa.ts", "scripts/autopilot/zero-cost-agent.ts"]
-      : /(?:FULL QA GATE|asr\.wer|motion\.sharp)/i.test(snippet)
-        ? ["scripts/qa/full-gate.ts", "scripts/autopilot/zero-cost-agent.ts"]
-        : ["scripts/autopilot/chunk-render.ts", "src/extensions/custom-fx.tsx"];
+  if (/(?:error TS\d+|AssertionError|TypeError:|SyntaxError:|ReferenceError:|\[chunk-render ERROR\]|not ok \d+|# fail [1-9]|Command failed: npm test|EVOLUTION AGENT FAILED|Final evolution verification gate failed|ANTI-FLAW SHIELD BLOCKED|FULL QA GATE FAILED|VISUAL PIXEL QA FAILED|QA failed after self-healing|ZERO-COST AGENT FAILED)/i.test(snippet)) {
+    const qaFallback = /(?:EVOLUTION AGENT|evolution-agent)/i.test(snippet)
+      ? ["scripts/autopilot/evolution-agent.ts", "src/extensions/custom-fx.tsx"]
+      : /(?:VISUAL PIXEL QA|visual\.)/i.test(snippet)
+        ? ["scripts/qa/visual-pixel-qa.ts", "scripts/autopilot/zero-cost-agent.ts"]
+        : /(?:FULL QA GATE|asr\.wer|motion\.sharp|motion\.dead)/i.test(snippet)
+          ? ["scripts/qa/full-gate.ts", "src/location3d/stage.ts"]
+          : ["scripts/autopilot/chunk-render.ts", "src/extensions/custom-fx.tsx"];
     const safeCandidates = mentionedFiles.length > 0 ? mentionedFiles : qaFallback;
     return {
       kind: "code_error",

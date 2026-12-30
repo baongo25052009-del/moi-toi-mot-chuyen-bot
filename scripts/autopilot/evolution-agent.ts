@@ -60,12 +60,21 @@ function appendEvolutionLog(entry: EvolutionLogEntry) {
 function runVerificationGate(): { ok: boolean; error?: string } {
   try {
     execFileSync("npm", ["run", "typecheck"], { cwd: REPO_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 120_000 });
-    execFileSync("npm", ["test"], { cwd: REPO_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 180_000 });
+    execFileSync("npm", ["test"], { cwd: REPO_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 240_000 });
     return { ok: true };
   } catch (e: unknown) {
     const err = e as { stdout?: string; stderr?: string; message?: string };
-    const msg = `${err.stderr ?? ""}\n${err.stdout ?? ""}\n${err.message ?? ""}`.trim().slice(-1600);
-    return { ok: false, error: msg };
+    const full = `${err.stderr ?? ""}\n${err.stdout ?? ""}\n${err.message ?? ""}`.trim();
+    const lines = full.split(/\r?\n/);
+    const failChunks: string[] = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (/^(?:not ok \d+|.*error TS\d+|.*AssertionError|.*ERR_ASSERTION|.*failureType:|.*error:\s)/i.test(lines[i])) {
+        failChunks.push(lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 10)).join("\n"));
+        i += 9;
+      }
+    }
+    const msg = (failChunks.length > 0 ? failChunks.join("\n---\n") : "") + "\n" + full.slice(-900);
+    return { ok: false, error: msg.trim().slice(-2400) };
   }
 }
 

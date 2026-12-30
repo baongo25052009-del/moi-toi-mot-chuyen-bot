@@ -619,14 +619,14 @@ export const Scene3D: React.FC<{
           />
         )}
         {!lightsOnly && !matte && (() => {
-          const CALM_POSES = new Set(["stand", "think", "talk", "read", "inspect", "point", "pointBook", "pointUp", "pointDown", "nod", "shakeHead", "smile", "shrug", "sit", "type", "phoneLook", "laugh", "laughBelly"]);
-          const ACTION_FX = new Set(["explosion", "lightning", "shake", "rage", "cracks", "shockwave"]);
-          const isCalmShot =
-            shot.actors.every((a) => CALM_POSES.has(a.pose ?? "stand") && !a.moveTo) &&
-            !shot.fx.some((f) => ACTION_FX.has(f)) &&
-            !shot.events?.some((e) => ["throw", "push", "kick", "fall", "drop", "knock"].includes(e.action));
+          const SPEED_POSES = new Set(["run", "sprintRace", "dash", "fly", "fall", "kick", "punch", "dodge", "dive", "slide", "runPanic"]);
+          const IMPACT_FX = new Set(["explosion", "shockwave"]);
+          const hasLiveSpeedAction =
+            placed.some(({ state: s }) => SPEED_POSES.has(s.pose)) ||
+            (shot.camera === "crashZoom" && t <= 0.65) ||
+            shot.fx.some((f) => IMPACT_FX.has(f));
           const dropFx = (f: string) =>
-            (f === "godrays" && (scenery.indoor || isNight)) || (f === "speedlines" && isCalmShot);
+            (f === "godrays" && (scenery.indoor || isNight)) || (f === "speedlines" && !hasLiveSpeedAction);
           const filteredShot = {
             ...shot,
             fx: shot.fx.filter((f) => !dropFx(f)),

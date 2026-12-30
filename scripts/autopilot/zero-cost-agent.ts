@@ -2921,12 +2921,17 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     cleanShots[twistIdx] = { ...cleanShots[twistIdx], silenceDrop: true };
   }
 
-  // Never keep a generic "Crush" name in non-romance horror/scifi/whatif casts
+  // Never keep a generic "Crush" name in non-romance horror/scifi/whatif casts; preserve yellow coat when narration says "áo vàng"!
+  const mentionsYellowCoat = cleanShots.some((s) => /áo\s+vàng/i.test(s.say ?? ""));
   const cleanCast = Object.fromEntries(
     Object.entries(raw.cast).map(([id, char]) => [
       id,
       id === "crush" || (typeof char.name === "string" && /^crush$/i.test(char.name))
-        ? { ...char, name: "Linh", color: char.color === "#f5c230" ? "#e2e8f0" : char.color }
+        ? {
+            ...char,
+            name: "Linh",
+            color: char.color === "#f5c230" ? (mentionsYellowCoat ? "#e5a928" : "#e2e8f0") : char.color,
+          }
         : char,
     ]),
   );
@@ -2936,15 +2941,14 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
 
   const music = isMoody && raw.music === "upbeat" ? "tense" : raw.music;
 
-  // v49: Hard-protect Frame 0-3s! Never allow ultra-far vast shot[0] (keep v27 zero-buzz opening — never inject whoosh at 0s!).
+  // v49/v58: Hard-protect Frame 0-3s & portrait readability! Never auto-promote shot[1] to ant-sized "vast" (use "wide").
   if (cleanShots.length >= 2 && cleanShots[0].framing === "vast") {
     const movedVast = cleanShots.some((sh, idx) => idx >= 1 && sh.framing === "vast");
     cleanShots[0].framing = "medium";
     if (cleanShots[0].lens === "ultraWide") cleanShots[0].lens = "standard";
     if (!movedVast && (cleanShots[1].events?.length ?? 0) === 0) {
-      cleanShots[1].framing = "vast";
-      cleanShots[1].camAngle = cleanShots[1].camAngle || "worm";
-      cleanShots[1].lens = "ultraWide";
+      cleanShots[1].framing = "wide";
+      cleanShots[1].lens = "wide";
     }
   }
 
@@ -2956,29 +2960,35 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     }
   }
 
-  // v56.1: Guarantee rich visual prop staging WITHOUT dropping flat 2D handheld stickers onto bare concrete!
+  // v56.1/v58: Attach handheld story props ONLY when literally mentioned in narration (Unicode word boundaries!).
+  // NEVER drop random table/chair/crate furniture onto running tracks, city crosswalks, or rich open-world 3D sets!
   if (cleanShots.length >= 6) {
     type PropSuggestion =
       | { mode: "holding"; holding: Shot["actors"][number]["holding"] }
-      | { mode: "stage"; type: string; scale: number };
+      | { mode: "stage"; type: string; scale: number }
+      | { mode: "none" };
 
-    const pickStoryProp = (sayText: string, idx: number): PropSuggestion => {
-      const low = sayText.toLowerCase();
-      if (/(điện thoại|tin nhắn|gọi|màn hình|app|video)/.test(low)) return { mode: "holding", holding: "phone" };
-      if (/(kính lúp|soi|manh mối|dấu vết|bằng chứng|ảnh)/.test(low)) return { mode: "holding", holding: "magnifier" };
-      if (/(tiền|tỷ|triệu|nghìn|lương|giàu|vàng|bạc|trả công)/.test(low)) return { mode: "holding", holding: "moneybag" };
-      if (/(sổ|giấy|hợp đồng|hóa đơn|thư|bản đồ|luật|đề kiểm tra)/.test(low)) return { mode: "holding", holding: "paper" };
-      if (/(chìa khóa|khóa|mật khẩu)/.test(low)) return { mode: "holding", holding: "key" };
-      if (/(cà phê|trà|phở|bát|cốc|ly|quán|ăn|bánh)/.test(low)) return { mode: "stage", type: "table", scale: 0.88 };
-      if (/(máy tính|ai |robot|dữ liệu|mật mã|thuật toán|hệ thống|camera|quét)/.test(low)) return { mode: "stage", type: "table", scale: 0.88 };
-      if (/(vali|rương|két|hộp|túi|gói hàng|quà)/.test(low)) return { mode: "stage", type: "briefcase_3d", scale: 0.84 };
-      const defaults: Array<{ mode: "stage"; type: string; scale: number }> = [
-        { mode: "stage", type: "table", scale: 0.86 },
-        { mode: "stage", type: "crate", scale: 0.84 },
-        { mode: "stage", type: "chair", scale: 0.86 },
-        { mode: "stage", type: "briefcase_3d", scale: 0.84 },
-      ];
-      return defaults[idx % defaults.length];
+    const isRichOutdoorWorld = (loc?: string) =>
+      Boolean(loc && /^(?:open_world_|lang_que_|vuon_ao_sen_|auto_)/.test(loc));
+    const isNoFurnitureZone = (loc?: string) =>
+      Boolean(loc && /(?:track|marathon|street|city|village|lang_que|forest|park|pier|market|river|ao_sen|harbor|desert|snow|observatory)/i.test(loc));
+    const SPEED_POSES = new Set(["run", "sprintRace", "dash", "fly", "fall", "kick", "punch", "dodge", "dive", "slide", "runPanic"]);
+
+    const hasBoundary = (text: string, pat: string, flags = "iu") =>
+      new RegExp(`(?<![\\p{L}\\p{N}])(?:${pat})(?![\\p{L}\\p{N}])`, flags).test(text);
+
+    const pickStoryProp = (sayText: string, loc?: string): PropSuggestion => {
+      if (hasBoundary(sayText, "điện thoại|tin nhắn|gọi điện|màn hình|app|video")) return { mode: "holding", holding: "phone" };
+      if (hasBoundary(sayText, "kính lúp|soi|manh mối|dấu vết|bằng chứng")) return { mode: "holding", holding: "magnifier" };
+      if (hasBoundary(sayText, "tiền|tỷ đồng|triệu đồng|mười tỷ|trăm tỷ|tiền lương|trả công|xấp tiền")) return { mode: "holding", holding: "moneybag" };
+      if (hasBoundary(sayText, "sổ sách|tờ giấy|hợp đồng|hóa đơn|lá thư|bản đồ|đề kiểm tra")) return { mode: "holding", holding: "paper" };
+      if (hasBoundary(sayText, "chìa khóa|ổ khóa|mật khẩu")) return { mode: "holding", holding: "key" };
+      if (!isNoFurnitureZone(loc)) {
+        if (hasBoundary(sayText, "quán cà phê|cốc cà phê|bát phở|bàn ăn|nấu ăn|bánh mì")) return { mode: "stage", type: "table", scale: 0.88 };
+        if (hasBoundary(sayText, "máy tính|robot|dữ liệu|mật mã|thuật toán", "iu") || /\bAI\b/.test(sayText)) return { mode: "stage", type: "table", scale: 0.88 };
+      }
+      if (hasBoundary(sayText, "vali|rương|két sắt|gói hàng|hộp quà")) return { mode: "stage", type: "briefcase_3d", scale: 0.84 };
+      return { mode: "none" };
     };
 
     const libObj = getLibrary().objects;
@@ -2986,48 +2996,54 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
       (sh.props?.length ?? 0) > 0 ||
       sh.actors.some((a) => Boolean(a.holding)) ||
       Boolean(sh.insert) ||
-      Boolean(sh.crowd);
-    const emptyIdxs = cleanShots
-      .map((sh, i) => ({ i, empty: !hasVisualProp(sh) }))
-      .filter((x) => x.empty)
-      .map((x) => x.i);
-    const maxEmpty = Math.floor(cleanShots.length * 0.45);
-    let need = Math.max(0, emptyIdxs.length - maxEmpty);
-    for (const idx of emptyIdxs) {
-      if (need <= 0) break;
+      Boolean(sh.crowd) ||
+      isRichOutdoorWorld(sh.location);
+    for (let idx = 0; idx < cleanShots.length; idx++) {
       const sh = cleanShots[idx];
-      const leadA = sh.actors[0];
-      const picked = pickStoryProp(sh.say ?? "", idx);
-      if (picked.mode === "holding" && leadA && !leadA.holding && leadA.pose !== "swim" && leadA.pose !== "lie" && leadA.pose !== "collapse") {
-        const nextActors = sh.actors.map((a, ai) => (ai === 0 ? { ...a, holding: picked.holding } : a));
-        cleanShots[idx] = { ...sh, actors: nextActors };
-      } else {
-        const stageType = picked.mode === "stage"
-          ? (VALID_PROPS_2D.has(picked.type) || Boolean(libObj[picked.type]) ? picked.type : "table")
-          : "table";
-        const stageScale = picked.mode === "stage" ? picked.scale : 0.86;
+      // Strip speedlines from shots without high-speed action poses/impacts at script stage too
+      const hasAction =
+        sh.actors.some((a) => SPEED_POSES.has(a.pose ?? "stand")) ||
+        sh.camera === "crashZoom" ||
+        sh.fx.some((f) => f === "explosion" || f === "shockwave");
+      if (!hasAction && sh.fx.includes("speedlines")) {
+        cleanShots[idx] = { ...sh, fx: sh.fx.filter((f) => f !== "speedlines") };
+      }
+      if (sh.props.length > 0 || sh.actors.some((a) => Boolean(a.holding))) continue;
+      const cur = cleanShots[idx];
+      const leadA = cur.actors[0];
+      const picked = pickStoryProp(cur.say ?? "", cur.location);
+      if (
+        picked.mode === "holding" &&
+        leadA &&
+        !leadA.holding &&
+        !SPEED_POSES.has(leadA.pose ?? "stand") &&
+        leadA.pose !== "swim" &&
+        leadA.pose !== "lie" &&
+        leadA.pose !== "collapse"
+      ) {
+        const nextActors = cur.actors.map((a, ai) => (ai === 0 ? { ...a, holding: picked.holding } : a));
+        cleanShots[idx] = { ...cur, actors: nextActors };
+      } else if (picked.mode === "stage" && !hasVisualProp(cur)) {
+        const stageType = VALID_PROPS_2D.has(picked.type) || Boolean(libObj[picked.type]) ? picked.type : "crate";
         const candidates: Array<[number, number]> = [
-          [leadA ? (leadA.x <= 0.5 ? Math.min(0.82, leadA.x + 0.28) : Math.max(0.18, leadA.x - 0.28)) : 0.66, 0.42],
-          [0.50, 0.32],
-          [0.84, 0.44],
-          [0.16, 0.44],
-          [0.50, 0.22],
-          [0.86, 0.70],
-          [0.14, 0.70],
+          [leadA ? (leadA.x <= 0.5 ? Math.min(0.84, leadA.x + 0.30) : Math.max(0.16, leadA.x - 0.30)) : 0.68, 0.36],
+          [0.50, 0.28],
+          [0.84, 0.34],
+          [0.16, 0.34],
         ];
         const safeSpot = candidates.find(([cx, cz]) =>
-          sh.actors.every((a) => Math.abs((a.x ?? 0.5) - cx) >= 0.22 || Math.abs((a.z ?? 0.5) - cz) >= 0.22),
+          cur.actors.every((a) => Math.abs((a.x ?? 0.5) - cx) >= 0.24 || Math.abs((a.z ?? 0.5) - cz) >= 0.24),
         );
         if (safeSpot) {
           cleanShots[idx] = {
-            ...sh,
+            ...cur,
             props: [
               {
-                id: `auto_prop_${idx}`,
+                id: `story_prop_${idx}`,
                 type: stageType as Shot["props"][number]["type"],
                 x: Number(safeSpot[0].toFixed(2)),
                 z: Number(safeSpot[1].toFixed(2)),
-                scale: stageScale,
+                scale: picked.scale,
                 count: 1,
                 rotate: 0,
                 enter: "pop",
@@ -3037,12 +3053,8 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
               },
             ],
           };
-        } else if (leadA && !leadA.holding && leadA.pose !== "swim" && leadA.pose !== "lie" && leadA.pose !== "collapse") {
-          const nextActors = sh.actors.map((a, ai) => (ai === 0 ? { ...a, holding: "paper" as const } : a));
-          cleanShots[idx] = { ...sh, actors: nextActors };
         }
       }
-      need -= 1;
     }
   }
 
@@ -3522,7 +3534,12 @@ function inferStoryMatchedCast(ep: ScriptEpisode, baseCast: Story["cast"]): Stor
     out.ban = { ...out.ban, color: out.ban.color === "#0284c7" || out.ban.color === "#3b82f6" ? "#2d5ea8" : out.ban.color, glasses: "none" };
   }
 
-  return ensureUniqueCast(out as Record<string, Record<string, unknown>>, `${ep.id}:${ep.title}`, recent.combos) as Story["cast"];
+  const ensured = ensureUniqueCast(out as Record<string, Record<string, unknown>>, `${ep.id}:${ep.title}`, recent.combos) as Story["cast"];
+  // v58: Explicit narration color cues ("đối thủ áo vàng", "bạn áo vàng") always override random palette rotation!
+  if (secKey && ensured[secKey] && /(?:đối thủ|người bạn|cô bạn|cô gái|anh chàng|kẻ|hắn)\s+áo\s+vàng/i.test(fullText)) {
+    ensured[secKey] = { ...ensured[secKey], color: "#f59e0b" };
+  }
+  return ensured;
 }
 
 /** Suggests a concrete visible prop matching the Vietnamese narration — handheld items attach to actor.holding, stage props stay grounded! */
@@ -4643,8 +4660,12 @@ async function main() {
           ...(failedIds.has("motion.sharp") ? { transition: "cut" as const } : {}),
           ...(failedIds.has("motion.dead")
             ? {
-                camera: sh.camera === "static" || sh.camera === "locked" ? ("pushIn" as const) : sh.camera,
-                camSpeed: Math.min(1.65, Math.max(1.32, (sh.camSpeed ?? 1.0) * 1.25)),
+                framing: sh.framing === "vast" ? ("wide" as const) : sh.framing,
+                camera:
+                  sh.camera === "static" || sh.camera === "locked" || (sh.camera === "tracking" && !sh.actors.some((a) => typeof a.moveTo === "number"))
+                    ? ("pushIn" as const)
+                    : sh.camera,
+                camSpeed: Math.min(1.65, Math.max(1.45, (sh.camSpeed ?? 1.0) * 1.35)),
               }
             : {}),
           fx: sh.fx.filter((fx) => fx !== "fogCrawl" && fx !== "leaves" && fx !== "petals"),

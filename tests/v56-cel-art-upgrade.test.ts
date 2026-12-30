@@ -278,4 +278,46 @@ test("v57.1 #9: L12 exact 3D AABB collision shield passes every auto_* and *_v54
   );
 });
 
+test("v58 #10: Zero random table/chair auto_prop clutter, preserves yellow coat, strict opt-in speedlines, no dead camera freeze, and CI healer covers evolution-agent failures", async () => {
+  const ep058 = ALL_100_EPISODES.find((e) => e.id === "E058");
+  assert.ok(ep058, "E058 must exist in script bank");
+  const story = buildFallbackShortFromBank(ep058);
+
+  // 1) Never inject random table/chair auto_prop_* clutter on running track/street/city shots
+  for (const sh of story.shots) {
+    assert.ok(
+      !sh.props.some((p) => p.id?.startsWith("auto_prop_")),
+      `Found banned random auto_prop clutter in shot: "${sh.say.slice(0, 40)}"`,
+    );
+    assert.notEqual(sh.framing, "vast", "Fallback shots must not auto-promote to ant-sized 'vast' framing");
+    // 2) Never attach moneybag when narration does not mention holding/paying money
+    for (const a of sh.actors) {
+      assert.notEqual(a.holding, "moneybag", `Unexpected moneybag held in E058 shot: "${sh.say.slice(0, 40)}"`);
+    }
+  }
+  // 3) Preserve yellow coat when narration says "đối thủ áo vàng"
+  const yellowCast = Object.values(story.cast).some((c) => ["#f59e0b", "#e5a928", "#f5c230"].includes(c.color.toLowerCase()));
+  assert.ok(yellowCast, 'Cast must keep yellow coat when narration says "đối thủ áo vàng"');
+
+  // 4) Scene3D speedlines must be strict live-pose opt-in; Fx.tsx must use subtle outer-edge streaks
+  const sceneSrc = fs.readFileSync(path.join(REPO, "src/location3d/Scene3D.tsx"), "utf8");
+  assert.ok(sceneSrc.includes("hasLiveSpeedAction") && sceneSrc.includes("!hasLiveSpeedAction"), "Scene3D speedlines must be strict live-pose opt-in");
+  const fxSrc = fs.readFileSync(path.join(REPO, "src/fx/Fx.tsx"), "utf8");
+  assert.ok(fxSrc.includes("r0 = 640") && fxSrc.includes("opacity={0.28}"), "Fx.tsx speedlines must be subtle outer-edge streaks");
+
+  // 5) stage.ts must never fall back to dead [centre, centre] on non-locked shots
+  const stageSrc = fs.readFileSync(path.join(REPO, "src/location3d/stage.ts"), "utf8");
+  assert.ok(stageSrc.includes("bestNoCutMoving") && !stageSrc.includes("() => push(-0.03), () => [centre, centre]"), "stage.ts must keep smooth cut-safe moving fallback for non-locked shots");
+
+  // 6) CI healer & self-coder must diagnose and allowlist evolution-agent failures
+  const { diagnoseCiFailure } = await import("../scripts/autopilot/github-ci-healer");
+  const { isAllowedPatchPath } = await import("../scripts/autopilot/self-coder");
+  const diag = diagnoseCiFailure("❌ EVOLUTION AGENT FAILED: Error: Final evolution verification gate failed:\n# fail 1\nCommand failed: npm test");
+  assert.equal(diag.kind, "code_error");
+  assert.ok(diag.targetFiles.includes("scripts/autopilot/evolution-agent.ts"));
+  assert.ok(isAllowedPatchPath("scripts/autopilot/evolution-agent.ts"));
+  assert.ok(isAllowedPatchPath("src/location3d/stage.ts"));
+});
+
+
 

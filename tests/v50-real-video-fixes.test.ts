@@ -38,7 +38,7 @@ test("v50 #3: Scene3D suppresses calm-pose speedlines & pulls attached props for
   const s3d = fs.readFileSync(path.join(REPO, "src", "location3d", "Scene3D.tsx"), "utf8");
   assert.match(s3d, /pKin\?\.attachedTo[\s\S]{0,400}0\.16/, "attached props must nudge toward camera to avoid clipping torso");
   assert.match(s3d, /const handCap = .*HELD\[p\.type/, "attached 2D props must apply HELD scale cap");
-  assert.match(s3d, /f === "speedlines" && isCalmShot/, "calm shots must suppress anime speedlines");
+  assert.match(s3d, /f === "speedlines" && (?:isCalmShot|!hasLiveSpeedAction)/, "calm shots must suppress anime speedlines");
 });
 
 test("v51 #1: KaraokeCaptions never splits Vietnamese compound words and groups full phrases for highlight", () => {

@@ -1397,16 +1397,38 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
       () => [centre, ends(0.5)[1]], () => [ends(0.5)[0], centre],
       () => swing(12 * dir), () => flip(swing(12 * dir)), () => swing(-12 * dir), () => flip(swing(-12 * dir)), () => swing(7 * dir), () => swing(-7 * dir),
       () => dolly(0.14), () => flip(dolly(0.14)), () => push(0.12), () => flip(push(0.12)), () => push(-0.12), () => flip(push(-0.12)),
-      () => dolly(0.08), () => flip(dolly(0.08)), () => ends(0.10), () => push(0.06), () => flip(push(0.06)), () => push(-0.06), () => flip(push(-0.06)),
-      () => push(0.03), () => push(-0.03), () => [centre, centre],
+      () => dolly(0.09), () => flip(dolly(0.09)), () => ends(0.14), () => push(0.08), () => flip(push(0.08)), () => push(-0.08), () => flip(push(-0.08)),
     );
     let [a, b] = drifts[0]();
+    let foundClean = false;
+    let bestNoCutMoving: [Comp, Comp] | null = null;
     for (const [di, drift] of drifts.entries()) {
       [a, b] = drift();
       const sa = settle(a, target.chest, true, 60), sb = settle(b, target.chest, true, 60);
       const free = sa && sb && Math.abs(sa.dist - a.dist) < 0.05 && Math.abs(sb.dist - b.dist) < 0.05 && Math.abs(sa.el - a.el) < 0.5 && Math.abs(sb.el - b.el) < 0.5;
-      if (free && driftClean(a, b)) break;
-      if (di === drifts.length - 1 && !watch) { a = sa ?? centre; b = sb ?? centre; break; }
+      if (free && driftClean(a, b)) { foundClean = true; break; }
+      if (free && !bestNoCutMoving && shot.camera !== "locked") {
+        // Keep moving fallback ONLY if endpoints/midpoint add neither extra cut beans nor spoiled signs (v32 #5!)
+        const midF = Math.floor((from + to) / 2);
+        const addsFlaw =
+          worse(faults(sa, [from])) ||
+          worse(faults(sb, [Math.max(from, to - 1)])) ||
+          worse(faults(mixComp(sa, sb, 0.5), [midF]));
+        if (!addsFlaw) bestNoCutMoving = [sa, sb];
+      }
+      if (di === drifts.length - 1 && !watch) { a = sa ?? centre; b = sb ?? centre; foundClean = true; break; }
+    }
+    // v58: Never let a non-locked camera freeze dead at [centre, centre] unless every move would cut a bean or spoil a sign!
+    if (!foundClean && shot.camera !== "locked") {
+      if (bestNoCutMoving) {
+        [a, b] = bestNoCutMoving;
+      } else {
+        const safeA = settle(centre, target.chest, true, 60) ?? centre;
+        const pulled = { ...safeA, dist: Math.min(capD, safeA.dist * Math.exp(0.08)) };
+        const safeB = settle(pulled, target.chest, true, 60);
+        const pullAddsFlaw = !safeB || worse(faults(safeB, [Math.max(from, to - 1)]));
+        [a, b] = pullAddsFlaw ? [safeA, safeA] : [safeA, safeB];
+      }
     }
     // ---- aim refinement (E22 v4): when the story names a knock target, the drift
     //      the planner picked may put the pole tip far from the glass at a contact,

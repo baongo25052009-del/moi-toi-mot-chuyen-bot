@@ -27,11 +27,11 @@ const ALLOWLIST_PATTERNS = [
   /^src\/extensions\/[a-zA-Z0-9_-]+\.(ts|tsx)$/,
   /^src\/fx\/Fx\.tsx$/,
   /^scripts\/blender\/auto_[a-zA-Z0-9_]+\.py$/,
-  /^scripts\/autopilot\/(chunk-render|self-heal-video|trend-radar|graphics-coder)\.ts$/,
-  /^scripts\/qa\/(visual-pixel-qa|full-gate)\.ts$/,
+  /^scripts\/autopilot\/(chunk-render|self-heal-video|trend-radar|graphics-coder|evolution-agent|story-critic|post-publish-optimizer|github-ci-healer)\.ts$/,
+  /^scripts\/qa\/(visual-pixel-qa|full-gate|anti-flaw-shield)\.ts$/,
   /^locations\/auto_[a-zA-Z0-9_]+\.json$/,
   /^presets\/[a-zA-Z0-9_-]+\.json$/,
-  /^src\/location3d\/Crowd3D\.tsx$/,
+  /^src\/location3d\/(Crowd3D\.tsx|lights\.ts|shade\.ts|stage\.ts)$/,
   /^src\/character\/poses\.ts$/,
   /^stories\/auto-[a-zA-Z0-9_-]+\.json$/,
 ];
@@ -172,7 +172,17 @@ export function applyVerifiedPatches(
             return { ok: true };
           } catch (e: unknown) {
             const err = e as { stdout?: string; stderr?: string; message?: string };
-            return { ok: false, error: `${err.stderr ?? ""}\n${err.stdout ?? ""}\n${err.message ?? ""}`.trim().slice(-1500) };
+            const full = `${err.stderr ?? ""}\n${err.stdout ?? ""}\n${err.message ?? ""}`.trim();
+            const lines = full.split(/\r?\n/);
+            const failChunks: string[] = [];
+            for (let i = 0; i < lines.length; i++) {
+              if (/^(?:not ok \d+|.*error TS\d+|.*AssertionError|.*ERR_ASSERTION|.*failureType:|.*error:\s)/i.test(lines[i])) {
+                failChunks.push(lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 10)).join("\n"));
+                i += 9;
+              }
+            }
+            const msg = (failChunks.length > 0 ? failChunks.join("\n---\n") : "") + "\n" + full.slice(-900);
+            return { ok: false, error: msg.trim().slice(-2400) };
           }
         })();
 

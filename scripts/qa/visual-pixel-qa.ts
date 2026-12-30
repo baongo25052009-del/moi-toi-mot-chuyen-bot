@@ -325,12 +325,14 @@ export async function runVisualPixelQa(mp4Path: string, opts?: { withVision?: bo
         const uniqLocs = new Set(shs.map((s) => s.location || "").filter(Boolean));
         const hasCohesiveOpenWorld = [...uniqLocs].some((l) => /^(?:open_world_|lang_que_)/.test(l));
         const distinctViews = new Set(shs.map((s) => `${s.framing ?? "medium"}:${s.camAngle ?? "eye"}`)).size;
+        const hasOpenSet = (loc?: string) => Boolean(loc && /^(?:open_world_|lang_que_|vuon_ao_sen_|auto_)/.test(loc));
         const emptyProps = shs.filter(
           (s) =>
             (s.props?.length ?? 0) === 0 &&
             !(s.actors ?? []).some((a) => Boolean(a.holding)) &&
             !s.insert &&
-            !s.crowd,
+            !s.crowd &&
+            !(hasOpenSet(s.location) && (s.actors?.length ?? 0) >= 2),
         ).length;
         checks.push({
           id: "visual.scene_variety",

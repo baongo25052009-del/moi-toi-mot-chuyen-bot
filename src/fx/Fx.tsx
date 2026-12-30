@@ -248,10 +248,18 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
       );
     case "speedlines":
       return svg(
-        Array.from({ length: 48 }).map((_, i) => {
-          const a = (i / 48) * Math.PI * 2 + R(i) * 0.1;
-          const r0 = 380 + R(i + Math.floor(age / 2)) * 200;
-          return <line key={i} x1={W / 2 + Math.cos(a) * r0} y1={H / 2 + Math.sin(a) * r0} x2={W / 2 + Math.cos(a) * 1500} y2={H / 2 + Math.sin(a) * 1500} stroke="#fff" strokeWidth={4 + R(i) * 10} opacity={0.6} />;
+        Array.from({ length: 34 }).map((_, i) => {
+          const a = (i / 34) * Math.PI * 2 + R(i) * 0.14;
+          const r0 = 640 + R(i + Math.floor(age / 2)) * 200;
+          const r1 = 1520;
+          const hw = 2.5 + R(i + 7) * 4.5;
+          const nx = -Math.sin(a) * hw;
+          const ny = Math.cos(a) * hw;
+          const x0 = W / 2 + Math.cos(a) * r0;
+          const y0 = H / 2 + Math.sin(a) * r0;
+          const x1 = W / 2 + Math.cos(a) * r1;
+          const y1 = H / 2 + Math.sin(a) * r1;
+          return <polygon key={i} points={`${x0},${y0} ${x1 + nx},${y1 + ny} ${x1 - nx},${y1 - ny}`} fill="#ffffff" opacity={0.28} />;
         }),
       );
     case "flash":
