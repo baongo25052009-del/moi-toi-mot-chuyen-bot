@@ -52,6 +52,12 @@
           "views": 1242,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1242,
+          "likes": 6,
+          "comments": 1
         }
       ]
     },
@@ -105,13 +111,19 @@
           "views": 25,
           "likes": 1,
           "comments": 0
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 25,
+          "likes": 1,
+          "comments": 0
         }
       ]
     },
     {
       "id": "auto-2026-12-10-1796823314677",
       "slug": "m-t-m-th-nghi-m-ph-ng-b-n-m-i-t-shorts",
-      "title": "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này #shorts",
+      "title": "Bên Trong Phòng 44 Đang Giấu Bí Mật Gì? #shorts",
       "genre": "scifi",
       "source": "gemini-free",
       "storyPath": "stories/auto-2026-12-10-m-t-m-th-nghi-m-ph-ng-b-n-m-i-t-.json",
@@ -160,6 +172,12 @@
           "views": 900,
           "likes": 7,
           "comments": 3
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 900,
+          "likes": 7,
+          "comments": 3
         }
       ],
       "titleVariants": [
@@ -167,14 +185,21 @@
         "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này",
         "Bên Trong Phòng 44 Đang Giấu Bí Mật Gì?"
       ],
-      "activeTitleIndex": 1,
-      "abStatus": "testing_b",
+      "activeTitleIndex": 2,
+      "abStatus": "testing_c",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
           "fromTitle": "Mật Mã Thí Nghiệm Phòng Bốn Mươi Tư #shorts",
           "toTitle": "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này #shorts",
           "reason": "Sau 430h chỉ đạt 900 view (< ngưỡng 1130) → chuyển sang tiêu đề B",
+          "viewsAtChange": 900
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "fromTitle": "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này #shorts",
+          "toTitle": "Bên Trong Phòng 44 Đang Giấu Bí Mật Gì? #shorts",
+          "reason": "Bản B sau 40h vẫn yếu (900 view, +0%) → chuyển sang tiêu đề C",
           "viewsAtChange": 900
         }
       ]
@@ -228,6 +253,12 @@
         },
         {
           "at": "2026-12-29T21:10:35.235Z",
+          "views": 1265,
+          "likes": 11,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
           "views": 1265,
           "likes": 11,
           "comments": 1
@@ -287,6 +318,12 @@
           "views": 1389,
           "likes": 7,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
         }
       ]
     },
@@ -343,6 +380,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -395,6 +438,12 @@
         },
         {
           "at": "2026-12-29T21:10:35.235Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -454,6 +503,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -509,13 +564,19 @@
           "views": 1285,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
         }
       ]
     },
     {
       "id": "auto-2026-12-22-1797648538165",
       "slug": "s-ra-sao-n-u-b-n-ph-i-sinh-t-n-60-ng-y-tr-n-s-n-th-ng-gi-a-d",
-      "title": "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie? #shorts",
+      "title": "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng! #shorts",
       "genre": "scifi",
       "source": "script-bank-100",
       "episodeId": "E042",
@@ -565,6 +626,12 @@
           "views": 994,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -572,8 +639,8 @@
         "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
         "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng!"
       ],
-      "activeTitleIndex": 1,
-      "abStatus": "testing_b",
+      "activeTitleIndex": 2,
+      "abStatus": "testing_c",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
@@ -581,13 +648,20 @@
           "toTitle": "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie? #shorts",
           "reason": "Sau 142h chỉ đạt 993 view (< ngưỡng 1130) → chuyển sang tiêu đề B",
           "viewsAtChange": 993
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "fromTitle": "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie? #shorts",
+          "toTitle": "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng! #shorts",
+          "reason": "Bản B sau 40h vẫn yếu (994 view, +0%) → chuyển sang tiêu đề C",
+          "viewsAtChange": 994
         }
       ]
     },
     {
       "id": "auto-2026-12-23-1797751512719",
       "slug": "khi-c-ng-nh-c-ng-n-ng-ng-n-c-n-c-n-k-t-s-t-l-i-bay-l-l-ng-sh",
-      "title": "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời? #shorts",
+      "title": "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay! #shorts",
       "genre": "rule_bent",
       "source": "gemini-free",
       "storyPath": "stories/auto-2026-12-23-khi-c-ng-nh-c-ng-n-ng-ng-n-c-n-c.json",
@@ -636,6 +710,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -643,8 +723,8 @@
         "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời?",
         "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay!"
       ],
-      "activeTitleIndex": 1,
-      "abStatus": "testing_b",
+      "activeTitleIndex": 2,
+      "abStatus": "testing_c",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
@@ -652,13 +732,20 @@
           "toTitle": "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời? #shorts",
           "reason": "Sau 117h chỉ đạt 1049 view (< ngưỡng 1130) → chuyển sang tiêu đề B",
           "viewsAtChange": 1049
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "fromTitle": "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời? #shorts",
+          "toTitle": "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay! #shorts",
+          "reason": "Bản B sau 40h vẫn yếu (1049 view, +0%) → chuyển sang tiêu đề C",
+          "viewsAtChange": 1049
         }
       ]
     },
     {
       "id": "auto-2026-12-25-1798120301408",
       "slug": "v-mua-l-i-s-n-v-n-ng-b-ng-hai-tr-m-con-g-tr-ng-shorts",
-      "title": "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động? #shorts",
+      "title": "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà! #shorts",
       "genre": "history_weird",
       "source": "gemini-free",
       "storyPath": "stories/auto-2026-12-25-v-mua-l-i-s-n-v-n-ng-b-ng-hai-tr.json",
@@ -707,6 +794,12 @@
           "views": 1033,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "titleVariants": [
@@ -714,14 +807,21 @@
         "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động?",
         "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà!"
       ],
-      "activeTitleIndex": 1,
-      "abStatus": "testing_b",
+      "activeTitleIndex": 2,
+      "abStatus": "testing_c",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
           "fromTitle": "Vụ Mua Lại Sân Vận Động Bằng Hai Trăm Con Gà Trống #shorts",
           "toTitle": "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động? #shorts",
           "reason": "Sau 78h chỉ đạt 1033 view (< ngưỡng 1130) → chuyển sang tiêu đề B",
+          "viewsAtChange": 1033
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "fromTitle": "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động? #shorts",
+          "toTitle": "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà! #shorts",
+          "reason": "Bản B sau 40h vẫn yếu (1033 view, +0%) → chuyển sang tiêu đề C",
           "viewsAtChange": 1033
         }
       ]
@@ -776,6 +876,12 @@
         },
         {
           "at": "2026-12-29T21:10:35.235Z",
+          "views": 1136,
+          "likes": 12,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
           "views": 1136,
           "likes": 12,
           "comments": 1
@@ -836,6 +942,12 @@
           "views": 1287,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T02:39:22.634Z",
+          "views": 1289,
+          "likes": 11,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -874,7 +986,8 @@
       "commentPosted": false,
       "thumbBPath": "out/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts/s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts-thumb-b-1280x720.jpg",
       "statsHistory": [],
-      "createdAt": "2026-12-30T00:03:32.064Z"
+      "createdAt": "2026-12-30T00:03:32.064Z",
+      "privacyStatus": "private"
     }
   ]
 }

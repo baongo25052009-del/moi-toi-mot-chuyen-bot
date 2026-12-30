@@ -1,17 +1,29 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-29T21:10:35.235Z",
-  "lastRunSummary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)",
+  "updatedAt": "2026-12-30T02:39:22.634Z",
+  "lastRunSummary": "Đã kiểm tra 15 video (trung vị 1.177 lượt xem) · đổi thử 4 tiêu đề mới",
   "medianViews": 1177,
-  "videosChecked": 14,
+  "videosChecked": 15,
   "commentsPostedThisRun": 0,
-  "titlesSwappedThisRun": 0,
+  "titlesSwappedThisRun": 4,
   "trackedVideos": [
+    {
+      "videoId": "Dc6xIxsuc50",
+      "title": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại",
+      "privacyStatus": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "commentPosted": false,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2026-12-30T11:15:00+07:00"
+    },
     {
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1287,
+      "views": 1289,
       "likes": 11,
       "comments": 1,
       "commentPosted": true,
@@ -33,38 +45,38 @@
     },
     {
       "videoId": "SBrJugKQQU0",
-      "title": "Đem 200 Con Gà Trống Mua Đứt Cả Sân Vận Động?",
+      "title": "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà!",
       "privacyStatus": "public",
       "views": 1033,
       "likes": 5,
       "comments": 1,
       "commentPosted": true,
-      "abStatus": "testing_b",
-      "activeTitleLabel": "Bản B",
+      "abStatus": "testing_c",
+      "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-25T11:15:00+07:00"
     },
     {
       "videoId": "wYw_4IemDCg",
-      "title": "Chuyện Gì Xảy Ra Khi Két Sắt Bỗng Bay Lên Trời?",
+      "title": "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay!",
       "privacyStatus": "public",
       "views": 1049,
       "likes": 8,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "testing_b",
-      "activeTitleLabel": "Bản B",
+      "abStatus": "testing_c",
+      "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-23T20:30:00+07:00"
     },
     {
       "videoId": "lVRrP4YaTgk",
-      "title": "Sống Sót 60 Ngày Trên Sân Thượng Giữa Dịch Zombie?",
+      "title": "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng!",
       "privacyStatus": "public",
       "views": 994,
       "likes": 6,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "testing_b",
-      "activeTitleLabel": "Bản B",
+      "abStatus": "testing_c",
+      "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-22T19:00:00+07:00"
     },
     {
@@ -138,18 +150,6 @@
       "abStatus": "none",
       "activeTitleLabel": "Tiêu đề gốc",
       "scheduledAtVN": "2026-12-14T19:00:00+07:00"
-    },
-    {
-      "videoId": "dJbE_1K8Sac",
-      "title": "Đừng Nhập Mật Mã Phòng 44 Nếu Không Muốn Gặp Chuyện Này",
-      "privacyStatus": "public",
-      "views": 900,
-      "likes": 7,
-      "comments": 3,
-      "commentPosted": true,
-      "abStatus": "testing_b",
-      "activeTitleLabel": "Bản B",
-      "scheduledAtVN": "2026-12-10T19:00:00+07:00"
     }
   ],
   "entries": [
@@ -207,6 +207,30 @@
       "at": "2026-12-29T21:10:35.235Z",
       "action": "stats_checked",
       "summary": "Đã kiểm tra 14 video (trung vị 1.177 lượt xem)"
+    },
+    {
+      "at": "2026-12-30T02:39:22.634Z",
+      "videoId": "SBrJugKQQU0",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản C: \"Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà! #s\" (Bản B sau 40h vẫn yếu (1033 view, +0%) → chuyển sang tiêu đề C)"
+    },
+    {
+      "at": "2026-12-30T02:39:22.634Z",
+      "videoId": "wYw_4IemDCg",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản C: \"Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay! #sho\" (Bản B sau 40h vẫn yếu (1049 view, +0%) → chuyển sang tiêu đề C)"
+    },
+    {
+      "at": "2026-12-30T02:39:22.634Z",
+      "videoId": "lVRrP4YaTgk",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản C: \"Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng! #\" (Bản B sau 40h vẫn yếu (994 view, +0%) → chuyển sang tiêu đề C)"
+    },
+    {
+      "at": "2026-12-30T02:39:22.634Z",
+      "videoId": "dJbE_1K8Sac",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản C: \"Bên Trong Phòng 44 Đang Giấu Bí Mật Gì? #shorts\" (Bản B sau 40h vẫn yếu (900 view, +0%) → chuyển sang tiêu đề C)"
     }
   ]
 }
