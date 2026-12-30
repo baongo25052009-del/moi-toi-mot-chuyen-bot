@@ -145,9 +145,13 @@ export const sceneryOf = (location: LocationData, objects: Objects): Scenery => 
     const sign = signOf(p, m);
     if (sign) signs.push(sign);
     // a wide, flat box lying on the ground is a surface to stand on: a road, a path, a running track, a rug
+    // v60 CRITICAL: Never treat ceilings, roofs, or elevated shelves (y >= stage + 0.95m) as floorFor() slabs!
     if (p.box && p.box[1] <= 0.55 && Math.max(p.box[0], p.box[2]) >= 1.5 && Math.min(p.box[0], p.box[2]) >= 0.8 && p.opacity === undefined && !p.glow) {
+      const botPt = new THREE.Vector3(0, 0, 0).applyMatrix4(m);
       const topPt = new THREE.Vector3(0, p.box[1], 0).applyMatrix4(m);
-      slabs.push({ inv: m.clone().invert(), hx: p.box[0] / 2, hz: p.box[2] / 2, topY: topPt.y });
+      if (botPt.y <= location.stage[1] + 0.55 && topPt.y <= location.stage[1] + 0.95) {
+        slabs.push({ inv: m.clone().invert(), hx: p.box[0] / 2, hz: p.box[2] / 2, topY: topPt.y });
+      }
     }
     const e = extent(p);
     if (!e) return;

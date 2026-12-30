@@ -26,11 +26,23 @@ const OneFx: React.FC<{ name: FxName; age: number; fps: number; focus: Pt; head:
   switch (name) {
     case "sparkle":
       return svg(
-        Array.from({ length: 14 }).map((_, i) => {
-          const a = R(i) * Math.PI * 2, d = (165 + R(i + 50) * 230) * sz;
-          const ph = (t * 2.2 + R(i + 9)) % 1;
-          const s = Math.sin(ph * Math.PI) * (0.48 + R(i + 3) * 0.78) * sz;
-          return <Sparkle key={i} x={focus.x + Math.cos(a) * d} y={focus.y + Math.sin(a) * d * 0.8} s={s} />;
+        Array.from({ length: 8 }).map((_, i) => {
+          const a = R(i) * Math.PI * 2;
+          const d = (310 + R(i + 50) * 230) * sz;
+          let px = focus.x + Math.cos(a) * d;
+          let py = focus.y + Math.sin(a) * d * 0.85;
+          // v60: Never stamp white sparkle stars over character eyes, eyebrows, or hair!
+          const hdx = px - head.x, hdy = py - head.y;
+          const hDist = Math.hypot(hdx, hdy);
+          const minHeadClear = 275 * sz;
+          if (hDist < minHeadClear) {
+            const pushA = hDist > 1 ? Math.atan2(hdy, hdx) : a;
+            px = head.x + Math.cos(pushA) * (minHeadClear + 36);
+            py = head.y + Math.sin(pushA) * (minHeadClear + 36);
+          }
+          const ph = (t * 2.0 + R(i + 9)) % 1;
+          const s = Math.sin(ph * Math.PI) * (0.28 + R(i + 3) * 0.34) * sz;
+          return <Sparkle key={i} x={px} y={py} s={s} c="#fff6c4" />;
         }),
         "screen",
       );

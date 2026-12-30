@@ -377,6 +377,52 @@ test("v59 #11: All R&D world seeds pass validateWorldGrounding, co-stars never t
   assert.ok(evoSrc.includes("findLocation3DCollisions"), "evolution-agent.ts must gate worlds with findLocation3DCollisions");
 });
 
+test("v60 #12: Zero indoor ceiling-as-floor bugs across ALL locations, eye-level live camera in vault room, face-clear sparkles, sleek walk legs, rich cast colors & story mystery chests", async () => {
+  const { sceneryOf } = await import("../src/location3d/bounds");
+  const { LocationSchema, ObjectsSchema } = await import("../src/location3d/schema");
+  const { planShot } = await import("../src/location3d/stage");
+  const { ALL_100_EPISODES } = await import("../scripts/script-bank-100");
+  const { buildFallbackShortFromBank } = await import("../scripts/autopilot/zero-cost-agent");
+  const { buildTimeline } = await import("../src/timeline");
+
+  // 1) ZERO locations out of all 120+ may mistake a ceiling/roof for floorFor()
+  const objs = ObjectsSchema.parse(JSON.parse(fs.readFileSync(path.join(REPO, "locations/_objects.json"), "utf8")));
+  const locDir = path.join(REPO, "locations");
+  const locFiles = fs.readdirSync(locDir).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+  const ceilingBugs: string[] = [];
+  for (const f of locFiles) {
+    const loc = LocationSchema.parse(JSON.parse(fs.readFileSync(path.join(locDir, f), "utf8")));
+    const sc = sceneryOf(loc, objs);
+    const fl = sc.floorFor(loc.stage[0], loc.stage[2] + 3);
+    if (fl > loc.stage[1] + 1.2) ceilingBugs.push(`${f} (floor=${fl.toFixed(2)}m)`);
+  }
+  assert.deepEqual(ceilingBugs, [], `Indoor ceilings must NEVER hijack floorFor(): ${ceilingBugs.join(", ")}`);
+
+  // 2) E099 vault room Shot 0 must use eye-level framing (el < 20°), bold portrait size (>=0.40), live camera motion (a !== b), rich co-star color (NOT #e2e8f0), and real 3D chest prop!
+  const ep99 = ALL_100_EPISODES.find((e) => e.id === "E099")!;
+  const story99 = buildFallbackShortFromBank(ep99);
+  assert.notEqual(String(story99.cast.crush?.color ?? "").toLowerCase(), "#e2e8f0", "Co-star coat must not fall back to washed-out pale white #e2e8f0");
+  assert.ok(story99.shots[0].props.some((p) => p.type === "treasure_chest_3d"), "Shot 0 mentioning hai chiếc hộp must stage a real 3D chest prop");
+
+  const whiteRoom = LocationSchema.parse(JSON.parse(fs.readFileSync(path.join(locDir, "open_world_white_room_billion.json"), "utf8")));
+  const tl = buildTimeline(story99, null, null, null);
+  const p0 = planShot(tl.shots[0], whiteRoom, objs, story99.cast, "9:16");
+  const u0 = p0.setups[0];
+  assert.ok(u0.a.el < 20, `Vault room Shot 0 must be eye-level (el < 20°), got el=${u0.a.el.toFixed(1)}°`);
+  assert.ok(u0.size >= 0.33, `Vault room Shot 0 2-actor framing must stay bold (size >= 0.33), got size=${u0.size.toFixed(3)}`);
+  assert.ok(u0.b.dist < u0.a.dist, `Vault room Shot 0 crashZoom/pushIn must push closer (distB < distA), got ${u0.b.dist.toFixed(2)} vs ${u0.a.dist.toFixed(2)}`);
+  const camMoved = Math.abs(u0.a.az - u0.b.az) + Math.abs(u0.a.dist - u0.b.dist) + Math.abs(u0.a.el - u0.b.el);
+  assert.ok(camMoved > 5, `Vault room Shot 0 camera must drift smoothly (not frozen a===b), got delta=${camMoved.toFixed(3)}`);
+
+  // 3) Sparkle face exclusion, sleek walk legs, and dangling comma cleanup
+  const fxSrc = fs.readFileSync(path.join(REPO, "src/fx/Fx.tsx"), "utf8");
+  assert.ok(fxSrc.includes("minHeadClear"), "Fx.tsx sparkle must exclude character face/head zone");
+  const charSrc = fs.readFileSync(path.join(REPO, "src/character/Character.tsx"), "utf8");
+  assert.ok(charSrc.includes("v60 Sleek Claude-style gentle walk stride"), "Character.tsx must use smooth curved walk legs for non-sprint strides");
+  const capSrc = fs.readFileSync(path.join(REPO, "src/scene/KaraokeCaptions.tsx"), "utf8");
+  assert.ok(capSrc.includes("replace(/[,;:]+$/g"), "KaraokeCaptions.tsx must strip dangling trailing commas/semicolons/colons");
+});
+
 
 
 

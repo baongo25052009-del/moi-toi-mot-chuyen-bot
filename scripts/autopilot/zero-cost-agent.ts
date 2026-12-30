@@ -2901,10 +2901,10 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
         const prev = actors[order[p - 1]];
         const curA = actors[order[p]];
         const dz = Math.abs((curA.z ?? 0.54) - (prev.z ?? 0.54));
-        if (dz < 0.08 && curA.x - prev.x < 0.28) {
+        if (dz < 0.08 && curA.x - prev.x < 0.22) {
           const mid = Math.max(0.38, Math.min(0.62, (prev.x + curA.x) / 2));
-          prev.x = Number(Math.max(0.24, mid - 0.16).toFixed(2));
-          curA.x = Number(Math.min(0.76, mid + 0.16).toFixed(2));
+          prev.x = Number(Math.max(0.26, mid - 0.12).toFixed(2));
+          curA.x = Number(Math.min(0.74, mid + 0.12).toFixed(2));
         }
         if (typeof prev.moveTo === "number" && typeof curA.moveTo === "number" && Math.abs(curA.moveTo - prev.moveTo) < 0.26 && dz < 0.08) {
           delete curA.moveTo;
@@ -2923,6 +2923,28 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
 
   // Never keep a generic "Crush" name in non-romance horror/scifi/whatif casts; preserve yellow coat when narration says "áo vàng"!
   const mentionsYellowCoat = cleanShots.some((s) => /áo\s+vàng/i.test(s.say ?? ""));
+  const otherCoatColors = Object.entries(raw.cast)
+    .filter(([id]) => id !== "crush")
+    .map(([, c]) => String(c.color ?? "").toLowerCase());
+  const pickRichCoStarColor = () => {
+    const candidates = ["#2e7f85", "#7d4ca8", "#3f7a52", "#b26e2d", "#2d5ea8", "#b84a42"];
+    const parse = (h: string) => {
+      const m = /^#([0-9a-f]{6})$/i.exec(h);
+      if (!m) return null;
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    for (const cand of candidates) {
+      const rc = parse(cand);
+      if (!rc) continue;
+      const clashes = otherCoatColors.some((oc) => {
+        const ro = parse(oc);
+        return ro ? Math.hypot(rc[0] - ro[0], rc[1] - ro[1], rc[2] - ro[2]) < 105 : false;
+      });
+      if (!clashes) return cand;
+    }
+    return "#2e7f85";
+  };
   const cleanCast = Object.fromEntries(
     Object.entries(raw.cast).map(([id, char]) => [
       id,
@@ -2930,7 +2952,7 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
         ? {
             ...char,
             name: "Linh",
-            color: char.color === "#f5c230" ? (mentionsYellowCoat ? "#e5a928" : "#e2e8f0") : char.color,
+            color: char.color === "#f5c230" ? (mentionsYellowCoat ? "#e5a928" : pickRichCoStarColor()) : char.color,
           }
         : char,
     ]),
@@ -3573,11 +3595,12 @@ function inferPropForShotText(say: string): { type: string; scale: number; handh
   if (/(trà sữa|ly trà|tách trà|cà phê|cốc nước|uống một ngụm)/i.test(s)) return { type: "cup", scale: 0.9, handheld: true };
   if (/(chìa khóa|ổ khóa|mở khóa|vặn khóa)/i.test(s)) return { type: "key", scale: 0.72, handheld: true };
   if (/(tài khoản|số dư|ngân hàng|chuyển khoản|điện thoại|tin nhắn|nhắn tin)/i.test(s)) return { type: "phone", scale: 0.85, handheld: true };
+  if (/(hộp vàng|chiếc hộp|hai chiếc hộp|hộp xanh|hộp đỏ|hộp gỗ|rương)/i.test(s)) return { type: "treasure_chest_3d", scale: 0.68 };
   if (/(thỏi vàng|tập tiền|cọc tiền|tiền mặt|vali tiền|xấp tiền|đồng bạc)/i.test(s)) return { type: "money_pile_3d", scale: 0.85 };
   if (/(két sắt|mở két|cửa két)/i.test(s)) return { type: "safe_vault_3d", scale: 0.82 };
   if (/(kính lúp|soi kỹ|soi kĩ|phóng to)/i.test(s)) return { type: "magnifier", scale: 0.65, handheld: true };
   if (/(cúp|giải đấu|chiến thắng|danh hiệu)/i.test(s)) return { type: "trophy", scale: 0.92, handheld: true };
-  if (/(hộp gỗ|chiếc hộp|rương|vali|cặp táp)/i.test(s)) return { type: "briefcase_3d", scale: 0.85 };
+  if (/(vali|cặp táp)/i.test(s)) return { type: "briefcase_3d", scale: 0.85 };
   if (/(công thức|cuốn sách|cuốn sổ|sổ ảnh|nhật ký|tờ giấy|hợp đồng|bản đồ)/i.test(s)) return { type: "book", scale: 0.88, handheld: true };
   if (/(máy tính|laptop|siêu máy|hệ thống|quét ai)/i.test(s)) return { type: "table", scale: 0.88 };
   if (/(cánh cửa|bật mở|đóng sầm)/i.test(s)) return { type: "door", scale: 0.92 };
@@ -3617,7 +3640,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
       const fixedActors = s.actors.map((a, aIdx) => {
         const next = {
           ...a,
-          x: s.actors.length >= 2 ? (aIdx === 0 ? 0.31 : 0.69) : 0.50,
+          x: s.actors.length >= 2 ? (aIdx === 0 ? 0.39 : 0.61) : 0.50,
           pose: a.pose === "blushShy" ? ("cheer" as const) : a.pose,
           expression:
             a.expression === "love" || a.expression === "blush" || a.expression === "starstruck"
@@ -3715,14 +3738,15 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
         ? (globalIdx % 2 === 0 ? "golden_anime" : "cinematic")
         : s.grade;
 
-      // v56.1 Auto-stage story-matched prop cleanly: handheld items go in actor.holding, stage props stay grounded!
+      // v56.1/v60 Auto-stage story-matched prop cleanly: handheld items go in actor.holding, stage 3D props stay grounded right between actors!
       const shotProps = [...(s.props ?? [])];
-      if (shotProps.length === 0 && !fixedActors.some((a) => Boolean(a.holding))) {
+      if (shotProps.length === 0) {
         const inferred = inferPropForShotText(partSay);
         if (inferred) {
           const lead = fixedActors[0];
           if (
             inferred.handheld &&
+            !fixedActors.some((a) => Boolean(a.holding)) &&
             lead &&
             !lead.holding &&
             VALID_PROPS_2D.has(inferred.type) &&
@@ -3736,7 +3760,7 @@ export function buildFallbackShortFromBank(ep: ScriptEpisode): Story {
               id: `story_prop_${globalIdx}`,
               type: inferred.type,
               x: 0.50,
-              z: 0.42,
+              z: 0.34,
               scale: inferred.scale,
               rotate: 0,
               glow: false,

@@ -523,7 +523,10 @@ export const KaraokeCaptions: React.FC<{
         }}
       >
         {activePhrases.map((tk, idx) => {
-          const displayText = tk.text.replace(/['"‘’“”«»]/g, "").trim();
+          const displayText = tk.text
+            .replace(/['"‘’“”«»]/g, "")
+            .replace(/[,;:]+$/g, "")
+            .trim();
           if (!displayText) return null;
           const isSpoken = t >= tk.start - 0.02 && t <= tk.end + 0.08;
           const cleanPhrase = displayText.replace(/^[^0-9A-Za-zÀ-ỹ]+|[^0-9A-Za-zÀ-ỹ!]+$/g, "").toLowerCase();

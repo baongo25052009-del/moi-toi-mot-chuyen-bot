@@ -589,12 +589,24 @@ export const Character: React.FC<CharacterProps> = (p) => {
       return pack([kx, ky], f);
     }
     if (walking > 0.1) {
-      const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, 1);
-      if (liftNorm > 0.05) {
-        knee[0] += liftNorm * (isSprint ? 24 : 7);
-        knee[1] -= liftNorm * (isSprint ? 18 : 4);
+      if (isSprint) {
+        const knee = solveJoint2Bone(hip, baseFoot, thighLen, shinLen, 1);
+        if (liftNorm > 0.05) {
+          knee[0] += liftNorm * 22;
+          knee[1] -= liftNorm * 16;
+        }
+        return pack(knee, baseFoot);
       }
-      return pack(knee, baseFoot);
+      // v60 Sleek Claude-style gentle walk stride: smooth subtle forward knee arc (max 10px), ZERO broken jagged '>' spider knees!
+      const midX = (hip[0] + baseFoot[0]) * 0.5 + liftNorm * 10 + side * 2;
+      const midY = (hip[1] + baseFoot[1]) * 0.5 - liftNorm * 4;
+      const a = trimAnkle([midX, midY], baseFoot);
+      return {
+        path: `M ${hip[0].toFixed(1)} ${hip[1].toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${a[0].toFixed(1)} ${a[1].toFixed(1)}`,
+        foot: baseFoot,
+        knee: [midX, midY],
+        ankle: a,
+      };
     }
     if (!bentKneePose) {
       // v57 Sleek straight/gently-relaxed standing stick legs (Claude & v55 style — ZERO broken sideways-jutting knees!)

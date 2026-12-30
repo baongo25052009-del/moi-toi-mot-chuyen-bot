@@ -1070,31 +1070,36 @@ export const planShot = (shot: ResolvedShot, location: LocationData, objects: Ob
     };
     /** Smaller flaws of a picture of beans: one of the group left outside, a post standing across a bean, a post growing out of a head. */
     const flaws = (c: Comp): number => {
-      const project = proj(viewOf(c, from));
-      let n = 0;
-      const heads: { box: Box; depth: number; id: string }[] = [], bodies: { box: Box; depth: number }[] = [];
-      for (const a of shot.actors) {
-        const q = project(worldOf(axes, actorXAt(shot, a, from), actorZAt(shot, a, from))), kk = q.s * a.scale;
-        const head: Box = [q.x - 74 * kk, q.y - UNITS * 1.08 * kk, q.x + 74 * kk, q.y - UNITS * 0.62 * kk];
-        const inside = q.depth > 0.3 && head[0] >= 12 && head[2] <= FW - 12 && head[1] >= 12 && head[3] <= FH - 12;
-        if (!inside && group) n += 0.6;
-        if (inside) heads.push({ box: head, depth: q.depth, id: a.id });
-        if (q.depth > 0.3) bodies.push({ box: [q.x - 84 * kk, q.y - UNITS * 1.08 * kk, q.x + 84 * kk, q.y], depth: q.depth });
+      const checkFrames = from === mid ? [from] : [from, mid];
+      let worst = 0;
+      for (const cf of checkFrames) {
+        const project = proj(viewOf(c, cf));
+        let n = 0;
+        const heads: { box: Box; depth: number; id: string }[] = [], bodies: { box: Box; depth: number; id: string }[] = [];
+        for (const a of shot.actors) {
+          const q = project(worldOf(axes, actorXAt(shot, a, cf), actorZAt(shot, a, cf))), kk = q.s * a.scale;
+          const head: Box = [q.x - 74 * kk, q.y - UNITS * 1.08 * kk, q.x + 74 * kk, q.y - UNITS * 0.62 * kk];
+          const inside = q.depth > 0.3 && head[0] >= 12 && head[2] <= FW - 12 && head[1] >= 12 && head[3] <= FH - 12;
+          if (!inside && group) n += 0.6;
+          if (inside) heads.push({ box: head, depth: q.depth, id: a.id });
+          if (q.depth > 0.3) bodies.push({ box: [q.x - 84 * kk, q.y - UNITS * 1.08 * kk, q.x + 84 * kk, q.y], depth: q.depth, id: a.id });
+        }
+        for (const post of nearPosts) {
+          const a = project(post.foot), b = project(post.top);
+          if (a.depth < 0.2 || b.depth < 0.2) continue;
+          const pad = Math.max(8, post.r * METRE * a.s) + 10, strip: Box = [Math.min(a.x, b.x) - pad, Math.min(a.y, b.y), Math.max(a.x, b.x) + pad, Math.max(a.y, b.y)];
+          if (bodies.some((o) => a.depth < o.depth - 0.2 && touches(strip, o.box))) n += 1;          // across a bean
+          else if (heads.some((o) => a.depth > o.depth && touches(strip, o.box))) n += 0.35;          // out of a head
+        }
+        // v60: Never allow an extreme side angle (e.g. az=-58) to bury a co-star's face behind the foreground character!
+        for (const h of heads) for (const o of bodies) {
+          if (o.id === h.id || o.depth >= h.depth - 0.02) continue;
+          const w = Math.min(h.box[2], o.box[2]) - Math.max(h.box[0], o.box[0]), t = Math.min(h.box[3], o.box[3]) - Math.max(h.box[1], o.box[1]);
+          if (w > 0 && t > 0 && w * t > 0.22 * (h.box[2] - h.box[0]) * (h.box[3] - h.box[1])) n += h.id === aimedId ? 8 : 6;
+        }
+        worst = Math.max(worst, n);
       }
-      for (const post of nearPosts) {
-        const a = project(post.foot), b = project(post.top);
-        if (a.depth < 0.2 || b.depth < 0.2) continue;
-        const pad = Math.max(8, post.r * METRE * a.s) + 10, strip: Box = [Math.min(a.x, b.x) - pad, Math.min(a.y, b.y), Math.max(a.x, b.x) + pad, Math.max(a.y, b.y)];
-        if (bodies.some((o) => a.depth < o.depth - 0.2 && touches(strip, o.box))) n += 1;          // across a bean
-        else if (heads.some((o) => a.depth > o.depth && touches(strip, o.box))) n += 0.35;          // out of a head
-      }
-      // a face hidden behind another bean: from this side the two stand in line. When it is the face the camera came for, the picture is pointless
-      for (const h of heads) for (const o of bodies) {
-        if (o.depth >= h.depth - 0.02) continue;
-        const w = Math.min(h.box[2], o.box[2]) - Math.max(h.box[0], o.box[0]), t = Math.min(h.box[3], o.box[3]) - Math.max(h.box[1], o.box[1]);
-        if (w > 0 && t > 0 && w * t > 0.3 * (h.box[2] - h.box[0]) * (h.box[3] - h.box[1])) n += h.id === aimedId ? 6 : 0.6;
-      }
-      return n;
+      return worst;
     };
     // ---- how far apart the cast's heads sit on screen (E22 v4 handover): two actors handing something over must meet at the same
     //      height, but a steep side camera puts one head ~130px above the other and their hands can never meet within the 18px the
