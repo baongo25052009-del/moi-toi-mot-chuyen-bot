@@ -423,6 +423,77 @@ test("v60 #12: Zero indoor ceiling-as-floor bugs across ALL locations, eye-level
   assert.ok(capSrc.includes("replace(/[,;:]+$/g"), "KaraokeCaptions.tsx must strip dangling trailing commas/semicolons/colons");
 });
 
+test("v61 #13: Zero GLTF-only scatter crashes across ALL locations, Scattered guards empty mergeGeometries, pre-render duration floor active, and single-location royal stories auto-gain >=2 locations & <=55% empty props", async () => {
+  const { StorySchema } = await import("../src/schema");
+  const { sanitizeStoryForCleanShort } = await import("../scripts/autopilot/zero-cost-agent");
+
+  // 1) ZERO locations may scatter a missing object or a GLTF-only object with 0 primitive geometries (prevents mergeGeometries([]) crash!)
+  const objs = JSON.parse(fs.readFileSync(path.join(REPO, "locations/_objects.json"), "utf8")) as Record<
+    string,
+    { parts?: Array<Record<string, unknown>> }
+  >;
+  const locDir = path.join(REPO, "locations");
+  const badScatter: string[] = [];
+  for (const f of fs.readdirSync(locDir).filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+    const loc = JSON.parse(fs.readFileSync(path.join(locDir, f), "utf8")) as { scatter?: Array<{ use: string }> };
+    for (const s of loc.scatter ?? []) {
+      const def = objs[s.use];
+      if (!def) {
+        badScatter.push(`${f}:${s.use}(MISSING)`);
+        continue;
+      }
+      const hasPrimitive = (def.parts ?? []).some(
+        (p) => !p.gltf && !p.use && (p.box || p.cyl || p.cone || p.ball !== undefined || p.rock !== undefined || p.blob !== undefined || p.roof || p.wall || p.profile || p.leaf),
+      );
+      if (!hasPrimitive) badScatter.push(`${f}:${s.use}(GLTF_ONLY_NO_PRIMITIVE)`);
+    }
+  }
+  assert.deepEqual(badScatter, [], `Scatter entries must only reference primitive-geometry objects: ${badScatter.join(", ")}`);
+
+  // 2) Location3D.tsx Scattered must safely bail out on drawn.length === 0 / !merged
+  const loc3dSrc = fs.readFileSync(path.join(REPO, "src/location3d/Location3D.tsx"), "utf8");
+  assert.ok(loc3dSrc.includes("if (drawn.length === 0) return null"), "Location3D.tsx Scattered must guard drawn.length === 0 before mergeGeometries");
+
+  // 3) chunk-render.ts must enforce pre-render Shorts duration floor guard before frame 0
+  const chunkSrc = fs.readFileSync(path.join(REPO, "scripts/autopilot/chunk-render.ts"), "utf8");
+  assert.ok(chunkSrc.includes("v61 Pre-Render Shorts Duration Guard"), "chunk-render.ts must pad slightly short (<45.6s) Shorts before chunk 1");
+
+  // 4) sanitizeStoryForCleanShort must automatically diversify a 13-shot single-location palace132 story into >=2 locations & <=55% empty-prop shots
+  const singleLocStory = StorySchema.parse({
+    title: "Bức Thư Hoàng Gia Khiến Cả Vương Quốc Mất Ngủ",
+    cast: {
+      vua: { name: "Nhà Vua", color: "#b84a42", outfit: "royalRobe", hair: "parted" },
+      quan: { name: "Tể Tướng", color: "#2e7f85", outfit: "suit", hair: "short" },
+    },
+    shots: Array.from({ length: 12 }, (_, i) => ({
+      say: i === 0
+        ? "Một bức thư hoàng gia bí mật khiến cả vương quốc mất ngủ suốt nhiều đêm liền."
+        : `Nhà vua và tể tướng tiếp tục tranh luận căng thẳng ở cảnh thứ ${i + 1} trong đại sảnh.`,
+      location: "palace132",
+      actors: [
+        { id: "vua", x: 0.38, z: 0.56, pose: "talk", facing: "right" },
+        { id: "quan", x: 0.62, z: 0.56, pose: "think", facing: "left" },
+      ],
+      camera: "pushIn",
+    })),
+  });
+  const cleaned = sanitizeStoryForCleanShort(singleLocStory);
+  const uniqLocs = new Set(cleaned.shots.map((s) => s.location));
+  assert.ok(uniqLocs.size >= 2, `Single-location palace132 story must be diversified to >=2 locations, got: ${[...uniqLocs].join(", ")}`);
+  const emptyPropCount = cleaned.shots.filter(
+    (s) =>
+      s.props.length === 0 &&
+      !s.actors.some((a) => Boolean(a.holding)) &&
+      !s.insert &&
+      !s.crowd &&
+      !(/^(?:open_world_|lang_que_|vuon_ao_sen_|auto_)/.test(s.location ?? "") && s.actors.length >= 2),
+  ).length;
+  assert.ok(
+    emptyPropCount / cleaned.shots.length <= 0.55,
+    `Empty-prop ratio must stay <= 55%, got ${emptyPropCount}/${cleaned.shots.length}`,
+  );
+});
+
 
 
 

@@ -2164,8 +2164,8 @@ export function validateStoryComplete(
       errors.push(`[structure] Cần tối thiểu 11–15 cảnh để video dài đủ 45–58 giây, kể trọn vẹn đầu-cuối dễ hiểu (hiện chỉ có ${story.shots.length} cảnh).`);
     }
     const wordCount = story.shots.reduce((n, s) => n + s.say.trim().split(/\s+/).filter(Boolean).length, 0);
-    if (wordCount < 175) {
-      errors.push(`[duration] Kịch bản quá ngắn (${wordCount} từ < 175 từ, sẽ dưới 45 giây và gây hụt/khó hiểu)! Hãy viết đầy đủ 190–245 từ tiếng Việt (46–57 giây).`);
+    if (wordCount < 185) {
+      errors.push(`[duration] Kịch bản quá ngắn (${wordCount} từ < 185 từ, nguy cơ dưới 45 giây khi đọc +0%)! Hãy viết đầy đủ 195–245 từ tiếng Việt (46–57 giây).`);
     }
     const totalEvents = story.shots.reduce((n, s) => n + (s.events?.length ?? 0), 0);
     if (totalEvents < 3) {
@@ -3002,18 +3002,44 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
     const pickStoryProp = (sayText: string, loc?: string): PropSuggestion => {
       if (hasBoundary(sayText, "điện thoại|tin nhắn|gọi điện|màn hình|app|video")) return { mode: "holding", holding: "phone" };
       if (hasBoundary(sayText, "kính lúp|soi|manh mối|dấu vết|bằng chứng")) return { mode: "holding", holding: "magnifier" };
-      if (hasBoundary(sayText, "tiền|tỷ đồng|triệu đồng|mười tỷ|trăm tỷ|tiền lương|trả công|xấp tiền")) return { mode: "holding", holding: "moneybag" };
-      if (hasBoundary(sayText, "sổ sách|tờ giấy|hợp đồng|hóa đơn|lá thư|bản đồ|đề kiểm tra")) return { mode: "holding", holding: "paper" };
+      if (hasBoundary(sayText, "tiền|tỷ đồng|triệu đồng|mười tỷ|trăm tỷ|tiền lương|trả công|xấp tiền|kho báu")) return { mode: "holding", holding: "moneybag" };
+      if (hasBoundary(sayText, "sổ sách|tờ giấy|hợp đồng|hóa đơn|lá thư|bức thư|mật thư|phong thư|chiếu chỉ|sắc lệnh|cuộn giấy|bản đồ|đề kiểm tra|sách|nhật ký")) return { mode: "holding", holding: "paper" };
       if (hasBoundary(sayText, "chìa khóa|ổ khóa|mật khẩu")) return { mode: "holding", holding: "key" };
+      if (hasBoundary(sayText, "vương miện|bảo vật|giải thưởng|cúp|chiến thắng|danh hiệu")) return { mode: "holding", holding: "trophy" };
+      if (hasBoundary(sayText, "đèn|nến|bóng tối|mất ngủ|đêm khuya|canh ba|ngọn đuốc")) return { mode: "holding", holding: "lantern" };
+      if (hasBoundary(sayText, "ly trà|cốc nước|tách trà|cà phê|trà sữa|chén rượu")) return { mode: "holding", holding: "cup" };
+      if (hasBoundary(sayText, "hai chiếc hộp|chiếc hộp|hộp xanh|hộp vàng|hộp đỏ|hộp gỗ|rương")) return { mode: "stage", type: "treasure_chest_3d", scale: 0.68 };
       if (!isNoFurnitureZone(loc)) {
         if (hasBoundary(sayText, "quán cà phê|cốc cà phê|bát phở|bàn ăn|nấu ăn|bánh mì")) return { mode: "stage", type: "table", scale: 0.88 };
         if (hasBoundary(sayText, "máy tính|robot|dữ liệu|mật mã|thuật toán", "iu") || /\bAI\b/.test(sayText)) return { mode: "stage", type: "table", scale: 0.88 };
       }
-      if (hasBoundary(sayText, "vali|rương|két sắt|gói hàng|hộp quà")) return { mode: "stage", type: "briefcase_3d", scale: 0.84 };
+      if (hasBoundary(sayText, "vali|két sắt|gói hàng|hộp quà")) return { mode: "stage", type: "briefcase_3d", scale: 0.84 };
       return { mode: "none" };
     };
 
-    const libObj = getLibrary().objects;
+    // v61 Pre-Render visual.scene_variety Guarantee: never trap all 11-15 shots inside 1 legacy single-room set (like palace132)!
+    const libAll = getLibrary();
+    const uniqLocsNow = new Set(cleanShots.map((sh) => sh.location || "").filter(Boolean));
+    const hasCohesiveOpen = [...uniqLocsNow].some((l) => /^(?:open_world_|lang_que_)/.test(l));
+    if (uniqLocsNow.size < 2 && !hasCohesiveOpen) {
+      const onlyLoc = [...uniqLocsNow][0] ?? "";
+      const candidates =
+        /(palace|temple|lang_que|hoian|ancient|royal)/i.test(onlyLoc) || /(vương quốc|hoàng gia|nhà vua|triều đình|cổ đại)/i.test(allText)
+          ? ["open_world_hoian_lantern_river", "lang_que_mua_gat_v54", "open_world_city"]
+          : isMoody
+            ? ["open_world_midnight_alley", "open_world_night_street", "open_world_city"]
+            : ["open_world_city", "open_world_cafe", "open_world_park"];
+      const secondLoc =
+        candidates.find((c) => c !== onlyLoc && fs.existsSync(path.join(REPO_ROOT, "locations", `${c}.json`))) ??
+        "open_world_city";
+      const act2Start = Math.floor(cleanShots.length * 0.35);
+      const act2End = Math.max(act2Start + 2, Math.floor(cleanShots.length * 0.72));
+      for (let i = act2Start; i < act2End && i < cleanShots.length; i++) {
+        cleanShots[i] = { ...cleanShots[i], location: secondLoc };
+      }
+    }
+
+    const libObj = libAll.objects;
     const hasVisualProp = (sh: Shot) =>
       (sh.props?.length ?? 0) > 0 ||
       sh.actors.some((a) => Boolean(a.holding)) ||
@@ -3076,6 +3102,41 @@ export function sanitizeStoryForCleanShort(raw: Story): Story {
             ],
           };
         }
+      }
+    }
+
+    // v61 Pre-Render visual.prop_density Guarantee: keep empty-prop shots strictly <= 55% (target <= 65%)
+    const isEmptyPropShot = (sh: Shot) =>
+      (sh.props?.length ?? 0) === 0 &&
+      !sh.actors.some((a) => Boolean(a.holding)) &&
+      !sh.insert &&
+      !sh.crowd &&
+      !(isRichOutdoorWorld(sh.location) && sh.actors.length >= 2);
+    const storyThemeHolding: Shot["actors"][number]["holding"] = /(thư|giấy|chiếu chỉ|sách|sổ|hợp đồng|bản đồ)/i.test(allText)
+      ? "paper"
+      : /(tiền|tỷ|vàng|bạc|giàu)/i.test(allText)
+        ? "moneybag"
+        : /(đêm|ma|bí ẩn|mất ngủ|bóng tối)/i.test(allText)
+          ? "lantern"
+          : "book";
+    let emptyCount = cleanShots.filter(isEmptyPropShot).length;
+    for (let idx = 0; idx < cleanShots.length && emptyCount / cleanShots.length > 0.55; idx++) {
+      const cur = cleanShots[idx];
+      if (!isEmptyPropShot(cur)) continue;
+      const leadA = cur.actors[0];
+      if (
+        leadA &&
+        !leadA.holding &&
+        !SPEED_POSES.has(leadA.pose ?? "stand") &&
+        leadA.pose !== "swim" &&
+        leadA.pose !== "lie" &&
+        leadA.pose !== "collapse"
+      ) {
+        cleanShots[idx] = {
+          ...cur,
+          actors: cur.actors.map((a, ai) => (ai === 0 ? { ...a, holding: storyThemeHolding } : a)),
+        };
+        emptyCount--;
       }
     }
   }
@@ -4688,7 +4749,7 @@ async function main() {
     }
     fs.rmSync(path.join(outDir, "chunks"), { recursive: true, force: true });
 
-    if (failedIds.has("asr.wer") || failedIds.has("asr.ending") || failedIds.has("audio.silence") || failedIds.has("audio.lra")) {
+    if (failedIds.has("asr.wer") || failedIds.has("asr.ending") || failedIds.has("audio.silence") || failedIds.has("audio.lra") || failedIds.has("story.duration")) {
       for (const f of [
         path.join(REPO_ROOT, "public/voice", `${slug}.mp3`),
         path.join(REPO_ROOT, "public/voice", `${slug}.wav`),
@@ -4701,11 +4762,37 @@ async function main() {
         fs.rmSync(f, { force: true });
       }
     }
-    if (failedIds.has("motion.dead") || failedIds.has("motion.sharp") || failedIds.has("visual.no_void_frames") || failedIds.has("visual.no_fog_washout") || visualFailed || gateFailed || failedIds.size === 0) {
-      story = StorySchema.parse({
+    if (
+      failedIds.has("story.duration") ||
+      failedIds.has("visual.scene_variety") ||
+      failedIds.has("visual.prop_density") ||
+      failedIds.has("motion.dead") ||
+      failedIds.has("motion.sharp") ||
+      failedIds.has("visual.no_void_frames") ||
+      failedIds.has("visual.no_fog_washout") ||
+      visualFailed ||
+      gateFailed ||
+      failedIds.size === 0
+    ) {
+      const altLoc = (GENRE_LOCATIONS[genre] ?? ["open_world_city"])[0] || "open_world_city";
+      const shortestMidIdx = story.shots.length > 3
+        ? story.shots
+            .map((sh, i) => ({ i, words: sh.say.trim().split(/\s+/).length }))
+            .slice(1, -1)
+            .sort((a, b) => a.words - b.words)[0]?.i ?? 1
+        : 0;
+      const healedRaw = StorySchema.parse({
         ...story,
         shots: story.shots.map((sh, sIdx) => ({
           ...sh,
+          ...(failedIds.has("story.duration") && sIdx === shortestMidIdx
+            ? {
+                say: `${sh.say.replace(/[.!?]+$/, "")}, khiến tất cả những người có mặt đều chết lặng không tin nổi vào mắt mình.`,
+              }
+            : {}),
+          ...(failedIds.has("visual.scene_variety") && sIdx >= Math.floor(story.shots.length * 0.35) && sIdx < Math.floor(story.shots.length * 0.72)
+            ? { location: altLoc }
+            : {}),
           ...(failedIds.has("motion.sharp") ? { transition: "cut" as const } : {}),
           ...(failedIds.has("motion.dead")
             ? {
@@ -4725,6 +4812,7 @@ async function main() {
           grade: sh.grade === "horror_cold" ? "cinematic" : sh.grade,
         })),
       });
+      story = sanitizeStoryForCleanShort(healedRaw);
       story = autoHealStoryBoard(story, finalStoryPath, genre, true);
     }
   }

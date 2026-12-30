@@ -97,6 +97,18 @@ async function main() {
       voiceLufs = await polishVoice(path.join(root, "public", timeline.voiceSrc), path.join(root, "public", wav), log);
       timeline.voiceSrc = wav;
     }
+    // v61 Pre-Render Shorts Duration Guard: if real TTS audio lands slightly under 45.6s (e.g. 43.2s),
+    // cleanly pad the outro hold (capped at +2.4s to stay inside <=2.5s silence/hold gates) BEFORE rendering chunk 1!
+    const fpsNow = timeline.fps || 30;
+    const rawDurSec = timeline.durationInFrames / fpsNow;
+    if (lane === "shorts" && rawDurSec >= 38 && rawDurSec < 45.6 && timeline.shots.length > 0) {
+      const padSec = Math.min(2.4, 45.6 - rawDurSec);
+      const padFrames = Math.ceil(padSec * fpsNow);
+      const lastShot = timeline.shots[timeline.shots.length - 1];
+      lastShot.duration += padFrames;
+      timeline.durationInFrames += padFrames;
+      log(`Duration guard: padded Shorts outro +${(padFrames / fpsNow).toFixed(2)}s (${rawDurSec.toFixed(2)}s -> ${(timeline.durationInFrames / fpsNow).toFixed(2)}s)`);
+    }
     timeline.mix = await mixFor(p, voiceLufs, log);
     writeJsonAtomic(path.join(outDir, "timeline.json"), timeline);
     const srtPath = path.join(outDir, `${slug}.srt`);

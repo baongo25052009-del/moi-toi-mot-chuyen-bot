@@ -390,7 +390,7 @@
   ],
   "scatter": [
     {
-      "use": "tree_stylized_glb",
+      "use": "tree",
       "count": 18,
       "area": [
         -58,

@@ -1682,17 +1682,26 @@ const terrainMaterial = (kind: Marks) => once(`terrainmat6:${kind}`, () => twoTo
 // ---------------------------------------------------------------- scatter
 const Scattered: React.FC<{ s: LocationData["scatter"][number]; objects: Objects; terrain?: T; id: string }> = ({ s, objects, terrain, id }) => {
   const mesh = once(`scatter:${id}:${JSON.stringify(s)}`, () => {
+    const objDef = objects[s.use];
+    if (!objDef) return null;
     const drawn: Drawn[] = [];
     const gltfs: DrawnGltf[] = [];
-    flatten(objects[s.use].parts, objects, new THREE.Matrix4(), objects[s.use].main, true, drawn, gltfs);
-    const merged = mergeGeometries(drawn.map((d) => {
-      const g = (d.geometry.index ? d.geometry.toNonIndexed() : d.geometry.clone()).applyMatrix4(d.matrix);
-      const n = g.getAttribute("position").count, c = new THREE.Color(d.color), col = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
-      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-      for (const a of Object.keys(g.attributes)) if (!["position", "normal", "color"].includes(a)) g.deleteAttribute(a);
-      return g;
-    }))!;
+    flatten(objDef.parts, objects, new THREE.Matrix4(), objDef.main, true, drawn, gltfs);
+    // v61 CRITICAL: GLTF-only objects (e.g. tree_stylized_glb) yield drawn=[] — NEVER call mergeGeometries([]) (throws TypeError reading 'index')!
+    if (drawn.length === 0) return null;
+    const geoms = drawn
+      .filter((d) => Boolean(d?.geometry))
+      .map((d) => {
+        const g = (d.geometry.index ? d.geometry.toNonIndexed() : d.geometry.clone()).applyMatrix4(d.matrix);
+        const n = g.getAttribute("position").count, c = new THREE.Color(d.color), col = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+        g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        for (const a of Object.keys(g.attributes)) if (!["position", "normal", "color"].includes(a)) g.deleteAttribute(a);
+        return g;
+      });
+    if (geoms.length === 0) return null;
+    const merged = mergeGeometries(geoms);
+    if (!merged) return null;
     const m = twoTone(alive(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), true));
     const inst = new THREE.InstancedMesh(merged, m, s.count), o = new THREE.Object3D();
     scatterPlacements(s, terrain).forEach((q, i) => {
@@ -1703,6 +1712,7 @@ const Scattered: React.FC<{ s: LocationData["scatter"][number]; objects: Objects
     inst.castShadow = true; inst.receiveShadow = true; inst.frustumCulled = false;
     return inst;
   });
+  if (!mesh) return null;
   return <primitive object={mesh} />;
 };
 
