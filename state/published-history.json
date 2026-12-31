@@ -238,6 +238,12 @@
           "views": 900,
           "likes": 7,
           "comments": 3
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 900,
+          "likes": 7,
+          "comments": 3
         }
       ],
       "titleVariants": [
@@ -352,6 +358,12 @@
           "views": 1265,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1265,
+          "likes": 11,
+          "comments": 1
         }
       ]
     },
@@ -441,6 +453,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 1389,
           "likes": 7,
           "comments": 1
@@ -536,6 +554,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -624,6 +648,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -719,6 +749,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -807,6 +843,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -899,6 +941,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 994,
           "likes": 6,
           "comments": 2
@@ -1016,6 +1064,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -1127,6 +1181,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 1033,
           "likes": 5,
           "comments": 1
@@ -1245,6 +1305,12 @@
           "views": 1136,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1136,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -1338,6 +1404,12 @@
           "views": 1328,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1328,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -1402,6 +1474,12 @@
         },
         {
           "at": "2026-12-31T17:51:28.643Z",
+          "views": 1009,
+          "likes": 4,
+          "comments": 3
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
           "views": 1009,
           "likes": 4,
           "comments": 3
@@ -1471,6 +1549,12 @@
           "views": 943,
           "likes": 8,
           "comments": 5
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 946,
+          "likes": 8,
+          "comments": 5
         }
       ],
       "createdAt": "2026-12-30T08:43:45.368Z",
@@ -1525,6 +1609,12 @@
           "views": 1225,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1231,
+          "likes": 6,
+          "comments": 1
         }
       ],
       "createdAt": "2026-12-30T23:59:19.446Z",
@@ -1562,6 +1652,12 @@
           "views": 733,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T23:28:17.202Z",
+          "views": 1083,
+          "likes": 4,
+          "comments": 2
         }
       ],
       "createdAt": "2026-12-31T09:02:16.791Z",
