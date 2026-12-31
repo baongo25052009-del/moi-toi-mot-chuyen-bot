@@ -1,20 +1,20 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-31T09:19:08.877Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.136 lượt xem) · đổi thử 1 tiêu đề mới",
-  "medianViews": 1136,
+  "updatedAt": "2026-12-31T17:51:28.643Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem) · đăng 1 bình luận mới · đổi thử 1 tiêu đề mới",
+  "medianViews": 1151,
   "videosChecked": 16,
-  "commentsPostedThisRun": 0,
+  "commentsPostedThisRun": 1,
   "titlesSwappedThisRun": 1,
   "trackedVideos": [
     {
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
-      "privacyStatus": "private",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "commentPosted": false,
+      "privacyStatus": "public",
+      "views": 733,
+      "likes": 4,
+      "comments": 1,
+      "commentPosted": true,
       "abStatus": "testing_a",
       "activeTitleLabel": "Bản A",
       "scheduledAtVN": "2026-12-31T20:30:00+07:00"
@@ -23,7 +23,7 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "privacyStatus": "public",
-      "views": 1085,
+      "views": 1225,
       "likes": 6,
       "comments": 1,
       "commentPosted": true,
@@ -33,14 +33,14 @@
     },
     {
       "videoId": "ogsWxGGaBUk",
-      "title": "Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ",
+      "title": "Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực Đọc",
       "privacyStatus": "public",
       "views": 943,
       "likes": 8,
       "comments": 5,
       "commentPosted": true,
-      "abStatus": "testing_a",
-      "activeTitleLabel": "Bản A",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-30T20:30:00+07:00"
     },
     {
@@ -253,6 +253,18 @@
       "videoId": "Dc6xIxsuc50",
       "action": "title_swapped",
       "summary": "Đổi tiêu đề sang bản B: \"Sẽ ra sao nếu bạn sống 100 ngày không? #shorts\" (Sau 29h chỉ đạt 1009 view (< ngưỡng 1091) → chuyển sang tiêu đề B)"
+    },
+    {
+      "at": "2026-12-31T17:51:28.643Z",
+      "videoId": "FyynhuQOPfo",
+      "action": "comment_posted",
+      "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Bí Ẩn Nút Bấm Tắt Cả Vì Sao\""
+    },
+    {
+      "at": "2026-12-31T17:51:28.643Z",
+      "videoId": "ogsWxGGaBUk",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực\" (Sau 28h chỉ đạt 943 view (< ngưỡng 1105) → chuyển sang tiêu đề B)"
     }
   ]
 }
