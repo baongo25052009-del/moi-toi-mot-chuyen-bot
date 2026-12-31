@@ -214,6 +214,16 @@
       "action": "alert",
       "summary": "AI chưa tự vá được sau 3 lần (đã khôi phục nguyên trạng an toàn).",
       "files": []
+    },
+    {
+      "timestamp": "2026-12-31T01:11:12.151Z",
+      "runId": 52865418305,
+      "workflow": "daily-youtube-autopilot.yml",
+      "headSha": "1d5961044e31c6c8b42a70dda0a7e8ef65f0b879",
+      "kind": "unknown",
+      "ok": false,
+      "action": "alert",
+      "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
     }
   ]
 }
