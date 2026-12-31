@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T09:02:17.208Z",
-  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
+  "updatedAt": "2026-12-31T09:37:46.448Z",
+  "source": "gemini-free:gemini-4-hydrogen + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
@@ -15,46 +15,46 @@
   ],
   "freshViralIdeas": [
     {
-      "genre": "horror",
-      "title": "Bí Mật Đáng Sợ Của Việc Cổ Dài Ra Lúc 3 Giờ Sáng",
-      "hook": "Bạn chợt nhận ra mình có thể nhìn thấy đỉnh tủ quần áo mà không cần kiễng chân.",
-      "twist": "Không phải cổ bạn dài ra, mà là trần nhà đang hạ thấp xuống để 'nuốt chửng' bạn.",
-      "suggestedSetting": "Phòng ngủ tối mờ ảo với chiếc đồng hồ chỉ đúng 3:00"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Loại Vật Liệu Nhẹ Nhất Thế Giới Có Thể Chặn Lửa",
-      "hook": "Bạn có tin một 'đám khói' mỏng manh lại chịu được nhiệt độ 1000 độ C?",
-      "twist": "Tuy nó cực nhẹ, nhưng nếu bạn bị bao phủ bởi nó, bạn sẽ không thể chạm vào bất cứ ai vì lực đẩy phân tử.",
-      "suggestedSetting": "Một phòng thí nghiệm hiện đại với ngọn lửa khổng lồ và miếng Aerogel trong suốt"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Tại Sao Bạn Không Nên Tham Gia Cuộc Giao Dịch Này?",
-      "hook": "Kẻ lạ mặt đề nghị đổi một thỏi vàng lấy một chiếc hộp cũ của bạn.",
-      "twist": "Chiếc hộp đó thực chất chứa 'ký ức' của bạn, mỗi lần đổi đồ bạn sẽ quên mất mình là ai.",
-      "suggestedSetting": "Một con hẻm tối với chiếc máy giao dịch phát sáng kiểu Blox Fruits"
-    },
-    {
-      "genre": "scifi",
-      "title": "Kẻ Trộm Đen Đủi Nhất Bị Bắt Bởi Một Công Cụ AI",
-      "hook": "Tên trộm này đã đeo mặt nạ, nhưng AI vẫn nhận ra hắn chỉ qua cách... hắt hơi.",
-      "twist": "AI không quét khuôn mặt, nó quét tần số âm thanh và nhịp tim của hắn qua camera an ninh.",
-      "suggestedSetting": "Một căn biệt thự sang trọng đang bị đột nhập với các tia quét laser màu xanh"
-    },
-    {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Bạn Bị Kẹt Trong Bài Toán Thiên Niên Kỷ?",
-      "hook": "Bạn vừa viết ra lời giải cho bài toán khó nhất thế giới và thực tại bắt đầu vỡ vụn.",
-      "twist": "Bài toán đó thực chất là mã nguồn của vũ trụ, giải xong nghĩa là bạn vừa 'format' lại thế giới.",
-      "suggestedSetting": "Một phòng thi học sinh giỏi quốc gia với các con số bay lơ lửng quanh thí sinh"
+      "genre": "rule_bent",
+      "title": "Sẽ Ra Sao Nếu Mọi Thứ Nảy Gấp 100 Lần Trong 5 Phút?",
+      "hook": "Bạn đánh rơi chiếc thìa sắt và nó bắn thủng luôn trần nhà.",
+      "twist": "Hết 5 phút, xe cộ và người đi đường rơi bịch xuống mặt đất an toàn, còn chiếc thìa của bạn mới từ trên mây rớt xuống gõ đúng đỉnh đầu.",
+      "suggestedSetting": "Ngã tư đường phố hiện đại với quán cà phê vỉa hè và xe cộ đông đúc"
     },
     {
       "genre": "history_weird",
-      "title": "Tại Sao Con Chim Này Lại Cứu Sống Cả Một Ngôi Làng?",
-      "hook": "Một con chim quý hiếm liên tục mổ vào đầu hai cậu bé để dẫn đường.",
-      "twist": "Nó không dẫn họ đến kho báu, mà dẫn họ đến một hầm trú ẩn ngay trước khi cơn sóng thần ập tới.",
-      "suggestedSetting": "Bờ biển Việt Nam với cảnh tượng thiên nhiên hùng vĩ và sinh vật lạ"
+      "title": "Bẫy Nam Châm 10 Tấn Khiến Mọi Sát Thủ Đều Đầu Hàng",
+      "hook": "Vị vua đặt tảng đá đen 10 tấn ngay cổng để bắt sát thủ.",
+      "twist": "Tảng đá hút dính chặt mọi thanh kiếm sắt giấu trong áo, nhưng sát thủ cuối cùng lại lọt qua nhờ cầm dao bằng tre và khiến vị vua phải đổi sang đặt bẫy ngay trước cổng.",
+      "suggestedSetting": "Cổng gỗ khổng lồ của cung điện cổ trang treo đèn lồng đỏ rực"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Vì Sao 1 Mẩu Bánh Mì Có Thể Phá Hủy Cả Trạm Vũ Trụ?",
+      "hook": "Mang bánh mì lên vũ trụ, cả trạm bỗng hú còi báo động đỏ.",
+      "twist": "Hàng ngàn vụn bánh lơ lửng chui tọt vào bảng mạch gây chập cháy, nên phi hành gia chỉ được ăn bánh dẻo không vụn thay cho ổ bánh mì vừa làm cả trạm hú còi.",
+      "suggestedSetting": "Khoang điều khiển trạm vũ trụ không trọng lực đầy nút bấm phát sáng"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Tên Trộm Mở 99 Két Sắt Nhưng Không Lấy 1 Đồng Nào!",
+      "hook": "Tên trộm cạy tung 99 két sắt rồi thản nhiên bỏ đi tay trắng.",
+      "twist": "Hôm sau ông chủ hoảng loạn đặt mua 99 chiếc két siêu bền mới tinh, không ngờ gã bán hàng chính là tên trộm hôm qua chuẩn bị đi mở thử lô mới.",
+      "suggestedSetting": "Hầm chứa két sắt ngân hàng sáng rực tia laser bảo vệ màu đỏ"
+    },
+    {
+      "genre": "scifi",
+      "title": "Robot Hút Bụi Cứ Canh 1 Viên Gạch Suốt 7 Đêm Liền!",
+      "hook": "Nửa đêm, robot hút bụi bỗng dừng phắt, rọi đèn vào một viên gạch.",
+      "twist": "Bẩy viên gạch lên, bạn thấy chiếc camera giấu kín bên dưới đang bị robot dùng thân che kín, rồi nó lặng lẽ lăn sang viên gạch kế tiếp và lại dừng phắt.",
+      "suggestedSetting": "Phòng khách tối đèn vào ban đêm với sàn lát gạch và ánh đèn LED xanh"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Đàn Quạ Chỉ Chờ Đèn Đỏ Mới Dám Ăn Hạt Rơi?",
+      "hook": "Con quạ ném thẳng hạt cứng từ cột đèn xuống bánh xe tải.",
+      "twist": "Nó canh đèn xanh cho xe cán nát vỏ cứng rồi đợi đèn đỏ xe dừng hẳn mới ung dung đi bộ qua vạch kẻ đường nhặt ăn như con quạ bên cạnh đang rình ném.",
+      "suggestedSetting": "Vạch kẻ đường cho người đi bộ dưới cột đèn giao thông ngã tư"
     }
   ],
   "evolvedLocations": [

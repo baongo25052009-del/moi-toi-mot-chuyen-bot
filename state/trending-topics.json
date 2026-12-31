@@ -1,7 +1,7 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-31T08:00:57.848Z",
-  "sourceProvider": "gemini-free:gemini-3-flash-preview",
+  "updatedAt": "2026-12-31T09:37:46.438Z",
+  "sourceProvider": "gemini-free:gemini-4-hydrogen",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
@@ -34,8 +34,8 @@
     {
       "channel": "Ricks Clips",
       "title": "The Worst Job On The Highway",
-      "views": 3900000,
-      "viewsText": "3,9 triệu lượt xem",
+      "views": 4200000,
+      "viewsText": "4,2 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -60,18 +60,18 @@
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
+      "channel": "Zack D. Films",
+      "title": "These Bats Kept Getting Caught In A Golf Net 😢",
+      "views": 2400000,
+      "viewsText": "2,4 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
       "channel": "Ricks Clips",
       "title": "Why Samurai Feared The Flying Thunder",
       "views": 2200000,
       "viewsText": "2,2 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "These Bats Kept Getting Caught In A Golf Net 😢",
-      "views": 2100000,
-      "viewsText": "2,1 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
@@ -104,29 +104,29 @@
     {
       "channel": "Zack D. Films",
       "title": "Could Cyclops Roast A Marshmallow 🤔",
-      "views": 1600000,
-      "viewsText": "1,6 triệu lượt xem",
+      "views": 1700000,
+      "viewsText": "1,7 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
-      "channel": "Ricks Clips",
-      "title": "The Prisoner Who Tunneled Into a Bank",
-      "views": 1500000,
-      "viewsText": "1,5 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+      "channel": "Zack D. Films",
+      "title": "How Vending Machines Work 🤯",
+      "views": 1600000,
+      "viewsText": "1,6 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
-      "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "7,7 triệu lượt xem",
+      "title": "Ru Nửa Vầng Trăng - Hoài An | Nghe Đi Nghe Lại Không Chán Vì Giọng Hát Ngọt Như Mía Phối Cực Êm Tai",
+      "meta": "2,2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "174K lượt xem",
+      "meta": "177K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -137,8 +137,8 @@
     },
     {
       "source": "yt_popular_vn",
-      "title": "Ru Nửa Vầng Trăng - Hoài An | Nghe Đi Nghe Lại Không Chán Vì Giọng Hát Ngọt Như Mía Phối Cực Êm Tai",
-      "meta": "2,1 triệu lượt xem",
+      "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
+      "meta": "7,8 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -150,7 +150,7 @@
     {
       "source": "yt_popular_vn",
       "title": "Đừng Mở Cửa Cho Sinh Tố Team Cổ Dài Lúc 3H Sáng!",
-      "meta": "756K lượt xem",
+      "meta": "764K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -197,32 +197,32 @@
     },
     {
       "source": "sci_vn",
-      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "title": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
       "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
+      "genreHint": "history_weird"
     },
     {
       "source": "trends_vn",
-      "title": "general dynamics f-16 fighting falcon",
-      "meta": "200+ lượt tìm",
+      "title": "xo so mn",
+      "meta": "20000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "đường vành đai 3 thành phố hồ chí minh",
+      "title": "melbourne city fc",
       "meta": "100+ lượt tìm",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "trends_vn",
-      "title": "tần nguyễn",
-      "meta": "5000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "31 tháng 12",
-      "meta": "100000+ lượt tìm",
+      "title": "đánh bạc",
+      "meta": "500+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "chúc mừng năm mới 2027",
+      "meta": "200+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -286,64 +286,64 @@
   ],
   "viralIdeaQueue": [
     {
-      "genre": "horror",
-      "title": "Bí Mật Đáng Sợ Của Việc Cổ Dài Ra Lúc 3 Giờ Sáng",
-      "hook": "Bạn chợt nhận ra mình có thể nhìn thấy đỉnh tủ quần áo mà không cần kiễng chân.",
-      "twist": "Không phải cổ bạn dài ra, mà là trần nhà đang hạ thấp xuống để 'nuốt chửng' bạn.",
-      "suggestedSetting": "Phòng ngủ tối mờ ảo với chiếc đồng hồ chỉ đúng 3:00",
-      "inspirationSource": "Xu hướng 'Sinh Tố Team Cổ Dài' đang đứng đầu tìm kiếm Shorts VN",
-      "score": 97,
-      "reason": "Hook đánh vào nỗi sợ không gian hẹp và hiện tượng kỳ quái trong nhà, rất dễ viral."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Loại Vật Liệu Nhẹ Nhất Thế Giới Có Thể Chặn Lửa",
-      "hook": "Bạn có tin một 'đám khói' mỏng manh lại chịu được nhiệt độ 1000 độ C?",
-      "twist": "Tuy nó cực nhẹ, nhưng nếu bạn bị bao phủ bởi nó, bạn sẽ không thể chạm vào bất cứ ai vì lực đẩy phân tử.",
-      "suggestedSetting": "Một phòng thí nghiệm hiện đại với ngọn lửa khổng lồ và miếng Aerogel trong suốt",
-      "inspirationSource": "Tin khoa học về 'Khói đóng băng' chịu nhiệt 1000 độ C",
+      "genre": "rule_bent",
+      "title": "Sẽ Ra Sao Nếu Mọi Thứ Nảy Gấp 100 Lần Trong 5 Phút?",
+      "hook": "Bạn đánh rơi chiếc thìa sắt và nó bắn thủng luôn trần nhà.",
+      "twist": "Hết 5 phút, xe cộ và người đi đường rơi bịch xuống mặt đất an toàn, còn chiếc thìa của bạn mới từ trên mây rớt xuống gõ đúng đỉnh đầu.",
+      "suggestedSetting": "Ngã tư đường phố hiện đại với quán cà phê vỉa hè và xe cộ đông đúc",
+      "inspirationSource": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
       "score": 95,
-      "reason": "Thị giác cực mạnh với vật liệu kỳ lạ, đánh vào sự tò mò về khoa học vật liệu giống Zack D. Films."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Tại Sao Bạn Không Nên Tham Gia Cuộc Giao Dịch Này?",
-      "hook": "Kẻ lạ mặt đề nghị đổi một thỏi vàng lấy một chiếc hộp cũ của bạn.",
-      "twist": "Chiếc hộp đó thực chất chứa 'ký ức' của bạn, mỗi lần đổi đồ bạn sẽ quên mất mình là ai.",
-      "suggestedSetting": "Một con hẻm tối với chiếc máy giao dịch phát sáng kiểu Blox Fruits",
-      "inspirationSource": "Xu hướng trade skin Blox Fruits đang cực hot tại Việt Nam",
-      "score": 92,
-      "reason": "Tận dụng tâm lý thích 'mở hòm' và 'giao dịch' của giới trẻ, lồng ghép yếu tố kỳ bí."
-    },
-    {
-      "genre": "scifi",
-      "title": "Kẻ Trộm Đen Đủi Nhất Bị Bắt Bởi Một Công Cụ AI",
-      "hook": "Tên trộm này đã đeo mặt nạ, nhưng AI vẫn nhận ra hắn chỉ qua cách... hắt hơi.",
-      "twist": "AI không quét khuôn mặt, nó quét tần số âm thanh và nhịp tim của hắn qua camera an ninh.",
-      "suggestedSetting": "Một căn biệt thự sang trọng đang bị đột nhập với các tia quét laser màu xanh",
-      "inspirationSource": "Tin về công cụ AI đứng sau các vụ tấn công mạng và an ninh",
-      "score": 90,
-      "reason": "Yếu tố công nghệ mới kết hợp với tình huống trộm cắp kịch tính, phong cách Ricks Clips."
-    },
-    {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Bạn Bị Kẹt Trong Bài Toán Thiên Niên Kỷ?",
-      "hook": "Bạn vừa viết ra lời giải cho bài toán khó nhất thế giới và thực tại bắt đầu vỡ vụn.",
-      "twist": "Bài toán đó thực chất là mã nguồn của vũ trụ, giải xong nghĩa là bạn vừa 'format' lại thế giới.",
-      "suggestedSetting": "Một phòng thi học sinh giỏi quốc gia với các con số bay lơ lửng quanh thí sinh",
-      "inspirationSource": "Tin về đề thi HSG quốc gia và 7 bài toán thiên niên kỷ",
-      "score": 88,
-      "reason": "Chủ đề học đường kết hợp giả thuyết mô phỏng luôn thu hút sự tranh luận của học sinh."
+      "reason": "Ý tưởng bẻ cong vật lý quen thuộc tạo ra chuỗi cảnh 3D hài hước dễ hiểu và nối tiếp công thức video đang đứng đầu kênh."
     },
     {
       "genre": "history_weird",
-      "title": "Tại Sao Con Chim Này Lại Cứu Sống Cả Một Ngôi Làng?",
-      "hook": "Một con chim quý hiếm liên tục mổ vào đầu hai cậu bé để dẫn đường.",
-      "twist": "Nó không dẫn họ đến kho báu, mà dẫn họ đến một hầm trú ẩn ngay trước khi cơn sóng thần ập tới.",
-      "suggestedSetting": "Bờ biển Việt Nam với cảnh tượng thiên nhiên hùng vĩ và sinh vật lạ",
-      "inspirationSource": "Tin hai học sinh Đồng Nai giao nộp động vật quý hiếm",
-      "score": 85,
-      "reason": "Chuyện kể về linh tính động vật luôn có lượt giữ chân người xem (retention) rất cao."
+      "title": "Bẫy Nam Châm 10 Tấn Khiến Mọi Sát Thủ Đều Đầu Hàng",
+      "hook": "Vị vua đặt tảng đá đen 10 tấn ngay cổng để bắt sát thủ.",
+      "twist": "Tảng đá hút dính chặt mọi thanh kiếm sắt giấu trong áo, nhưng sát thủ cuối cùng lại lọt qua nhờ cầm dao bằng tre và khiến vị vua phải đổi sang đặt bẫy ngay trước cổng.",
+      "suggestedSetting": "Cổng gỗ khổng lồ của cung điện cổ trang treo đèn lồng đỏ rực",
+      "inspirationSource": "Ricks Clips - The Emperor's Biggest Fear (18 triệu lượt xem)",
+      "score": 93,
+      "reason": "Mô phỏng đúng công thức biến cố cung đình đầy kịch tính của video 18 triệu lượt xem với đạo cụ 3D rõ ràng."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Vì Sao 1 Mẩu Bánh Mì Có Thể Phá Hủy Cả Trạm Vũ Trụ?",
+      "hook": "Mang bánh mì lên vũ trụ, cả trạm bỗng hú còi báo động đỏ.",
+      "twist": "Hàng ngàn vụn bánh lơ lửng chui tọt vào bảng mạch gây chập cháy, nên phi hành gia chỉ được ăn bánh dẻo không vụn thay cho ổ bánh mì vừa làm cả trạm hú còi.",
+      "suggestedSetting": "Khoang điều khiển trạm vũ trụ không trọng lực đầy nút bấm phát sáng",
+      "inspirationSource": "Zack D. Films & video Bí Ẩn Tàu Ngầm Ma Mắc Kẹt Dưới Lớp Băng",
+      "score": 91,
+      "reason": "Sự thật khoa học ngược đời về món ăn quen thuộc gây tò mò mạnh và rất dễ dựng hình 3D trong môi trường không trọng lực."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Tên Trộm Mở 99 Két Sắt Nhưng Không Lấy 1 Đồng Nào!",
+      "hook": "Tên trộm cạy tung 99 két sắt rồi thản nhiên bỏ đi tay trắng.",
+      "twist": "Hôm sau ông chủ hoảng loạn đặt mua 99 chiếc két siêu bền mới tinh, không ngờ gã bán hàng chính là tên trộm hôm qua chuẩn bị đi mở thử lô mới.",
+      "suggestedSetting": "Hầm chứa két sắt ngân hàng sáng rực tia laser bảo vệ màu đỏ",
+      "inspirationSource": "Zack D. Films - The Factory Worker Linked To 40 Crimes & trend mở 100 box",
+      "score": 90,
+      "reason": "Con số 99 kết hợp hành động phi lý của tên trộm giữ chân người xem chờ câu trả lời đến giây cuối cùng."
+    },
+    {
+      "genre": "scifi",
+      "title": "Robot Hút Bụi Cứ Canh 1 Viên Gạch Suốt 7 Đêm Liền!",
+      "hook": "Nửa đêm, robot hút bụi bỗng dừng phắt, rọi đèn vào một viên gạch.",
+      "twist": "Bẩy viên gạch lên, bạn thấy chiếc camera giấu kín bên dưới đang bị robot dùng thân che kín, rồi nó lặng lẽ lăn sang viên gạch kế tiếp và lại dừng phắt.",
+      "suggestedSetting": "Phòng khách tối đèn vào ban đêm với sàn lát gạch và ánh đèn LED xanh",
+      "inspirationSource": "Tin AI tấn công mạng & trend kinh dị ban đêm đang nổi tại Việt Nam",
+      "score": 89,
+      "reason": "Kết hợp đồ gia dụng quen thuộc với yếu tố công nghệ rùng rợn tạo cảm giác hồi hộp nhẹ nhàng và vòng lặp ám ảnh."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Đàn Quạ Chỉ Chờ Đèn Đỏ Mới Dám Ăn Hạt Rơi?",
+      "hook": "Con quạ ném thẳng hạt cứng từ cột đèn xuống bánh xe tải.",
+      "twist": "Nó canh đèn xanh cho xe cán nát vỏ cứng rồi đợi đèn đỏ xe dừng hẳn mới ung dung đi bộ qua vạch kẻ đường nhặt ăn như con quạ bên cạnh đang rình ném.",
+      "suggestedSetting": "Vạch kẻ đường cho người đi bộ dưới cột đèn giao thông ngã tư",
+      "inspirationSource": "Zack D. Films - Why Pigeons Bob Their Heads (3,4 triệu lượt xem)",
+      "score": 88,
+      "reason": "Hành vi thông minh có thật của loài vật ở bối cảnh đường phố gần gũi giúp người xem vừa bất ngờ vừa thích thú."
     }
   ]
 }
