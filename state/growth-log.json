@@ -1,20 +1,32 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-31T01:00:01.962Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)",
-  "medianViews": 1151,
+  "updatedAt": "2026-12-31T09:19:08.877Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.136 lượt xem) · đổi thử 1 tiêu đề mới",
+  "medianViews": 1136,
   "videosChecked": 16,
   "commentsPostedThisRun": 0,
-  "titlesSwappedThisRun": 0,
+  "titlesSwappedThisRun": 1,
   "trackedVideos": [
     {
-      "videoId": "CjXW56TvnkE",
-      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
+      "videoId": "FyynhuQOPfo",
+      "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "privacyStatus": "private",
       "views": 0,
       "likes": 0,
       "comments": 0,
       "commentPosted": false,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2026-12-31T20:30:00+07:00"
+    },
+    {
+      "videoId": "CjXW56TvnkE",
+      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
+      "privacyStatus": "public",
+      "views": 1085,
+      "likes": 6,
+      "comments": 1,
+      "commentPosted": true,
       "abStatus": "testing_a",
       "activeTitleLabel": "Bản A",
       "scheduledAtVN": "2026-12-31T11:15:00+07:00"
@@ -23,7 +35,7 @@
       "videoId": "ogsWxGGaBUk",
       "title": "Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ",
       "privacyStatus": "public",
-      "views": 930,
+      "views": 943,
       "likes": 8,
       "comments": 5,
       "commentPosted": true,
@@ -33,21 +45,21 @@
     },
     {
       "videoId": "Dc6xIxsuc50",
-      "title": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại",
+      "title": "Sẽ ra sao nếu bạn sống 100 ngày không?",
       "privacyStatus": "public",
-      "views": 1008,
+      "views": 1009,
       "likes": 4,
       "comments": 3,
       "commentPosted": true,
-      "abStatus": "testing_a",
-      "activeTitleLabel": "Bản A",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2026-12-30T11:15:00+07:00"
     },
     {
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1321,
+      "views": 1328,
       "likes": 12,
       "comments": 1,
       "commentPosted": true,
@@ -138,18 +150,6 @@
       "abStatus": "none",
       "activeTitleLabel": "Tiêu đề gốc",
       "scheduledAtVN": "2026-12-19T19:00:00+07:00"
-    },
-    {
-      "videoId": "kFOWoS5K1J4",
-      "title": "Thám Tử Số 1 Thế Giới Đấu Kẻ Nói Dối Hoàn Hảo Nhất!",
-      "privacyStatus": "public",
-      "views": 1165,
-      "likes": 9,
-      "comments": 1,
-      "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
-      "scheduledAtVN": "2026-12-18T20:30:00+07:00"
     }
   ],
   "entries": [
@@ -247,6 +247,12 @@
       "at": "2026-12-31T01:00:01.962Z",
       "action": "stats_checked",
       "summary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)"
+    },
+    {
+      "at": "2026-12-31T09:19:08.877Z",
+      "videoId": "Dc6xIxsuc50",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Sẽ ra sao nếu bạn sống 100 ngày không? #shorts\" (Sau 29h chỉ đạt 1009 view (< ngưỡng 1091) → chuyển sang tiêu đề B)"
     }
   ]
 }

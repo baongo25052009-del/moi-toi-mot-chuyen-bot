@@ -226,6 +226,12 @@
           "views": 900,
           "likes": 7,
           "comments": 3
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 900,
+          "likes": 7,
+          "comments": 3
         }
       ],
       "titleVariants": [
@@ -328,6 +334,12 @@
           "views": 1265,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1265,
+          "likes": 11,
+          "comments": 1
         }
       ]
     },
@@ -405,6 +417,12 @@
         },
         {
           "at": "2026-12-31T01:00:01.962Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
           "views": 1389,
           "likes": 7,
           "comments": 1
@@ -488,6 +506,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -564,6 +588,12 @@
         },
         {
           "at": "2026-12-31T01:00:01.962Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -647,6 +677,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -723,6 +759,12 @@
         },
         {
           "at": "2026-12-31T01:00:01.962Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -803,6 +845,12 @@
         },
         {
           "at": "2026-12-31T01:00:01.962Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
           "views": 994,
           "likes": 6,
           "comments": 2
@@ -908,6 +956,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -1007,6 +1061,12 @@
         },
         {
           "at": "2026-12-31T01:00:01.962Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
           "views": 1033,
           "likes": 5,
           "comments": 1
@@ -1113,6 +1173,12 @@
           "views": 1136,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1136,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -1194,6 +1260,12 @@
           "views": 1321,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1328,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -1208,14 +1280,14 @@
     {
       "id": "auto-2026-12-30-1798589012064",
       "slug": "s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts",
-      "title": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại #shorts",
+      "title": "Sẽ ra sao nếu bạn sống 100 ngày không? #shorts",
       "titleVariants": [
         "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại",
         "Sẽ ra sao nếu bạn sống 100 ngày không?",
         "Điều điên rồ khi bạn sống 100 ngày không"
       ],
-      "activeTitleIndex": 0,
-      "abStatus": "testing_a",
+      "activeTitleIndex": 1,
+      "abStatus": "testing_b",
       "genre": "whatif",
       "source": "script-bank-100",
       "episodeId": "E094",
@@ -1249,12 +1321,27 @@
           "views": 1008,
           "likes": 4,
           "comments": 3
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1009,
+          "likes": 4,
+          "comments": 3
         }
       ],
       "createdAt": "2026-12-30T00:03:32.064Z",
       "privacyStatus": "public",
       "commentId": "Ugx10x1x9lpe7dWgYvp4AaABAg",
-      "publishedAt": "2026-12-30T04:15:37Z"
+      "publishedAt": "2026-12-30T04:15:37Z",
+      "titleChanges": [
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "fromTitle": "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại #shorts",
+          "toTitle": "Sẽ ra sao nếu bạn sống 100 ngày không? #shorts",
+          "reason": "Sau 29h chỉ đạt 1009 view (< ngưỡng 1091) → chuyển sang tiêu đề B",
+          "viewsAtChange": 1009
+        }
+      ]
     },
     {
       "id": "auto-2026-12-30-1798620225368",
@@ -1294,6 +1381,12 @@
           "views": 930,
           "likes": 8,
           "comments": 5
+        },
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 943,
+          "likes": 8,
+          "comments": 5
         }
       ],
       "createdAt": "2026-12-30T08:43:45.368Z",
@@ -1327,10 +1420,18 @@
       "pendingComment": "Được chọn 1 lần: Có ngay 100 tỷ trong tài khoản (A) hay sở hữu Hệ Thống cày Level lên siêu nhân (B)? 👇",
       "commentPosted": true,
       "thumbBPath": "out/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts-thumb-b-1280x720.jpg",
-      "statsHistory": [],
+      "statsHistory": [
+        {
+          "at": "2026-12-31T09:19:08.877Z",
+          "views": 1085,
+          "likes": 6,
+          "comments": 1
+        }
+      ],
       "createdAt": "2026-12-30T23:59:19.446Z",
-      "privacyStatus": "private",
-      "commentId": "UgwndqxMi__LwHppfSR4AaABAg"
+      "privacyStatus": "public",
+      "commentId": "UgwndqxMi__LwHppfSR4AaABAg",
+      "publishedAt": "2026-12-31T04:15:05Z"
     },
     {
       "id": "auto-2026-12-31-1798707736791",
@@ -1357,7 +1458,8 @@
       "commentPosted": false,
       "thumbBPath": "out/b-n-n-t-b-m-t-t-c-v-sao-shorts/b-n-n-t-b-m-t-t-c-v-sao-shorts-thumb-b-1280x720.jpg",
       "statsHistory": [],
-      "createdAt": "2026-12-31T09:02:16.791Z"
+      "createdAt": "2026-12-31T09:02:16.791Z",
+      "privacyStatus": "private"
     }
   ]
 }
