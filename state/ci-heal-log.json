@@ -224,6 +224,16 @@
       "ok": false,
       "action": "alert",
       "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
+    },
+    {
+      "timestamp": "2026-12-31T18:51:17.113Z",
+      "runId": 53005976814,
+      "workflow": "daily-youtube-autopilot.yml",
+      "headSha": "b46b0700fdf0b14394f75f527044dfda77f85049",
+      "kind": "unknown",
+      "ok": false,
+      "action": "alert",
+      "summary": "Chưa nhận diện chắc chắn nguyên nhân — ghi lại log để kiểm tra thêm."
     }
   ]
 }
