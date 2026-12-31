@@ -1,60 +1,60 @@
 {
-  "updatedAt": "2026-12-30T23:59:19.886Z",
-  "source": "gemini-free:gemini-flash-lite-latest + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
+  "updatedAt": "2026-12-31T09:02:17.208Z",
+  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
+    "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
+    "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: None",
     "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
     "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
-    "Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên.",
-    "Mọi cảnh đông người (giải chạy, siêu thị, sân vận động) bắt buộc có từ 14-30 nhân vật nền hoạt họa sống động với bóng đổ tím chàm và tỷ lệ chính xác.",
-    "Đạo cụ cốt lõi (ví dụ: vali bạc, máy đếm nhịp, ly cà phê) giữ nguyên hình dạng, chất liệu và màu sắc từ đầu tới cuối.",
-    "Chuyển động nhân vật chạy theo đúng 8 pha trọng lượng vật lý: nén chân, ngả người 3/4, số đeo ngực ghim chặt, không trượt vô lý."
+    "Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên."
   ],
   "freshViralIdeas": [
     {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Trợ Lương?",
-      "hook": "Đôi giày bỗng tự cắm đầu chạy thục mạng khi nhận lương!",
-      "twist": "Hóa ra giày biết trước giá đồ ăn vặt tuần tới đã tăng gấp đôi.",
-      "suggestedSetting": "Con phố mua sắm ngập tràn ánh đèn neon về đêm"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Gã Thợ Khóa Mở Chiếc Kép Sắt Chứa 40 Tội Danh Khác Nhau!",
-      "hook": "Két sắt này không giấu tiền, nó giấu tất cả những câu nói dối bạn từng thốt ra.",
-      "twist": "Khi mở ra, thứ bay ra ngoài chính là giọng nói thật của bạn ngày hôm qua.",
-      "suggestedSetting": "Căn phòng ngập tràn các loại ổ khóa và chìa khóa cổ điển"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Mọi Người Cùng Nhìn Lên Trời Lúc",
-      "hook": "Đừng bao giờ ngẩng đầu nhìn trời đúng thời điểm này!",
-      "twist": "Những gì rơi xuống không phải mưa, mà là hàng triệu thông báo trễ deadline.",
-      "suggestedSetting": "Ban công chung cư cao tầng nhìn xuống thành phố tối mịt"
-    },
-    {
-      "genre": "scifi",
-      "title": "Điều Gì Xảy Ra Nếu Chiếc Ghế Làm Việc Bỗng Tự Động Từ Chức?",
-      "hook": "Sáng nay chiếc ghế văn phòng từ chối không cho bạn ngồi xuống!",
-      "twist": "Nó đã nộp đơn xin nghỉ việc vì phải chịu đựng sức nặng quá khổ của bạn cả năm.",
-      "suggestedSetting": "Văn phòng công ty trống trải giờ nghỉ trưa"
+      "genre": "horror",
+      "title": "Bí Mật Đáng Sợ Của Việc Cổ Dài Ra Lúc 3 Giờ Sáng",
+      "hook": "Bạn chợt nhận ra mình có thể nhìn thấy đỉnh tủ quần áo mà không cần kiễng chân.",
+      "twist": "Không phải cổ bạn dài ra, mà là trần nhà đang hạ thấp xuống để 'nuốt chửng' bạn.",
+      "suggestedSetting": "Phòng ngủ tối mờ ảo với chiếc đồng hồ chỉ đúng 3:00"
     },
     {
       "genre": "science_mystery",
-      "title": "Bí Mật Của Vật Liệu Chịu Nhiệt 1.000 Độ C Ngay Trong Bếp Nhà",
-      "hook": "Thứ mỏng như khói này có thể chặn đứng dung nham!",
-      "twist": "Nó thực chất là lớp băng thần kỳ lấy từ tủ lạnh của người ngoài hành tinh.",
-      "suggestedSetting": "Phòng thí nghiệm tối tăm với ngọn lửa khổng lồ"
+      "title": "Loại Vật Liệu Nhẹ Nhất Thế Giới Có Thể Chặn Lửa",
+      "hook": "Bạn có tin một 'đám khói' mỏng manh lại chịu được nhiệt độ 1000 độ C?",
+      "twist": "Tuy nó cực nhẹ, nhưng nếu bạn bị bao phủ bởi nó, bạn sẽ không thể chạm vào bất cứ ai vì lực đẩy phân tử.",
+      "suggestedSetting": "Một phòng thí nghiệm hiện đại với ngọn lửa khổng lồ và miếng Aerogel trong suốt"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Tại Sao Bạn Không Nên Tham Gia Cuộc Giao Dịch Này?",
+      "hook": "Kẻ lạ mặt đề nghị đổi một thỏi vàng lấy một chiếc hộp cũ của bạn.",
+      "twist": "Chiếc hộp đó thực chất chứa 'ký ức' của bạn, mỗi lần đổi đồ bạn sẽ quên mất mình là ai.",
+      "suggestedSetting": "Một con hẻm tối với chiếc máy giao dịch phát sáng kiểu Blox Fruits"
+    },
+    {
+      "genre": "scifi",
+      "title": "Kẻ Trộm Đen Đủi Nhất Bị Bắt Bởi Một Công Cụ AI",
+      "hook": "Tên trộm này đã đeo mặt nạ, nhưng AI vẫn nhận ra hắn chỉ qua cách... hắt hơi.",
+      "twist": "AI không quét khuôn mặt, nó quét tần số âm thanh và nhịp tim của hắn qua camera an ninh.",
+      "suggestedSetting": "Một căn biệt thự sang trọng đang bị đột nhập với các tia quét laser màu xanh"
+    },
+    {
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Bạn Bị Kẹt Trong Bài Toán Thiên Niên Kỷ?",
+      "hook": "Bạn vừa viết ra lời giải cho bài toán khó nhất thế giới và thực tại bắt đầu vỡ vụn.",
+      "twist": "Bài toán đó thực chất là mã nguồn của vũ trụ, giải xong nghĩa là bạn vừa 'format' lại thế giới.",
+      "suggestedSetting": "Một phòng thi học sinh giỏi quốc gia với các con số bay lơ lửng quanh thí sinh"
     },
     {
       "genre": "history_weird",
-      "title": "Vì Sao Kỵ Sĩ Thời Xưa Sợ Hãi Tiếng Động Kỳ Lạ Này Trên Chiến",
-      "hook": "Chỉ một tiếng vỗ tay nhẹ cũng đủ làm cả đạo quân ngã quỵ!",
-      "twist": "Đó không phải phép thuật, mà là tiếng búng tay của hàng nghìn con chim bồ câu giấu mặt.",
-      "suggestedSetting": "Bãi chiến trường thời trung cổ mờ sương"
+      "title": "Tại Sao Con Chim Này Lại Cứu Sống Cả Một Ngôi Làng?",
+      "hook": "Một con chim quý hiếm liên tục mổ vào đầu hai cậu bé để dẫn đường.",
+      "twist": "Nó không dẫn họ đến kho báu, mà dẫn họ đến một hầm trú ẩn ngay trước khi cơn sóng thần ập tới.",
+      "suggestedSetting": "Bờ biển Việt Nam với cảnh tượng thiên nhiên hùng vĩ và sinh vật lạ"
     }
   ],
   "evolvedLocations": [

@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-30T22:48:57.799Z",
-  "sourceProvider": "gemini-free:gemini-flash-lite-latest",
+  "updatedAt": "2026-12-31T08:00:57.848Z",
+  "sourceProvider": "gemini-free:gemini-3-flash-preview",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 6,
+    "vnTrends": 8,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -26,17 +26,17 @@
     },
     {
       "channel": "Ricks Clips",
-      "title": "The Instinct That Makes You Crash",
-      "views": 15000000,
-      "viewsText": "15 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Ricks Clips",
       "title": "Why These Men Can't Go Outside For a Month",
       "views": 10000000,
       "viewsText": "10 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    },
+    {
+      "channel": "Ricks Clips",
+      "title": "The Worst Job On The Highway",
+      "views": 3900000,
+      "viewsText": "3,9 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Ricks Clips",
@@ -48,8 +48,8 @@
     {
       "channel": "Zack D. Films",
       "title": "Why Pigeons Bob Their Heads 🤔",
-      "views": 3200000,
-      "viewsText": "3,2 triệu lượt xem",
+      "views": 3400000,
+      "viewsText": "3,4 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
@@ -61,13 +61,6 @@
     },
     {
       "channel": "Ricks Clips",
-      "title": "The Worst Job On The Highway",
-      "views": 2300000,
-      "viewsText": "2,3 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Ricks Clips",
       "title": "Why Samurai Feared The Flying Thunder",
       "views": 2200000,
       "viewsText": "2,2 triệu lượt xem",
@@ -75,30 +68,44 @@
     },
     {
       "channel": "Zack D. Films",
+      "title": "These Bats Kept Getting Caught In A Golf Net 😢",
+      "views": 2100000,
+      "viewsText": "2,1 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "The Factory Worker Linked To 40 Crimes 😨",
-      "views": 2000000,
-      "viewsText": "2 triệu lượt xem",
+      "views": 2100000,
+      "viewsText": "2,1 triệu lượt xem",
       "patternNote": "Neo con số cụ thể gây tò mò"
     },
     {
       "channel": "Zack D. Films",
       "title": "She Had To Wear Clothes She Hated 😳",
+      "views": 2000000,
+      "viewsText": "2 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "Changing The Past With A Time Machine 🤔",
       "views": 1900000,
       "viewsText": "1,9 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Changing The Past With A Time Machine 🤔",
+      "title": "The Giant’s Last Song 😔 (fiction)",
       "views": 1800000,
       "viewsText": "1,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
-      "title": "The Giant’s Last Song 😔 (fiction)",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
+      "title": "Could Cyclops Roast A Marshmallow 🤔",
+      "views": 1600000,
+      "viewsText": "1,6 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -107,26 +114,19 @@
       "views": 1500000,
       "viewsText": "1,5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "FartHarmony 🤢 (patent pending)",
-      "views": 1400000,
-      "viewsText": "1,4 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "7,5 triệu lượt xem",
+      "meta": "7,7 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "162K lượt xem",
+      "meta": "174K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -138,25 +138,19 @@
     {
       "source": "yt_popular_vn",
       "title": "Ru Nửa Vầng Trăng - Hoài An | Nghe Đi Nghe Lại Không Chán Vì Giọng Hát Ngọt Như Mía Phối Cực Êm Tai",
-      "meta": "2 triệu lượt xem",
+      "meta": "2,1 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,8 triệu lượt xem",
+      "meta": "1,9 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Đừng Mở Cửa Cho Sinh Tố Team Cổ Dài Lúc 3H Sáng!",
-      "meta": "686K lượt xem",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Văn phòng giảm nhân sự, công trường tăng lương vẫn thiếu thợ",
-      "meta": "Tin khoa học VN",
+      "meta": "756K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -173,13 +167,19 @@
     },
     {
       "source": "sci_vn",
-      "title": "Áp lực của phụ nữ độc thân tuổi 40",
+      "title": "Công cụ AI đứng sau loạt vụ tấn công mạng toàn cầu",
       "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
+      "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
-      "title": "Nam sinh Xây dựng vỡ òa nhận thưởng 150 triệu đồng",
+      "title": "Công an TP.HCM tạm giữ hình sự Facebooker Tần Nguyễn vì đăng tải video sai lệch",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Áp lực của phụ nữ độc thân tuổi 40",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
@@ -203,25 +203,25 @@
     },
     {
       "source": "trends_vn",
-      "title": "joão pedro",
-      "meta": "100+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "bệnh viện",
+      "title": "general dynamics f-16 fighting falcon",
       "meta": "200+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "thứ hạng của coventry gặp brentford",
-      "meta": "2000+ lượt tìm",
+      "title": "đường vành đai 3 thành phố hồ chí minh",
+      "meta": "100+ lượt tìm",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "trends_vn",
+      "title": "tần nguyễn",
+      "meta": "5000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "thứ hạng của man utd gặp sunderland",
+      "title": "31 tháng 12",
       "meta": "100000+ lượt tìm",
       "genreHint": "whatif"
     }
@@ -238,7 +238,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "genre": "science_mystery",
-      "views": 1321,
+      "views": 1328,
       "likes": 12
     },
     {
@@ -286,64 +286,64 @@
   ],
   "viralIdeaQueue": [
     {
-      "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Giày Của Bạn Tự Động Chạy Trốn Trợ Lương?",
-      "hook": "Đôi giày bỗng tự cắm đầu chạy thục mạng khi nhận lương!",
-      "twist": "Hóa ra giày biết trước giá đồ ăn vặt tuần tới đã tăng gấp đôi.",
-      "suggestedSetting": "Con phố mua sắm ngập tràn ánh đèn neon về đêm",
-      "inspirationSource": "Ricks Clips | Why These Men Can't Go Outside For a Month",
-      "score": 95,
-      "reason": "Khai thác trực diện nỗi sợ tăng giá và áp lực chi tiêu bằng hình ảnh 3D đôi giày tự chạy cực kỳ hài hước."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Gã Thợ Khóa Mở Chiếc Kép Sắt Chứa 40 Tội Danh Khác Nhau!",
-      "hook": "Két sắt này không giấu tiền, nó giấu tất cả những câu nói dối bạn từng thốt ra.",
-      "twist": "Khi mở ra, thứ bay ra ngoài chính là giọng nói thật của bạn ngày hôm qua.",
-      "suggestedSetting": "Căn phòng ngập tràn các loại ổ khóa và chìa khóa cổ điển",
-      "inspirationSource": "Zack D. Films | The Factory Worker Linked To 40 Crimes",
-      "score": 94,
-      "reason": "Tận dụng cấu trúc con số cụ thể và tâm lý sợ bị phát hiện bí mật cá nhân của người xem."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Chuyện Gì Xảy Ra Khi Tất Cả Mọi Người Cùng Nhìn Lên Trời Lúc",
-      "hook": "Đừng bao giờ ngẩng đầu nhìn trời đúng thời điểm này!",
-      "twist": "Những gì rơi xuống không phải mưa, mà là hàng triệu thông báo trễ deadline.",
-      "suggestedSetting": "Ban công chung cư cao tầng nhìn xuống thành phố tối mịt",
-      "inspirationSource": "yt_popular_vn | Đừng Mở Cửa Cho Sinh Tố Team Cổ Dài Lúc 3H Sáng!",
-      "score": 93,
-      "reason": "Kết hợp khung giờ 'ma ám' 3h sáng với nỗi ám ảnh công việc công sở tạo cú lật tò mò cực mạnh."
-    },
-    {
-      "genre": "scifi",
-      "title": "Điều Gì Xảy Ra Nếu Chiếc Ghế Làm Việc Bỗng Tự Động Từ Chức?",
-      "hook": "Sáng nay chiếc ghế văn phòng từ chối không cho bạn ngồi xuống!",
-      "twist": "Nó đã nộp đơn xin nghỉ việc vì phải chịu đựng sức nặng quá khổ của bạn cả năm.",
-      "suggestedSetting": "Văn phòng công ty trống trải giờ nghỉ trưa",
-      "inspirationSource": "sci_vn | Văn phòng giảm nhân sự công trường tăng lương",
-      "score": 92,
-      "reason": "Nhân hóa đồ vật quen thuộc thành nhân vật phản kháng mang lại tiếng cười châm biếm sâu cay."
+      "genre": "horror",
+      "title": "Bí Mật Đáng Sợ Của Việc Cổ Dài Ra Lúc 3 Giờ Sáng",
+      "hook": "Bạn chợt nhận ra mình có thể nhìn thấy đỉnh tủ quần áo mà không cần kiễng chân.",
+      "twist": "Không phải cổ bạn dài ra, mà là trần nhà đang hạ thấp xuống để 'nuốt chửng' bạn.",
+      "suggestedSetting": "Phòng ngủ tối mờ ảo với chiếc đồng hồ chỉ đúng 3:00",
+      "inspirationSource": "Xu hướng 'Sinh Tố Team Cổ Dài' đang đứng đầu tìm kiếm Shorts VN",
+      "score": 97,
+      "reason": "Hook đánh vào nỗi sợ không gian hẹp và hiện tượng kỳ quái trong nhà, rất dễ viral."
     },
     {
       "genre": "science_mystery",
-      "title": "Bí Mật Của Vật Liệu Chịu Nhiệt 1.000 Độ C Ngay Trong Bếp Nhà",
-      "hook": "Thứ mỏng như khói này có thể chặn đứng dung nham!",
-      "twist": "Nó thực chất là lớp băng thần kỳ lấy từ tủ lạnh của người ngoài hành tinh.",
-      "suggestedSetting": "Phòng thí nghiệm tối tăm với ngọn lửa khổng lồ",
-      "inspirationSource": "sci_vn | Khói đóng băng chịu nhiệt 1000 độ C",
-      "score": 91,
-      "reason": "Biến một tin tức khoa học khô khan thành câu chuyện sinh tồn nghẹt thở nhờ đồ vật quen thuộc."
+      "title": "Loại Vật Liệu Nhẹ Nhất Thế Giới Có Thể Chặn Lửa",
+      "hook": "Bạn có tin một 'đám khói' mỏng manh lại chịu được nhiệt độ 1000 độ C?",
+      "twist": "Tuy nó cực nhẹ, nhưng nếu bạn bị bao phủ bởi nó, bạn sẽ không thể chạm vào bất cứ ai vì lực đẩy phân tử.",
+      "suggestedSetting": "Một phòng thí nghiệm hiện đại với ngọn lửa khổng lồ và miếng Aerogel trong suốt",
+      "inspirationSource": "Tin khoa học về 'Khói đóng băng' chịu nhiệt 1000 độ C",
+      "score": 95,
+      "reason": "Thị giác cực mạnh với vật liệu kỳ lạ, đánh vào sự tò mò về khoa học vật liệu giống Zack D. Films."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Tại Sao Bạn Không Nên Tham Gia Cuộc Giao Dịch Này?",
+      "hook": "Kẻ lạ mặt đề nghị đổi một thỏi vàng lấy một chiếc hộp cũ của bạn.",
+      "twist": "Chiếc hộp đó thực chất chứa 'ký ức' của bạn, mỗi lần đổi đồ bạn sẽ quên mất mình là ai.",
+      "suggestedSetting": "Một con hẻm tối với chiếc máy giao dịch phát sáng kiểu Blox Fruits",
+      "inspirationSource": "Xu hướng trade skin Blox Fruits đang cực hot tại Việt Nam",
+      "score": 92,
+      "reason": "Tận dụng tâm lý thích 'mở hòm' và 'giao dịch' của giới trẻ, lồng ghép yếu tố kỳ bí."
+    },
+    {
+      "genre": "scifi",
+      "title": "Kẻ Trộm Đen Đủi Nhất Bị Bắt Bởi Một Công Cụ AI",
+      "hook": "Tên trộm này đã đeo mặt nạ, nhưng AI vẫn nhận ra hắn chỉ qua cách... hắt hơi.",
+      "twist": "AI không quét khuôn mặt, nó quét tần số âm thanh và nhịp tim của hắn qua camera an ninh.",
+      "suggestedSetting": "Một căn biệt thự sang trọng đang bị đột nhập với các tia quét laser màu xanh",
+      "inspirationSource": "Tin về công cụ AI đứng sau các vụ tấn công mạng và an ninh",
+      "score": 90,
+      "reason": "Yếu tố công nghệ mới kết hợp với tình huống trộm cắp kịch tính, phong cách Ricks Clips."
+    },
+    {
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Bạn Bị Kẹt Trong Bài Toán Thiên Niên Kỷ?",
+      "hook": "Bạn vừa viết ra lời giải cho bài toán khó nhất thế giới và thực tại bắt đầu vỡ vụn.",
+      "twist": "Bài toán đó thực chất là mã nguồn của vũ trụ, giải xong nghĩa là bạn vừa 'format' lại thế giới.",
+      "suggestedSetting": "Một phòng thi học sinh giỏi quốc gia với các con số bay lơ lửng quanh thí sinh",
+      "inspirationSource": "Tin về đề thi HSG quốc gia và 7 bài toán thiên niên kỷ",
+      "score": 88,
+      "reason": "Chủ đề học đường kết hợp giả thuyết mô phỏng luôn thu hút sự tranh luận của học sinh."
     },
     {
       "genre": "history_weird",
-      "title": "Vì Sao Kỵ Sĩ Thời Xưa Sợ Hãi Tiếng Động Kỳ Lạ Này Trên Chiến",
-      "hook": "Chỉ một tiếng vỗ tay nhẹ cũng đủ làm cả đạo quân ngã quỵ!",
-      "twist": "Đó không phải phép thuật, mà là tiếng búng tay của hàng nghìn con chim bồ câu giấu mặt.",
-      "suggestedSetting": "Bãi chiến trường thời trung cổ mờ sương",
-      "inspirationSource": "Zack D. Films | Why Pigeons Bob Their Heads",
-      "score": 90,
-      "reason": "Lấy cảm hứng từ hành vi động vật kỳ lạ để giải thích một sự kiện lịch sử giả tưởng đầy cuốn hút."
+      "title": "Tại Sao Con Chim Này Lại Cứu Sống Cả Một Ngôi Làng?",
+      "hook": "Một con chim quý hiếm liên tục mổ vào đầu hai cậu bé để dẫn đường.",
+      "twist": "Nó không dẫn họ đến kho báu, mà dẫn họ đến một hầm trú ẩn ngay trước khi cơn sóng thần ập tới.",
+      "suggestedSetting": "Bờ biển Việt Nam với cảnh tượng thiên nhiên hùng vĩ và sinh vật lạ",
+      "inspirationSource": "Tin hai học sinh Đồng Nai giao nộp động vật quý hiếm",
+      "score": 85,
+      "reason": "Chuyện kể về linh tính động vật luôn có lượt giữ chân người xem (retention) rất cao."
     }
   ]
 }

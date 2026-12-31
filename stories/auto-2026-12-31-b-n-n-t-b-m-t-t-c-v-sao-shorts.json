@@ -1,0 +1,661 @@
+{
+  "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "mystery",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "cinemaMode": false,
+  "burnCaptions": true,
+  "seriesTag": "Mỗi Tối Một Chuyện",
+  "characterStyle": "bean2d",
+  "cast": {
+    "tourist": {
+      "name": "Gã du khách",
+      "color": "#2d5ea8",
+      "outfit": "streetHoodie",
+      "hair": "messy",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#2d5ea8"
+    },
+    "keeper": {
+      "name": "Lão bảo vệ",
+      "color": "#a35e22",
+      "outfit": "vest",
+      "hair": "old",
+      "hairColor": "#8a4b24",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": false,
+      "accentColor": "#a35e22"
+    }
+  },
+  "shots": [
+    {
+      "say": "Gã du khách vừa ấn nút, một ngôi sao trên trời bỗng tắt phụt!",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "pressButton",
+          "expression": "grin",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "btn",
+          "type": "mystery_button_3d",
+          "x": 0.72,
+          "z": 0.5,
+          "scale": 1,
+          "rotate": 0,
+          "label": "NÚT ĐỎ",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "tourist",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "một",
+          "actor": "tourist",
+          "pose": "point",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "id": "ev_press_btn",
+          "actor": "tourist",
+          "action": "pressButton",
+          "target": "btn.button",
+          "hand": "right",
+          "at": "khách",
+          "contactAt": "ấn",
+          "endAt": "một",
+          "sfx": "click"
+        }
+      ]
+    },
+    {
+      "say": "Cả khu chợ đêm Sài Gòn rực rỡ bỗng chốc bao phủ bởi bóng tối mịt mù.",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "night",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.3,
+          "z": 0.6,
+          "pose": "shiver",
+          "expression": "shocked",
+          "facing": "right",
+          "holding": "lantern",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "tourist",
+      "camera": "pullOut",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "fx": [
+        "fogCrawl"
+      ],
+      "beats": [
+        {
+          "at": "rỡ",
+          "actor": "tourist",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "rumble"
+      ],
+      "transition": "whipRight",
+      "events": [
+        {
+          "actor": "tourist",
+          "action": "step",
+          "direction": "right",
+          "distance": 0.12,
+          "targetX": 0.42,
+          "hand": "right",
+          "at": "Gòn"
+        }
+      ]
+    },
+    {
+      "say": "Gã run rẩy nhìn quanh, những người bán hàng xung quanh cũng biến mất không dấu vết.",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "night",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "lookL",
+          "expression": "scared",
+          "facing": "left",
+          "holding": "magnifier",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "tourist",
+      "camera": "orbit",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "bán",
+          "actor": "tourist",
+          "pose": "point",
+          "expression": "determined"
+        },
+        {
+          "at": "người",
+          "actor": "tourist",
+          "pose": "talk",
+          "expression": "scared"
+        },
+        {
+          "at": "cũng",
+          "actor": "tourist",
+          "pose": "point",
+          "expression": "scared"
+        }
+      ],
+      "sfx": [
+        "wind"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "tourist",
+          "action": "step",
+          "direction": "right",
+          "distance": 0.12,
+          "targetX": 0.62,
+          "hand": "right",
+          "at": "những"
+        }
+      ]
+    },
+    {
+      "say": "Nhưng chưa dừng lại ở đó, bầu trời bắt đầu nứt toác ra như một tấm gương vỡ.",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "night",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "tourist",
+      "camera": "craneUp",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [
+        "neonGlitchFrame"
+      ],
+      "beats": [
+        {
+          "at": "bắt",
+          "actor": "tourist",
+          "pose": "shockJump",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "glass"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Một bàn tay khổng lồ thò xuống từ đám mây, tóm lấy chiếc đèn đường phía trước.",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.4,
+          "z": 0.6,
+          "pose": "backAway",
+          "expression": "mindBlown",
+          "facing": "right",
+          "holding": "lantern",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "tourist",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "từ",
+          "actor": "tourist",
+          "pose": "point",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "thud"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Anh chàng hét lên và bắt đầu chạy thục mạng qua những con phố vắng lặng.",
+      "bg": "void",
+      "location": "auto_night_market_saigon",
+      "time": "day",
+      "light": "night",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": -1.5,
+          "z": 0.5,
+          "pose": "run",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 2.2,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "tourist",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "tourist",
+          "pose": "point",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Đúng lúc gã tưởng mình sắp bị nuốt chửng, một giọng nói khàn đặc vang lên.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "keeper",
+          "x": 0.6,
+          "z": 0.4,
+          "pose": "accuse",
+          "expression": "angry",
+          "facing": "left",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "keeper",
+      "camera": "panLeft",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "creak"
+      ],
+      "transition": "whipLeft",
+      "quote": "keeper"
+    },
+    {
+      "say": "Gã sững sờ nhận ra mình đang đứng trong một đài thiên văn cũ kỹ.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.35,
+          "z": 0.5,
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "keeper",
+          "x": 0.7,
+          "z": 0.5,
+          "pose": "crossed",
+          "expression": "bored",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "tourist",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đài",
+          "actor": "keeper",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut"
+    },
+    {
+      "say": "Trước mặt gã là một mô hình thành phố tí hon với những bóng đèn led bé xíu.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.3,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "suspicious",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "model",
+          "type": "table",
+          "x": 0.55,
+          "z": 0.5,
+          "scale": 1,
+          "rotate": 0,
+          "label": "MÔ HÌNH QUẬN 1",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "prop:model",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [],
+      "sfx": [],
+      "transition": "cut"
+    },
+    {
+      "say": "Viên bảo vệ cằn nhằn rồi thò tay nhấc một chiếc xe đồ chơi ra khỏi đường.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "keeper",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "crouchPick",
+          "expression": "furious",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "keeper",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "rustle"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Gã thở phào nhẹ nhõm, hóa ra nãy giờ chỉ là trí tưởng tượng quá mức của mình.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.4,
+          "z": 0.5,
+          "pose": "laughBelly",
+          "expression": "sweatSmile",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "tourist",
+      "camera": "panRight",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "ra",
+          "actor": "tourist",
+          "pose": "talk",
+          "expression": "sweatSmile"
+        },
+        {
+          "at": "tưởng",
+          "actor": "tourist",
+          "pose": "talk",
+          "expression": "sweatSmile"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Nhưng khi nhìn lên trần nhà, gã thấy một con mắt khổng lồ đang nhìn xuống.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "horror_moon",
+      "grade": "horror_cold",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "freeze",
+          "expression": "terrified",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "extreme",
+      "focus": "tourist",
+      "camera": "dollyZoom",
+      "camAngle": "bird",
+      "lens": "telephoto",
+      "fx": [
+        "vignettePulse"
+      ],
+      "beats": [],
+      "sfx": [],
+      "transition": "cut",
+      "silenceDrop": true
+    },
+    {
+      "say": "Thì ra chính đài thiên văn này cũng chỉ nằm trong một cái hộp đồ chơi khác.",
+      "bg": "void",
+      "location": "auto_sky_observatory",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "tourist",
+          "x": 0.5,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "mindBlown",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "tourist",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [],
+      "sfx": [
+        "riser"
+      ],
+      "transition": "cut"
+    }
+  ]
+}

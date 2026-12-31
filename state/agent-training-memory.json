@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-30T23:59:19.886Z",
+  "updatedAt": "2026-12-31T09:02:17.208Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,9 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
+    "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: None",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
@@ -317,6 +320,20 @@
       "fullGatePassed": 24,
       "fullGateTotal": 24,
       "failedIds": []
+    },
+    {
+      "version": "v43",
+      "date": "2026-12-31",
+      "slug": "b-n-n-t-b-m-t-t-c-v-sao-shorts",
+      "lufs": -14.1,
+      "truePeak": -2.2,
+      "lra": 4.9,
+      "softFrames": 0,
+      "colorfulness": 46.3,
+      "flowMedian": 1.66,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ],
   "genrePerformance": {
@@ -328,9 +345,9 @@
     },
     "science_mystery": {
       "count": 2,
-      "avgViews": 1282,
+      "avgViews": 1286,
       "avgLikes": 9,
-      "score": 1687
+      "score": 1691
     },
     "whatif": {
       "count": 1,
@@ -360,7 +377,7 @@
   "winningHookPatterns": [
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1303,
+      "avgViews": 1307,
       "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
     },
     {
@@ -439,6 +456,18 @@
         "Ít dùng danh xưng vai trò sinh động",
         "9/10 cảnh trống đạo cụ (chỉ đứng nói suông)",
         "Thiếu cú lật giữa video (re-hook quanh giây 14–20)"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao #shorts",
+      "score": 89,
+      "grade": "A",
+      "weaknesses": [
+        "Ít dùng danh xưng vai trò sinh động",
+        "1 cảnh nhắc đám đông/giải chạy nhưng thiếu shot.crowd",
+        "11/13 cảnh trống đạo cụ (chỉ đứng nói suông)",
+        "Đoạn kết thiếu cú ngoặt bất ngờ rõ nét"
       ]
     }
   ]

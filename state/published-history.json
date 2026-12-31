@@ -1325,11 +1325,39 @@
       "scheduledAtUTC": "2026-12-31T04:15:00Z",
       "scheduledAtVN": "2026-12-31T11:15:00+07:00",
       "pendingComment": "Được chọn 1 lần: Có ngay 100 tỷ trong tài khoản (A) hay sở hữu Hệ Thống cày Level lên siêu nhân (B)? 👇",
-      "commentPosted": false,
+      "commentPosted": true,
       "thumbBPath": "out/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts/h-c-sinh-gi-u-nh-t-tr-ng-u-h-c-sinh-ngh-o-nh-ng-c-h-shorts-thumb-b-1280x720.jpg",
       "statsHistory": [],
       "createdAt": "2026-12-30T23:59:19.446Z",
-      "privacyStatus": "private"
+      "privacyStatus": "private",
+      "commentId": "UgwndqxMi__LwHppfSR4AaABAg"
+    },
+    {
+      "id": "auto-2026-12-31-1798707736791",
+      "slug": "b-n-n-t-b-m-t-t-c-v-sao-shorts",
+      "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao #shorts",
+      "titleVariants": [
+        "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
+        "Gã Du Khách Và Chiếc Nút Bấm Diệt Vong",
+        "Đừng Nghịch Đồ Chơi Ở Đài Thiên Văn"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "horror",
+      "source": "gemini-free",
+      "storyPath": "stories/auto-2026-12-31-b-n-n-t-b-m-t-t-c-v-sao-shorts.json",
+      "locations": [
+        "auto_night_market_saigon",
+        "auto_sky_observatory"
+      ],
+      "videoId": "FyynhuQOPfo",
+      "scheduledAtUTC": "2026-12-31T13:30:00Z",
+      "scheduledAtVN": "2026-12-31T20:30:00+07:00",
+      "pendingComment": "Nếu có một chiếc nút tắt được cả mặt trăng, bạn có dám ấn thử không? Soi kỹ giây thứ năm xem điều gì vừa biến mất nhé! 🌑✨",
+      "commentPosted": false,
+      "thumbBPath": "out/b-n-n-t-b-m-t-t-c-v-sao-shorts/b-n-n-t-b-m-t-t-c-v-sao-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2026-12-31T09:02:16.791Z"
     }
   ]
 }
