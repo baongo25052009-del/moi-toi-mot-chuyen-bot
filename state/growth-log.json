@@ -1,19 +1,31 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-30T19:26:26.212Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem) · đăng 1 bình luận mới",
+  "updatedAt": "2026-12-31T01:00:01.962Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)",
   "medianViews": 1151,
   "videosChecked": 16,
-  "commentsPostedThisRun": 1,
+  "commentsPostedThisRun": 0,
   "titlesSwappedThisRun": 0,
   "trackedVideos": [
+    {
+      "videoId": "CjXW56TvnkE",
+      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
+      "privacyStatus": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "commentPosted": false,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2026-12-31T11:15:00+07:00"
+    },
     {
       "videoId": "ogsWxGGaBUk",
       "title": "Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ",
       "privacyStatus": "public",
-      "views": 836,
+      "views": 930,
       "likes": 8,
-      "comments": 2,
+      "comments": 5,
       "commentPosted": true,
       "abStatus": "testing_a",
       "activeTitleLabel": "Bản A",
@@ -138,18 +150,6 @@
       "abStatus": "none",
       "activeTitleLabel": "Tiêu đề gốc",
       "scheduledAtVN": "2026-12-18T20:30:00+07:00"
-    },
-    {
-      "videoId": "SRfG4_jVd5U",
-      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Thở Dưới Nước Mãi Mãi?",
-      "privacyStatus": "public",
-      "views": 1389,
-      "likes": 7,
-      "comments": 1,
-      "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
-      "scheduledAtVN": "2026-12-15T19:00:00+07:00"
     }
   ],
   "entries": [
@@ -242,6 +242,11 @@
       "videoId": "ogsWxGGaBUk",
       "action": "comment_posted",
       "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Tốc Độ Ánh Sáng Đấu Năng Lực Đọc Suy Nghĩ\""
+    },
+    {
+      "at": "2026-12-31T01:00:01.962Z",
+      "action": "stats_checked",
+      "summary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)"
     }
   ]
 }
