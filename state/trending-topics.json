@@ -1,27 +1,27 @@
 {
   "version": "v41",
-  "updatedAt": "2026-12-31T09:37:46.438Z",
-  "sourceProvider": "gemini-free:gemini-4-hydrogen",
+  "updatedAt": "2026-12-31T22:43:21.924Z",
+  "sourceProvider": "gemini-free:gemini-3-flash-preview",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 8,
+    "vnTrends": 6,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
   },
   "winningPatterns": [
-    "Chuyện kể 1 biến cố bất ngờ (5/10 video nhiều view nhất)",
-    "Mở câu hỏi tò mò (Tại sao?) (3/10 video nhiều view nhất)",
-    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)",
-    "Neo con số cụ thể gây tò mò (1/10 video nhiều view nhất)"
+    "Chuyện kể 1 biến cố bất ngờ (6/10 video nhiều view nhất)",
+    "Mở câu hỏi tò mò (Tại sao?) (2/10 video nhiều view nhất)",
+    "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (1/10 video nhiều view nhất)",
+    "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)"
   ],
   "hotShorts": [
     {
       "channel": "Ricks Clips",
       "title": "The Emperor's Biggest Fear",
-      "views": 18000000,
-      "viewsText": "18 triệu lượt xem",
+      "views": 19000000,
+      "viewsText": "19 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -34,36 +34,36 @@
     {
       "channel": "Ricks Clips",
       "title": "The Worst Job On The Highway",
-      "views": 4200000,
-      "viewsText": "4,2 triệu lượt xem",
+      "views": 5700000,
+      "viewsText": "5,7 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How Vending Machines Work 🤯",
+      "views": 5200000,
+      "viewsText": "5,2 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Deadliest Sword Move",
-      "views": 3600000,
-      "viewsText": "3,6 triệu lượt xem",
+      "views": 3800000,
+      "viewsText": "3,8 triệu lượt xem",
       "patternNote": "Thử thách / Giới hạn cực đoan"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Why Pigeons Bob Their Heads 🤔",
-      "views": 3400000,
-      "viewsText": "3,4 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+      "title": "These Bats Kept Getting Caught In A Golf Net 😢",
+      "views": 3800000,
+      "viewsText": "3,8 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Spike Effect",
-      "views": 2900000,
-      "viewsText": "2,9 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "These Bats Kept Getting Caught In A Golf Net 😢",
-      "views": 2400000,
-      "viewsText": "2,4 triệu lượt xem",
+      "views": 3000000,
+      "viewsText": "3 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -75,82 +75,94 @@
     },
     {
       "channel": "Zack D. Films",
-      "title": "The Factory Worker Linked To 40 Crimes 😨",
-      "views": 2100000,
-      "viewsText": "2,1 triệu lượt xem",
-      "patternNote": "Neo con số cụ thể gây tò mò"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "She Had To Wear Clothes She Hated 😳",
-      "views": 2000000,
-      "viewsText": "2 triệu lượt xem",
+      "title": "Could Cyclops Roast A Marshmallow 🤔",
+      "views": 2200000,
+      "viewsText": "2,2 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Changing The Past With A Time Machine 🤔",
+      "title": "She Had To Wear Clothes She Hated 😳",
+      "views": 2200000,
+      "viewsText": "2,2 triệu lượt xem",
+      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "How Many Awnings Would Stop Your Fall 🤔",
+      "views": 1900000,
+      "viewsText": "1,9 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
+      "title": "The Giant’s Last Song 😔 (fiction)",
       "views": 1900000,
       "viewsText": "1,9 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
-      "channel": "Zack D. Films",
-      "title": "The Giant’s Last Song 😔 (fiction)",
-      "views": 1800000,
-      "viewsText": "1,8 triệu lượt xem",
+      "channel": "Ricks Clips",
+      "title": "The Prisoner Who Tunneled Into a Bank",
+      "views": 1500000,
+      "viewsText": "1,5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
-      "title": "Could Cyclops Roast A Marshmallow 🤔",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "How Vending Machines Work 🤯",
-      "views": 1600000,
-      "viewsText": "1,6 triệu lượt xem",
-      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+      "title": "Where Did The Missing $1 Go 🤔",
+      "views": 1500000,
+      "viewsText": "1,5 triệu lượt xem",
+      "patternNote": "Neo con số cụ thể gây tò mò"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
       "title": "Ru Nửa Vầng Trăng - Hoài An | Nghe Đi Nghe Lại Không Chán Vì Giọng Hát Ngọt Như Mía Phối Cực Êm Tai",
-      "meta": "2,2 triệu lượt xem",
+      "meta": "2,4 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "177K lượt xem",
+      "meta": "199K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "BI HUỲNH MỞ 100 BOX SKIN TRADE THƯỢNG VỤ BẠC TỶ TRONG BLOX FRUITS",
-      "meta": "2,5 triệu lượt xem",
+      "meta": "2,6 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Tìm Em - Quốc Thiên ft. HNGLE | Live Concert SKYNOTE 2026",
-      "meta": "7,8 triệu lượt xem",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "yt_popular_vn",
-      "title": "DISCO REMIX THẬP NIÊN 90 CỰC CUỐN - NGƯỜI EM XÓM ĐẠO | MIMI | Cô gái mập dễ thương có giọng hát ....",
-      "meta": "1,9 triệu lượt xem",
+      "meta": "8,2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Đừng Mở Cửa Cho Sinh Tố Team Cổ Dài Lúc 3H Sáng!",
-      "meta": "764K lượt xem",
+      "meta": "882K lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "yt_popular_vn",
+      "title": "LK Nhạc BOLERO 5.0* ALBUM THANH NHÀN Toàn Bài Hay 👉 Nhạc Vàng Xưa Dễ Nghe - CỰC ÊM TAI CẢ XÓM PHÊ",
+      "meta": "790K lượt xem",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Công cụ AI đứng sau loạt vụ tấn công mạng toàn cầu",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
+    },
+    {
+      "source": "sci_vn",
+      "title": "Năm bội thu của SpaceX",
+      "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
@@ -161,33 +173,15 @@
     },
     {
       "source": "sci_vn",
-      "title": "Hai học sinh Đồng Nai tự giác giao nộp động vật quý hiếm",
-      "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Công cụ AI đứng sau loạt vụ tấn công mạng toàn cầu",
-      "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "sci_vn",
       "title": "Công an TP.HCM tạm giữ hình sự Facebooker Tần Nguyễn vì đăng tải video sai lệch",
       "meta": "Tin khoa học VN",
       "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
-      "title": "Áp lực của phụ nữ độc thân tuổi 40",
+      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
       "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "sci_vn",
-      "title": "Tôi mất hết người thân, nhà cửa vì mảnh đất thừa kế bị bác ruột độc chiếm",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
+      "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
@@ -197,32 +191,38 @@
     },
     {
       "source": "sci_vn",
-      "title": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
+      "title": "Tiếp nhận nhiều trẻ em bị đột quỵ não dù trước đó hoàn toàn khỏe mạnh",
       "meta": "Tin khoa học VN",
-      "genreHint": "history_weird"
+      "genreHint": "whatif"
     },
     {
-      "source": "trends_vn",
-      "title": "xo so mn",
-      "meta": "20000+ lượt tìm",
+      "source": "sci_vn",
+      "title": "Toyota giảm doanh số 10 tháng liên tiếp do áp lực từ Trung Quốc",
+      "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "melbourne city fc",
+      "title": "lionel messi",
       "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "đánh bạc",
-      "meta": "500+ lượt tìm",
+      "title": "thứ hạng của al ittihad gặp al taawon",
+      "meta": "2000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "chúc mừng năm mới 2027",
-      "meta": "200+ lượt tìm",
+      "title": "lời chúc năm mới 2027",
+      "meta": "100+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "new year's day",
+      "meta": "2000+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -270,80 +270,80 @@
       "likes": 6
     },
     {
+      "videoId": "CjXW56TvnkE",
+      "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
+      "genre": "history_weird",
+      "views": 1231,
+      "likes": 6
+    },
+    {
       "videoId": "5yH0k_pQNUg",
       "title": "Sẽ Ra Sao Nếu Chiếc Gương Trong Phòng Bạn Phản Chiếu Chậm Hơn 3 Giây?",
       "genre": "horror",
       "views": 1189,
       "likes": 5
-    },
-    {
-      "videoId": "kFOWoS5K1J4",
-      "title": "Thám Tử Số 1 Thế Giới Đấu Kẻ Nói Dối Hoàn Hảo Nhất!",
-      "genre": "clever_trick",
-      "views": 1165,
-      "likes": 9
     }
   ],
   "viralIdeaQueue": [
     {
-      "genre": "rule_bent",
-      "title": "Sẽ Ra Sao Nếu Mọi Thứ Nảy Gấp 100 Lần Trong 5 Phút?",
-      "hook": "Bạn đánh rơi chiếc thìa sắt và nó bắn thủng luôn trần nhà.",
-      "twist": "Hết 5 phút, xe cộ và người đi đường rơi bịch xuống mặt đất an toàn, còn chiếc thìa của bạn mới từ trên mây rớt xuống gõ đúng đỉnh đầu.",
-      "suggestedSetting": "Ngã tư đường phố hiện đại với quán cà phê vỉa hè và xe cộ đông đúc",
-      "inspirationSource": "Chuyện Gì Xảy Ra Khi Mọi Ma Sát Biến Mất Sạch Trong Mười Phút?",
-      "score": 95,
-      "reason": "Ý tưởng bẻ cong vật lý quen thuộc tạo ra chuỗi cảnh 3D hài hước dễ hiểu và nối tiếp công thức video đang đứng đầu kênh."
-    },
-    {
-      "genre": "history_weird",
-      "title": "Bẫy Nam Châm 10 Tấn Khiến Mọi Sát Thủ Đều Đầu Hàng",
-      "hook": "Vị vua đặt tảng đá đen 10 tấn ngay cổng để bắt sát thủ.",
-      "twist": "Tảng đá hút dính chặt mọi thanh kiếm sắt giấu trong áo, nhưng sát thủ cuối cùng lại lọt qua nhờ cầm dao bằng tre và khiến vị vua phải đổi sang đặt bẫy ngay trước cổng.",
-      "suggestedSetting": "Cổng gỗ khổng lồ của cung điện cổ trang treo đèn lồng đỏ rực",
-      "inspirationSource": "Ricks Clips - The Emperor's Biggest Fear (18 triệu lượt xem)",
-      "score": 93,
-      "reason": "Mô phỏng đúng công thức biến cố cung đình đầy kịch tính của video 18 triệu lượt xem với đạo cụ 3D rõ ràng."
-    },
-    {
       "genre": "science_mystery",
-      "title": "Vì Sao 1 Mẩu Bánh Mì Có Thể Phá Hủy Cả Trạm Vũ Trụ?",
-      "hook": "Mang bánh mì lên vũ trụ, cả trạm bỗng hú còi báo động đỏ.",
-      "twist": "Hàng ngàn vụn bánh lơ lửng chui tọt vào bảng mạch gây chập cháy, nên phi hành gia chỉ được ăn bánh dẻo không vụn thay cho ổ bánh mì vừa làm cả trạm hú còi.",
-      "suggestedSetting": "Khoang điều khiển trạm vũ trụ không trọng lực đầy nút bấm phát sáng",
-      "inspirationSource": "Zack D. Films & video Bí Ẩn Tàu Ngầm Ma Mắc Kẹt Dưới Lớp Băng",
-      "score": 91,
-      "reason": "Sự thật khoa học ngược đời về món ăn quen thuộc gây tò mò mạnh và rất dễ dựng hình 3D trong môi trường không trọng lực."
+      "title": "Tại Sao Bạn Không Nên Ăn Kem Khi Đang Chạy Bộ?",
+      "hook": "Bạn vừa cắn một miếng kem lạnh và đột nhiên não bộ bị 'đóng băng' cứng đờ.",
+      "twist": "Mạch máu não co lại quá nhanh khiến cơ thể tưởng bạn đang ở Bắc Cực.",
+      "suggestedSetting": "Công viên mùa hè với hiệu ứng tia X nhìn xuyên thấu mạch máu não",
+      "inspirationSource": "Zack D. Films (Cơ chế cơ thể) + Tin trẻ em đột quỵ não",
+      "score": 95,
+      "reason": "Giải mã hiện tượng 'brain freeze' bằng hình ảnh 3D trực quan cực kỳ thu hút sự tò mò."
     },
     {
-      "genre": "clever_trick",
-      "title": "Tên Trộm Mở 99 Két Sắt Nhưng Không Lấy 1 Đồng Nào!",
-      "hook": "Tên trộm cạy tung 99 két sắt rồi thản nhiên bỏ đi tay trắng.",
-      "twist": "Hôm sau ông chủ hoảng loạn đặt mua 99 chiếc két siêu bền mới tinh, không ngờ gã bán hàng chính là tên trộm hôm qua chuẩn bị đi mở thử lô mới.",
-      "suggestedSetting": "Hầm chứa két sắt ngân hàng sáng rực tia laser bảo vệ màu đỏ",
-      "inspirationSource": "Zack D. Films - The Factory Worker Linked To 40 Crimes & trend mở 100 box",
-      "score": 90,
-      "reason": "Con số 99 kết hợp hành động phi lý của tên trộm giữ chân người xem chờ câu trả lời đến giây cuối cùng."
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Mọi Thứ Bạn Chạm Vào Đều Biến Thành AI?",
+      "hook": "Bạn vừa chạm tay vào chiếc bánh mì và nó bắt đầu... đòi kết nối wifi.",
+      "twist": "Ngay cả đôi dép cũng từ chối cho bạn đi vì bạn chưa cập nhật phần mềm.",
+      "suggestedSetting": "Căn bếp hiện đại nơi các đồ vật mọc thêm mắt và miệng robot",
+      "inspirationSource": "Tin khoa học VN (Công cụ AI tấn công mạng) + What if",
+      "score": 94,
+      "reason": "Đánh vào nỗi sợ thầm kín và sự hài hước khi công nghệ xâm chiếm đời sống quá mức."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Bộ Giáp 'Khói Đóng Băng' Và Thử Thách 1000 Độ C",
+      "hook": "Sẽ ra sao nếu bạn mặc bộ đồ làm từ loại vật liệu nhẹ nhất thế giới?",
+      "twist": "Nó chịu được lửa nhưng vì quá nhẹ, một cái hắt hơi cũng thổi bay bạn đi.",
+      "suggestedSetting": "Phòng thí nghiệm với ngọn lửa khổng lồ và vật liệu Aerogel mờ ảo",
+      "inspirationSource": "Tin khoa học VN (Khói đóng băng chịu nhiệt 1000 độ C)",
+      "score": 92,
+      "reason": "Tận dụng vật liệu có thật đang hot để tạo ra tình huống hài hước, nghịch lý."
     },
     {
       "genre": "scifi",
-      "title": "Robot Hút Bụi Cứ Canh 1 Viên Gạch Suốt 7 Đêm Liền!",
-      "hook": "Nửa đêm, robot hút bụi bỗng dừng phắt, rọi đèn vào một viên gạch.",
-      "twist": "Bẩy viên gạch lên, bạn thấy chiếc camera giấu kín bên dưới đang bị robot dùng thân che kín, rồi nó lặng lẽ lăn sang viên gạch kế tiếp và lại dừng phắt.",
-      "suggestedSetting": "Phòng khách tối đèn vào ban đêm với sàn lát gạch và ánh đèn LED xanh",
-      "inspirationSource": "Tin AI tấn công mạng & trend kinh dị ban đêm đang nổi tại Việt Nam",
-      "score": 89,
-      "reason": "Kết hợp đồ gia dụng quen thuộc với yếu tố công nghệ rùng rợn tạo cảm giác hồi hộp nhẹ nhàng và vòng lặp ám ảnh."
+      "title": "Chiếc Máy Tính Chỉ Giải Được Một Đáp Án Duy Nhất",
+      "hook": "Nhà toán học tìm thấy máy tính có thể giải mọi bài toán thiên niên kỷ.",
+      "twist": "Khi gõ 'Khi nào tôi giàu?', nó luôn hiện ra ảnh ông ấy đang làm việc.",
+      "suggestedSetting": "Thư viện cổ kính với chiếc máy tính cơ khí bằng vàng ròng",
+      "inspirationSource": "Tin khoa học VN (Bảy bài toán thiên niên kỷ) + Zack D. Films",
+      "score": 91,
+      "reason": "Lồng ghép yếu tố trí tuệ vào một thông điệp thực tế, dễ tạo thảo luận ở phần bình luận."
     },
     {
-      "genre": "science_mystery",
-      "title": "Tại Sao Đàn Quạ Chỉ Chờ Đèn Đỏ Mới Dám Ăn Hạt Rơi?",
-      "hook": "Con quạ ném thẳng hạt cứng từ cột đèn xuống bánh xe tải.",
-      "twist": "Nó canh đèn xanh cho xe cán nát vỏ cứng rồi đợi đèn đỏ xe dừng hẳn mới ung dung đi bộ qua vạch kẻ đường nhặt ăn như con quạ bên cạnh đang rình ném.",
-      "suggestedSetting": "Vạch kẻ đường cho người đi bộ dưới cột đèn giao thông ngã tư",
-      "inspirationSource": "Zack D. Films - Why Pigeons Bob Their Heads (3,4 triệu lượt xem)",
-      "score": 88,
-      "reason": "Hành vi thông minh có thật của loài vật ở bối cảnh đường phố gần gũi giúp người xem vừa bất ngờ vừa thích thú."
+      "genre": "history_weird",
+      "title": "Bí Ẩn Về Bộ Đồ Khiến Mọi Mũi Tên Đều Đi Chệch Hướng",
+      "hook": "Tại sao chiến binh này không cần khiên nhưng vẫn sống sót giữa cơn mưa tên?",
+      "twist": "Bí mật nằm ở lớp tơ tằm đặc biệt khiến mũi tên bị trượt đi thay vì đâm xuyên.",
+      "suggestedSetting": "Chiến trường cổ đại với hàng ngàn mũi tên bay theo hiệu ứng chậm (slow-motion)",
+      "inspirationSource": "Ricks Clips (The Deadliest Sword Move) + Lịch sử quân sự",
+      "score": 90,
+      "reason": "Sử dụng kiến thức vật lý lịch sử để giải thích một hiện tượng trông như phép thuật."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Nghề Đáng Sợ Nhất Trước Khi Có Đồng Hồ Báo Thức",
+      "hook": "Làm sao để thức dậy đúng 4 giờ sáng khi cả thế giới chưa có đồng hồ?",
+      "twist": "Người đánh thức bạn thực ra bị đánh thức bởi một người... chuyên gõ cửa khác.",
+      "suggestedSetting": "Con phố London cổ điển sương mù với những cây gậy dài gõ cửa sổ",
+      "inspirationSource": "Ricks Clips (The Worst Job) + Lịch sử kỳ lạ",
+      "score": 89,
+      "reason": "Kể về một sự thật lịch sử ít người biết dưới dạng câu chuyện gây tò mò về vòng lặp."
     }
   ]
 }

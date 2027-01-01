@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2026-12-31T09:37:46.448Z",
+  "updatedAt": "2027-01-01T00:39:50.066Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -18,6 +18,8 @@
     "chromaP90Min": 52
   },
   "learnedRules": [
+    "AUTO-TRAIN VISION-S1: Lỗi phân lớp nhân vật ở cảnh công viên khiến nhân vật áo vàng trông như bị cắt ngang bởi nhân vật áo xanh.",
+    "AUTO-TRAIN VISION-S1: Màn hình máy tính ở hậu cảnh S1 hoàn toàn trống trơn, thiếu giao diện thực tế.",
     "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
     "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
@@ -334,14 +336,28 @@
       "fullGatePassed": 24,
       "fullGateTotal": 24,
       "failedIds": []
+    },
+    {
+      "version": "v43",
+      "date": "2027-01-01",
+      "slug": "ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts",
+      "lufs": -14,
+      "truePeak": -2.3,
+      "lra": 4.3,
+      "softFrames": 0,
+      "colorfulness": 70.7,
+      "flowMedian": 2.02,
+      "fullGatePassed": 24,
+      "fullGateTotal": 24,
+      "failedIds": []
     }
   ],
   "genrePerformance": {
     "history_weird": {
-      "count": 1,
-      "avgViews": 1389,
-      "avgLikes": 7,
-      "score": 1704
+      "count": 2,
+      "avgViews": 1310,
+      "avgLikes": 6.5,
+      "score": 1603
     },
     "science_mystery": {
       "count": 2,
@@ -366,12 +382,6 @@
       "avgViews": 1216,
       "avgLikes": 5.5,
       "score": 1464
-    },
-    "clever_trick": {
-      "count": 1,
-      "avgViews": 1165,
-      "avgLikes": 9,
-      "score": 1570
     }
   },
   "winningHookPatterns": [
@@ -402,12 +412,11 @@
     }
   ],
   "recommendedGenreWeights": {
-    "history_weird": 1.47,
+    "history_weird": 1.42,
     "science_mystery": 1.46,
     "whatif": 1.44,
     "rule_bent": 1.5,
-    "horror": 1.35,
-    "clever_trick": 1.4
+    "horror": 1.35
   },
   "critiqueHistory": [
     {
@@ -468,6 +477,18 @@
         "1 cảnh nhắc đám đông/giải chạy nhưng thiếu shot.crowd",
         "11/13 cảnh trống đạo cụ (chỉ đứng nói suông)",
         "Đoạn kết thiếu cú ngoặt bất ngờ rõ nét"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới #shorts",
+      "score": 61,
+      "grade": "C",
+      "weaknesses": [
+        "Câu mở đầu quá dài (22 từ — nguy cơ bị lướt qua ở giây 2)",
+        "Ít dùng danh xưng vai trò sinh động",
+        "8/10 cảnh trống đạo cụ (chỉ đứng nói suông)",
+        "Thiếu cú lật giữa video (re-hook quanh giây 14–20)"
       ]
     }
   ]

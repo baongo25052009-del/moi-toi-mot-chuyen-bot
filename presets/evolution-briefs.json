@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-12-31T09:37:46.448Z",
-  "source": "gemini-free:gemini-4-hydrogen + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
+  "updatedAt": "2027-01-01T00:39:50.066Z",
+  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Màn hình máy tính ở hậu cảnh S1 hoàn toàn trống trơn, thiếu giao diện thực tế.",
+    "AUTO-TRAIN VISION-S1: Lỗi phân lớp nhân vật ở cảnh công viên khiến nhân vật áo vàng trông như bị cắt ngang bởi nhân vật áo xanh.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
     "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
@@ -9,52 +11,50 @@
     "AUTO-TRAIN VISION-S1: None",
     "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
     "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
-    "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm.",
-    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1297 views TB) đang hút người xem nhất trên kênh.",
-    "Duy trì một đại bối cảnh 3D liền mạch xuyên suốt 45-58 giây, tuyệt đối không nhảy cóc không gian địa lý ngẫu nhiên."
+    "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm."
   ],
   "freshViralIdeas": [
     {
-      "genre": "rule_bent",
-      "title": "Sẽ Ra Sao Nếu Mọi Thứ Nảy Gấp 100 Lần Trong 5 Phút?",
-      "hook": "Bạn đánh rơi chiếc thìa sắt và nó bắn thủng luôn trần nhà.",
-      "twist": "Hết 5 phút, xe cộ và người đi đường rơi bịch xuống mặt đất an toàn, còn chiếc thìa của bạn mới từ trên mây rớt xuống gõ đúng đỉnh đầu.",
-      "suggestedSetting": "Ngã tư đường phố hiện đại với quán cà phê vỉa hè và xe cộ đông đúc"
-    },
-    {
-      "genre": "history_weird",
-      "title": "Bẫy Nam Châm 10 Tấn Khiến Mọi Sát Thủ Đều Đầu Hàng",
-      "hook": "Vị vua đặt tảng đá đen 10 tấn ngay cổng để bắt sát thủ.",
-      "twist": "Tảng đá hút dính chặt mọi thanh kiếm sắt giấu trong áo, nhưng sát thủ cuối cùng lại lọt qua nhờ cầm dao bằng tre và khiến vị vua phải đổi sang đặt bẫy ngay trước cổng.",
-      "suggestedSetting": "Cổng gỗ khổng lồ của cung điện cổ trang treo đèn lồng đỏ rực"
-    },
-    {
       "genre": "science_mystery",
-      "title": "Vì Sao 1 Mẩu Bánh Mì Có Thể Phá Hủy Cả Trạm Vũ Trụ?",
-      "hook": "Mang bánh mì lên vũ trụ, cả trạm bỗng hú còi báo động đỏ.",
-      "twist": "Hàng ngàn vụn bánh lơ lửng chui tọt vào bảng mạch gây chập cháy, nên phi hành gia chỉ được ăn bánh dẻo không vụn thay cho ổ bánh mì vừa làm cả trạm hú còi.",
-      "suggestedSetting": "Khoang điều khiển trạm vũ trụ không trọng lực đầy nút bấm phát sáng"
+      "title": "Tại Sao Bạn Không Nên Ăn Kem Khi Đang Chạy Bộ?",
+      "hook": "Bạn vừa cắn một miếng kem lạnh và đột nhiên não bộ bị 'đóng băng' cứng đờ.",
+      "twist": "Mạch máu não co lại quá nhanh khiến cơ thể tưởng bạn đang ở Bắc Cực.",
+      "suggestedSetting": "Công viên mùa hè với hiệu ứng tia X nhìn xuyên thấu mạch máu não"
     },
     {
-      "genre": "clever_trick",
-      "title": "Tên Trộm Mở 99 Két Sắt Nhưng Không Lấy 1 Đồng Nào!",
-      "hook": "Tên trộm cạy tung 99 két sắt rồi thản nhiên bỏ đi tay trắng.",
-      "twist": "Hôm sau ông chủ hoảng loạn đặt mua 99 chiếc két siêu bền mới tinh, không ngờ gã bán hàng chính là tên trộm hôm qua chuẩn bị đi mở thử lô mới.",
-      "suggestedSetting": "Hầm chứa két sắt ngân hàng sáng rực tia laser bảo vệ màu đỏ"
+      "genre": "whatif",
+      "title": "Sẽ Ra Sao Nếu Mọi Thứ Bạn Chạm Vào Đều Biến Thành AI?",
+      "hook": "Bạn vừa chạm tay vào chiếc bánh mì và nó bắt đầu... đòi kết nối wifi.",
+      "twist": "Ngay cả đôi dép cũng từ chối cho bạn đi vì bạn chưa cập nhật phần mềm.",
+      "suggestedSetting": "Căn bếp hiện đại nơi các đồ vật mọc thêm mắt và miệng robot"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Bộ Giáp 'Khói Đóng Băng' Và Thử Thách 1000 Độ C",
+      "hook": "Sẽ ra sao nếu bạn mặc bộ đồ làm từ loại vật liệu nhẹ nhất thế giới?",
+      "twist": "Nó chịu được lửa nhưng vì quá nhẹ, một cái hắt hơi cũng thổi bay bạn đi.",
+      "suggestedSetting": "Phòng thí nghiệm với ngọn lửa khổng lồ và vật liệu Aerogel mờ ảo"
     },
     {
       "genre": "scifi",
-      "title": "Robot Hút Bụi Cứ Canh 1 Viên Gạch Suốt 7 Đêm Liền!",
-      "hook": "Nửa đêm, robot hút bụi bỗng dừng phắt, rọi đèn vào một viên gạch.",
-      "twist": "Bẩy viên gạch lên, bạn thấy chiếc camera giấu kín bên dưới đang bị robot dùng thân che kín, rồi nó lặng lẽ lăn sang viên gạch kế tiếp và lại dừng phắt.",
-      "suggestedSetting": "Phòng khách tối đèn vào ban đêm với sàn lát gạch và ánh đèn LED xanh"
+      "title": "Chiếc Máy Tính Chỉ Giải Được Một Đáp Án Duy Nhất",
+      "hook": "Nhà toán học tìm thấy máy tính có thể giải mọi bài toán thiên niên kỷ.",
+      "twist": "Khi gõ 'Khi nào tôi giàu?', nó luôn hiện ra ảnh ông ấy đang làm việc.",
+      "suggestedSetting": "Thư viện cổ kính với chiếc máy tính cơ khí bằng vàng ròng"
     },
     {
-      "genre": "science_mystery",
-      "title": "Tại Sao Đàn Quạ Chỉ Chờ Đèn Đỏ Mới Dám Ăn Hạt Rơi?",
-      "hook": "Con quạ ném thẳng hạt cứng từ cột đèn xuống bánh xe tải.",
-      "twist": "Nó canh đèn xanh cho xe cán nát vỏ cứng rồi đợi đèn đỏ xe dừng hẳn mới ung dung đi bộ qua vạch kẻ đường nhặt ăn như con quạ bên cạnh đang rình ném.",
-      "suggestedSetting": "Vạch kẻ đường cho người đi bộ dưới cột đèn giao thông ngã tư"
+      "genre": "history_weird",
+      "title": "Bí Ẩn Về Bộ Đồ Khiến Mọi Mũi Tên Đều Đi Chệch Hướng",
+      "hook": "Tại sao chiến binh này không cần khiên nhưng vẫn sống sót giữa cơn mưa tên?",
+      "twist": "Bí mật nằm ở lớp tơ tằm đặc biệt khiến mũi tên bị trượt đi thay vì đâm xuyên.",
+      "suggestedSetting": "Chiến trường cổ đại với hàng ngàn mũi tên bay theo hiệu ứng chậm (slow-motion)"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Nghề Đáng Sợ Nhất Trước Khi Có Đồng Hồ Báo Thức",
+      "hook": "Làm sao để thức dậy đúng 4 giờ sáng khi cả thế giới chưa có đồng hồ?",
+      "twist": "Người đánh thức bạn thực ra bị đánh thức bởi một người... chuyên gõ cửa khác.",
+      "suggestedSetting": "Con phố London cổ điển sương mù với những cây gậy dài gõ cửa sổ"
     }
   ],
   "evolvedLocations": [
