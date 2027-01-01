@@ -1793,6 +1793,35 @@
       "privacyStatus": "public",
       "publishedAt": "2027-01-01T04:15:16Z",
       "commentId": "UgzFJbeqh2YiWWjmbO54AaABAg"
+    },
+    {
+      "id": "auto-2027-01-01-1798794575802",
+      "slug": "s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h-n-trong-7-ng-y-shorts",
+      "title": "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày? #shorts",
+      "titleVariants": [
+        "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày?",
+        "Bí ẩn khoa học: Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn",
+        "Sự thật đằng sau sẽ ra sao nếu mặt trời bỗng tắt hẳn"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "science_mystery",
+      "source": "script-bank-100",
+      "episodeId": "E047",
+      "storyPath": "stories/auto-2027-01-01-s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h.json",
+      "locations": [
+        "open_world_city",
+        "open_world_snow_mountain",
+        "open_world_bunker_shelter"
+      ],
+      "videoId": "ey1Y2qC4W0g",
+      "scheduledAtUTC": "2027-01-01T13:30:00Z",
+      "scheduledAtVN": "2027-01-01T20:30:00+07:00",
+      "pendingComment": "Nếu Mặt Trời tắt 7 ngày và trời lạnh -40°C, bạn sẽ trú ở nhà (A) hay xuống ga tàu điện ngầm sâu dưới đất (B)? 👇",
+      "commentPosted": false,
+      "thumbBPath": "out/s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h-n-trong-7-ng-y-shorts/s-ra-sao-n-u-m-t-tr-i-b-ng-t-t-h-n-trong-7-ng-y-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2027-01-01T09:09:35.802Z"
     }
   ]
 }

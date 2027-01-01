@@ -193,6 +193,14 @@
       "ok": true,
       "summary": "0 actions (changed=false)",
       "actions": []
+    },
+    {
+      "timestamp": "2027-01-01T08:20:27.213Z",
+      "kind": "assets",
+      "target": "locations/_objects.json",
+      "ok": true,
+      "summary": "0 actions (changed=false)",
+      "actions": []
     }
   ]
 }

@@ -1,60 +1,60 @@
 {
-  "updatedAt": "2027-01-01T00:39:50.066Z",
+  "updatedAt": "2027-01-01T09:09:36.155Z",
   "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1389 views TB) đang hút người xem nhất trên kênh.",
+    "AUTO-TRAIN VISION-S1: Không phát hiện lỗi bóng ma hay chồng hình trên khuôn mặt nhân vật.",
+    "AUTO-TRAIN VISION-S1: Các đạo cụ 2D ở hậu cảnh trong phân cảnh hầm trú ẩn có cảm giác hơi lơ lửng so với sàn 3D.",
     "AUTO-TRAIN VISION-S1: Màn hình máy tính ở hậu cảnh S1 hoàn toàn trống trơn, thiếu giao diện thực tế.",
     "AUTO-TRAIN VISION-S1: Lỗi phân lớp nhân vật ở cảnh công viên khiến nhân vật áo vàng trông như bị cắt ngang bởi nhân vật áo xanh.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
     "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
-    "AUTO-TRAIN VISION-S1: None",
-    "AUTO-TRAIN VISION-S1: Slight prop scaling inconsistency in handheld props",
-    "AUTO-TRAIN VISION-S1: Lỗi đạo cụ (bàn/table) đè lên thân nhân vật trong phân cảnh thành phố gây mất tự nhiên.",
-    "AUTO-TRAIN VISION-S1: Hiệu ứng đường kẻ tốc độ (speedlines) xuất hiện trong các cảnh nhân vật đứng yên hoặc tương tác chậm."
+    "AUTO-TRAIN VISION-S1: None"
   ],
   "freshViralIdeas": [
     {
       "genre": "science_mystery",
-      "title": "Tại Sao Bạn Không Nên Ăn Kem Khi Đang Chạy Bộ?",
-      "hook": "Bạn vừa cắn một miếng kem lạnh và đột nhiên não bộ bị 'đóng băng' cứng đờ.",
-      "twist": "Mạch máu não co lại quá nhanh khiến cơ thể tưởng bạn đang ở Bắc Cực.",
-      "suggestedSetting": "Công viên mùa hè với hiệu ứng tia X nhìn xuyên thấu mạch máu não"
+      "title": "Bí Ẩn Loại Khói Đóng Băng Chịu Nhiệt 1000 Độ C",
+      "hook": "Bạn có tin một miếng khói mỏng manh lại chặn được ngọn lửa khò?",
+      "twist": "Dù cách nhiệt cực tốt nhưng nó sẽ hút sạch nước làm da bạn nứt toẻ.",
+      "suggestedSetting": "Phòng thí nghiệm hiện đại với vòi phun lửa và miếng Aerogel"
     },
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Mọi Thứ Bạn Chạm Vào Đều Biến Thành AI?",
-      "hook": "Bạn vừa chạm tay vào chiếc bánh mì và nó bắt đầu... đòi kết nối wifi.",
-      "twist": "Ngay cả đôi dép cũng từ chối cho bạn đi vì bạn chưa cập nhật phần mềm.",
-      "suggestedSetting": "Căn bếp hiện đại nơi các đồ vật mọc thêm mắt và miệng robot"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Bộ Giáp 'Khói Đóng Băng' Và Thử Thách 1000 Độ C",
-      "hook": "Sẽ ra sao nếu bạn mặc bộ đồ làm từ loại vật liệu nhẹ nhất thế giới?",
-      "twist": "Nó chịu được lửa nhưng vì quá nhẹ, một cái hắt hơi cũng thổi bay bạn đi.",
-      "suggestedSetting": "Phòng thí nghiệm với ngọn lửa khổng lồ và vật liệu Aerogel mờ ảo"
+      "title": "Chuyện Gì Xảy Ra Nếu Bạn Vô Tình Uống Nước Hạt Nhân?",
+      "hook": "Bạn sẽ không biến thành siêu anh hùng, mà cơ thể sẽ phát sáng.",
+      "twist": "Ánh sáng đó thu hút mọi loài côn trùng bò vào người bạn đêm nay.",
+      "suggestedSetting": "Nhà máy điện hạt nhân với hồ nước màu xanh neon"
     },
     {
       "genre": "scifi",
-      "title": "Chiếc Máy Tính Chỉ Giải Được Một Đáp Án Duy Nhất",
-      "hook": "Nhà toán học tìm thấy máy tính có thể giải mọi bài toán thiên niên kỷ.",
-      "twist": "Khi gõ 'Khi nào tôi giàu?', nó luôn hiện ra ảnh ông ấy đang làm việc.",
-      "suggestedSetting": "Thư viện cổ kính với chiếc máy tính cơ khí bằng vàng ròng"
+      "title": "Chiếc Nút Bấm Có Thể Điều Khiển Mọi Hành Động Của Bạn",
+      "hook": "Ông bố này chỉ cần một nút bấm để bắt lũ trẻ đi ngủ ngay.",
+      "twist": "Khi bấm nhầm nút Tua nhanh, lũ trẻ bỗng chốc già đi 40 tuổi.",
+      "suggestedSetting": "Phòng khách gia đình với chiếc điều khiển từ xa kỳ lạ"
     },
     {
-      "genre": "history_weird",
-      "title": "Bí Ẩn Về Bộ Đồ Khiến Mọi Mũi Tên Đều Đi Chệch Hướng",
-      "hook": "Tại sao chiến binh này không cần khiên nhưng vẫn sống sót giữa cơn mưa tên?",
-      "twist": "Bí mật nằm ở lớp tơ tằm đặc biệt khiến mũi tên bị trượt đi thay vì đâm xuyên.",
-      "suggestedSetting": "Chiến trường cổ đại với hàng ngàn mũi tên bay theo hiệu ứng chậm (slow-motion)"
+      "genre": "rule_bent",
+      "title": "Tại Sao Bạn Không Bao Giờ Được Chạy Khi Gặp Gấu Tuyết?",
+      "hook": "Con gấu tuyết này không đuổi theo vì nó muốn ăn thịt bạn đâu.",
+      "twist": "Nó chỉ đang cố chạy trốn khỏi một cơn sóng thần băng phía sau.",
+      "suggestedSetting": "Cánh đồng tuyết trắng xóa vùng Bắc Cực"
     },
     {
       "genre": "clever_trick",
-      "title": "Nghề Đáng Sợ Nhất Trước Khi Có Đồng Hồ Báo Thức",
-      "hook": "Làm sao để thức dậy đúng 4 giờ sáng khi cả thế giới chưa có đồng hồ?",
-      "twist": "Người đánh thức bạn thực ra bị đánh thức bởi một người... chuyên gõ cửa khác.",
-      "suggestedSetting": "Con phố London cổ điển sương mù với những cây gậy dài gõ cửa sổ"
+      "title": "Cách Sống Sót Khi Rơi Từ Tầng 100 Chỉ Với Một Cái Ô",
+      "hook": "Đừng cố mở ô ra, hành động đó sẽ làm bạn rơi nhanh hơn.",
+      "twist": "Bạn phải dùng ô móc vào các gờ tường để giảm tốc theo hình zigzag.",
+      "suggestedSetting": "Tòa nhà chọc trời cao vút giữa các đám mây"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Bí Mật Năm 2027: Khi Thời Gian Bị Trùng Khớp Hoàn Hảo",
+      "hook": "Vào đúng một khoảnh khắc của năm 2027, mọi đồng hồ sẽ chạy ngược.",
+      "twist": "Đó là giây nhuận đặc biệt khiến toàn bộ hệ thống ngân hàng bị treo.",
+      "suggestedSetting": "Quảng trường lớn với chiếc đồng hồ cơ khổng lồ"
     }
   ],
   "evolvedLocations": [
