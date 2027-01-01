@@ -1,19 +1,19 @@
 {
   "version": "v48",
-  "updatedAt": "2027-01-01T16:36:24.649Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.177 lượt xem) · đăng 1 bình luận mới",
+  "updatedAt": "2027-01-01T23:29:55.716Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.177 lượt xem) · đổi thử 1 tiêu đề mới",
   "medianViews": 1177,
   "videosChecked": 16,
-  "commentsPostedThisRun": 1,
-  "titlesSwappedThisRun": 0,
+  "commentsPostedThisRun": 0,
+  "titlesSwappedThisRun": 1,
   "trackedVideos": [
     {
       "videoId": "ey1Y2qC4W0g",
       "title": "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày?",
       "privacyStatus": "public",
-      "views": 988,
+      "views": 992,
       "likes": 4,
-      "comments": 0,
+      "comments": 1,
       "commentPosted": true,
       "abStatus": "testing_a",
       "activeTitleLabel": "Bản A",
@@ -23,7 +23,7 @@
       "videoId": "o5Umt2laHIY",
       "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới",
       "privacyStatus": "public",
-      "views": 1126,
+      "views": 1129,
       "likes": 7,
       "comments": 1,
       "commentPosted": true,
@@ -35,7 +35,7 @@
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "privacyStatus": "public",
-      "views": 1311,
+      "views": 1316,
       "likes": 5,
       "comments": 2,
       "commentPosted": true,
@@ -47,7 +47,7 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "privacyStatus": "public",
-      "views": 1308,
+      "views": 1317,
       "likes": 6,
       "comments": 1,
       "commentPosted": true,
@@ -59,7 +59,7 @@
       "videoId": "ogsWxGGaBUk",
       "title": "Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực Đọc",
       "privacyStatus": "public",
-      "views": 1218,
+      "views": 1216,
       "likes": 9,
       "comments": 5,
       "commentPosted": true,
@@ -69,14 +69,14 @@
     },
     {
       "videoId": "Dc6xIxsuc50",
-      "title": "Sẽ ra sao nếu bạn sống 100 ngày không?",
+      "title": "Điều điên rồ khi bạn sống 100 ngày không",
       "privacyStatus": "public",
       "views": 1015,
       "likes": 4,
       "comments": 3,
       "commentPosted": true,
-      "abStatus": "testing_b",
-      "activeTitleLabel": "Bản B",
+      "abStatus": "testing_c",
+      "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-30T11:15:00+07:00"
     },
     {
@@ -300,6 +300,12 @@
       "videoId": "ey1Y2qC4W0g",
       "action": "comment_posted",
       "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày\""
+    },
+    {
+      "at": "2027-01-01T23:29:55.716Z",
+      "videoId": "Dc6xIxsuc50",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản C: \"Điều điên rồ khi bạn sống 100 ngày không #shorts\" (Bản B sau 38h vẫn yếu (1015 view, +1%) → chuyển sang tiêu đề C)"
     }
   ]
 }

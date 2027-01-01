@@ -480,6 +480,12 @@
           "views": 1389,
           "likes": 7,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
         }
       ]
     },
@@ -590,6 +596,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -696,6 +708,12 @@
         },
         {
           "at": "2027-01-01T16:36:24.649Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -809,6 +827,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -915,6 +939,12 @@
         },
         {
           "at": "2027-01-01T16:36:24.649Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -1025,6 +1055,12 @@
         },
         {
           "at": "2027-01-01T16:36:24.649Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
           "views": 994,
           "likes": 6,
           "comments": 2
@@ -1160,6 +1196,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -1289,6 +1331,12 @@
         },
         {
           "at": "2027-01-01T16:36:24.649Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
           "views": 1033,
           "likes": 5,
           "comments": 1
@@ -1425,6 +1473,12 @@
           "views": 1137,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1137,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -1536,6 +1590,12 @@
           "views": 1328,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1328,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -1550,14 +1610,14 @@
     {
       "id": "auto-2026-12-30-1798589012064",
       "slug": "s-ra-sao-n-u-b-n-s-ng-100-ng-y-kh-ng-i-n-tho-i-shorts",
-      "title": "Sẽ ra sao nếu bạn sống 100 ngày không? #shorts",
+      "title": "Điều điên rồ khi bạn sống 100 ngày không #shorts",
       "titleVariants": [
         "Sẽ Ra Sao Nếu Bạn Sống 100 Ngày Không Điện Thoại",
         "Sẽ ra sao nếu bạn sống 100 ngày không?",
         "Điều điên rồ khi bạn sống 100 ngày không"
       ],
-      "activeTitleIndex": 1,
-      "abStatus": "testing_b",
+      "activeTitleIndex": 2,
+      "abStatus": "testing_c",
       "genre": "whatif",
       "source": "script-bank-100",
       "episodeId": "E094",
@@ -1621,6 +1681,12 @@
           "views": 1015,
           "likes": 4,
           "comments": 3
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1015,
+          "likes": 4,
+          "comments": 3
         }
       ],
       "createdAt": "2026-12-30T00:03:32.064Z",
@@ -1634,6 +1700,13 @@
           "toTitle": "Sẽ ra sao nếu bạn sống 100 ngày không? #shorts",
           "reason": "Sau 29h chỉ đạt 1009 view (< ngưỡng 1091) → chuyển sang tiêu đề B",
           "viewsAtChange": 1009
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "fromTitle": "Sẽ ra sao nếu bạn sống 100 ngày không? #shorts",
+          "toTitle": "Điều điên rồ khi bạn sống 100 ngày không #shorts",
+          "reason": "Bản B sau 38h vẫn yếu (1015 view, +1%) → chuyển sang tiêu đề C",
+          "viewsAtChange": 1015
         }
       ]
     },
@@ -1703,6 +1776,12 @@
         {
           "at": "2027-01-01T16:36:24.649Z",
           "views": 1218,
+          "likes": 9,
+          "comments": 5
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1216,
           "likes": 9,
           "comments": 5
         }
@@ -1777,6 +1856,12 @@
           "views": 1308,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1317,
+          "likes": 6,
+          "comments": 1
         }
       ],
       "createdAt": "2026-12-30T23:59:19.446Z",
@@ -1832,6 +1917,12 @@
           "views": 1311,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1316,
+          "likes": 5,
+          "comments": 2
         }
       ],
       "createdAt": "2026-12-31T09:02:16.791Z",
@@ -1877,6 +1968,12 @@
           "views": 1126,
           "likes": 7,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 1129,
+          "likes": 7,
+          "comments": 1
         }
       ],
       "createdAt": "2027-01-01T00:39:49.701Z",
@@ -1916,6 +2013,12 @@
           "views": 988,
           "likes": 4,
           "comments": 0
+        },
+        {
+          "at": "2027-01-01T23:29:55.716Z",
+          "views": 992,
+          "likes": 4,
+          "comments": 1
         }
       ],
       "createdAt": "2027-01-01T09:09:35.802Z",
