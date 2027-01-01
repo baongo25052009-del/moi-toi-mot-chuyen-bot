@@ -364,6 +364,12 @@
           "views": 1265,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1265,
+          "likes": 11,
+          "comments": 1
         }
       ]
     },
@@ -459,6 +465,12 @@
         },
         {
           "at": "2026-12-31T23:28:17.202Z",
+          "views": 1389,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
           "views": 1389,
           "likes": 7,
           "comments": 1
@@ -560,6 +572,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -654,6 +672,12 @@
         },
         {
           "at": "2026-12-31T23:28:17.202Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -755,6 +779,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -849,6 +879,12 @@
         },
         {
           "at": "2026-12-31T23:28:17.202Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -950,6 +986,12 @@
           "views": 994,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -958,7 +1000,7 @@
         "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng!"
       ],
       "activeTitleIndex": 2,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
@@ -1070,6 +1112,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -1078,7 +1126,7 @@
         "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết Bay!"
       ],
       "activeTitleIndex": 2,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
@@ -1190,6 +1238,12 @@
           "views": 1033,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "titleVariants": [
@@ -1198,7 +1252,7 @@
         "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Con Gà!"
       ],
       "activeTitleIndex": 2,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "titleChanges": [
         {
           "at": "2026-12-28T10:23:43.280Z",
@@ -1311,6 +1365,12 @@
           "views": 1136,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1136,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -1410,6 +1470,12 @@
           "views": 1328,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1328,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -1480,6 +1546,12 @@
         },
         {
           "at": "2026-12-31T23:28:17.202Z",
+          "views": 1009,
+          "likes": 4,
+          "comments": 3
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
           "views": 1009,
           "likes": 4,
           "comments": 3
@@ -1555,6 +1627,12 @@
           "views": 946,
           "likes": 8,
           "comments": 5
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1210,
+          "likes": 9,
+          "comments": 5
         }
       ],
       "createdAt": "2026-12-30T08:43:45.368Z",
@@ -1615,6 +1693,12 @@
           "views": 1231,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1264,
+          "likes": 6,
+          "comments": 1
         }
       ],
       "createdAt": "2026-12-30T23:59:19.446Z",
@@ -1658,6 +1742,12 @@
           "views": 1083,
           "likes": 4,
           "comments": 2
+        },
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 1174,
+          "likes": 5,
+          "comments": 2
         }
       ],
       "createdAt": "2026-12-31T09:02:16.791Z",
@@ -1689,10 +1779,20 @@
       "scheduledAtUTC": "2027-01-01T04:15:00Z",
       "scheduledAtVN": "2027-01-01T11:15:00+07:00",
       "pendingComment": "Nếu thần thời gian cho chọn: Sống BẤT TỬ mãi mãi (A) hay Sống 80 năm nhưng GIÀU NHẤT THẾ GIỚI (B)? 👇",
-      "commentPosted": false,
+      "commentPosted": true,
       "thumbBPath": "out/ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts/ng-i-b-t-t-u-ng-i-gi-u-nh-t-th-gi-i-shorts-thumb-b-1280x720.jpg",
-      "statsHistory": [],
-      "createdAt": "2027-01-01T00:39:49.701Z"
+      "statsHistory": [
+        {
+          "at": "2027-01-01T06:40:02.755Z",
+          "views": 742,
+          "likes": 7,
+          "comments": 0
+        }
+      ],
+      "createdAt": "2027-01-01T00:39:49.701Z",
+      "privacyStatus": "public",
+      "publishedAt": "2027-01-01T04:15:16Z",
+      "commentId": "UgzFJbeqh2YiWWjmbO54AaABAg"
     }
   ]
 }

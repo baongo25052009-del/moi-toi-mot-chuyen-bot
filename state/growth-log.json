@@ -1,18 +1,30 @@
 {
   "version": "v48",
-  "updatedAt": "2026-12-31T23:28:17.202Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)",
-  "medianViews": 1151,
+  "updatedAt": "2027-01-01T06:40:02.755Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.174 lượt xem) · đăng 1 bình luận mới",
+  "medianViews": 1174,
   "videosChecked": 16,
-  "commentsPostedThisRun": 0,
+  "commentsPostedThisRun": 1,
   "titlesSwappedThisRun": 0,
   "trackedVideos": [
+    {
+      "videoId": "o5Umt2laHIY",
+      "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới",
+      "privacyStatus": "public",
+      "views": 742,
+      "likes": 7,
+      "comments": 0,
+      "commentPosted": true,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2027-01-01T11:15:00+07:00"
+    },
     {
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "privacyStatus": "public",
-      "views": 1083,
-      "likes": 4,
+      "views": 1174,
+      "likes": 5,
       "comments": 2,
       "commentPosted": true,
       "abStatus": "testing_a",
@@ -23,7 +35,7 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "privacyStatus": "public",
-      "views": 1231,
+      "views": 1264,
       "likes": 6,
       "comments": 1,
       "commentPosted": true,
@@ -35,8 +47,8 @@
       "videoId": "ogsWxGGaBUk",
       "title": "Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực Đọc",
       "privacyStatus": "public",
-      "views": 946,
-      "likes": 8,
+      "views": 1210,
+      "likes": 9,
       "comments": 5,
       "commentPosted": true,
       "abStatus": "testing_b",
@@ -87,7 +99,7 @@
       "likes": 5,
       "comments": 1,
       "commentPosted": true,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-25T11:15:00+07:00"
     },
@@ -99,7 +111,7 @@
       "likes": 8,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-23T20:30:00+07:00"
     },
@@ -111,7 +123,7 @@
       "likes": 6,
       "comments": 2,
       "commentPosted": true,
-      "abStatus": "testing_c",
+      "abStatus": "done",
       "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-22T19:00:00+07:00"
     },
@@ -138,18 +150,6 @@
       "abStatus": "none",
       "activeTitleLabel": "Tiêu đề gốc",
       "scheduledAtVN": "2026-12-20T20:30:00+07:00"
-    },
-    {
-      "videoId": "WRm5O28mx44",
-      "title": "Bí Ẩn Tàu Ngầm Ma Mắc Kẹt Dưới Lớp Băng Dày Chín Mét",
-      "privacyStatus": "public",
-      "views": 1243,
-      "likes": 6,
-      "comments": 1,
-      "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
-      "scheduledAtVN": "2026-12-19T19:00:00+07:00"
     }
   ],
   "entries": [
@@ -270,6 +270,30 @@
       "at": "2026-12-31T23:28:17.202Z",
       "action": "stats_checked",
       "summary": "Đã kiểm tra 16 video (trung vị 1.151 lượt xem)"
+    },
+    {
+      "at": "2027-01-01T06:40:02.755Z",
+      "videoId": "o5Umt2laHIY",
+      "action": "comment_posted",
+      "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Người Bất Tử Đấu Người Giàu Nhất Thế Giới\""
+    },
+    {
+      "at": "2027-01-01T06:40:02.755Z",
+      "videoId": "SBrJugKQQU0",
+      "action": "marked_winning",
+      "summary": "Chuyện Có Thật: Mua Sân Vận Động Bằng 200 Co: Đã hoàn tất đủ 3 phương án tiêu đề A/B/C (1033 view)."
+    },
+    {
+      "at": "2027-01-01T06:40:02.755Z",
+      "videoId": "wYw_4IemDCg",
+      "action": "marked_winning",
+      "summary": "Khi Lông Vũ Nặng Ngàn Cân Còn Két Sắt Biết B: Đã hoàn tất đủ 3 phương án tiêu đề A/B/C (1049 view)."
+    },
+    {
+      "at": "2027-01-01T06:40:02.755Z",
+      "videoId": "lVRrP4YaTgk",
+      "action": "marked_winning",
+      "summary": "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân T: Đã hoàn tất đủ 3 phương án tiêu đề A/B/C (994 view)."
     }
   ]
 }
