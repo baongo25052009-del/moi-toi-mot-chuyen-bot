@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2027-01-01T09:09:36.155Z",
+  "updatedAt": "2027-01-01T09:57:36.145Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -370,9 +370,9 @@
   "genrePerformance": {
     "history_weird": {
       "count": 2,
-      "avgViews": 1328,
+      "avgViews": 1329,
       "avgLikes": 6.5,
-      "score": 1621
+      "score": 1622
     },
     "science_mystery": {
       "count": 2,
@@ -394,9 +394,9 @@
     },
     "horror": {
       "count": 2,
-      "avgViews": 1231,
+      "avgViews": 1233,
       "avgLikes": 5.5,
-      "score": 1479
+      "score": 1481
     }
   },
   "winningHookPatterns": [
@@ -412,7 +412,7 @@
     },
     {
       "pattern": "[A] Đấu [B]: Ai Thắng?",
-      "avgViews": 1267,
+      "avgViews": 1269,
       "sampleTitle": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ"
     },
     {

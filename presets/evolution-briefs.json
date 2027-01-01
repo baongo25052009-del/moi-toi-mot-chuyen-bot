@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T09:09:36.155Z",
-  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 6 TrendsVN)",
+  "updatedAt": "2027-01-01T09:57:36.145Z",
+  "source": "gemini-free:gemini-4-hydrogen + live TrendRadar (14 Shorts, 8 SciVN, 5 TrendsVN)",
   "styleDirectives": [
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1389 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Không phát hiện lỗi bóng ma hay chồng hình trên khuôn mặt nhân vật.",
@@ -15,46 +15,46 @@
   ],
   "freshViralIdeas": [
     {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Loại Khói Đóng Băng Chịu Nhiệt 1000 Độ C",
-      "hook": "Bạn có tin một miếng khói mỏng manh lại chặn được ngọn lửa khò?",
-      "twist": "Dù cách nhiệt cực tốt nhưng nó sẽ hút sạch nước làm da bạn nứt toẻ.",
-      "suggestedSetting": "Phòng thí nghiệm hiện đại với vòi phun lửa và miếng Aerogel"
+      "genre": "history_weird",
+      "title": "Vị Vua Này Trả 1000 Lượng Vàng Chỉ Để Bắt 1 Con Ruồi",
+      "hook": "Giữa bữa tiệc lớn, một con ruồi đậu thẳng lên mũi nhà vua.",
+      "twist": "Cận vệ đập nát cả cung điện nhưng con ruồi vẫn thoát, rồi bay ra đậu lên bản vẽ cung điện mới khiến vòng hỗn loạn bắt đầu lại.",
+      "suggestedSetting": "Đại sảnh cung điện cổ trang vàng son với cột đá lớn và bàn tiệc dài."
     },
     {
       "genre": "whatif",
-      "title": "Chuyện Gì Xảy Ra Nếu Bạn Vô Tình Uống Nước Hạt Nhân?",
-      "hook": "Bạn sẽ không biến thành siêu anh hùng, mà cơ thể sẽ phát sáng.",
-      "twist": "Ánh sáng đó thu hút mọi loài côn trùng bò vào người bạn đêm nay.",
-      "suggestedSetting": "Nhà máy điện hạt nhân với hồ nước màu xanh neon"
-    },
-    {
-      "genre": "scifi",
-      "title": "Chiếc Nút Bấm Có Thể Điều Khiển Mọi Hành Động Của Bạn",
-      "hook": "Ông bố này chỉ cần một nút bấm để bắt lũ trẻ đi ngủ ngay.",
-      "twist": "Khi bấm nhầm nút Tua nhanh, lũ trẻ bỗng chốc già đi 40 tuổi.",
-      "suggestedSetting": "Phòng khách gia đình với chiếc điều khiển từ xa kỳ lạ"
+      "title": "Bao Nhiêu Tấm Nệm Mới Cản Được Quả Cầu Sắt 1 Tấn?",
+      "hook": "Thả quả cầu sắt một tấn từ trên cao xuống chồng nệm dày.",
+      "twist": "Chín mươi chín tấm nệm đầu rách nát, tấm cuối cùng hãm được lực nhưng lò xo bên dưới lại bắn quả cầu bay ngược lên đúng càng trực thăng để chuẩn bị rơi lần nữa.",
+      "suggestedSetting": "Bãi thử nghiệm ngoài trời với trực thăng lơ lửng và tháp nệm cao chót vót."
     },
     {
       "genre": "rule_bent",
-      "title": "Tại Sao Bạn Không Bao Giờ Được Chạy Khi Gặp Gấu Tuyết?",
-      "hook": "Con gấu tuyết này không đuổi theo vì nó muốn ăn thịt bạn đâu.",
-      "twist": "Nó chỉ đang cố chạy trốn khỏi một cơn sóng thần băng phía sau.",
-      "suggestedSetting": "Cánh đồng tuyết trắng xóa vùng Bắc Cực"
+      "title": "Nếu Mọi Đồ Vật Trong Nhà Đều Nảy Như Bóng Cao Su?",
+      "hook": "Bạn làm rơi chiếc cốc sứ, nhưng nó nảy vọt lên trần nhà.",
+      "twist": "Bàn ghế và tủ lạnh bật tung như bi sắt; bạn nhảy lên giường trốn thì chiếc đệm hất bạn bay về đúng bàn ăn nơi chiếc cốc vừa rơi vào tay bạn.",
+      "suggestedSetting": "Căn hộ hiện đại với bàn ăn, tủ lạnh và giường ngủ bật nảy hỗn loạn."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Cả Thị Trấn Đội Nồi Sắt Suốt 7 Ngày?",
+      "hook": "Suốt bảy ngày, cả thị trấn đều phải đội nồi sắt ra đường.",
+      "twist": "Không phải mưa đá mà do đàn quạ thả hạt cứng từ trên cao xuống để xe cán vỡ; hạt cuối cùng rơi trúng chiếc nồi trên đầu bạn báo hiệu ngày mới bắt đầu.",
+      "suggestedSetting": "Con phố nhỏ rợp bóng cây xanh với dây điện đầy quạ đen đậu phía trên."
+    },
+    {
+      "genre": "horror",
+      "title": "Lương 100 Triệu Một Đêm Chỉ Để Trông 1 Chiếc Hộp Sắt",
+      "hook": "Bạn nhận 100 triệu chỉ để ngồi canh chiếc hộp sắt suốt đêm.",
+      "twist": "Cứ một phút lại có cánh tay máy thò ra định mở nắp khiến bạn phải ấn xuống; đến sáng nhìn qua kính một chiều, bạn mới biết mình cũng đang ngồi trong chiếc hộp sắt cho ca sau canh giữ.",
+      "suggestedSetting": "Căn hầm bê tông kín mít chỉ có chiếc bàn thép, hộp sắt và đèn vàng."
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Sống Sót Khi Rơi Từ Tầng 100 Chỉ Với Một Cái Ô",
-      "hook": "Đừng cố mở ô ra, hành động đó sẽ làm bạn rơi nhanh hơn.",
-      "twist": "Bạn phải dùng ô móc vào các gờ tường để giảm tốc theo hình zigzag.",
-      "suggestedSetting": "Tòa nhà chọc trời cao vút giữa các đám mây"
-    },
-    {
-      "genre": "history_weird",
-      "title": "Bí Mật Năm 2027: Khi Thời Gian Bị Trùng Khớp Hoàn Hảo",
-      "hook": "Vào đúng một khoảnh khắc của năm 2027, mọi đồng hồ sẽ chạy ngược.",
-      "twist": "Đó là giây nhuận đặc biệt khiến toàn bộ hệ thống ngân hàng bị treo.",
-      "suggestedSetting": "Quảng trường lớn với chiếc đồng hồ cơ khổng lồ"
+      "title": "Ông Bố Cài 100 Cái Bẫy Để Quản 4 Đứa Con Từ Xa",
+      "hook": "Ông bố dùng 100 chiếc bẫy tự động để canh bốn đứa con.",
+      "twist": "Hệ thống bẫy hoạt động quá nhạy nên khóa chặt chính ông bố ngoài cửa khi ông vừa về, còn lũ trẻ bên trong nhặt chiếc điều khiển để kích hoạt vòng kiểm tra mới.",
+      "suggestedSetting": "Ngôi nhà thông minh hai tầng đầy cửa tự động, lưới chắn và camera."
     }
   ],
   "evolvedLocations": [

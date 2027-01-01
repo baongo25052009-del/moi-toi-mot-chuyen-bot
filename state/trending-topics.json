@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2027-01-01T08:20:26.664Z",
-  "sourceProvider": "gemini-free:gemini-3-flash-preview",
+  "updatedAt": "2027-01-01T09:57:36.138Z",
+  "sourceProvider": "gemini-free:gemini-4-hydrogen",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 6,
+    "vnTrends": 5,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -34,29 +34,29 @@
     {
       "channel": "Ricks Clips",
       "title": "The Worst Job On The Highway",
-      "views": 7000000,
-      "viewsText": "7 triệu lượt xem",
+      "views": 7200000,
+      "viewsText": "7,2 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "How Vending Machines Work 🤯",
-      "views": 6200000,
-      "viewsText": "6,2 triệu lượt xem",
+      "views": 6300000,
+      "viewsText": "6,3 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "Turning The Great Pyramid Into A Ball Drop 🤯",
-      "views": 4500000,
-      "viewsText": "4,5 triệu lượt xem",
+      "views": 5300000,
+      "viewsText": "5,3 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "These Bats Kept Getting Caught In A Golf Net 😢",
-      "views": 4200000,
-      "viewsText": "4,2 triệu lượt xem",
+      "views": 4300000,
+      "viewsText": "4,3 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -76,8 +76,8 @@
     {
       "channel": "Zack D. Films",
       "title": "How Many Awnings Would Stop Your Fall 🤔",
-      "views": 2800000,
-      "viewsText": "2,8 triệu lượt xem",
+      "views": 2900000,
+      "viewsText": "2,9 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
@@ -96,17 +96,17 @@
     },
     {
       "channel": "Zack D. Films",
+      "title": "How To Extend New Year's Eve 🤯",
+      "views": 1900000,
+      "viewsText": "1,9 triệu lượt xem",
+      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "The Giant’s Last Song 😔 (fiction)",
       "views": 1900000,
       "viewsText": "1,9 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "How To Extend New Year's Eve 🤯",
-      "views": 1800000,
-      "viewsText": "1,8 triệu lượt xem",
-      "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
@@ -120,19 +120,19 @@
     {
       "source": "yt_popular_vn",
       "title": "LK Nhạc BOLERO 5.0* ALBUM THANH NHÀN Toàn Bài Hay 👉 Nhạc Vàng Xưa Dễ Nghe - CỰC ÊM TAI CẢ XÓM PHÊ",
-      "meta": "906K lượt xem",
+      "meta": "923K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "213K lượt xem",
+      "meta": "216K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Mình Mở 500 Hộp Quà Giáng Sinh Kiếm Dragon Trong Blox Fruit",
-      "meta": "1,5 triệu lượt xem",
+      "meta": "1,6 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -144,7 +144,7 @@
     {
       "source": "yt_popular_vn",
       "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 35): Gấu Tuyết Đột Biến 🐻‍❄️",
-      "meta": "676K lượt xem",
+      "meta": "708K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -197,31 +197,31 @@
     },
     {
       "source": "sci_vn",
-      "title": "'Khói đóng băng' chịu nhiệt 1.000 độ C",
+      "title": "Tasco Auto: 'Chúng tôi phải hoàn thành cả hệ sinh thái phục vụ người đi xe'",
       "meta": "Tin khoa học VN",
-      "genreHint": "science_mystery"
-    },
-    {
-      "source": "trends_vn",
-      "title": "châu âu",
-      "meta": "2000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "mrbeast",
+      "title": "châu âu",
+      "meta": "5000+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "trận địa pháo",
       "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "khí thải",
-      "meta": "200+ lượt tìm",
+      "title": "mrbeast",
+      "meta": "1000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "khí đốt ở nga",
+      "title": "khí thải",
       "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     }
@@ -252,7 +252,7 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "genre": "history_weird",
-      "views": 1267,
+      "views": 1269,
       "likes": 6
     },
     {
@@ -280,70 +280,70 @@
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "genre": "horror",
-      "views": 1220,
+      "views": 1223,
       "likes": 5
     }
   ],
   "viralIdeaQueue": [
     {
-      "genre": "science_mystery",
-      "title": "Bí Ẩn Loại Khói Đóng Băng Chịu Nhiệt 1000 Độ C",
-      "hook": "Bạn có tin một miếng khói mỏng manh lại chặn được ngọn lửa khò?",
-      "twist": "Dù cách nhiệt cực tốt nhưng nó sẽ hút sạch nước làm da bạn nứt toẻ.",
-      "suggestedSetting": "Phòng thí nghiệm hiện đại với vòi phun lửa và miếng Aerogel",
-      "inspirationSource": "Tin khoa học về Khói đóng băng (Aerogel) chịu nhiệt",
+      "genre": "history_weird",
+      "title": "Vị Vua Này Trả 1000 Lượng Vàng Chỉ Để Bắt 1 Con Ruồi",
+      "hook": "Giữa bữa tiệc lớn, một con ruồi đậu thẳng lên mũi nhà vua.",
+      "twist": "Cận vệ đập nát cả cung điện nhưng con ruồi vẫn thoát, rồi bay ra đậu lên bản vẽ cung điện mới khiến vòng hỗn loạn bắt đầu lại.",
+      "suggestedSetting": "Đại sảnh cung điện cổ trang vàng son với cột đá lớn và bàn tiệc dài.",
+      "inspirationSource": "Ricks Clips: The Emperor's Biggest Fear (20 triệu lượt xem)",
       "score": 95,
-      "reason": "Đánh vào sự tò mò về vật liệu siêu thực, hình ảnh lửa đối lập khói rất bắt mắt."
+      "reason": "Khai thác mô-típ nghịch lý hoàng gia cực hài của video 20 triệu view, dễ dựng 3D hành động đập phá gây cười ngay giây đầu."
     },
     {
       "genre": "whatif",
-      "title": "Chuyện Gì Xảy Ra Nếu Bạn Vô Tình Uống Nước Hạt Nhân?",
-      "hook": "Bạn sẽ không biến thành siêu anh hùng, mà cơ thể sẽ phát sáng.",
-      "twist": "Ánh sáng đó thu hút mọi loài côn trùng bò vào người bạn đêm nay.",
-      "suggestedSetting": "Nhà máy điện hạt nhân với hồ nước màu xanh neon",
-      "inspirationSource": "Tin về lò phản ứng hạt nhân công suất lớn tại Việt Nam",
-      "score": 94,
-      "reason": "Kết hợp giữa kiến thức khoa học và yếu tố kinh dị nhẹ gây ám ảnh."
-    },
-    {
-      "genre": "scifi",
-      "title": "Chiếc Nút Bấm Có Thể Điều Khiển Mọi Hành Động Của Bạn",
-      "hook": "Ông bố này chỉ cần một nút bấm để bắt lũ trẻ đi ngủ ngay.",
-      "twist": "Khi bấm nhầm nút Tua nhanh, lũ trẻ bỗng chốc già đi 40 tuổi.",
-      "suggestedSetting": "Phòng khách gia đình với chiếc điều khiển từ xa kỳ lạ",
-      "inspirationSource": "Tin khoa học về ông bố quản con bằng một nút bấm",
-      "score": 92,
-      "reason": "Khai thác nỗi sợ về việc bị kiểm soát và hậu quả bất ngờ của công nghệ."
+      "title": "Bao Nhiêu Tấm Nệm Mới Cản Được Quả Cầu Sắt 1 Tấn?",
+      "hook": "Thả quả cầu sắt một tấn từ trên cao xuống chồng nệm dày.",
+      "twist": "Chín mươi chín tấm nệm đầu rách nát, tấm cuối cùng hãm được lực nhưng lò xo bên dưới lại bắn quả cầu bay ngược lên đúng càng trực thăng để chuẩn bị rơi lần nữa.",
+      "suggestedSetting": "Bãi thử nghiệm ngoài trời với trực thăng lơ lửng và tháp nệm cao chót vót.",
+      "inspirationSource": "Zack D. Films: How Many Awnings Would Stop Your Fall & Pyramid Ball Drop",
+      "score": 93,
+      "reason": "Thí nghiệm vật lý quy mô lớn kích thích thị giác mạnh và giữ chân người xem đếm từng lớp nệm đến giây cuối."
     },
     {
       "genre": "rule_bent",
-      "title": "Tại Sao Bạn Không Bao Giờ Được Chạy Khi Gặp Gấu Tuyết?",
-      "hook": "Con gấu tuyết này không đuổi theo vì nó muốn ăn thịt bạn đâu.",
-      "twist": "Nó chỉ đang cố chạy trốn khỏi một cơn sóng thần băng phía sau.",
-      "suggestedSetting": "Cánh đồng tuyết trắng xóa vùng Bắc Cực",
-      "inspirationSource": "Video thợ săn quái vật gấu tuyết đột biến đang hot trên YouTube VN",
-      "score": 90,
-      "reason": "Mở đầu bằng một quy tắc an toàn và kết thúc bằng một thảm họa quy mô lớn."
+      "title": "Nếu Mọi Đồ Vật Trong Nhà Đều Nảy Như Bóng Cao Su?",
+      "hook": "Bạn làm rơi chiếc cốc sứ, nhưng nó nảy vọt lên trần nhà.",
+      "twist": "Bàn ghế và tủ lạnh bật tung như bi sắt; bạn nhảy lên giường trốn thì chiếc đệm hất bạn bay về đúng bàn ăn nơi chiếc cốc vừa rơi vào tay bạn.",
+      "suggestedSetting": "Căn hộ hiện đại với bàn ăn, tủ lạnh và giường ngủ bật nảy hỗn loạn.",
+      "inspirationSource": "Công thức thắng trên kênh (Mọi Ma Sát Biến Mất) × Zack D. Films",
+      "score": 91,
+      "reason": "Nhân rộng đúng công thức đảo lộn quy luật vật lý đang kéo view cao trên kênh với hình ảnh va chạm 3D cực vui mắt."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Cả Thị Trấn Đội Nồi Sắt Suốt 7 Ngày?",
+      "hook": "Suốt bảy ngày, cả thị trấn đều phải đội nồi sắt ra đường.",
+      "twist": "Không phải mưa đá mà do đàn quạ thả hạt cứng từ trên cao xuống để xe cán vỡ; hạt cuối cùng rơi trúng chiếc nồi trên đầu bạn báo hiệu ngày mới bắt đầu.",
+      "suggestedSetting": "Con phố nhỏ rợp bóng cây xanh với dây điện đầy quạ đen đậu phía trên.",
+      "inspirationSource": "Ricks Clips: Why These Men Can't Go Outside For a Month (10 triệu lượt xem)",
+      "score": 89,
+      "reason": "Câu hỏi tò mò về thói quen kỳ quặc khiến người xem phải ở lại đến cuối để biết nguyên nhân bất ngờ nhưng hợp lý."
+    },
+    {
+      "genre": "horror",
+      "title": "Lương 100 Triệu Một Đêm Chỉ Để Trông 1 Chiếc Hộp Sắt",
+      "hook": "Bạn nhận 100 triệu chỉ để ngồi canh chiếc hộp sắt suốt đêm.",
+      "twist": "Cứ một phút lại có cánh tay máy thò ra định mở nắp khiến bạn phải ấn xuống; đến sáng nhìn qua kính một chiều, bạn mới biết mình cũng đang ngồi trong chiếc hộp sắt cho ca sau canh giữ.",
+      "suggestedSetting": "Căn hầm bê tông kín mít chỉ có chiếc bàn thép, hộp sắt và đèn vàng.",
+      "inspirationSource": "Ricks Clips: The Worst Job On The Highway (7,2 triệu lượt xem)",
+      "score": 88,
+      "reason": "Chủ đề công việc lương cao kỳ lạ tạo cảm giác hồi hộp, dễ dựng không khí căng thẳng trong một bối cảnh tối giản."
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Sống Sót Khi Rơi Từ Tầng 100 Chỉ Với Một Cái Ô",
-      "hook": "Đừng cố mở ô ra, hành động đó sẽ làm bạn rơi nhanh hơn.",
-      "twist": "Bạn phải dùng ô móc vào các gờ tường để giảm tốc theo hình zigzag.",
-      "suggestedSetting": "Tòa nhà chọc trời cao vút giữa các đám mây",
-      "inspirationSource": "Zack D. Films - How Many Awnings Would Stop Your Fall",
-      "score": 89,
-      "reason": "Hướng dẫn mẹo sinh tồn nghịch lý luôn thu hút người xem nán lại đến cuối."
-    },
-    {
-      "genre": "history_weird",
-      "title": "Bí Mật Năm 2027: Khi Thời Gian Bị Trùng Khớp Hoàn Hảo",
-      "hook": "Vào đúng một khoảnh khắc của năm 2027, mọi đồng hồ sẽ chạy ngược.",
-      "twist": "Đó là giây nhuận đặc biệt khiến toàn bộ hệ thống ngân hàng bị treo.",
-      "suggestedSetting": "Quảng trường lớn với chiếc đồng hồ cơ khổng lồ",
-      "inspirationSource": "Tin khoa học về con số ngàn năm có một trong toán học năm 2027",
-      "score": 87,
-      "reason": "Gắn liền với một sự kiện có thật trong tương lai gần tạo cảm giác cấp bách."
+      "title": "Ông Bố Cài 100 Cái Bẫy Để Quản 4 Đứa Con Từ Xa",
+      "hook": "Ông bố dùng 100 chiếc bẫy tự động để canh bốn đứa con.",
+      "twist": "Hệ thống bẫy hoạt động quá nhạy nên khóa chặt chính ông bố ngoài cửa khi ông vừa về, còn lũ trẻ bên trong nhặt chiếc điều khiển để kích hoạt vòng kiểm tra mới.",
+      "suggestedSetting": "Ngôi nhà thông minh hai tầng đầy cửa tự động, lưới chắn và camera.",
+      "inspirationSource": "Tin khoa học VN: Ông bố vắng nhà quản 4 con bằng một nút bấm × How Vending Machines Work",
+      "score": 86,
+      "reason": "Bắt trúng tin công nghệ gia đình đang nổi tại Việt Nam, biến thành tình huống hài hước gần gũi với khán giả trẻ và phụ huynh."
     }
   ]
 }
