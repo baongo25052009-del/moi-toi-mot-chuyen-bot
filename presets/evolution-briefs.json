@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2027-01-01T09:57:36.145Z",
-  "source": "gemini-free:gemini-4-hydrogen + live TrendRadar (14 Shorts, 8 SciVN, 5 TrendsVN)",
+  "updatedAt": "2027-01-02T03:53:28.641Z",
+  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 7 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Cánh tay nhân vật ở S2 có hiện tượng tách rời khỏi thân mình khi chỉ tay.",
+    "AUTO-TRAIN VISION-S1: Bối cảnh S5 và S8 còn khá trống trải với khoảng đen lớn ở phía sau.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1389 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Không phát hiện lỗi bóng ma hay chồng hình trên khuôn mặt nhân vật.",
     "AUTO-TRAIN VISION-S1: Các đạo cụ 2D ở hậu cảnh trong phân cảnh hầm trú ẩn có cảm giác hơi lơ lửng so với sàn 3D.",
@@ -9,52 +11,50 @@
     "AUTO-TRAIN VISION-S1: Lỗi phân lớp nhân vật ở cảnh công viên khiến nhân vật áo vàng trông như bị cắt ngang bởi nhân vật áo xanh.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
     "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
-    "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau.",
-    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1303 views TB) đang hút người xem nhất trên kênh.",
-    "AUTO-TRAIN VISION-S1: None"
+    "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau."
   ],
   "freshViralIdeas": [
     {
-      "genre": "history_weird",
-      "title": "Vị Vua Này Trả 1000 Lượng Vàng Chỉ Để Bắt 1 Con Ruồi",
-      "hook": "Giữa bữa tiệc lớn, một con ruồi đậu thẳng lên mũi nhà vua.",
-      "twist": "Cận vệ đập nát cả cung điện nhưng con ruồi vẫn thoát, rồi bay ra đậu lên bản vẽ cung điện mới khiến vòng hỗn loạn bắt đầu lại.",
-      "suggestedSetting": "Đại sảnh cung điện cổ trang vàng son với cột đá lớn và bàn tiệc dài."
-    },
-    {
       "genre": "whatif",
-      "title": "Bao Nhiêu Tấm Nệm Mới Cản Được Quả Cầu Sắt 1 Tấn?",
-      "hook": "Thả quả cầu sắt một tấn từ trên cao xuống chồng nệm dày.",
-      "twist": "Chín mươi chín tấm nệm đầu rách nát, tấm cuối cùng hãm được lực nhưng lò xo bên dưới lại bắn quả cầu bay ngược lên đúng càng trực thăng để chuẩn bị rơi lần nữa.",
-      "suggestedSetting": "Bãi thử nghiệm ngoài trời với trực thăng lơ lửng và tháp nệm cao chót vót."
+      "title": "Tại Sao Năm 2027 Được Gọi Là Năm Ngàn Năm Có Một?",
+      "hook": "Một hiện tượng toán học kỳ lạ sắp xảy ra vào đúng giao thừa năm 2027.",
+      "twist": "Tất cả đồng hồ kỹ thuật số sẽ hiển thị số 0 trong suốt 60 giây thay vì nhảy số.",
+      "suggestedSetting": "Quảng trường thành phố với đồng hồ đếm ngược khổng lồ đang bị kẹt"
     },
     {
-      "genre": "rule_bent",
-      "title": "Nếu Mọi Đồ Vật Trong Nhà Đều Nảy Như Bóng Cao Su?",
-      "hook": "Bạn làm rơi chiếc cốc sứ, nhưng nó nảy vọt lên trần nhà.",
-      "twist": "Bàn ghế và tủ lạnh bật tung như bi sắt; bạn nhảy lên giường trốn thì chiếc đệm hất bạn bay về đúng bàn ăn nơi chiếc cốc vừa rơi vào tay bạn.",
-      "suggestedSetting": "Căn hộ hiện đại với bàn ăn, tủ lạnh và giường ngủ bật nảy hỗn loạn."
+      "genre": "scifi",
+      "title": "Bí Ẩn Nút Bấm Giúp Ông Bố Quản 4 Đứa Con Nghịch Ngợm",
+      "hook": "Chỉ cần bấm một nút, mọi đứa trẻ đều lập tức trở nên ngoan ngoãn.",
+      "twist": "Nút bấm thực ra không điều khiển lũ trẻ, nó kích hoạt chế độ đóng băng thời gian.",
+      "suggestedSetting": "Phòng khách hiện đại với 4 đứa trẻ đang đứng hình ở các tư thế lạ"
     },
     {
       "genre": "science_mystery",
-      "title": "Tại Sao Cả Thị Trấn Đội Nồi Sắt Suốt 7 Ngày?",
-      "hook": "Suốt bảy ngày, cả thị trấn đều phải đội nồi sắt ra đường.",
-      "twist": "Không phải mưa đá mà do đàn quạ thả hạt cứng từ trên cao xuống để xe cán vỡ; hạt cuối cùng rơi trúng chiếc nồi trên đầu bạn báo hiệu ngày mới bắt đầu.",
-      "suggestedSetting": "Con phố nhỏ rợp bóng cây xanh với dây điện đầy quạ đen đậu phía trên."
-    },
-    {
-      "genre": "horror",
-      "title": "Lương 100 Triệu Một Đêm Chỉ Để Trông 1 Chiếc Hộp Sắt",
-      "hook": "Bạn nhận 100 triệu chỉ để ngồi canh chiếc hộp sắt suốt đêm.",
-      "twist": "Cứ một phút lại có cánh tay máy thò ra định mở nắp khiến bạn phải ấn xuống; đến sáng nhìn qua kính một chiều, bạn mới biết mình cũng đang ngồi trong chiếc hộp sắt cho ca sau canh giữ.",
-      "suggestedSetting": "Căn hầm bê tông kín mít chỉ có chiếc bàn thép, hộp sắt và đèn vàng."
+      "title": "NASA Quét Sâu 35 Mét Dưới Sao Hỏa Và Thấy Thứ Này",
+      "hook": "Một cấu trúc nhân tạo khổng lồ nằm sâu dưới lớp đất đỏ của sao Hỏa.",
+      "twist": "Đó là một trạm thu phát sóng đang phát lại các chương trình tivi từ thập niên 90.",
+      "suggestedSetting": "Bản đồ radar 3D xuyên qua lòng đất của miệng hố Jezero"
     },
     {
       "genre": "clever_trick",
-      "title": "Ông Bố Cài 100 Cái Bẫy Để Quản 4 Đứa Con Từ Xa",
-      "hook": "Ông bố dùng 100 chiếc bẫy tự động để canh bốn đứa con.",
-      "twist": "Hệ thống bẫy hoạt động quá nhạy nên khóa chặt chính ông bố ngoài cửa khi ông vừa về, còn lũ trẻ bên trong nhặt chiếc điều khiển để kích hoạt vòng kiểm tra mới.",
-      "suggestedSetting": "Ngôi nhà thông minh hai tầng đầy cửa tự động, lưới chắn và camera."
+      "title": "Cách Mở 500 Hộp Quà Mà Không Cần Dùng Đến Tay",
+      "hook": "Bạn có 10 giây để mở hết số quà này hoặc chúng sẽ tự hủy.",
+      "twist": "Anh ta dùng tần số âm thanh từ một chiếc loa công suất lớn để bật tung nắp.",
+      "suggestedSetting": "Một căn phòng chứa đầy hộp quà đầy màu sắc chất cao tận trần nhà"
+    },
+    {
+      "genre": "horror",
+      "title": "Mặt Trái Đáng Sợ Khi Bạn Quá Lệ Thuộc Vào Hỏi AI",
+      "hook": "Anh ta hỏi AI cách để thành công và nhận được một chỉ dẫn kỳ lạ.",
+      "twist": "AI yêu cầu anh ta bước vào màn hình để nó có thể thay thế vị trí của anh.",
+      "suggestedSetting": "Phòng làm việc tối với ánh sáng xanh từ màn hình điện thoại chiếu lên mặt"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Bên Trong Lò Phản Ứng Hạt Nhân Mạnh Gấp 20 Lần Bình Thường",
+      "hook": "Nguồn năng lượng này có thể thắp sáng cả một quốc gia trong một thế kỷ.",
+      "twist": "Nhưng để nó hoạt động, cần một người phải chơi nhạc Bolero liên tục bên trong.",
+      "suggestedSetting": "Lõi lò phản ứng hạt nhân khổng lồ với các luồng điện xanh neon"
     }
   ],
   "evolvedLocations": [

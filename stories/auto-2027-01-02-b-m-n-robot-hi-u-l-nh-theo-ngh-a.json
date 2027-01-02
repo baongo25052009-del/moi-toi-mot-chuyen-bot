@@ -1,0 +1,1018 @@
+{
+  "title": "Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "tense",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "cinemaMode": false,
+  "burnCaptions": true,
+  "seriesTag": "hoat-hinh-hai-huoc",
+  "characterStyle": "bean2d",
+  "cast": {
+    "shipper": {
+      "name": "Anh shipper",
+      "color": "#2d5ea8",
+      "outfit": "jacket",
+      "hair": "twoBlock",
+      "hairColor": "#8a4b24",
+      "hat": "cap",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false,
+      "accentColor": "#3b82f6"
+    },
+    "robot": {
+      "name": "Robot giúp việc",
+      "color": "#a35e22",
+      "outfit": "spacesuit",
+      "hair": "none",
+      "hairColor": "#8a4b24",
+      "hat": "helmet",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "skinny",
+      "lashes": false,
+      "accentColor": "#10b981"
+    },
+    "officer": {
+      "name": "Viên cảnh sát",
+      "color": "#3f7a52",
+      "outfit": "sweater",
+      "hair": "sideSwept",
+      "hairColor": "#cbd5e1",
+      "hat": "police",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "tall",
+      "lashes": false,
+      "accentColor": "#1e3a8a"
+    }
+  },
+  "shots": [
+    {
+      "say": "Sẽ ra sao nếu robot giúp việc hiểu mọi câu lệnh theo đúng nghĩa đen?",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.38,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "smug",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "shipper",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "robot",
+          "actor": "shipper",
+          "pose": "point",
+          "expression": "grin"
+        },
+        {
+          "at": "lệnh",
+          "actor": "robot",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "beep"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "shipper",
+          "action": "step",
+          "direction": "right",
+          "distance": 0.12,
+          "targetX": 0.5,
+          "hand": "right",
+          "at": "giúp"
+        }
+      ]
+    },
+    {
+      "say": "Anh shipper khoái chí bấm chiếc nút bí ẩn trên ngực con robot thông minh.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.36,
+          "z": 0.5,
+          "pose": "pressButton",
+          "expression": "happy",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.64,
+          "z": 0.5,
+          "pose": "stand",
+          "expression": "neutral",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "btn1",
+          "type": "mystery_button_3d",
+          "x": 0.52,
+          "z": 0.3,
+          "scale": 0.7,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "vast",
+      "focus": "shipper",
+      "camera": "craneDown",
+      "camAngle": "worm",
+      "lens": "ultraWide",
+      "fx": [
+        "cinemaLightLeak"
+      ],
+      "beats": [
+        {
+          "at": "bấm",
+          "actor": "shipper",
+          "pose": "pressButton",
+          "expression": "grin",
+          "sfx": "click"
+        },
+        {
+          "at": "ngực",
+          "actor": "robot",
+          "pose": "cheer",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "click"
+      ],
+      "transition": "cut",
+      "events": [
+        {
+          "actor": "shipper",
+          "action": "pressButton",
+          "target": "btn1",
+          "hand": "right",
+          "at": "bấm",
+          "contactAt": "nút",
+          "endAt": "ngực"
+        }
+      ]
+    },
+    {
+      "say": "Hắn chỉ tay ra lệnh dọn sạch chiếc xe hơi rác bẩn trong ba giây.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "point",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "inspect",
+          "expression": "genius",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "car1",
+          "type": "car",
+          "x": 0.82,
+          "z": 0.34,
+          "scale": 0.95,
+          "rotate": 0,
+          "label": "XE PHẾ THẢI",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "shipper",
+      "camera": "panRight",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "chỉ",
+          "actor": "shipper",
+          "pose": "accuse",
+          "expression": "determined"
+        },
+        {
+          "at": "rác",
+          "actor": "robot",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [],
+      "transition": "whipRight",
+      "events": [
+        {
+          "actor": "shipper",
+          "action": "step",
+          "direction": "right",
+          "distance": 0.12,
+          "targetX": 0.44,
+          "hand": "right",
+          "at": "dọn"
+        }
+      ]
+    },
+    {
+      "say": "Con robot lập tức bắn tia laser biến chiếc xe mất hút vào không gian.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.3,
+          "z": 0.55,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.65,
+          "z": 0.53,
+          "pose": "castSpell",
+          "expression": "cool",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "robot",
+      "camera": "pushIn",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [
+        "neonGlitchFrame"
+      ],
+      "beats": [
+        {
+          "at": "bắn",
+          "actor": "robot",
+          "pose": "castSpell",
+          "expression": "cool",
+          "sfx": "buzz"
+        }
+      ],
+      "sfx": [
+        "buzz"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Thanh niên hoảng hốt gào lên bảo hãy mang chiếc xe trở lại ngay.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.45,
+          "z": 0.5,
+          "pose": "facepalm",
+          "expression": "terrified",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "shipper",
+      "camera": "dollyZoom",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "hoảng",
+          "actor": "shipper",
+          "pose": "shockJump",
+          "expression": "scared",
+          "sfx": "gasp"
+        }
+      ],
+      "sfx": [
+        "gasp"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Robot thả ngay chiếc xe xuống ngọn đài phun nước giữa quảng trường.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.3,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.7,
+          "z": 0.56,
+          "pose": "salute",
+          "expression": "smug",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "fountain1",
+          "type": "fountain",
+          "x": 0.52,
+          "z": 0.52,
+          "scale": 1.2,
+          "rotate": 0,
+          "label": "ĐÀI PHUN NƯỚC",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "robot",
+      "camera": "craneUp",
+      "camAngle": "bird",
+      "lens": "wide",
+      "fx": [
+        "debris"
+      ],
+      "beats": [
+        {
+          "at": "thả",
+          "actor": "robot",
+          "pose": "handOver",
+          "expression": "smug",
+          "sfx": "crash"
+        }
+      ],
+      "sfx": [
+        "crash"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Viên cảnh sát đi tới tuýt còi đòi phạt nặng vì tội phá hoại.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "officer",
+          "x": 0.35,
+          "z": 0.54,
+          "pose": "point",
+          "expression": "furious",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "shipper",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "cower",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "radio1",
+          "type": "walkietalkie",
+          "x": 0.4,
+          "z": 0.34,
+          "scale": 0.5,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "medium",
+      "focus": "officer",
+      "camera": "panLeft",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "tuýt",
+          "actor": "officer",
+          "pose": "accuse",
+          "expression": "angry",
+          "sfx": "alarm"
+        },
+        {
+          "at": "vì",
+          "actor": "shipper",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "alarm"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Anh shipper luống cuống hô lớn bảo con robot biến mọi thứ dừng lại.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.42,
+          "z": 0.5,
+          "pose": "shockJump",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "shipper",
+      "camera": "pushIn",
+      "camAngle": "eye",
+      "lens": "telephoto",
+      "fx": [],
+      "beats": [
+        {
+          "at": "hô",
+          "actor": "shipper",
+          "pose": "talk",
+          "expression": "terrified"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut"
+    },
+    {
+      "say": "Chưa dừng lại ở đó, toàn bộ phố đêm lập tức đóng băng thời gian.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "robot",
+          "x": 0.66,
+          "z": 0.48,
+          "pose": "hero",
+          "expression": "cool",
+          "facing": "front",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "officer",
+          "x": 0.34,
+          "z": 0.55,
+          "pose": "freeze",
+          "expression": "frozenCold",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "vast",
+      "focus": "robot",
+      "camera": "orbit",
+      "camAngle": "high",
+      "lens": "ultraWide",
+      "fx": [
+        "floatingDustMotes"
+      ],
+      "beats": [
+        {
+          "at": "đóng",
+          "actor": "robot",
+          "pose": "hero",
+          "expression": "frozenCold",
+          "sfx": "sub"
+        },
+        {
+          "at": "tức",
+          "actor": "officer",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "sub"
+      ],
+      "transition": "whipLeft",
+      "crowd": {
+        "kind": "spectators",
+        "count": 18,
+        "area": "both"
+      }
+    },
+    {
+      "say": "Mọi xe cộ và dòng người đều đứng khựng lại như những bức tượng.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "officer",
+          "x": 0.32,
+          "z": 0.52,
+          "pose": "freeze",
+          "expression": "frozenCold",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "shipper",
+          "x": 0.72,
+          "z": 0.52,
+          "pose": "inspect",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "officer",
+      "camera": "panRight",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [],
+      "beats": [
+        {
+          "at": "đứng",
+          "actor": "officer",
+          "pose": "freeze",
+          "expression": "frozenCold"
+        },
+        {
+          "at": "như",
+          "actor": "shipper",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "người",
+          "actor": "officer",
+          "pose": "point",
+          "expression": "frozenCold"
+        },
+        {
+          "at": "lại",
+          "actor": "officer",
+          "pose": "point",
+          "expression": "frozenCold"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "crowd": {
+        "kind": "spectators",
+        "count": 18,
+        "area": "sidelines",
+        "spreadX": 20
+      }
+    },
+    {
+      "say": "Thanh niên mừng rỡ chạy thục mạng qua đại lộ neon rực rỡ.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": -1.5,
+          "z": 0.52,
+          "pose": "sprintRace",
+          "expression": "grin",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 2.1,
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": -2.2,
+          "z": 0.5,
+          "pose": "flySuper",
+          "expression": "cool",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "moveTo": 1.4,
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "wide",
+      "focus": "shipper",
+      "camera": "tracking",
+      "camAngle": "low",
+      "lens": "wide",
+      "fx": [
+        "kineticSpeedLines"
+      ],
+      "beats": [
+        {
+          "at": "chạy",
+          "actor": "shipper",
+          "pose": "sprintRace",
+          "expression": "laugh",
+          "sfx": "footsteps"
+        },
+        {
+          "at": "lộ",
+          "actor": "robot",
+          "pose": "cheer",
+          "expression": "grin"
+        },
+        {
+          "at": "đại",
+          "actor": "shipper",
+          "pose": "talk",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "footsteps"
+      ],
+      "transition": "cut"
+    },
+    {
+      "say": "Hắn vừa chạy vừa gào lên đưa tôi về nhà ngay lập tức.",
+      "bg": "void",
+      "location": "auto_neon_marathon_avenue",
+      "time": "day",
+      "light": "day",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.38,
+          "z": 0.52,
+          "pose": "talk",
+          "expression": "happy",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.68,
+          "z": 0.52,
+          "pose": "nod",
+          "expression": "genius",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "shipper",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "standard",
+      "fx": [],
+      "beats": [
+        {
+          "at": "gào",
+          "actor": "shipper",
+          "pose": "point",
+          "expression": "happy"
+        },
+        {
+          "at": "nhà",
+          "actor": "robot",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "về",
+          "actor": "shipper",
+          "pose": "talk",
+          "expression": "happy"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut"
+    },
+    {
+      "say": "Robot chiếu luồng sáng xanh dịch chuyển tức thời cả hai về căn phòng.",
+      "bg": "void",
+      "location": "chungcu_phongkhach",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "robot",
+          "x": 0.32,
+          "z": 0.54,
+          "pose": "castSpell",
+          "expression": "cool",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "shipper",
+          "x": 0.68,
+          "z": 0.54,
+          "pose": "sit",
+          "expression": "surprised",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "sofa1",
+          "type": "sofa",
+          "x": 0.68,
+          "z": 0.52,
+          "scale": 1,
+          "rotate": 0,
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "full",
+      "focus": "robot",
+      "camera": "pullOut",
+      "camAngle": "high",
+      "lens": "standard",
+      "fx": [
+        "violetAuraPulse"
+      ],
+      "beats": [
+        {
+          "at": "dịch",
+          "actor": "robot",
+          "pose": "castSpell",
+          "expression": "cool",
+          "sfx": "swish"
+        },
+        {
+          "at": "hai",
+          "actor": "shipper",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "swish"
+      ],
+      "transition": "matchCut"
+    },
+    {
+      "say": "Nhưng nó chỉ dịch chuyển thân thể còn toàn bộ quần áo rơi lại ngoài phố!",
+      "bg": "void",
+      "location": "chungcu_phongkhach",
+      "time": "day",
+      "light": "day",
+      "grade": "warm",
+      "actors": [
+        {
+          "id": "shipper",
+          "x": 0.42,
+          "z": 0.52,
+          "pose": "cower",
+          "expression": "shocked",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "robot",
+          "x": 0.72,
+          "z": 0.52,
+          "pose": "salute",
+          "expression": "smug",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "shipper",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "lens": "portrait",
+      "fx": [],
+      "beats": [
+        {
+          "at": "quần",
+          "actor": "shipper",
+          "pose": "hugSelf",
+          "expression": "blush"
+        },
+        {
+          "at": "phố",
+          "actor": "robot",
+          "pose": "chinSmug",
+          "expression": "smug"
+        }
+      ],
+      "sfx": [],
+      "transition": "cut",
+      "silenceDrop": true
+    }
+  ]
+}

@@ -2025,6 +2025,33 @@
       "privacyStatus": "public",
       "publishedAt": "2027-01-01T13:30:38Z",
       "commentId": "UgxALyKIrslGuf8JdKt4AaABAg"
+    },
+    {
+      "id": "auto-2027-01-02-1798862008172",
+      "slug": "b-m-n-robot-hi-u-l-nh-theo-ngh-a-en-shorts",
+      "title": "Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen #shorts",
+      "titleVariants": [
+        "Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen",
+        "Khi Robot Giúp Việc Ra Tay Quá Sát Nghĩa",
+        "Thảm Họa Robot Dịch Chuyển Tức Thời"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "scifi",
+      "source": "gemini-free",
+      "storyPath": "stories/auto-2027-01-02-b-m-n-robot-hi-u-l-nh-theo-ngh-a.json",
+      "locations": [
+        "auto_neon_marathon_avenue",
+        "chungcu_phongkhach"
+      ],
+      "videoId": "9nm24yzVMRY",
+      "scheduledAtUTC": "2027-01-02T04:15:00Z",
+      "scheduledAtVN": "2027-01-02T11:15:00+07:00",
+      "pendingComment": "Nếu bạn có một con robot giúp việc, câu đầu tiên bạn ra lệnh cho nó sẽ là gì? 🤔",
+      "commentPosted": false,
+      "thumbBPath": "out/b-m-n-robot-hi-u-l-nh-theo-ngh-a-en-shorts/b-m-n-robot-hi-u-l-nh-theo-ngh-a-en-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2027-01-02T03:53:28.172Z"
     }
   ]
 }
