@@ -602,6 +602,12 @@
           "views": 1165,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1165,
+          "likes": 9,
+          "comments": 1
         }
       ]
     },
@@ -714,6 +720,12 @@
         },
         {
           "at": "2027-01-01T23:29:55.716Z",
+          "views": 1243,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
           "views": 1243,
           "likes": 6,
           "comments": 1
@@ -833,6 +845,12 @@
           "views": 1189,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1189,
+          "likes": 5,
+          "comments": 2
         }
       ]
     },
@@ -945,6 +963,12 @@
         },
         {
           "at": "2027-01-01T23:29:55.716Z",
+          "views": 1285,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
           "views": 1285,
           "likes": 8,
           "comments": 2
@@ -1061,6 +1085,12 @@
         },
         {
           "at": "2027-01-01T23:29:55.716Z",
+          "views": 994,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
           "views": 994,
           "likes": 6,
           "comments": 2
@@ -1202,6 +1232,12 @@
           "views": 1049,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1049,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "titleVariants": [
@@ -1337,6 +1373,12 @@
         },
         {
           "at": "2027-01-01T23:29:55.716Z",
+          "views": 1033,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
           "views": 1033,
           "likes": 5,
           "comments": 1
@@ -1479,6 +1521,12 @@
           "views": 1137,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1137,
+          "likes": 12,
+          "comments": 1
         }
       ]
     },
@@ -1596,6 +1644,12 @@
           "views": 1328,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1330,
+          "likes": 12,
+          "comments": 1
         }
       ],
       "commentId": "UgyiCeb2a6ZnPcpmps54AaABAg",
@@ -1684,6 +1738,12 @@
         },
         {
           "at": "2027-01-01T23:29:55.716Z",
+          "views": 1015,
+          "likes": 4,
+          "comments": 3
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
           "views": 1015,
           "likes": 4,
           "comments": 3
@@ -1784,6 +1844,12 @@
           "views": 1216,
           "likes": 9,
           "comments": 5
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1216,
+          "likes": 9,
+          "comments": 5
         }
       ],
       "createdAt": "2026-12-30T08:43:45.368Z",
@@ -1862,6 +1928,12 @@
           "views": 1317,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1325,
+          "likes": 6,
+          "comments": 1
         }
       ],
       "createdAt": "2026-12-30T23:59:19.446Z",
@@ -1923,6 +1995,12 @@
           "views": 1316,
           "likes": 5,
           "comments": 2
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1319,
+          "likes": 5,
+          "comments": 2
         }
       ],
       "createdAt": "2026-12-31T09:02:16.791Z",
@@ -1974,6 +2052,12 @@
           "views": 1129,
           "likes": 7,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 1131,
+          "likes": 7,
+          "comments": 1
         }
       ],
       "createdAt": "2027-01-01T00:39:49.701Z",
@@ -2019,6 +2103,12 @@
           "views": 992,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 999,
+          "likes": 4,
+          "comments": 1
         }
       ],
       "createdAt": "2027-01-01T09:09:35.802Z",
@@ -2048,10 +2138,20 @@
       "scheduledAtUTC": "2027-01-02T04:15:00Z",
       "scheduledAtVN": "2027-01-02T11:15:00+07:00",
       "pendingComment": "Nếu bạn có một con robot giúp việc, câu đầu tiên bạn ra lệnh cho nó sẽ là gì? 🤔",
-      "commentPosted": false,
+      "commentPosted": true,
       "thumbBPath": "out/b-m-n-robot-hi-u-l-nh-theo-ngh-a-en-shorts/b-m-n-robot-hi-u-l-nh-theo-ngh-a-en-shorts-thumb-b-1280x720.jpg",
-      "statsHistory": [],
-      "createdAt": "2027-01-02T03:53:28.172Z"
+      "statsHistory": [
+        {
+          "at": "2027-01-02T05:56:05.111Z",
+          "views": 596,
+          "likes": 4,
+          "comments": 0
+        }
+      ],
+      "createdAt": "2027-01-02T03:53:28.172Z",
+      "privacyStatus": "public",
+      "publishedAt": "2027-01-02T04:15:33Z",
+      "commentId": "UgyllKZxoQn-eEX-lzp4AaABAg"
     }
   ]
 }

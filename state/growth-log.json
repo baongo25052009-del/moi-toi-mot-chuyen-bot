@@ -1,17 +1,29 @@
 {
   "version": "v48",
-  "updatedAt": "2027-01-01T23:29:55.716Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.177 lượt xem) · đổi thử 1 tiêu đề mới",
-  "medianViews": 1177,
+  "updatedAt": "2027-01-02T05:56:05.111Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.165 lượt xem) · đăng 1 bình luận mới",
+  "medianViews": 1165,
   "videosChecked": 16,
-  "commentsPostedThisRun": 0,
-  "titlesSwappedThisRun": 1,
+  "commentsPostedThisRun": 1,
+  "titlesSwappedThisRun": 0,
   "trackedVideos": [
+    {
+      "videoId": "9nm24yzVMRY",
+      "title": "Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen",
+      "privacyStatus": "public",
+      "views": 596,
+      "likes": 4,
+      "comments": 0,
+      "commentPosted": true,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2027-01-02T11:15:00+07:00"
+    },
     {
       "videoId": "ey1Y2qC4W0g",
       "title": "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày?",
       "privacyStatus": "public",
-      "views": 992,
+      "views": 999,
       "likes": 4,
       "comments": 1,
       "commentPosted": true,
@@ -23,7 +35,7 @@
       "videoId": "o5Umt2laHIY",
       "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới",
       "privacyStatus": "public",
-      "views": 1129,
+      "views": 1131,
       "likes": 7,
       "comments": 1,
       "commentPosted": true,
@@ -35,7 +47,7 @@
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "privacyStatus": "public",
-      "views": 1316,
+      "views": 1319,
       "likes": 5,
       "comments": 2,
       "commentPosted": true,
@@ -47,7 +59,7 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "privacyStatus": "public",
-      "views": 1317,
+      "views": 1325,
       "likes": 6,
       "comments": 1,
       "commentPosted": true,
@@ -83,7 +95,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1328,
+      "views": 1330,
       "likes": 12,
       "comments": 1,
       "commentPosted": true,
@@ -138,18 +150,6 @@
       "abStatus": "done",
       "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-22T19:00:00+07:00"
-    },
-    {
-      "videoId": "9WNbPnt_ydI",
-      "title": "Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân Và Bắt Đầu Làm Theo Ý Mình",
-      "privacyStatus": "public",
-      "views": 1285,
-      "likes": 8,
-      "comments": 2,
-      "commentPosted": true,
-      "abStatus": "none",
-      "activeTitleLabel": "Tiêu đề gốc",
-      "scheduledAtVN": "2026-12-21T19:00:00+07:00"
     }
   ],
   "entries": [
@@ -306,6 +306,12 @@
       "videoId": "Dc6xIxsuc50",
       "action": "title_swapped",
       "summary": "Đổi tiêu đề sang bản C: \"Điều điên rồ khi bạn sống 100 ngày không #shorts\" (Bản B sau 38h vẫn yếu (1015 view, +1%) → chuyển sang tiêu đề C)"
+    },
+    {
+      "at": "2027-01-02T05:56:05.111Z",
+      "videoId": "9nm24yzVMRY",
+      "action": "comment_posted",
+      "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen\""
     }
   ]
 }
