@@ -1,19 +1,31 @@
 {
   "version": "v48",
-  "updatedAt": "2027-01-02T05:56:05.111Z",
-  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.165 lượt xem) · đăng 1 bình luận mới",
-  "medianViews": 1165,
+  "updatedAt": "2027-01-02T13:30:42.811Z",
+  "lastRunSummary": "Đã kiểm tra 16 video (trung vị 1.189 lượt xem) · đổi thử 1 tiêu đề mới",
+  "medianViews": 1189,
   "videosChecked": 16,
-  "commentsPostedThisRun": 1,
-  "titlesSwappedThisRun": 0,
+  "commentsPostedThisRun": 0,
+  "titlesSwappedThisRun": 1,
   "trackedVideos": [
+    {
+      "videoId": "UK6hHYqpEvQ",
+      "title": "Sẽ Ra Sao Nếu Bạn Không Được Cười Suốt 7 Ngày Liên Tiếp",
+      "privacyStatus": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "commentPosted": false,
+      "abStatus": "testing_a",
+      "activeTitleLabel": "Bản A",
+      "scheduledAtVN": "2027-01-03T11:15:00+07:00"
+    },
     {
       "videoId": "9nm24yzVMRY",
       "title": "Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen",
       "privacyStatus": "public",
-      "views": 596,
-      "likes": 4,
-      "comments": 0,
+      "views": 956,
+      "likes": 6,
+      "comments": 1,
       "commentPosted": true,
       "abStatus": "testing_a",
       "activeTitleLabel": "Bản A",
@@ -21,21 +33,21 @@
     },
     {
       "videoId": "ey1Y2qC4W0g",
-      "title": "Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn Trong 7 Ngày?",
+      "title": "Bí ẩn khoa học: Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn",
       "privacyStatus": "public",
-      "views": 999,
+      "views": 1006,
       "likes": 4,
       "comments": 1,
       "commentPosted": true,
-      "abStatus": "testing_a",
-      "activeTitleLabel": "Bản A",
+      "abStatus": "testing_b",
+      "activeTitleLabel": "Bản B",
       "scheduledAtVN": "2027-01-01T20:30:00+07:00"
     },
     {
       "videoId": "o5Umt2laHIY",
       "title": "Người Bất Tử Đấu Người Giàu Nhất Thế Giới",
       "privacyStatus": "public",
-      "views": 1131,
+      "views": 1189,
       "likes": 7,
       "comments": 1,
       "commentPosted": true,
@@ -47,7 +59,7 @@
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "privacyStatus": "public",
-      "views": 1319,
+      "views": 1366,
       "likes": 5,
       "comments": 2,
       "commentPosted": true,
@@ -59,8 +71,8 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "privacyStatus": "public",
-      "views": 1325,
-      "likes": 6,
+      "views": 1385,
+      "likes": 7,
       "comments": 1,
       "commentPosted": true,
       "abStatus": "testing_a",
@@ -71,7 +83,7 @@
       "videoId": "ogsWxGGaBUk",
       "title": "Nếu luật đời đổi ngược: Tốc Độ Ánh Sáng Đấu Năng Lực Đọc",
       "privacyStatus": "public",
-      "views": 1216,
+      "views": 1227,
       "likes": 9,
       "comments": 5,
       "commentPosted": true,
@@ -95,7 +107,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "privacyStatus": "public",
-      "views": 1330,
+      "views": 1331,
       "likes": 12,
       "comments": 1,
       "commentPosted": true,
@@ -138,18 +150,6 @@
       "abStatus": "done",
       "activeTitleLabel": "Bản C",
       "scheduledAtVN": "2026-12-23T20:30:00+07:00"
-    },
-    {
-      "videoId": "lVRrP4YaTgk",
-      "title": "Mắc Kẹt Giữa Dịch Zombie: 60 Ngày Trên Sân Thượng!",
-      "privacyStatus": "public",
-      "views": 994,
-      "likes": 6,
-      "comments": 2,
-      "commentPosted": true,
-      "abStatus": "done",
-      "activeTitleLabel": "Bản C",
-      "scheduledAtVN": "2026-12-22T19:00:00+07:00"
     }
   ],
   "entries": [
@@ -312,6 +312,12 @@
       "videoId": "9nm24yzVMRY",
       "action": "comment_posted",
       "summary": "Đã đăng bình luận mở màn kéo tương tác cho \"Bí Mận Robot Hiểu Lệnh Theo Nghĩa Đen\""
+    },
+    {
+      "at": "2027-01-02T13:30:42.811Z",
+      "videoId": "ey1Y2qC4W0g",
+      "action": "title_swapped",
+      "summary": "Đổi tiêu đề sang bản B: \"Bí ẩn khoa học: Sẽ Ra Sao Nếu Mặt Trời Bỗng Tắt Hẳn \" (Sau 24h chỉ đạt 1006 view (< ngưỡng 1141) → chuyển sang tiêu đề B)"
     }
   ]
 }
