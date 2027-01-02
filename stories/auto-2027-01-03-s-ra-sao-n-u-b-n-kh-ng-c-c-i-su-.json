@@ -1,0 +1,882 @@
+{
+  "title": "Sẽ Ra Sao Nếu Bạn Không Được Cười Suốt 7 Ngày Liên Tiếp #shorts",
+  "format": "9:16",
+  "voice": "Ngọc Huyền",
+  "rate": "+0%",
+  "music": "upbeat",
+  "noTransitionSfx": true,
+  "loopBack": true,
+  "cleanMode": true,
+  "cinemaMode": false,
+  "burnCaptions": true,
+  "characterStyle": "bean2d",
+  "cast": {
+    "ban": {
+      "name": "Bạn",
+      "color": "#2d7ce6",
+      "outfit": "hoodie",
+      "hair": "messy",
+      "hairColor": "#2a1d15",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": false
+    },
+    "crush": {
+      "name": "Linh",
+      "color": "#8c5a32",
+      "outfit": "overalls",
+      "hair": "bun",
+      "hairColor": "#3b2314",
+      "hat": "none",
+      "skin": "#ffffff",
+      "badge": false,
+      "mustache": false,
+      "beard": false,
+      "glasses": "none",
+      "build": "normal",
+      "lashes": true,
+      "accentColor": "#f3e3c3"
+    }
+  },
+  "shots": [
+    {
+      "say": "Trên mặt bạn gắn cảm biến cơ má siêu nhạy: suốt bảy ngày không được cười một cái nào sẽ nhận ngay năm tỷ.",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.62,
+          "pose": "crossed",
+          "expression": "neutral",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "5 TỶ",
+          "talking": true,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.56,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "crashZoom",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [
+        "money"
+      ],
+      "beats": [
+        {
+          "at": "một",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "shocked",
+          "sfx": "ding",
+          "zoom": 1.15
+        },
+        {
+          "at": "cái",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "whoosh",
+        "gasp"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Chỉ cần nhếch mép quá hai mi-li-mét là mất trắng!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.62,
+          "pose": "crossed",
+          "expression": "neutral",
+          "facing": "right",
+          "holding": "moneybill",
+          "holdingLabel": "5 TỶ",
+          "talking": true,
+          "enter": "pop",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.56,
+          "pose": "laughBelly",
+          "expression": "laugh",
+          "facing": "left",
+          "talking": false,
+          "enter": "right",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "ots",
+      "lens": "wide",
+      "camSpeed": 1.35,
+      "fx": [],
+      "beats": [
+        {
+          "at": "quá",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "là",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "hai",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Năm ngày đầu bạn trưng bộ mặt lạnh lùng như tổng tài băng giá, né sạch phim hài và lướt qua mọi meme!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "orbit",
+      "camAngle": "high",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "lướt",
+          "actor": "crush",
+          "pose": "talk",
+          "expression": "surprised",
+          "sfx": "pop"
+        },
+        {
+          "at": "như",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Nhưng tai họa ập tới vào ngày thứ sáu khi cả lớp phát hiện ra kèo năm tỷ của bạn!",
+      "bg": "void",
+      "location": "open_world_white_room_billion",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.54,
+          "pose": "talk",
+          "expression": "surprised",
+          "facing": "right",
+          "holding": "moneybill",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.52,
+          "pose": "lookL",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "standard",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "sáu",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "ra",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "thứ",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "surprised"
+        },
+        {
+          "at": "hiện",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Lũ bạn tinh quái hợp sức tổng tấn công: đứa nhảy điệu con vịt, đứa đội thùng rác diễn kịch.",
+      "bg": "void",
+      "location": "open_world_classroom",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "diễn",
+          "actor": "ban",
+          "pose": "facepalm",
+          "expression": "shocked",
+          "sfx": "gasp",
+          "roll": 6
+        },
+        {
+          "at": "đứa",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        },
+        {
+          "at": "tấn",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "worried"
+        },
+        {
+          "at": "vịt",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "worried"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Thậm chí thằng bạn thân còn tự vẽ râu mèo làm mặt xấu ngay sát mũi bạn!",
+      "bg": "void",
+      "location": "open_world_classroom",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "cinematic",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.58,
+          "pose": "freeze",
+          "expression": "worried",
+          "facing": "right",
+          "talking": true,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.52,
+          "pose": "shiver",
+          "expression": "scared",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "full",
+      "focus": "ban",
+      "camera": "arcRight",
+      "camAngle": "dutch",
+      "camRoll": -6,
+      "camSpeed": 1.3,
+      "camShake": "subtle",
+      "fx": [],
+      "beats": [
+        {
+          "at": "vẽ",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "xấu",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "thunder"
+      ],
+      "transition": "cut",
+      "quote": "ban",
+      "events": []
+    },
+    {
+      "say": "Cơ má bạn giật liên hồi ở mức chín mươi chín phần trăm!",
+      "bg": "void",
+      "location": "open_world_classroom",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "arcRight",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "hồi",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "mươi",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn lập tức đọc nhẩm bảng tuần hoàn hóa học và nhớ tới hóa đơn tiền điện để ép khuôn mặt trở lại lạnh tanh như tảng băng!",
+      "bg": "void",
+      "location": "open_world_classroom",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.55,
+          "pose": "think",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.55,
+          "pose": "inspect",
+          "expression": "worried",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "id": "sync_written_note_or_bill_0",
+          "type": "paper",
+          "x": 0.62,
+          "z": 0.53,
+          "scale": 0.96,
+          "rotate": 0,
+          "label": "THÔNG BÁO",
+          "glow": false,
+          "enter": "none",
+          "float": false,
+          "count": 1
+        }
+      ],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "wide",
+      "camSpeed": 1.25,
+      "fx": [],
+      "beats": [
+        {
+          "at": "hóa",
+          "actor": "ban",
+          "pose": "point",
+          "expression": "determined",
+          "sfx": "tick",
+          "zoom": 1.12
+        },
+        {
+          "at": "mặt",
+          "actor": "crush",
+          "pose": "jawDrop",
+          "expression": "shocked"
+        }
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Sáng ngày thứ bảy, tiếng chuông chiến thắng vang lên cùng năm tỷ đổ thẳng về tài khoản.",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "holding": "phone",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "dollyZoom",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [],
+      "beats": [
+        {
+          "at": "thắng",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin"
+        },
+        {
+          "at": "tỷ",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "grin"
+        },
+        {
+          "at": "chiến",
+          "actor": "ban",
+          "pose": "talk",
+          "expression": "determined"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Lúc này bạn mới ôm bụng cười lăn ra sàn suốt mười phút không ngừng và bao cả lớp ăn lẩu linh đình!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "dramatic",
+      "grade": "teal_orange",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.39,
+          "z": 0.64,
+          "pose": "protect",
+          "expression": "determined",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.63,
+          "z": 0.56,
+          "pose": "inspect",
+          "expression": "cry",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "medium",
+      "focus": "ban",
+      "camera": "pushIn",
+      "camAngle": "low",
+      "camSpeed": 1.35,
+      "camShake": "impact",
+      "fx": [],
+      "beats": [
+        {
+          "at": "này",
+          "actor": "ban",
+          "pose": "shockJump",
+          "expression": "shocked",
+          "sfx": "impact",
+          "zoom": 1.18,
+          "shake": "impact"
+        },
+        {
+          "at": "bao",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "impact"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Thử thách nhịn cười trước hội bạn thân đúng là khó nhất trần đời!",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "diorama_warm",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.38,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.62,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "craneUp",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "đúng",
+          "actor": "ban",
+          "pose": "cheer",
+          "expression": "grin",
+          "fx": "sparkle",
+          "sfx": "chime"
+        },
+        {
+          "at": "khó",
+          "actor": "crush",
+          "pose": "hero",
+          "expression": "grin"
+        }
+      ],
+      "sfx": [
+        "chime",
+        "ding"
+      ],
+      "transition": "cut",
+      "events": []
+    },
+    {
+      "say": "Bạn nhịn được mấy tiếng?",
+      "bg": "void",
+      "location": "open_world_comedy_market",
+      "time": "day",
+      "light": "day",
+      "grade": "golden_anime",
+      "actors": [
+        {
+          "id": "ban",
+          "x": 0.37,
+          "z": 0.58,
+          "pose": "jawDrop",
+          "expression": "mindBlown",
+          "facing": "right",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        },
+        {
+          "id": "crush",
+          "x": 0.61,
+          "z": 0.58,
+          "pose": "cheer",
+          "expression": "happy",
+          "facing": "left",
+          "talking": false,
+          "enter": "none",
+          "exit": "none",
+          "scale": 1,
+          "flip": false
+        }
+      ],
+      "props": [],
+      "framing": "close",
+      "focus": "ban",
+      "camera": "pushIn",
+      "lens": "portrait",
+      "camSpeed": 1.25,
+      "fx": [
+        "sparkle"
+      ],
+      "beats": [
+        {
+          "at": "được",
+          "actor": "ban",
+          "pose": "pointUp",
+          "expression": "determined"
+        },
+        {
+          "at": "mấy",
+          "actor": "crush",
+          "pose": "think",
+          "expression": "surprised"
+        }
+      ],
+      "sfx": [
+        "chime"
+      ],
+      "transition": "cut",
+      "events": [],
+      "silenceDrop": true
+    }
+  ]
+}

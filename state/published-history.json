@@ -2152,6 +2152,35 @@
       "privacyStatus": "public",
       "publishedAt": "2027-01-02T04:15:33Z",
       "commentId": "UgyllKZxoQn-eEX-lzp4AaABAg"
+    },
+    {
+      "id": "auto-2027-01-03-1798895937338",
+      "slug": "s-ra-sao-n-u-b-n-kh-ng-c-c-i-su-t-7-ng-y-li-n-ti-p-shorts",
+      "title": "Sẽ Ra Sao Nếu Bạn Không Được Cười Suốt 7 Ngày Liên Tiếp #shorts",
+      "titleVariants": [
+        "Sẽ Ra Sao Nếu Bạn Không Được Cười Suốt 7 Ngày Liên Tiếp",
+        "Sẽ ra sao nếu bạn không được cười suốt?",
+        "Điều điên rồ khi bạn không được cười suốt"
+      ],
+      "activeTitleIndex": 0,
+      "abStatus": "testing_a",
+      "genre": "whatif",
+      "source": "script-bank-100",
+      "episodeId": "E095",
+      "storyPath": "stories/auto-2027-01-03-s-ra-sao-n-u-b-n-kh-ng-c-c-i-su-.json",
+      "locations": [
+        "open_world_white_room_billion",
+        "open_world_classroom",
+        "open_world_comedy_market"
+      ],
+      "videoId": "UK6hHYqpEvQ",
+      "scheduledAtUTC": "2027-01-03T04:15:00Z",
+      "scheduledAtVN": "2027-01-03T11:15:00+07:00",
+      "pendingComment": "Không được cười 7 ngày lấy 5 tỷ nhưng cả hội bạn biết và cố tình chọc cười bạn — bạn thắng (A) hay thua ngay phút 5 (B)? 😂👇",
+      "commentPosted": false,
+      "thumbBPath": "out/s-ra-sao-n-u-b-n-kh-ng-c-c-i-su-t-7-ng-y-li-n-ti-p-shorts/s-ra-sao-n-u-b-n-kh-ng-c-c-i-su-t-7-ng-y-li-n-ti-p-shorts-thumb-b-1280x720.jpg",
+      "statsHistory": [],
+      "createdAt": "2027-01-02T13:18:57.338Z"
     }
   ]
 }

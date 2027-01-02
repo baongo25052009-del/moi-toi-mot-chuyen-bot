@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2027-01-02T09:23:27.003Z",
-  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
+  "updatedAt": "2027-01-02T13:18:57.794Z",
+  "source": "gemini-free:gemini-flash-latest + live TrendRadar (14 Shorts, 8 SciVN, 5 TrendsVN)",
   "styleDirectives": [
+    "AUTO-TRAIN VISION-S1: Prop clipping in S7 where the document floats awkwardly behind the character's arm",
+    "AUTO-TRAIN VISION-S1: Lack of visual evidence on the phone screen in S8 to confirm the 5 billion transaction",
     "AUTO-TRAIN VISION-S1: Cánh tay nhân vật ở S2 có hiện tượng tách rời khỏi thân mình khi chỉ tay.",
     "AUTO-TRAIN VISION-S1: Bối cảnh S5 và S8 còn khá trống trải với khoảng đen lớn ở phía sau.",
     "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Sẽ Ra Sao Nếu ...?\" (1389 views TB) đang hút người xem nhất trên kênh.",
@@ -9,52 +11,50 @@
     "AUTO-TRAIN VISION-S1: Các đạo cụ 2D ở hậu cảnh trong phân cảnh hầm trú ẩn có cảm giác hơi lơ lửng so với sàn 3D.",
     "AUTO-TRAIN VISION-S1: Màn hình máy tính ở hậu cảnh S1 hoàn toàn trống trơn, thiếu giao diện thực tế.",
     "AUTO-TRAIN VISION-S1: Lỗi phân lớp nhân vật ở cảnh công viên khiến nhân vật áo vàng trông như bị cắt ngang bởi nhân vật áo xanh.",
-    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh.",
-    "AUTO-TRAIN VISION-S1: Nút bấm màu đỏ ở S0 bị lơ lửng và không khớp với vị trí tay nhân vật.",
-    "AUTO-TRAIN VISION-S1: Cột đèn đường ở S8 đâm xuyên qua kết cấu của tán cây phía sau."
+    "AUTO-TRAIN AUDIENCE (v43): Chủ đề \"rule_bent\" (1265 views TB) và mở đầu \"Khác / Kể trực diện\" (1307 views TB) đang hút người xem nhất trên kênh."
   ],
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Copy-Paste Đồ Vật Ngoài Đời?",
-      "hook": "Bạn vừa nhân bản một xấp tiền 500k, nhưng vật gốc bỗng nhiên tan biến thành tro bụi.",
-      "twist": "Mọi vật bản sao sẽ biến mất sau 1 tiếng, khiến bạn trở thành kẻ lừa đảo bị truy nã gắt gao.",
-      "suggestedSetting": "Một căn phòng đầy đồ xa xỉ được nhân bản nhưng đang dần tan biến"
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Luật 5 Giây: Vi Khuẩn Đã Làm Gì Miếng Bánh Của Bạn?",
-      "hook": "Bạn nghĩ 5 giây là đủ nhanh để nhặt đồ ăn lên? Vi khuẩn không nghĩ vậy.",
-      "twist": "Chúng không ăn miếng bánh, chúng dùng nó làm 'ngựa gỗ thành Troy' để xâm nhập vào não bạn.",
-      "suggestedSetting": "Góc nhìn siêu hiển vi soi thẳng vào bề mặt miếng bánh rơi trên sàn"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tại Sao Bạn Không Nên Im Lặng Tuyệt Đối Trong 1 Giờ?",
-      "hook": "Nếu ở trong căn phòng im lặng nhất thế giới, bạn sẽ nghe thấy tiếng xương mình cọ xát.",
-      "twist": "Âm thanh thứ ba bạn nghe thấy không phải từ cơ thể bạn, mà là tiếng bước chân của kẻ đứng sau.",
-      "suggestedSetting": "Căn phòng cách âm Anechoic với các khối mút nhọn hoắt trên tường"
-    },
-    {
-      "genre": "history_weird",
-      "title": "Tại Sao Người Xưa Nối Một Chiếc Chuông Vào Quan Tài?",
-      "hook": "Vào thế kỷ 19, nỗi sợ lớn nhất là bị chôn sống khi vẫn còn hơi thở.",
-      "twist": "Chiếc chuông reo giữa đêm, nhưng khi đào lên, người bên trong đã chết từ 100 năm trước.",
-      "suggestedSetting": "Nghĩa địa mờ ảo với những sợi dây nối từ mộ lên những chiếc chuông nhỏ"
+      "title": "Cần Bao Nhiêu Tấm Bạt Để Đỡ Cú Rơi Từ Tầng 30?",
+      "hook": "Bạn rơi khỏi tầng 30 và lao thẳng vào các tấm bạt che.",
+      "twist": "Mười tấm bạt làm giảm tốc an toàn, nhưng tấm cuối lại nảy bạn văng thẳng vào xe rác.",
+      "suggestedSetting": "Mô hình vật lý 3D tòa nhà chọc trời nhìn từ trên cao xuống dãy mái bạt"
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Kẻ Trộm Vượt Qua Tia Laser Chỉ Bằng Một Túi Đá?",
-      "hook": "Tia laser cảm biến nhiệt sẽ bị đánh lừa nếu cơ thể bạn lạnh như một xác chết.",
-      "twist": "Đá tan chảy tạo thành vũng nước làm đoản mạch hệ thống, nhốt kẻ trộm bên trong lồng sắt.",
-      "suggestedSetting": "Phòng trưng bày kim cương bảo mật cao với lưới laser đỏ dày đặc"
+      "title": "Mẹo Lấy 100 Lon Nước Bằng Sợi Chỉ Của Tên Trộm",
+      "hook": "Tên trộm nhét đồng xu buộc chỉ câu lon nước ngọt.",
+      "twist": "Lưỡi dao ngầm trong máy cắt phăng sợi chỉ và khóa chặt tay tên trộm.",
+      "suggestedSetting": "Góc phố đêm cạnh máy bán hàng tự động 3D cắt lớp cơ khí bên trong"
     },
     {
-      "genre": "scifi",
-      "title": "Bí Ẩn Vệ Tinh Chụp Được Ảnh Trái Đất Năm 2027?",
-      "hook": "NASA vừa nhận được bức ảnh vệ tinh cho thấy một thành phố khổng lồ dưới lòng đại dương.",
-      "twist": "Đó không phải tương lai, mà là một nền văn minh cổ đại vừa thức tỉnh nhờ radar quét sâu.",
-      "suggestedSetting": "Màn hình radar hiển thị bản đồ 3D dưới đáy biển sâu 35 mét"
+      "genre": "horror",
+      "title": "Tại Sao Đội Thợ Đào Hầm Không Thể Ra Ngoài 30 Ngày?",
+      "hook": "Nhóm thợ đào hầm hoàn thành công việc nhưng bị cấm leo lên.",
+      "twist": "Áp suất chênh lệch cực đại sẽ làm máu họ sôi lên nếu bước ra ngoài trước 30 ngày xả áp.",
+      "suggestedSetting": "Khoang điều áp kim loại chật hẹp dưới công trình hầm ngầm đô thị"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Vật Thể Sâu 35 Mét Khiến Máy Khoan Kim Cương Gãy Vụn",
+      "hook": "Mũi khoan kim cương bất ngờ gãy vụn ở độ sâu 35 mét.",
+      "twist": "Thứ làm gãy mũi khoan không phải đá quý mà là vỏ tàu ngầm cổ đại bị hóa thạch.",
+      "suggestedSetting": "Mặt cắt địa chất 3D sâu dưới lòng đất với mũi khoan công nghiệp khổng lồ"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Họ Dán 1000 Tấm Gương Quanh Chuồng Gà?",
+      "hook": "Bác nông dân dán kín một nghìn tấm gương quanh chuồng gà.",
+      "twist": "Đàn gà tưởng đồng loại quá đông nên ngừng đánh nhau, nhưng lại bắt đầu quỳ lạy hình bóng mình.",
+      "suggestedSetting": "Chuồng trại nông trại 3D bao phủ bởi mê cung gương phản chiếu vô tận"
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Kẻ Trộm Mất Trắng 1 Tỷ Vì Hỏi Trợ Lý Ảo Một Câu",
+      "hook": "Tên trộm cẩn thận hỏi trợ lý ảo cách cạy tủ sắt.",
+      "twist": "Trợ lý ảo đọc đúng mật mã két nhưng tự bật loa ngoài công suất lớn để chúc mừng.",
+      "suggestedSetting": "Căn phòng ngủ biệt thự tối om với ánh sáng xanh từ màn hình điện thoại"
     }
   ],
   "evolvedLocations": [

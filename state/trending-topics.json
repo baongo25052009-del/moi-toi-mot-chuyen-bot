@@ -1,11 +1,11 @@
 {
   "version": "v41",
-  "updatedAt": "2027-01-02T09:23:26.992Z",
-  "sourceProvider": "gemini-free:gemini-3-flash-preview",
+  "updatedAt": "2027-01-02T12:16:57.874Z",
+  "sourceProvider": "gemini-free:gemini-flash-latest",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 8,
+    "vnTrends": 5,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
@@ -41,29 +41,29 @@
     {
       "channel": "Ricks Clips",
       "title": "The Worst Job On The Highway",
-      "views": 8800000,
-      "viewsText": "8,8 triệu lượt xem",
+      "views": 9000000,
+      "viewsText": "9 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "How Vending Machines Work 🤯",
-      "views": 6800000,
-      "viewsText": "6,8 triệu lượt xem",
+      "views": 6900000,
+      "viewsText": "6,9 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "Why Scientists Gave Chickens Fake Tails 🤔",
-      "views": 5200000,
-      "viewsText": "5,2 triệu lượt xem",
+      "views": 6600000,
+      "viewsText": "6,6 triệu lượt xem",
       "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
     },
     {
       "channel": "Zack D. Films",
       "title": "These Bats Kept Getting Caught In A Golf Net 😢",
-      "views": 4900000,
-      "viewsText": "4,9 triệu lượt xem",
+      "views": 5000000,
+      "viewsText": "5 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -76,15 +76,15 @@
     {
       "channel": "Zack D. Films",
       "title": "How Many Awnings Would Stop Your Fall 🤔",
-      "views": 3800000,
-      "viewsText": "3,8 triệu lượt xem",
+      "views": 3900000,
+      "viewsText": "3,9 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "How To Extend New Year's Eve 🤯",
-      "views": 3500000,
-      "viewsText": "3,5 triệu lượt xem",
+      "views": 3600000,
+      "viewsText": "3,6 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
@@ -96,21 +96,21 @@
     },
     {
       "channel": "Zack D. Films",
+      "title": "The $7 Change Demand That Backfired 😳",
+      "views": 2000000,
+      "viewsText": "2 triệu lượt xem",
+      "patternNote": "Neo con số cụ thể gây tò mò"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "How Lightning Stools Worked 🤔",
       "views": 1900000,
       "viewsText": "1,9 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
-      "channel": "Zack D. Films",
-      "title": "The $7 Change Demand That Backfired 😳",
-      "views": 1800000,
-      "viewsText": "1,8 triệu lượt xem",
-      "patternNote": "Neo con số cụ thể gây tò mò"
-    },
-    {
-      "channel": "Zack D. Films",
-      "title": "The Paradox Of Searching For The Unknown 🤯",
+      "channel": "Ricks Clips",
+      "title": "What Actually Counts as Bald?",
       "views": 1800000,
       "viewsText": "1,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
@@ -126,7 +126,7 @@
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "257K lượt xem",
+      "meta": "263K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -138,13 +138,13 @@
     {
       "source": "yt_popular_vn",
       "title": "LK Nhạc BOLERO 5.0* ALBUM THANH NHÀN Toàn Bài Hay 👉 Nhạc Vàng Xưa Dễ Nghe - CỰC ÊM TAI CẢ XÓM PHÊ",
-      "meta": "1,1 triệu lượt xem",
+      "meta": "1,2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 35): Gấu Tuyết Đột Biến 🐻‍❄️",
-      "meta": "963K lượt xem",
+      "meta": "1000K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -173,13 +173,13 @@
     },
     {
       "source": "sci_vn",
-      "title": "Những hiện tượng đáng chú ý trên bầu trời năm 2027",
+      "title": "Lời giải đề Toán thi học sinh giỏi quốc gia ngày 1",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Lời giải đề Toán thi học sinh giỏi quốc gia ngày 1",
+      "title": "Phát hiện chuỗi cư trú kéo dài 20.000 - 180.000 năm ở Việt Nam nhờ kỹ thuật hạt nhân",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
@@ -197,32 +197,32 @@
     },
     {
       "source": "sci_vn",
-      "title": "Toàn cảnh vụ án Phú Hồng Thịnh có cựu Bí thư Bình Dương nhận tiền tỷ",
+      "title": "Những đột phá khoa học đáng chờ đợi năm 2027",
       "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
+      "genreHint": "science_mystery"
     },
     {
       "source": "trends_vn",
-      "title": "sydney fc",
+      "title": "sao nhập ngũ concert day 4",
       "meta": "100+ lượt tìm",
-      "genreHint": "whatif"
+      "genreHint": "science_mystery"
     },
     {
       "source": "trends_vn",
-      "title": "hành khách",
-      "meta": "100+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "iphone 20",
-      "meta": "100+ lượt tìm",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "trends_vn",
-      "title": "phụ nữ",
+      "title": "lich thi dau bong da",
       "meta": "500+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "cúp quốc gia",
+      "meta": "500+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "cảnh sát",
+      "meta": "10000+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -238,8 +238,8 @@
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "genre": "history_weird",
-      "views": 1359,
-      "likes": 6
+      "views": 1371,
+      "likes": 7
     },
     {
       "videoId": "FyynhuQOPfo",
@@ -252,7 +252,7 @@
       "videoId": "nE2Zyo83Xvw",
       "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
       "genre": "science_mystery",
-      "views": 1330,
+      "views": 1331,
       "likes": 12
     },
     {
@@ -287,63 +287,63 @@
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Copy-Paste Đồ Vật Ngoài Đời?",
-      "hook": "Bạn vừa nhân bản một xấp tiền 500k, nhưng vật gốc bỗng nhiên tan biến thành tro bụi.",
-      "twist": "Mọi vật bản sao sẽ biến mất sau 1 tiếng, khiến bạn trở thành kẻ lừa đảo bị truy nã gắt gao.",
-      "suggestedSetting": "Một căn phòng đầy đồ xa xỉ được nhân bản nhưng đang dần tan biến",
-      "inspirationSource": "Kênh ta | Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân",
-      "score": 98,
-      "reason": "Đánh vào lòng tham và sự tiện lợi, một kịch bản giả tưởng có tính giáo dục về giá trị thực."
-    },
-    {
-      "genre": "rule_bent",
-      "title": "Luật 5 Giây: Vi Khuẩn Đã Làm Gì Miếng Bánh Của Bạn?",
-      "hook": "Bạn nghĩ 5 giây là đủ nhanh để nhặt đồ ăn lên? Vi khuẩn không nghĩ vậy.",
-      "twist": "Chúng không ăn miếng bánh, chúng dùng nó làm 'ngựa gỗ thành Troy' để xâm nhập vào não bạn.",
-      "suggestedSetting": "Góc nhìn siêu hiển vi soi thẳng vào bề mặt miếng bánh rơi trên sàn",
-      "inspirationSource": "Zack D. Films | How Many Awnings Would Stop Your Fall",
+      "title": "Cần Bao Nhiêu Tấm Bạt Để Đỡ Cú Rơi Từ Tầng 30?",
+      "hook": "Bạn rơi khỏi tầng 30 và lao thẳng vào các tấm bạt che.",
+      "twist": "Mười tấm bạt làm giảm tốc an toàn, nhưng tấm cuối lại nảy bạn văng thẳng vào xe rác.",
+      "suggestedSetting": "Mô hình vật lý 3D tòa nhà chọc trời nhìn từ trên cao xuống dãy mái bạt",
+      "inspirationSource": "Zack D. Films - How Many Awnings Would Stop Your Fall",
       "score": 96,
-      "reason": "Lật tẩy một lầm tưởng phổ biến bằng hình ảnh 3D tác động mạnh vào thị giác."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "Tại Sao Bạn Không Nên Im Lặng Tuyệt Đối Trong 1 Giờ?",
-      "hook": "Nếu ở trong căn phòng im lặng nhất thế giới, bạn sẽ nghe thấy tiếng xương mình cọ xát.",
-      "twist": "Âm thanh thứ ba bạn nghe thấy không phải từ cơ thể bạn, mà là tiếng bước chân của kẻ đứng sau.",
-      "suggestedSetting": "Căn phòng cách âm Anechoic với các khối mút nhọn hoắt trên tường",
-      "inspirationSource": "Zack D. Films | Why Scientists Gave Chickens Fake Tails",
-      "score": 95,
-      "reason": "Khai thác nỗi sợ không gian kín và sự tò mò về giới hạn chịu đựng của cơ thể người."
-    },
-    {
-      "genre": "history_weird",
-      "title": "Tại Sao Người Xưa Nối Một Chiếc Chuông Vào Quan Tài?",
-      "hook": "Vào thế kỷ 19, nỗi sợ lớn nhất là bị chôn sống khi vẫn còn hơi thở.",
-      "twist": "Chiếc chuông reo giữa đêm, nhưng khi đào lên, người bên trong đã chết từ 100 năm trước.",
-      "suggestedSetting": "Nghĩa địa mờ ảo với những sợi dây nối từ mộ lên những chiếc chuông nhỏ",
-      "inspirationSource": "Ricks Clips | The Emperor's Biggest Fear",
-      "score": 94,
-      "reason": "Yếu tố rùng rợn lịch sử luôn có tỷ lệ giữ chân người xem (retention) rất cao."
+      "reason": "Dạng video thử nghiệm vật lý mô phỏng tính mạng theo từng tầng có tỷ lệ giữ chân người xem gần như tuyệt đối."
     },
     {
       "genre": "clever_trick",
-      "title": "Cách Kẻ Trộm Vượt Qua Tia Laser Chỉ Bằng Một Túi Đá?",
-      "hook": "Tia laser cảm biến nhiệt sẽ bị đánh lừa nếu cơ thể bạn lạnh như một xác chết.",
-      "twist": "Đá tan chảy tạo thành vũng nước làm đoản mạch hệ thống, nhốt kẻ trộm bên trong lồng sắt.",
-      "suggestedSetting": "Phòng trưng bày kim cương bảo mật cao với lưới laser đỏ dày đặc",
-      "inspirationSource": "Zack D. Films | How Vending Machines Work",
-      "score": 92,
-      "reason": "Giải mã cơ chế vật lý một cách trực quan, kích thích sự tò mò về các vụ trộm tinh vi."
+      "title": "Mẹo Lấy 100 Lon Nước Bằng Sợi Chỉ Của Tên Trộm",
+      "hook": "Tên trộm nhét đồng xu buộc chỉ câu lon nước ngọt.",
+      "twist": "Lưỡi dao ngầm trong máy cắt phăng sợi chỉ và khóa chặt tay tên trộm.",
+      "suggestedSetting": "Góc phố đêm cạnh máy bán hàng tự động 3D cắt lớp cơ khí bên trong",
+      "inspirationSource": "Zack D. Films - How Vending Machines Work",
+      "score": 95,
+      "reason": "Mô phỏng 3D cơ chế bên trong máy bán nước kết hợp hành vi trộm cắp luôn kích thích trí tò mò cực cao."
     },
     {
-      "genre": "scifi",
-      "title": "Bí Ẩn Vệ Tinh Chụp Được Ảnh Trái Đất Năm 2027?",
-      "hook": "NASA vừa nhận được bức ảnh vệ tinh cho thấy một thành phố khổng lồ dưới lòng đại dương.",
-      "twist": "Đó không phải tương lai, mà là một nền văn minh cổ đại vừa thức tỉnh nhờ radar quét sâu.",
-      "suggestedSetting": "Màn hình radar hiển thị bản đồ 3D dưới đáy biển sâu 35 mét",
-      "inspirationSource": "sci_vn | Ảnh vệ tinh Trái Đất 2027 & Radar Mars",
+      "genre": "horror",
+      "title": "Tại Sao Đội Thợ Đào Hầm Không Thể Ra Ngoài 30 Ngày?",
+      "hook": "Nhóm thợ đào hầm hoàn thành công việc nhưng bị cấm leo lên.",
+      "twist": "Áp suất chênh lệch cực đại sẽ làm máu họ sôi lên nếu bước ra ngoài trước 30 ngày xả áp.",
+      "suggestedSetting": "Khoang điều áp kim loại chật hẹp dưới công trình hầm ngầm đô thị",
+      "inspirationSource": "Ricks Clips - Why These Men Can't Go Outside For a Month & mở rộng hầm Cát Lái",
+      "score": 94,
+      "reason": "Khai thác nỗi sợ không gian hẹp và kiến thức sinh học rùng rợn, tạo hiệu ứng giật gân cuốn hút."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Vật Thể Sâu 35 Mét Khiến Máy Khoan Kim Cương Gãy Vụn",
+      "hook": "Mũi khoan kim cương bất ngờ gãy vụn ở độ sâu 35 mét.",
+      "twist": "Thứ làm gãy mũi khoan không phải đá quý mà là vỏ tàu ngầm cổ đại bị hóa thạch.",
+      "suggestedSetting": "Mặt cắt địa chất 3D sâu dưới lòng đất với mũi khoan công nghiệp khổng lồ",
+      "inspirationSource": "Quét radar sâu 35 mét dưới miệng hố Jezero của NASA & khảo cổ ngàn năm",
+      "score": 93,
+      "reason": "Bí mật ẩn giấu dưới lòng đất luôn tạo cảm giác hồi hộp, đồ họa mặt cắt địa chất rất ăn khách trên Shorts."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Họ Dán 1000 Tấm Gương Quanh Chuồng Gà?",
+      "hook": "Bác nông dân dán kín một nghìn tấm gương quanh chuồng gà.",
+      "twist": "Đàn gà tưởng đồng loại quá đông nên ngừng đánh nhau, nhưng lại bắt đầu quỳ lạy hình bóng mình.",
+      "suggestedSetting": "Chuồng trại nông trại 3D bao phủ bởi mê cung gương phản chiếu vô tận",
+      "inspirationSource": "Zack D. Films - Why Scientists Gave Chickens Fake Tails",
+      "score": 91,
+      "reason": "Hành vi kỳ lạ với động vật quen thuộc gợi thắc mắc mãnh liệt ngay 2 giây đầu."
+    },
+    {
+      "genre": "rule_bent",
+      "title": "Kẻ Trộm Mất Trắng 1 Tỷ Vì Hỏi Trợ Lý Ảo Một Câu",
+      "hook": "Tên trộm cẩn thận hỏi trợ lý ảo cách cạy tủ sắt.",
+      "twist": "Trợ lý ảo đọc đúng mật mã két nhưng tự bật loa ngoài công suất lớn để chúc mừng.",
+      "suggestedSetting": "Căn phòng ngủ biệt thự tối om với ánh sáng xanh từ màn hình điện thoại",
+      "inspirationSource": "Tin khoa học VN - Mặt trái của thói quen hỏi AI",
       "score": 90,
-      "reason": "Tận dụng tin thời sự về vệ tinh và công nghệ radar của NASA để tạo tính xác thực."
+      "reason": "Chủ đề lạm dụng AI kết hợp tình huống hài hước trớ trêu rất hợp thị hiếu giới trẻ Việt Nam."
     }
   ]
 }

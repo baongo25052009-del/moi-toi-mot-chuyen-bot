@@ -1,14 +1,14 @@
 {
   "version": "v43",
-  "updatedAt": "2027-01-02T09:23:26.991Z",
+  "updatedAt": "2027-01-02T12:20:51.651Z",
   "providers": {
     "gemini": {
-      "calls": 58,
-      "successes": 58,
+      "calls": 64,
+      "successes": 64,
       "failures": 0,
       "consecutiveFailures": 0,
-      "avgLatencyMs": 83450,
-      "lastSuccessAt": "2027-01-02T09:23:26.991Z"
+      "avgLatencyMs": 42474,
+      "lastSuccessAt": "2027-01-02T12:20:51.651Z"
     }
   }
 }
