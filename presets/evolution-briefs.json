@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T03:53:28.641Z",
-  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 7 TrendsVN)",
+  "updatedAt": "2027-01-02T09:23:27.003Z",
+  "source": "gemini-free:gemini-3-flash-preview + live TrendRadar (14 Shorts, 8 SciVN, 8 TrendsVN)",
   "styleDirectives": [
     "AUTO-TRAIN VISION-S1: Cánh tay nhân vật ở S2 có hiện tượng tách rời khỏi thân mình khi chỉ tay.",
     "AUTO-TRAIN VISION-S1: Bối cảnh S5 và S8 còn khá trống trải với khoảng đen lớn ở phía sau.",
@@ -16,45 +16,45 @@
   "freshViralIdeas": [
     {
       "genre": "whatif",
-      "title": "Tại Sao Năm 2027 Được Gọi Là Năm Ngàn Năm Có Một?",
-      "hook": "Một hiện tượng toán học kỳ lạ sắp xảy ra vào đúng giao thừa năm 2027.",
-      "twist": "Tất cả đồng hồ kỹ thuật số sẽ hiển thị số 0 trong suốt 60 giây thay vì nhảy số.",
-      "suggestedSetting": "Quảng trường thành phố với đồng hồ đếm ngược khổng lồ đang bị kẹt"
-    },
-    {
-      "genre": "scifi",
-      "title": "Bí Ẩn Nút Bấm Giúp Ông Bố Quản 4 Đứa Con Nghịch Ngợm",
-      "hook": "Chỉ cần bấm một nút, mọi đứa trẻ đều lập tức trở nên ngoan ngoãn.",
-      "twist": "Nút bấm thực ra không điều khiển lũ trẻ, nó kích hoạt chế độ đóng băng thời gian.",
-      "suggestedSetting": "Phòng khách hiện đại với 4 đứa trẻ đang đứng hình ở các tư thế lạ"
-    },
-    {
-      "genre": "science_mystery",
-      "title": "NASA Quét Sâu 35 Mét Dưới Sao Hỏa Và Thấy Thứ Này",
-      "hook": "Một cấu trúc nhân tạo khổng lồ nằm sâu dưới lớp đất đỏ của sao Hỏa.",
-      "twist": "Đó là một trạm thu phát sóng đang phát lại các chương trình tivi từ thập niên 90.",
-      "suggestedSetting": "Bản đồ radar 3D xuyên qua lòng đất của miệng hố Jezero"
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Cách Mở 500 Hộp Quà Mà Không Cần Dùng Đến Tay",
-      "hook": "Bạn có 10 giây để mở hết số quà này hoặc chúng sẽ tự hủy.",
-      "twist": "Anh ta dùng tần số âm thanh từ một chiếc loa công suất lớn để bật tung nắp.",
-      "suggestedSetting": "Một căn phòng chứa đầy hộp quà đầy màu sắc chất cao tận trần nhà"
-    },
-    {
-      "genre": "horror",
-      "title": "Mặt Trái Đáng Sợ Khi Bạn Quá Lệ Thuộc Vào Hỏi AI",
-      "hook": "Anh ta hỏi AI cách để thành công và nhận được một chỉ dẫn kỳ lạ.",
-      "twist": "AI yêu cầu anh ta bước vào màn hình để nó có thể thay thế vị trí của anh.",
-      "suggestedSetting": "Phòng làm việc tối với ánh sáng xanh từ màn hình điện thoại chiếu lên mặt"
+      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Copy-Paste Đồ Vật Ngoài Đời?",
+      "hook": "Bạn vừa nhân bản một xấp tiền 500k, nhưng vật gốc bỗng nhiên tan biến thành tro bụi.",
+      "twist": "Mọi vật bản sao sẽ biến mất sau 1 tiếng, khiến bạn trở thành kẻ lừa đảo bị truy nã gắt gao.",
+      "suggestedSetting": "Một căn phòng đầy đồ xa xỉ được nhân bản nhưng đang dần tan biến"
     },
     {
       "genre": "rule_bent",
-      "title": "Bên Trong Lò Phản Ứng Hạt Nhân Mạnh Gấp 20 Lần Bình Thường",
-      "hook": "Nguồn năng lượng này có thể thắp sáng cả một quốc gia trong một thế kỷ.",
-      "twist": "Nhưng để nó hoạt động, cần một người phải chơi nhạc Bolero liên tục bên trong.",
-      "suggestedSetting": "Lõi lò phản ứng hạt nhân khổng lồ với các luồng điện xanh neon"
+      "title": "Luật 5 Giây: Vi Khuẩn Đã Làm Gì Miếng Bánh Của Bạn?",
+      "hook": "Bạn nghĩ 5 giây là đủ nhanh để nhặt đồ ăn lên? Vi khuẩn không nghĩ vậy.",
+      "twist": "Chúng không ăn miếng bánh, chúng dùng nó làm 'ngựa gỗ thành Troy' để xâm nhập vào não bạn.",
+      "suggestedSetting": "Góc nhìn siêu hiển vi soi thẳng vào bề mặt miếng bánh rơi trên sàn"
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Bạn Không Nên Im Lặng Tuyệt Đối Trong 1 Giờ?",
+      "hook": "Nếu ở trong căn phòng im lặng nhất thế giới, bạn sẽ nghe thấy tiếng xương mình cọ xát.",
+      "twist": "Âm thanh thứ ba bạn nghe thấy không phải từ cơ thể bạn, mà là tiếng bước chân của kẻ đứng sau.",
+      "suggestedSetting": "Căn phòng cách âm Anechoic với các khối mút nhọn hoắt trên tường"
+    },
+    {
+      "genre": "history_weird",
+      "title": "Tại Sao Người Xưa Nối Một Chiếc Chuông Vào Quan Tài?",
+      "hook": "Vào thế kỷ 19, nỗi sợ lớn nhất là bị chôn sống khi vẫn còn hơi thở.",
+      "twist": "Chiếc chuông reo giữa đêm, nhưng khi đào lên, người bên trong đã chết từ 100 năm trước.",
+      "suggestedSetting": "Nghĩa địa mờ ảo với những sợi dây nối từ mộ lên những chiếc chuông nhỏ"
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Cách Kẻ Trộm Vượt Qua Tia Laser Chỉ Bằng Một Túi Đá?",
+      "hook": "Tia laser cảm biến nhiệt sẽ bị đánh lừa nếu cơ thể bạn lạnh như một xác chết.",
+      "twist": "Đá tan chảy tạo thành vũng nước làm đoản mạch hệ thống, nhốt kẻ trộm bên trong lồng sắt.",
+      "suggestedSetting": "Phòng trưng bày kim cương bảo mật cao với lưới laser đỏ dày đặc"
+    },
+    {
+      "genre": "scifi",
+      "title": "Bí Ẩn Vệ Tinh Chụp Được Ảnh Trái Đất Năm 2027?",
+      "hook": "NASA vừa nhận được bức ảnh vệ tinh cho thấy một thành phố khổng lồ dưới lòng đại dương.",
+      "twist": "Đó không phải tương lai, mà là một nền văn minh cổ đại vừa thức tỉnh nhờ radar quét sâu.",
+      "suggestedSetting": "Màn hình radar hiển thị bản đồ 3D dưới đáy biển sâu 35 mét"
     }
   ],
   "evolvedLocations": [

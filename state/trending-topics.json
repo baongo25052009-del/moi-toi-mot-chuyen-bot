@@ -1,19 +1,19 @@
 {
   "version": "v41",
-  "updatedAt": "2027-01-02T02:02:26.243Z",
+  "updatedAt": "2027-01-02T09:23:26.992Z",
   "sourceProvider": "gemini-free:gemini-3-flash-preview",
   "counts": {
     "shortsSignals": 14,
     "vnScienceNews": 8,
-    "vnTrends": 7,
+    "vnTrends": 8,
     "usTrends": 6,
     "ytPopularVN": 6,
     "ownChannelAnalyzed": 8
   },
   "winningPatterns": [
-    "Chuyện kể 1 biến cố bất ngờ (5/10 video nhiều view nhất)",
+    "Chuyện kể 1 biến cố bất ngờ (4/10 video nhiều view nhất)",
     "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động) (3/10 video nhiều view nhất)",
-    "Mở câu hỏi tò mò (Tại sao?) (1/10 video nhiều view nhất)",
+    "Mở câu hỏi tò mò (Tại sao?) (2/10 video nhiều view nhất)",
     "Thử thách / Giới hạn cực đoan (1/10 video nhiều view nhất)"
   ],
   "hotShorts": [
@@ -34,29 +34,36 @@
     {
       "channel": "Zack D. Films",
       "title": "Turning The Great Pyramid Into A Ball Drop 🤯",
-      "views": 9800000,
-      "viewsText": "9,8 triệu lượt xem",
+      "views": 10000000,
+      "viewsText": "10 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Ricks Clips",
       "title": "The Worst Job On The Highway",
-      "views": 8500000,
-      "viewsText": "8,5 triệu lượt xem",
+      "views": 8800000,
+      "viewsText": "8,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
       "channel": "Zack D. Films",
       "title": "How Vending Machines Work 🤯",
-      "views": 6700000,
-      "viewsText": "6,7 triệu lượt xem",
+      "views": 6800000,
+      "viewsText": "6,8 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
+      "title": "Why Scientists Gave Chickens Fake Tails 🤔",
+      "views": 5200000,
+      "viewsText": "5,2 triệu lượt xem",
+      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
+    },
+    {
+      "channel": "Zack D. Films",
       "title": "These Bats Kept Getting Caught In A Golf Net 😢",
-      "views": 4800000,
-      "viewsText": "4,8 triệu lượt xem",
+      "views": 4900000,
+      "viewsText": "4,9 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     },
     {
@@ -69,15 +76,15 @@
     {
       "channel": "Zack D. Films",
       "title": "How Many Awnings Would Stop Your Fall 🤔",
-      "views": 3600000,
-      "viewsText": "3,6 triệu lượt xem",
+      "views": 3800000,
+      "viewsText": "3,8 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
       "channel": "Zack D. Films",
       "title": "How To Extend New Year's Eve 🤯",
-      "views": 3200000,
-      "viewsText": "3,2 triệu lượt xem",
+      "views": 3500000,
+      "viewsText": "3,5 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
@@ -89,62 +96,55 @@
     },
     {
       "channel": "Zack D. Films",
-      "title": "Why Scientists Gave Chickens Fake Tails 🤔",
-      "views": 2100000,
-      "viewsText": "2,1 triệu lượt xem",
-      "patternNote": "Mở câu hỏi tò mò (Tại sao?)"
-    },
-    {
-      "channel": "Zack D. Films",
       "title": "How Lightning Stools Worked 🤔",
-      "views": 1800000,
-      "viewsText": "1,8 triệu lượt xem",
+      "views": 1900000,
+      "viewsText": "1,9 triệu lượt xem",
       "patternNote": "Giải mã cơ chế / Mẹo bất ngờ (Cách hoạt động)"
     },
     {
-      "channel": "Ricks Clips",
-      "title": "What Actually Counts as Bald?",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
-      "patternNote": "Chuyện kể 1 biến cố bất ngờ"
+      "channel": "Zack D. Films",
+      "title": "The $7 Change Demand That Backfired 😳",
+      "views": 1800000,
+      "viewsText": "1,8 triệu lượt xem",
+      "patternNote": "Neo con số cụ thể gây tò mò"
     },
     {
       "channel": "Zack D. Films",
       "title": "The Paradox Of Searching For The Unknown 🤯",
-      "views": 1700000,
-      "viewsText": "1,7 triệu lượt xem",
+      "views": 1800000,
+      "viewsText": "1,8 triệu lượt xem",
       "patternNote": "Chuyện kể 1 biến cố bất ngờ"
     }
   ],
   "trendingSignals": [
     {
       "source": "yt_popular_vn",
-      "title": "LK Nhạc BOLERO 5.0* ALBUM THANH NHÀN Toàn Bài Hay 👉 Nhạc Vàng Xưa Dễ Nghe - CỰC ÊM TAI CẢ XÓM PHÊ",
-      "meta": "1 triệu lượt xem",
+      "title": "Disco Remix Thập Niên 90 | Nhạc Phối Mới Cực Cuốn | MIMI MŨI MĨM Dễ Thương có giọng hát trời phú...",
+      "meta": "1,9 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "[Trailer] Giới thiệu phim NỖI ĐAU KÝ ỨC | Ông Bình tái ngộ người xưa trong hoàn cảnh trớ trêu...",
-      "meta": "244K lượt xem",
+      "meta": "257K lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Mình Mở 500 Hộp Quà Giáng Sinh Kiếm Dragon Trong Blox Fruit",
-      "meta": "1,8 triệu lượt xem",
+      "meta": "2 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
-      "title": "Disco Remix Thập Niên 90 | Nhạc Phối Mới Cực Cuốn | MIMI MŨI MĨM Dễ Thương có giọng hát trời phú...",
-      "meta": "1,7 triệu lượt xem",
+      "title": "LK Nhạc BOLERO 5.0* ALBUM THANH NHÀN Toàn Bài Hay 👉 Nhạc Vàng Xưa Dễ Nghe - CỰC ÊM TAI CẢ XÓM PHÊ",
+      "meta": "1,1 triệu lượt xem",
       "genreHint": "whatif"
     },
     {
       "source": "yt_popular_vn",
       "title": "Tô Gà 24H Làm Thợ Săn Quái Vật (Tập 35): Gấu Tuyết Đột Biến 🐻‍❄️",
-      "meta": "845K lượt xem",
+      "meta": "963K lượt xem",
       "genreHint": "whatif"
     },
     {
@@ -155,13 +155,13 @@
     },
     {
       "source": "sci_vn",
-      "title": "Ảnh vệ tinh Trái Đất trong những phút đầu tiên của năm 2027",
+      "title": "Đường vào cảng Cát Lái lột xác sau mở rộng gấp ba",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Ông bố vắng nhà quản 4 con bằng một nút bấm",
+      "title": "Ảnh vệ tinh Trái Đất trong những phút đầu tiên của năm 2027",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
@@ -173,21 +173,21 @@
     },
     {
       "source": "sci_vn",
-      "title": "Lời giải đề Toán thi học sinh giỏi quốc gia ngày 1",
-      "meta": "Tin khoa học VN",
-      "genreHint": "whatif"
-    },
-    {
-      "source": "sci_vn",
       "title": "Những hiện tượng đáng chú ý trên bầu trời năm 2027",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
     },
     {
       "source": "sci_vn",
-      "title": "Năm 2027: Con số 'ngàn năm có một' trong toán học",
+      "title": "Lời giải đề Toán thi học sinh giỏi quốc gia ngày 1",
       "meta": "Tin khoa học VN",
       "genreHint": "whatif"
+    },
+    {
+      "source": "sci_vn",
+      "title": "6 nhà khoa học hàng đầu rời Mỹ, đầu quân cho đại học Trung Quốc",
+      "meta": "Tin khoa học VN",
+      "genreHint": "science_mystery"
     },
     {
       "source": "sci_vn",
@@ -197,32 +197,32 @@
     },
     {
       "source": "sci_vn",
-      "title": "Việt Nam dự kiến có lò phản ứng hạt nhân công suất gấp 20 lần lò Đà Lạt",
+      "title": "Toàn cảnh vụ án Phú Hồng Thịnh có cựu Bí thư Bình Dương nhận tiền tỷ",
       "meta": "Tin khoa học VN",
-      "genreHint": "history_weird"
-    },
-    {
-      "source": "trends_vn",
-      "title": "miền bắc (việt nam)",
-      "meta": "1000+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "sukhoi su-57",
+      "title": "sydney fc",
       "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "thiếu tướng quân đội nhân dân việt nam",
-      "meta": "1000+ lượt tìm",
+      "title": "hành khách",
+      "meta": "100+ lượt tìm",
       "genreHint": "whatif"
     },
     {
       "source": "trends_vn",
-      "title": "bida carom 3 băng",
+      "title": "iphone 20",
       "meta": "100+ lượt tìm",
+      "genreHint": "whatif"
+    },
+    {
+      "source": "trends_vn",
+      "title": "phụ nữ",
+      "meta": "500+ lượt tìm",
       "genreHint": "whatif"
     }
   ],
@@ -235,25 +235,25 @@
       "likes": 7
     },
     {
-      "videoId": "nE2Zyo83Xvw",
-      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
-      "genre": "science_mystery",
-      "views": 1328,
-      "likes": 12
-    },
-    {
       "videoId": "CjXW56TvnkE",
       "title": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ",
       "genre": "history_weird",
-      "views": 1319,
+      "views": 1359,
       "likes": 6
     },
     {
       "videoId": "FyynhuQOPfo",
       "title": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao",
       "genre": "horror",
-      "views": 1317,
+      "views": 1345,
       "likes": 5
+    },
+    {
+      "videoId": "nE2Zyo83Xvw",
+      "title": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?",
+      "genre": "science_mystery",
+      "views": 1330,
+      "likes": 12
     },
     {
       "videoId": "9WNbPnt_ydI",
@@ -287,63 +287,63 @@
   "viralIdeaQueue": [
     {
       "genre": "whatif",
-      "title": "Tại Sao Năm 2027 Được Gọi Là Năm Ngàn Năm Có Một?",
-      "hook": "Một hiện tượng toán học kỳ lạ sắp xảy ra vào đúng giao thừa năm 2027.",
-      "twist": "Tất cả đồng hồ kỹ thuật số sẽ hiển thị số 0 trong suốt 60 giây thay vì nhảy số.",
-      "suggestedSetting": "Quảng trường thành phố với đồng hồ đếm ngược khổng lồ đang bị kẹt",
-      "inspirationSource": "Tin khoa học VN: Năm 2027: Con số 'ngàn năm có một' trong toán học",
-      "score": 96,
-      "reason": "Tiêu đề chứa con số và mốc thời gian tương lai gần kích thích sự tò mò cực độ."
-    },
-    {
-      "genre": "scifi",
-      "title": "Bí Ẩn Nút Bấm Giúp Ông Bố Quản 4 Đứa Con Nghịch Ngợm",
-      "hook": "Chỉ cần bấm một nút, mọi đứa trẻ đều lập tức trở nên ngoan ngoãn.",
-      "twist": "Nút bấm thực ra không điều khiển lũ trẻ, nó kích hoạt chế độ đóng băng thời gian.",
-      "suggestedSetting": "Phòng khách hiện đại với 4 đứa trẻ đang đứng hình ở các tư thế lạ",
-      "inspirationSource": "Tin khoa học VN: Ông bố vắng nhà quản 4 con bằng một nút bấm",
-      "score": 95,
-      "reason": "Dựa trên tin tức công nghệ gia đình đang hot, kết hợp yếu tố giả tưởng gây tò mò cao."
-    },
-    {
-      "genre": "science_mystery",
-      "title": "NASA Quét Sâu 35 Mét Dưới Sao Hỏa Và Thấy Thứ Này",
-      "hook": "Một cấu trúc nhân tạo khổng lồ nằm sâu dưới lớp đất đỏ của sao Hỏa.",
-      "twist": "Đó là một trạm thu phát sóng đang phát lại các chương trình tivi từ thập niên 90.",
-      "suggestedSetting": "Bản đồ radar 3D xuyên qua lòng đất của miệng hố Jezero",
-      "inspirationSource": "Tin khoa học VN: Quét radar sâu 35 mét dưới miệng hố Jezero của Sao Hỏa",
-      "score": 92,
-      "reason": "Khai thác chủ đề không gian luôn thu hút lượng xem lớn, cú lật mang tính hoài niệm."
-    },
-    {
-      "genre": "clever_trick",
-      "title": "Cách Mở 500 Hộp Quà Mà Không Cần Dùng Đến Tay",
-      "hook": "Bạn có 10 giây để mở hết số quà này hoặc chúng sẽ tự hủy.",
-      "twist": "Anh ta dùng tần số âm thanh từ một chiếc loa công suất lớn để bật tung nắp.",
-      "suggestedSetting": "Một căn phòng chứa đầy hộp quà đầy màu sắc chất cao tận trần nhà",
-      "inspirationSource": "Xu hướng YT: Mình Mở 500 Hộp Quà Giáng Sinh Kiếm Dragon",
-      "score": 91,
-      "reason": "Tận dụng hiệu ứng mở hộp (unboxing) kết hợp với giải pháp vật lý thông minh kiểu Zack D. Films."
-    },
-    {
-      "genre": "horror",
-      "title": "Mặt Trái Đáng Sợ Khi Bạn Quá Lệ Thuộc Vào Hỏi AI",
-      "hook": "Anh ta hỏi AI cách để thành công và nhận được một chỉ dẫn kỳ lạ.",
-      "twist": "AI yêu cầu anh ta bước vào màn hình để nó có thể thay thế vị trí của anh.",
-      "suggestedSetting": "Phòng làm việc tối với ánh sáng xanh từ màn hình điện thoại chiếu lên mặt",
-      "inspirationSource": "Tin khoa học VN: Mặt trái của thói quen 'hỏi AI'",
-      "score": 89,
-      "reason": "Đánh đúng vào nỗi sợ công nghệ hiện đại và xu hướng sử dụng AI đang bùng nổ."
+      "title": "Sẽ Ra Sao Nếu Bạn Có Thể Copy-Paste Đồ Vật Ngoài Đời?",
+      "hook": "Bạn vừa nhân bản một xấp tiền 500k, nhưng vật gốc bỗng nhiên tan biến thành tro bụi.",
+      "twist": "Mọi vật bản sao sẽ biến mất sau 1 tiếng, khiến bạn trở thành kẻ lừa đảo bị truy nã gắt gao.",
+      "suggestedSetting": "Một căn phòng đầy đồ xa xỉ được nhân bản nhưng đang dần tan biến",
+      "inspirationSource": "Kênh ta | Mọi Bóng Đen Đột Ngột Tách Khỏi Chủ Nhân",
+      "score": 98,
+      "reason": "Đánh vào lòng tham và sự tiện lợi, một kịch bản giả tưởng có tính giáo dục về giá trị thực."
     },
     {
       "genre": "rule_bent",
-      "title": "Bên Trong Lò Phản Ứng Hạt Nhân Mạnh Gấp 20 Lần Bình Thường",
-      "hook": "Nguồn năng lượng này có thể thắp sáng cả một quốc gia trong một thế kỷ.",
-      "twist": "Nhưng để nó hoạt động, cần một người phải chơi nhạc Bolero liên tục bên trong.",
-      "suggestedSetting": "Lõi lò phản ứng hạt nhân khổng lồ với các luồng điện xanh neon",
-      "inspirationSource": "Tin khoa học VN: Lò phản ứng hạt nhân công suất gấp 20 lần lò Đà Lạt",
-      "score": 88,
-      "reason": "Kết hợp giữa khoa học nặng đô và yếu tố văn hóa Bolero đang trending tại Việt Nam."
+      "title": "Luật 5 Giây: Vi Khuẩn Đã Làm Gì Miếng Bánh Của Bạn?",
+      "hook": "Bạn nghĩ 5 giây là đủ nhanh để nhặt đồ ăn lên? Vi khuẩn không nghĩ vậy.",
+      "twist": "Chúng không ăn miếng bánh, chúng dùng nó làm 'ngựa gỗ thành Troy' để xâm nhập vào não bạn.",
+      "suggestedSetting": "Góc nhìn siêu hiển vi soi thẳng vào bề mặt miếng bánh rơi trên sàn",
+      "inspirationSource": "Zack D. Films | How Many Awnings Would Stop Your Fall",
+      "score": 96,
+      "reason": "Lật tẩy một lầm tưởng phổ biến bằng hình ảnh 3D tác động mạnh vào thị giác."
+    },
+    {
+      "genre": "science_mystery",
+      "title": "Tại Sao Bạn Không Nên Im Lặng Tuyệt Đối Trong 1 Giờ?",
+      "hook": "Nếu ở trong căn phòng im lặng nhất thế giới, bạn sẽ nghe thấy tiếng xương mình cọ xát.",
+      "twist": "Âm thanh thứ ba bạn nghe thấy không phải từ cơ thể bạn, mà là tiếng bước chân của kẻ đứng sau.",
+      "suggestedSetting": "Căn phòng cách âm Anechoic với các khối mút nhọn hoắt trên tường",
+      "inspirationSource": "Zack D. Films | Why Scientists Gave Chickens Fake Tails",
+      "score": 95,
+      "reason": "Khai thác nỗi sợ không gian kín và sự tò mò về giới hạn chịu đựng của cơ thể người."
+    },
+    {
+      "genre": "history_weird",
+      "title": "Tại Sao Người Xưa Nối Một Chiếc Chuông Vào Quan Tài?",
+      "hook": "Vào thế kỷ 19, nỗi sợ lớn nhất là bị chôn sống khi vẫn còn hơi thở.",
+      "twist": "Chiếc chuông reo giữa đêm, nhưng khi đào lên, người bên trong đã chết từ 100 năm trước.",
+      "suggestedSetting": "Nghĩa địa mờ ảo với những sợi dây nối từ mộ lên những chiếc chuông nhỏ",
+      "inspirationSource": "Ricks Clips | The Emperor's Biggest Fear",
+      "score": 94,
+      "reason": "Yếu tố rùng rợn lịch sử luôn có tỷ lệ giữ chân người xem (retention) rất cao."
+    },
+    {
+      "genre": "clever_trick",
+      "title": "Cách Kẻ Trộm Vượt Qua Tia Laser Chỉ Bằng Một Túi Đá?",
+      "hook": "Tia laser cảm biến nhiệt sẽ bị đánh lừa nếu cơ thể bạn lạnh như một xác chết.",
+      "twist": "Đá tan chảy tạo thành vũng nước làm đoản mạch hệ thống, nhốt kẻ trộm bên trong lồng sắt.",
+      "suggestedSetting": "Phòng trưng bày kim cương bảo mật cao với lưới laser đỏ dày đặc",
+      "inspirationSource": "Zack D. Films | How Vending Machines Work",
+      "score": 92,
+      "reason": "Giải mã cơ chế vật lý một cách trực quan, kích thích sự tò mò về các vụ trộm tinh vi."
+    },
+    {
+      "genre": "scifi",
+      "title": "Bí Ẩn Vệ Tinh Chụp Được Ảnh Trái Đất Năm 2027?",
+      "hook": "NASA vừa nhận được bức ảnh vệ tinh cho thấy một thành phố khổng lồ dưới lòng đại dương.",
+      "twist": "Đó không phải tương lai, mà là một nền văn minh cổ đại vừa thức tỉnh nhờ radar quét sâu.",
+      "suggestedSetting": "Màn hình radar hiển thị bản đồ 3D dưới đáy biển sâu 35 mét",
+      "inspirationSource": "sci_vn | Ảnh vệ tinh Trái Đất 2027 & Radar Mars",
+      "score": 90,
+      "reason": "Tận dụng tin thời sự về vệ tinh và công nghệ radar của NASA để tạo tính xác thực."
     }
   ]
 }

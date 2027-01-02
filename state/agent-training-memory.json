@@ -1,6 +1,6 @@
 {
   "version": "v43",
-  "updatedAt": "2027-01-02T03:53:28.641Z",
+  "updatedAt": "2027-01-02T09:23:27.003Z",
   "qualityTargets": {
     "width": 1080,
     "height": 1920,
@@ -384,21 +384,21 @@
   "genrePerformance": {
     "history_weird": {
       "count": 2,
-      "avgViews": 1354,
+      "avgViews": 1374,
       "avgLikes": 6.5,
-      "score": 1647
-    },
-    "science_mystery": {
-      "count": 2,
-      "avgViews": 1286,
-      "avgLikes": 9,
-      "score": 1691
+      "score": 1667
     },
     "horror": {
       "count": 2,
-      "avgViews": 1280,
+      "avgViews": 1294,
       "avgLikes": 5.5,
-      "score": 1528
+      "score": 1542
+    },
+    "science_mystery": {
+      "count": 2,
+      "avgViews": 1287,
+      "avgLikes": 9,
+      "score": 1692
     },
     "whatif": {
       "count": 1,
@@ -421,17 +421,17 @@
     },
     {
       "pattern": "[A] Đấu [B]: Ai Thắng?",
-      "avgViews": 1319,
+      "avgViews": 1359,
       "sampleTitle": "Học Sinh Giàu Nhất Trường Đấu Học Sinh Nghèo Nhưng Có Hệ"
     },
     {
       "pattern": "Tại Sao / Vì Sao ...?",
-      "avgViews": 1317,
+      "avgViews": 1345,
       "sampleTitle": "Bí Ẩn Nút Bấm Tắt Cả Vì Sao"
     },
     {
       "pattern": "Khác / Kể trực diện",
-      "avgViews": 1307,
+      "avgViews": 1308,
       "sampleTitle": "Bức Ảnh Trăng Xanh Ẩn Giấu Chi Tiết Kỳ Lạ Nào?"
     },
     {
@@ -441,9 +441,9 @@
     }
   ],
   "recommendedGenreWeights": {
-    "history_weird": 1.44,
-    "science_mystery": 1.46,
-    "horror": 1.38,
+    "history_weird": 1.45,
+    "horror": 1.39,
+    "science_mystery": 1.47,
     "whatif": 1.44,
     "rule_bent": 1.5
   },
